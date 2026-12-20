@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import course from '../../../../../../courses/AML2050/index.mjs';
+import {schedule,statistics,teachingDay} from './attendance-core.mjs';
+import {chapterSections,modules} from './notes-structure.mjs';
+import katex from 'katex';
+assert.equal(teachingDay('2027-01-09'),2);assert.equal(teachingDay('2027-04-13'),4);assert.equal(teachingDay('2027-04-29'),5);
+for(const d of ['2027-01-14','2027-01-29','2027-02-22','2027-03-12','2027-03-23','2027-04-19','2027-04-30'])assert.equal(teachingDay(d),null,d);
+const slots=[{id:'a',day:2,time:'09:00',component:'Lecture'}];
+const rows=schedule(slots);assert(rows.some(r=>r.date==='2027-01-09'));assert(!rows.some(r=>r.date==='2027-04-13'));
+const sample=[{status:'present'},{status:'present'},{status:'absent'},{status:'excused'},{status:'cancelled'},{status:'unmarked',date:'2027-04-29'},{status:'unmarked',date:'2027-04-29'}];let s=statistics(sample,'2027-04-01',80);assert.equal(s.n,3);assert.equal(s.required,2);assert.equal(s.safe,0);assert.equal(s.possible,true);assert.equal(statistics(sample,'2027-04-01',100).possible,false);assert.equal(statistics([],'2027-04-01',80).percent,null);
+const old=schedule([],{'old':{status:'present',snapshot:{date:'2027-01-04',time:'09:00',component:'Lecture'}}});assert.equal(old[0].archived,true);
+let n=0;for(const [i,c] of course.chapters.entries()){const sections=chapterSections(c,i);assert(sections.length>=4);assert.equal(sections.flatMap(s=>s.items).length,c.blocks.filter(b=>b.kind!=='quiz').length);for(const tex of [...c.blocks.filter(b=>b.kind==='math').map(b=>b.value),...c.formulas.map(f=>f.tex)]){katex.renderToString(tex,{throwOnError:true,strict:'ignore',displayMode:true});n++}}
+assert.equal(modules.at(-1).end,14);console.log('PASS: calendar exceptions, attendance edge cases, section coverage, '+n+' KaTeX expressions');
