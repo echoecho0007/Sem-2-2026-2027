@@ -1,0 +1,36 @@
+name: Windows integration installer
+on:
+  workflow_dispatch:
+  push:
+    branches: ['integration/shared-runtime']
+    paths: ['desktop/**', '.github/workflows/windows-integration.yml', 'android-pilot/app/src/main/assets/**', 'courses/AML2050/**', 'shared/branding/**']
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare local application assets
+        shell: pwsh
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 sharp
+          New-Item -ItemType Directory -Force desktop/browser-stage/courses,desktop/browser-stage/katex | Out-Null
+          Copy-Item -Recurse android-pilot/app/src/main/assets/* desktop/browser-stage/
+          Copy-Item -Recurse courses/AML2050 desktop/browser-stage/courses/
+          Copy-Item node_modules/katex/dist/katex.min.js,node_modules/katex/dist/katex.min.css,node_modules/katex/LICENSE desktop/browser-stage/katex/
+          Copy-Item -Recurse node_modules/katex/dist/fonts desktop/browser-stage/katex/
+          node -e "require('sharp')('shared/branding/academic-hub.svg').resize(256,256).png().toFile('desktop/icon.png')"
+      - name: Install and build Windows package
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          npm install --save-dev --save-exact electron@latest electron-builder@latest
+          npx electron-builder --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AcademicHub-Windows-Integration-Candidate
+          path: |
+            desktop/dist/*.exe
+            desktop/package-lock.json
