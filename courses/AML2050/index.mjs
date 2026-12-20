@@ -112,6 +112,74 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Is 2xy dx+x²dy exact?\",\"answer\":\"Yes, potential x²y.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Objectives and prerequisites. Use the product rule and partial differentiation to identify exact equations, construct integrating factors, and reduce Bernoulli equations to linear form. An exact differential is the change of a scalar potential; a linear integrating factor makes the left side a product derivative."
+        },
+        {
+          "kind": "text",
+          "value": "Exactness theorem. Let M,N have continuous first partial derivatives on an open rectangle. The form M dx+N dy equals dΦ precisely when M_y=N_x. Necessity follows from equality of mixed partials. For sufficiency construct a potential by integrating along two coordinate segments:"
+        },
+        {
+          "kind": "math",
+          "value": "\\Phi(x,y)=\\int_{x_0}^{x}M(s,y_0)\\,ds+\\int_{y_0}^{y}N(x,t)\\,dt"
+        },
+        {
+          "kind": "text",
+          "value": "Differentiate with respect to y to obtain N(x,y). Differentiate with respect to x: the result is M(x,y0)+∫N_x(x,t)dt=M(x,y0)+∫M_y(x,t)dt=M(x,y). Hence Φ is a potential, and along a solution Φ is constant. A rectangle assumption matters: a closed form on a punctured plane may lack a global potential."
+        },
+        {
+          "kind": "text",
+          "value": "Example. (2xy+3)dx+(x²+4y)dy=0. Both cross derivatives equal 2x. Integrating M in x gives Φ=x²y+3x+h(y); matching Φ_y gives h'=4y, so Φ=x²y+3x+2y². For the initial point (1,2), Φ=13. A local graph y(x) exists there because Φ_y=9 is nonzero."
+        },
+        {
+          "kind": "text",
+          "value": "Integrating factors. If μ depends only on x, exactness of μM dx+μN dy requires μ M_y=μ' N+μ N_x. Divide by μN only where it is nonzero. If the ratio below depends only on x, the expression provides a nonvanishing integrating factor. The y-only case follows similarly."
+        },
+        {
+          "kind": "math",
+          "value": "\\mu(x)=\\exp\\int\\frac{M_y-N_x}{N}\\,dx,\\qquad\\mu(y)=\\exp\\int\\frac{N_x-M_y}{M}\\,dy"
+        },
+        {
+          "kind": "text",
+          "value": "Linear equation theorem. For continuous P,Q on interval I, the initial-value problem y'+Py=Q has exactly one solution on I. Multiplying by μ=exp(∫P) gives (μy)'=μQ, because μ'=Pμ. Integrate from x0 to x; this constructs a solution. Any difference of two solutions obeys (μw)'=0 and w(x0)=0, proving uniqueness."
+        },
+        {
+          "kind": "math",
+          "value": "y(x)=\\frac{\\mu(x_0)y_0+\\int_{x_0}^x\\mu(s)Q(s)\\,ds}{\\mu(x)}"
+        },
+        {
+          "kind": "text",
+          "value": "Worked example. On x>0 solve xy'+2y=x³, y(1)=2. Divide by x; μ=x². Then (x²y)'=x⁴. Integrate: x²y=x⁵/5+C. Initial data give C=9/5. Therefore y=x³/5+9/(5x²). x=0 is a singular point of the normalized equation."
+        },
+        {
+          "kind": "text",
+          "value": "Bernoulli reduction. For y'+Py=Q y^n and n≠0,1, on a positive branch put v=y^(1−n). Multiplying the original equation by (1−n)y^(−n) gives a linear ODE for v. Check zero and negative branches separately where real powers permit."
+        },
+        {
+          "kind": "math",
+          "value": "v'+(1-n)Pv=(1-n)Q"
+        },
+        {
+          "kind": "text",
+          "value": "Example. y'+y=y², y(0)=1/2. With v=1/y, v'−v=−1. Thus v=1+Ce^x and C=1, yielding y=1/(1+e^x). The equilibrium solutions 0 and 1 should also be recognized."
+        },
+        {
+          "kind": "text",
+          "value": "Engineering interpretation. In an RC circuit with constant resistance R and capacitance C, charge obeys Rq'+q/C=V(t). The homogeneous transient decays at rate 1/(RC), while the integral term accumulates the effect of the applied voltage. R C has dimensions of time."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove that exactness is not sufficient for a global potential on every open connected domain.\",\"answer\":\"On the punctured plane take M=−y/(x²+y²), N=x/(x²+y²). Direct differentiation gives M_y=N_x, yet integrating along the unit circle gives 2π. A global potential would have zero integral on any closed curve by the chain rule, a contradiction.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Solve y'+2y=3e^(−2x), y(0)=4.\",\"answer\":\"μ=e^(2x). Then (μy)'=3, so μy=3x+4 and y=(3x+4)e^(−2x).\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam method: normalize first, test separability, exactness, linearity and Bernoulli structure. Do not use an integrating-factor ratio across its singularities without checking the original equation. Next: higher-order linear equations use the same linearity principle but need multiple initial conditions."
         }
       ],
       "formulas": [
@@ -122,9 +190,33 @@ export default {
           "units": "p inverse x",
           "conditions": "p,q continuous",
           "example": "y'+2y=4 gives y=2+C exp(−2x)."
+        },
+        {
+          "id": "aml2050-ode-linear-f2",
+          "tex": "M_y=N_x",
+          "variables": "M,N coefficients of dx,dy",
+          "units": "consistent potential units",
+          "conditions": "C¹ on rectangle",
+          "example": "M=2xy+3,N=x²+4y"
+        },
+        {
+          "id": "aml2050-ode-linear-f3",
+          "tex": "\\mu=e^{\\int P\\,dx}",
+          "variables": "P normalized coefficient",
+          "units": "exponent dimensionless",
+          "conditions": "P continuous",
+          "example": "P=2/x on x>0 gives x²"
+        },
+        {
+          "id": "aml2050-ode-linear-f4",
+          "tex": "v=y^{1-n}",
+          "variables": "n Bernoulli exponent",
+          "units": "depends on y",
+          "conditions": "positive branch; n≠0,1",
+          "example": "n=2 gives v=1/y"
         }
       ],
-      "shortNotes": "For M dx+N dy=0, seek F with F_x=M,F_y=N. Equality M_y=N_x guarantees exactness on simply connected domains with continuous derivatives. y'+2y=4 gives y=2+C exp(−2x)."
+      "shortNotes": "Exact: M_y=N_x on a rectangle implies Φ constant. Integrating factor ratios must depend on one variable. Linear: μ=e^(∫P), (μy)'=μQ. Bernoulli: v=y^(1−n) on an admissible nonzero branch. Check singular points, initial values and lost equilibria."
     },
     {
       "id": "aml2050-ode-higher",
@@ -146,6 +238,74 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Solve y''+4y=0.\",\"answer\":\"A cos(2x)+B sin(2x).\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Prerequisites: first-order linear ODEs, complex numbers, determinants. Objectives: construct fundamental solutions, apply initial conditions, and find forced responses. Linearity is the reason the complementary solution can be added to any particular solution."
+        },
+        {
+          "kind": "math",
+          "value": "L[y]=a_n y^{(n)}+\\cdots+a_0y,\\qquad L[e^{rx}]=P(r)e^{rx}"
+        },
+        {
+          "kind": "text",
+          "value": "Characteristic polynomial proof. Repeated differentiation of e^(rx) multiplies it by r each time, so P(r)=0 is sufficient for an exponential solution. For a root r of multiplicity m, differentiate the identity L[e^(rx)]=P(r)e^(rx) with respect to r up to order m−1. All terms on the right vanish at r, giving x^j e^(rx), j=0,…,m−1. Conjugate complex roots produce real sine and cosine combinations. These exponential-polynomial functions are linearly independent (for example, by applying the factors D−r to isolate each root family); the n-dimensional solution space follows from existence and uniqueness for normalized continuous linear ODEs with n initial conditions."
+        },
+        {
+          "kind": "math",
+          "value": "r=\\alpha\\pm i\\beta\\quad\\Rightarrow\\quad e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)"
+        },
+        {
+          "kind": "text",
+          "value": "Example. y''−4y'+4y=0, y(0)=1,y'(0)=3. P(r)=(r−2)², so y=(C1+C2x)e^(2x). At zero C1=1 and 2C1+C2=3, hence y=(1+x)e^(2x)."
+        },
+        {
+          "kind": "text",
+          "value": "Nonhomogeneous equation. If L[y_p]=f and L[y_h]=0, linearity gives L[y_p+y_h]=f. Conversely, subtract y_p from any solution to obtain a homogeneous solution. For polynomial/exponential/trigonometric forcing, try a matching finite-dimensional family. If the trial overlaps a root of multiplicity m, multiply by x^m."
+        },
+        {
+          "kind": "text",
+          "value": "Resonant example. y''+y=cos x. The naive cosine trial is homogeneous. Try y_p=A x sin x. Its first derivative is A(sin x+x cos x), second A(2cos x−x sin x). Therefore L[y_p]=2A cos x, giving A=1/2."
+        },
+        {
+          "kind": "text",
+          "value": "Variation of parameters. Normalize y''+p y'+q y=g. Let y1,y2 be independent homogeneous solutions. Set y=u1 y1+u2 y2 and impose u1'y1+u2'y2=0. Substituting into the ODE yields u1'y1'+u2'y2'=g. Solve this two-by-two system by Cramer's rule."
+        },
+        {
+          "kind": "math",
+          "value": "W=y_1y_2'-y_1'y_2,\\qquad u_1'=-\\frac{y_2g}{W},\\quad u_2'=\\frac{y_1g}{W}"
+        },
+        {
+          "kind": "text",
+          "value": "Abel identity. Differentiate W: W'=y1 y2''−y1'' y2. Substitute the homogeneous equation, cancel q terms, and obtain W'=−pW. Hence W(x)=W(x0)e^(−∫p); if W is nonzero at one point it is nonzero throughout the interval."
+        },
+        {
+          "kind": "text",
+          "value": "Worked example. y''+y=sec x on (−π/2,π/2). Take y1=cos x,y2=sin x,W=1. Then u1'=−tan x and u2'=1, giving u1=ln cos x,u2=x. A particular solution is cos x ln cos x+x sin x. The homogeneous constants absorb integration constants."
+        },
+        {
+          "kind": "text",
+          "value": "Mechanical model (supporting application). A mass m>0, damping c≥0 and spring stiffness k>0 satisfy Newton's law m x''+c x'+kx=F(t). With no forcing the roots are (−c±√(c²−4mk))/(2m). Negative real parts imply decaying motion for c>0; the discriminant distinguishes underdamping, critical damping and overdamping. Energy E=m(x')²/2+kx²/2 obeys E'=−c(x')² when F=0."
+        },
+        {
+          "kind": "math",
+          "value": "E' = x'(mx''+kx)=-c(x')^2"
+        },
+        {
+          "kind": "text",
+          "value": "Higher-order example. y'''−y'=0 gives roots −1,0,1; y=C1+C2 e^x+C3 e^(−x). Initial data y(0)=0,y'(0)=2,y''(0)=0 imply C1=0,C2=1,C3=−1. Thus y=2 sinh x."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove that the sum of two solutions of L[y]=g need not solve the same equation.\",\"answer\":\"Linearity yields L[y1+y2]=2g. Unless g vanishes identically, this differs from g. An affine combination with coefficients summing to one does solve the equation.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Solve y''−y=e^x with y(0)=y'(0)=0.\",\"answer\":\"Resonance requires y_p=(x/2)e^x since L[xe^x]=2e^x. General solution Ae^x+Be^(−x)+(x/2)e^x. Initial data give A+B=0 and A−B+1/2=0, hence A=−1/4,B=1/4.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam checks: normalize before variation of parameters; use all initial conditions; multiply resonant trial by the correct power; do not assume real roots. Oscillation and forcing are illustrative applications unless specifically prescribed."
         }
       ],
       "formulas": [
@@ -156,9 +316,33 @@ export default {
           "units": "model dependent",
           "conditions": "normalized second order equation, W nonzero",
           "example": "y''−y=0 gives A exp(x)+B exp(−x)."
+        },
+        {
+          "id": "aml2050-ode-higher-f2",
+          "tex": "P(r)=\\sum_{j=0}^n a_jr^j=0",
+          "variables": "r modal rate",
+          "units": "r inverse independent-variable unit",
+          "conditions": "constant coefficients",
+          "example": "r²−4r+4=0"
+        },
+        {
+          "id": "aml2050-ode-higher-f3",
+          "tex": "W'= -pW",
+          "variables": "W Wronskian, p normalized coefficient",
+          "units": "depends on solution units",
+          "conditions": "homogeneous second-order normalized equation",
+          "example": "p=0 gives constant W"
+        },
+        {
+          "id": "aml2050-ode-higher-f4",
+          "tex": "u_1'=-y_2g/W,\\quad u_2'=y_1g/W",
+          "variables": "g forcing, y1,y2 fundamental modes",
+          "units": "depends on normalization",
+          "conditions": "W≠0",
+          "example": "g=sec x, W=1"
         }
       ],
-      "shortNotes": "Substitute exp(rx) into a constant coefficient equation to find characteristic roots. Repeated roots of multiplicity m yield x^j exp(rx) for j=0,…,m−1. y''−y=0 gives A exp(x)+B exp(−x)."
+      "shortNotes": "Characteristic roots generate exponential-polynomial modes. Complex pairs give sine/cosine. Particular + homogeneous solves forcing. Resonance requires multiplying trial by x^m. Variation of parameters uses nonzero Wronskian; Abel W'=-pW. Mechanical energy decreases for positive damping."
     },
     {
       "id": "aml2050-prob-events",
