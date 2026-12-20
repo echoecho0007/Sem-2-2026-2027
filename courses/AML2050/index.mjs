@@ -1468,6 +1468,130 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Which coefficients vanish for even f?\",\"answer\":\"Sine coefficients.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Prerequisites and objectives. Review definite integration, trigonometric identities, complex exponentials and inner products. Learn to compute coefficients for arbitrary periods, exploit parity, use half-range expansions, and distinguish pointwise and mean-square convergence. Fourier series represent a periodic field by spatial or temporal harmonics. They are the natural coordinate system for many linear PDEs."
+        },
+        {
+          "kind": "text",
+          "value": "Inner product and orthogonality. For real functions on [-L,L] define the inner product as the integral of their product. The squared norm is the inner product with itself. Orthogonal functions have zero inner product, which means their projections do not interfere. Use product-to-sum identities to show that sines and cosines of distinct integer frequencies are orthogonal."
+        },
+        {
+          "kind": "math",
+          "value": "\\langle f,g\\rangle=\\int_{-L}^{L}f(x)g(x)\\,dx,\\qquad \\|f\\|_2^2=\\langle f,f\\rangle"
+        },
+        {
+          "kind": "math",
+          "value": "\\int_{-L}^{L}\\cos\\frac{n\\pi x}{L}\\cos\\frac{m\\pi x}{L}\\,dx=L\\delta_{nm},\\quad n,m\\ge1"
+        },
+        {
+          "kind": "text",
+          "value": "Proof: the product is half the sum of cosines at frequencies n−m and n+m. Every nonzero integer frequency integrates to zero over a full period; when n=m, the zero-frequency term contributes L. Sine products follow from the difference identity, while sine-cosine products integrate to zero by odd parity. The constant function has squared norm 2L, not L."
+        },
+        {
+          "kind": "math",
+          "value": "f(x)\\sim\\frac{a_0}{2}+\\sum_{n=1}^{\\infty}\\left[a_n\\cos\\frac{n\\pi x}{L}+b_n\\sin\\frac{n\\pi x}{L}\\right]"
+        },
+        {
+          "kind": "math",
+          "value": "a_n=\\frac1L\\int_{-L}^{L}f(x)\\cos\\frac{n\\pi x}{L}\\,dx,\\qquad b_n=\\frac1L\\int_{-L}^{L}f(x)\\sin\\frac{n\\pi x}{L}\\,dx"
+        },
+        {
+          "kind": "text",
+          "value": "Coefficient derivation. If a finite trigonometric polynomial equals f, take its inner product with the nth cosine and use orthogonality: every term vanishes except the coefficient a_n times L. The sine coefficient follows similarly. Taking the inner product with 1 gives a0/2 times 2L. For arbitrary square-integrable f these same formulas define orthogonal projections onto finite-dimensional subspaces."
+        },
+        {
+          "kind": "text",
+          "value": "Least-squares theorem. Let S_N be the truncation using these coefficients. For any trigonometric polynomial P of degree at most N, f−S_N is orthogonal to S_N−P. Expand the norm of their sum. The cross term vanishes, giving a Pythagorean identity and proving that S_N uniquely minimizes the squared approximation error among those polynomials, up to equality almost everywhere."
+        },
+        {
+          "kind": "math",
+          "value": "\\|f-P\\|_2^2=\\|f-S_N\\|_2^2+\\|S_N-P\\|_2^2"
+        },
+        {
+          "kind": "text",
+          "value": "Completeness theorem (standard Fourier result): the trigonometric system is complete in L²[-L,L], so S_N converges to f in squared norm. Orthogonality alone does not prove completeness. Taking P=0 in the projection identity and passing to the limit gives Parseval's identity. Before the limit the corresponding inequality is Bessel's inequality."
+        },
+        {
+          "kind": "math",
+          "value": "\\frac1L\\int_{-L}^{L}|f(x)|^2dx=\\frac{a_0^2}{2}+\\sum_{n=1}^\\infty(a_n^2+b_n^2)"
+        },
+        {
+          "kind": "text",
+          "value": "Pointwise convergence theorem (stated). For a periodic piecewise C¹ function with finitely many pieces and finite one-sided limits, its Fourier series converges to the average of the left and right limits. At a continuity point this equals f(x). At a jump it need not equal the assigned point value. Periodic endpoint limits are taken from the neighboring periods. Near jumps, finite sums display Gibbs oscillations: the overshoot does not disappear in height even though its region narrows."
+        },
+        {
+          "kind": "text",
+          "value": "Symmetry. If f is even, all sine coefficients vanish because the integrand is odd; cosine integrals reduce to twice the integral over [0,L]. If f is odd, a0 and all cosine coefficients vanish by the same argument. Even and odd are properties of the periodic extension, not just of a fragment of the graph."
+        },
+        {
+          "kind": "text",
+          "value": "Worked example: sawtooth f(x)=x on (-L,L), extended periodically. Oddness eliminates all a_n. Integrate x sin(nπx/L) by parts: its antiderivative is −x cos(kx)/k+sin(kx)/k² with k=nπ/L. Evaluate at 0,L and multiply by 2/L."
+        },
+        {
+          "kind": "math",
+          "value": "b_n=\\frac{2L(-1)^{n+1}}{n\\pi},\\qquad x\\sim\\frac{2L}{\\pi}\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n}\\sin\\frac{n\\pi x}{L}"
+        },
+        {
+          "kind": "text",
+          "value": "At x=L the left limit L and right limit −L average to zero, matching every sine term. Parseval yields (1/L)∫x²dx=2L²/3 on the left and 4L²/π² times ∑1/n² on the right, proving the reciprocal-square sum π²/6 given the completeness theorem."
+        },
+        {
+          "kind": "text",
+          "value": "Worked example: f(x)=|x| on [-L,L]. Evenness gives b_n=0. The constant term is L/2. Twice integrating x cos(kx) or using its antiderivative x sin(kx)/k+cos(kx)/k² gives a_n=2L((−1)^n−1)/(n²π²). Therefore only odd cosine modes occur."
+        },
+        {
+          "kind": "math",
+          "value": "|x|=\\frac L2-\\frac{4L}{\\pi^2}\\sum_{\\substack{n\\ge1\\\\n\\ \\mathrm{odd}}}\\frac{\\cos(n\\pi x/L)}{n^2}"
+        },
+        {
+          "kind": "text",
+          "value": "Half-range expansions. Given f only on (0,L), extend it oddly to use a sine series, or evenly to use a cosine series. Both represent the same interior function but their extensions differ. The sine basis is suited to zero-value boundaries; the cosine basis to zero-normal-derivative boundaries. The constant term for the cosine expansion is the mean."
+        },
+        {
+          "kind": "math",
+          "value": "f(x)\\sim\\sum_{n=1}^\\infty b_n\\sin(n\\pi x/L),\\quad b_n=\\frac2L\\int_0^L f(x)\\sin(n\\pi x/L)\\,dx"
+        },
+        {
+          "kind": "math",
+          "value": "f(x)\\sim\\bar f+\\sum_{n=1}^\\infty a_n\\cos(n\\pi x/L),\\quad a_n=\\frac2L\\int_0^L f(x)\\cos(n\\pi x/L)\\,dx"
+        },
+        {
+          "kind": "text",
+          "value": "Example: f=1 on (0,L). Odd extension gives b_n=2(1−(−1)^n)/(nπ). Even extension gives only the mean 1. This difference is important for heat flow: a rod with fixed zero endpoint temperatures loses heat, whereas an insulated rod with constant initial temperature remains constant."
+        },
+        {
+          "kind": "text",
+          "value": "Complex notation. Euler's formula rewrites the real basis as exponentials. The inner product for complex functions uses the conjugate of its second argument. Integration gives orthogonality of e^(inπx/L) with squared norm 2L. For real f, c_{−n} is the complex conjugate of c_n, ensuring a real reconstruction."
+        },
+        {
+          "kind": "math",
+          "value": "c_n=\\frac1{2L}\\int_{-L}^{L}f(x)e^{-in\\pi x/L}\\,dx,\\qquad f\\sim\\sum_{n\\in\\mathbb Z}c_ne^{in\\pi x/L}"
+        },
+        {
+          "kind": "text",
+          "value": "Engineering interpretation. The fundamental angular frequency is π/L for a variable measured over a period 2L; nth harmonics are integer multiples. For a temporal signal, frequency is measured in inverse time. For a spatial profile, wavenumber is measured in inverse length. Smooth functions usually have faster coefficient decay than functions with jumps; integration by parts makes this connection precise when boundary terms cancel."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Find the Fourier series of f(x)=cos(3πx/L)+2sin(πx/L).\",\"answer\":\"Orthogonality immediately gives a3=1,b1=2 and every other coefficient zero. No integration is needed.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove that the error of the degree-N Fourier projection cannot increase as N grows.\",\"answer\":\"The space of degree-N polynomials is contained in the space of degree-(N+1) polynomials. Since each projection minimizes squared error in its own space, the minimum over the larger space is at most the smaller-space minimum. Equivalently the added orthogonal modes subtract nonnegative squared coefficient contributions.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Find the half-range cosine series constant term for f(x)=x² on (0,L).\",\"answer\":\"The constant is (1/L)∫₀ᴸx²dx=L²/3. In full-series notation a0=2L²/3.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"What value does the periodic sawtooth series converge to at x=L?\",\"answer\":\"Zero, the average of L and −L. A chosen value f(L)=L does not change the integral coefficients.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam checklist: identify period and symmetry; include the factor 1/2 on a0; check the normalization interval; distinguish pointwise convergence from L² convergence; account for periodic endpoint jumps. Next: continuous frequency representations on the whole line."
         }
       ],
       "formulas": [
@@ -1478,9 +1602,41 @@ export default {
           "units": "f units",
           "conditions": "integrable f",
           "example": "f=sin(πx/L) has b₁=1."
+        },
+        {
+          "id": "aml2050-fourier-series-f2",
+          "tex": "a_n=\\frac1L\\int_{-L}^L f(x)\\cos(n\\pi x/L)\\,dx",
+          "variables": "f field,L half period,n harmonic",
+          "units": "f units",
+          "conditions": "integrable periodic f",
+          "example": "even f removes b_n"
+        },
+        {
+          "id": "aml2050-fourier-series-f3",
+          "tex": "b_n=\\frac1L\\int_{-L}^L f(x)\\sin(n\\pi x/L)\\,dx",
+          "variables": "f,L,n",
+          "units": "f units",
+          "conditions": "integrable periodic f",
+          "example": "f=x gives 2L(−1)^(n+1)/(nπ)"
+        },
+        {
+          "id": "aml2050-fourier-series-f4",
+          "tex": "\\frac1L\\|f\\|_2^2=\\frac{a_0^2}2+\\sum_{n\\ge1}(a_n^2+b_n^2)",
+          "variables": "a_n,b_n Fourier coefficients",
+          "units": "f units squared",
+          "conditions": "real square-integrable f",
+          "example": "sawtooth proves sum 1/n²=π²/6"
+        },
+        {
+          "id": "aml2050-fourier-series-f5",
+          "tex": "c_n=\\frac1{2L}\\int_{-L}^{L}f(x)e^{-in\\pi x/L}dx",
+          "variables": "c_n complex mode coefficient",
+          "units": "f units",
+          "conditions": "integrable periodic f",
+          "example": "f=cos(πx/L) has c±1=1/2"
         }
       ],
-      "shortNotes": "Multiply the expansion by a basis function and integrate to isolate its coefficient. Even functions have zero sine coefficients; odd functions have zero cosine coefficients and mean. f=sin(πx/L) has b₁=1."
+      "shortNotes": "Fourier coefficients are orthogonal projections with normalizations L for nonconstant real modes and 2L for the constant. Parity eliminates half the coefficients. Half-range sine/cosine extensions match different boundary conditions. Parseval relates squared norm to squared coefficients. Under piecewise C¹ regularity, jump values converge to midpoint limits."
     },
     {
       "id": "aml2050-fourier-transform",
@@ -1502,6 +1658,122 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Multiplier for f''?\",\"answer\":\"−k².\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Prerequisites and objectives. Use complex exponentials, improper integrals, Gaussian integrals and Fourier series. Understand how the discrete harmonic index becomes a continuous wavenumber, derive transform properties, and apply the transform to constant-coefficient PDEs on the whole line. Fix one convention throughout; alternative conventions relocate factors of 2π."
+        },
+        {
+          "kind": "math",
+          "value": "\\widehat f(k)=\\int_{-\\infty}^\\infty f(x)e^{-ikx}\\,dx,\\qquad f(x)=\\frac1{2\\pi}\\int_{-\\infty}^\\infty\\widehat f(k)e^{ikx}\\,dk"
+        },
+        {
+          "kind": "text",
+          "value": "The first integral exists absolutely for f in L¹. The inverse formula holds, for example, when f and its transform are integrable, at continuity points of f (taking a suitable representative); it also has extensions in L² and distributions. Do not assume every oscillatory integral exists absolutely. The transform has units of f times length when x is a length and k has inverse-length units."
+        },
+        {
+          "kind": "text",
+          "value": "Connection to Fourier series. On [-L,L] use complex coefficients c_n=(1/2L)∫f(x)e^(−ik_nx)dx with k_n=nπ/L. Frequency spacing Δk=π/L. Then c_n=(Δk/2π) times the truncated transform at k_n. Formally the series reconstruction becomes a Riemann sum for the inverse integral as L grows. This motivates the transform but a rigorous limit requires regularity and convergence control."
+        },
+        {
+          "kind": "text",
+          "value": "Linearity follows directly from linearity of integration. Translation: substitute y=x−a in the transform of f(x−a), separating e^(−ika). Modulation: multiplication by e^(ik0x) combines exponents and translates the spectrum. Scaling: substitute y=ax; when a<0 the limits reverse, producing the absolute value."
+        },
+        {
+          "kind": "math",
+          "value": "\\mathcal F[f(x-a)]=e^{-ika}\\widehat f(k),\\quad \\mathcal F[e^{ik_0x}f(x)]=\\widehat f(k-k_0),\\quad \\mathcal F[f(ax)]=\\frac1{|a|}\\widehat f(k/a)"
+        },
+        {
+          "kind": "text",
+          "value": "Derivative theorem. If f is continuously differentiable, f and f' integrable and boundary values tend to zero, integrate by parts. The endpoint term [f(x)e^(−ikx)] vanishes, leaving ik times the original transform. Repetition gives higher derivatives when the analogous conditions hold. Differentiation in k instead inserts −ix under the integral, justified if xf is integrable."
+        },
+        {
+          "kind": "math",
+          "value": "\\mathcal F[f^{(n)}]=(ik)^n\\widehat f,\\qquad \\mathcal F[xf]=i\\frac{d\\widehat f}{dk}"
+        },
+        {
+          "kind": "text",
+          "value": "Convolution theorem. Define (f*g)(x)=∫f(y)g(x−y)dy. For f,g in L¹, the double absolute integral is at most ||f||₁||g||₁, so Fubini permits exchanging integrals. Substitute z=x−y in the inner integral; the exponential factors into e^(−iky)e^(−ikz), leaving the product of the individual transforms."
+        },
+        {
+          "kind": "math",
+          "value": "(f*g)(x)=\\int_{\\mathbb R}f(y)g(x-y)\\,dy,\\qquad\\widehat{f*g}=\\widehat f\\,\\widehat g"
+        },
+        {
+          "kind": "text",
+          "value": "Worked example: rectangular pulse f=1 for |x|≤a, zero elsewhere, a>0. Integrate e^(−ikx) from −a to a to obtain 2sin(ak)/k when k≠0. At zero the transform equals 2a by direct integration or the limit sin z/z→1. A narrower pulse has a wider spectrum: its first zero lies at π/a."
+        },
+        {
+          "kind": "math",
+          "value": "\\widehat f(k)=\\begin{cases}2\\sin(ak)/k,&k\\ne0\\\\2a,&k=0.\\end{cases}"
+        },
+        {
+          "kind": "text",
+          "value": "Worked example: Gaussian f=e^(−ax²), a>0. Let G(k) denote its transform. Since f'=−2axf and the derivative theorem gives ikG=−2aiG', it follows that G'=−kG/(2a). Solve this separable ODE: G=G(0)e^(−k²/(4a)). The Gaussian integral gives G(0)=√(π/a). This proof avoids complex contour integration."
+        },
+        {
+          "kind": "math",
+          "value": "\\mathcal F[e^{-ax^2}](k)=\\sqrt{\\pi/a}\\,e^{-k^2/(4a)}"
+        },
+        {
+          "kind": "text",
+          "value": "Sine and cosine transforms. For f on [0,∞), let C(k)=∫₀∞ f(x)cos(kx)dx and S(k)=∫₀∞ f(x)sin(kx)dx. The full transform of the even extension is 2C(k); that of the odd extension is −2iS(k). Substitute these into full inversion and use parity to obtain the half-line inverse formulas when inversion conditions hold."
+        },
+        {
+          "kind": "math",
+          "value": "f(x)=\\frac2\\pi\\int_0^\\infty C(k)\\cos(kx)\\,dk,\\qquad f(x)=\\frac2\\pi\\int_0^\\infty S(k)\\sin(kx)\\,dk"
+        },
+        {
+          "kind": "text",
+          "value": "Example: f(x)=e^(−ax) on x≥0 with a>0. Integrate e^(−(a+ik)x) to obtain 1/(a+ik)=(a−ik)/(a²+k²). Its real part gives C=a/(a²+k²) and negative imaginary part gives S=k/(a²+k²)."
+        },
+        {
+          "kind": "text",
+          "value": "Heat equation on the whole line. For u_t=αu_xx, α>0, with sufficiently regular decaying fields, take a spatial transform. Differentiating under the integral in t and applying the second-derivative property converts the PDE into an independent ODE for each k. The initial transform is f_hat."
+        },
+        {
+          "kind": "math",
+          "value": "\\partial_t\\widehat u=-\\alpha k^2\\widehat u,\\qquad \\widehat u(k,t)=e^{-\\alpha k^2t}\\widehat f(k)"
+        },
+        {
+          "kind": "text",
+          "value": "Invert the Gaussian multiplier using the Gaussian transform computed above. The inverse kernel K_t is normalized to integral one. The convolution theorem gives the physical-space solution. For t>0 the kernel is positive everywhere, spreads on length scale √(αt), and smooths the initial profile. For bounded continuous f, convergence to f as t approaches zero follows from approximate-identity reasoning: split the convolution into a small neighborhood where continuity controls the difference and its complement whose Gaussian mass tends to zero."
+        },
+        {
+          "kind": "math",
+          "value": "K_t(x)=\\frac{1}{\\sqrt{4\\pi\\alpha t}}e^{-x^2/(4\\alpha t)},\\qquad u(x,t)=\\int_{\\mathbb R}K_t(x-y)f(y)\\,dy"
+        },
+        {
+          "kind": "text",
+          "value": "If f is nonnegative and integrable, Tonelli and normalization show ∫u(x,t)dx=∫f(x)dx. More generally the same holds for integrable signed data by Fubini. Diffusion conserves total content while damping high frequencies. This connects the transform method to conservation laws and the bounded-domain modal solution."
+        },
+        {
+          "kind": "text",
+          "value": "Parseval/Plancherel theorem (standard result): for square-integrable functions the transform extends by density and preserves the L² inner product up to 2π under this convention. For sufficiently regular integrable f,g with integrable transforms, insert the inversion of g into the inner product and use Fubini to derive the identity directly."
+        },
+        {
+          "kind": "math",
+          "value": "\\int_{\\mathbb R}|f(x)|^2dx=\\frac1{2\\pi}\\int_{\\mathbb R}|\\widehat f(k)|^2dk"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Derive the transform of f(x)=e^(−a|x|), a>0.\",\"answer\":\"Evenness gives 2∫₀∞e^(−ax)cos(kx)dx=2a/(a²+k²). Its value at k=0 equals the total area 2/a.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"If f has transform F(k), find the transform of f(2x−3).\",\"answer\":\"Write f(2(x−3/2)); scaling gives (1/2)F(k/2), followed by translation factor e^(−3ik/2).\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Solve the whole-line heat equation with f=e^(−ax²), a>0.\",\"answer\":\"The transformed initial Gaussian is √(π/a)e^(−k²/(4a)). Multiply by e^(−αk²t) and compare with a Gaussian transform; inversion yields u=(1+4aαt)^(-1/2)exp(−ax²/(1+4aαt)).\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Why does the heat kernel integrate to one?\",\"answer\":\"Substitute z=x/√(4αt). The prefactor reduces the integral to (1/√π)∫e^(−z²)dz=1.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam checks: state transform convention, verify decay assumptions, track factors of 2π, use absolute scale factors, and distinguish finite-domain discrete modes from whole-line continuous frequencies. Next: Laplace transforms incorporate initial conditions in time."
         }
       ],
       "formulas": [
@@ -1512,9 +1784,49 @@ export default {
           "units": "k inverse length",
           "conditions": "integrability and decay for derivative rule",
           "example": "Heat evolution multiplies initial transform by exp(−Dk²t)."
+        },
+        {
+          "id": "aml2050-fourier-transform-f2",
+          "tex": "\\widehat f(k)=\\int_{\\mathbb R}f(x)e^{-ikx}dx",
+          "variables": "k angular wavenumber",
+          "units": "f·length",
+          "conditions": "f in L¹",
+          "example": "rectangular pulse gives 2sin(ak)/k"
+        },
+        {
+          "id": "aml2050-fourier-transform-f3",
+          "tex": "\\widehat{f'}=ik\\widehat f",
+          "variables": "f derivative,k wavenumber",
+          "units": "f units if x length",
+          "conditions": "integrable derivatives, vanishing boundary term",
+          "example": "f'' transforms to −k²F"
+        },
+        {
+          "id": "aml2050-fourier-transform-f4",
+          "tex": "\\widehat{f*g}=\\widehat f\\widehat g",
+          "variables": "f,g integrable functions",
+          "units": "product transform units",
+          "conditions": "L¹ convolution theorem",
+          "example": "heat kernel times initial transform"
+        },
+        {
+          "id": "aml2050-fourier-transform-f5",
+          "tex": "\\mathcal F[e^{-ax^2}]=\\sqrt{\\pi/a}e^{-k^2/(4a)}",
+          "variables": "a positive Gaussian width parameter",
+          "units": "length",
+          "conditions": "a>0",
+          "example": "a=1 gives √πe^(−k²/4)"
+        },
+        {
+          "id": "aml2050-fourier-transform-f6",
+          "tex": "K_t(x)=\\frac{e^{-x^2/(4\\alpha t)}}{\\sqrt{4\\pi\\alpha t}}",
+          "variables": "α diffusivity,t elapsed time",
+          "units": "1/length",
+          "conditions": "whole-line heat equation, t>0",
+          "example": "integral of K_t equals 1"
         }
       ],
-      "shortNotes": "Continuous frequencies replace discrete periodic modes. Use negative exponential forward and 1/(2π) inverse convention. Heat evolution multiplies initial transform by exp(−Dk²t)."
+      "shortNotes": "Full transform F(k)=∫f e^(−ikx), inverse has 1/(2π). Translation multiplies by phase; scaling gives 1/|a|; derivatives multiply by ik; convolution becomes multiplication. Gaussian transform yields normalized whole-line heat kernel. Sine/cosine transforms correspond to odd/even extensions."
     },
     {
       "id": "aml2050-laplace-transform",
@@ -1536,6 +1848,138 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Transform of 1?\",\"answer\":\"1/s for Re(s)>0.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Prerequisites and objectives. Review improper integrals, integration by parts, partial fractions, ODE initial-value problems and complex exponentials. Learn existence conditions, transform pairs, derivative and integral properties, shifts, convolution and applications to ODEs and PDEs. The one-sided Laplace transform is particularly useful for causal time evolution with initial data at t=0."
+        },
+        {
+          "kind": "math",
+          "value": "F(s)=\\mathcal L[f](s)=\\int_0^\\infty e^{-st}f(t)\\,dt"
+        },
+        {
+          "kind": "text",
+          "value": "Existence theorem. If f is piecewise continuous on every finite interval and of exponential order a, meaning |f(t)|≤M e^(at) beyond some T, then the integral converges absolutely when Re(s)>a. Proof: the finite initial interval is integrable; the absolute tail is bounded by M∫_T∞ e^(−(Re(s)−a)t)dt, which is finite. These conditions are sufficient, not necessary. A transform formula and its region of convergence belong together."
+        },
+        {
+          "kind": "text",
+          "value": "Linearity follows from integration. For b real, integration of exp(−(s−b)t) gives L[e^(bt)]=1/(s−b) when Re(s)>b. For nonnegative integer n, integrate t^n e^(−st) by parts with Re(s)>0; boundary terms vanish for n>0 and the result is n/s times the transform of t^(n−1). Starting with 1/s proves the factorial formula inductively."
+        },
+        {
+          "kind": "math",
+          "value": "\\mathcal L[t^n]=\\frac{n!}{s^{n+1}},\\quad \\mathcal L[\\cos bt]=\\frac{s}{s^2+b^2},\\quad \\mathcal L[\\sin bt]=\\frac{b}{s^2+b^2}"
+        },
+        {
+          "kind": "text",
+          "value": "The sine and cosine formulas follow from Euler's formula and exponential transforms, or from two integrations by parts. The s variable has units inverse time; F has units f times time. Shifts in s must preserve dimensional consistency."
+        },
+        {
+          "kind": "text",
+          "value": "Derivative theorem. Integrate ∫₀∞e^(−st)f'(t)dt by parts. Assuming suitable differentiability, integrability and vanishing exponential-weighted boundary term at infinity, the endpoint at zero contributes −f(0+), and the remaining integral equals sF. Induct to obtain higher derivatives."
+        },
+        {
+          "kind": "math",
+          "value": "\\mathcal L[f']=sF-f(0+),\\qquad \\mathcal L[f^{(n)}]=s^nF-\\sum_{j=0}^{n-1}s^{n-1-j}f^{(j)}(0+)"
+        },
+        {
+          "kind": "text",
+          "value": "Integral theorem. Set g(t)=∫₀ᵗf(τ)dτ so g'=f and g(0)=0. The derivative theorem gives F=sG. Thus integrating in time corresponds to division by s, in the common convergence half-plane."
+        },
+        {
+          "kind": "math",
+          "value": "\\mathcal L\\left[\\int_0^t f(\\tau)d\\tau\\right]=F(s)/s"
+        },
+        {
+          "kind": "text",
+          "value": "First shifting theorem: multiplication by e^(at) replaces s by s−a directly in the defining integral. Second shifting theorem: the unit step H(t−a) is zero before a and one afterward (the value at the jump does not affect an ordinary integral). Substitute τ=t−a into the transform of the delayed signal."
+        },
+        {
+          "kind": "math",
+          "value": "\\mathcal L[e^{at}f(t)]=F(s-a),\\qquad \\mathcal L[H(t-a)f(t-a)]=e^{-as}F(s),\\quad a\\ge0"
+        },
+        {
+          "kind": "text",
+          "value": "Multiplication by t. Differentiating the transform with respect to s under the integral gives F'(s)=−L[tf(t)]. Higher powers follow by iteration in a region where dominated convergence applies."
+        },
+        {
+          "kind": "math",
+          "value": "\\mathcal L[t^nf(t)]=(-1)^nF^{(n)}(s)"
+        },
+        {
+          "kind": "text",
+          "value": "Inversion by partial fractions. For a proper rational transform, factor the denominator, write terms for each repeated or irreducible factor, solve for coefficients and use known pairs. Complete the square for complex-conjugate roots. If numerator degree is not smaller than denominator degree, polynomial division is needed; polynomial terms can correspond to distributions rather than ordinary functions."
+        },
+        {
+          "kind": "text",
+          "value": "Example. Invert 1/((s+1)(s+3)). Partial fractions give (1/2)/(s+1)−(1/2)/(s+3). Thus f(t)=(e^(−t)−e^(−3t))/2. Verify by transforming back; both exponentials share convergence for Re(s)>−1."
+        },
+        {
+          "kind": "text",
+          "value": "ODE worked example. Solve y''+3y'+2y=1 with y(0)=0,y'(0)=0. The derivative formulas yield (s²+3s+2)Y=1/s. Factor and decompose: Y=1/(2s)−1/(s+1)+1/(2(s+2)). Inversion gives y=1/2−e^(−t)+(1/2)e^(−2t). Check y(0)=0, y'(0)=0 and steady value 1/2."
+        },
+        {
+          "kind": "math",
+          "value": "Y(s)=\\frac1{s(s+1)(s+2)}=\\frac1{2s}-\\frac1{s+1}+\\frac1{2(s+2)}"
+        },
+        {
+          "kind": "text",
+          "value": "Delayed forcing example. Solve y'+2y=H(t−3),y(0)=0. In transform space (s+2)Y=e^(−3s)/s. Since 1/[s(s+2)]=(1/2)(1/s−1/(s+2)), the delay theorem yields y=H(t−3)(1−e^(−2(t−3)))/2. The response is zero before forcing starts and tends to one half afterward."
+        },
+        {
+          "kind": "text",
+          "value": "Impulse (supporting generalized-function model). The Dirac delta at a>0 is not an ordinary density function. It is defined by its action on smooth test functions, giving their value at a. Formally pairing with the exponential kernel yields L[δ(t−a)]=e^(−as). A unit impulse in y'+by=δ(t−a) produces a unit jump in y, obtained by integrating across a; the bounded by term contributes zero in the shrinking interval. Away from a the solution satisfies the homogeneous ODE."
+        },
+        {
+          "kind": "text",
+          "value": "Convolution theorem. For suitable piecewise continuous exponentially bounded functions, define causal convolution as ∫₀ᵗf(τ)g(t−τ)dτ. On a common absolute-convergence half-plane, change variables v=t−τ in the double integral over 0≤τ≤t. This region becomes τ,v≥0 and Fubini separates the factors e^(−sτ) and e^(−sv)."
+        },
+        {
+          "kind": "math",
+          "value": "\\mathcal L[f*g]=F(s)G(s),\\qquad (f*g)(t)=\\int_0^t f(\\tau)g(t-\\tau)\\,d\\tau"
+        },
+        {
+          "kind": "text",
+          "value": "Example. Invert 1/[s(s²+ω²)] for ω>0. This is the product of transforms of 1 and sin(ωt)/ω. Convolution gives ∫₀ᵗsin(ωτ)/ω dτ=(1−cos(ωt))/ω². The same result follows from partial fractions, providing an independent check."
+        },
+        {
+          "kind": "text",
+          "value": "PDE application: heat equation on x>0 with u_t=αu_xx, u(x,0)=0, boundary u(0,t)=1 for t>0 and bounded transformed solution as x→∞. Transform in t, not x. For real s>0, the transformed ODE is αU_xx=sU, with U(0,s)=1/s. Its two exponential solutions have rates ±√(s/α); boundedness eliminates the growing solution."
+        },
+        {
+          "kind": "math",
+          "value": "U(x,s)=\\frac1s e^{-x\\sqrt{s/\\alpha}}"
+        },
+        {
+          "kind": "text",
+          "value": "Recover u using the complementary error function erfc(z)=(2/√π)∫_z∞e^(−r²)dr. The candidate u=erfc(x/(2√(αt))) solves the PDE: let η=x/(2√(αt)), so η_t=−η/(2t), η_x=1/(2√(αt)); differentiation gives u_t=ηe^(−η²)/(√π t), αu_xx=ηe^(−η²)/(√π t). At x=0 it is one, for fixed x>0 it tends to zero as t→0, and as x→∞ it tends to zero. Taking its time transform satisfies the bounded transformed boundary-value problem just solved, confirming the inverse without a transform table."
+        },
+        {
+          "kind": "math",
+          "value": "u(x,t)=\\operatorname{erfc}\\left(\\frac{x}{2\\sqrt{\\alpha t}}\\right)"
+        },
+        {
+          "kind": "text",
+          "value": "The corner (0,0) has incompatible limiting boundary and initial values; this model is interpreted for x>0,t>0, not as a function continuous at that corner. Heat penetrates over length scale √(αt), consistent with Chapter 13. The Fourier method diagonalizes spatial derivatives on the whole line; Laplace in time instead incorporates initial conditions and leaves a spatial ODE."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Solve y'+y=t, y(0)=2 using Laplace transforms.\",\"answer\":\"(s+1)Y=1/s²+2. Partial fractions yield Y=−1/s+1/s²+3/(s+1). Invert: y=t−1+3e^(−t).\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Derive the transform of t sin(bt).\",\"answer\":\"Differentiate b/(s²+b²) with respect to s and negate. The result is 2bs/(s²+b²)².\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Find the inverse of e^(−2s)/(s+4)².\",\"answer\":\"Since L[t e^(−4t)]=1/(s+4)², apply delay: H(t−2)(t−2)e^(−4(t−2)).\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove that convolution with 1 integrates a function.\",\"answer\":\"By definition (1*f)(t)=∫₀ᵗf(t−τ)dτ. Substitute v=t−τ to obtain ∫₀ᵗf(v)dv, whose transform is F/s.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Final exam checklist: identify the convergence region, keep initial-value terms, distinguish shifting s from delaying t, respect the unit step in delayed inverses, and check transformed PDE boundary conditions. Integrated revision: use direct ODE methods for simple equations, modal expansions for bounded linear PDEs, Fourier transforms for spatially unbounded problems and Laplace transforms for initial-value and causal forcing problems."
         }
       ],
       "formulas": [
@@ -1546,9 +1990,57 @@ export default {
           "units": "s inverse time",
           "conditions": "sufficient regularity and exponential order",
           "example": "y'+2y=0,y(0)=3 gives Y=3/(s+2)."
+        },
+        {
+          "id": "aml2050-laplace-transform-f2",
+          "tex": "\\mathcal L[f](s)=\\int_0^\\infty e^{-st}f(t)dt",
+          "variables": "s complex inverse-time variable",
+          "units": "f·time",
+          "conditions": "piecewise continuous exponential order a; Re(s)>a",
+          "example": "L[1]=1/s"
+        },
+        {
+          "id": "aml2050-laplace-transform-f3",
+          "tex": "\\mathcal L[f']=sF-f(0+)",
+          "variables": "F transform, f(0+) initial value",
+          "units": "f units",
+          "conditions": "regular f, weighted boundary term vanishes",
+          "example": "L[(e^t)']=s/(s−1)−1"
+        },
+        {
+          "id": "aml2050-laplace-transform-f4",
+          "tex": "\\mathcal L[t^n]=n!/s^{n+1}",
+          "variables": "n nonnegative integer",
+          "units": "time^(n+1)",
+          "conditions": "Re(s)>0",
+          "example": "L[t²]=2/s³"
+        },
+        {
+          "id": "aml2050-laplace-transform-f5",
+          "tex": "\\mathcal L[H(t-a)f(t-a)]=e^{-as}F(s)",
+          "variables": "a nonnegative delay",
+          "units": "f·time",
+          "conditions": "causal shift",
+          "example": "L[H(t−3)]=e^(−3s)/s"
+        },
+        {
+          "id": "aml2050-laplace-transform-f6",
+          "tex": "\\mathcal L[f*g]=FG",
+          "variables": "causal convolution",
+          "units": "product transform units",
+          "conditions": "common absolute-convergence region",
+          "example": "L[∫₀ᵗ f]=F/s"
+        },
+        {
+          "id": "aml2050-laplace-transform-f7",
+          "tex": "U(x,s)=s^{-1}e^{-x\\sqrt{s/\\alpha}}",
+          "variables": "α diffusivity,x distance,s Laplace variable",
+          "units": "u·time for unit boundary",
+          "conditions": "half-line heat, zero initial, unit step boundary",
+          "example": "inverse is erfc(x/(2√(αt)))"
         }
       ],
-      "shortNotes": "Exponential weighting gives a transform for piecewise continuous functions of exponential order sufficiently far right. Integration by parts gives derivative rule including initial value. y'+2y=0,y(0)=3 gives Y=3/(s+2)."
+      "shortNotes": "Laplace L[f]=∫₀∞e^(−st)f dt converges in a suitable right half-plane. Derivatives become powers of s minus initial data; time integration divides by s. Exponential multiplication shifts s; delayed signals multiply by e^(−as) and require a unit step in time. Partial fractions and convolution invert rational products. Transform in t converts the half-line heat PDE to a spatial ODE."
     }
   ]
 };
