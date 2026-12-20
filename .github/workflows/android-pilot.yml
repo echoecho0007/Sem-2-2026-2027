@@ -21,12 +21,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1 pdfjs-dist@4.10.38 mammoth@1.9.0 fflate@0.8.2
       - run: |
           mkdir -p shared-vendor/katex
           cp node_modules/katex/dist/katex.min.js node_modules/katex/dist/katex.min.css shared-vendor/katex/
           cp -r node_modules/katex/dist/fonts shared-vendor/katex/
           cp node_modules/katex/LICENSE shared-vendor/katex/LICENSE
+          mkdir -p shared-vendor/pdfjs shared-vendor/mammoth
+          cp node_modules/pdfjs-dist/legacy/build/pdf.mjs node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs node_modules/pdfjs-dist/LICENSE shared-vendor/pdfjs/
+          cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts shared-vendor/pdfjs/
+          cp node_modules/mammoth/mammoth.browser.min.js node_modules/mammoth/LICENSE shared-vendor/mammoth/
           for f in android-pilot/app/src/main/assets/*.mjs; do node --check "$f"; done
           node courses/AML2050/test.mjs
           node android-pilot/app/src/main/assets/runtime.test.mjs

@@ -15,12 +15,16 @@ jobs:
       - name: Prepare local application assets
         shell: pwsh
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 sharp
+          npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 sharp pdfjs-dist@4.10.38 mammoth@1.9.0
           New-Item -ItemType Directory -Force desktop/browser-stage/courses,desktop/browser-stage/katex | Out-Null
           Copy-Item -Recurse android-pilot/app/src/main/assets/* desktop/browser-stage/
           Copy-Item -Recurse courses/* desktop/browser-stage/courses/
           Copy-Item node_modules/katex/dist/katex.min.js,node_modules/katex/dist/katex.min.css,node_modules/katex/LICENSE desktop/browser-stage/katex/
           Copy-Item -Recurse node_modules/katex/dist/fonts desktop/browser-stage/katex/
+          New-Item -ItemType Directory -Force desktop/browser-stage/pdfjs,desktop/browser-stage/mammoth | Out-Null
+          Copy-Item node_modules/pdfjs-dist/legacy/build/pdf.mjs,node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs,node_modules/pdfjs-dist/LICENSE desktop/browser-stage/pdfjs/
+          Copy-Item -Recurse node_modules/pdfjs-dist/cmaps,node_modules/pdfjs-dist/standard_fonts desktop/browser-stage/pdfjs/
+          Copy-Item node_modules/mammoth/mammoth.browser.min.js,node_modules/mammoth/LICENSE desktop/browser-stage/mammoth/
           node -e "require('sharp')('shared/branding/academic-hub.svg').resize(256,256).png().toFile('desktop/icon.png')"
       - name: Install and build Windows package
         working-directory: desktop
