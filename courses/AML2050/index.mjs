@@ -1,4 +1,4 @@
-// Original introductory content; provisional textbook-mapped sequence.
+// AML2050 original learning content; stable chapter IDs.
 export default {
   "code": "AML2050",
   "theme": {
@@ -13,19 +13,71 @@ export default {
       "blocks": [
         {
           "kind": "text",
-          "value": "Order is the highest derivative; linearity requires coefficients independent of the unknown. Separate y'=g(x)h(y) by dividing by h on nonzero intervals. Integrate and apply initial data. Check equilibrium solutions separately."
-        },
-        {
-          "kind": "math",
-          "value": "\\int_{y_0}^{y}\\frac{dv}{h(v)}=\\int_{x_0}^{x}g(s)\\,ds"
+          "value": "Prerequisites and objectives: differentiation, antiderivatives, chain rule, logarithms and intervals. Learn to classify ODEs, construct initial-value problems, separate variables without losing equilibrium solutions, and determine maximal solution intervals."
         },
         {
           "kind": "text",
-          "value": "Example: y'=2xy, y(0)=3 gives y=3 exp(x²)."
+          "value": "An ordinary differential equation constrains an unknown function of one independent variable and its derivatives. Its order is the highest derivative present. Linearity requires the unknown function and its derivatives to occur only to the first power, with coefficients depending only on the independent variable. Degree is defined when the equation is polynomial in derivatives."
+        },
+        {
+          "kind": "math",
+          "value": "a_n(x)y^{(n)}+\\cdots+a_1(x)y'+a_0(x)y=r(x)"
+        },
+        {
+          "kind": "text",
+          "value": "Separation theorem: suppose f and g are continuous and g is nonzero on an interval J containing the initial value y0. Choose antiderivatives F of f and G of 1/g on the relevant intervals. The chain rule gives the following identity along any differentiable solution staying in J."
+        },
+        {
+          "kind": "math",
+          "value": "\\frac{d}{dx}G(y(x))=G'(y(x))y'(x)=\\frac{y'(x)}{g(y(x))}=f(x)"
+        },
+        {
+          "kind": "math",
+          "value": "G(y(x))-G(y_0)=F(x)-F(x_0)"
+        },
+        {
+          "kind": "text",
+          "value": "Conversely, differentiating this implicit relation gives the original equation. Since G' is continuous and nonzero, G is strictly monotone on J and locally invertible. This establishes a local solution and uniqueness within J. At a zero of g, division is invalid: test constant solutions separately. Continuity alone does not guarantee uniqueness at such a zero."
+        },
+        {
+          "kind": "text",
+          "value": "Worked example: solve y'=xy² with y(0)=1. Near the initial point y is nonzero. Integrate y^{-2}dy=x dx, then apply the initial condition."
+        },
+        {
+          "kind": "math",
+          "value": "\\begin{aligned}-\\frac1y&=\\frac{x^2}{2}+C\\\\-1&=C\\\\y&=\\frac{2}{2-x^2}\\end{aligned}"
+        },
+        {
+          "kind": "text",
+          "value": "The maximal interval containing zero is (-√2,√2). Differentiation gives 4x/(2−x²)², equal to xy². The poles are finite-time singularities; the formula on a disconnected interval is not an extension of this initial-value solution."
+        },
+        {
+          "kind": "text",
+          "value": "Engineering application: a lumped body with uniform temperature T in a constant ambient temperature Ta obeys Newton cooling under a constant positive rate k. The excess temperature decays exponentially; k has units of inverse time. The lumped assumption is not appropriate for large internal temperature gradients."
+        },
+        {
+          "kind": "math",
+          "value": "T'=-k(T-T_a),\\qquad T(t)=T_a+(T_0-T_a)e^{-kt}"
+        },
+        {
+          "kind": "text",
+          "value": "Derivation: set z=T−Ta. If z0≠0, integrate z'/z=−k to obtain ln|z|−ln|z0|=−kt. The sign remains that of z0, giving z=z0 exp(−kt). If z0=0, the equilibrium solution is constant. As k tends to zero the temperature remains at T0."
+        },
+        {
+          "kind": "text",
+          "value": "Exam trap: dividing by y in y'=y removes the zero solution. A second trap is assuming all implicit solutions are globally single-valued. Always state the domain and verify the initial condition."
         },
         {
           "kind": "quiz",
-          "value": "{\"question\":\"Why check h(y)=0?\",\"answer\":\"Division can lose equilibrium solutions.\"}"
+          "value": "{\"question\":\"Original proof problem: show that a solution of y'=y² with y(0)=a>0 cannot exist on all of the real line.\",\"answer\":\"On the positive branch, (1/y)'=-1. Integration gives 1/y=1/a−x. Hence y=a/(1−ax), which diverges as x approaches 1/a from below. A differentiable real-valued extension through that point is impossible.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Original conceptual problem: find two distinct solutions of y'=2√|y|, y(0)=0 on x≥0.\",\"answer\":\"The constant zero solution and y=x² both satisfy the equation and initial value. The right-hand side is continuous but not locally Lipschitz at zero.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Connection: separation uses a special product structure. The next chapter develops exactness and integrating factors for equations that do not have this structure. Reading map: Kreyszig 9e §§1.1, 1.3 as identified in the uploaded course plan; original explanatory material, not a transcription."
         }
       ],
       "formulas": [
@@ -38,7 +90,7 @@ export default {
           "example": "y'=2xy, y(0)=3 gives y=3 exp(x²)."
         }
       ],
-      "shortNotes": "Order is the highest derivative; linearity requires coefficients independent of the unknown. Separate y'=g(x)h(y) by dividing by h on nonzero intervals. y'=2xy, y(0)=3 gives y=3 exp(x²)."
+      "shortNotes": "Classify order and linearity. For y'=f(x)g(y), first test zeros of g, then integrate dy/g(y)=f(x)dx on a nonzero branch. Apply initial data, verify the solution and identify its maximal interval. Continuity alone does not ensure uniqueness at equilibrium."
     },
     {
       "id": "aml2050-ode-linear",
