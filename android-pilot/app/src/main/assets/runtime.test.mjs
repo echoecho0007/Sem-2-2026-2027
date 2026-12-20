@@ -3,8 +3,9 @@ import course from '../../../../../courses/AML2050/index.mjs';
 import {schedule,statistics,teachingDay,simulate,conflicts} from './attendance-core.mjs';
 import {chapterSections as buildSections} from './notes-structure.mjs';
 import {modules,sections as sectionMetadata} from '../../../../../courses/AML2050/structure.mjs';
+import {textbookLessons,textbookExercises} from '../../../../../courses/AML2050/book-content.mjs';
 import {enrichment} from '../../../../../courses/AML2050/enrichment.mjs';
-const chapterSections=(c,i)=>buildSections(c,sectionMetadata[i],enrichment[i]);
+const chapterSections=(c,i)=>buildSections(c,sectionMetadata[i],[...enrichment[i],...textbookLessons[i]]);
 import katex from 'katex';
 assert.equal(teachingDay('2027-01-09'),2);assert.equal(teachingDay('2027-04-13'),4);assert.equal(teachingDay('2027-04-29'),5);
 for(const d of ['2027-01-14','2027-01-29','2027-02-22','2027-03-12','2027-03-23','2027-04-19','2027-04-30'])assert.equal(teachingDay(d),null,d);
@@ -36,3 +37,18 @@ assert.equal(conflicts([{id:'a',day:1,time:'09:00',end:'10:00'}],{id:'b',day:1,t
 assert(!schedule([{id:'a',day:2,time:'09:00',from:'2027-02-01'}]).some(r=>r.date==='2027-01-09'));
 assert(!schedule(slots,{},[],{'2027-01-09':null}).some(r=>r.date==='2027-01-09'));
 console.log('PASS: figure/lab section mappings, attendance policy, simulator and schedule overrides');
+
+import {readFileSync} from 'node:fs';
+const baseline=JSON.parse(readFileSync(new URL('../../../../../courses/AML2050/excellence-baseline.json',import.meta.url),'utf8'));
+const proseWords=bs=>bs.filter(b=>b.kind==='text').map(b=>b.value.replace(/\\\([\s\S]*?\\\)/g,' ').replace(/\\\[[\s\S]*?\\\]/g,' ')).join(' ').match(/[\p{L}][\p{L}\p{M}'’-]*/gu)?.length??0;
+let newMath=0,newInline=0;
+for(const [i,c] of course.chapters.entries()){
+ const additions=textbookLessons[i],qs=textbookExercises[i];
+ const ids=new Set(additions.map(x=>x.id));assert.equal(ids.size,additions.length);
+ assert.equal(new Set(qs.map(x=>x.id)).size,qs.length);
+ for(const lesson of additions){assert(sectionMetadata[i].some(([start])=>start===lesson.section),lesson.id);for(const b of lesson.blocks){if(b.kind==='math'){katex.renderToString(b.value,{throwOnError:true,strict:'ignore'});newMath++}if(b.kind==='text')for(const m of b.value.matchAll(/\\\(([\s\S]*?)\\\)/g)){katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});newInline++}}}
+ for(const q of qs)for(const txt of [q.question,q.hint,q.answer])for(const m of txt.matchAll(/\\\(([\s\S]*?)\\\)/g)){katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});newInline++}
+ const after=proseWords([...c.blocks,...enrichment[i].flatMap(x=>x.blocks),...additions.flatMap(x=>x.blocks)]);
+ console.log('BOOK AUDIT',JSON.stringify({chapter:i+1,baseline:baseline.chapters[i].words,after,ratio:after/baseline.chapters[i].words,examples:additions.filter(x=>x.type==='Worked example').length,exercises:qs.length,figures:figures[i].length,labs:additionalLabs[i].length+1}));
+}
+console.log('PASS: new textbook expressions '+newMath+' display and '+newInline+' inline; all authored chapter links resolve');

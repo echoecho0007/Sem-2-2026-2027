@@ -1,5 +1,6 @@
-export function practice(root,{course,meta,get,put,e,button,prose,render}){
+export function practice(root,{course,meta,extraQuestions=[],get,put,e,button,prose,render}){
 const bank=course.chapters.flatMap((c,i)=>c.blocks.flatMap((b,j)=>b.kind==='quiz'?[{...JSON.parse(b.value),id:c.id+'-q'+j,chapter:i,title:c.title}]:[]).map((q,k)=>{const [type,difficulty,marks,hint]=meta[i]?.[k]||['Conceptual','Intermediate',3,'Review the relevant section before attempting.'];return {...q,type,difficulty,marks,hint}}));
+for(const [i,qs] of extraQuestions.entries()){const c=course.chapters[i];if(!c)continue;for(const q of qs)bank.push({...q,id:c.id+'-book-'+q.id,chapter:i,title:c.title})}
 e('h1','Practice & mock examinations',root);if(!bank.length){e('p','No original practice material has been authored for this course.',root);return ()=>{}}
 e('small','Original practice material · suggested self-assessment marks, not official IIT Delhi grading.',root);
 let history=get('practice:history',[]),bookmarks=get('practice:bookmarks',[]),active=get('practice:exam',null);const byId=new Map(bank.map(q=>[q.id,q]));
