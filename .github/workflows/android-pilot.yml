@@ -35,7 +35,7 @@ jobs:
           mkdir -p browser-stage/courses
           cp -r android-pilot/app/src/main/assets/. browser-stage/
           cp -r shared-vendor/. browser-stage/
-          cp -r courses/AML2050 browser-stage/courses/
+          cp -r courses/. browser-stage/courses/
           node tests/runtime-browser.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()

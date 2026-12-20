@@ -18,7 +18,7 @@ jobs:
           npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 sharp
           New-Item -ItemType Directory -Force desktop/browser-stage/courses,desktop/browser-stage/katex | Out-Null
           Copy-Item -Recurse android-pilot/app/src/main/assets/* desktop/browser-stage/
-          Copy-Item -Recurse courses/AML2050 desktop/browser-stage/courses/
+          Copy-Item -Recurse courses/* desktop/browser-stage/courses/
           Copy-Item node_modules/katex/dist/katex.min.js,node_modules/katex/dist/katex.min.css,node_modules/katex/LICENSE desktop/browser-stage/katex/
           Copy-Item -Recurse node_modules/katex/dist/fonts desktop/browser-stage/katex/
           node -e "require('sharp')('shared/branding/academic-hub.svg').resize(256,256).png().toFile('desktop/icon.png')"

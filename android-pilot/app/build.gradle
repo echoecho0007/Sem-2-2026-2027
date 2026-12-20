@@ -3,5 +3,5 @@ android { namespace 'in.academichub.pilot'; compileSdk 35
  defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode 2; versionName '0.2-integration' }
  sourceSets { main { assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), '../../shared-vendor'] } }
 }
-tasks.register('copyCourse', Copy) { from('../../courses/AML2050') { exclude 'test.mjs', 'README.md' }; into(layout.buildDirectory.dir('generated/courseAssets').get().dir('courses/AML2050')) }
+tasks.register('copyCourse', Copy) { from('../../courses') { exclude 'test.mjs', 'README.md' }; into(layout.buildDirectory.dir('generated/courseAssets').get().dir('courses')) }
 tasks.named('preBuild').configure { dependsOn 'copyCourse' }
