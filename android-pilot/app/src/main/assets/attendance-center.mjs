@@ -21,8 +21,8 @@ export function attendance(root,{get,put,e,button,render,courseCode='AML2050',co
  const st=active?.stat??combined(),target=active?.d.target??null;
  root.classList.add('attendance-center');
  const panel=(title,p=root)=>{let x=e('section',undefined,p);x.className='att-panel';if(title)e('h2',title,x);return x};
- const select=(label,options,p,value)=>{let l=e('label',label,p),s=e('select',undefined,l);for(const [v,t] of options){let o=e('option',t,s);o.value=v}if(value!==undefined)s.value=String(value);return s};
- const field=(label,type,p,value)=>{let l=e('label',label,p),x=e('input',undefined,l);x.type=type;if(value!==undefined)x.value=value;return x};
+ const select=(label,options,p,value)=>{let l=e('label',label,p),s=e('select',undefined,l);s.setAttribute('aria-label',label);for(const [v,t] of options){let o=e('option',t,s);o.value=v}if(value!==undefined)s.value=String(value);return s};
+ const field=(label,type,p,value)=>{let l=e('label',label,p),x=e('input',undefined,l);x.type=type;x.setAttribute('aria-label',label);if(value!==undefined)x.value=value;return x};
  const change=(key,v)=>{put('attendance:'+key,v);render()};
  const save=(code,key,v)=>{write(code,key,v);render()};
  const action=(t,f,p)=>button(t,f,p);
