@@ -566,7 +566,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Independence is the factorization P(A∩B)=P(A)P(B), valid even when one event has zero probability. When P(B)>0 this is equivalent to P(A|B)=P(A). If A and B are independent, A and Bᶜ are independent: subtract P(A∩B) from P(A) to get P(A)(1−P(B)). Complementing both gives the remaining case.",
+          "value": "Independence is the factorization \\(P(A\\cap B)=P(A)P(B)\\), valid even when one event has zero probability. When \\(P(B)>0\\) this is equivalent to \\(P(A\\mid B)=P(A)\\). If A and B are independent, A and Bᶜ are independent: subtract \\(P(A\\cap B)\\) from P(A) to get P(A)(1−P(B)). Complementing both gives the remaining case.",
           "type": "Definition"
         },
         {
@@ -593,7 +593,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Exam strategy: draw a partition tree, multiply along branches, add disjoint branches and normalize only after identifying the conditioning event. Avoid confusing P(A|B) with P(B|A). Next: assign numerical values to outcomes via random variables.",
+          "value": "Exam strategy: draw a partition tree, multiply along branches, add disjoint branches and normalize only after identifying the conditioning event. Avoid confusing \\(P(A\\mid B)\\) with \\(P(B\\mid A)\\). Next: assign numerical values to outcomes via random variables.",
           "type": "Exam tip"
         }
       ],
@@ -681,7 +681,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Variance is the mean squared deviation about μ. Expanding (X−μ)² yields E[X²]−2μE[X]+μ²=E[X²]−μ². This also proves Var(aX+b)=a²Var(X). Variance is zero exactly when X equals its mean almost surely. Units are squared units of X.",
+          "value": "Variance is the mean squared deviation about μ. Expanding \\((X-\\mu)^2\\) yields \\(E[X^2]-2\\mu E[X]+\\mu^2\\)=E[X²]−μ². This also proves Var(aX+b)=a²Var(X). Variance is zero exactly when X equals its mean almost surely. Units are squared units of X.",
           "type": "Proof"
         },
         {
@@ -690,7 +690,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Bernoulli law: I=1 on success and zero otherwise. E[I]=p and I²=I, hence Var(I)=p(1−p). Binomial law counts successes among n independent Bernoulli trials with common p. Each pattern with k successes has probability p^k(1−p)^(n−k); multiply by the number of patterns. Its mean np follows by summing indicators, and its variance np(1−p) follows because independent indicators have zero covariance.",
+          "value": "Bernoulli law: I=1 on success and zero otherwise. \\(E[I]=p\\) and \\(I^2=I\\), hence \\(\\operatorname{Var}(I)=p(1-p)\\). Binomial law counts successes among n independent Bernoulli trials with common p. Each pattern with k successes has probability p^k(1−p)^(n−k); multiply by the number of patterns. Its mean np follows by summing indicators, and its variance \\(np(1-p)\\) follows because independent indicators have zero covariance.",
           "type": "Derivation"
         },
         {
@@ -699,7 +699,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Poisson law models nonnegative counts with rate parameter λ>0. Normalization follows from the exponential power series. Shifting the index in ∑k e^(−λ)λ^k/k! gives E[X]=λ; shifting twice gives E[X(X−1)]=λ². Thus E[X²]=λ²+λ and variance λ. It is the fixed-λ limit of Binomial(n,λ/n): for fixed k, the falling factorial divided by n^k tends to one, and (1−λ/n)^n tends to e^(−λ).",
+          "value": "Poisson law models nonnegative counts with rate parameter \\(\\lambda>0\\). Normalization follows from the exponential power series. Shifting the index in ∑k \\(e^{-\\lambda}\\)λ^k/k! gives \\(E[X]=\\lambda\\); shifting twice gives E[X(X−1)]=λ². Thus E[X²]=λ²+λ and variance λ. It is the fixed-λ limit of Binomial(n,λ/n): for fixed k, the falling factorial divided by n^k tends to one, and (1−λ/n)^n tends to \\(e^{-\\lambda}\\).",
           "type": "Derivation"
         },
         {
@@ -812,7 +812,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Fundamental theorem of calculus gives F'=f at points where f is continuous (almost everywhere for integrable densities). Density has inverse units of X and may exceed one. The area, not the height, is a probability. CDFs also describe distributions that have no density, so continuity of F alone is not a sufficient density assumption.",
+          "value": "Fundamental theorem of calculus gives \\(F'=f\\) at points where f is continuous (almost everywhere for integrable densities). Density has inverse units of X and may exceed one. The area, not the height, is a probability. CDFs also describe distributions that have no density, so continuity of F alone is not a sufficient density assumption.",
           "type": "Theorem"
         },
         {
@@ -821,12 +821,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Uniform law on [a,b], b>a: constant density 1/(b−a) by normalization. Integrating x gives (a+b)/2; integrating x² gives (a²+ab+b²)/3; subtract mean squared to obtain (b−a)²/12. Example: measurement error uniform on [−0.2,0.2] mm has mean zero and standard deviation 0.4/√12 mm.",
+          "value": "Uniform law on [a,b], b>a: constant density \\(\\frac1{b-a}\\) by normalization. Integrating x gives \\(\\frac{a+b}{2}\\); integrating x² gives (a²+ab+b²)/3; subtract mean squared to obtain \\(\\frac{(b-a)^2}{12}\\). Example: measurement error uniform on [−0.2,0.2] mm has mean zero and standard deviation 0.4/√12 mm.",
           "type": "Derivation"
         },
         {
           "kind": "text",
-          "value": "Exponential law with rate λ>0: density λe^(−λx) on x≥0. Integrate to obtain survival e^(−λx). Integration by parts yields E[X]=1/λ and E[X²]=2/λ², hence Var=1/λ². Memorylessness follows by dividing survival at s+t by survival at s. This is a constant hazard model, not appropriate for every ageing component.",
+          "value": "Exponential law with rate λ>0: density \\(\\lambda e^{-\\lambda x}\\) on x≥0. Integrate to obtain survival \\(e^{-\\lambda x}\\). Integration by parts yields E[X]=\\(\\lambda^{-1}\\) and E[X²]=2/λ², hence Var=\\(\\lambda^{-2}\\). Memorylessness follows by dividing survival at s+t by survival at s. This is a constant hazard model, not appropriate for every ageing component.",
           "type": "Derivation"
         },
         {
@@ -835,7 +835,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Normal law with mean μ and standard deviation σ>0 has bell-shaped density. Normalize by substitution z=(x−μ)/σ. To verify the standard Gaussian integral, square I=∫e^(−z²/2)dz, use Tonelli to write a plane integral, and change to polar coordinates: I²=2π∫₀∞r e^(−r²/2)dr=2π. Oddness gives E[Z]=0; integrating z²e^(−z²/2) by parts gives E[Z²]=1.",
+          "value": "Normal law with mean μ and standard deviation \\(\\sigma>0\\) has bell-shaped density. Normalize by substitution z=(x−μ)/σ. To verify the standard Gaussian integral, square I=∫e^(−z²/2)dz, use Tonelli to write a plane integral, and change to polar coordinates: I²=2π∫₀∞r e^(−r²/2)dr=2π. Oddness gives E[Z]=0; integrating z²e^(−z²/2) by parts gives E[Z²]=1.",
           "type": "Derivation"
         },
         {
@@ -844,7 +844,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Worked example. Let f(x)=c x(2−x) on [0,2], zero otherwise. Integrate x(2−x) to get 4/3, so c=3/4. For 0≤t≤2, F(t)=3t²/4−t³/4. Symmetry about 1 gives mean 1; integrate x²f(x) to get 6/5, so variance 1/5. Check F(0)=0,F(2)=1.",
+          "value": "Worked example. Let \\(f(x)=cx(2-x)\\) on [0,2], zero otherwise. Integrate x(2−x) to get 4/3, so c=3/4. For 0≤t≤2, F(t)=3t²/4−t³/4. Symmetry about 1 gives mean 1; integrate x²f(x) to get 6/5, so variance 1/5. Check F(0)=0,F(2)=1.",
           "type": "Worked example"
         },
         {
@@ -858,7 +858,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Example: X uniform on [−1,1], Y=X². For 0≤y≤1, P(Y≤y)=P(−√y≤X≤√y)=√y, so f_Y(y)=1/(2√y) for 0<y<1. The density is unbounded at zero but integrable.",
+          "value": "Example: X uniform on [−1,1], \\(Y=X^2\\). For 0≤y≤1, \\(P(Y\\le y)=P(-\\sqrt y\\le X\\le\\sqrt y)=\\sqrt y\\), so f_Y(y)=\\(\\frac1{2\\sqrt y}\\) for 0<y<1. The density is unbounded at zero but integrable.",
           "type": "Worked example"
         },
         {
@@ -948,7 +948,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Prerequisites and goals. Review partial differentiation, the multivariable chain rule, definite integrals, gradient and divergence. Distinguish a field q(x,t) from a lumped quantity Q(t). Derive a differential balance from an integral balance, close it with a constitutive relation and interpret its units. The course plan identifies conservation modelling as core; the particular mass and thermal models below are illustrative, not a claim about the instructor's precise list.",
+          "value": "Prerequisites and goals. Review partial differentiation, the multivariable chain rule, definite integrals, gradient and divergence. Distinguish a field \\(q(x,t)\\) from a lumped quantity \\(Q(t)\\). Derive a differential balance from an integral balance, close it with a constitutive relation and interpret its units. The course plan identifies conservation modelling as core; the particular mass and thermal models below are illustrative, not a claim about the instructor's precise list.",
           "type": "Learning objectives"
         },
         {
@@ -976,7 +976,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Assume q_t,J_x,s continuous so differentiation under the integral and the fundamental theorem of calculus apply. Replace J(a)−J(b) by −∫J_x. The integral of q_t+J_x−s vanishes on every subinterval. A continuous function with that property must be zero: a strictly positive value would imply a positive integral over a sufficiently small neighborhood, and a negative value gives the opposite contradiction.",
+          "value": "Assume q_t,J_x,s continuous so differentiation under the integral and the fundamental theorem of calculus apply. Replace \\(J(a)-J(b)\\) by \\(-\\int J_x\\,dx\\). The integral of \\(q_t+J_x-s\\) vanishes on every subinterval. A continuous function with that property must be zero: a strictly positive value would imply a positive integral over a sufficiently small neighborhood, and a negative value gives the opposite contradiction.",
           "type": "Proof"
         },
         {
@@ -994,7 +994,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Conservation versus constitutive law. Conservation specifies bookkeeping but does not necessarily determine J. For material carried by velocity v, J=ρv. For diffusion of concentration c, Fick's relation is J=−D∇c, with D>0. The minus sign means flux is down the concentration gradient. A constitutive relation is a modelling assumption about material behaviour, not a consequence of conservation alone.",
+          "value": "Conservation versus constitutive law. Conservation specifies bookkeeping but does not necessarily determine J. For material carried by velocity v, \\(J=\\rho v\\). For diffusion of concentration c, Fick's relation is \\(\\mathbf J=-D\\nabla c\\), with D>0. The minus sign means flux is down the concentration gradient. A constitutive relation is a modelling assumption about material behaviour, not a consequence of conservation alone.",
           "type": "Definition"
         },
         {
@@ -1003,12 +1003,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "For constant density ρ>0 the mass equation reduces to ∇·v=0. For constant D, diffusion reduces to c_t=DΔc+s. If D varies with position, expanding the divergence yields DΔc+∇D·∇c; omitting the second term is an error. Units: c mass/volume, J mass/(area·time), D length²/time, so every term of the PDE has units mass/(volume·time).",
+          "value": "For constant density ρ>0 the mass equation reduces to \\(\\nabla\\cdot\\mathbf v=0\\). For constant D, diffusion reduces to \\(c_t=D\\Delta c+s\\). If D varies with position, expanding the divergence yields \\(D\\Delta c+\\nabla D\\cdot\\nabla c\\); omitting the second term is an error. Units: c mass/volume, J mass/(area·time), D length²/time, so every term of the PDE has units mass/(volume·time).",
           "type": "Important observation"
         },
         {
           "kind": "text",
-          "value": "Worked example: a well-mixed tank of constant volume V receives concentration c_in at flow rate Q and loses mixture at the same rate. Total solute M=Vc, so Vc'=Q c_in−Qc. Solve by the integrating factor from Chapter 2 to get the response below, for constant c_in and Q>0.",
+          "value": "Worked example: a well-mixed tank of constant volume V receives concentration c_in at flow rate Q and loses mixture at the same rate. Total solute \\(M=Vc\\), so \\(Vc'=Qc_{\\rm in}-Qc\\). Solve by the integrating factor from Chapter 2 to get the response below, for constant c_in and Q>0.",
           "type": "Worked example"
         },
         {
@@ -1017,12 +1017,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "The time scale V/Q has units of time. At t=0 the solution equals c0; as t grows it approaches the inflow concentration. If V=50 L,Q=5 L/min,c0=0,c_in=2 g/L, then c(10)=2(1−e⁻¹) g/L. The well-mixed assumption excludes spatial variation; if it fails, a PDE is more appropriate.",
+          "value": "The time scale \\(V/Q\\) has units of time. At t=0 the solution equals c0; as t grows it approaches the inflow concentration. If V=50 L,Q=5 L/min,c0=0,c_in=2 g/L, then c(10)=2(1−e⁻¹) g/L. The well-mixed assumption excludes spatial variation; if it fails, a PDE is more appropriate.",
           "type": "Physical interpretation"
         },
         {
           "kind": "text",
-          "value": "Worked example: insulated rod with cross-sectional area A, mass density ρ, specific heat c_p and conductivity k, all positive constants. Heat stored per length is ρc_p A T, and axial heat rate is −kA T_x. With no internal generation, applying the one-dimensional law gives ρc_p A T_t−kA T_xx=0. Cancel A. Thermal diffusivity α=k/(ρc_p) has units m²/s.",
+          "value": "Worked example: insulated rod with cross-sectional area A, mass density ρ, specific heat c_p and conductivity k, all positive constants. Heat stored per length is \\(\\rho c_pAT\\), and axial heat rate is \\(-kAT_x\\). With no internal generation, applying the one-dimensional law gives \\(\\rho c_pAT_t-kAT_{xx}=0\\). Cancel A. Thermal diffusivity \\(\\alpha=k/(\\rho c_p)\\) has units m²/s.",
           "type": "Worked example"
         },
         {
@@ -1031,7 +1031,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Global conservation check. If s=0 and J·n=0 on the entire boundary, the total stored amount is constant. This does not imply that q is constant at each point: diffusion redistributes it. For insulating endpoints T_x=0, the mean temperature is conserved.",
+          "value": "Global conservation check. If s=0 and \\(\\mathbf J\\cdot\\mathbf n=0\\) on the entire boundary, the total stored amount is constant. This does not imply that q is constant at each point: diffusion redistributes it. For insulating endpoints \\(T_x=0\\), the mean temperature is conserved.",
           "type": "Important observation"
         },
         {
@@ -1103,7 +1103,7 @@ export default {
       "blocks": [
         {
           "kind": "text",
-          "value": "For A u_xx+2B u_xy+C u_yy classify by B²−AC: positive hyperbolic, zero parabolic, negative elliptic for nonzero principal part. Flux J=−D grad u gives diffusion for constant D. A taut string with small slopes has transverse force proportional to curvature, giving the wave equation.",
+          "value": "For A u_xx+2B u_xy+C u_yy classify by \\(B^2-AC\\): positive hyperbolic, zero parabolic, negative elliptic for nonzero principal part. Flux J=−D grad u gives diffusion for constant D. A taut string with small slopes has transverse force proportional to curvature, giving the wave equation.",
           "type": "Concept"
         },
         {
@@ -1130,7 +1130,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Classification at a point uses the symmetric principal matrix [[A,B],[B,C]]. Under an invertible coordinate Jacobian its quadratic form transforms by congruence, preserving the numbers of positive, negative and zero eigenvalues. Its determinant is AC−B². If B²−AC<0, the two eigenvalues have the same nonzero sign (elliptic); if >0 they have opposite signs (hyperbolic); if =0 and the principal matrix has rank one, parabolic. This convention uses 2B on the mixed derivative; for coefficient B without 2 use B²−4AC.",
+          "value": "Classification at a point uses the symmetric principal matrix [[A,B],[B,C]]. Under an invertible coordinate Jacobian its quadratic form transforms by congruence, preserving the numbers of positive, negative and zero eigenvalues. Its determinant is \\(AC-B^2\\). If \\(B^2-AC\\)<0, the two eigenvalues have the same nonzero sign (elliptic); if >0 they have opposite signs (hyperbolic); if =0 and the principal matrix has rank one, parabolic. This convention uses 2B on the mixed derivative; for coefficient B without 2 use \\(B^2-4AC\\).",
           "type": "Proof"
         },
         {
@@ -1139,12 +1139,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Examples: u_xx+u_yy=0 is elliptic. u_tt−c²u_xx=0 with c>0 is hyperbolic. u_t−αu_xx=0 with α>0 is parabolic because its principal matrix in (x,t) has rank one. The first-order time derivative matters for evolution, but not for second-order classification.",
+          "value": "Examples: \\(u_{xx}+u_{yy}=0\\) is elliptic. \\(u_{tt}-c^2u_{xx}=0\\) with c>0 is hyperbolic. \\(u_t-\\alpha u_{xx}=0\\) with α>0 is parabolic because its principal matrix in (x,t) has rank one. The first-order time derivative matters for evolution, but not for second-order classification.",
           "type": "Worked example"
         },
         {
           "kind": "text",
-          "value": "Wave model derivation. Let u(x,t) be small transverse displacement of a taut string, linear density μ>0, tension T>0, nearly constant, and small slope. For an interval [a,b], vertical force is approximately T u_x(b)−T u_x(a). Its momentum rate is ∫ μ u_tt dx. Localize the balance as in Chapter 8. This linear approximation neglects changes in tension and higher-order slopes.",
+          "value": "Wave model derivation. Let u(x,t) be small transverse displacement of a taut string, linear density μ>0, tension T>0, nearly constant, and small slope. For an interval [a,b], vertical force is approximately \\(Tu_x(b)-Tu_x(a)\\). Its momentum rate is \\(\\int_a^b\\mu u_{tt}\\,dx\\). Localize the balance as in Chapter 8. This linear approximation neglects changes in tension and higher-order slopes.",
           "type": "Derivation"
         },
         {
@@ -1153,7 +1153,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "The speed c has units length/time. A traveling profile F(x−ct) satisfies u_tt=c²F'' and u_xx=F'', so it solves the wave equation for any twice differentiable F. A second profile G(x+ct) travels in the opposite direction. For a general C² solution on the full plane, set ξ=x−ct,η=x+ct. Chain rule gives u_tt−c²u_xx=−4c²u_ξη. Thus u_ξη=0 implies u=F(ξ)+G(η).",
+          "value": "The speed c has units length/time. A traveling profile \\(F(x-ct)\\) satisfies \\(u_{tt}=c^2F''\\) and \\(u_{xx}=F''\\), so it solves the wave equation for any twice differentiable F. A second profile \\(G(x+ct)\\) travels in the opposite direction. For a general C² solution on the full plane, set \\(\\xi=x-ct,\\ \\eta=x+ct\\). Chain rule gives \\(u_{tt}-c^2u_{xx}=-4c^2u_{\\xi\\eta}\\). Thus \\(u_{\\xi\\eta}=0\\) implies \\(u=F(\\xi)+G(\\eta)\\).",
           "type": "Proof"
         },
         {
@@ -1162,7 +1162,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "On the whole line with displacement f and velocity g at t=0, F+G=f and −cF'+cG'=g. Differentiate the first and solve for F',G', then integrate. Constants cancel, giving d'Alembert's formula.",
+          "value": "On the whole line with displacement f and velocity g at t=0, \\(F+G=f\\) and \\(-cF'+cG'=g\\). Differentiate the first and solve for F',G', then integrate. Constants cancel, giving d'Alembert's formula.",
           "type": "Derivation"
         },
         {
@@ -1171,12 +1171,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Worked example. If f(x)=e^(−x²),g=0, the initial bump splits into two half-amplitude bumps moving at ±c. The displacement at (x,t) depends only on the initial interval [x−ct,x+ct], exhibiting finite propagation speed.",
+          "value": "Worked example. If \\(f(x)=e^{-x^2},\\ g=0\\), the initial bump splits into two half-amplitude bumps moving at ±c. The displacement at (x,t) depends only on the initial interval [x−ct,x+ct], exhibiting finite propagation speed.",
           "type": "Worked example"
         },
         {
           "kind": "text",
-          "value": "Heat model. Chapter 8 derived u_t=αu_xx from a diffusive flux. A Fourier mode cos(kx) evolves as e^(−αk²t)cos(kx): substitute the product, obtaining temporal rate −αk². Large spatial frequencies decay faster. Unlike the wave model, diffusion is first order in time and dissipates spatial variation.",
+          "value": "Heat model. Chapter 8 derived \\(u_t=\\alpha u_{xx}\\) from a diffusive flux. A Fourier mode cos(kx) evolves as \\(e^{-\\alpha k^2t}\\cos(kx)\\): substitute the product, obtaining temporal rate \\(-\\alpha k^2\\). Large spatial frequencies decay faster. Unlike the wave model, diffusion is first order in time and dissipates spatial variation.",
           "type": "Physical interpretation"
         },
         {
@@ -1185,7 +1185,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Energy proof for heat. For smooth u on [0,L] with either zero endpoint values or zero endpoint derivatives, differentiate E=∫u²/2, substitute u_t=αu_xx, integrate by parts. Boundary term α[u u_x] vanishes, leaving a nonpositive derivative.",
+          "value": "Energy proof for heat. For smooth u on [0,L] with either zero endpoint values or zero endpoint derivatives, differentiate \\(E=\\frac12\\int_0^L u^2\\,dx\\), substitute \\(u_t=\\alpha u_{xx}\\), integrate by parts. Boundary term \\(\\alpha[uu_x]_0^L\\) vanishes, leaving a nonpositive derivative.",
           "type": "Proof"
         },
         {
@@ -1194,7 +1194,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Wave energy proof. Multiply u_tt=c²u_xx by u_t and integrate. Integrating the spatial derivative by parts gives the boundary flux c²[u_t u_x] and cancels the derivative of the strain energy. For fixed zero endpoints u_t=0 there; for free endpoints u_x=0. In either case the total normalized energy stays constant.",
+          "value": "Wave energy proof. Multiply u_tt=c²u_xx by u_t and integrate. Integrating the spatial derivative by parts gives the boundary flux \\(c^2[u_tu_x]_0^L\\) and cancels the derivative of the strain energy. For fixed zero endpoints u_t=0 there; for free endpoints u_x=0. In either case the total normalized energy stays constant.",
           "type": "Proof"
         },
         {
@@ -1293,7 +1293,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Dirichlet prescribes u; Neumann prescribes outward normal derivative ∂u/∂n (a specified physical flux may differ by a material factor and sign); Robin prescribes a linear combination au+b∂u/∂n. At the left endpoint of [0,L] the outward normal derivative is −u_x, at the right it is +u_x. Robin is supplementary unless assigned.",
+          "value": "Dirichlet prescribes u; Neumann prescribes outward normal derivative \\(\\partial u/\\partial n\\) (a specified physical flux may differ by a material factor and sign); Robin prescribes a linear combination \\(au+b\\partial_nu\\). At the left endpoint of [0,L] the outward normal derivative is \\(-u_x\\), at the right it is \\(+u_x\\). Robin is supplementary unless assigned.",
           "type": "Definition"
         },
         {
@@ -1302,12 +1302,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Heat evolution requires one initial temperature field and suitable spatial data; wave evolution requires initial displacement and velocity. A classical solution also needs compatibility where initial and boundary surfaces meet, e.g. f(0)=g_left(0) for prescribed boundary temperature. Well-posedness means existence, uniqueness and continuous dependence on data; specifying many conditions does not automatically ensure any of these.",
+          "value": "Heat evolution requires one initial temperature field and suitable spatial data; wave evolution requires initial displacement and velocity. A classical solution also needs compatibility where initial and boundary surfaces meet, e.g. \\(f(0)=g_{\\rm left}(0)\\) for prescribed boundary temperature. Well-posedness means existence, uniqueness and continuous dependence on data; specifying many conditions does not automatically ensure any of these.",
           "type": "Important observation"
         },
         {
           "kind": "text",
-          "value": "A steady source-free heat field with constant conductivity obeys Laplace's equation. A function u with continuous second derivatives is harmonic if Δu=0. With a source the equation becomes Poisson's equation with a sign determined by the model.",
+          "value": "A steady source-free heat field with constant conductivity obeys Laplace's equation. A function u with continuous second derivatives is harmonic if \\(\\Delta u=0\\). With a source the equation becomes Poisson's equation with a sign determined by the model.",
           "type": "Definition"
         },
         {
@@ -1316,12 +1316,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Example. u=x²−y² is harmonic: second derivatives 2 and −2 sum to zero. u=x²+y² is not, since its Laplacian is 4. A harmonic field need not be linear, but a harmonic function of one spatial variable must be affine.",
+          "value": "Example. \\(u=x^2-y^2\\) is harmonic: second derivatives 2 and −2 sum to zero. \\(u=x^2+y^2\\) is not, since its Laplacian is 4. A harmonic field need not be linear, but a harmonic function of one spatial variable must be affine.",
           "type": "Worked example"
         },
         {
           "kind": "text",
-          "value": "One-dimensional steady rod. Solve u''=0 on [0,L],u(0)=A,u(L)=B. Integrate twice: u=Cx+D, then D=A,C=(B−A)/L. The profile is linear and its flux is constant; this is the long-time equilibrium for a source-free rod held at those endpoint temperatures.",
+          "value": "One-dimensional steady rod. Solve \\(u''=0\\) on [0,L],\\(u(0)=A,\\ u(L)=B\\). Integrate twice: \\(u=Cx+D\\), then D=A,\\(C=(B-A)/L\\). The profile is linear and its flux is constant; this is the long-time equilibrium for a source-free rod held at those endpoint temperatures.",
           "type": "Worked example"
         },
         {
@@ -1330,7 +1330,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Green's first identity. Apply the divergence theorem to v∇w and use ∇·(v∇w)=∇v·∇w+vΔw. For sufficiently smooth functions on a bounded domain Ω with smooth enough boundary this yields:",
+          "value": "Green's first identity. Apply the divergence theorem to \\(v\\nabla w\\) and use \\(\\nabla\\cdot(v\\nabla w)=\\nabla v\\cdot\\nabla w+v\\Delta w\\). For sufficiently smooth functions on a bounded domain Ω with smooth enough boundary this yields:",
           "type": "Theorem"
         },
         {
@@ -1339,12 +1339,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Uniqueness theorem for the Dirichlet problem. Suppose u1,u2 solve the same Poisson equation and boundary values on a connected bounded domain. Their difference w is harmonic and zero on the boundary. Set v=w in Green's identity. The left side reduces to ∫|∇w|² and the right side vanishes. Thus ∇w=0 everywhere by continuity, so w is constant on the connected domain, and its zero boundary value gives w=0.",
+          "value": "Uniqueness theorem for the Dirichlet problem. Suppose u1,u2 solve the same Poisson equation and boundary values on a connected bounded domain. Their difference w is harmonic and zero on the boundary. Set v=w in Green's identity. The left side reduces to \\(\\int_\\Omega|\\nabla w|^2\\,dV\\) and the right side vanishes. Thus \\(\\nabla w=0\\) everywhere by continuity, so w is constant on the connected domain, and its zero boundary value gives w=0.",
           "type": "Proof"
         },
         {
           "kind": "text",
-          "value": "Neumann problem. The same identity for a difference with ∂_n w=0 gives w constant, but the constant is not fixed by the derivative data. Existence for Δu=f,∂_n u=h requires ∫Ω f=∫∂Ω h by the divergence theorem. This is a necessary compatibility condition; with suitable standard regularity it is also sufficient. Fix the mean to remove the additive ambiguity.",
+          "value": "Neumann problem. The same identity for a difference with ∂_n w=0 gives w constant, but the constant is not fixed by the derivative data. Existence for \\(\\Delta u=f,\\ \\partial_nu=h\\) requires ∫Ω f=∫∂Ω h by the divergence theorem. This is a necessary compatibility condition; with suitable standard regularity it is also sufficient. Fix the mean to remove the additive ambiguity.",
           "type": "Proof"
         },
         {
@@ -1353,12 +1353,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Weak maximum principle for harmonic functions. On a bounded domain with u continuous on closure and C² inside, consider v=u+ε|x|², ε>0. Its Laplacian is 2dε>0. At an interior maximum its Hessian would be negative semidefinite, implying Laplacian ≤0, contradiction. Hence v attains its maximum on the boundary. Let ε→0 to conclude max u is bounded by max boundary u. Apply the argument to −u for the minimum. This also proves Dirichlet uniqueness.",
+          "value": "Weak maximum principle for harmonic functions. On a bounded domain with u continuous on closure and C² inside, consider \\(v=u+\\varepsilon|x|^2\\), ε>0. Its Laplacian is \\(2d\\varepsilon>0\\). At an interior maximum its Hessian would be negative semidefinite, implying Laplacian ≤0, contradiction. Hence v attains its maximum on the boundary. Let ε→0 to conclude max u is bounded by max boundary u. Apply the argument to −u for the minimum. This also proves Dirichlet uniqueness.",
           "type": "Proof"
         },
         {
           "kind": "text",
-          "value": "Worked example in a disk: boundary data u(R,θ)=R² cos(2θ). The polynomial x²−y²=r² cos(2θ) is harmonic and matches those values. The uniqueness theorem establishes that it is the solution without needing a general polar-coordinate expansion.",
+          "value": "Worked example in a disk: boundary data \\(u(R,\\theta)=R^2\\cos2\\theta\\). The polynomial \\(x^2-y^2=r^2\\cos2\\theta\\) is harmonic and matches those values. The uniqueness theorem establishes that it is the solution without needing a general polar-coordinate expansion.",
           "type": "Worked example"
         },
         {
@@ -1422,7 +1422,7 @@ export default {
       "blocks": [
         {
           "kind": "text",
-          "value": "Set u=XT in heat equation. Divide to obtain T'/(DT)=X''/X=−λ. Zero endpoint values yield eigenvalues (nπ/L)² and sine modes. Time factors decay exponentially. Superpose modes and project initial data onto the sine basis. Insulated endpoints use cosine modes including the constant mode.",
+          "value": "Set \\(u=XT\\) in heat equation. Divide to obtain T'/(DT)=X''/X=−λ. Zero endpoint values yield eigenvalues (nπ/L)² and sine modes. Time factors decay exponentially. Superpose modes and project initial data onto the sine basis. Insulated endpoints use cosine modes including the constant mode.",
           "type": "Concept"
         },
         {
@@ -1449,7 +1449,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Dirichlet heat problem on 0<x<L: u_t=αu_xx, u(0,t)=u(L,t)=0, u(x,0)=f(x), α>0. Try u=X(x)T(t). Substitute XT'=αX''T. On nonzero parts divide by αXT. The left side depends only on t and the right only on x, so both equal a constant, written −λ. The resulting ODEs extend through zeros by continuity.",
+          "value": "Dirichlet heat problem on 0<x<L: \\(u_t=\\alpha u_{xx}\\), \\(u(0,t)=u(L,t)=0\\), \\(u(x,0)=f(x)\\), α>0. Try u=X(x)T(t). Substitute \\(XT'=\\alpha X''T\\). On nonzero parts divide by αXT. The left side depends only on t and the right only on x, so both equal a constant, written −λ. The resulting ODEs extend through zeros by continuity.",
           "type": "Derivation"
         },
         {
@@ -1458,7 +1458,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Eigenvalue proof. For a nontrivial X with zero endpoints, multiply −X''=λX by X and integrate by parts. The boundary term vanishes, so λ∫X²=∫(X')²>0; zero derivative everywhere would make X constant and then zero. Hence λ>0. Solving X=A cos(√λ x)+B sin(√λ x), the first endpoint forces A=0, and the second requires √λL=nπ for positive integers n.",
+          "value": "Eigenvalue proof. For a nontrivial X with zero endpoints, multiply \\(-X''=\\lambda X\\) by X and integrate by parts. The boundary term vanishes, so \\(\\lambda\\int_0^L X^2\\,dx=\\int_0^L(X')^2\\,dx>0\\); zero derivative everywhere would make X constant and then zero. Hence λ>0. Solving \\(X=A\\cos(\\sqrt\\lambda x)+B\\sin(\\sqrt\\lambda x)\\), the first endpoint forces A=0, and the second requires \\(\\sqrt\\lambda L=n\\pi\\) for positive integers n.",
           "type": "Proof"
         },
         {
@@ -1467,7 +1467,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Orthogonality proof. For distinct eigenvalues multiply the equation for X_n by X_m and the equation for X_m by X_n, subtract, and integrate. The left boundary expression [X_m X_n'−X_n X_m'] vanishes under homogeneous Dirichlet conditions. Thus (λ_n−λ_m)∫X_nX_m=0. For the same n, integration of sin² gives L/2.",
+          "value": "Orthogonality proof. For distinct eigenvalues multiply the equation for X_n by X_m and the equation for X_m by X_n, subtract, and integrate. The left boundary expression \\([X_mX_n'-X_nX_m']_0^L\\) vanishes under homogeneous Dirichlet conditions. Thus \\((\\lambda_n-\\lambda_m)\\int_0^L X_nX_m\\,dx=0\\). For the same n, integration of sin² gives L/2.",
           "type": "Proof"
         },
         {
@@ -1485,17 +1485,17 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Worked example. Let f(x)=3sin(πx/L)−2sin(3πx/L). Orthogonality makes b1=3,b3=−2 and every other coefficient zero. The solution is 3e^(−απ²t/L²)sin(πx/L)−2e^(−9απ²t/L²)sin(3πx/L). The third mode decays nine times faster.",
+          "value": "Worked example. Let \\(f(x)=3\\sin(\\pi x/L)-2\\sin(3\\pi x/L)\\). Orthogonality makes \\(b_1=3,\\ b_3=-2\\) and every other coefficient zero. The solution is 3e^(−απ²t/L²)sin(πx/L)−2e^(−9απ²t/L²)sin(3πx/L). The third mode decays nine times faster.",
           "type": "Worked example"
         },
         {
           "kind": "text",
-          "value": "Harder example. Let f(x)=x(L−x). Set k=nπ/L. Integrate ∫x(L−x)sin(kx) twice by parts: the first boundary term vanishes; the second boundary term contains sin(kL)=sin0=0. The remaining integral is (2/k²)∫sin(kx)dx=2(1−(−1)^n)/k³. Therefore b_n=4L²(1−(−1)^n)/(n³π³). Only odd modes survive, consistent with symmetry about L/2.",
+          "value": "Harder example. Let \\(f(x)=x(L-x)\\). Set \\(k=n\\pi/L\\). Integrate ∫x(L−x)sin(kx) twice by parts: the first boundary term vanishes; the second boundary term contains sin(kL)=sin0=0. The remaining integral is (2/k²)∫sin(kx)dx=2(1−(−1)^n)/k³. Therefore \\(b_n=\\frac{4L^2(1-(-1)^n)}{n^3\\pi^3}\\). Only odd modes survive, consistent with symmetry about L/2.",
           "type": "Worked example"
         },
         {
           "kind": "text",
-          "value": "Neumann case. For X'(0)=X'(L)=0, the same energy argument gives λ≥0. At λ=0, X is constant and T is constant. Positive eigenvalues are (nπ/L)² with cosine eigenfunctions. The constant coefficient is the mean f_bar=∫f/L, not twice the mean. Every nonconstant mode decays, leaving f_bar, consistent with conservation.",
+          "value": "Neumann case. For \\(X'(0)=X'(L)=0\\), the same energy argument gives \\(\\lambda\\ge0\\). At \\(\\lambda=0\\), X is constant and T is constant. Positive eigenvalues are (nπ/L)² with cosine eigenfunctions. The constant coefficient is the mean f_bar=∫f/L, not twice the mean. Every nonconstant mode decays, leaving f_bar, consistent with conservation.",
           "type": "Derivation"
         },
         {
@@ -1504,7 +1504,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Wave equation with fixed endpoints. Spatial eigenfunctions are identical but time satisfies T''+c²λT=0. Given displacement f and velocity g, project both onto the sine basis; the coefficient of sin(ω_n t) equals the velocity coefficient divided by ω_n, not simply the velocity coefficient.",
+          "value": "Wave equation with fixed endpoints. Spatial eigenfunctions are identical but time satisfies \\(T''+c^2\\lambda T=0\\). Given displacement f and velocity g, project both onto the sine basis; the coefficient of sin(ω_n t) equals the velocity coefficient divided by ω_n, not simply the velocity coefficient.",
           "type": "Derivation"
         },
         {
@@ -1518,7 +1518,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Nonhomogeneous boundary trick. For constant endpoint temperatures A,B subtract the steady profile U=A+(B−A)x/L. Then v=u−U obeys homogeneous boundaries and the heat equation with initial f−U. For time-dependent lifting a source term generally appears; do not simply discard it. Robin eigenvalues are an optional extension and generally solve a transcendental equation rather than nπ/L.",
+          "value": "Nonhomogeneous boundary trick. For constant endpoint temperatures A,B subtract the steady profile \\(U=A+(B-A)x/L\\). Then v=u−U obeys homogeneous boundaries and the heat equation with initial f−U. For time-dependent lifting a source term generally appears; do not simply discard it. Robin eigenvalues are an optional extension and generally solve a transcendental equation rather than nπ/L.",
           "type": "Important observation"
         },
         {
@@ -1613,7 +1613,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Inner product and orthogonality. For real functions on [-L,L] define the inner product as the integral of their product. The squared norm is the inner product with itself. Orthogonal functions have zero inner product, which means their projections do not interfere. Use product-to-sum identities to show that sines and cosines of distinct integer frequencies are orthogonal.",
+          "value": "Inner product and orthogonality. For real functions on \\([-L,L]\\) define the inner product as the integral of their product. The squared norm is the inner product with itself. Orthogonal functions have zero inner product, which means their projections do not interfere. Use product-to-sum identities to show that sines and cosines of distinct integer frequencies are orthogonal.",
           "type": "Definition"
         },
         {
@@ -1626,7 +1626,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Proof: the product is half the sum of cosines at frequencies n−m and n+m. Every nonzero integer frequency integrates to zero over a full period; when n=m, the zero-frequency term contributes L. Sine products follow from the difference identity, while sine-cosine products integrate to zero by odd parity. The constant function has squared norm 2L, not L.",
+          "value": "Proof: the product is half the sum of cosines at frequencies n−m and n+m. Every nonzero integer frequency integrates to zero over a full period; when n=m, the zero-frequency term contributes L. Sine products follow from the difference identity, while sine-cosine products integrate to zero by odd parity. The constant function has squared norm \\(2L\\), not L.",
           "type": "Proof"
         },
         {
@@ -1639,12 +1639,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Coefficient derivation. If a finite trigonometric polynomial equals f, take its inner product with the nth cosine and use orthogonality: every term vanishes except the coefficient a_n times L. The sine coefficient follows similarly. Taking the inner product with 1 gives a0/2 times 2L. For arbitrary square-integrable f these same formulas define orthogonal projections onto finite-dimensional subspaces.",
+          "value": "Coefficient derivation. If a finite trigonometric polynomial equals f, take its inner product with the nth cosine and use orthogonality: every term vanishes except the coefficient \\(a_n\\) times L. The sine coefficient follows similarly. Taking the inner product with 1 gives \\(a_0/2\\) times \\(2L\\). For arbitrary square-integrable f these same formulas define orthogonal projections onto finite-dimensional subspaces.",
           "type": "Derivation"
         },
         {
           "kind": "text",
-          "value": "Least-squares theorem. Let S_N be the truncation using these coefficients. For any trigonometric polynomial P of degree at most N, f−S_N is orthogonal to S_N−P. Expand the norm of their sum. The cross term vanishes, giving a Pythagorean identity and proving that S_N uniquely minimizes the squared approximation error among those polynomials, up to equality almost everywhere.",
+          "value": "Least-squares theorem. Let S_N be the truncation using these coefficients. For any trigonometric polynomial P of degree at most N, \\(f-S_N\\) is orthogonal to \\(S_N-P\\). Expand the norm of their sum. The cross term vanishes, giving a Pythagorean identity and proving that S_N uniquely minimizes the squared approximation error among those polynomials, up to equality almost everywhere.",
           "type": "Theorem"
         },
         {
@@ -1653,7 +1653,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Completeness theorem (standard Fourier result): the trigonometric system is complete in L²[-L,L], so S_N converges to f in squared norm. Orthogonality alone does not prove completeness. Taking P=0 in the projection identity and passing to the limit gives Parseval's identity. Before the limit the corresponding inequality is Bessel's inequality.",
+          "value": "Completeness theorem (standard Fourier result): the trigonometric system is complete in \\(L^2[-L,L]\\), so S_N converges to f in squared norm. Orthogonality alone does not prove completeness. Taking P=0 in the projection identity and passing to the limit gives Parseval's identity. Before the limit the corresponding inequality is Bessel's inequality.",
           "type": "Theorem"
         },
         {
@@ -1672,7 +1672,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Worked example: sawtooth f(x)=x on (-L,L), extended periodically. Oddness eliminates all a_n. Integrate x sin(nπx/L) by parts: its antiderivative is −x cos(kx)/k+sin(kx)/k² with k=nπ/L. Evaluate at 0,L and multiply by 2/L.",
+          "value": "Worked example: sawtooth f(x)=x on (-L,L), extended periodically. Oddness eliminates all \\(a_n\\). Integrate x sin(nπx/L) by parts: its antiderivative is −x cos(kx)/k+sin(kx)/k² with k=nπ/L. Evaluate at 0,L and multiply by 2/L.",
           "type": "Worked example"
         },
         {
@@ -1681,12 +1681,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "At x=L the left limit L and right limit −L average to zero, matching every sine term. Parseval yields (1/L)∫x²dx=2L²/3 on the left and 4L²/π² times ∑1/n² on the right, proving the reciprocal-square sum π²/6 given the completeness theorem.",
+          "value": "At x=L the left limit L and right limit −L average to zero, matching every sine term. Parseval yields (1/L)∫x²dx=\\(2L\\)²/3 on the left and 4L²/π² times \\(\\sum_{n=1}^\\infty1/n^2\\) on the right, proving the reciprocal-square sum \\(\\pi^2/6\\) given the completeness theorem.",
           "type": "Worked example"
         },
         {
           "kind": "text",
-          "value": "Worked example: f(x)=|x| on [-L,L]. Evenness gives b_n=0. The constant term is L/2. Twice integrating x cos(kx) or using its antiderivative x sin(kx)/k+cos(kx)/k² gives a_n=2L((−1)^n−1)/(n²π²). Therefore only odd cosine modes occur.",
+          "value": "Worked example: \\(f(x)=|x|\\) on \\([-L,L]\\). Evenness gives \\(b_n\\)=0. The constant term is L/2. Twice integrating x cos(kx) or using its antiderivative \\(\\frac{x\\sin(kx)}k+\\frac{\\cos(kx)}{k^2}\\) gives \\(a_n=\\frac{2L((-1)^n-1)}{n^2\\pi^2}\\). Therefore only odd cosine modes occur.",
           "type": "Worked example"
         },
         {
@@ -1708,12 +1708,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Example: f=1 on (0,L). Odd extension gives b_n=2(1−(−1)^n)/(nπ). Even extension gives only the mean 1. This difference is important for heat flow: a rod with fixed zero endpoint temperatures loses heat, whereas an insulated rod with constant initial temperature remains constant.",
+          "value": "Example: f=1 on (0,L). Odd extension gives \\(b_n\\)=2(1−(−1)^n)/(nπ). Even extension gives only the mean 1. This difference is important for heat flow: a rod with fixed zero endpoint temperatures loses heat, whereas an insulated rod with constant initial temperature remains constant.",
           "type": "Worked example"
         },
         {
           "kind": "text",
-          "value": "Complex notation. Euler's formula rewrites the real basis as exponentials. The inner product for complex functions uses the conjugate of its second argument. Integration gives orthogonality of e^(inπx/L) with squared norm 2L. For real f, c_{−n} is the complex conjugate of c_n, ensuring a real reconstruction.",
+          "value": "Complex notation. Euler's formula rewrites the real basis as exponentials. The inner product for complex functions uses the conjugate of its second argument. Integration gives orthogonality of \\(e^{in\\pi x/L}\\) with squared norm \\(2L\\). For real f, \\(c_{-n}\\) is the complex conjugate of c_n, ensuring a real reconstruction.",
           "type": "Definition"
         },
         {
@@ -1722,7 +1722,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Engineering interpretation. The fundamental angular frequency is π/L for a variable measured over a period 2L; nth harmonics are integer multiples. For a temporal signal, frequency is measured in inverse time. For a spatial profile, wavenumber is measured in inverse length. Smooth functions usually have faster coefficient decay than functions with jumps; integration by parts makes this connection precise when boundary terms cancel.",
+          "value": "Engineering interpretation. The fundamental angular frequency is π/L for a variable measured over a period \\(2L\\); nth harmonics are integer multiples. For a temporal signal, frequency is measured in inverse time. For a spatial profile, wavenumber is measured in inverse length. Smooth functions usually have faster coefficient decay than functions with jumps; integration by parts makes this connection precise when boundary terms cancel.",
           "type": "Engineering application"
         },
         {
@@ -1825,17 +1825,17 @@ export default {
         },
         {
           "kind": "text",
-          "value": "The first integral exists absolutely for f in L¹. The inverse formula holds, for example, when f and its transform are integrable, at continuity points of f (taking a suitable representative); it also has extensions in L² and distributions. Do not assume every oscillatory integral exists absolutely. The transform has units of f times length when x is a length and k has inverse-length units.",
+          "value": "The first integral exists absolutely for \\(f\\in L^1\\). The inverse formula holds, for example, when f and its transform are integrable, at continuity points of f (taking a suitable representative); it also has extensions in L² and distributions. Do not assume every oscillatory integral exists absolutely. The transform has units of f times length when x is a length and k has inverse-length units.",
           "type": "Theorem"
         },
         {
           "kind": "text",
-          "value": "Connection to Fourier series. On [-L,L] use complex coefficients c_n=(1/2L)∫f(x)e^(−ik_nx)dx with k_n=nπ/L. Frequency spacing Δk=π/L. Then c_n=(Δk/2π) times the truncated transform at k_n. Formally the series reconstruction becomes a Riemann sum for the inverse integral as L grows. This motivates the transform but a rigorous limit requires regularity and convergence control.",
+          "value": "Connection to Fourier series. On [-L,L] use complex coefficients \\(c_n=\\frac1{2L}\\int_{-L}^L f(x)e^{-ik_nx}\\,dx\\) with \\(k_n=n\\pi/L\\). Frequency spacing \\(\\Delta k=\\pi/L\\). Then c_n=(\\(\\Delta k/(2\\pi)\\)) times the truncated transform at k_n. Formally the series reconstruction becomes a Riemann sum for the inverse integral as L grows. This motivates the transform but a rigorous limit requires regularity and convergence control.",
           "type": "Derivation"
         },
         {
           "kind": "text",
-          "value": "Linearity follows directly from linearity of integration. Translation: substitute y=x−a in the transform of f(x−a), separating e^(−ika). Modulation: multiplication by e^(ik0x) combines exponents and translates the spectrum. Scaling: substitute y=ax; when a<0 the limits reverse, producing the absolute value.",
+          "value": "Linearity follows directly from linearity of integration. Translation: substitute y=x−a in the transform of f(x−a), separating \\(e^{-ika}\\). Modulation: multiplication by e^(ik0x) combines exponents and translates the spectrum. Scaling: substitute y=ax; when a<0 the limits reverse, producing the absolute value.",
           "type": "Derivation"
         },
         {
@@ -1844,7 +1844,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Derivative theorem. If f is continuously differentiable, f and f' integrable and boundary values tend to zero, integrate by parts. The endpoint term [f(x)e^(−ikx)] vanishes, leaving ik times the original transform. Repetition gives higher derivatives when the analogous conditions hold. Differentiation in k instead inserts −ix under the integral, justified if xf is integrable.",
+          "value": "Derivative theorem. If f is continuously differentiable, f and f' integrable and boundary values tend to zero, integrate by parts. The endpoint term \\([f(x)e^{-ikx}]_{-\\infty}^{\\infty}\\) vanishes, leaving ik times the original transform. Repetition gives higher derivatives when the analogous conditions hold. Differentiation in k instead inserts −ix under the integral, justified if xf is integrable.",
           "type": "Proof"
         },
         {
@@ -1862,7 +1862,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Worked example: rectangular pulse f=1 for |x|≤a, zero elsewhere, a>0. Integrate e^(−ikx) from −a to a to obtain 2sin(ak)/k when k≠0. At zero the transform equals 2a by direct integration or the limit sin z/z→1. A narrower pulse has a wider spectrum: its first zero lies at π/a.",
+          "value": "Worked example: rectangular pulse f=1 for |x|≤a, zero elsewhere, a>0. Integrate e^(−ikx) from −a to a to obtain \\(2\\sin(ak)/k\\) when k≠0. At zero the transform equals 2a by direct integration or the limit sin z/z→1. A narrower pulse has a wider spectrum: its first zero lies at π/a.",
           "type": "Worked example"
         },
         {
@@ -1871,7 +1871,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Worked example: Gaussian f=e^(−ax²), a>0. Let G(k) denote its transform. Since f'=−2axf and the derivative theorem gives ikG=−2aiG', it follows that G'=−kG/(2a). Solve this separable ODE: G=G(0)e^(−k²/(4a)). The Gaussian integral gives G(0)=√(π/a). This proof avoids complex contour integration.",
+          "value": "Worked example: Gaussian \\(f=e^{-ax^2}\\), a>0. Let G(k) denote its transform. Since \\(f'=-2axf\\) and the derivative theorem gives \\(ikG=-2aiG'\\), it follows that \\(G'=-kG/(2a)\\). Solve this separable ODE: \\(G=G(0)e^{-k^2/(4a)}\\). The Gaussian integral gives \\(G(0)=\\sqrt{\\pi/a}\\). This proof avoids complex contour integration.",
           "type": "Worked example"
         },
         {
@@ -1894,7 +1894,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Heat equation on the whole line. For u_t=αu_xx, α>0, with sufficiently regular decaying fields, take a spatial transform. Differentiating under the integral in t and applying the second-derivative property converts the PDE into an independent ODE for each k. The initial transform is f_hat.",
+          "value": "Heat equation on the whole line. For \\(u_t=\\alpha u_{xx}\\), α>0, with sufficiently regular decaying fields, take a spatial transform. Differentiating under the integral in t and applying the second-derivative property converts the PDE into an independent ODE for each k. The initial transform is f_hat.",
           "type": "Derivation"
         },
         {
@@ -1903,7 +1903,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Invert the Gaussian multiplier using the Gaussian transform computed above. The inverse kernel K_t is normalized to integral one. The convolution theorem gives the physical-space solution. For t>0 the kernel is positive everywhere, spreads on length scale √(αt), and smooths the initial profile. For bounded continuous f, convergence to f as t approaches zero follows from approximate-identity reasoning: split the convolution into a small neighborhood where continuity controls the difference and its complement whose Gaussian mass tends to zero.",
+          "value": "Invert the Gaussian multiplier using the Gaussian transform computed above. The inverse kernel K_t is normalized to integral one. The convolution theorem gives the physical-space solution. For t>0 the kernel is positive everywhere, spreads on length scale \\(\\sqrt{\\alpha t}\\), and smooths the initial profile. For bounded continuous f, convergence to f as t approaches zero follows from approximate-identity reasoning: split the convolution into a small neighborhood where continuity controls the difference and its complement whose Gaussian mass tends to zero.",
           "type": "Proof"
         },
         {
@@ -2032,12 +2032,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Existence theorem. If f is piecewise continuous on every finite interval and of exponential order a, meaning |f(t)|≤M e^(at) beyond some T, then the integral converges absolutely when Re(s)>a. Proof: the finite initial interval is integrable; the absolute tail is bounded by M∫_T∞ e^(−(Re(s)−a)t)dt, which is finite. These conditions are sufficient, not necessary. A transform formula and its region of convergence belong together.",
+          "value": "Existence theorem. If f is piecewise continuous on every finite interval and of exponential order a, meaning \\(|f(t)|\\le Me^{at}\\) beyond some T, then the integral converges absolutely when \\(\\operatorname{Re}s>a\\). Proof: the finite initial interval is integrable; the absolute tail is bounded by \\(M\\int_T^\\infty e^{-(\\operatorname{Re}s-a)t}\\,dt\\), which is finite. These conditions are sufficient, not necessary. A transform formula and its region of convergence belong together.",
           "type": "Theorem"
         },
         {
           "kind": "text",
-          "value": "Linearity follows from integration. For b real, integration of exp(−(s−b)t) gives L[e^(bt)]=1/(s−b) when Re(s)>b. For nonnegative integer n, integrate t^n e^(−st) by parts with Re(s)>0; boundary terms vanish for n>0 and the result is n/s times the transform of t^(n−1). Starting with 1/s proves the factorial formula inductively.",
+          "value": "Linearity follows from integration. For b real, integration of exp(−(s−b)t) gives \\(\\mathcal L[e^{bt}]=1/(s-b)\\) when \\(\\operatorname{Re}s>b\\). For nonnegative integer n, integrate \\(t^ne^{-st}\\) by parts with \\(\\operatorname{Re}s>0\\); boundary terms vanish for n>0 and the result is n/s times the transform of t^(n−1). Starting with 1/s proves the factorial formula inductively.",
           "type": "Derivation"
         },
         {
@@ -2051,7 +2051,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Derivative theorem. Integrate ∫₀∞e^(−st)f'(t)dt by parts. Assuming suitable differentiability, integrability and vanishing exponential-weighted boundary term at infinity, the endpoint at zero contributes −f(0+), and the remaining integral equals sF. Induct to obtain higher derivatives.",
+          "value": "Derivative theorem. Integrate \\(\\int_0^\\infty e^{-st}f'(t)\\,dt\\) by parts. Assuming suitable differentiability, integrability and vanishing exponential-weighted boundary term at infinity, the endpoint at zero contributes \\(-f(0^+)\\), and the remaining integral equals \\(sF\\). Induct to obtain higher derivatives.",
           "type": "Proof"
         },
         {
@@ -2060,7 +2060,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Integral theorem. Set g(t)=∫₀ᵗf(τ)dτ so g'=f and g(0)=0. The derivative theorem gives F=sG. Thus integrating in time corresponds to division by s, in the common convergence half-plane.",
+          "value": "Integral theorem. Set \\(g(t)=\\int_0^t f(\\tau)\\,d\\tau\\) so \\(g'=f\\) and g(0)=0. The derivative theorem gives \\(F=sG\\). Thus integrating in time corresponds to division by s, in the common convergence half-plane.",
           "type": "Proof"
         },
         {
@@ -2069,7 +2069,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "First shifting theorem: multiplication by e^(at) replaces s by s−a directly in the defining integral. Second shifting theorem: the unit step H(t−a) is zero before a and one afterward (the value at the jump does not affect an ordinary integral). Substitute τ=t−a into the transform of the delayed signal.",
+          "value": "First shifting theorem: multiplication by e^(at) replaces s by s−a directly in the defining integral. Second shifting theorem: the unit step \\(H(t-a)\\) is zero before a and one afterward (the value at the jump does not affect an ordinary integral). Substitute τ=t−a into the transform of the delayed signal.",
           "type": "Proof"
         },
         {
@@ -2078,7 +2078,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Multiplication by t. Differentiating the transform with respect to s under the integral gives F'(s)=−L[tf(t)]. Higher powers follow by iteration in a region where dominated convergence applies.",
+          "value": "Multiplication by t. Differentiating the transform with respect to s under the integral gives \\(F'(s)=-\\mathcal L[tf(t)]\\). Higher powers follow by iteration in a region where dominated convergence applies.",
           "type": "Proof"
         },
         {
@@ -2097,7 +2097,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "ODE worked example. Solve y''+3y'+2y=1 with y(0)=0,y'(0)=0. The derivative formulas yield (s²+3s+2)Y=1/s. Factor and decompose: Y=1/(2s)−1/(s+1)+1/(2(s+2)). Inversion gives y=1/2−e^(−t)+(1/2)e^(−2t). Check y(0)=0, y'(0)=0 and steady value 1/2.",
+          "value": "ODE worked example. Solve \\(y''+3y'+2y=1\\) with y(0)=0,y'(0)=0. The derivative formulas yield \\((s^2+3s+2)Y=1/s\\). Factor and decompose: Y=1/(2s)−1/(s+1)+1/(2(s+2)). Inversion gives \\(y=\\tfrac12-e^{-t}+\\tfrac12e^{-2t}\\). Check y(0)=0, y'(0)=0 and steady value 1/2.",
           "type": "Worked example"
         },
         {
@@ -2106,12 +2106,12 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Delayed forcing example. Solve y'+2y=H(t−3),y(0)=0. In transform space (s+2)Y=e^(−3s)/s. Since 1/[s(s+2)]=(1/2)(1/s−1/(s+2)), the delay theorem yields y=H(t−3)(1−e^(−2(t−3)))/2. The response is zero before forcing starts and tends to one half afterward.",
+          "value": "Delayed forcing example. Solve \\(y'+2y=H(t-3)\\),y(0)=0. In transform space \\((s+2)Y=e^{-3s}/s\\). Since 1/[s(s+2)]=(1/2)(1/s−1/(s+2)), the delay theorem yields \\(y=\\tfrac12H(t-3)(1-e^{-2(t-3)})\\). The response is zero before forcing starts and tends to one half afterward.",
           "type": "Worked example"
         },
         {
           "kind": "text",
-          "value": "Impulse (supporting generalized-function model). The Dirac delta at a>0 is not an ordinary density function. It is defined by its action on smooth test functions, giving their value at a. Formally pairing with the exponential kernel yields L[δ(t−a)]=e^(−as). A unit impulse in y'+by=δ(t−a) produces a unit jump in y, obtained by integrating across a; the bounded by term contributes zero in the shrinking interval. Away from a the solution satisfies the homogeneous ODE.",
+          "value": "Impulse (supporting generalized-function model). The Dirac delta at a>0 is not an ordinary density function. It is defined by its action on smooth test functions, giving their value at a. Formally pairing with the exponential kernel yields \\(\\mathcal L[\\delta(t-a)]=e^{-as}\\). A unit impulse in y'+by=δ(t−a) produces a unit jump in y, obtained by integrating across a; the bounded by term contributes zero in the shrinking interval. Away from a the solution satisfies the homogeneous ODE.",
           "type": "Supplementary topic"
         },
         {
@@ -2130,7 +2130,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "PDE application: heat equation on x>0 with u_t=αu_xx, u(x,0)=0, boundary u(0,t)=1 for t>0 and bounded transformed solution as x→∞. Transform in t, not x. For real s>0, the transformed ODE is αU_xx=sU, with U(0,s)=1/s. Its two exponential solutions have rates ±√(s/α); boundedness eliminates the growing solution.",
+          "value": "PDE application: heat equation on x>0 with \\(u_t=\\alpha u_{xx}\\), u(x,0)=0, boundary u(0,t)=1 for t>0 and bounded transformed solution as x→∞. Transform in t, not x. For real s>0, the transformed ODE is \\(\\alpha U_{xx}=sU\\), with \\(U(0,s)=1/s\\). Its two exponential solutions have rates ±√(s/α); boundedness eliminates the growing solution.",
           "type": "Derivation"
         },
         {
@@ -2139,7 +2139,7 @@ export default {
         },
         {
           "kind": "text",
-          "value": "Recover u using the complementary error function erfc(z)=(2/√π)∫_z∞e^(−r²)dr. The candidate u=erfc(x/(2√(αt))) solves the PDE: let η=x/(2√(αt)), so η_t=−η/(2t), η_x=1/(2√(αt)); differentiation gives u_t=ηe^(−η²)/(√π t), αu_xx=ηe^(−η²)/(√π t). At x=0 it is one, for fixed x>0 it tends to zero as t→0, and as x→∞ it tends to zero. Taking its time transform satisfies the bounded transformed boundary-value problem just solved, confirming the inverse without a transform table.",
+          "value": "Recover u using the complementary error function erfc(z)=(2/√π)∫_z∞e^(−r²)dr. The candidate \\(u=\\operatorname{erfc}(x/(2\\sqrt{\\alpha t}))\\) solves the PDE: let \\(\\eta=x/(2\\sqrt{\\alpha t})\\), so \\(\\eta_t=-\\eta/(2t)\\), \\(\\eta_x=1/(2\\sqrt{\\alpha t})\\); differentiation gives u_t=ηe^(−η²)/(√π t), αu_xx=ηe^(−η²)/(√π t). At x=0 it is one, for fixed x>0 it tends to zero as t→0, and as x→∞ it tends to zero. Taking its time transform satisfies the bounded transformed boundary-value problem just solved, confirming the inverse without a transform table.",
           "type": "Proof"
         },
         {
