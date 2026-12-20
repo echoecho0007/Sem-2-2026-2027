@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import course from '../../../../../courses/AML2050/index.mjs';
-import {schedule,statistics,teachingDay} from './attendance-core.mjs';
+import {schedule,statistics,teachingDay,simulate,conflicts} from './attendance-core.mjs';
 import {chapterSections as buildSections} from './notes-structure.mjs';
 import {modules,sections as sectionMetadata} from '../../../../../courses/AML2050/structure.mjs';
 import {enrichment} from '../../../../../courses/AML2050/enrichment.mjs';
@@ -23,3 +23,16 @@ for(const [i,c] of course.chapters.entries()){
 }
 assert.equal(enrichment.flat().length,28);console.log('PASS: '+inline+' authored inline and '+extra+' additional display expressions; 28 structured components');
 assert.equal(modules.at(-1).end,14);console.log('PASS: calendar exceptions, attendance edge cases, section coverage, '+n+' KaTeX expressions');
+
+import {figures,additionalLabs} from '../../../../../courses/AML2050/book-figures.mjs';
+assert.equal(figures.flat().length,56);assert.equal(additionalLabs.flat().length,28);
+for(let i=0;i<14;i++){const count=sectionMetadata[i].length;for(const f of figures[i]){assert(f.section>=0&&f.section<count);assert(f.series.length&&f.title&&f.caption)}for(const l of additionalLabs[i])assert(l.section<count)}
+const sim=simulate(s,1,1,2,1,60);assert.equal(sim.left,1);assert.equal(sim.yes,1);assert.equal(sim.no,1);assert.equal(sim.possible,true);assert.equal(sim.safe,0);
+assert.equal(statistics([{status:'excused'}],'2027-01-01',75,'present').percent,100);
+assert.equal(statistics([{status:'excused'}],'2027-01-01',75,'absent').percent,0);
+assert.equal(statistics([{status:'excused'}],'2027-01-01',75,'exclude').percent,null);
+assert.equal(conflicts([{id:'a',day:1,time:'09:00',end:'10:00'}],{id:'b',day:1,time:'09:30',end:'10:30'}).length,1);
+assert.equal(conflicts([{id:'a',day:1,time:'09:00',end:'10:00'}],{id:'b',day:1,time:'10:00',end:'11:00'}).length,0);
+assert(!schedule([{id:'a',day:2,time:'09:00',from:'2027-02-01'}]).some(r=>r.date==='2027-01-09'));
+assert(!schedule(slots,{},[],{'2027-01-09':null}).some(r=>r.date==='2027-01-09'));
+console.log('PASS: figure/lab section mappings, attendance policy, simulator and schedule overrides');
