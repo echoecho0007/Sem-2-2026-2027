@@ -1,6 +1,10 @@
 import * as ch1 from './book/ch01.mjs';
 import * as ch2 from './book/ch02.mjs';
 import * as ch3 from './book/ch03.mjs';
-const chapters=[ch1,ch2,ch3];
+import * as ch4 from './book/ch04.mjs';
+import * as ch5 from './book/ch05.mjs';
+import * as ch6 from './book/ch06.mjs';
+import * as ch7 from './book/ch07.mjs';
+const chapters=[ch1,ch2,ch3,ch4,ch5,ch6,ch7];
 export const textbookLessons=Array.from({length:14},(_,i)=>chapters[i]?.lessons??[]);
 export const textbookExercises=Array.from({length:14},(_,i)=>chapters[i]?.exercises??[]);
