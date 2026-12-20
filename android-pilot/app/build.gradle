@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android { namespace 'in.academichub.pilot'; compileSdk 35
+ defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode 1; versionName '0.1-pilot' }
+ sourceSets { main { assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets')] } }
+}
+tasks.register('copyCourse', Copy) { from('../../courses/AML2050') { exclude 'test.mjs', 'README.md' }; into(layout.buildDirectory.dir('generated/courseAssets').get().dir('courses/AML2050')) }
+tasks.named('preBuild').configure { dependsOn 'copyCourse' }
