@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import course from '../../../../../../courses/AML2050/index.mjs';
+import course from '../../../../../courses/AML2050/index.mjs';
 import {schedule,statistics,teachingDay} from './attendance-core.mjs';
 import {chapterSections,modules} from './notes-structure.mjs';
 import katex from 'katex';
