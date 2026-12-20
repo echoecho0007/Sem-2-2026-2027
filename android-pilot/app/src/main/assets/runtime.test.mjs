@@ -26,7 +26,7 @@ assert.equal(enrichment.flat().length,28);console.log('PASS: '+inline+' authored
 assert.equal(modules.at(-1).end,14);console.log('PASS: calendar exceptions, attendance edge cases, section coverage, '+n+' KaTeX expressions');
 
 import {figures,additionalLabs} from '../../../../../courses/AML2050/book-figures.mjs';
-assert.equal(figures.flat().length,56);assert.equal(additionalLabs.flat().length,28);
+assert.equal(figures.flat().length,140);assert.equal(additionalLabs.flat().length,28);
 for(let i=0;i<14;i++){const count=sectionMetadata[i].length;for(const f of figures[i]){assert(f.section>=0&&f.section<count);assert(f.series.length&&f.title&&f.caption)}for(const l of additionalLabs[i])assert(l.section<count)}
 const sim=simulate(s,1,1,2,1,60);assert.equal(sim.left,1);assert.equal(sim.yes,1);assert.equal(sim.no,1);assert.equal(sim.possible,true);assert.equal(sim.safe,0);
 assert.equal(statistics([{status:'excused'}],'2027-01-01',75,'present').percent,100);
