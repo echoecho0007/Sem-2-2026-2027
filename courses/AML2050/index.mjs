@@ -864,6 +864,98 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Sign of outward flux in accumulation?\",\"answer\":\"Negative.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Prerequisites and goals. Review partial differentiation, the multivariable chain rule, definite integrals, gradient and divergence. Distinguish a field q(x,t) from a lumped quantity Q(t). Derive a differential balance from an integral balance, close it with a constitutive relation and interpret its units. The course plan identifies conservation modelling as core; the particular mass and thermal models below are illustrative, not a claim about the instructor's precise list."
+        },
+        {
+          "kind": "text",
+          "value": "A scalar field assigns a number to each point, e.g. temperature. A vector field assigns a vector, e.g. velocity or flux. Holding all other variables fixed defines a partial derivative. For a moving point x(t), the chain rule includes both local variation and motion through a spatial gradient."
+        },
+        {
+          "kind": "math",
+          "value": "\\frac{d}{dt}q(\\mathbf{x}(t),t)=q_t+\\dot{\\mathbf{x}}\\cdot\\nabla q,\\qquad \\nabla\\cdot\\mathbf J=\\sum_{j=1}^d\\frac{\\partial J_j}{\\partial x_j}"
+        },
+        {
+          "kind": "text",
+          "value": "Geometric interpretation: the gradient points toward steepest increase (unless zero). The divergence measures net outward flux per unit volume in the infinitesimal limit. A positive divergence can reduce the amount stored locally even when the flux itself is large everywhere. A constant flux has zero divergence."
+        },
+        {
+          "kind": "text",
+          "value": "One-dimensional derivation. On a fixed interval [a,b], let q be amount per length, J the flow rate directed toward increasing x, and s the source per length per time. Accumulation is influx at a minus outflux at b plus generation in the interval."
+        },
+        {
+          "kind": "math",
+          "value": "\\frac{d}{dt}\\int_a^b q(x,t)\\,dx=J(a,t)-J(b,t)+\\int_a^b s(x,t)\\,dx"
+        },
+        {
+          "kind": "text",
+          "value": "Assume q_t,J_x,s continuous so differentiation under the integral and the fundamental theorem of calculus apply. Replace J(a)−J(b) by −∫J_x. The integral of q_t+J_x−s vanishes on every subinterval. A continuous function with that property must be zero: a strictly positive value would imply a positive integral over a sufficiently small neighborhood, and a negative value gives the opposite contradiction."
+        },
+        {
+          "kind": "math",
+          "value": "q_t+J_x=s"
+        },
+        {
+          "kind": "text",
+          "value": "Multidimensional version. For a stationary control volume V with piecewise smooth boundary, outward unit normal n, volumetric density q and outward flux vector J, the divergence theorem converts the surface integral to a volume integral. Localizing over arbitrary small volumes proves the PDE for smooth fields. Conversely, integration of the PDE recovers the original balance."
+        },
+        {
+          "kind": "math",
+          "value": "\\frac{d}{dt}\\int_V q\\,dV=-\\int_{\\partial V}\\mathbf J\\cdot\\mathbf n\\,dS+\\int_V s\\,dV,\\qquad q_t+\\nabla\\cdot\\mathbf J=s"
+        },
+        {
+          "kind": "text",
+          "value": "Conservation versus constitutive law. Conservation specifies bookkeeping but does not necessarily determine J. For material carried by velocity v, J=ρv. For diffusion of concentration c, Fick's relation is J=−D∇c, with D>0. The minus sign means flux is down the concentration gradient. A constitutive relation is a modelling assumption about material behaviour, not a consequence of conservation alone."
+        },
+        {
+          "kind": "math",
+          "value": "\\rho_t+\\nabla\\cdot(\\rho\\mathbf v)=0,\\qquad c_t=\\nabla\\cdot(D\\nabla c)+s"
+        },
+        {
+          "kind": "text",
+          "value": "For constant density ρ>0 the mass equation reduces to ∇·v=0. For constant D, diffusion reduces to c_t=DΔc+s. If D varies with position, expanding the divergence yields DΔc+∇D·∇c; omitting the second term is an error. Units: c mass/volume, J mass/(area·time), D length²/time, so every term of the PDE has units mass/(volume·time)."
+        },
+        {
+          "kind": "text",
+          "value": "Worked example: a well-mixed tank of constant volume V receives concentration c_in at flow rate Q and loses mixture at the same rate. Total solute M=Vc, so Vc'=Q c_in−Qc. Solve by the integrating factor from Chapter 2 to get the response below, for constant c_in and Q>0."
+        },
+        {
+          "kind": "math",
+          "value": "c(t)=c_{\\rm in}+(c_0-c_{\\rm in})e^{-Qt/V}"
+        },
+        {
+          "kind": "text",
+          "value": "The time scale V/Q has units of time. At t=0 the solution equals c0; as t grows it approaches the inflow concentration. If V=50 L,Q=5 L/min,c0=0,c_in=2 g/L, then c(10)=2(1−e⁻¹) g/L. The well-mixed assumption excludes spatial variation; if it fails, a PDE is more appropriate."
+        },
+        {
+          "kind": "text",
+          "value": "Worked example: insulated rod with cross-sectional area A, mass density ρ, specific heat c_p and conductivity k, all positive constants. Heat stored per length is ρc_p A T, and axial heat rate is −kA T_x. With no internal generation, applying the one-dimensional law gives ρc_p A T_t−kA T_xx=0. Cancel A. Thermal diffusivity α=k/(ρc_p) has units m²/s."
+        },
+        {
+          "kind": "math",
+          "value": "T_t=\\alpha T_{xx},\\qquad\\alpha=\\frac{k}{\\rho c_p}"
+        },
+        {
+          "kind": "text",
+          "value": "Global conservation check. If s=0 and J·n=0 on the entire boundary, the total stored amount is constant. This does not imply that q is constant at each point: diffusion redistributes it. For insulating endpoints T_x=0, the mean temperature is conserved."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove conservation of the mean of u satisfying u_t=D u_xx on [0,L] with u_x(0,t)=u_x(L,t)=0.\",\"answer\":\"Differentiate ∫₀ᴸu dx and substitute D u_xx. The fundamental theorem gives D[u_x(L,t)−u_x(0,t)]=0. Divide by fixed L.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"A tank has V=20 L, Q=2 L/min, inlet concentration zero, initial concentration 3 g/L. Find its concentration at t=10 min.\",\"answer\":\"The balance gives c'=−(Q/V)c=−0.1c. Integrate to obtain c=3e^(−0.1t). At t=10 it is 3/e g/L.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"If D(x)=1+x², expand c_t=(D c_x)_x.\",\"answer\":\"By the product rule c_t=(1+x²)c_xx+2x c_x. Both terms are required.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam checklist: define the control volume and sign convention, state regularity and constitutive assumptions, derive rather than guess the differential equation, check units and supply initial/boundary data. Next: classification and solution behaviour of heat and wave models."
         }
       ],
       "formulas": [
@@ -874,9 +966,41 @@ export default {
           "units": "density/time",
           "conditions": "smooth fields, fixed volume",
           "example": "Zero divergence and zero source imply constant density in time."
+        },
+        {
+          "id": "aml2050-conservation-f2",
+          "tex": "q_t+\\nabla\\cdot\\mathbf J=s",
+          "variables": "q density,J flux,s source",
+          "units": "q/time",
+          "conditions": "smooth fields; fixed control volume",
+          "example": "mass continuity J=ρv"
+        },
+        {
+          "id": "aml2050-conservation-f3",
+          "tex": "\\mathbf J=-D\\nabla c",
+          "variables": "D diffusivity,c concentration",
+          "units": "mass/(area·time)",
+          "conditions": "Fickian diffusion",
+          "example": "D constant gives c_t=DΔc"
+        },
+        {
+          "id": "aml2050-conservation-f4",
+          "tex": "c(t)=c_{\\rm in}+(c_0-c_{\\rm in})e^{-Qt/V}",
+          "variables": "Q volume flow,V volume",
+          "units": "concentration",
+          "conditions": "constant volume, well mixed, constant inflow",
+          "example": "Q/V=.1 per minute"
+        },
+        {
+          "id": "aml2050-conservation-f5",
+          "tex": "\\alpha=k/(\\rho c_p)",
+          "variables": "k conductivity,ρ density,c_p specific heat",
+          "units": "m²/s",
+          "conditions": "constant material properties",
+          "example": "heat PDE T_t=αT_xx"
         }
       ],
-      "shortNotes": "Partial derivatives hold other coordinates fixed. Divergence measures outward flux per volume. Zero divergence and zero source imply constant density in time."
+      "shortNotes": "Accumulation = inflow − outflow + generation. Integral balance localizes to q_t+∇·J=s; smoothness and arbitrary control volumes justify localization. Constitutive laws close the model. For diffusion J=−D∇q; variable D stays inside divergence. Insulated source-free systems conserve total content."
     },
     {
       "id": "aml2050-pde-models",
@@ -898,6 +1022,94 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Classify Laplace equation.\",\"answer\":\"Elliptic.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Objectives: identify order, linearity and principal part of a PDE; classify second-order equations in two independent variables; derive wave and diffusion models; explain propagation versus smoothing. A PDE relates partial derivatives of an unknown function of several independent variables. A linear PDE is linear in the unknown and all its derivatives; coefficients may depend on independent variables."
+        },
+        {
+          "kind": "math",
+          "value": "A u_{xx}+2B u_{xy}+C u_{yy}+\\text{lower-order terms}=f"
+        },
+        {
+          "kind": "text",
+          "value": "Classification at a point uses the symmetric principal matrix [[A,B],[B,C]]. Under an invertible coordinate Jacobian its quadratic form transforms by congruence, preserving the numbers of positive, negative and zero eigenvalues. Its determinant is AC−B². If B²−AC<0, the two eigenvalues have the same nonzero sign (elliptic); if >0 they have opposite signs (hyperbolic); if =0 and the principal matrix has rank one, parabolic. This convention uses 2B on the mixed derivative; for coefficient B without 2 use B²−4AC."
+        },
+        {
+          "kind": "math",
+          "value": "\\Delta_{\\rm type}=B^2-AC"
+        },
+        {
+          "kind": "text",
+          "value": "Examples: u_xx+u_yy=0 is elliptic. u_tt−c²u_xx=0 with c>0 is hyperbolic. u_t−αu_xx=0 with α>0 is parabolic because its principal matrix in (x,t) has rank one. The first-order time derivative matters for evolution, but not for second-order classification."
+        },
+        {
+          "kind": "text",
+          "value": "Wave model derivation. Let u(x,t) be small transverse displacement of a taut string, linear density μ>0, tension T>0, nearly constant, and small slope. For an interval [a,b], vertical force is approximately T u_x(b)−T u_x(a). Its momentum rate is ∫ μ u_tt dx. Localize the balance as in Chapter 8. This linear approximation neglects changes in tension and higher-order slopes."
+        },
+        {
+          "kind": "math",
+          "value": "\\mu u_{tt}=T u_{xx},\\qquad c=\\sqrt{T/\\mu}"
+        },
+        {
+          "kind": "text",
+          "value": "The speed c has units length/time. A traveling profile F(x−ct) satisfies u_tt=c²F'' and u_xx=F'', so it solves the wave equation for any twice differentiable F. A second profile G(x+ct) travels in the opposite direction. For a general C² solution on the full plane, set ξ=x−ct,η=x+ct. Chain rule gives u_tt−c²u_xx=−4c²u_ξη. Thus u_ξη=0 implies u=F(ξ)+G(η)."
+        },
+        {
+          "kind": "math",
+          "value": "u(x,t)=F(x-ct)+G(x+ct)"
+        },
+        {
+          "kind": "text",
+          "value": "On the whole line with displacement f and velocity g at t=0, F+G=f and −cF'+cG'=g. Differentiate the first and solve for F',G', then integrate. Constants cancel, giving d'Alembert's formula."
+        },
+        {
+          "kind": "math",
+          "value": "u(x,t)=\\tfrac12[f(x-ct)+f(x+ct)]+\\frac1{2c}\\int_{x-ct}^{x+ct}g(s)\\,ds"
+        },
+        {
+          "kind": "text",
+          "value": "Worked example. If f(x)=e^(−x²),g=0, the initial bump splits into two half-amplitude bumps moving at ±c. The displacement at (x,t) depends only on the initial interval [x−ct,x+ct], exhibiting finite propagation speed."
+        },
+        {
+          "kind": "text",
+          "value": "Heat model. Chapter 8 derived u_t=αu_xx from a diffusive flux. A Fourier mode cos(kx) evolves as e^(−αk²t)cos(kx): substitute the product, obtaining temporal rate −αk². Large spatial frequencies decay faster. Unlike the wave model, diffusion is first order in time and dissipates spatial variation."
+        },
+        {
+          "kind": "math",
+          "value": "u(x,t)=e^{-\\alpha k^2t}\\cos(kx)"
+        },
+        {
+          "kind": "text",
+          "value": "Energy proof for heat. For smooth u on [0,L] with either zero endpoint values or zero endpoint derivatives, differentiate E=∫u²/2, substitute u_t=αu_xx, integrate by parts. Boundary term α[u u_x] vanishes, leaving a nonpositive derivative."
+        },
+        {
+          "kind": "math",
+          "value": "\\frac{d}{dt}\\frac12\\int_0^L u^2\\,dx=-\\alpha\\int_0^L u_x^2\\,dx\\le0"
+        },
+        {
+          "kind": "text",
+          "value": "Wave energy proof. Multiply u_tt=c²u_xx by u_t and integrate. Integrating the spatial derivative by parts gives the boundary flux c²[u_t u_x] and cancels the derivative of the strain energy. For fixed zero endpoints u_t=0 there; for free endpoints u_x=0. In either case the total normalized energy stays constant."
+        },
+        {
+          "kind": "math",
+          "value": "\\frac{d}{dt}\\frac12\\int_0^L(u_t^2+c^2u_x^2)\\,dx=c^2[u_tu_x]_0^L"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Classify u_xx+4u_xy+3u_yy=0.\",\"answer\":\"A=1,B=2,C=3, hence B²−AC=1>0: hyperbolic.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Solve the whole-line wave equation with f(x)=x²,g(x)=0.\",\"answer\":\"Use d'Alembert: ((x−ct)²+(x+ct)²)/2=x²+c²t². Directly u_tt=2c² and c²u_xx=2c².\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"For a heat mode of wavenumber 2k, compare its decay time with the mode of wavenumber k.\",\"answer\":\"Decay time 1/(αk²); doubling k multiplies decay rate by four and reduces decay time by a factor of four.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam checks: do not confuse wave speed c with diffusivity α. Specify whether a formula assumes a whole line or bounded interval. In a bounded domain boundary data affect reflected waves and admissible modes. Next: boundary conditions and harmonic steady states."
         }
       ],
       "formulas": [
@@ -908,9 +1120,41 @@ export default {
           "units": "D length²/time; c length/time",
           "conditions": "constant coefficients",
           "example": "A diffusion sine mode decays exponentially."
+        },
+        {
+          "id": "aml2050-pde-models-f2",
+          "tex": "B^2-AC",
+          "variables": "A,2B,C principal coefficients",
+          "units": "consistent after coordinate scaling",
+          "conditions": "nonzero principal part",
+          "example": "1,4,3 gives hyperbolic"
+        },
+        {
+          "id": "aml2050-pde-models-f3",
+          "tex": "c=\\sqrt{T/\\mu}",
+          "variables": "T tension,μ linear density",
+          "units": "m/s",
+          "conditions": "small-slope string, constant tension",
+          "example": "T=100 N,μ=1 kg/m gives 10 m/s"
+        },
+        {
+          "id": "aml2050-pde-models-f4",
+          "tex": "u=\\frac{f(x-ct)+f(x+ct)}2+\\frac1{2c}\\int_{x-ct}^{x+ct}g(s)\\,ds",
+          "variables": "f displacement,g initial velocity",
+          "units": "u units",
+          "conditions": "whole line, classical data",
+          "example": "f=x²,g=0 gives x²+c²t²"
+        },
+        {
+          "id": "aml2050-pde-models-f5",
+          "tex": "E'=-\\alpha\\int_0^L u_x^2dx",
+          "variables": "E=half squared L² norm",
+          "units": "E/time",
+          "conditions": "heat, homogeneous Dirichlet or Neumann",
+          "example": "steady constant mode has E'=0"
         }
       ],
-      "shortNotes": "For A u_xx+2B u_xy+C u_yy classify by B²−AC: positive hyperbolic, zero parabolic, negative elliptic for nonzero principal part. Flux J=−D grad u gives diffusion for constant D. A diffusion sine mode decays exponentially."
+      "shortNotes": "Classification uses B²−AC for coefficient 2B; positive hyperbolic, negative elliptic, zero rank-one parabolic. Wave equation has left/right traveling profiles and conserved energy under zero flux. Heat equation attenuates frequencies as e^(−αk²t) and dissipates squared norm."
     },
     {
       "id": "aml2050-pde-boundaries",
@@ -932,6 +1176,86 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Why is pure Neumann data not unique?\",\"answer\":\"An additive constant leaves derivatives unchanged.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Prerequisites and goals. Understand spatial boundaries versus initial time, types of prescribed data and well-posedness. Solve simple harmonic problems and prove uniqueness by energy or maximum principles. An initial condition specifies a state at the starting time; a boundary condition specifies behaviour at the spatial edge."
+        },
+        {
+          "kind": "text",
+          "value": "Dirichlet prescribes u; Neumann prescribes outward normal derivative ∂u/∂n (a specified physical flux may differ by a material factor and sign); Robin prescribes a linear combination au+b∂u/∂n. At the left endpoint of [0,L] the outward normal derivative is −u_x, at the right it is +u_x. Robin is supplementary unless assigned."
+        },
+        {
+          "kind": "math",
+          "value": "u=g,\\qquad \\partial_n u=h,\\qquad a u+b\\partial_nu=r"
+        },
+        {
+          "kind": "text",
+          "value": "Heat evolution requires one initial temperature field and suitable spatial data; wave evolution requires initial displacement and velocity. A classical solution also needs compatibility where initial and boundary surfaces meet, e.g. f(0)=g_left(0) for prescribed boundary temperature. Well-posedness means existence, uniqueness and continuous dependence on data; specifying many conditions does not automatically ensure any of these."
+        },
+        {
+          "kind": "text",
+          "value": "A steady source-free heat field with constant conductivity obeys Laplace's equation. A function u with continuous second derivatives is harmonic if Δu=0. With a source the equation becomes Poisson's equation with a sign determined by the model."
+        },
+        {
+          "kind": "math",
+          "value": "\\Delta u=u_{xx}+u_{yy}=0"
+        },
+        {
+          "kind": "text",
+          "value": "Example. u=x²−y² is harmonic: second derivatives 2 and −2 sum to zero. u=x²+y² is not, since its Laplacian is 4. A harmonic field need not be linear, but a harmonic function of one spatial variable must be affine."
+        },
+        {
+          "kind": "text",
+          "value": "One-dimensional steady rod. Solve u''=0 on [0,L],u(0)=A,u(L)=B. Integrate twice: u=Cx+D, then D=A,C=(B−A)/L. The profile is linear and its flux is constant; this is the long-time equilibrium for a source-free rod held at those endpoint temperatures."
+        },
+        {
+          "kind": "math",
+          "value": "u(x)=A+(B-A)x/L"
+        },
+        {
+          "kind": "text",
+          "value": "Green's first identity. Apply the divergence theorem to v∇w and use ∇·(v∇w)=∇v·∇w+vΔw. For sufficiently smooth functions on a bounded domain Ω with smooth enough boundary this yields:"
+        },
+        {
+          "kind": "math",
+          "value": "\\int_\\Omega(v\\Delta w+\\nabla v\\cdot\\nabla w)\\,dV=\\int_{\\partial\\Omega}v\\partial_nw\\,dS"
+        },
+        {
+          "kind": "text",
+          "value": "Uniqueness theorem for the Dirichlet problem. Suppose u1,u2 solve the same Poisson equation and boundary values on a connected bounded domain. Their difference w is harmonic and zero on the boundary. Set v=w in Green's identity. The left side reduces to ∫|∇w|² and the right side vanishes. Thus ∇w=0 everywhere by continuity, so w is constant on the connected domain, and its zero boundary value gives w=0."
+        },
+        {
+          "kind": "text",
+          "value": "Neumann problem. The same identity for a difference with ∂_n w=0 gives w constant, but the constant is not fixed by the derivative data. Existence for Δu=f,∂_n u=h requires ∫Ω f=∫∂Ω h by the divergence theorem. This is a necessary compatibility condition; with suitable standard regularity it is also sufficient. Fix the mean to remove the additive ambiguity."
+        },
+        {
+          "kind": "math",
+          "value": "\\int_\\Omega f\\,dV=\\int_{\\partial\\Omega}h\\,dS"
+        },
+        {
+          "kind": "text",
+          "value": "Weak maximum principle for harmonic functions. On a bounded domain with u continuous on closure and C² inside, consider v=u+ε|x|², ε>0. Its Laplacian is 2dε>0. At an interior maximum its Hessian would be negative semidefinite, implying Laplacian ≤0, contradiction. Hence v attains its maximum on the boundary. Let ε→0 to conclude max u is bounded by max boundary u. Apply the argument to −u for the minimum. This also proves Dirichlet uniqueness."
+        },
+        {
+          "kind": "text",
+          "value": "Worked example in a disk: boundary data u(R,θ)=R² cos(2θ). The polynomial x²−y²=r² cos(2θ) is harmonic and matches those values. The uniqueness theorem establishes that it is the solution without needing a general polar-coordinate expansion."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Can u''=1 on [0,1] satisfy u'(0)=u'(1)=0?\",\"answer\":\"No. Integration gives u'(1)−u'(0)=∫₀¹1 dx=1, contradicting the specified difference zero.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove uniqueness of the heat equation with identical initial data and homogeneous difference boundary values.\",\"answer\":\"Difference w solves w_t=αw_xx with zero initial and boundary data. Its squared norm energy satisfies E'≤0 and E(0)=0. Since E≥0, E=0 at all times; continuity gives w=0.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Find the steady temperature between endpoints 20 and 80 degrees at distance 3 m.\",\"answer\":\"u''=0; u=20+20x with x in metres. At midpoint x=1.5, u=50 degrees.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam checklist: state normal orientation, check compatibility and distinguish uniqueness from existence. A pure Neumann problem needs a reference level to be unique. Next: obtain explicit PDE solutions via spatial eigenfunctions."
         }
       ],
       "formulas": [
@@ -942,9 +1266,33 @@ export default {
           "units": "u/length²",
           "conditions": "steady source-free constant diffusivity",
           "example": "On [0,L], u(0)=0,u(L)=1 gives u=x/L."
+        },
+        {
+          "id": "aml2050-pde-boundaries-f2",
+          "tex": "\\Delta u=0",
+          "variables": "u scalar harmonic field",
+          "units": "u/length²",
+          "conditions": "C² field, source-free constant coefficient equilibrium",
+          "example": "x²−y²"
+        },
+        {
+          "id": "aml2050-pde-boundaries-f3",
+          "tex": "\\int_\\Omega|\\nabla w|^2=\\int_{\\partial\\Omega}w\\partial_n w-\\int_\\Omega w\\Delta w",
+          "variables": "w smooth scalar field",
+          "units": "depends on dimension",
+          "conditions": "Green identity regularity",
+          "example": "zero Dirichlet harmonic w implies w=0"
+        },
+        {
+          "id": "aml2050-pde-boundaries-f4",
+          "tex": "\\int_\\Omega f=\\int_{\\partial\\Omega}h",
+          "variables": "f Laplacian source,h outward derivative",
+          "units": "u·length^(d−2)",
+          "conditions": "pure Neumann compatibility",
+          "example": "u''=1 with both derivatives zero impossible"
         }
       ],
-      "shortNotes": "Initial conditions specify starting state; Dirichlet fixes boundary values and Neumann fixes normal derivatives. Steady source-free constant diffusivity yields Laplace equation. On [0,L], u(0)=0,u(L)=1 gives u=x/L."
+      "shortNotes": "Dirichlet fixes values, Neumann fixes normal derivative, Robin mixes them. Laplace equation describes source-free steady fields. Green identity proves Dirichlet uniqueness and Neumann uniqueness up to constants. Neumann compatibility equates total source and normal flux. Maximum principle bounds harmonic values by boundary extrema."
     },
     {
       "id": "aml2050-separation",
@@ -970,6 +1318,90 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Which decays faster, n=1 or n=2?\",\"answer\":\"n=2, four times the rate.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Objectives and prerequisites. Use linear homogeneous PDEs, ODE eigenvalue problems, trigonometric orthogonality and initial/boundary data. Separation works because a product makes each side of a rearranged PDE depend on a different variable; superposition builds more general solutions. It is not a claim that every solution is a single product."
+        },
+        {
+          "kind": "text",
+          "value": "Dirichlet heat problem on 0<x<L: u_t=αu_xx, u(0,t)=u(L,t)=0, u(x,0)=f(x), α>0. Try u=X(x)T(t). Substitute XT'=αX''T. On nonzero parts divide by αXT. The left side depends only on t and the right only on x, so both equal a constant, written −λ. The resulting ODEs extend through zeros by continuity."
+        },
+        {
+          "kind": "math",
+          "value": "\\frac{T'}{\\alpha T}=\\frac{X''}{X}=-\\lambda,\\quad X''+\\lambda X=0,\\quad T'+\\alpha\\lambda T=0"
+        },
+        {
+          "kind": "text",
+          "value": "Eigenvalue proof. For a nontrivial X with zero endpoints, multiply −X''=λX by X and integrate by parts. The boundary term vanishes, so λ∫X²=∫(X')²>0; zero derivative everywhere would make X constant and then zero. Hence λ>0. Solving X=A cos(√λ x)+B sin(√λ x), the first endpoint forces A=0, and the second requires √λL=nπ for positive integers n."
+        },
+        {
+          "kind": "math",
+          "value": "\\lambda_n=(n\\pi/L)^2,\\qquad X_n(x)=\\sin(n\\pi x/L),\\qquad T_n(t)=e^{-\\alpha\\lambda_nt}"
+        },
+        {
+          "kind": "text",
+          "value": "Orthogonality proof. For distinct eigenvalues multiply the equation for X_n by X_m and the equation for X_m by X_n, subtract, and integrate. The left boundary expression [X_m X_n'−X_n X_m'] vanishes under homogeneous Dirichlet conditions. Thus (λ_n−λ_m)∫X_nX_m=0. For the same n, integration of sin² gives L/2."
+        },
+        {
+          "kind": "math",
+          "value": "\\int_0^L X_nX_m\\,dx=\\frac L2\\delta_{nm}"
+        },
+        {
+          "kind": "text",
+          "value": "Expand f in the sine basis. For regular initial data and t>0, the exponential factors give rapid convergence and justify termwise differentiation on intervals away from t=0. The initial series converges in L² for square-integrable f; pointwise recovery requires appropriate regularity. Completeness of the sine basis is a Fourier theorem, not a consequence of orthogonality alone."
+        },
+        {
+          "kind": "math",
+          "value": "u(x,t)=\\sum_{n=1}^\\infty b_n e^{-\\alpha(n\\pi/L)^2t}\\sin(n\\pi x/L),\\quad b_n=\\frac2L\\int_0^L f(x)\\sin(n\\pi x/L)\\,dx"
+        },
+        {
+          "kind": "text",
+          "value": "Worked example. Let f(x)=3sin(πx/L)−2sin(3πx/L). Orthogonality makes b1=3,b3=−2 and every other coefficient zero. The solution is 3e^(−απ²t/L²)sin(πx/L)−2e^(−9απ²t/L²)sin(3πx/L). The third mode decays nine times faster."
+        },
+        {
+          "kind": "text",
+          "value": "Harder example. Let f(x)=x(L−x). Set k=nπ/L. Integrate ∫x(L−x)sin(kx) twice by parts: the first boundary term vanishes; the second boundary term contains sin(kL)=sin0=0. The remaining integral is (2/k²)∫sin(kx)dx=2(1−(−1)^n)/k³. Therefore b_n=4L²(1−(−1)^n)/(n³π³). Only odd modes survive, consistent with symmetry about L/2."
+        },
+        {
+          "kind": "text",
+          "value": "Neumann case. For X'(0)=X'(L)=0, the same energy argument gives λ≥0. At λ=0, X is constant and T is constant. Positive eigenvalues are (nπ/L)² with cosine eigenfunctions. The constant coefficient is the mean f_bar=∫f/L, not twice the mean. Every nonconstant mode decays, leaving f_bar, consistent with conservation."
+        },
+        {
+          "kind": "math",
+          "value": "u=\\bar f+\\sum_{n=1}^\\infty a_ne^{-\\alpha(n\\pi/L)^2t}\\cos(n\\pi x/L),\\qquad a_n=\\frac2L\\int_0^L f(x)\\cos(n\\pi x/L)\\,dx"
+        },
+        {
+          "kind": "text",
+          "value": "Wave equation with fixed endpoints. Spatial eigenfunctions are identical but time satisfies T''+c²λT=0. Given displacement f and velocity g, project both onto the sine basis; the coefficient of sin(ω_n t) equals the velocity coefficient divided by ω_n, not simply the velocity coefficient."
+        },
+        {
+          "kind": "math",
+          "value": "u=\\sum_{n=1}^\\infty\\left[b_n\\cos(\\omega_nt)+\\frac{d_n}{\\omega_n}\\sin(\\omega_nt)\\right]\\sin(n\\pi x/L),\\quad \\omega_n=cn\\pi/L"
+        },
+        {
+          "kind": "text",
+          "value": "Here b_n=(2/L)∫f sin(nπx/L) and d_n=(2/L)∫g sin(nπx/L). Example: f=0,g=V sin(2πx/L) gives u=(V/ω₂)sin(ω₂t)sin(2πx/L), satisfying both initial conditions."
+        },
+        {
+          "kind": "text",
+          "value": "Nonhomogeneous boundary trick. For constant endpoint temperatures A,B subtract the steady profile U=A+(B−A)x/L. Then v=u−U obeys homogeneous boundaries and the heat equation with initial f−U. For time-dependent lifting a source term generally appears; do not simply discard it. Robin eigenvalues are an optional extension and generally solve a transcendental equation rather than nπ/L."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove that distinct Neumann eigenfunctions are orthogonal.\",\"answer\":\"Repeat the subtraction argument for −X''=λX. Both endpoint derivatives vanish, so the boundary Wronskian vanishes and distinct λ imply zero inner product.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"For f(x)=1 on (0,L) with zero Dirichlet endpoints for t>0, find b_n.\",\"answer\":\"Integrate sin: b_n=2(1−(−1)^n)/(nπ). Initial data are incompatible at the endpoints in the classical continuous sense, but the sine series represents the interior/L² initial field.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Find the fixed-end wave solution for f=sin(πx/L),g=0.\",\"answer\":\"Only n=1 is excited; u=cos(cπt/L)sin(πx/L).\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam sequence: separate, solve all sign cases of the eigenvalue, normalize, project initial data, check boundary conditions and convergence. Next: derive Fourier projection systematically."
         }
       ],
       "formulas": [
@@ -980,9 +1412,41 @@ export default {
           "units": "u units",
           "conditions": "zero Dirichlet endpoints, suitable initial data",
           "example": "Initial sin(πx/L) gives only n=1."
+        },
+        {
+          "id": "aml2050-separation-f2",
+          "tex": "\\lambda_n=(n\\pi/L)^2",
+          "variables": "n positive integer,L interval length",
+          "units": "1/length²",
+          "conditions": "homogeneous Dirichlet",
+          "example": "n=2,L=1 gives 4π²"
+        },
+        {
+          "id": "aml2050-separation-f3",
+          "tex": "b_n=\\frac2L\\int_0^L f(x)\\sin(n\\pi x/L)dx",
+          "variables": "f initial field",
+          "units": "f units",
+          "conditions": "sine projection",
+          "example": "f=sin(πx/L) gives b1=1"
+        },
+        {
+          "id": "aml2050-separation-f4",
+          "tex": "T_n=e^{-\\alpha\\lambda_nt}",
+          "variables": "α diffusivity,λ eigenvalue",
+          "units": "dimensionless factor",
+          "conditions": "heat equation",
+          "example": "third mode decays 9× first"
+        },
+        {
+          "id": "aml2050-separation-f5",
+          "tex": "\\omega_n=cn\\pi/L",
+          "variables": "c wave speed",
+          "units": "rad/time",
+          "conditions": "fixed-end string",
+          "example": "n=1 fundamental"
         }
       ],
-      "shortNotes": "Set u=XT in heat equation. Divide to obtain T'/(DT)=X''/X=−λ. Initial sin(πx/L) gives only n=1."
+      "shortNotes": "Separate into X''+λX=0 and a temporal ODE. Dirichlet eigenvalues (nπ/L)², sine modes; Neumann cosine modes plus constant. Orthogonality by integrated Wronskian. Heat modes decay exponentially; wave modes oscillate. For nonzero constant boundaries subtract steady state first."
     },
     {
       "id": "aml2050-fourier-series",
