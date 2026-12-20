@@ -1,0 +1,90 @@
+{
+  "sourceCommit": "b934f6560ce17001053488840830819b4ab0bea0",
+  "method": "Count alphabetic words in original theory text and supplementary lesson prose, excluding inline/delimited equations, quiz solutions, metadata and revision summaries. Counts include existing worked-example prose.",
+  "chapters": [
+    {
+      "id": "aml2050-ode-separable",
+      "title": "ODE foundations and separable equations",
+      "words": 545,
+      "minimum": 2725
+    },
+    {
+      "id": "aml2050-ode-linear",
+      "title": "Exact and linear first-order ODEs",
+      "words": 550,
+      "minimum": 2750
+    },
+    {
+      "id": "aml2050-ode-higher",
+      "title": "Higher-order linear ODEs",
+      "words": 545,
+      "minimum": 2725
+    },
+    {
+      "id": "aml2050-prob-events",
+      "title": "Counting and probability axioms",
+      "words": 553,
+      "minimum": 2765
+    },
+    {
+      "id": "aml2050-prob-conditional",
+      "title": "Conditional probability and independence",
+      "words": 539,
+      "minimum": 2695
+    },
+    {
+      "id": "aml2050-prob-discrete",
+      "title": "Discrete random variables and moments",
+      "words": 578,
+      "minimum": 2890
+    },
+    {
+      "id": "aml2050-prob-continuous",
+      "title": "Continuous random variables",
+      "words": 536,
+      "minimum": 2680
+    },
+    {
+      "id": "aml2050-conservation",
+      "title": "Conservation-law modelling",
+      "words": 853,
+      "minimum": 4265
+    },
+    {
+      "id": "aml2050-pde-models",
+      "title": "Wave, diffusion and classification",
+      "words": 678,
+      "minimum": 3390
+    },
+    {
+      "id": "aml2050-pde-boundaries",
+      "title": "Boundary conditions and Laplace equation",
+      "words": 708,
+      "minimum": 3540
+    },
+    {
+      "id": "aml2050-separation",
+      "title": "Separation of variables",
+      "words": 702,
+      "minimum": 3510
+    },
+    {
+      "id": "aml2050-fourier-series",
+      "title": "Fourier series and orthogonality",
+      "words": 981,
+      "minimum": 4905
+    },
+    {
+      "id": "aml2050-fourier-transform",
+      "title": "Fourier transforms",
+      "words": 922,
+      "minimum": 4610
+    },
+    {
+      "id": "aml2050-laplace-transform",
+      "title": "Laplace transforms",
+      "words": 1026,
+      "minimum": 5130
+    }
+  ]
+}
