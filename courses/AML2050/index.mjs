@@ -364,6 +364,66 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Unordered pairs from six objects?\",\"answer\":\"15.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Prerequisites and objectives: elementary set algebra, finite sums and factorials. Construct a sample space before assigning probabilities; distinguish order, replacement and indistinguishable objects. Probability is a measure of events, not necessarily a ratio of counts."
+        },
+        {
+          "kind": "text",
+          "value": "Counting principle: if each of m first choices permits exactly n second choices, the ordered pairs form m disjoint sets of size n, hence mn possibilities. Repeating proves the product rule. Selecting r distinct objects in order gives n(n−1)…(n−r+1). Forgetting order partitions the ordered selections into classes of size r!, proving the combination formula."
+        },
+        {
+          "kind": "math",
+          "value": "{}^nP_r=\\frac{n!}{(n-r)!},\\qquad {n\\choose r}=\\frac{n!}{r!(n-r)!}"
+        },
+        {
+          "kind": "text",
+          "value": "Multinomial coefficient: arrange n distinct labels in n! ways, then identify arrangements differing only by permutations of n_i indistinguishable labels within type i. Each equivalence class has size ∏n_i!, so the number of distinct arrangements is n!/∏n_i!. For example, a sequence of 8 tests containing 3 passes of type A, 2 of type B and 3 of type C has 560 arrangements."
+        },
+        {
+          "kind": "text",
+          "value": "Probability space: Ω is the set of outcomes, events belong to a sigma algebra closed under complements and countable unions, and P is nonnegative, normalized at Ω and countably additive on disjoint events. In a finite uniform space each elementary outcome has mass 1/|Ω|, so only in this case may we use favourable count divided by total count."
+        },
+        {
+          "kind": "math",
+          "value": "P(\\Omega)=1,\\qquad P\\left(\\bigcup_{i=1}^{\\infty} A_i\\right)=\\sum_{i=1}^{\\infty}P(A_i)\\quad(A_i\\cap A_j=\\varnothing,\\ i\\ne j)"
+        },
+        {
+          "kind": "text",
+          "value": "Consequences with proofs: Ω is the disjoint union of A and its complement, giving P(Aᶜ)=1−P(A). If A⊆B, decompose B=A∪(B\\A) to obtain monotonicity. For arbitrary A,B partition their union into A\\B, A∩B and B\\A; adding the two probabilities counts the intersection twice."
+        },
+        {
+          "kind": "math",
+          "value": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
+        },
+        {
+          "kind": "text",
+          "value": "For three events, add individual masses, subtract pairwise intersections and add the triple intersection: an outcome belonging to k events is counted k−C(k,2)+C(k,3)=1 for k=1,2,3. Dropping intersection corrections yields the union bound. This is useful in engineering reliability without an independence assumption."
+        },
+        {
+          "kind": "text",
+          "value": "Worked example. A lot contains 12 components, 4 defective and 8 sound. A uniform sample of 3 without replacement contains exactly one defective with probability C(4,1)C(8,2)/C(12,3)=112/220=28/55. The event of at least one defect has probability 1−C(8,3)/C(12,3)=41/55. Do not multiply marginal probabilities as if the draws were independent."
+        },
+        {
+          "kind": "text",
+          "value": "Example with unequal outcomes. Two fair dice yield 36 ordered pairs, not 11 equally likely sums. Sum 7 occurs in six ordered pairs and sum 2 in one. Replacing Ω with a coarser set requires carrying the induced masses, not declaring them uniform."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove Pascal's identity C(n,r)=C(n−1,r)+C(n−1,r−1).\",\"answer\":\"Partition r-subsets according to whether they contain one distinguished object. Those excluding it choose r of the remaining n−1; those including it choose r−1. The classes are disjoint and exhaustive.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Five independently manufactured positions may be labelled A or B. How many binary strings have exactly two A labels?\",\"answer\":\"Choose the two positions of A: C(5,2)=10. Independence is irrelevant to this count; it matters when assigning probabilities.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove P(A∩B)≥P(A)+P(B)−1.\",\"answer\":\"The addition formula gives P(A∩B)=P(A)+P(B)−P(A∪B). Since P(A∪B)≤1, the bound follows.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam checks: state whether outcomes are equally likely, distinguish ordered selections from subsets, use complements for at-least-one events and never assume disjoint means independent. Next: conditional probability changes the reference population."
         }
       ],
       "formulas": [
@@ -374,9 +434,33 @@ export default {
           "units": "dimensionless",
           "conditions": "any events",
           "example": "Probabilities .4,.5 and intersection .2 give union .7."
+        },
+        {
+          "id": "aml2050-prob-events-f2",
+          "tex": "{n\\choose r}=\\frac{n!}{r!(n-r)!}",
+          "variables": "n population size,r subset size",
+          "units": "dimensionless count",
+          "conditions": "integer 0≤r≤n",
+          "example": "C(12,3)=220"
+        },
+        {
+          "id": "aml2050-prob-events-f3",
+          "tex": "P(A^c)=1-P(A)",
+          "variables": "A event",
+          "units": "dimensionless",
+          "conditions": "probability space",
+          "example": "P(A)=0.2 gives 0.8"
+        },
+        {
+          "id": "aml2050-prob-events-f4",
+          "tex": "P(A\\cup B)\\le P(A)+P(B)",
+          "variables": "A,B events",
+          "units": "dimensionless",
+          "conditions": "no independence required",
+          "example": "failure modes each 0.01 give union ≤0.02"
         }
       ],
-      "shortNotes": "Events are subsets of a sample space. Probability is normalized, nonnegative and countably additive on disjoint events. Probabilities .4,.5 and intersection .2 give union .7."
+      "shortNotes": "Product rule counts sequential choices; combinations divide ordered selections by r!. Multinomial counts divide by repeated-label factorials. Probability axioms yield complements, monotonicity, inclusion–exclusion and union bound. Uniform counting requires equiprobable elementary outcomes."
     },
     {
       "id": "aml2050-prob-conditional",
@@ -398,6 +482,62 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Can disjoint positive-probability events be independent?\",\"answer\":\"No.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Objectives: update probabilities using information, derive total probability and Bayes' theorem, and distinguish independence from mutual exclusion. Conditional probability rescales the mass on the event being observed."
+        },
+        {
+          "kind": "math",
+          "value": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)},\\qquad P(B)>0"
+        },
+        {
+          "kind": "text",
+          "value": "For fixed B of positive probability, this defines a probability measure: nonnegative, Ω has mass one, and disjoint events A_i yield disjoint intersections A_i∩B; countable additivity of P then gives additivity after dividing by P(B). The multiplication rule follows by rearrangement. Repeated application gives the chain rule, provided conditioning events have positive mass."
+        },
+        {
+          "kind": "math",
+          "value": "P(A_1\\cap\\cdots\\cap A_n)=P(A_1)\\prod_{k=2}^{n}P(A_k\\mid A_1\\cap\\cdots\\cap A_{k-1})"
+        },
+        {
+          "kind": "text",
+          "value": "Total probability theorem: if B_i form a finite or countable partition of Ω with positive probabilities, A is the disjoint union of A∩B_i. Add the masses and apply the multiplication rule. Bayes' formula follows by dividing the joint mass P(A∩B_j) by P(A)."
+        },
+        {
+          "kind": "math",
+          "value": "P(A)=\\sum_i P(A\\mid B_i)P(B_i),\\qquad P(B_j\\mid A)=\\frac{P(A\\mid B_j)P(B_j)}{\\sum_i P(A\\mid B_i)P(B_i)}"
+        },
+        {
+          "kind": "text",
+          "value": "Engineering example: production lines L1 and L2 supply 70% and 30% of parts, with defect rates 1% and 4%. The total defect probability is 0.7×0.01+0.3×0.04=0.019. A defective part came from L2 with conditional probability 0.012/0.019=12/19. This exceeds its prior 0.3 because defect evidence favours L2."
+        },
+        {
+          "kind": "text",
+          "value": "Independence is the factorization P(A∩B)=P(A)P(B), valid even when one event has zero probability. When P(B)>0 this is equivalent to P(A|B)=P(A). If A and B are independent, A and Bᶜ are independent: subtract P(A∩B) from P(A) to get P(A)(1−P(B)). Complementing both gives the remaining case."
+        },
+        {
+          "kind": "text",
+          "value": "Mutual independence of n events requires factorization for every nonempty subcollection, not just pairs. Counterexample: toss two fair coins. A is first heads, B second heads, C equal faces. Each event has mass 1/2 and each pair intersection mass 1/4. The triple intersection is HH with mass 1/4, not 1/8, so pairwise independence is weaker."
+        },
+        {
+          "kind": "text",
+          "value": "Conditional independence is dependence relative to information. Two independent fair coin results become dependent given that they are equal: if first is heads, second must be heads. Conversely a common hidden cause can induce marginal dependence even if observations are independent conditional on that cause."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"A bag has 3 red and 2 blue balls. Draw two without replacement. Find P(first red | second red).\",\"answer\":\"P(both red)=(3/5)(2/4)=3/10. By symmetry P(second red)=3/5. Divide to get 1/2.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Show that disjoint events with positive probabilities cannot be independent.\",\"answer\":\"Disjointness gives intersection probability zero, whereas the product of their strictly positive probabilities is positive.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Two sensors have independent false-alarm probabilities 0.02 and 0.03. Find probability of at least one false alarm.\",\"answer\":\"Complement both alarms absent: 1−0.98×0.97=0.0494. Independence is the reason the complement probabilities multiply.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam strategy: draw a partition tree, multiply along branches, add disjoint branches and normalize only after identifying the conditioning event. Avoid confusing P(A|B) with P(B|A). Next: assign numerical values to outcomes via random variables."
         }
       ],
       "formulas": [
@@ -408,9 +548,33 @@ export default {
           "units": "dimensionless",
           "conditions": "positive conditioning probabilities",
           "example": "Two equally likely boxes have red fractions .2,.8; observing red gives posterior .8 for second."
+        },
+        {
+          "id": "aml2050-prob-conditional-f2",
+          "tex": "P(A\\mid B)=P(A\\cap B)/P(B)",
+          "variables": "A,B events",
+          "units": "dimensionless",
+          "conditions": "P(B)>0",
+          "example": "3/10 divided by 3/5 gives 1/2"
+        },
+        {
+          "id": "aml2050-prob-conditional-f3",
+          "tex": "P(B_j\\mid A)=\\frac{P(A\\mid B_j)P(B_j)}{\\sum_iP(A\\mid B_i)P(B_i)}",
+          "variables": "B_i partition, A evidence",
+          "units": "dimensionless",
+          "conditions": "P(A)>0",
+          "example": "defective part from L2:12/19"
+        },
+        {
+          "id": "aml2050-prob-conditional-f4",
+          "tex": "P(A\\cap B)=P(A)P(B)",
+          "variables": "independent events",
+          "units": "dimensionless",
+          "conditions": "independence assumed or verified",
+          "example": "two independent coin heads:1/4"
         }
       ],
-      "shortNotes": "Conditioning restricts the sample space and renormalizes probability. Sum intersections over a partition to obtain total probability; divide to obtain Bayes' rule. Two equally likely boxes have red fractions .2,.8; observing red gives posterior .8 for second."
+      "shortNotes": "Conditional probability restricts and normalizes a measure. Chain rule multiplies successive conditionals. Total probability sums over a partition; Bayes reverses conditioning. Independence is factorization, not disjointness; pairwise is weaker than mutual."
     },
     {
       "id": "aml2050-prob-discrete",
@@ -432,6 +596,74 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Mean of Binomial(10,.3)?\",\"answer\":\"3.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Prerequisites: probability axioms, sums, binomial theorem. A random variable is a measurable real-valued function on Ω. Its distribution records induced probabilities, so distinct outcomes with the same numerical value contribute to the same mass. A discrete variable has countable support."
+        },
+        {
+          "kind": "math",
+          "value": "p_X(x)=P(X=x),\\quad p_X(x)\\ge0,\\quad \\sum_xp_X(x)=1,\\qquad F_X(t)=\\sum_{x\\le t}p_X(x)"
+        },
+        {
+          "kind": "text",
+          "value": "The CDF is nondecreasing, right continuous, tends to zero at −∞ and one at +∞. For a discrete law, its jump at x equals p_X(x), since F(x)−F(x−)=P(X=x). For any a<b, P(a<X≤b)=F(b)−F(a)."
+        },
+        {
+          "kind": "text",
+          "value": "Expectation is a weighted sum of values, not the most likely value. For an integrable variable, ∑|x|p(x)<∞; then regrouping terms is legitimate. The law of the unconscious statistician follows by collecting outcomes having the same g(x). Linearity follows from linearity of summation over the joint distribution, with no independence needed."
+        },
+        {
+          "kind": "math",
+          "value": "E[g(X)]=\\sum_x g(x)p_X(x),\\qquad E[aX+bY]=aE[X]+bE[Y]"
+        },
+        {
+          "kind": "text",
+          "value": "Variance is the mean squared deviation about μ. Expanding (X−μ)² yields E[X²]−2μE[X]+μ²=E[X²]−μ². This also proves Var(aX+b)=a²Var(X). Variance is zero exactly when X equals its mean almost surely. Units are squared units of X."
+        },
+        {
+          "kind": "math",
+          "value": "\\operatorname{Var}(X)=E[X^2]-E[X]^2"
+        },
+        {
+          "kind": "text",
+          "value": "Bernoulli law: I=1 on success and zero otherwise. E[I]=p and I²=I, hence Var(I)=p(1−p). Binomial law counts successes among n independent Bernoulli trials with common p. Each pattern with k successes has probability p^k(1−p)^(n−k); multiply by the number of patterns. Its mean np follows by summing indicators, and its variance np(1−p) follows because independent indicators have zero covariance."
+        },
+        {
+          "kind": "math",
+          "value": "P(X=k)={n\\choose k}p^k(1-p)^{n-k},\\quad k=0,\\ldots,n"
+        },
+        {
+          "kind": "text",
+          "value": "Poisson law models nonnegative counts with rate parameter λ>0. Normalization follows from the exponential power series. Shifting the index in ∑k e^(−λ)λ^k/k! gives E[X]=λ; shifting twice gives E[X(X−1)]=λ². Thus E[X²]=λ²+λ and variance λ. It is the fixed-λ limit of Binomial(n,λ/n): for fixed k, the falling factorial divided by n^k tends to one, and (1−λ/n)^n tends to e^(−λ)."
+        },
+        {
+          "kind": "math",
+          "value": "P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!},\\quad k=0,1,\\ldots"
+        },
+        {
+          "kind": "text",
+          "value": "Worked example. A machine has four independent inspection stages with failure probability 0.1 per stage. The probability of at least two failures is 1−0.9⁴−4(0.1)(0.9³)=0.0523. Mean failures 0.4, variance 0.36. A binomial model requires independent stages and identical failure probabilities."
+        },
+        {
+          "kind": "text",
+          "value": "Supporting extensions, only if prescribed: geometric law on 1,2,… gives waiting time until first success, p(1−p)^(k−1). Hypergeometric law samples without replacement, with P(X=k)=C(K,k)C(N−K,n−k)/C(N,n). Unlike binomial trials, draws without replacement are generally dependent."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"A variable has masses P(X=−1)=1/4,P(X=0)=1/2,P(X=3)=1/4. Compute mean and variance.\",\"answer\":\"Mean −1/4+3/4=1/2. Second moment 1/4+9/4=5/2. Variance 5/2−1/4=9/4.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove that E[(X−a)²] is minimized over real a at a=E[X].\",\"answer\":\"Write X−a=(X−μ)+(μ−a). Expand and take expectation. The cross term vanishes, leaving Var(X)+(μ−a)², minimized uniquely at μ.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"For Poisson λ=2, find P(X≤1).\",\"answer\":\"P(0)+P(1)=e^(−2)(1+2)=3e^(−2).\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam checks: normalize masses, do not confuse CDF with PMF, remember linearity needs no independence but variance additivity needs zero covariance. Next: replace sums by integrals for continuous laws."
         }
       ],
       "formulas": [
@@ -442,9 +674,41 @@ export default {
           "units": "X squared",
           "conditions": "finite second moment",
           "example": "Fair Bernoulli has variance 1/4."
+        },
+        {
+          "id": "aml2050-prob-discrete-f2",
+          "tex": "E[X]=\\sum_x xp_X(x)",
+          "variables": "x support,p_X mass",
+          "units": "units of X",
+          "conditions": "absolute integrability",
+          "example": "masses 1/4,1/2,1/4 at −1,0,3 give 1/2"
+        },
+        {
+          "id": "aml2050-prob-discrete-f3",
+          "tex": "\\operatorname{Var}(X)=E[X^2]-\\mu^2",
+          "variables": "μ mean",
+          "units": "X units squared",
+          "conditions": "finite second moment",
+          "example": "Bernoulli variance p(1−p)"
+        },
+        {
+          "id": "aml2050-prob-discrete-f4",
+          "tex": "P(X=k)={n\\choose k}p^k(1-p)^{n-k}",
+          "variables": "n trials,p success chance,k count",
+          "units": "dimensionless",
+          "conditions": "independent equal-p trials",
+          "example": "n=4,p=.1,k=0 gives .6561"
+        },
+        {
+          "id": "aml2050-prob-discrete-f5",
+          "tex": "P(X=k)=e^{-\\lambda}\\lambda^k/k!",
+          "variables": "λ mean count",
+          "units": "dimensionless",
+          "conditions": "Poisson model",
+          "example": "λ=2,k=1 gives 2e⁻²"
         }
       ],
-      "shortNotes": "A PMF assigns masses summing to one. A CDF accumulates mass at or below x. Fair Bernoulli has variance 1/4."
+      "shortNotes": "PMF masses sum to one; CDF jumps equal masses. E[g(X)] is a weighted sum. Variance E[X²]−μ². Bernoulli mean p, variance p(1−p); binomial np,np(1−p); Poisson λ,λ. Geometric/hypergeometric are supplementary unless assigned."
     },
     {
       "id": "aml2050-prob-continuous",
@@ -466,6 +730,74 @@ export default {
         {
           "kind": "quiz",
           "value": "{\"question\":\"Can density exceed one?\",\"answer\":\"Yes.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Objectives: distinguish density from probability, derive CDF and moments, use uniform/exponential/normal models. A continuous distribution with density f assigns probability to intervals by integrating f. The probability of an individual value is zero even when its density is positive."
+        },
+        {
+          "kind": "math",
+          "value": "f_X(x)\\ge0,\\quad\\int_{-\\infty}^{\\infty}f_X(x)\\,dx=1,\\quad F_X(t)=\\int_{-\\infty}^{t}f_X(x)\\,dx"
+        },
+        {
+          "kind": "text",
+          "value": "Fundamental theorem of calculus gives F'=f at points where f is continuous (almost everywhere for integrable densities). Density has inverse units of X and may exceed one. The area, not the height, is a probability. CDFs also describe distributions that have no density, so continuity of F alone is not a sufficient density assumption."
+        },
+        {
+          "kind": "math",
+          "value": "E[g(X)]=\\int_{-\\infty}^{\\infty}g(x)f_X(x)\\,dx,\\quad \\operatorname{Var}(X)=E[X^2]-E[X]^2"
+        },
+        {
+          "kind": "text",
+          "value": "Uniform law on [a,b], b>a: constant density 1/(b−a) by normalization. Integrating x gives (a+b)/2; integrating x² gives (a²+ab+b²)/3; subtract mean squared to obtain (b−a)²/12. Example: measurement error uniform on [−0.2,0.2] mm has mean zero and standard deviation 0.4/√12 mm."
+        },
+        {
+          "kind": "text",
+          "value": "Exponential law with rate λ>0: density λe^(−λx) on x≥0. Integrate to obtain survival e^(−λx). Integration by parts yields E[X]=1/λ and E[X²]=2/λ², hence Var=1/λ². Memorylessness follows by dividing survival at s+t by survival at s. This is a constant hazard model, not appropriate for every ageing component."
+        },
+        {
+          "kind": "math",
+          "value": "P(X>s+t\\mid X>s)=e^{-\\lambda t}=P(X>t),\\quad s,t\\ge0"
+        },
+        {
+          "kind": "text",
+          "value": "Normal law with mean μ and standard deviation σ>0 has bell-shaped density. Normalize by substitution z=(x−μ)/σ. To verify the standard Gaussian integral, square I=∫e^(−z²/2)dz, use Tonelli to write a plane integral, and change to polar coordinates: I²=2π∫₀∞r e^(−r²/2)dr=2π. Oddness gives E[Z]=0; integrating z²e^(−z²/2) by parts gives E[Z²]=1."
+        },
+        {
+          "kind": "math",
+          "value": "f_X(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\exp\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right),\\qquad P(X\\le x)=\\Phi((x-\\mu)/\\sigma)"
+        },
+        {
+          "kind": "text",
+          "value": "Worked example. Let f(x)=c x(2−x) on [0,2], zero otherwise. Integrate x(2−x) to get 4/3, so c=3/4. For 0≤t≤2, F(t)=3t²/4−t³/4. Symmetry about 1 gives mean 1; integrate x²f(x) to get 6/5, so variance 1/5. Check F(0)=0,F(2)=1."
+        },
+        {
+          "kind": "text",
+          "value": "Transformation technique (supporting): if Y=g(X) and g is strictly monotone differentiable with nonzero derivative, substitute inverse x=h(y) in the interval probability integral. Reversing limits for decreasing transformations produces the absolute Jacobian. If several inverse branches exist, sum their contributions."
+        },
+        {
+          "kind": "math",
+          "value": "f_Y(y)=f_X(h(y))|h'(y)|"
+        },
+        {
+          "kind": "text",
+          "value": "Example: X uniform on [−1,1], Y=X². For 0≤y≤1, P(Y≤y)=P(−√y≤X≤√y)=√y, so f_Y(y)=1/(2√y) for 0<y<1. The density is unbounded at zero but integrable."
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"A lifetime has exponential mean 100 hours. Find the probability of surviving an additional 50 hours given survival to 80 hours.\",\"answer\":\"λ=0.01 per hour. Memorylessness yields e^(−0.5), about 0.6065.\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"If X is normal with μ=10,σ=2, express P(8<X<14) using Φ.\",\"answer\":\"Standardize endpoints −1 and 2; result Φ(2)−Φ(−1).\"}"
+        },
+        {
+          "kind": "quiz",
+          "value": "{\"question\":\"Prove that the density of a uniform law on [0,1/4] can exceed one without violating probability axioms.\",\"answer\":\"The density equals 4 on an interval of length 1/4. Its total integral is 1 and every event probability is a nonnegative area bounded by 1.\"}"
+        },
+        {
+          "kind": "text",
+          "value": "Exam checks: include support, distinguish rate from scale, standardize normal thresholds and verify normalization before computing moments. Joint continuous distributions are supplementary unless assigned. Next: return to deterministic engineering fields and conservation."
         }
       ],
       "formulas": [
@@ -476,9 +808,41 @@ export default {
           "units": "density inverse X",
           "conditions": "absolutely continuous X",
           "example": "Uniform(0,4): P(1<X<3)=1/2."
+        },
+        {
+          "id": "aml2050-prob-continuous-f2",
+          "tex": "P(a<X\\le b)=\\int_a^b f_X(x)\\,dx",
+          "variables": "a,b endpoints,f density",
+          "units": "dimensionless probability",
+          "conditions": "absolutely continuous law",
+          "example": "uniform [0,2], interval [0,1] gives 1/2"
+        },
+        {
+          "id": "aml2050-prob-continuous-f3",
+          "tex": "E[X]=(a+b)/2,\\quad \\operatorname{Var}(X)=(b-a)^2/12",
+          "variables": "a,b uniform endpoints",
+          "units": "X units, X² units",
+          "conditions": "b>a",
+          "example": "[0,2] mean 1, variance 1/3"
+        },
+        {
+          "id": "aml2050-prob-continuous-f4",
+          "tex": "E[X]=1/\\lambda,\\quad \\operatorname{Var}(X)=1/\\lambda^2",
+          "variables": "λ exponential rate",
+          "units": "time,time² if λ inverse time",
+          "conditions": "λ>0",
+          "example": "λ=.01/h mean 100h"
+        },
+        {
+          "id": "aml2050-prob-continuous-f5",
+          "tex": "Z=(X-\\mu)/\\sigma",
+          "variables": "μ mean, σ standard deviation",
+          "units": "dimensionless",
+          "conditions": "normal X,σ>0",
+          "example": "X=14,μ=10,σ=2 gives Z=2"
         }
       ],
-      "shortNotes": "Density integrates to one; probability is area, not height. CDF integrates density from minus infinity. Uniform(0,4): P(1<X<3)=1/2."
+      "shortNotes": "Density is probability per unit x; interval probability is area. CDF is its integral. Uniform mean midpoint and variance width²/12. Exponential survival e^(−λt), mean 1/λ; normal standardize by σ. Transform via CDF or inverse Jacobian with all branches."
     },
     {
       "id": "aml2050-conservation",
