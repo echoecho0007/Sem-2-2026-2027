@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1
       - run: |
           mkdir -p shared-vendor/katex
           cp node_modules/katex/dist/katex.min.js node_modules/katex/dist/katex.min.css shared-vendor/katex/
@@ -30,6 +30,19 @@ jobs:
           for f in android-pilot/app/src/main/assets/*.mjs; do node --check "$f"; done
           node courses/AML2050/test.mjs
           node android-pilot/app/src/main/assets/runtime.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p browser-stage/courses
+          cp -r android-pilot/app/src/main/assets/. browser-stage/
+          cp -r shared-vendor/. browser-stage/
+          cp -r courses/AML2050 browser-stage/courses/
+          node tests/runtime-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AcademicHub-QA-Screenshots
+          path: qa-screenshots/
+          if-no-files-found: ignore
       - run: gradle -p android-pilot assembleDebug
       - uses: actions/upload-artifact@v4
         with:
