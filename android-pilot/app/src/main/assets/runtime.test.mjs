@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import course from '../../../../../courses/AML2050/index.mjs';
 import {schedule,statistics,teachingDay} from './attendance-core.mjs';
-import {chapterSections,modules} from './notes-structure.mjs';
+import {chapterSections as buildSections} from './notes-structure.mjs';
+import {modules,sections as sectionMetadata} from '../../../../../courses/AML2050/structure.mjs';
+const chapterSections=(c,i)=>buildSections(c,sectionMetadata[i]);
 import katex from 'katex';
 assert.equal(teachingDay('2027-01-09'),2);assert.equal(teachingDay('2027-04-13'),4);assert.equal(teachingDay('2027-04-29'),5);
 for(const d of ['2027-01-14','2027-01-29','2027-02-22','2027-03-12','2027-03-23','2027-04-19','2027-04-30'])assert.equal(teachingDay(d),null,d);
