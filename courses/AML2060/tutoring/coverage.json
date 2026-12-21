@@ -33,7 +33,7 @@
       ],
       "remaining": [
         "Academic review of terminology and examples",
-        "KaTeX and browser validation of newly authored content",
+        "Integrated browser rendering of newly authored content",
         "Visual QA on Android"
       ],
       "reading": "H 2.2–2.6, 3.16–3.18; N 1.2–1.3, 1.6; H 2.10 as loading background"
@@ -241,7 +241,7 @@
   "evidence": {
     "lastBuiltAndroidCommit": "38269ca525c7a343843365f7723cfd30b6fff74b",
     "tutoringRuntimeAssertions": 635,
-    "method": "Executed fetched module definitions in JavaScript after adapting ESM imports/exports for the tool runtime; validated IDs, counts, sampled plot values and mathematical invariants. Node/KaTeX/browser tests for new edition not yet executed.",
+    "method": "Executed fetched module definitions in JavaScript after adapting ESM imports/exports for the tool runtime; validated IDs, counts, sampled plot values and mathematical invariants. Extracted KaTeX 0.16.22 from the previously delivered APK and rendered 23 new display/formula expressions from the fetched source in Node; all passed. New integrated browser/native tests remain pending.",
     "currentChapter1": {
       "newProseWordCount": 4852,
       "newDisplayEquations": 15,
@@ -250,7 +250,8 @@
       "additionalInteractive": 6,
       "additionalStaticPlotSpecs": 7,
       "additionalSVG": 2
-    }
+    },
+    "katexRendered": 23
   },
   "next": "Chapter 2: uncertainty propagation; preserve all prior block and chapter IDs. Reconcile new course module with latest shared runtime before packaging."
 }
