@@ -169,8 +169,12 @@
       "chapter": 10,
       "title": "Boundary and Laplace",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "Four guided sessions; two new explorers; four checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §§1.4, 6.1–6.2 (harmonic and boundary excerpts inspected)",
+        "Strauss 2e Ch. 7 Green identities (supporting extension; selected chapter introduction inspected)",
+        "Kreyszig 9e §12.10 (course plan mapping)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -218,5 +222,5 @@
     "Weibull hazard, normal approximation, covariance and inverse-transform sampling are supporting extensions, not confirmed instructor requirements.",
     "Variable-area diffusion and Péclet scaling are supporting engineering examples; instructor-specific requirements not confirmed."
   ],
-  "next": "Chapter 10 boundary conditions and harmonic functions; complete cumulative revision III."
+  "next": "Chapters 11–12 separation of variables and Fourier series; complete revision IV."
 }

@@ -30,3 +30,26 @@ tutoringRevision.push({
     "answer": "The masses at 0,1,2 are \\(0.25(0.8)^2+0.75(0.98)^2=0.8803\\), \\(0.25(0.32)+0.75(0.0392)=0.1094\\), and \\(0.25(0.04)+0.75(0.0004)=0.0103\\). They sum to one. Bayes gives \\(0.08/0.1094=400/547\\). The mean is \\(0.1094+2(0.0103)=0.13\\), second moment \\(0.1094+4(0.0103)=0.1506\\), variance \\(0.1506-0.13^2=0.1337\\). The marginal rate is 0.065, but the joint failure probability 0.0103 exceeds \\(0.065^2\\); the common mode induces dependence."
   }
 });
+
+tutoringRevision.push({
+  "title": "Continuous probability to PDE mastery · Chapters 7–9",
+  "sections": [
+    {
+      "title": "Probability density and transport",
+      "text": "An absolutely continuous probability law has nonnegative density of integral one. Interval probabilities are integrals, not density heights. The exponential survival law solves a first-order decay ODE; a Gaussian profile spreads under heat evolution, with variance increasing by \\(2\\alpha t\\). A probability density and a conserved physical density use the same integration logic, though their units and normalization differ."
+    },
+    {
+      "title": "Conservation to governing equations",
+      "text": "Write inventory before differentiating. For a fixed volume, outward flux subtracts from inventory, giving \\(u_t+\\nabla\\cdot J=s\\) after localization. A closure such as \\(J=-D\\nabla u\\) gives diffusion. The derivative acts on the entire flux; spatially varying conductivity or cross-section must remain inside the derivative. Momentum balance for a string instead gives \\(u_{tt}=c^2u_{xx}\\)."
+    },
+    {
+      "title": "Classification and proof methods",
+      "text": "For principal part \\(Au_{xx}+2Bu_{xy}+Cu_{yy}\\), classify by \\(B^2-AC\\) with nonzero principal matrix. Derive characteristics by the chain rule; use d'Alembert's formula for whole-line waves. Heat modes decay like \\(e^{-\\alpha k^2t}\\); wave modes oscillate. Prove uniqueness by subtracting solutions and deriving a nonnegative energy identity with the correct boundary terms."
+    }
+  ],
+  "challenge": {
+    "question": "On \\(0<x<\\pi\\), a field initially equals \\(2\\sin x+\\sin3x\\). Compare the solutions of \\(u_t=2u_{xx}\\) and \\(u_{tt}=4u_{xx}\\) with fixed zero endpoints; the wave has zero initial velocity. Compute the quadratic heat energy and the wave energy, and prove their stated time behavior.",
+    "hint": "Evolve each sine separately. Orthogonality removes cross terms in the spatial integrals.",
+    "answer": "The heat solution is \\(2e^{-2t}\\sin x+e^{-18t}\\sin3x\\), with quadratic energy \\(E=\\frac\\pi4(4e^{-4t}+e^{-36t})\\). Its derivative is negative and equals \\(-2\\int u_x^2\\). The wave solution is \\(2\\cos2t\\sin x+\\cos6t\\sin3x\\). For \\(c=2\\), its mechanical energy is \\(\\frac12\\int(u_t^2+4u_x^2)=\\pi(4+9)=13\\pi\\); kinetic and elastic terms add using \\(\\sin^2+\\cos^2=1\\). Both satisfy zero endpoints; heat needs one initial profile while wave also matches zero initial velocity. Orthogonality proves the integrals, and the integration-by-parts identities establish the general energy laws."
+  }
+});

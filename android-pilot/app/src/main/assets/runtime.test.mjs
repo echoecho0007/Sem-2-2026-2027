@@ -114,3 +114,12 @@ near(waveModel(1,2,1,2),.5);near(waveModel(1,2,1,0),0);near(waveModel(1,2,1,4),0
 for(const k of [2,4,6]){const m0=heatModeModel(.5,0,k,0),m1=heatModeModel(.5,1,k,0);assert(m1.energy<m0.energy);near(m1.high/m1.low,.5*Math.exp(-.5*(k*k-1)))}
 for(const s of Object.values(pdeExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));const f=s.model(p);katex.renderToString(f.tex,{throwOnError:true,strict:'ignore'});assert(f.x1>f.x0&&f.y1>f.y0)}
 console.log('PASS: inventory balance, flux divergence, compact wave propagation and heat-mode decay');
+
+import {robinModel,harmonicModel} from '../../../../../courses/AML2050/tutoring/pde-explorers.mjs';
+for(const h of [0,2,20]){const m=robinModel(2,4,h,80,20);near(m.value(0),80);near(m.flux,m.convective);near(m.value(2),m.end)}
+near(robinModel(2,4,2,80,20).end,50);near(robinModel(2,4,0,80,20).end,80);
+for(const n of [1,4,8]){const m=harmonicModel(Math.PI,1,n,2);near(m.value(0,.5),0);near(m.value(Math.PI,.5),0);near(m.value(.7,0),0);near(m.value(.7,1),2*Math.sin(n*.7))}
+assert(harmonicModel(Math.PI,1,4,1).attenuation(.5)<harmonicModel(Math.PI,1,1,1).attenuation(.5));
+for(const s of Object.values(pdeExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));const f=s.model(p);katex.renderToString(f.tex,{throwOnError:true,strict:'ignore'});assert(f.x1>f.x0&&f.y1>f.y0);if(f.secondary)assert(f.secondary.x1>f.secondary.x0&&f.secondary.y1>f.secondary.y0)}
+for(const v of [...tutoringRevision[2].sections.map(s=>s.text),...Object.values(tutoringRevision[2].challenge)])for(const m of v.matchAll(/\\\(([\s\S]*?)\\\)/g))katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});
+console.log('PASS: Robin flux equality, harmonic plate boundaries and spatial attenuation, cumulative revision III');
