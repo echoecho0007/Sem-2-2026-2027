@@ -35,6 +35,9 @@ try{
  await explorer.getByRole('button',{name:'Reset exploration'}).click();await explorer.screenshot({path:'qa-screenshots/tutoring-escape.png'});
  assert.equal(await page.locator('main .math-error').count(),0);
  assert(!(await page.locator('.book-page').innerText()).includes('$'));
+ await index();await page.locator('main').getByRole('button',{name:/^2\. /}).first().click();await page.getByLabel('Current section').selectOption('1');
+ explorer=page.locator('.tutor-explorer');await explorer.getByLabel('Cross-partial mismatch δ').fill('1');await explorer.getByText(/circulation = 1\.000/).waitFor();await explorer.screenshot({path:'qa-screenshots/tutoring-path.png'});
+ await page.getByLabel('Current section').selectOption('4');explorer=page.locator('.tutor-explorer');await explorer.getByLabel('Feedback coefficient p').fill('0');await explorer.getByText(/total 8\.000/).waitFor();await explorer.screenshot({path:'qa-screenshots/tutoring-response.png'});
  await nav('Formulas').click();assert.equal(await page.locator('main .math-error').count(),0);assert.equal(await page.locator('main .equation').count(),64);await page.locator('main input').first().fill('Fourier');assert(await page.locator('main .equation').count()>0);await page.screenshot({path:'qa-screenshots/formulas-mobile.png',fullPage:true});
  await nav('Attendance').click();await page.getByRole('heading',{name:'Attendance',exact:true}).waitFor();
  const att=name=>page.locator('.att-tabs').getByRole('button',{name,exact:true});

@@ -79,8 +79,10 @@
       "chapter": 2,
       "title": "Exact and linear ODEs",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "Four guided sessions authored; two new explorers and six checkpoints",
+      "sourceReferences": [
+        "Kreyszig 9e §§1.4–1.5 (contents verified)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -197,5 +199,5 @@
     "Euler numerical steps for intuition only",
     "Existence and uniqueness theorem details as supporting theory; instructor scope not verified"
   ],
-  "next": "Chapter 2 guided tutoring; complete remaining chapters in sequence, verify source coverage and tests."
+  "next": "Chapter 3 guided tutoring; remaining chapters, source coverage and academic verification."
 }

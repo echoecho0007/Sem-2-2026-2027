@@ -13,6 +13,7 @@ import * as ch12 from './book/ch12.mjs';
 import * as ch13 from './book/ch13.mjs';
 import * as ch14 from './book/ch14.mjs';
 import {sessions as tutoringCh1} from './tutoring/ch01.mjs';
+import {sessions as tutoringCh2} from './tutoring/ch02.mjs';
 const chapters=[ch1,ch2,ch3,ch4,ch5,ch6,ch7,ch8,ch9,ch10,ch11,ch12,ch13,ch14];
-export const textbookLessons=chapters.map((c,i)=>i===0?[...c.lessons,...tutoringCh1]:c.lessons);
+export const textbookLessons=chapters.map((c,i)=>i===0?[...c.lessons,...tutoringCh1]:i===1?[...c.lessons,...tutoringCh2]:c.lessons);
 export const textbookExercises=chapters.map(c=>c.exercises);

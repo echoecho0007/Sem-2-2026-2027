@@ -66,3 +66,13 @@ assert(Number.isNaN(escapeModel(1,1).value(2)));
 assert.equal(escapeModel(0,2).value(10),2);
 for(const [id,spec] of Object.entries(explorers)){const p=Object.fromEntries(spec.params.map(([key,l,a,b,c,v])=>[key,v]));const fig=spec.model(p);katex.renderToString(fig.tex,{throwOnError:true,strict:'ignore'});assert(fig.x1>fig.x0&&fig.y1>fig.y0,id);assert(fig.series.every(s=>typeof s.fn==='function'))}
 console.log('PASS: guided ODE sessions, multi-parameter explorer mathematics and checkpoint schema');
+
+import {pathModel,linearModel} from '../../../../../courses/AML2050/tutoring/ode-explorers.mjs';
+import {sessions as ch2Sessions} from '../../../../../courses/AML2050/tutoring/ch02.mjs';
+assert.equal(ch2Sessions.length,4);
+assert.equal(ch2Sessions.flatMap(s=>s.checkpoints).length,6);
+for(const a of [-2,0,1.5])for(const b of [-1,0,2])for(const d of [-1,0,1]){const r=pathModel(a,b,d);assert(Math.abs(r.xy-r.yx-r.difference)<1e-10);assert(Math.abs(r.first(2)-r.xy)<1e-10);assert(Math.abs(r.second(2)-r.yx)<1e-10)}
+assert.equal(linearModel(0,2,1,4).total,9);
+assert(Math.abs(linearModel(1,2,0,4).total-2*(1-Math.exp(-4)))<1e-12);
+assert(Math.abs(linearModel(1e-9,2,1,4).total-9)<1e-6);
+console.log('PASS: line-integral circulation and linear response models, including zero-feedback limit');
