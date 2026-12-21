@@ -37,15 +37,37 @@ try{
  for(const [name,mimeType,buffer] of [['sample.pdf','application/pdf',pdfFixture()],['sample.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',docxFixture()]]){await page.locator('main input[type=file]').first().setInputFiles({name,mimeType,buffer});await page.getByRole('button',{name:'Upload',exact:true}).click();let article=page.locator('main article').filter({has:page.getByRole('heading',{name,exact:true})});await article.getByRole('button',{name:'Preview',exact:true}).click();if(name.endsWith('.pdf')){await article.locator('canvas').waitFor();await article.getByRole('button',{name:/extract/i}).click();await article.getByText(/PDF offline test/).waitFor()}else await article.getByText(/DOCX offline test/).waitFor()}
  await nav('Home').click();await page.getByLabel('Select course').selectOption('AML2060');
  await nav('Notes').click();await page.getByRole('heading',{name:'Digital textbook'}).waitFor();
- for(let i=1;i<=11;i++){await page.locator('main').getByRole('button',{name:new RegExp('^'+i+'\\. ')}).first().click();const select=page.getByLabel('Current section');const count=await select.locator('option').count();assert(count>=4);let labs=0,figures=0;for(let j=0;j<count;j++){await select.selectOption(String(j));assert.equal(await page.locator('main .math-error').count(),0);labs+=await page.locator('.book-lab').count();figures+=await page.locator('.book-figure').count();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));}assert(labs>=1);assert(figures>=1);if(i===6)await page.screenshot({path:'qa-screenshots/aml2060-dynamics.png',fullPage:true});await page.getByRole('button',{name:'← Chapter index',exact:true}).click();}
- await nav('Formulas').click();assert.equal(await page.locator('main .math-error').count(),0);assert.equal(await page.locator('main .equation').count(),39);await page.locator('main input').first().fill('Gaussian');assert(await page.locator('main .equation').count()>0);
+ const labCounts=[7,5,4,4,5,8,7,6,8,5,7],figureCounts=[8,5,4,4,5,8,7,6,8,5,7],imageCounts=[3,1,1,1,1,1,3,2,3,1,2];
+ let allLabs=0,allFigures=0,allImages=0;
+ for(let i=1;i<=11;i++){
+  await page.locator('main').getByRole('button',{name:new RegExp('^'+i+'\\. ')}).first().click();
+  const select=page.getByLabel('Current section');const count=await select.locator('option').count();assert(count>=4);
+  let labs=0,figures=0,images=0;
+  for(let j=0;j<count;j++){
+   await select.selectOption(String(j));assert.equal(await page.locator('main .math-error').count(),0);
+   labs+=await page.locator('.book-lab').count();figures+=await page.locator('.book-figure').count();
+   const imgs=page.locator('.book-page figure img');images+=await imgs.count();
+   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.book-page figure img')).every(im=>im.complete&&im.naturalWidth>0));
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+   if(i===6&&j===2)await page.screenshot({path:'qa-screenshots/aml2060-dynamics.png',fullPage:false});
+   if(i===7&&j===2)await page.screenshot({path:'qa-screenshots/aml2060-transducer.png',fullPage:false});
+  }
+  assert.equal(labs,labCounts[i-1],'embedded labs chapter '+i);assert.equal(figures,figureCounts[i-1],'embedded plots chapter '+i);assert.equal(images,imageCounts[i-1],'embedded diagrams chapter '+i);
+  allLabs+=labs;allFigures+=figures;allImages+=images;
+  await page.getByRole('button',{name:'← Chapter index',exact:true}).click();
+ }
+ assert.equal(allLabs,66);assert.equal(allFigures,67);assert.equal(allImages,19);
+ await nav('Formulas').click();assert.equal(await page.locator('main .math-error').count(),0);assert.equal(await page.locator('main .equation').count(),121);await page.locator('main input').first().fill('Gaussian');assert(await page.locator('main .equation').count()>0);
  await nav('Revision').click();assert.equal(await page.locator('main article h2').count(),4);
- await nav('Visuals').click();for(let i=0;i<11;i++){await page.locator('main select').selectOption(String(i));assert.equal(await page.locator('main .visualization svg').count(),1);const slider=page.locator('main input[type=range]');await slider.fill(await slider.getAttribute('max'));}
+ await nav('Visuals').click();const exploration=page.getByLabel('Choose interactive exploration');assert.equal(await exploration.locator('option').count(),66);
+ for(let i=0;i<66;i++){await exploration.selectOption(String(i));assert.equal(await page.locator('main .visualization svg').count(),1);const slider=page.locator('main input[type=range]');await slider.fill(await slider.getAttribute('max'));assert(await page.locator('main output').textContent());await slider.fill(await slider.getAttribute('min'));}
+ await exploration.selectOption({label:'Ch 11 · Discrete sinusoid sampling'});const signed=await page.locator('main .visualization rect').evaluateAll(a=>a.some(e=>e.getAttribute('fill')==='#e16a66'&&Number(e.getAttribute('height'))>0));assert(signed,'negative sampled amplitudes must render');
+ console.log('PASS: 11 expanded AML2060 chapters; 66 embedded and independently accessible labs; 67 plotted figures; 19 loaded SVG diagrams; 121 formula entries; 4 revision groups.');
  await nav('Analysis').click();await page.getByRole('heading',{name:'Experimental data analysis'}).waitFor();await page.getByRole('button',{name:'Load synthetic example'}).click();await page.getByRole('button',{name:'Calculate statistics and fit'}).click();await page.getByRole('heading',{name:'Synthetic analysis results'}).waitFor();assert.equal(await page.locator('main svg').count(),2);await page.getByRole('button',{name:'Save analysis locally'}).click();await page.getByRole('button',{name:'Open Synthetic calibration'}).waitFor();await page.screenshot({path:'qa-screenshots/aml2060-analysis.png',fullPage:true});
  const dl=page.waitForEvent('download');await page.getByRole('button',{name:'Export fit and residuals CSV'}).click();assert.equal((await dl).suggestedFilename(),'AML2060-synthetic-fit.csv');
  await page.getByRole('button',{name:'Combine uncertainties'}).click();await page.getByText('Combined uncertainty: 5.00000',{exact:true}).waitFor();
  await page.reload();await nav('Analysis').click();await page.getByRole('button',{name:'Open Synthetic calibration'}).click();assert.equal(await page.getByLabel('Synthetic or simulated dataset').isChecked(),true);
- await nav('Practice').click();await page.getByText('13 matching questions',{exact:true}).waitFor();
+ await nav('Practice').click();await page.getByText('152 matching questions',{exact:true}).waitFor();
  await nav('Attendance').click();await page.locator('.att-tabs').getByRole('button',{name:'Overview',exact:true}).click();await page.getByText(/No marked classes/).first().waitFor();await nav('Materials').click();await page.getByText('No materials uploaded for this course.').waitFor();await nav('Home').click();await page.getByLabel('Select course').selectOption('AML2050');await nav('Materials').click();await page.getByRole('heading',{name:'sample.pdf'}).waitFor();
  await nav('Settings').click();let download=page.waitForEvent('download');await page.getByRole('button',{name:'Export backup'}).click();const exported=await download;assert.equal(exported.suggestedFilename(),'AcademicHub-AML2050-backup.json');const saved=await exported.path();await page.locator('main input[accept=".json,application/json"]').setInputFiles(saved);page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Restore backup'}).click();await page.getByRole('heading',{name:'AML2050',exact:true}).waitFor();await nav('Materials').click();await page.getByRole('heading',{name:'sample.docx'}).waitFor();
  await page.setViewportSize({width:1440,height:900});await index();await page.locator('main').getByRole('button',{name:/^2\. /}).first().click();await page.getByLabel('Current section').selectOption('1');await page.screenshot({path:'qa-screenshots/notes-desktop.png',fullPage:true});
