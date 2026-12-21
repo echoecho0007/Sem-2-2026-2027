@@ -225,5 +225,9 @@
     "Confirm instructor, semester timetable and evaluation/attendance policy",
     "Integrate course analysis through shared app; currently shared analysis is AML2060-only",
     "Run full academic and platform QA; preserve shared user data and approved artwork"
-  ]
+  ],
+  "integrationObservation": {
+    "observedHead": "82c55c9f2caeb27e499c424be24516238c4ca072",
+    "status": "Shared integration advanced during this work; comparison at a61477580948313c10baebea8fa1739010385bdf showed 11 ahead, 53 behind. The newer shared AML2080 scaffold and contracts retain the original blob SHAs; the shared runtime and build files have changed. Reconcile on review; no shared branch merge, force-push or version changes attempted."
+  }
 }
