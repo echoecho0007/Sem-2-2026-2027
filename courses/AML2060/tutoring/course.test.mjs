@@ -23,7 +23,7 @@ for(const [i,c] of course.chapters.entries()){
  assert.deepEqual([ls.filter(l=>l.kind==='component').length,ls.filter(l=>l.kind==='diagram').length+c.blocks.filter(b=>b.kind==='diagram').length,c.formulas.length,q.length+baseQ.length,course.additionalLabs[i].length+1,course.figures[i].length],expected[i],c.title);
  for(const [j,b] of c.blocks.entries()){unique(c.id+'-b'+j);checkBlock(b);if(b.kind==='quiz'){const v=JSON.parse(b.value);assert(v.question&&v.answer);prose(v.question);prose(v.answer)}}
  for(const l of ls){unique(c.id+'-'+l.id);assert(course.sections[i].some(s=>s[0]===l.section),l.id);checkBlock(l)}
- for(const f of c.formulas){unique(f.id);assert(f.name&&f.variables&&f.units&&f.conditions&&f.example);math(f.tex);prose(f.example)}
+ for(const f of c.formulas){unique('formula:'+f.id);assert(f.name&&f.variables&&f.units&&f.conditions&&f.example);math(f.tex);prose(f.example)}
  for(const v of q){unique(c.id+'-book-'+v.id);assert(v.marks>0&&v.question&&v.hint&&v.answer);prose(v.question);prose(v.hint);prose(v.answer)}
  for(const {section,spec} of [{section:course.firstLabSection[i],spec:course.visualizations[i]},...course.additionalLabs[i]]){assert(section>=0&&section<course.sections[i].length);checkPlot(spec)}
  for(const f of course.figures[i]){assert(f.section>=0&&f.section<course.sections[i].length&&f.series.length>0);for(const a of f.series)for(let j=0;j<=420;j++){const x=f.mode==='bars'?Math.round(f.x0+(f.x1-f.x0)*j/420):f.x0+(f.x1-f.x0)*j/420;assert(Number.isFinite(a.fn(x)),f.title);plotChecks++}}
