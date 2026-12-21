@@ -106,7 +106,7 @@
         "Ross 10e §§1.2–1.6, 2.2–2.6 (contents verified; integer allocations and continuity optional)"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Android browser/compilation and Windows installer passed at 732600f"
+      "runtimeTest": "Android browser/compilation and Windows installer passed at a07cc1b"
     },
     {
       "chapter": 5,
@@ -117,7 +117,7 @@
         "Ross 10e §§3.2–3.5 (contents verified)"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Android browser/compilation and Windows installer passed at 732600f"
+      "runtimeTest": "Android browser/compilation and Windows installer passed at a07cc1b"
     },
     {
       "chapter": 6,
@@ -128,7 +128,7 @@
         "Ross 10e §§4.1–4.10 (contents verified; geometric/hypergeometric and covariance supporting scope)"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Pending CI at time of commit"
+      "runtimeTest": "Android browser/compilation and Windows installer passed at a07cc1b"
     },
     {
       "chapter": 7,
@@ -139,14 +139,17 @@
         "Ross 10e §§5.1–5.5, 5.7 (contents verified); §5.6.2 Weibull supplementary"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Pending CI at time of commit"
+      "runtimeTest": "Android browser/compilation and Windows installer passed at a07cc1b"
     },
     {
       "chapter": 8,
       "title": "Conservation modeling",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 2 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §1.3 (relevant diffusion and heat derivation excerpts inspected)",
+        "Kreyszig 9e §§9.4, 9.7–9.8 (course plan mapping)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -154,8 +157,11 @@
       "chapter": 9,
       "title": "Wave and diffusion",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 2 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §§1.6, 2.1–2.5 (course plan mapping; selected physical-origin excerpts inspected)",
+        "Kreyszig 9e §§12.1–12.6 (course plan mapping)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -209,7 +215,8 @@
     "Euler numerical steps for intuition only",
     "Existence and uniqueness theorem details as supporting theory; instructor scope not verified",
     "Detailed mechanical frequency response and damping as engineering illustrations; instructor coverage unconfirmed.",
-    "Weibull hazard, normal approximation, covariance and inverse-transform sampling are supporting extensions, not confirmed instructor requirements."
+    "Weibull hazard, normal approximation, covariance and inverse-transform sampling are supporting extensions, not confirmed instructor requirements.",
+    "Variable-area diffusion and Péclet scaling are supporting engineering examples; instructor-specific requirements not confirmed."
   ],
-  "next": "Chapter 8 conservation-law modelling; proceed with PDE foundations and complete revision III after Chapter 9."
+  "next": "Chapter 10 boundary conditions and harmonic functions; complete cumulative revision III."
 }

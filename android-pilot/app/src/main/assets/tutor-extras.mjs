@@ -1,9 +1,10 @@
 import {explorers} from './courses/AML2050/tutoring/ode-explorers.mjs';
 import {probabilityExplorers} from './courses/AML2050/tutoring/probability-explorers.mjs';
+import {pdeExplorers} from './courses/AML2050/tutoring/pde-explorers.mjs';
 import {staticFigure} from './book-figure-renderer.mjs';
 export function renderTutorExtras(lesson,parent,{e,button,equation}){
  if(lesson.explorer){
-  const spec=explorers[lesson.explorer]??probabilityExplorers[lesson.explorer];if(!spec)throw Error('Unknown tutorial explorer '+lesson.explorer);
+  const spec=explorers[lesson.explorer]??probabilityExplorers[lesson.explorer]??pdeExplorers[lesson.explorer];if(!spec)throw Error('Unknown tutorial explorer '+lesson.explorer);
   const box=e('section',undefined,parent);box.className='tutor-explorer';e('h4',spec.title,box);e('p',spec.purpose,box);
   const values={},controls={};
   const params=e('div',undefined,box);

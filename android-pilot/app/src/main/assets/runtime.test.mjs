@@ -105,3 +105,12 @@ near(normalCDF(0),.5);near(normalCDF(1),.841344746,1e-6);near(normalCDF(-2)+norm
 for(const s of Object.values(probabilityExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));const f=s.model(p);katex.renderToString(f.tex,{throwOnError:true,strict:'ignore'});assert(f.x1>f.x0&&f.y1>f.y0)}
 for(const v of [...tutoringRevision[1].sections.map(s=>s.text),...Object.values(tutoringRevision[1].challenge)])for(const m of v.matchAll(/\\\(([\s\S]*?)\\\)/g))katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});
 console.log('PASS: discrete mass normalization, finite population limit, density units, survival memorylessness and normal CDF checks');
+
+import {tankModel,fluxModel,compactPulse,waveModel,heatModeModel,pdeExplorers} from '../../../../../courses/AML2050/tutoring/pde-explorers.mjs';
+near(tankModel(60,3,2,.5,0).mass,30);near(tankModel(60,3,2,.5,0).rate,4.5);near(tankModel(60,0,2,.5,100).c,.5);
+for(const a of [-2,0,1])for(const b of [-1,0,2]){const m=fluxModel(a,b,1.5,.75);near(m.total,m.verticalFaces+m.horizontalFaces);near(m.total,4*1.5*.75*m.divergence)}
+for(const x of [-2,-.5,0,.5,2])near(waveModel(1,0,1,x),compactPulse(x,1));
+near(waveModel(1,2,1,2),.5);near(waveModel(1,2,1,0),0);near(waveModel(1,2,1,4),0);
+for(const k of [2,4,6]){const m0=heatModeModel(.5,0,k,0),m1=heatModeModel(.5,1,k,0);assert(m1.energy<m0.energy);near(m1.high/m1.low,.5*Math.exp(-.5*(k*k-1)))}
+for(const s of Object.values(pdeExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));const f=s.model(p);katex.renderToString(f.tex,{throwOnError:true,strict:'ignore'});assert(f.x1>f.x0&&f.y1>f.y0)}
+console.log('PASS: inventory balance, flux divergence, compact wave propagation and heat-mode decay');
