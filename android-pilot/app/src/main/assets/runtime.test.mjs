@@ -52,3 +52,17 @@ for(const [i,c] of course.chapters.entries()){
  console.log('BOOK AUDIT',JSON.stringify({chapter:i+1,baseline:baseline.chapters[i].words,after,ratio:after/baseline.chapters[i].words,examples:additions.filter(x=>x.type==='Worked example').length,exercises:qs.length,figures:figures[i].length,labs:additionalLabs[i].length+1}));
 }
 console.log('PASS: new textbook expressions '+newMath+' display and '+newInline+' inline; all authored chapter links resolve');
+
+import {eulerModel,escapeModel,explorers} from '../../../../../courses/AML2050/tutoring/ode-explorers.mjs';
+import {sessions} from '../../../../../courses/AML2050/tutoring/ch01.mjs';
+assert.equal(sessions.length,4);
+assert.equal(sessions.flatMap(s=>s.checkpoints).length,6);
+assert.equal(eulerModel(1,1,1).approx,2);
+assert(eulerModel(1,1,40).error<eulerModel(1,1,4).error);
+assert.equal(eulerModel(-1,0,10).exact,0);
+assert.equal(escapeModel(1,1).pole,1);
+assert.equal(escapeModel(1,-1).left,-1);
+assert(Number.isNaN(escapeModel(1,1).value(2)));
+assert.equal(escapeModel(0,2).value(10),2);
+for(const [id,spec] of Object.entries(explorers)){const p=Object.fromEntries(spec.params.map(([key,l,a,b,c,v])=>[key,v]));const fig=spec.model(p);katex.renderToString(fig.tex,{throwOnError:true,strict:'ignore'});assert(fig.x1>fig.x0&&fig.y1>fig.y0,id);assert(fig.series.every(s=>typeof s.fn==='function'))}
+console.log('PASS: guided ODE sessions, multi-parameter explorer mathematics and checkpoint schema');

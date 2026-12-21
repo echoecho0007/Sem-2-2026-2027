@@ -1,3 +1,4 @@
+import {renderTutorExtras} from './tutor-extras.mjs';
 import {staticFigure} from './book-figure-renderer.mjs';
 import {visualization} from './visualizations.mjs';
 import {figures,additionalLabs} from './courses/AML2050/book-figures.mjs';
@@ -45,6 +46,7 @@ export function reader(root,ctx){
  let label=type+' '+(selected+1)+'.'+numberFor(kind);if(b.title)label+=' · '+b.title;e('h3',label,wrap);if(b.scope)e('small',b.scope,wrap);
  if(b.kind==='component')for(const [i,x] of b.blocks.entries()){if(x.kind==='math')math(x.value,wrap,b.id+'-eq-'+i);else if(x.kind==='text')prose(x.value,wrap);else if(x.kind==='subheading')e('h4',x.value,wrap)}
  else prose(b.value,wrap);
+ if(b.explorer||b.checkpoints)renderTutorExtras(b,wrap,{e,button,equation});
  }
  function drawSection(x,j){const part=e('section',undefined,page);part.className='book-section';part.id=x.id;e('h2',(selected+1)+'.'+(j+1)+' '+x.title,part);
  const bookFigures=figures[selected].map((f,i)=>({...f,number:(selected+1)+'.'+(i+1)})).filter(f=>f.section===j);
