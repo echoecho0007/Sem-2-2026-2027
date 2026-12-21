@@ -73,7 +73,7 @@
         "§1.7 (supplementary existence and uniqueness)"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Android browser and compilation passed at 25666fd"
+      "runtimeTest": "Android browser and compilation, Windows installer passed at 29a5aaa"
     },
     {
       "chapter": 2,
@@ -84,7 +84,7 @@
         "Kreyszig 9e §§1.4–1.5 (contents verified)"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Pending CI at time of commit"
+      "runtimeTest": "Android browser and compilation, Windows installer passed at 29a5aaa"
     },
     {
       "chapter": 3,
