@@ -38,6 +38,10 @@ try{
  await index();await page.locator('main').getByRole('button',{name:/^2\. /}).first().click();await page.getByLabel('Current section').selectOption('1');
  explorer=page.locator('.tutor-explorer');await explorer.getByLabel('Cross-partial mismatch δ').fill('1');await explorer.getByText(/circulation = 1\.000/).waitFor();await explorer.screenshot({path:'qa-screenshots/tutoring-path.png'});
  await page.getByLabel('Current section').selectOption('4');explorer=page.locator('.tutor-explorer');await explorer.getByLabel('Feedback coefficient p').fill('0');await explorer.getByText(/total 8\.000/).waitFor();await explorer.screenshot({path:'qa-screenshots/tutoring-response.png'});
+ await index();await page.locator('main').getByRole('button',{name:/^3\. /}).first().click();await page.getByLabel('Current section').selectOption('4');
+ explorer=page.locator('.tutor-explorer').filter({has:page.getByRole('heading',{name:'Free oscillator across all damping regimes'})});await explorer.getByLabel('Damping ratio ζ').fill('1');await explorer.getByText(/Critically damped/).waitFor();await explorer.screenshot({path:'qa-screenshots/tutoring-oscillator.png'});
+ explorer=page.locator('.tutor-explorer').filter({has:page.getByRole('heading',{name:'Displacement gain and phase explorer'})});await explorer.getByLabel('Damping ratio ζ').fill('1');await explorer.getByText(/peak frequency ratio = 0\.000/).waitFor();
+ await nav('Revision').click();await page.getByText('ODE mastery · connect Chapters 1–3',{exact:true}).click();await page.getByRole('heading',{name:'Cumulative proof challenge'}).waitFor();
  await nav('Formulas').click();assert.equal(await page.locator('main .math-error').count(),0);assert.equal(await page.locator('main .equation').count(),64);await page.locator('main input').first().fill('Fourier');assert(await page.locator('main .equation').count()>0);await page.screenshot({path:'qa-screenshots/formulas-mobile.png',fullPage:true});
  await nav('Attendance').click();await page.getByRole('heading',{name:'Attendance',exact:true}).waitFor();
  const att=name=>page.locator('.att-tabs').getByRole('button',{name,exact:true});

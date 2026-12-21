@@ -76,3 +76,12 @@ assert.equal(linearModel(0,2,1,4).total,9);
 assert(Math.abs(linearModel(1,2,0,4).total-2*(1-Math.exp(-4)))<1e-12);
 assert(Math.abs(linearModel(1e-9,2,1,4).total-9)<1e-6);
 console.log('PASS: line-integral circulation and linear response models, including zero-feedback limit');
+
+import {oscillatorModel,gainModel} from '../../../../../courses/AML2050/tutoring/ode-explorers.mjs';
+import {sessions as ch3Sessions} from '../../../../../courses/AML2050/tutoring/ch03.mjs';
+import {tutoringRevision} from '../../../../../courses/AML2050/tutoring/revision.mjs';
+assert.equal(ch3Sessions.length,5);assert.equal(ch3Sessions.flatMap(s=>s.checkpoints).length,6);
+for(const z of [0,.5,1,1.5,2]){const initial=oscillatorModel(1.2,z,1,-.5,0);assert(Math.abs(initial.x-1)<1e-12);assert(Math.abs(initial.v+.5)<1e-12);let prev=initial.energy;for(let i=1;i<=100;i++){const v=oscillatorModel(1.2,z,1,-.5,i/10);assert(v.energy<=prev+1e-10);if(z===0)assert(Math.abs(v.energy-initial.energy)<1e-10);prev=v.energy}}
+assert(Math.abs(gainModel(.2,1).gain-2.5)<1e-12);assert.equal(gainModel(1,1).peak,0);
+for(const v of [...tutoringRevision[0].sections.map(s=>s.text),...Object.values(tutoringRevision[0].challenge)])for(const m of v.matchAll(/\\\(([\s\S]*?)\\\)/g))katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});
+console.log('PASS: all damping regimes, energy nonincrease, frequency response and cumulative ODE revision');
