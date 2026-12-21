@@ -123,8 +123,10 @@
       "chapter": 6,
       "title": "Discrete variables",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 3 new explorers; 5 checkpoints",
+      "sourceReferences": [
+        "Ross 10e §§4.1–4.10 (contents verified; geometric/hypergeometric and covariance supporting scope)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -132,8 +134,10 @@
       "chapter": 7,
       "title": "Continuous variables",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 3 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Ross 10e §§5.1–5.5, 5.7 (contents verified); §5.6.2 Weibull supplementary"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -204,7 +208,8 @@
   "supplementary": [
     "Euler numerical steps for intuition only",
     "Existence and uniqueness theorem details as supporting theory; instructor scope not verified",
-    "Detailed mechanical frequency response and damping as engineering illustrations; instructor coverage unconfirmed."
+    "Detailed mechanical frequency response and damping as engineering illustrations; instructor coverage unconfirmed.",
+    "Weibull hazard, normal approximation, covariance and inverse-transform sampling are supporting extensions, not confirmed instructor requirements."
   ],
-  "next": "Chapter 6 discrete random variables, Chapter 7 continuous random variables; cumulative revision II."
+  "next": "Chapter 8 conservation-law modelling; proceed with PDE foundations and complete revision III after Chapter 9."
 }

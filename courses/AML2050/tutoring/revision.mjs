@@ -7,3 +7,26 @@ export const tutoringRevision=[{
  ],
  challenge:{question:String.raw`Solve \(y'+y=y^2,\ y(0)=2\) in two ways, state the maximal interval, and explain why linearity after substitution does not imply global existence of y.`,hint:'Compare separation with v=1/y; locate the zero of v.',answer:String.raw`Separation gives \(\ln|(y-1)/y|=t+C\), with positive ratio 1/2 initially. Thus \((y-1)/y=e^t/2\). The substitution gives \(v'-v=-1,\ v(0)=1/2\), hence \(v=1-e^t/2\), agreeing with separation. Therefore \(y=(1-e^t/2)^{-1}\) on \((-\infty,\ln2)\). The transformed v exists for all real time but its zero prevents inversion; the original solution diverges at that endpoint.`}
 }];
+
+tutoringRevision.push({
+  "title": "Probability mastery · connect Chapters 4–6",
+  "sections": [
+    {
+      "title": "Construct the experiment",
+      "text": "Start with the elementary outcomes and their weights; only count favorable outcomes divided by total when equiprobability is justified. Derive combinations by dividing ordered selections by the constant number of orderings. Partition by disjoint events, use inclusion–exclusion for overlap, and test sharp intersection bounds before accepting a joint model."
+    },
+    {
+      "title": "Condition, mix and update",
+      "text": "For \\(P(B)>0\\), \\(P(A\\mid B)=P(A\\cap B)/P(B)\\). The chain rule works without independence. Total probability sums joint masses over a partition; Bayes divides the selected joint mass by that sum. Check independence by products, not by a verbal claim that experiments are separate. Pairwise independence does not imply mutual independence; conditioning or hidden mixtures can change dependence."
+    },
+    {
+      "title": "Choose a count or waiting law",
+      "text": "The binomial law models a fixed number of independent trials at a common success rate; the hypergeometric law describes uniform sampling without replacement; Poisson is a rare-event count model; geometric counts trials through first success. Derive moments using indicators or factorial moments. Expectation is linear without independence, variance generally includes covariance. The mean minimizes squared constant prediction loss."
+    }
+  ],
+  "challenge": {
+    "question": "A batch is produced in mode H with probability 1/4, otherwise in mode L. Conditional on mode, two devices fail independently with probabilities 0.2 and 0.02 respectively. Find the count distribution, the posterior of H given one failure, and the variance of the count. Explain why a binomial law using the marginal failure rate is wrong.",
+    "hint": "Mix the two conditional binomial laws; calculate E[X] and E[X²] from the mixed masses.",
+    "answer": "The masses at 0,1,2 are \\(0.25(0.8)^2+0.75(0.98)^2=0.8803\\), \\(0.25(0.32)+0.75(0.0392)=0.1094\\), and \\(0.25(0.04)+0.75(0.0004)=0.0103\\). They sum to one. Bayes gives \\(0.08/0.1094=400/547\\). The mean is \\(0.1094+2(0.0103)=0.13\\), second moment \\(0.1094+4(0.0103)=0.1506\\), variance \\(0.1506-0.13^2=0.1337\\). The marginal rate is 0.065, but the joint failure probability 0.0103 exceeds \\(0.065^2\\); the common mode induces dependence."
+  }
+});

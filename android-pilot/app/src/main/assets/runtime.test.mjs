@@ -91,3 +91,17 @@ for(const p of [0,.2,.5,1])for(const q of [0,.3,1]){const r=outcomeModel(p,q);as
 assert.equal(bayesModel(.3,0,0).posterior,null);assert(Math.abs(bayesModel(.1,.4,.02).posterior-20/29)<1e-12);assert(Math.abs(bayesModel(.3,.5,.5).posterior-.3)<1e-12);
 for(const s of Object.values(probabilityExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));katex.renderToString(s.model(p).tex,{throwOnError:true,strict:'ignore'})}
 console.log('PASS: elementary masses, feasible intersections, zero-evidence conditioning and Bayes updates');
+
+import {lossModel,binomialMass,hyperMass,poissonMass,uniformModel,lifetimeModel,normalCDF} from '../../../../../courses/AML2050/tutoring/probability-explorers.mjs';
+const near=(a,b,e=1e-10)=>assert(Math.abs(a-b)<e, a+' != '+b);
+for(const a of [0,.2,1])for(const b of [0,.5,1]){const r=lossModel(a,b,3);near(r.weights.reduce((s,x)=>s+x,0),1);near(r.loss,r.variance+(3-r.mean)**2)}
+for(const n of [1,10,20])for(const K of [0,8,20]){near(Array.from({length:21},(_,k)=>hyperMass(20,K,n,k)).reduce((s,x)=>s+x,0),1);near(Array.from({length:21},(_,k)=>binomialMass(n,K/20,k)).reduce((s,x)=>s+x,0),1)}
+near(hyperMass(20,8,20,8),1);
+near(Array.from({length:80},(_,k)=>poissonMass(5,k)).reduce((s,x)=>s+x,0),1);
+near(uniformModel(0,.2,0).pdf,5);near(uniformModel(0,.2,0).cdf,.5);
+near(lifetimeModel(2,1,3,2).survival,lifetimeModel(2,1,3,2).residual);
+assert(lifetimeModel(2,2,3,2).residual<lifetimeModel(2,2,3,2).survival);
+near(normalCDF(0),.5);near(normalCDF(1),.841344746,1e-6);near(normalCDF(-2)+normalCDF(2),1);
+for(const s of Object.values(probabilityExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));const f=s.model(p);katex.renderToString(f.tex,{throwOnError:true,strict:'ignore'});assert(f.x1>f.x0&&f.y1>f.y0)}
+for(const v of [...tutoringRevision[1].sections.map(s=>s.text),...Object.values(tutoringRevision[1].challenge)])for(const m of v.matchAll(/\\\(([\s\S]*?)\\\)/g))katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});
+console.log('PASS: discrete mass normalization, finite population limit, density units, survival memorylessness and normal CDF checks');
