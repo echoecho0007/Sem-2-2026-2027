@@ -1,5 +1,5 @@
 // Original course content; incomplete draft, not a release.
-export default {
+const course = {
   "code": "AML2060",
   "title": "Experimental Methods",
   "credits": 4,
@@ -322,3 +322,8 @@ export default {
     ]
   ]
 };
+
+course.visualizations=[['Linear calibration curve','Sensitivity (V/mm)',0.1,0.5,0.025,0.2,0,10,0,5.5,(x,b)=>0.2+b*x,'Displacement (mm)','Voltage (V)','Simulated affine sensor with fixed 0.2 V offset. Change sensitivity and observe how the slope changes. Input displacement is limited to the modeled 0–10 mm range.']];
+course.firstLabSection=[3];
+course.revisionGuides=[['Identify measurand, reference and operating conditions.','Distinguish range, span, resolution, sensitivity and accuracy.','Check loading before interpreting a reading.','Use the inverse calibration only in its validated interval.','Keep raw data and residuals distinct from corrections.']];
+export default course;
