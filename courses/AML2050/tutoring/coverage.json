@@ -151,7 +151,7 @@
         "Kreyszig 9e §§9.4, 9.7–9.8 (course plan mapping)"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Pending CI at time of commit"
+      "runtimeTest": "Android browser/compilation and Windows installer passed at 59d1055"
     },
     {
       "chapter": 9,
@@ -163,7 +163,7 @@
         "Kreyszig 9e §§12.1–12.6 (course plan mapping)"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Pending CI at time of commit"
+      "runtimeTest": "Android browser/compilation and Windows installer passed at 59d1055"
     },
     {
       "chapter": 10,
@@ -176,14 +176,17 @@
         "Kreyszig 9e §12.10 (course plan mapping)"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Pending CI at time of commit"
+      "runtimeTest": "Android browser/compilation and Windows installer passed at 59d1055"
     },
     {
       "chapter": 11,
       "title": "Separation",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 2 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §§4.1–4.3, 5.3–5.4 (contents and orthogonality/completeness excerpts inspected)",
+        "Kreyszig 9e §§12.3,12.5 (course plan mapping)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -191,8 +194,11 @@
       "chapter": 12,
       "title": "Fourier series",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 2 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §§5.1–5.5 (contents and convergence excerpts inspected)",
+        "Kreyszig 9e §§11.1–11.3 (course plan mapping)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -222,5 +228,5 @@
     "Weibull hazard, normal approximation, covariance and inverse-transform sampling are supporting extensions, not confirmed instructor requirements.",
     "Variable-area diffusion and Péclet scaling are supporting engineering examples; instructor-specific requirements not confirmed."
   ],
-  "next": "Chapters 11–12 separation of variables and Fourier series; complete revision IV."
+  "next": "Chapters 13–14 integral transforms; final revision and audit."
 }

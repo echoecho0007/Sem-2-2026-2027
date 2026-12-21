@@ -123,3 +123,13 @@ assert(harmonicModel(Math.PI,1,4,1).attenuation(.5)<harmonicModel(Math.PI,1,1,1)
 for(const s of Object.values(pdeExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));const f=s.model(p);katex.renderToString(f.tex,{throwOnError:true,strict:'ignore'});assert(f.x1>f.x0&&f.y1>f.y0);if(f.secondary)assert(f.secondary.x1>f.secondary.x0&&f.secondary.y1>f.secondary.y0)}
 for(const v of [...tutoringRevision[2].sections.map(s=>s.text),...Object.values(tutoringRevision[2].challenge)])for(const m of v.matchAll(/\\\(([\s\S]*?)\\\)/g))katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});
 console.log('PASS: Robin flux equality, harmonic plate boundaries and spatial attenuation, cumulative revision III');
+
+import {spectrumModel,parabolaCoefficient,parabolaModel,squarePartial,gibbsModel,rampPartial,transformExplorers} from '../../../../../courses/AML2050/tutoring/transform-explorers.mjs';
+for(const L of [1,3,5])for(const n of [0,1,5]){const a=spectrumModel(0,L,n),b=spectrumModel(1,L,n),c=spectrumModel(2,L,n);near(a.value(0),0);near(a.value(L),0);near(b.k*Math.sin(b.k*L),0);near(c.value(0),0);near(c.k*Math.cos(c.k*L),0)}
+near(spectrumModel(1,3,0).lambda,0);near(parabolaCoefficient(2),0);
+assert(parabolaModel(10,.5,0).error<parabolaModel(1,.5,0).error);
+near(squarePartial(10,0),0);near(gibbsModel(50).overshoot,.08949,1e-4);assert(gibbsModel(50).error<gibbsModel(1).error);
+near(rampPartial(0,20,Math.PI),0);assert(Math.abs(rampPartial(1,40,Math.PI)-Math.PI)<.02);
+for(const s of Object.values(transformExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));const f=s.model(p);katex.renderToString(f.tex,{throwOnError:true,strict:'ignore'});assert(f.x1>f.x0&&f.y1>f.y0)}
+for(const v of [...tutoringRevision[3].sections.map(s=>s.text),...Object.values(tutoringRevision[3].challenge)])for(const m of v.matchAll(/\\\(([\s\S]*?)\\\)/g))katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});
+console.log('PASS: boundary spectra, modal projection residual, Gibbs limit and half-range expansions');

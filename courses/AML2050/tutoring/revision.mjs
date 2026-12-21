@@ -53,3 +53,26 @@ tutoringRevision.push({
     "answer": "The heat solution is \\(2e^{-2t}\\sin x+e^{-18t}\\sin3x\\), with quadratic energy \\(E=\\frac\\pi4(4e^{-4t}+e^{-36t})\\). Its derivative is negative and equals \\(-2\\int u_x^2\\). The wave solution is \\(2\\cos2t\\sin x+\\cos6t\\sin3x\\). For \\(c=2\\), its mechanical energy is \\(\\frac12\\int(u_t^2+4u_x^2)=\\pi(4+9)=13\\pi\\); kinetic and elastic terms add using \\(\\sin^2+\\cos^2=1\\). Both satisfy zero endpoints; heat needs one initial profile while wave also matches zero initial velocity. Orthogonality proves the integrals, and the integration-by-parts identities establish the general energy laws."
   }
 });
+
+tutoringRevision.push({
+  "title": "Boundary and spectral mastery · Chapters 10–12",
+  "sections": [
+    {
+      "title": "Choose the boundary operator",
+      "text": "Dirichlet specifies field values, Neumann normal derivatives, Robin a linear combination. Derive outward signs before using a flux law. For Laplace problems, mean-value and energy arguments prove uniqueness under Dirichlet data; pure Neumann requires compatibility and leaves an additive constant."
+    },
+    {
+      "title": "Separate and project",
+      "text": "For heat or wave problems, solve \\(-X''=\\lambda X\\) with homogeneous spatial conditions before finding time amplitudes. Check negative, zero and positive eigenvalues. Distinct eigenfunctions are orthogonal by integration by parts; project initial data to obtain coefficients. Heat decays exponentially by eigenvalue; wave oscillates and needs velocity coefficients. Lift nonzero boundary data first."
+    },
+    {
+      "title": "Understand convergence",
+      "text": "Fourier coefficients minimize finite squared-integral error; completeness gives convergence in that norm. For piecewise smooth periodic data, pointwise convergence gives the average at jumps. Gibbs overshoot persists locally while the residual norm decreases. Choose sine or cosine half-range expansions using the boundary conditions, and check the regularity of the extension."
+    }
+  ],
+  "challenge": {
+    "question": "On \\(0<x<\\pi\\), solve \\(u_t=\\alpha u_{xx}\\) with insulated ends and initial field \\(u(x,0)=x\\). Explain the nonzero steady limit and derive the rate of decay of the first nonconstant term.",
+    "hint": "Use the half-range cosine coefficients of the ramp, keeping the constant term.",
+    "answer": "The mean coefficient is \\(a_0/2=\\pi/2\\). The remaining coefficients are \\(a_n=2[(-1)^n-1]/(\\pi n^2)\\), so \\(u=\\pi/2-\\frac4\\pi\\sum_{n\\text{ odd}>0}n^{-2}e^{-\\alpha n^2t}\\cos nx\\). Each positive-time derivative vanishes at the endpoints; the initial series converges uniformly to the ramp. Its initial derivative does not satisfy insulation at the corners, so derivative continuity there is not asserted. The constant survives because its eigenvalue is zero and the integral of u is conserved. The leading transient is \\(-4e^{-\\alpha t}\\cos x/\\pi\\); the remaining modes decay at least as fast as \\(e^{-9\\alpha t}\\)."
+  }
+});
