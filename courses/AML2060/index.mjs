@@ -1,3 +1,4 @@
+import * as ch01 from './tutoring/ch01.mjs';
 import {remaining} from './remaining.mjs';
 // Original course content; incomplete draft, not a release.
 const course = {
@@ -344,6 +345,15 @@ course.figures=course.visualizations.map((s,i)=>{
   const [title,param,min,max,step,initial,x0,x1,y0,y1,fn,xlabel,ylabel,caption,mode]=s;
   return [{section:Math.min(1,course.sections[i].length-1),title,x0,x1,y0,y1,xlabel,ylabel,caption:'Synthetic model comparison. '+caption,mode,series:[{label:param+' = '+initial,fn:x=>fn(x,initial)},{label:param+' = '+max,fn:x=>fn(x,max)}]}];
 });
-course.contentStatus='Draft learning content; further depth and academic validation required.';
+course.lessons=course.chapters.map((_,i)=>i===0?ch01.lessons:[]);
+course.exercises=course.chapters.map((_,i)=>i===0?ch01.exercises:[]);
+course.additionalLabs=course.chapters.map((_,i)=>i===0?ch01.labs:[]);
+course.figures[0].push(...ch01.figures);
+course.chapters[0].formulas.push(...ch01.formulas);
+course.revisionGuides[0].push(...ch01.revision);
+course.chapters[0].shortNotes += '\n\n'+ch01.revision.join('\n');
+course.chapters[0].references=ch01.sourceMap;
+course.syllabus[0].status='expanded-tutoring-draft-review-required';
+course.contentStatus='Chapter 1 has an expanded tutoring edition. Chapters 2–11 remain initial drafts; complete-course acceptance pending.';
 export default course;
 
