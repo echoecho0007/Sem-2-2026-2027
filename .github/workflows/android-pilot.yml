@@ -1,7 +1,7 @@
 name: Android integration validation
 on:
   push:
-    branches: ['integration/shared-runtime', 'integration/aml2060-android']
+    branches: ['integration/shared-runtime', 'integration/aml2060-android', 'integration/ui-refurbish']
   workflow_dispatch:
 jobs:
   build:
@@ -34,7 +34,7 @@ jobs:
           for f in android-pilot/app/src/main/assets/*.mjs; do node --check "$f"; done
           node courses/AML2050/test.mjs
           node android-pilot/app/src/main/assets/runtime.test.mjs
-          if [ "$GITHUB_REF_NAME" = 'integration/aml2060-android' ]; then
+          if [ "$GITHUB_REF_NAME" != 'integration/shared-runtime' ]; then
             node courses/AML2060/analysis.test.mjs
             node tests/aml2060.test.mjs
           fi
