@@ -1,0 +1,55 @@
+// Shared native-free in-app selection, calendar, time, and confirmation surfaces.
+// Native form elements retain values and events for existing data logic and automation.
+const names={AML2050:'Applied Mathematics for Engineers',AML2060:'Experimental Methods',AML2070:'Biomechanics',AML2080:'Heat Transfer',AMP2090:'Experiments in Solid and Fluid Mechanics',ELL1000:'Introduction to Electrical Engineering',PYL1002:'Waves and Oscillations'};
+const accents={AML2050:'#b7a5ff',AML2060:'#65e0cb',AML2070:'#b7a5ff',AML2080:'#ffad68',AMP2090:'#64d9fa',ELL1000:'#72dcff',PYL1002:'#e8a3f9',all:'#8cb9ff'};
+const approved=new Set(['AML2070','AML2080','AMP2090','ELL1000','PYL1002']);
+const el=(tag,cls,parent,text)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;if(parent)parent.append(n);return n};
+const btn=(parent,text,cls,fn)=>{let n=el('button',cls,parent,text);n.type='button';n.onclick=fn;return n};
+let current=null,installed=false;
+function sheet(title,kicker='ACADEMIC HUB',trigger=null){
+ if(current)current.finish(null);
+ const d=el('dialog','hub-sheet',document.body);d.setAttribute('aria-label',title);
+ const content=el('div','hub-sheet-content',d);el('div','hub-sheet-grip',content);
+ const head=el('div','hub-sheet-head',content),copy=el('div','hub-sheet-heading',head);
+ el('small','hub-sheet-kicker',copy,kicker);el('h2','',copy,title);
+ let resolve;const promise=new Promise(r=>resolve=r);
+ const state={d,content,promise,finish(value){if(current!==state)return;current=null;d.close();d.remove();if(trigger?.isConnected){trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true})}resolve(value)}};
+ btn(head,'×','hub-sheet-close',()=>state.finish(null)).setAttribute('aria-label','Close dialog');
+ d.addEventListener('cancel',e=>{e.preventDefault();state.finish(null)});
+ d.addEventListener('click',e=>{if(e.target!==d)return;let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)state.finish(null)});
+ current=state;trigger?.setAttribute('aria-expanded','true');d.showModal();return state;
+}
+export function closeHubDialog(){if(!current)return false;current.finish(null);return true}
+function commit(n,v){if(!n.isConnected)return;n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));refreshControls()}
+function titleFor(n){let label=n.getAttribute('aria-label');if(label)return label;const l=n.labels?.[0];if(l){const c=l.cloneNode(true);c.querySelectorAll('select,input,textarea,button,.hub-control').forEach(x=>x.remove());label=c.textContent.trim()}return label||n.getAttribute('placeholder')||(n.tagName==='SELECT'?'Select an option':n.type==='date'?'Choose date':n.type==='time'?'Choose time':'Choose file')}
+const pad=n=>String(n).padStart(2,'0');
+const formatDate=v=>v?new Date(v+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Choose date';
+function labelValue(n){if(n.tagName==='SELECT')return n.selectedOptions[0]?.textContent||'Choose option';if(n.type==='date')return formatDate(n.value);if(n.type==='file')return n.files?.[0]?.name||'Choose a local file';return n.value||'Choose time'}
+function sync(n){let b=n.parentElement?.querySelector(':scope > .hub-control-trigger');if(!b)return;let txt=b.querySelector('.hub-control-value'),v=labelValue(n);if(txt.textContent!==v)txt.textContent=v;b.disabled=n.disabled;b.setAttribute('aria-disabled',String(n.disabled))}
+export function refreshControls(){document.querySelectorAll('[data-hub-control]').forEach(sync)}
+function selectSheet(n,trigger,title){let s=sheet(title,'SELECT / WORKSPACE',trigger);
+ const list=el('div','hub-option-list',s.content);list.setAttribute('role','listbox');list.setAttribute('aria-label',title);
+ let entries=[...n.options];if(entries.length>=9){let q=el('input','hub-option-search',s.content);q.type='search';q.placeholder='Find an option';q.setAttribute('aria-label','Find an option');s.content.insertBefore(q,list);q.oninput=()=>draw(q.value)}
+ function draw(query=''){list.replaceChildren();let visible=entries.filter(o=>(o.textContent+' '+(names[o.value]||'')).toLowerCase().includes(query.toLowerCase()));for(const o of visible){let code=o.value,selected=o.selected,b=btn(list,'','hub-option',()=>{s.finish(code);commit(n,code)});b.setAttribute('role','option');b.setAttribute('aria-selected',String(selected));b.disabled=o.disabled;let thumb=el('span','hub-option-thumb',b);thumb.style.setProperty('--option-accent',accents[code]||'var(--accent)');if(approved.has(code)){let img=el('img','',thumb);img.src='artwork/'+code+'.svg';img.alt=''}else thumb.textContent=code==='all'?'▦':names[code]?code.slice(0,3):'•';let text=el('span','hub-option-text',b);el('strong','',text,names[code]?code:o.textContent);if(names[code]||code==='all')el('small','',text,names[code]||'Combined attendance and course overview');el('span','hub-option-check',b,selected?'✓':'');}if(!visible.length)el('p','hub-option-empty',list,'No matching options.')}
+ draw();
+}
+function dateSheet(n,trigger,title){const s=sheet(title,'CALENDAR / SELECT DATE',trigger);let selected=n.value||new Date().toISOString().slice(0,10),month=new Date(selected.slice(0,7)+'-01T00:00:00Z');if(!Number.isFinite(+month))month=new Date();
+ const bar=el('div','hub-month-nav',s.content);const prev=btn(bar,'‹','hub-month-step',()=>move(-1));prev.setAttribute('aria-label','Previous month');const caption=el('strong','',bar);const next=btn(bar,'›','hub-month-step',()=>move(1));next.setAttribute('aria-label','Next month');const grid=el('div','hub-date-grid',s.content);
+ function move(k){month=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+k,1));draw()}
+ function draw(){grid.replaceChildren();const y=month.getUTCFullYear(),m=month.getUTCMonth();caption.textContent=month.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});for(const day of ['M','T','W','T','F','S','S'])el('span','hub-weekday',grid,day);let offset=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;for(let i=0;i<offset;i++)el('span','',grid);let last=new Date(Date.UTC(y,m+1,0)).getUTCDate();for(let day=1;day<=last;day++){let date=y+'-'+pad(m+1)+'-'+pad(day),b=btn(grid,String(day),'hub-date-cell',()=>{selected=date;draw()});b.setAttribute('aria-label',date);b.setAttribute('aria-pressed',String(date===selected));b.disabled=Boolean(n.min&&date<n.min||n.max&&date>n.max)}}
+ const footer=el('div','hub-sheet-actions',s.content);btn(footer,'Cancel','hub-secondary',()=>s.finish(null));btn(footer,'Apply date','hub-primary',()=>{if(n.min&&selected<n.min||n.max&&selected>n.max)return;s.finish(selected);commit(n,selected)});draw();
+}
+function timeSheet(n,trigger,title){const s=sheet(title,'TIMETABLE / 24-HOUR CLOCK',trigger);let [h,m]=(n.value||'09:00').split(':').map(Number);const clocks=el('div','hub-clock-grid',s.content);
+ function wheel(label,value,max){let box=el('div','hub-clock-wheel',clocks);el('small','',box,label);let out=el('input','hub-clock-value',box);out.type='number';out.min=0;out.max=max;out.value=pad(value);out.setAttribute('aria-label',label);let controls=el('div','hub-clock-steps',box);btn(controls,'−','',()=>out.value=pad((Number(out.value)+max)%(max+1)));btn(controls,'+','',()=>out.value=pad((Number(out.value)+1)%(max+1)));return out}
+ const hours=wheel('Hour',h,23),mins=wheel('Minute',m,59);const f=el('div','hub-sheet-actions',s.content);btn(f,'Cancel','hub-secondary',()=>s.finish(null));btn(f,'Apply time','hub-primary',()=>{if(hours.value===''||mins.value===''||!hours.checkValidity()||!mins.checkValidity())return;let v=pad(Number(hours.value))+':'+pad(Number(mins.value));s.finish(v);commit(n,v)});
+}
+function enhance(n){if(n.dataset.hubControl||n.multiple||n.closest('.hub-sheet'))return;const title=titleFor(n);if(!n.hasAttribute('aria-label'))n.setAttribute('aria-label',title);n.dataset.hubControl='true';const wrap=el('span','hub-control',null);wrap.dataset.kind=n.tagName==='SELECT'?'select':n.type;n.before(wrap);wrap.append(n);n.tabIndex=-1;
+ const trigger=btn(wrap,'','hub-control-trigger',()=>{if(n.disabled)return;if(n.type==='file'){n.click();return}if(n.tagName==='SELECT')selectSheet(n,trigger,title);else if(n.type==='date')dateSheet(n,trigger,title);else timeSheet(n,trigger,title)});trigger.setAttribute('aria-label','Choose '+title);if(n.type!=='file'){trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false')}
+ el('span','hub-control-symbol',trigger,n.type==='date'?'▦':n.type==='time'?'◷':n.type==='file'?'↥':'◈');el('span','hub-control-value',trigger,labelValue(n));el('span','hub-control-chevron',trigger,n.type==='file'?'＋':'⌄');
+ n.addEventListener('input',()=>sync(n));n.addEventListener('change',()=>sync(n));sync(n)
+}
+export function installControls(){if(installed)return;installed=true;const scan=()=>{document.querySelectorAll('select,input[type=date],input[type=time],input[type=file]').forEach(enhance);refreshControls()};new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.type==='attributes'))scan()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});scan()}
+function message(title,message,kind,initial=''){let s=sheet(title,'ACADEMIC HUB / ACTION');el('p','hub-message',s.content,message);let input;if(kind==='prompt'){input=el('input','hub-message-input',s.content);input.value=initial;input.setAttribute('aria-label','New name');input.addEventListener('keydown',e=>{if(e.key==='Enter')s.finish(input.value)})}const f=el('div','hub-sheet-actions',s.content);if(kind!=='alert')btn(f,'Cancel','hub-secondary',()=>s.finish(null));btn(f,kind==='alert'?'OK':kind==='prompt'?'Save':'Confirm','hub-primary',()=>s.finish(kind==='prompt'?input.value:true));if(input)input.focus();return s.promise}
+export const hubConfirm=async messageText=>Boolean(await message('Confirm action',String(messageText),'confirm'));
+export const hubAlert=messageText=>message('Notice',String(messageText),'alert');
+export const hubPrompt=(messageText,initial='')=>message('Edit details',String(messageText),'prompt',initial);

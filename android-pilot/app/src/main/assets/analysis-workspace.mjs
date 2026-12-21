@@ -1,3 +1,4 @@
+import {hubConfirm as confirm} from './hub-controls.mjs';
 import {descriptive,linearFit,independentUncertainty,parseNumericCsv} from './courses/AML2060/analysis.mjs';
 
 export function analysisWorkspace(root,{e,button,get,put,exportFile,equation}){
@@ -44,6 +45,6 @@ export function analysisWorkspace(root,{e,button,get,put,exportFile,equation}){
   }catch(err){notice.textContent=err.message;}
  }
  button('Calculate statistics and fit',calculate,section);
- const list=e('article',undefined,root);function drawSaved(){list.replaceChildren();e('h2','Saved analyses',list);if(!saved.length)e('p','No saved analyses.',list);for(const r of saved){const p=e('div',undefined,list);e('p',r.title+(r.synthetic?' (synthetic)':''),p);button('Open '+r.title,()=>load(r),p);button('Delete '+r.title,()=>{if(!confirm('Delete this saved analysis?'))return;saved=saved.filter(x=>x.id!==r.id);put('analysis:saved',saved);drawSaved()},p)}}drawSaved();
+ const list=e('article',undefined,root);function drawSaved(){list.replaceChildren();e('h2','Saved analyses',list);if(!saved.length)e('p','No saved analyses.',list);for(const r of saved){const p=e('div',undefined,list);e('p',r.title+(r.synthetic?' (synthetic)':''),p);button('Open '+r.title,()=>load(r),p);button('Delete '+r.title,async()=>{if(!await confirm('Delete this saved analysis?'))return;saved=saved.filter(x=>x.id!==r.id);put('analysis:saved',saved);drawSaved()},p)}}drawSaved();
  const u=e('article',undefined,root);e('h2','Independent uncertainty calculator',u);e('p','Enter two numeric columns: sensitivity coefficient and standard uncertainty, with no header. All products must have the same output unit. This is a first-order uncorrelated-input calculation, not a worst-case bound.',u);const inp=label('Sensitivity, standard uncertainty','textarea',u);inp.value='1,3\n1,4';const res=e('div',undefined,u);button('Combine uncertainties',()=>{res.replaceChildren();try{let r=independentUncertainty(parseNumericCsv(inp.value).map(([sensitivity,standardUncertainty])=>({sensitivity,standardUncertainty})));equation(String.raw`u_y=\sqrt{\sum_i(c_i u_i)^2}`,res);val('Signed contributions',r.contributions.map(fmt).join(', '),res);val('Combined uncertainty',fmt(r.combined),res);e('p',r.assumptions,res)}catch(err){e('p',err.message,res)}},u);
 }
