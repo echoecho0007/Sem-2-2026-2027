@@ -185,7 +185,7 @@ export default chapter("regression",
     "No on the stated validation criterion: observed discrepancy exceeds tolerance by factor 8. High R² does not bound absolute errors or validate extrapolation."
   ]
 ],
-[[1,"Least-squares objective around optimum","Candidate offset from optimal slope",-0.6,0.6,0.05,0,0,4,0,9,(x,a)=>.123+10*(x/4-.5+a)**2,"Normalized slope scan","SSE (V²)","Synthetic dataset has Sxx=10 and minimum SSE=.123. Slider shifts the candidate slope scan; the quadratic minimum moves accordingly. Compare with the analytic completed square."],
+[[1,"Least-squares objective around optimum","Centroid prediction offset (V)",-0.5,0.5,0.05,0,0,2,0,13,(x,a)=>.123+10*(x-.97)**2+5*a*a,"Candidate slope (V/mm)","SSE (V²)","Synthetic dataset has Sxx=10, optimum slope .97 and minimum SSE=.123. The slider displaces the fitted line from the centroid; the quadratic penalty grows while optimal slope stays fixed."],
 [2,"Mean-response uncertainty away from centroid","Output SD (V)",0.05,0.5,0.025,0.2,0,8,0,1.1,(x,a)=>a*Math.sqrt(.2+(x-4)**2/20),"Reference input","Fitted mean SD (V)","Supplementary fixed-input model with n=5, centroid 4, Sxx=20. Vary noise and observe minimum uncertainty at centroid."],
 [3,"Nonlinear residual shape","Curvature coefficient",0,0.2,0.01,0.1,-4,4,-2,2,(x,a)=>a*(x*x-8),"Centered input","Model residual","Synthetic quadratic omitted term with mean removed. Curvature creates systematic residuals; changing coefficient changes pattern, not just scatter."]],
 [
