@@ -176,7 +176,7 @@ export default chapter("statistics",
     "Half-width .4262, interval [4.0738,4.9262]. This is a confidence interval for the population mean, not for a future single reading."
   ]
 ],
-[[0,"Mean under an extreme observation","Largest observation",5,50,1,10,0,5,0,14,(x,a)=>x===0?0:(1+2+3+4+a)/5,"Index (mean repeated)","Mean of 1,2,3,4,a","Change the fifth reading. The mean rises linearly while the median stays at 3. The bar heights represent a common computed mean.","bars"],
+[[0,"Mean under an extreme observation","Fourth ordinary observation",3,5,.5,4,5,50,0,14,(x,a)=>(1+2+3+a+x)/5,"Fifth observation","Arithmetic mean","Change the fourth reading and compare mean sensitivity to a large fifth observation. With these ranges the median stays at 3 while the mean grows linearly."],
 [2,"Mean SD with equal correlation","Correlation coefficient",0,0.8,0.05,0.2,1,100,0,1,(n,r)=>Math.sqrt((1+(n-1)*r)/n),"Sample size n","SD of mean / σ","Compare independence with correlated readings. Observe a nonzero limiting floor for positive correlation."],
 [3,"Two-category relative frequency","Count at category 1",0,20,1,8,0,1,0,1,(x,a)=>x===0?(20-a)/20:a/20,"Category","Relative frequency","Total count 20. Slide to redistribute observations. Relative frequencies remain nonnegative and sum to 1.","bars"]],
 [
