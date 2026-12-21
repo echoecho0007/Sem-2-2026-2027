@@ -1,3 +1,4 @@
+import {remaining} from './remaining.mjs';
 // Original course content; incomplete draft, not a release.
 const course = {
   "code": "AML2060",
@@ -326,4 +327,23 @@ const course = {
 course.visualizations=[['Linear calibration curve','Sensitivity (V/mm)',0.1,0.5,0.025,0.2,0,10,0,5.5,(x,b)=>0.2+b*x,'Displacement (mm)','Voltage (V)','Simulated affine sensor with fixed 0.2 V offset. Change sensitivity and observe how the slope changes. Input displacement is limited to the modeled 0–10 mm range.']];
 course.firstLabSection=[3];
 course.revisionGuides=[['Identify measurand, reference and operating conditions.','Distinguish range, span, resolution, sensitivity and accuracy.','Check loading before interpreting a reading.','Use the inverse calibration only in its validated interval.','Keep raw data and residuals distinct from corrections.']];
+
+for (const r of remaining) {
+  const syllabus=course.syllabus.find(s=>s.id===r.id);
+  if (!syllabus) throw Error('Missing syllabus mapping '+r.id);
+  syllabus.status='authored-depth-review-required';
+  course.chapters.push({id:r.id,title:syllabus.title,source:'Supplied AML2060 textbook-mapped plan; '+syllabus.reading,blocks:r.blocks,formulas:r.formulas,shortNotes:r.shortNotes});
+  course.sections.push(r.sections);
+  course.practiceMeta.push(r.meta);
+  course.visualizations.push(r.spec);
+  course.firstLabSection.push(1);
+  course.revisionGuides.push(r.guide);
+}
+course.modules=[{title:'Measurement and experimental data',start:0,end:5},{title:'Instrument dynamics and sensing',start:5,end:7},{title:'Engineering measurement applications',start:7,end:9},{title:'Experiment design and digital acquisition',start:9,end:11}];
+course.figures=course.visualizations.map((s,i)=>{
+  const [title,param,min,max,step,initial,x0,x1,y0,y1,fn,xlabel,ylabel,caption,mode]=s;
+  return [{section:Math.min(1,course.sections[i].length-1),title,x0,x1,y0,y1,xlabel,ylabel,caption:'Synthetic model comparison. '+caption,mode,series:[{label:param+' = '+initial,fn:x=>fn(x,initial)},{label:param+' = '+max,fn:x=>fn(x,max)}]}];
+});
+course.contentStatus='Draft learning content; further depth and academic validation required.';
 export default course;
+
