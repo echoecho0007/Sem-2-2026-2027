@@ -1,0 +1,257 @@
+{
+  "course": "AML2060",
+  "version": 1,
+  "updated": "2026-12-21",
+  "principle": "Initial draft is not equivalent to tutoring completion. A chapter is accepted only after original depth, syllabus checks, mathematical validation, meaningful interaction, practice, revision, visual QA and integration checks.",
+  "sources": {
+    "plan": "AML2060 Complete Textbook-Mapped Course Plan (supplied)",
+    "Holman": "Experimental Methods for Engineers, 7th ed. Uploaded contents and selected basic-concepts excerpts consulted.",
+    "Nakra": "Instrumentation, Measurement and Analysis, 4th ed. Uploaded preface and plan mapping consulted.",
+    "Doebelin": "Uploaded fourth edition, not prescribed sixth edition. No invented sixth-edition page references.",
+    "Barford": "Not supplied; no invented page or section references.",
+    "instructor": "Semester-specific instructor, detailed lab exercises and assessment policy not verified."
+  },
+  "chapters": [
+    {
+      "id": "aml2060-foundations",
+      "order": 1,
+      "title": "Foundations of experimental measurement",
+      "coverage": [
+        "Measurement vocabulary and direct/indirect, static/dynamic classifications",
+        "Measurand, input, output, range, span, sensitivity, resolution",
+        "Measurement chain and loading",
+        "Calibration, standards, units and traceability",
+        "Data representation, tables, plots, significant figures"
+      ],
+      "status": "expanded-tutoring-draft",
+      "delivered": [
+        "11 extended lessons",
+        "14 new exercises",
+        "7 new scientific plot specifications and 2 original SVG diagrams",
+        "6 new interactive model specifications",
+        "8 new formula entries"
+      ],
+      "remaining": [
+        "Academic review of terminology and examples",
+        "Integrated browser rendering of newly authored content",
+        "Visual QA on Android"
+      ],
+      "reading": "H 2.2–2.6, 3.16–3.18; N 1.2–1.3, 1.6; H 2.10 as loading background"
+    },
+    {
+      "id": "aml2060-errors",
+      "order": 2,
+      "title": "Experimental errors and uncertainty propagation",
+      "coverage": [
+        "Types of errors and corrections",
+        "Uncertainty versus observed error; instrument specifications",
+        "First-order propagation for sums, differences, products, quotients and powers",
+        "Bounded versus statistical methods; covariance as appropriate enrichment",
+        "Compound quantities and uncertainty reduction; reporting"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Expand all topics with complete Taylor and covariance derivations, uncertainty budgets, comparison plots, multiple engineering examples and advanced practice"
+      ],
+      "reading": "H 3.2–3.5; N 2"
+    },
+    {
+      "id": "aml2060-statistics",
+      "order": 3,
+      "title": "Central tendency, dispersion and statistical description",
+      "coverage": [
+        "Types of data and measurement samples",
+        "Mean, median, mode and best estimate assumptions",
+        "Range, population/sample variance and SD",
+        "Standard deviation of sample means",
+        "Frequency tables, density histograms and interpretation"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Full estimator derivations; interactive distribution and sample-size demonstrations; practice"
+      ],
+      "reading": "N 23.1–23.5; H 3.6–3.9, 3.14"
+    },
+    {
+      "id": "aml2060-regression",
+      "order": 4,
+      "title": "Least squares, linear regression and representation",
+      "coverage": [
+        "Least squares objective",
+        "Normal equations and slope/intercept derivation",
+        "Correlation and residuals",
+        "Goodness of fit and graphical representation",
+        "Calibration interpretation and limitations"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Expand proofs, residual diagnosis, interactive data fitting and uncertainty limits; label weighted/multivariable methods enrichment"
+      ],
+      "reading": "H 3.11–3.18"
+    },
+    {
+      "id": "aml2060-probability",
+      "order": 5,
+      "title": "Theory of errors and probability distributions",
+      "coverage": [
+        "Probability model and random error",
+        "Binomial and Poisson distributions",
+        "Gaussian density, standardization and cumulative probability",
+        "Chi-square goodness of fit and degrees of freedom"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Derive moments, limiting distributions and normalization; multiple plot tools and full inference examples; t and confidence intervals supplementary"
+      ],
+      "reading": "H 3.7–3.10; N 24.1–24.4, 24.8–24.9"
+    },
+    {
+      "id": "aml2060-dynamics",
+      "order": 6,
+      "title": "Dynamic behaviour and modelling of instruments",
+      "coverage": [
+        "Order classification and physical modelling",
+        "Zero-order approximation",
+        "First-order step, ramp, sinusoidal responses",
+        "Second-order step, ramp, sinusoidal responses",
+        "Damping, transient and frequency response",
+        "Higher-order systems and compensation"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Full response derivations in all regimes, frequency plots, comparison and compensation demonstrations; advanced practice"
+      ],
+      "reading": "H 2.7–2.9; N 3.1–3.5, 3.7"
+    },
+    {
+      "id": "aml2060-transducers",
+      "order": 7,
+      "title": "Transducers and intermediate elements",
+      "coverage": [
+        "Functional elements and sensor classifications",
+        "Primary/secondary, self-generating/modulating, analog/digital",
+        "Representative resistive, inductive, capacitive and piezoelectric sensing",
+        "Amplification, filtering, integration, differentiation, conversion and transmission",
+        "Calibration and cross-sensitivity"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Original transducer cross-sections, bridge and signal-chain illustrations, interactive output models and selection problems"
+      ],
+      "reading": "N 1.2–1.3, 4–5; H 4"
+    },
+    {
+      "id": "aml2060-mechanical",
+      "order": 8,
+      "title": "Displacement, force, torque and power measurement",
+      "coverage": [
+        "Dimensional and displacement measurement",
+        "Force and elastic/load-cell principles",
+        "Torque and strain-gauge sensing",
+        "Power and dynamometer principles",
+        "Calibration and limitations"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Full instrument diagrams, derivations, uncertainty examples and comparison practice; lab work supervised"
+      ],
+      "reading": "H 5, 10; N 8–10"
+    },
+    {
+      "id": "aml2060-thermal-fluid",
+      "order": 9,
+      "title": "Temperature, pressure and flow-rate measurement",
+      "coverage": [
+        "Thermometry, RTDs, thermocouples, thermistors, radiation methods",
+        "Pressure references, manometers and elastic gauges",
+        "Flowmeter principles, differential-pressure flow and Pitot",
+        "Calibration, installation effects and uncertainty"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Full original schematic series, derivations, sensor comparisons, model plots and applications"
+      ],
+      "reading": "H 6–8; N 11–13"
+    },
+    {
+      "id": "aml2060-design",
+      "order": 10,
+      "title": "Introduction to design of experiments",
+      "coverage": [
+        "Purpose, response and factors",
+        "Experiment design factors and planning",
+        "Replication, repeatability, instrument selection and uncertainty",
+        "Data interpretation and protocol"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Full design case studies and interactive confounding/precision demonstrations; advanced DOE only as enrichment"
+      ],
+      "reading": "H 16.1–16.4"
+    },
+    {
+      "id": "aml2060-daq",
+      "order": 11,
+      "title": "Analog-to-digital converters and data acquisition systems",
+      "coverage": [
+        "Analog and digital representation and conditioning",
+        "Sampling and aliasing",
+        "Quantization and ADC resolution and architectures",
+        "DAQ architecture, transmission, recording and storage"
+      ],
+      "status": "initial-draft",
+      "delivered": [],
+      "remaining": [
+        "Interactive aliasing and ADC exploration, annotated system diagrams, complete worked cases and practice"
+      ],
+      "reading": "H 14.2–14.6; N 5.5, 6.7, 20"
+    }
+  ],
+  "revisionGroups": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6
+    ],
+    [
+      7,
+      8,
+      9
+    ],
+    [
+      10,
+      11
+    ]
+  ],
+  "revisionStatus": "Initial shared revision collections exist; expanded cumulative tests and revision resources pending.",
+  "evidence": {
+    "lastBuiltAndroidCommit": "38269ca525c7a343843365f7723cfd30b6fff74b",
+    "tutoringRuntimeAssertions": 635,
+    "method": "Executed fetched module definitions in JavaScript after adapting ESM imports/exports for the tool runtime; validated IDs, counts, sampled plot values and mathematical invariants. Extracted KaTeX 0.16.22 from the previously delivered APK and rendered 23 new display/formula expressions from the fetched source in Node; all passed. New integrated browser/native tests remain pending.",
+    "currentChapter1": {
+      "newProseWordCount": 4852,
+      "newDisplayEquations": 15,
+      "additionalFormulas": 8,
+      "additionalPractice": 14,
+      "additionalInteractive": 6,
+      "additionalStaticPlotSpecs": 7,
+      "additionalSVG": 2
+    },
+    "katexRendered": 23
+  },
+  "next": "Chapter 2: uncertainty propagation; preserve all prior block and chapter IDs. Reconcile new course module with latest shared runtime before packaging."
+}
