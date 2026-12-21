@@ -1,3 +1,15 @@
+import ch02 from './tutoring/ch02.mjs';
+import ch03 from './tutoring/ch03.mjs';
+import ch04 from './tutoring/ch04.mjs';
+import ch05 from './tutoring/ch05.mjs';
+import ch06 from './tutoring/ch06.mjs';
+import ch07 from './tutoring/ch07.mjs';
+import ch08 from './tutoring/ch08.mjs';
+import ch09 from './tutoring/ch09.mjs';
+import ch10 from './tutoring/ch10.mjs';
+import ch11 from './tutoring/ch11.mjs';
+import {diagrams} from './tutoring/diagrams.mjs';
+import {groups as cumulative} from './tutoring/cumulative.mjs';
 import * as ch01 from './tutoring/ch01.mjs';
 import {remaining} from './remaining.mjs';
 // Original course content; incomplete draft, not a release.
@@ -345,15 +357,29 @@ course.figures=course.visualizations.map((s,i)=>{
   const [title,param,min,max,step,initial,x0,x1,y0,y1,fn,xlabel,ylabel,caption,mode]=s;
   return [{section:Math.min(1,course.sections[i].length-1),title,x0,x1,y0,y1,xlabel,ylabel,caption:'Synthetic model comparison. '+caption,mode,series:[{label:param+' = '+initial,fn:x=>fn(x,initial)},{label:param+' = '+max,fn:x=>fn(x,max)}]}];
 });
-course.lessons=course.chapters.map((_,i)=>i===0?ch01.lessons:[]);
-course.exercises=course.chapters.map((_,i)=>i===0?ch01.exercises:[]);
-course.additionalLabs=course.chapters.map((_,i)=>i===0?ch01.labs:[]);
-course.figures[0].push(...ch01.figures);
-course.chapters[0].formulas.push(...ch01.formulas);
-course.revisionGuides[0].push(...ch01.revision);
-course.chapters[0].shortNotes += '\n\n'+ch01.revision.join('\n');
-course.chapters[0].references=ch01.sourceMap;
-course.syllabus[0].status='expanded-tutoring-draft-review-required';
-course.contentStatus='Chapter 1 has an expanded tutoring edition. Chapters 2–11 remain initial drafts; complete-course acceptance pending.';
+// Expand the existing sections without changing their IDs or baseline blocks.
+const tutoring=[ch01,ch02,ch03,ch04,ch05,ch06,ch07,ch08,ch09,ch10,ch11];
+course.lessons=tutoring.map(t=>[...t.lessons]);
+course.exercises=tutoring.map(t=>[...t.exercises]);
+course.additionalLabs=tutoring.map(t=>[...t.labs]);
+for(const [i,t] of tutoring.entries()){
+ course.figures[i].push(...t.figures);
+ course.chapters[i].formulas.push(...t.formulas);
+ course.revisionGuides[i].push(...t.revision);
+ course.chapters[i].shortNotes += '\n\n'+t.revision.join('\n');
+ course.chapters[i].references=t.sourceMap;
+ course.syllabus[i].status='expanded-tutoring-authored-review-required';
+}
+for(const [n,section,id,value] of diagrams){
+ const i=n-1;
+ course.lessons[i].push({id,section:course.sections[i][section][0],kind:'diagram',value});
+}
+course.cumulativeRevision=cumulative.map(g=>({end:g.end,title:g.title,review:g.review,questionIds:g.questions.map(q=>'cumulative-'+g.end+'-'+q[0])}));
+for(const g of cumulative){
+ const i=g.end-1,start=course.sections[i].at(-1)[0];
+ course.lessons[i].push({id:'cumulative-'+g.end,section:start,kind:'component',type:'Revision',title:g.title,scope:'Cumulative revision of earlier chapters',blocks:g.review.map(value=>({kind:'text',value}))});
+ course.revisionGuides[i].push(g.title,...g.review);
+ course.exercises[i].push(...g.questions.map(([id,marks,question,hint,answer])=>({id:'cumulative-'+g.end+'-'+id,type:'Cumulative practice',difficulty:'Advanced',marks,question,hint,answer})));
+}
+course.contentStatus='All eleven chapters have expanded tutoring content. Original examples, interactive models and cumulative practice; final academic and native-device acceptance pending.';
 export default course;
-
