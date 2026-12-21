@@ -12,7 +12,7 @@ export function renderTutorExtras(lesson,parent,{e,button,equation}){
   }
   button('Reset exploration',()=>{for(const [key,c] of Object.entries(controls)){values[key]=c.initial;c.input.value=c.initial;c.out.textContent=String(c.initial)}draw()},box);
   const math=e('div',undefined,box),graph=e('div',undefined,box),read=e('p','',box);read.setAttribute('aria-live','polite');e('p',spec.observe,box);
-  function draw(){const f=spec.model(values);math.replaceChildren();equation(f.tex,math);graph.replaceChildren();const figure=staticFigure(f,graph,'T-'+lesson.id);figure.classList.remove('book-figure');figure.classList.add('tutor-plot');figure.style.margin='0.75rem 0';figure.style.minWidth='0';figure.querySelector('.figure-title').textContent=f.title;figure.querySelector('svg').style.display='block';figure.querySelector('svg').style.width='100%';figure.querySelector('svg').style.maxWidth='620px';read.textContent=f.readout}
+  function draw(){const f=spec.model(values);math.replaceChildren();equation(f.tex,math);graph.replaceChildren();for(const [i,s] of [f,...(f.secondary?[f.secondary]:[])].entries()){const figure=staticFigure(s,graph,'T-'+lesson.id+'-'+i);figure.classList.remove('book-figure');figure.classList.add('tutor-plot');figure.style.margin='0.75rem 0';figure.style.minWidth='0';figure.querySelector('.figure-title').textContent=s.title;figure.querySelector('svg').style.display='block';figure.querySelector('svg').style.width='100%';figure.querySelector('svg').style.maxWidth='620px';}read.textContent=f.readout}
   draw();
  }
  for(const q of lesson.checkpoints??[]){

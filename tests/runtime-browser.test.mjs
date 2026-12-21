@@ -52,7 +52,8 @@ try{
  await index();await page.locator('main').getByRole('button',{name:/^7\. /}).first().click();await page.getByLabel('Current section').selectOption('1');
  explorer=page.locator('.tutor-explorer');await explorer.getByLabel('Support width').fill('0.2');await explorer.getByText(/density height 5\.000/).waitFor();await explorer.screenshot({path:'qa-screenshots/tutoring-density.png'});
  await page.getByLabel('Current section').selectOption('2');explorer=page.locator('.tutor-explorer');await explorer.getByLabel('Shape k').fill('2');await explorer.screenshot({path:'qa-screenshots/tutoring-survival.png'});
- await nav('Revision').click();await page.getByText('Probability mastery · connect Chapters 4–6',{exact:true}).click();await page.getByText(/common mode induces dependence/).count();
+ await page.getByLabel('Current section').selectOption('3');explorer=page.locator('.tutor-explorer');assert.equal(await explorer.locator('svg').count(),2);await explorer.getByLabel('Measurement threshold').fill('0');await explorer.getByText(/lower-tail probability 0\.50000/).waitFor();await explorer.screenshot({path:'qa-screenshots/tutoring-normal.png'});
+ await nav('Revision').click();await page.getByText('Probability mastery · connect Chapters 4–6',{exact:true}).click();await page.getByRole('heading',{name:'Cumulative proof challenge'}).waitFor();
  await nav('Formulas').click();assert.equal(await page.locator('main .math-error').count(),0);assert.equal(await page.locator('main .equation').count(),64);await page.locator('main input').first().fill('Fourier');assert(await page.locator('main .equation').count()>0);await page.screenshot({path:'qa-screenshots/formulas-mobile.png',fullPage:true});
  await nav('Attendance').click();await page.getByRole('heading',{name:'Attendance',exact:true}).waitFor();
  const att=name=>page.locator('.att-tabs').getByRole('button',{name,exact:true});
