@@ -181,5 +181,49 @@
     "Shared runtime, device, CI and math rendering tests pending",
     "Do not bundle copyrighted PDFs",
     "No shared changes or attendance edits"
+  ],
+  "initialDeliverables": {
+    "chaptersAuthored": 1,
+    "chaptersRemaining": 18,
+    "sections": 7,
+    "blocks": 54,
+    "formulas": 10,
+    "practiceQuestions": 7,
+    "originalSVG": 2,
+    "visualizations": 1,
+    "thermalModels": 3,
+    "revision": "Chapter summary authored; cumulative revision groups await chapter 3",
+    "tests": "test.mjs authored"
+  },
+  "qa": {
+    "numericModelChecks": "10 passed on same function definitions before committing",
+    "sourceExecution": {
+      "status": "passed",
+      "method": "Executed fetched course source after removing module import/export declarations in JavaScript tool runtime; not Node, browser or platform build",
+      "counts": {
+        "chapters": 1,
+        "sections": 7,
+        "blocks": 54,
+        "formulas": 10,
+        "questions": 7,
+        "figures": 2,
+        "visualizations": 1,
+        "plannedTopics": 44
+      }
+    },
+    "repositoryTest": "Node test file authored; not executed in Node",
+    "browser": "not run",
+    "android": "not built",
+    "windows": "not built",
+    "fullSyllabusCoverage": "All official blocks mapped; detailed content incomplete"
+  },
+  "lastImplementationCommit": "3ea048806fe3ede0f0bd23dcfd43fe3b9d55e84c",
+  "remaining": [
+    "Author and review remaining 18 chapters with full derivations, examples and questions",
+    "Expand all chapter diagrams and artifact implementations",
+    "Complete cumulative revision, tutorials, question bank and full mock resources",
+    "Confirm instructor, semester timetable and evaluation/attendance policy",
+    "Integrate course analysis through shared app; currently shared analysis is AML2060-only",
+    "Run full academic and platform QA; preserve shared user data and approved artwork"
   ]
 }
