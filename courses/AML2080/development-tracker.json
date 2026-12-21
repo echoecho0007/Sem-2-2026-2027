@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-21",
+  "phase": "3: foundations authored draft; phase 4 initial visualization",
+  "baseline": "4c5a35efa8a045396aad2824142bd5947bd73a4b",
+  "previousCourseHead": "dbbb2c60e391836676f5e45b91d1a2bf5903ff29",
+  "sourceStatus": {
+    "curriculum": "Verified official catalogue, including outcomes and prereqs",
+    "registration": "Instructor and E user reported; semester assignment and slot timing unverified",
+    "references": "Uploaded Bergman et al. 7e (2011), Holman 10e (2010); catalogue lists different editions; full TOC and selected opening material audited, full-book technical review pending",
+    "coursePlan": "Uploaded DOCX concept map and proposed 14-week schedule reviewed; not an official schedule",
+    "calendar": "Official 2026-27 II dated 11 Nov 2026 and project PDF match teaching dates"
+  },
+  "calendar": {
+    "source": "https://timetable.iitd.ac.in/storage/uploads/schedule/IITD_Academic_Calendar_2027_new_Sem2_1794398346.pdf",
+    "first": "2027-01-04",
+    "last": "2027-04-29",
+    "midterm": [
+      "2027-02-22",
+      "2027-02-27"
+    ],
+    "endterm": [
+      "2027-05-01",
+      "2027-05-07"
+    ],
+    "replacements": {
+      "2027-01-09": "Tuesday",
+      "2027-01-23": "Thursday",
+      "2027-04-10": "Friday",
+      "2027-04-13": "Thursday",
+      "2027-04-29": "Friday"
+    },
+    "noRegularClasses": [
+      "2027-01-14",
+      "2027-01-26",
+      "2027-01-29",
+      "2027-03-10",
+      "2027-03-12",
+      "2027-03-13",
+      "2027-04-15",
+      "2027-04-19"
+    ],
+    "break": [
+      "2027-03-20",
+      "2027-03-28"
+    ],
+    "examCancellation": "Shared policy configurable; no course-level cancellation or attendance data changes"
+  },
+  "scope": {
+    "A": "modes and basic balances",
+    "B": "Fourier law, diffusion, steady conduction, fins, generation",
+    "C": "lumped and 1-D transient conduction, semi-infinite solid",
+    "D": "forced/free h, mass momentum energy, scaling, dimensionless groups and thermal boundary layers",
+    "E": "laminar/turbulent external/internal and correlations",
+    "F": "exchanger types, LMTD, effectiveness–NTU",
+    "G": "radiation properties, laws, view factor, three-surface diffuse-gray network, gas radiation"
+  },
+  "plannedChapters": 19,
+  "plannedTopics": 44,
+  "chapters": [
+    {
+      "id": "aml2080-foundations",
+      "title": "Heat transfer foundations and energy balances",
+      "status": "authored-draft-review-pending",
+      "artifactPlan": "Mode comparison, control-volume schematic; heat-flux parameter explorer"
+    },
+    {
+      "id": "aml2080-diffusion",
+      "title": "Fourier law and heat diffusion",
+      "status": "not-authored",
+      "artifactPlan": "Differential element; diffusion-mode plot"
+    },
+    {
+      "id": "aml2080-steady",
+      "title": "Steady one-dimensional conduction",
+      "status": "not-authored",
+      "artifactPlan": "Layer resistance diagram and radial profile explorer"
+    },
+    {
+      "id": "aml2080-generation",
+      "title": "Internal heat generation",
+      "status": "not-authored",
+      "artifactPlan": "Parabolic profile and center-temperature explorer"
+    },
+    {
+      "id": "aml2080-fins",
+      "title": "Extended surfaces and fin performance",
+      "status": "not-authored",
+      "artifactPlan": "Fin temperature curve and efficiency"
+    },
+    {
+      "id": "aml2080-lumped",
+      "title": "Lumped capacitance",
+      "status": "not-authored",
+      "artifactPlan": "Cooling curves and validity"
+    },
+    {
+      "id": "aml2080-transient",
+      "title": "Spatially varying transient conduction",
+      "status": "not-authored",
+      "artifactPlan": "Transient temperature profiles"
+    },
+    {
+      "id": "aml2080-semi-infinite",
+      "title": "Semi-infinite solids",
+      "status": "not-authored",
+      "artifactPlan": "Thermal penetration explorer"
+    },
+    {
+      "id": "aml2080-convection",
+      "title": "Convection conservation equations",
+      "status": "not-authored",
+      "artifactPlan": "Boundary-layer sketch and local/mean h"
+    },
+    {
+      "id": "aml2080-scaling",
+      "title": "Scaling, similarity and boundary layers",
+      "status": "not-authored",
+      "artifactPlan": "Relative velocity/thermal boundary layer thickness"
+    },
+    {
+      "id": "aml2080-external",
+      "title": "External forced convection",
+      "status": "not-authored",
+      "artifactPlan": "Local versus average Nusselt number"
+    },
+    {
+      "id": "aml2080-internal",
+      "title": "Internal forced convection",
+      "status": "not-authored",
+      "artifactPlan": "Bulk temperature profile"
+    },
+    {
+      "id": "aml2080-natural",
+      "title": "Free convection",
+      "status": "not-authored",
+      "artifactPlan": "Buoyancy layer and Ra sensitivity"
+    },
+    {
+      "id": "aml2080-lmtd",
+      "title": "Heat exchanger types and LMTD",
+      "status": "not-authored",
+      "artifactPlan": "Temperature profiles"
+    },
+    {
+      "id": "aml2080-ntu",
+      "title": "Effectiveness–NTU method",
+      "status": "not-authored",
+      "artifactPlan": "Effectiveness vs NTU"
+    },
+    {
+      "id": "aml2080-radiation",
+      "title": "Radiation properties and laws",
+      "status": "not-authored",
+      "artifactPlan": "Blackbody spectrum and flux"
+    },
+    {
+      "id": "aml2080-view-factors",
+      "title": "View factors and enclosure geometry",
+      "status": "not-authored",
+      "artifactPlan": "Geometric view factor"
+    },
+    {
+      "id": "aml2080-rad-networks",
+      "title": "Diffuse-gray radiation networks",
+      "status": "not-authored",
+      "artifactPlan": "Three-surface network solver"
+    },
+    {
+      "id": "aml2080-gas-radiation",
+      "title": "Gas radiation and participating media",
+      "status": "not-authored",
+      "artifactPlan": "Beer–Lambert transmission"
+    }
+  ],
+  "revisionPlan": "After chapters 3,6,9,12,15,18 and final chapter 19",
+  "assessmentPlan": "Original questions with difficulty, hints, suggested marks; shared timed mocks, self-marking; no claimed official patterns",
+  "analysisPlan": "Thermal resistance, transient validity, convection correlation applicability, heat-exchanger performance and enclosure solver; no lab (3-0-0)",
+  "limitations": [
+    "Full depth and additional chapters pending",
+    "Instructor materials and policy not received",
+    "Shared runtime, device, CI and math rendering tests pending",
+    "Do not bundle copyrighted PDFs",
+    "No shared changes or attendance edits"
+  ]
+}
