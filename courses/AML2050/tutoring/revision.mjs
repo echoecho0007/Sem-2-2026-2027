@@ -76,3 +76,26 @@ tutoringRevision.push({
     "answer": "The mean coefficient is \\(a_0/2=\\pi/2\\). The remaining coefficients are \\(a_n=2[(-1)^n-1]/(\\pi n^2)\\), so \\(u=\\pi/2-\\frac4\\pi\\sum_{n\\text{ odd}>0}n^{-2}e^{-\\alpha n^2t}\\cos nx\\). Each positive-time derivative vanishes at the endpoints; the initial series converges uniformly to the ramp. Its initial derivative does not satisfy insulation at the corners, so derivative continuity there is not asserted. The constant survives because its eigenvalue is zero and the integral of u is conserved. The leading transient is \\(-4e^{-\\alpha t}\\cos x/\\pi\\); the remaining modes decay at least as fast as \\(e^{-9\\alpha t}\\)."
   }
 });
+
+tutoringRevision.push({
+  "title": "Integral-transform mastery · Chapters 13–14",
+  "sections": [
+    {
+      "title": "Fourier: space, symmetry and convolution",
+      "text": "Use the stated convention \\(F(k)=\\int f(x)e^{-ikx}dx\\), inverse factor \\(1/(2\\pi)\\). A spatial shift changes phase, scaling changes width, and a second derivative multiplies by \\(-k^2\\) if boundary contributions vanish. Convolution corresponds to multiplication; check zero-frequency mass and dimensions. Whole-line heat evolution is Gaussian convolution, while half-line boundaries select odd or even reflection."
+    },
+    {
+      "title": "Laplace: time, initial conditions and causality",
+      "text": "The unilateral transform uses \\(e^{-st}\\) on nonnegative time and a suitable convergence half-plane. Integrating by parts produces initial-value corrections. Distinguish s-shifting \\(F(s-a)\\) from time delay \\(e^{-as}F(s)\\). Include every repeated-pole term in partial fractions. Causal convolution integrates only from zero to t, and bounded switched inputs preserve state continuity."
+    },
+    {
+      "title": "Pick the method by the mathematical problem",
+      "text": "Finite spatial domains with homogeneous boundary conditions usually favor eigenfunction expansion. Whole-line spatial IVPs favor Fourier transforms. Boundary-driven time evolution may favor Laplace transformation. In each method verify initial data, boundary data, the PDE or ODE and relevant convergence. A formal inverse transform is not itself a complete existence proof."
+    }
+  ],
+  "challenge": {
+    "question": "A whole-line heat field has initial normalized Gaussian of variance 2 and diffusivity 3. Find its transform and variance after time t. Separately, solve \\(y'+2y=H(t-1)-H(t-4)\\), y(0)=0, and explain why the response does not vanish immediately at t=4.",
+    "hint": "Use the heat spectral multiplier for the first problem and the delayed first-order step response for the second.",
+    "answer": "The initial Fourier transform is \\(e^{-k^2}\\), so the evolved transform is \\(e^{-(1+3t)k^2}\\). Inversion gives a normalized Gaussian of variance \\(2+6t\\), mass one. The second problem has \\(Y=(e^{-s}-e^{-4s})/[s(s+2)]\\). Hence \\(y=\\tfrac12H(t-1)(1-e^{-2(t-1)})-\\tfrac12H(t-4)(1-e^{-2(t-4)})\\). At t=4 the state equals \\((1-e^{-6})/2\\); after switch-off it decays as that value times \\(e^{-2(t-4)}\\). The bounded input changes the derivative but does not cause an instantaneous state jump."
+  }
+});

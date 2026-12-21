@@ -1,6 +1,6 @@
 {
   "course": "AML2050",
-  "revision": "tutoring-v1",
+  "revision": "tutoring-v2-all-chapters-authored",
   "sourceStatus": {
     "syllabus": "Uploaded course plan transcription: six broad topic categories; not a lecture-by-lecture syllabus.",
     "kreyszig": "9th edition contents verified; full section text not available in retrieved snippets.",
@@ -206,8 +206,11 @@
       "chapter": 13,
       "title": "Fourier transforms",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 3 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §12.3 (Fourier convention and series-limit excerpts inspected)",
+        "Kreyszig 9e §§11.7–11.10, 12.6 (course plan mapping)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -215,8 +218,11 @@
       "chapter": 14,
       "title": "Laplace transforms",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 3 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §12.5 (definition, properties and ODE example excerpts inspected)",
+        "Kreyszig 9e §§6.1–6.5 (contents inspected), §12.11 (course plan mapping)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     }
@@ -226,7 +232,8 @@
     "Existence and uniqueness theorem details as supporting theory; instructor scope not verified",
     "Detailed mechanical frequency response and damping as engineering illustrations; instructor coverage unconfirmed.",
     "Weibull hazard, normal approximation, covariance and inverse-transform sampling are supporting extensions, not confirmed instructor requirements.",
-    "Variable-area diffusion and Péclet scaling are supporting engineering examples; instructor-specific requirements not confirmed."
+    "Variable-area diffusion and Péclet scaling are supporting engineering examples; instructor-specific requirements not confirmed.",
+    "Gibbs limiting overshoot derivation and impulse models are supporting material; instructor-specific scope not confirmed."
   ],
-  "next": "Chapters 13–14 integral transforms; final revision and audit."
+  "next": "All 14 chapters have guided tutoring extensions. Complete CI verification, full academic audit, screenshot inspection and release acceptance before final delivery."
 }

@@ -133,3 +133,15 @@ near(rampPartial(0,20,Math.PI),0);assert(Math.abs(rampPartial(1,40,Math.PI)-Math
 for(const s of Object.values(transformExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));const f=s.model(p);katex.renderToString(f.tex,{throwOnError:true,strict:'ignore'});assert(f.x1>f.x0&&f.y1>f.y0)}
 for(const v of [...tutoringRevision[3].sections.map(s=>s.text),...Object.values(tutoringRevision[3].challenge)])for(const m of v.matchAll(/\\\(([\s\S]*?)\\\)/g))katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});
 console.log('PASS: boundary spectra, modal projection residual, Gibbs limit and half-range expansions');
+
+import {pulseTransform,overlapLength,gaussianEvolution,weightModel,pulseResponseModel,erfcApprox,delayedHeatModel} from '../../../../../courses/AML2050/tutoring/transform-explorers.mjs';
+near(pulseTransform(1,2,0).real,1);near(pulseTransform(2,3,Math.PI/2).magnitude,0);near(pulseTransform(1,0,1).magnitude,pulseTransform(1,2,1).magnitude);
+near(overlapLength(1,1,0),2);near(overlapLength(1,2,0),2);near(overlapLength(1,1,3),0);near(overlapLength(1,2,2),1);
+near(gaussianEvolution(1,.5,2).variance,3);near(gaussianEvolution(1,.5,2).spectrum(0),1);
+near(weightModel(1,1,4).integral,4);assert(!weightModel(1,1,4).converges);near(weightModel(1,2,4).limit,1);
+near(pulseResponseModel(0,2,1,3,5),6);near(pulseResponseModel(1,2,1,3,1),0);near(pulseResponseModel(1,2,1,3,4),2*(1-Math.exp(-3)));near(pulseResponseModel(1,2,1,3,5),2*(1-Math.exp(-3))*Math.exp(-1));
+near(erfcApprox(0),1);near(erfcApprox(1),.157299207,1e-6);near(delayedHeatModel(.5,2,1,0,0),0);near(delayedHeatModel(.5,2,1,2,0),2);
+for(const s of Object.values(transformExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));const f=s.model(p);katex.renderToString(f.tex,{throwOnError:true,strict:'ignore'});assert(f.x1>f.x0&&f.y1>f.y0);if(f.secondary)assert(f.secondary.x1>f.secondary.x0&&f.secondary.y1>f.secondary.y0)}
+assert.equal(tutoringRevision.length,5);
+for(const v of [...tutoringRevision[4].sections.map(s=>s.text),...Object.values(tutoringRevision[4].challenge)])for(const m of v.matchAll(/\\\(([\s\S]*?)\\\)/g))katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});
+console.log('PASS: Fourier shift and pulse zeros, convolution overlap, Gaussian diffusion, Laplace convergence, causal switching and half-line heat');
