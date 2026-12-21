@@ -42,6 +42,11 @@ try{
  explorer=page.locator('.tutor-explorer').filter({has:page.getByRole('heading',{name:'Free oscillator across all damping regimes'})});await explorer.getByLabel('Damping ratio ζ').fill('1');await explorer.getByText(/Critically damped/).waitFor();await explorer.screenshot({path:'qa-screenshots/tutoring-oscillator.png'});
  explorer=page.locator('.tutor-explorer').filter({has:page.getByRole('heading',{name:'Displacement gain and phase explorer'})});await explorer.getByLabel('Damping ratio ζ').fill('1');await explorer.getByText(/peak frequency ratio = 0\.000/).waitFor();
  await nav('Revision').click();await page.getByText('ODE mastery · connect Chapters 1–3',{exact:true}).click();await page.getByRole('heading',{name:'Cumulative proof challenge'}).waitFor();
+ await index();await page.locator('main').getByRole('button',{name:/^4\. /}).first().click();await page.getByLabel('Current section').selectOption('2');
+ explorer=page.locator('.tutor-explorer');await explorer.getByLabel('Fraction of feasible overlap').fill('1');await explorer.getByText(/union 0\.700/).waitFor();await explorer.screenshot({path:'qa-screenshots/tutoring-event-regions.png'});
+ await index();await page.locator('main').getByRole('button',{name:/^5\. /}).first().click();await page.getByLabel('Current section').selectOption('1');
+ explorer=page.locator('.tutor-explorer');await explorer.getByLabel('P(E|A)',{exact:true}).fill('0');await explorer.getByLabel('P(E|not A)',{exact:true}).fill('0');await explorer.getByText(/conditional probabilities undefined/).waitFor();
+ await page.getByLabel('Current section').selectOption('2');await page.locator('.tutor-explorer').screenshot({path:'qa-screenshots/tutoring-bayes.png'});
  await nav('Formulas').click();assert.equal(await page.locator('main .math-error').count(),0);assert.equal(await page.locator('main .equation').count(),64);await page.locator('main input').first().fill('Fourier');assert(await page.locator('main .equation').count()>0);await page.screenshot({path:'qa-screenshots/formulas-mobile.png',fullPage:true});
  await nav('Attendance').click();await page.getByRole('heading',{name:'Attendance',exact:true}).waitFor();
  const att=name=>page.locator('.att-tabs').getByRole('button',{name,exact:true});

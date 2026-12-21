@@ -95,14 +95,16 @@
         "Kreyszig 9e §§2.1–2.2, 2.6–2.10, 3.1–3.3 (contents verified; detailed scope not confirmed)"
       ],
       "academicAudit": "Pending independent full-source verification",
-      "runtimeTest": "Pending CI at time of commit"
+      "runtimeTest": "Android validation passed at c53e5b2"
     },
     {
       "chapter": 4,
       "title": "Probability foundations",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 2 new explorers; 5 checkpoints",
+      "sourceReferences": [
+        "Ross 10e §§1.2–1.6, 2.2–2.6 (contents verified; integer allocations and continuity optional)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -110,8 +112,10 @@
       "chapter": 5,
       "title": "Conditional probability",
       "priorContent": "Existing integrated textbook draft",
-      "tutoring": "Pending tutoring rewrite",
-      "sourceReferences": [],
+      "tutoring": "4 guided sessions; 2 new explorers; 5 checkpoints",
+      "sourceReferences": [
+        "Ross 10e §§3.2–3.5 (contents verified)"
+      ],
       "academicAudit": "Pending independent full-source verification",
       "runtimeTest": "Pending CI at time of commit"
     },
@@ -202,5 +206,5 @@
     "Existence and uniqueness theorem details as supporting theory; instructor scope not verified",
     "Detailed mechanical frequency response and damping as engineering illustrations; instructor coverage unconfirmed."
   ],
-  "next": "Chapter 4 probability foundations; continue the tutoring sequence, verify full source coverage, and expand later revision groups."
+  "next": "Chapter 6 discrete random variables, Chapter 7 continuous random variables; cumulative revision II."
 }

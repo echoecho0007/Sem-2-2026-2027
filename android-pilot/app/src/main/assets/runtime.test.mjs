@@ -85,3 +85,9 @@ for(const z of [0,.5,1,1.5,2]){const initial=oscillatorModel(1.2,z,1,-.5,0);asse
 assert(Math.abs(gainModel(.2,1).gain-2.5)<1e-12);assert.equal(gainModel(1,1).peak,0);
 for(const v of [...tutoringRevision[0].sections.map(s=>s.text),...Object.values(tutoringRevision[0].challenge)])for(const m of v.matchAll(/\\\(([\s\S]*?)\\\)/g))katex.renderToString(m[1],{throwOnError:true,strict:'ignore'});
 console.log('PASS: all damping regimes, energy nonincrease, frequency response and cumulative ODE revision');
+
+import {outcomeModel,regionModel,bayesModel,probabilityExplorers} from '../../../../../courses/AML2050/tutoring/probability-explorers.mjs';
+for(const p of [0,.2,.5,1])for(const q of [0,.3,1]){const r=outcomeModel(p,q);assert(Math.abs(r.ordered.reduce((s,x)=>s+x,0)-1)<1e-12);assert(Math.abs(r.count.reduce((s,x)=>s+x,0)-1)<1e-12);for(const t of [0,.5,1]){const m=regionModel(p,q,t);assert(m.regions.every(x=>x>=-1e-12));assert(Math.abs(m.regions.reduce((s,x)=>s+x,0)-1)<1e-12);assert(m.c>=m.lo-1e-12&&m.c<=m.hi+1e-12)}}
+assert.equal(bayesModel(.3,0,0).posterior,null);assert(Math.abs(bayesModel(.1,.4,.02).posterior-20/29)<1e-12);assert(Math.abs(bayesModel(.3,.5,.5).posterior-.3)<1e-12);
+for(const s of Object.values(probabilityExplorers)){const p=Object.fromEntries(s.params.map(([key,l,a,b,c,v])=>[key,v]));katex.renderToString(s.model(p).tex,{throwOnError:true,strict:'ignore'})}
+console.log('PASS: elementary masses, feasible intersections, zero-evidence conditioning and Bayes updates');
