@@ -26,105 +26,190 @@
   "chapters": [
     {
       "id": "aml2070-foundations",
-      "status": "partial-draft",
-      "visuals": "one original SVG; review pending",
-      "interactive": "axial HTML and graph spec; browser tests pending"
+      "title": "Biomechanics foundations and mechanical language",
+      "status": "authored-draft-review-pending",
+      "sections": 9,
+      "blocks": 44,
+      "formulas": 10,
+      "questions": 7,
+      "figures": 1,
+      "artifactStatus": "existing prototype"
     },
     {
       "id": "aml2070-cell-structure",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Cell architecture, membranes and cytoskeleton",
+      "status": "authored-draft-review-pending",
+      "sections": 6,
+      "blocks": 36,
+      "formulas": 8,
+      "questions": 6,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-cell-rheology",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Cell mechanical measurements and rheology",
+      "status": "authored-draft-review-pending",
+      "sections": 8,
+      "blocks": 48,
+      "formulas": 10,
+      "questions": 7,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-epithelium",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Epithelial tissue mechanics",
+      "status": "authored-draft-review-pending",
+      "sections": 5,
+      "blocks": 33,
+      "formulas": 8,
+      "questions": 6,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-soft-constitutive",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Nonlinear and time-dependent tissue mechanics",
+      "status": "authored-draft-review-pending",
+      "sections": 8,
+      "blocks": 41,
+      "formulas": 9,
+      "questions": 7,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-heart-tissue",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Myocardial tissue mechanics",
+      "status": "authored-draft-review-pending",
+      "sections": 5,
+      "blocks": 31,
+      "formulas": 6,
+      "questions": 5,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-brain-tissue",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Brain and nervous tissue mechanics",
+      "status": "authored-draft-review-pending",
+      "sections": 5,
+      "blocks": 28,
+      "formulas": 5,
+      "questions": 5,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-muscle",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Muscle physiology and muscle–tendon mechanics",
+      "status": "authored-draft-review-pending",
+      "sections": 4,
+      "blocks": 27,
+      "formulas": 5,
+      "questions": 4,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-skeletal",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Bone, tendon, ligament and cartilage mechanics",
+      "status": "authored-draft-review-pending",
+      "sections": 5,
+      "blocks": 28,
+      "formulas": 6,
+      "questions": 4,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-joint",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Musculoskeletal geometry and joint loading",
+      "status": "authored-draft-review-pending",
+      "sections": 4,
+      "blocks": 21,
+      "formulas": 5,
+      "questions": 4,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-gait",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Human movement and gait kinematics",
+      "status": "authored-draft-review-pending",
+      "sections": 4,
+      "blocks": 24,
+      "formulas": 5,
+      "questions": 4,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-locomotion",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Walking, running and locomotion dynamics",
+      "status": "authored-draft-review-pending",
+      "sections": 5,
+      "blocks": 29,
+      "formulas": 6,
+      "questions": 4,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-circulation",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Circulatory system and cardiovascular mechanics",
+      "status": "authored-draft-review-pending",
+      "sections": 6,
+      "blocks": 46,
+      "formulas": 8,
+      "questions": 6,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-hemodynamics",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Blood rheology and hemodynamics",
+      "status": "authored-draft-review-pending",
+      "sections": 6,
+      "blocks": 52,
+      "formulas": 11,
+      "questions": 6,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-measurement",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Biomechanical data acquisition and analysis",
+      "status": "authored-draft-review-pending",
+      "sections": 6,
+      "blocks": 40,
+      "formulas": 8,
+      "questions": 5,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-inverse",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Inverse kinematics and inverse dynamics",
+      "status": "authored-draft-review-pending",
+      "sections": 6,
+      "blocks": 42,
+      "formulas": 9,
+      "questions": 5,
+      "figures": 1,
+      "artifactStatus": "specification only"
     },
     {
       "id": "aml2070-optimization",
-      "status": "not-authored",
-      "visuals": "planned",
-      "interactive": "planned"
+      "title": "Muscle-force estimation and simulation validation",
+      "status": "authored-draft-review-pending",
+      "sections": 5,
+      "blocks": 41,
+      "formulas": 7,
+      "questions": 5,
+      "figures": 1,
+      "artifactStatus": "specification only"
     }
   ],
   "verification": {
@@ -132,16 +217,28 @@
     "node": "test source only; not run",
     "browser": "not run",
     "android": "not run",
-    "windows": "not run"
+    "windows": "not run",
+    "academicAssembly": "Executed in JavaScript tool runtime using fetched chapter data",
+    "counts": {
+      "chapters": 17,
+      "sections": 97,
+      "blocks": 611,
+      "words": 19283,
+      "formulas": 126,
+      "questions": 90,
+      "figures": 17,
+      "revisionGroups": 6,
+      "artifactSpecifications": 17,
+      "checks": 84
+    },
+    "nodeTest": "Updated; not executed in Node or CI",
+    "visuals": "SVG source checks in preceding creation step; rendered visual review pending",
+    "numeric": "Ten arithmetic spot checks; not exhaustive formula verification"
   },
   "remaining": [
-    "expand and review chapter 1",
-    "author chapters 2–17",
-    "grouped short notes 1–3 etc and final 16–17",
-    "formula/tutorial/practice/mock inventories",
-    "analysis workspace",
-    "shared runtime parity and offline packaging",
-    "instructor-specific material verification",
-    "regression, browser, native builds and integration PR"
+    "Independent academic review and chapter depth expansion, including instructor-specific epithelial, myocardial and brain models",
+    "Verify semester-specific instructor, slot timetable and assessment scheme",
+    "More scientific schematics, multi-step tutorials and original mock exams",
+    "Full interactive implementation, shared runtime integration and platform QA are assigned to central application development"
   ]
 }

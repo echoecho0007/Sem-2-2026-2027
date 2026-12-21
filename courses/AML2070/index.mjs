@@ -1,3 +1,13 @@
+import {cellularChapters} from './learning/cellular.mjs';
+import {softTissueChapters} from './learning/soft-tissues.mjs';
+import {muscleChapters} from './learning/musculoskeletal.mjs';
+import {gaitChapters} from './learning/gait.mjs';
+import {cardiovascularChapters} from './learning/cardiovascular.mjs';
+import {computationalChapters} from './learning/computational.mjs';
+import {academicDepth} from './learning/advanced.mjs';
+import {scientificVisuals} from './learning/visuals.mjs';
+import {revisionNotes} from './learning/revision.mjs';
+import {assemble} from './learning/assemble.mjs';
 import {foundationPractice} from './practice.mjs';
 import {axial} from './models.mjs';
 const course={
@@ -843,4 +853,5 @@ const course={
 };
 course.foundationPractice=foundationPractice;
 course.visualizations=[['Linear elastic stress–strain','Modulus (MPa)',1,20,1,10,0,0.05,0,1,(x,E)=>axial(x*E,1,1,E).stressMPa,'Engineering strain','Nominal stress (MPa)','Change the modulus; the slope changes. Ideal homogeneous small-strain bar, not actual tissue data.']];
+assemble(course,foundationPractice,[cellularChapters,softTissueChapters,muscleChapters,gaitChapters,cardiovascularChapters,computationalChapters],academicDepth,scientificVisuals,revisionNotes);
 export default course;
