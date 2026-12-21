@@ -19,7 +19,22 @@ try{
  const nav=label=>page.locator('#nav').getByRole('button',{name:label,exact:true});
  const index=async()=>{await nav('Notes').click();let back=page.getByRole('button',{name:'← Chapter index',exact:true});if(await back.count())await back.click();await page.getByRole('heading',{name:'Digital textbook'}).waitFor()};
  await index();
- for(let i=1;i<=14;i++){await page.locator('main').getByRole('button',{name:new RegExp('^'+i+'\\. ')}).first().click();const select=page.getByLabel('Current section');let figures=0,labs=0;const count=await select.locator('option').count();assert(count>=4);for(let j=0;j<count;j++){await select.selectOption(String(j));assert.equal(await page.locator('main .math-error').count(),0);figures+=await page.locator('.book-figure').count();labs+=await page.locator('.book-lab').count();assert(await page.locator('main h2').count());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));if(i===2&&j===1)await page.screenshot({path:'qa-screenshots/notes-mobile.png',fullPage:true})}assert(figures>=4,'missing embedded figures for chapter '+i);assert(labs>=3,'missing embedded labs for chapter '+i);await page.getByRole('button',{name:'← Chapter index',exact:true}).click()}
+ for(let i=1;i<=14;i++){await page.locator('main').getByRole('button',{name:new RegExp('^'+i+'\\. ')}).first().click();const select=page.getByLabel('Current section');let figures=0,labs=0;const count=await select.locator('option').count();assert(count>=4);for(let j=0;j<count;j++){await select.selectOption(String(j));assert.equal(await page.locator('main .math-error').count(),0);figures+=await page.locator('.book-figure').count();labs+=await page.locator('.book-lab').count();assert(await page.locator('main h2').count());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));if(i===2&&j===1)await page.screenshot({path:'qa-screenshots/notes-mobile.png',fullPage:true})}assert(figures>=10,'missing embedded figures for chapter '+i);assert(labs>=3,'missing embedded labs for chapter '+i);await page.getByRole('button',{name:'← Chapter index',exact:true}).click()}
+ // Verify the new tutoring extras in the actual reading interface.
+ await page.locator('main').getByRole('button',{name:/^1\. /}).first().click();
+ await page.getByLabel('Current section').selectOption('0');
+ let explorer=page.locator('.tutor-explorer');assert.equal(await explorer.count(),1);
+ const steps=explorer.getByLabel('Step count');await steps.fill('1');await explorer.getByText(/Euler y\(1\) = 2\.00000/).waitFor();
+ await steps.fill('40');assert(!(await explorer.locator('[aria-live]').textContent()).includes('Euler y(1) = 2.00000'));
+ await explorer.getByRole('button',{name:'Reset exploration'}).click();assert.equal(await steps.inputValue(),'4');
+ await page.locator('.tutor-checkpoint').first().getByRole('button').nth(1).click();await page.locator('.tutor-checkpoint').first().getByText(/^Correct\./).waitFor();
+ await explorer.screenshot({path:'qa-screenshots/tutoring-euler.png'});
+ await page.getByLabel('Current section').selectOption('2');explorer=page.locator('.tutor-explorer');
+ await explorer.getByLabel('Initial state').fill('-1');await explorer.getByText(/Pole t = -1\.0000/).waitFor();
+ await explorer.getByLabel('Initial state').fill('0');await explorer.getByText(/Constant solution; interval is the real line/).waitFor();
+ await explorer.getByRole('button',{name:'Reset exploration'}).click();await explorer.screenshot({path:'qa-screenshots/tutoring-escape.png'});
+ assert.equal(await page.locator('main .math-error').count(),0);
+ assert(!(await page.locator('.book-page').innerText()).includes('$'));
  await nav('Formulas').click();assert.equal(await page.locator('main .math-error').count(),0);assert.equal(await page.locator('main .equation').count(),64);await page.locator('main input').first().fill('Fourier');assert(await page.locator('main .equation').count()>0);await page.screenshot({path:'qa-screenshots/formulas-mobile.png',fullPage:true});
  await nav('Attendance').click();await page.getByRole('heading',{name:'Attendance',exact:true}).waitFor();
  const att=name=>page.locator('.att-tabs').getByRole('button',{name,exact:true});
