@@ -1,2 +1,9 @@
-# AML2070
-Own this directory only. Branch: course/AML2070. Follow ../../MODULE_DEVELOPMENT_GUIDE.md. Await official course plan; no invented chapters.
+# AML2070 — Biomechanics (initial draft; not release-ready)
+
+Academic Hub course-only module. Official course entry: https://curriculum.iitd.ac.in/coursesbyau.php?au=AM (3 credits, 3-0-0, prerequisites AML2010 and AML2020, preclusion BML7700). The 17-chapter pedagogical split is not a lecturer schedule; eight syllabus areas retain their order, with an added prerequisite bridge. See syllabus in index.mjs and development-tracker.json. The instructor candidate and schedule are provisional and are not applied to shared attendance.
+
+Sources: Ethier & Simmons (2007) uploaded textbook used for orientation and chapter mapping; Uchida & Delp (2021) publisher https://mitpress.mit.edu/9780262044202/biomechanics-of-movement/ and official companion https://learn.holomotion.tech/; full second book not available. Specific epithelial, brain and myocardial sources still needed. No uploaded copyrighted material included. All initial lesson explanations, questions and diagram are original.
+
+Implementation: one partial chapter, 7 named formulas, 4 original practice questions with solutions, one vector illustration, one runtime graph specification and one portable offline HTML explorer. No standalone app or global notes redesign. HTML is a component prototype; not registered in shared navigation. Foundation practice records require adapter verification; do not claim shared practice parity. No attendance, artwork, shared settings or other course files modified.
+
+Test command from repository root: node courses/AML2070/test.mjs. The numerical function was checked in the authoring tool runtime (five comparisons passed); Node/CI, browser, device and build not executed. The full course is incomplete. Next: complete foundation depth, source-check epithelial/heart/brain, continue chapter-by-chapter, implement remaining support resources, verify shared adapters and offline packaging before PR.

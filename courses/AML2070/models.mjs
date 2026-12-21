@@ -1,0 +1,2 @@
+// SI-compatible engineering units: N, mm, mm², MPa. Educational model only.
+export function axial(forceN,lengthMM,areaMM2,modulusMPa){if(![forceN,lengthMM,areaMM2,modulusMPa].every(Number.isFinite)||lengthMM<=0||areaMM2<=0||modulusMPa<=0)throw new RangeError("Finite force and positive geometry/modulus required");const stressMPa=forceN/areaMM2,strain=stressMPa/modulusMPa;return {stressMPa,strain,extensionMM:strain*lengthMM,stiffnessNPerM:1000*modulusMPa*areaMM2/lengthMM};}
