@@ -5,7 +5,7 @@ function label(p,x,y,t){const n=svg('text',{x,y,fill:'currentColor','font-size':
 export function visualization(s,parent){if(!s)return;
  const [title,param,min,max,step,initial,x0,x1,y0,y1,fn,xlabel,ylabel,caption,mode]=s;
  const box=document.createElement('section');box.className='visualization';parent.append(box);
- const h=document.createElement('h3');h.textContent=title;box.append(h);
+ const eyebrow=document.createElement('small');eyebrow.className='visual-eyebrow';eyebrow.textContent='INTERACTIVE SIMULATION';box.append(eyebrow);const h=document.createElement('h3');h.textContent=title;box.append(h);
  const desc=document.createElement('p');desc.textContent=caption;box.append(desc);
  const l=document.createElement('label');l.textContent=param+' ';box.append(l);
  const input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.step=step;input.value=initial;l.append(input);

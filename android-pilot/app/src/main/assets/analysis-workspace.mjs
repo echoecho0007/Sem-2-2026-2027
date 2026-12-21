@@ -1,7 +1,7 @@
 import {descriptive,linearFit,independentUncertainty,parseNumericCsv} from './courses/AML2060/analysis.mjs';
 
 export function analysisWorkspace(root,{e,button,get,put,exportFile,equation}){
- const section=e('article',undefined,root);e('h1','Experimental data analysis',section);e('p','Enter paired numerical readings or import a two-column numeric CSV. Original values remain unchanged. The built-in example is synthetic and never represents laboratory observations.',section);
+ root.classList.add('analysis-workspace');const section=e('article',undefined,root);section.className='analysis-panel';e('h1','Experimental data analysis',section);e('p','Enter paired numerical readings or import a two-column numeric CSV. Original values remain unchanged. The built-in example is synthetic and never represents laboratory observations.',section);
  const label=(name,tag,parent)=>{let l=e('label',name,parent),x=e(tag,undefined,l);x.setAttribute('aria-label',name);return x};
  let saved=get('analysis:saved',[]);if(!Array.isArray(saved))saved=[];
  let title=label('Dataset name','input',section),unitsX=label('Input unit','input',section),unitsY=label('Response unit','input',section),csv=label('Paired readings CSV','textarea',section);csv.rows=8;
@@ -9,7 +9,7 @@ export function analysisWorkspace(root,{e,button,get,put,exportFile,equation}){
  let header=label('CSV includes header','input',section);header.type='checkbox';
  let synthetic=label('Synthetic or simulated dataset','input',section);synthetic.type='checkbox';
  let file=label('Import CSV','input',section);file.type='file';file.accept='.csv,text/csv,text/plain';const notice=e('p','',section);notice.setAttribute('role','status');
- const out=e('section',undefined,section);
+ const out=e('section',undefined,section);out.className='analysis-results';
  function clear(){out.replaceChildren();notice.textContent='';}
  function load(record){title.value=record.title;unitsX.value=record.unitsX;unitsY.value=record.unitsY;csv.value=record.csv;header.checked=record.header;synthetic.checked=record.synthetic;clear();}
  file.onchange=async()=>{try{const f=file.files[0];if(!f)return;if(f.size>1024*1024)throw Error('CSV limit is 1 MB');csv.value=await f.text();title.value=f.name;header.checked=false;synthetic.checked=false;clear();notice.textContent='Imported locally. Review the header setting, units and provenance.';}catch(err){notice.textContent=err.message;}};
@@ -19,7 +19,7 @@ export function analysisWorkspace(root,{e,button,get,put,exportFile,equation}){
  const val=(name,value,p)=>e('p',name+': '+value,p);
  const svgNS='http://www.w3.org/2000/svg';
  function plot(p,x,y,fit,xUnit,yUnit,residual=false){
-  const figure=e('figure',undefined,p),s=document.createElementNS(svgNS,'svg');s.setAttribute('viewBox','0 0 420 270');s.setAttribute('role','img');s.setAttribute('aria-label',residual?'Residual plot':'Paired data and fitted straight line');s.style.width='100%';figure.append(s);
+  const figure=e('figure',undefined,p);figure.className='analysis-figure';const s=document.createElementNS(svgNS,'svg');s.setAttribute('viewBox','0 0 420 270');s.setAttribute('role','img');s.setAttribute('aria-label',residual?'Residual plot':'Paired data and fitted straight line');s.style.width='100%';figure.append(s);
   const n=(tag,attrs,txt)=>{let a=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);if(txt!==undefined)a.textContent=txt;s.append(a);return a};
   const z=residual?fit.residuals:y;const other=residual?[0]:fit.fitted;let loX=Math.min(...x),hiX=Math.max(...x),loY=Math.min(...z,...other),hiY=Math.max(...z,...other);if(loY===hiY){const d=Math.max(1,Math.abs(loY)*.1);loY-=d;hiY+=d;}const X=v=>52+348*(v-loX)/(hiX-loX),Y=v=>220-190*(v-loY)/(hiY-loY);
   for(let i=0;i<=4;i++){const a=loX+(hiX-loX)*i/4,b=loY+(hiY-loY)*i/4;n('path',{d:'M'+X(a)+' 30V220 M52 '+Y(b)+'H400',stroke:'currentColor',opacity:'.16'});n('text',{x:X(a),y:238,fill:'currentColor','font-size':9,'text-anchor':'middle'},Number(a.toPrecision(3)));n('text',{x:47,y:Y(b)+3,fill:'currentColor','font-size':9,'text-anchor':'end'},Number(b.toPrecision(3)));}
