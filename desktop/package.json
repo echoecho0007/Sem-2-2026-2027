@@ -1,0 +1,27 @@
+{
+  "name": "academic-hub",
+  "version": "0.2.0",
+  "description": "Offline-first Academic Hub",
+  "main": "main.cjs",
+  "private": true,
+  "build": {
+    "appId": "in.academichub.desktop",
+    "productName": "Academic Hub",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "browser-stage/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

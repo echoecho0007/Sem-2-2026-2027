@@ -1,0 +1,226 @@
+{
+  "course": "AML2050",
+  "revision": "tutoring-v1",
+  "sourceStatus": {
+    "syllabus": "Uploaded course plan transcription: six broad topic categories; not a lecture-by-lecture syllabus.",
+    "kreyszig": "9th edition contents verified; full section text not available in retrieved snippets.",
+    "ross": "10th edition uploaded; contents retrieved; official recommendation differs.",
+    "strauss": "2nd edition upload located; full chapter audit pending.",
+    "greenberg": "Scanned copy noted in course plan; exact sections not verified."
+  },
+  "scope": [
+    {
+      "official": "Analytical methods for ODEs",
+      "chapters": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "official": "Construction of ODEs and PDEs from conservation laws in mechanics",
+      "chapters": [
+        1,
+        3,
+        8,
+        9
+      ]
+    },
+    {
+      "official": "Probability theory",
+      "chapters": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "official": "Solution of PDEs",
+      "chapters": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "official": "Separation of variables",
+      "chapters": [
+        11,
+        12
+      ]
+    },
+    {
+      "official": "Fourier and Laplace transforms",
+      "chapters": [
+        12,
+        13,
+        14
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "ODE foundations and separable equations",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "Four guided sessions authored; two new explorers and six checkpoints",
+      "sourceReferences": [
+        "Kreyszig 9e §§1.1–1.3 (contents verified)",
+        "§1.7 (supplementary existence and uniqueness)"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Android browser and compilation, Windows installer passed at 29a5aaa"
+    },
+    {
+      "chapter": 2,
+      "title": "Exact and linear ODEs",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "Four guided sessions authored; two new explorers and six checkpoints",
+      "sourceReferences": [
+        "Kreyszig 9e §§1.4–1.5 (contents verified)"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Android browser and compilation, Windows installer passed at 29a5aaa"
+    },
+    {
+      "chapter": 3,
+      "title": "Higher-order ODEs",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "Five guided sessions; two new explorers and six checkpoints",
+      "sourceReferences": [
+        "Kreyszig 9e §§2.1–2.2, 2.6–2.10, 3.1–3.3 (contents verified; detailed scope not confirmed)"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Android browser/compilation and Windows installer passed at 003def5"
+    },
+    {
+      "chapter": 4,
+      "title": "Probability foundations",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "4 guided sessions; 2 new explorers; 5 checkpoints",
+      "sourceReferences": [
+        "Ross 10e §§1.2–1.6, 2.2–2.6 (contents verified; integer allocations and continuity optional)"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Android browser/compilation and Windows installer passed at a07cc1b"
+    },
+    {
+      "chapter": 5,
+      "title": "Conditional probability",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "4 guided sessions; 2 new explorers; 5 checkpoints",
+      "sourceReferences": [
+        "Ross 10e §§3.2–3.5 (contents verified)"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Android browser/compilation and Windows installer passed at a07cc1b"
+    },
+    {
+      "chapter": 6,
+      "title": "Discrete variables",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "4 guided sessions; 3 new explorers; 5 checkpoints",
+      "sourceReferences": [
+        "Ross 10e §§4.1–4.10 (contents verified; geometric/hypergeometric and covariance supporting scope)"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Android browser/compilation and Windows installer passed at a07cc1b"
+    },
+    {
+      "chapter": 7,
+      "title": "Continuous variables",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "4 guided sessions; 3 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Ross 10e §§5.1–5.5, 5.7 (contents verified); §5.6.2 Weibull supplementary"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Android browser/compilation and Windows installer passed at a07cc1b"
+    },
+    {
+      "chapter": 8,
+      "title": "Conservation modeling",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "4 guided sessions; 2 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §1.3 (relevant diffusion and heat derivation excerpts inspected)",
+        "Kreyszig 9e §§9.4, 9.7–9.8 (course plan mapping)"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Pending CI at time of commit"
+    },
+    {
+      "chapter": 9,
+      "title": "Wave and diffusion",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "4 guided sessions; 2 new explorers; 4 checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §§1.6, 2.1–2.5 (course plan mapping; selected physical-origin excerpts inspected)",
+        "Kreyszig 9e §§12.1–12.6 (course plan mapping)"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Pending CI at time of commit"
+    },
+    {
+      "chapter": 10,
+      "title": "Boundary and Laplace",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "Four guided sessions; two new explorers; four checkpoints",
+      "sourceReferences": [
+        "Strauss 2e §§1.4, 6.1–6.2 (harmonic and boundary excerpts inspected)",
+        "Strauss 2e Ch. 7 Green identities (supporting extension; selected chapter introduction inspected)",
+        "Kreyszig 9e §12.10 (course plan mapping)"
+      ],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Pending CI at time of commit"
+    },
+    {
+      "chapter": 11,
+      "title": "Separation",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "Pending tutoring rewrite",
+      "sourceReferences": [],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Pending CI at time of commit"
+    },
+    {
+      "chapter": 12,
+      "title": "Fourier series",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "Pending tutoring rewrite",
+      "sourceReferences": [],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Pending CI at time of commit"
+    },
+    {
+      "chapter": 13,
+      "title": "Fourier transforms",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "Pending tutoring rewrite",
+      "sourceReferences": [],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Pending CI at time of commit"
+    },
+    {
+      "chapter": 14,
+      "title": "Laplace transforms",
+      "priorContent": "Existing integrated textbook draft",
+      "tutoring": "Pending tutoring rewrite",
+      "sourceReferences": [],
+      "academicAudit": "Pending independent full-source verification",
+      "runtimeTest": "Pending CI at time of commit"
+    }
+  ],
+  "supplementary": [
+    "Euler numerical steps for intuition only",
+    "Existence and uniqueness theorem details as supporting theory; instructor scope not verified",
+    "Detailed mechanical frequency response and damping as engineering illustrations; instructor coverage unconfirmed.",
+    "Weibull hazard, normal approximation, covariance and inverse-transform sampling are supporting extensions, not confirmed instructor requirements.",
+    "Variable-area diffusion and Péclet scaling are supporting engineering examples; instructor-specific requirements not confirmed."
+  ],
+  "next": "Chapters 11–12 separation of variables and Fourier series; complete revision IV."
+}

@@ -1,0 +1,20 @@
+// Dates transcribed from the uploaded IIT Delhi Semester II 2026–27 calendar.
+// Exam interval is excluded from estimated regular teaching; user overrides allowed.
+export const firstDay='2027-01-04',lastDay='2027-04-29';
+export const holidays={'2027-01-14':'Makar Sankranti','2027-01-26':'Republic Day','2027-03-10':'Id-ul-Fitr','2027-03-23':'Holi','2027-03-26':'Good Friday','2027-04-15':'Ram Navami','2027-04-19':'Mahavir Jayanti'};
+export const pauses=[['2027-01-29','2027-01-31','TRYST – no regular classes'],['2027-02-22','2027-02-28','Mid-semester examinations and buffer'],['2027-03-12','2027-03-13','Project evaluation – no regular classes'],['2027-03-20','2027-03-28','Semester break']];
+export const replacements={'2027-01-09':2,'2027-01-23':4,'2027-04-10':5,'2027-04-13':4,'2027-04-29':5};
+export const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+export function teachingDay(date){if(date<firstDay||date>lastDay||holidays[date]||pauses.some(([a,b])=>a<=date&&date<=b))return null;return replacements[date]??new Date(date+'T00:00:00Z').getUTCDay()}
+export function schedule(slots,records={},extras=[],overrides={}){let rows=[];for(let t=Date.parse(firstDay);t<=Date.parse(lastDay);t+=86400000){let date=new Date(t).toISOString().slice(0,10),day=Object.hasOwn(overrides,date)?overrides[date]:teachingDay(date);if(day===null)continue;for(const s of slots.filter(s=>s.day===day&&(!s.from||date>=s.from)&&(!s.to||date<=s.to))){let id=date+':'+s.id;rows.push({...s,...records[id]?.changes,id,date,status:records[id]?.status??'unmarked'})}}for(const s of extras)rows.push({...s,...records[s.id]?.changes,status:records[s.id]?.status??'unmarked'});for(const [id,r] of Object.entries(records)){if(!rows.some(s=>s.id===id)&&r.snapshot)rows.push({...r.snapshot,id,status:r.status,archived:true})}return rows.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))}
+export function statistics(rows,today,target=null,policy='exclude'){const count=s=>rows.filter(r=>r.status===s).length;const excused=count('excused'),present=count('present'),absent=count('absent'),cancelled=count('cancelled'),p=present+(policy==='present'?excused:0),a=absent+(policy==='absent'?excused:0),remaining=rows.filter(r=>r.date>=today&&r.status==='unmarked'&&!r.archived).length,pending=rows.filter(r=>r.date<today&&r.status==='unmarked').length,n=p+a;let required=null,safe=null,possible=null;if(target!==null&&Number.isFinite(target)&&target>=0&&target<=100){required=Math.max(0,Math.ceil(target*(n+remaining)/100-p-1e-10));possible=required<=remaining;safe=possible?remaining-required:null}return {p,a,n,present,absent,excused,cancelled,pending,remaining,percent:n?100*p/n:null,maximum:n+remaining?100*(p+remaining)/(n+remaining):null,required,safe,possible}}
+export function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+
+export function simulate(stats,attend,miss,added=0,cancel=0,target=null){
+ const total=Math.max(0,stats.remaining+Math.max(0,added)-Math.max(0,cancel));
+ const yes=Math.min(total,Math.max(0,attend)),no=Math.min(total-yes,Math.max(0,miss)),left=total-yes-no;
+ const counted=stats.n+yes+no,p=stats.p+yes,final=counted+left,required=target===null?null:Math.max(0,Math.ceil(target*final/100-p-1e-10));
+ return {yes,no,left,current:counted?100*p/counted:null,minimum:final?100*p/final:null,maximum:final?100*(p+left)/final:null,required,safe:required!==null&&required<=left?left-required:null,possible:required===null?null:required<=left};
+}
+export function conflicts(slots,candidate){return slots.filter(s=>s.id!==candidate.id&&s.day===candidate.day&&s.time<(candidate.end||candidate.time)&&candidate.time<(s.end||s.time)&&(!s.to||!candidate.from||s.to>=candidate.from)&&(!candidate.to||!s.from||candidate.to>=s.from))}
+export function calendarNote(date){return holidays[date]||pauses.find(([a,b])=>a<=date&&date<=b)?.[2]||(replacements[date]!==undefined?'Follows '+dayNames[replacements[date]]+' timetable':'')}
