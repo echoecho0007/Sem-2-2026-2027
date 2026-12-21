@@ -854,4 +854,8 @@ const course={
 course.foundationPractice=foundationPractice;
 course.visualizations=[['Linear elastic stress–strain','Modulus (MPa)',1,20,1,10,0,0.05,0,1,(x,E)=>axial(x*E,1,1,E).stressMPa,'Engineering strain','Nominal stress (MPa)','Change the modulus; the slope changes. Ideal homogeneous small-strain bar, not actual tissue data.']];
 assemble(course,foundationPractice,[cellularChapters,softTissueChapters,muscleChapters,gaitChapters,cardiovascularChapters,computationalChapters],academicDepth,scientificVisuals,revisionNotes);
+// Compatibility metadata for the existing reader.
+course.modules=[{title:'Foundations, cells and epithelia',start:0,end:4},{title:'Soft tissue mechanics',start:4,end:7},{title:'Musculoskeletal mechanics and movement',start:7,end:12},{title:'Cardiovascular mechanics',start:12,end:14},{title:'Measurement and computational biomechanics',start:14,end:17}];
+course.firstLabSection=[1];
+course.exercises=course.chapters.map(c=>c.practice);
 export default course;
