@@ -1,6 +1,6 @@
 {
   "course": "AML2060",
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-21",
   "principle": "Initial draft is not equivalent to tutoring completion. A chapter is accepted only after original depth, syllabus checks, mathematical validation, meaningful interaction, practice, revision, visual QA and integration checks.",
   "sources": {
@@ -23,18 +23,21 @@
         "Calibration, standards, units and traceability",
         "Data representation, tables, plots, significant figures"
       ],
-      "status": "expanded-tutoring-draft",
-      "delivered": [
-        "11 extended lessons",
-        "14 new exercises",
-        "7 new scientific plot specifications and 2 original SVG diagrams",
-        "6 new interactive model specifications",
-        "8 new formula entries"
-      ],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 11,
+        "newProseWords": 4852,
+        "newDisplayEquations": 15,
+        "totalFormulas": 13,
+        "totalPracticeQuestions": 17,
+        "interactiveModels": 7,
+        "scientificPlots": 8,
+        "svgDiagrams": 3
+      },
       "remaining": [
-        "Academic review of terminology and examples",
-        "Integrated browser rendering of newly authored content",
-        "Visual QA on Android"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "H 2.2–2.6, 3.16–3.18; N 1.2–1.3, 1.6; H 2.10 as loading background"
     },
@@ -49,10 +52,21 @@
         "Bounded versus statistical methods; covariance as appropriate enrichment",
         "Compound quantities and uncertainty reduction; reporting"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 7,
+        "newProseWords": 2073,
+        "newDisplayEquations": 8,
+        "totalFormulas": 10,
+        "totalPracticeQuestions": 10,
+        "interactiveModels": 5,
+        "scientificPlots": 5,
+        "svgDiagrams": 1
+      },
       "remaining": [
-        "Expand all topics with complete Taylor and covariance derivations, uncertainty budgets, comparison plots, multiple engineering examples and advanced practice"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "H 3.2–3.5; N 2"
     },
@@ -67,10 +81,21 @@
         "Standard deviation of sample means",
         "Frequency tables, density histograms and interpretation"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 7,
+        "newProseWords": 1804,
+        "newDisplayEquations": 7,
+        "totalFormulas": 8,
+        "totalPracticeQuestions": 14,
+        "interactiveModels": 4,
+        "scientificPlots": 4,
+        "svgDiagrams": 1
+      },
       "remaining": [
-        "Full estimator derivations; interactive distribution and sample-size demonstrations; practice"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "N 23.1–23.5; H 3.6–3.9, 3.14"
     },
@@ -85,10 +110,21 @@
         "Goodness of fit and graphical representation",
         "Calibration interpretation and limitations"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 6,
+        "newProseWords": 1721,
+        "newDisplayEquations": 7,
+        "totalFormulas": 9,
+        "totalPracticeQuestions": 10,
+        "interactiveModels": 4,
+        "scientificPlots": 4,
+        "svgDiagrams": 1
+      },
       "remaining": [
-        "Expand proofs, residual diagnosis, interactive data fitting and uncertainty limits; label weighted/multivariable methods enrichment"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "H 3.11–3.18"
     },
@@ -102,10 +138,21 @@
         "Gaussian density, standardization and cumulative probability",
         "Chi-square goodness of fit and degrees of freedom"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 6,
+        "newProseWords": 1728,
+        "newDisplayEquations": 6,
+        "totalFormulas": 11,
+        "totalPracticeQuestions": 11,
+        "interactiveModels": 5,
+        "scientificPlots": 5,
+        "svgDiagrams": 1
+      },
       "remaining": [
-        "Derive moments, limiting distributions and normalization; multiple plot tools and full inference examples; t and confidence intervals supplementary"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "H 3.7–3.10; N 24.1–24.4, 24.8–24.9"
     },
@@ -121,10 +168,21 @@
         "Damping, transient and frequency response",
         "Higher-order systems and compensation"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 8,
+        "newProseWords": 2480,
+        "newDisplayEquations": 15,
+        "totalFormulas": 13,
+        "totalPracticeQuestions": 18,
+        "interactiveModels": 8,
+        "scientificPlots": 8,
+        "svgDiagrams": 1
+      },
       "remaining": [
-        "Full response derivations in all regimes, frequency plots, comparison and compensation demonstrations; advanced practice"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "H 2.7–2.9; N 3.1–3.5, 3.7"
     },
@@ -139,10 +197,21 @@
         "Amplification, filtering, integration, differentiation, conversion and transmission",
         "Calibration and cross-sensitivity"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 7,
+        "newProseWords": 2183,
+        "newDisplayEquations": 10,
+        "totalFormulas": 12,
+        "totalPracticeQuestions": 12,
+        "interactiveModels": 7,
+        "scientificPlots": 7,
+        "svgDiagrams": 3
+      },
       "remaining": [
-        "Original transducer cross-sections, bridge and signal-chain illustrations, interactive output models and selection problems"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "N 1.2–1.3, 4–5; H 4"
     },
@@ -157,10 +226,21 @@
         "Power and dynamometer principles",
         "Calibration and limitations"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 7,
+        "newProseWords": 2545,
+        "newDisplayEquations": 8,
+        "totalFormulas": 11,
+        "totalPracticeQuestions": 12,
+        "interactiveModels": 6,
+        "scientificPlots": 6,
+        "svgDiagrams": 2
+      },
       "remaining": [
-        "Full instrument diagrams, derivations, uncertainty examples and comparison practice; lab work supervised"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "H 5, 10; N 8–10"
     },
@@ -174,10 +254,21 @@
         "Flowmeter principles, differential-pressure flow and Pitot",
         "Calibration, installation effects and uncertainty"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 9,
+        "newProseWords": 3032,
+        "newDisplayEquations": 9,
+        "totalFormulas": 13,
+        "totalPracticeQuestions": 18,
+        "interactiveModels": 8,
+        "scientificPlots": 8,
+        "svgDiagrams": 3
+      },
       "remaining": [
-        "Full original schematic series, derivations, sensor comparisons, model plots and applications"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "H 6–8; N 11–13"
     },
@@ -191,10 +282,21 @@
         "Replication, repeatability, instrument selection and uncertainty",
         "Data interpretation and protocol"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 7,
+        "newProseWords": 2824,
+        "newDisplayEquations": 6,
+        "totalFormulas": 8,
+        "totalPracticeQuestions": 11,
+        "interactiveModels": 5,
+        "scientificPlots": 5,
+        "svgDiagrams": 1
+      },
       "remaining": [
-        "Full design case studies and interactive confounding/precision demonstrations; advanced DOE only as enrichment"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "H 16.1–16.4"
     },
@@ -208,10 +310,21 @@
         "Quantization and ADC resolution and architectures",
         "DAQ architecture, transmission, recording and storage"
       ],
-      "status": "initial-draft",
-      "delivered": [],
+      "status": "expanded-tutoring-authored-review-required",
+      "delivered": {
+        "tutoringAndRevisionBlocks": 8,
+        "newProseWords": 2828,
+        "newDisplayEquations": 7,
+        "totalFormulas": 13,
+        "totalPracticeQuestions": 19,
+        "interactiveModels": 7,
+        "scientificPlots": 7,
+        "svgDiagrams": 2
+      },
       "remaining": [
-        "Interactive aliasing and ADC exploration, annotated system diagrams, complete worked cases and practice"
+        "Run integrated KaTeX, browser and Android packaging tests for expanded edition",
+        "Independent academic review and physical-device accessibility/visual QA",
+        "Apply instructor-specific notation, lab requirements or assessment coverage when verified"
       ],
       "reading": "H 14.2–14.6; N 5.5, 6.7, 20"
     }
@@ -237,21 +350,23 @@
       11
     ]
   ],
-  "revisionStatus": "Initial shared revision collections exist; expanded cumulative tests and revision resources pending.",
+  "revisionStatus": "Four cumulative revision units authored after chapters 3, 6, 9 and 11, with 20 integrated original practice questions; shared revision and practice rendering requires integrated regression verification.",
   "evidence": {
     "lastBuiltAndroidCommit": "38269ca525c7a343843365f7723cfd30b6fff74b",
-    "tutoringRuntimeAssertions": 635,
-    "method": "Executed fetched module definitions in JavaScript after adapting ESM imports/exports for the tool runtime; validated IDs, counts, sampled plot values and mathematical invariants. Extracted KaTeX 0.16.22 from the previously delivered APK and rendered 23 new display/formula expressions from the fetched source in Node; all passed. New integrated browser/native tests remain pending.",
-    "currentChapter1": {
-      "newProseWordCount": 4852,
-      "newDisplayEquations": 15,
-      "additionalFormulas": 8,
-      "additionalPractice": 14,
-      "additionalInteractive": 6,
-      "additionalStaticPlotSpecs": 7,
-      "additionalSVG": 2
+    "expandedContentCommit": "3c2a7e6e293fcd203ec0979961917111e203ad44",
+    "totals": {
+      "chapters": 11,
+      "tutoringAndRevisionBlocks": 83,
+      "newProseWords": 28070,
+      "newDisplayEquations": 98,
+      "totalFormulas": 121,
+      "totalPracticeQuestions": 152,
+      "interactiveModels": 66,
+      "scientificPlots": 67,
+      "svgDiagrams": 19
     },
-    "katexRendered": 23
+    "localJavaScriptModelSweep": "Fetched authoring modules executed in JS; 422224 checks including sampled finite values and plot bounds. Two local lesson slugs recur in different chapters, but the reader qualifies IDs by chapter. No duplicate qualified IDs expected; reproducible qualified-ID test added. Integrated Node/KaTeX and browser testing pending.",
+    "limitations": "Academic review and native device verification not yet performed for this expanded edition. Counts are not a measure of acceptance completeness."
   },
-  "next": "Chapter 2: uncertainty propagation; preserve all prior block and chapter IDs. Reconcile new course module with latest shared runtime before packaging."
+  "next": "Run complete course tests, integrate into a validated shared Android runtime, inspect application output, reconcile later AML2050 changes separately, and address academic review findings."
 }
