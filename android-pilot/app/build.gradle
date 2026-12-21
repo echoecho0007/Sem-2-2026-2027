@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android { namespace 'in.academichub.pilot'; compileSdk 35
- defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode 7; versionName '0.7-interaction' }
+ defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode 8; versionName '0.8-vector-art' }
  sourceSets { main { assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), '../../shared-vendor'] } }
 }
 tasks.register('copyCourse', Copy) { from('../../courses') { exclude 'test.mjs', 'README.md' }; into(layout.buildDirectory.dir('generated/courseAssets').get().dir('courses')) }
