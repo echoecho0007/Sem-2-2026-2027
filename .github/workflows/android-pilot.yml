@@ -1,7 +1,7 @@
 name: Android integration validation
 on:
   push:
-    branches: ['integration/shared-runtime']
+    branches: ['integration/shared-runtime', 'integration/aml2060-android']
   workflow_dispatch:
 jobs:
   build:
@@ -34,6 +34,10 @@ jobs:
           for f in android-pilot/app/src/main/assets/*.mjs; do node --check "$f"; done
           node courses/AML2050/test.mjs
           node android-pilot/app/src/main/assets/runtime.test.mjs
+          if [ "$GITHUB_REF_NAME" = 'integration/aml2060-android' ]; then
+            node courses/AML2060/analysis.test.mjs
+            node tests/aml2060.test.mjs
+          fi
       - run: npx playwright install --with-deps chromium
       - run: |
           mkdir -p browser-stage/courses
@@ -48,7 +52,14 @@ jobs:
           path: qa-screenshots/
           if-no-files-found: ignore
       - run: gradle -p android-pilot assembleDebug
+      - run: |
+          APK=android-pilot/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          unzip -l "$APK" | grep 'assets/courses/AML2060/index.mjs'
+          sha256sum "$APK" | tee android-pilot/app/build/outputs/apk/debug/SHA256.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: AcademicHub-Integration-Candidate
-          path: android-pilot/app/build/outputs/apk/debug/app-debug.apk
+          name: AcademicHub-Android-${{ github.sha }}
+          path: |
+            android-pilot/app/build/outputs/apk/debug/app-debug.apk
+            android-pilot/app/build/outputs/apk/debug/SHA256.txt
