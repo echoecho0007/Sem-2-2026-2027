@@ -1,0 +1,28 @@
+import {visualizations} from './visualizations.mjs';
+import {effectiveness,network} from './thermal.mjs';
+const {exp,cos,cosh,PI,sqrt,log}=Math;
+function erfc(x){
+ const t=1/(1+0.3275911*x);
+ return t*(.254829592+t*(-.284496736+t*(1.421413741+t*(-1.453152027+1.061405429*t))))*exp(-x*x);
+}
+export const plots={
+ foundations:visualizations[0],
+ diffusion:['Decay of a temperature disturbance','Mode n',1,4,1,1,0,.5,0,1,(x,n)=>exp(-((n*PI)**2)*x),'Fo = αt/L²','Amplitude fraction','Fixed zero excess at both ends. A sine mode decays as exp(−n²π²Fo) because curvature grows with n². Compare the half-life of modes 1 and 2. Constant diffusivity only.'],
+ steady:['Temperature across a pipe shell','Outer radius (cm)',2,8,1,4,0,1,300,360,(x,r)=>360-60*log(1+x*(r-1))/log(r),'Fraction of thickness','Temperature (K)','From 1 cm to the chosen radius at fixed 360 and 300 K. Integrate dr/r. Small inner area makes the inner slope steeper. No sources or end losses.'],
+ generation:['Heat generated in a wall','Generation (kW/m³)',10,100,10,50,-1,1,300,350,(x,g)=>300+.5*g*(1-x*x),'Position x/L','Temperature (K)','Half-width 0.1 m, k=10 W/(m K), faces at 300 K. T−Ts=gL²(1−X²)/(2k) with g in W/m³. Doubling generation doubles curvature.'],
+ fins:['Excess along a fin','mL',.5,5,.5,2,0,1,0,1,(x,z)=>cosh(z*(1-x))/cosh(z),'Position x/L','Excess ratio','Uniform insulated-tip fin. Ratio cosh[mL(1−x/L)]/cosh(mL). Larger mL confines useful area nearer the base. Inspect the zero tip slope.'],
+ lumped:['Cooling a nearly uniform body','Time constant (s)',10,100,5,30,0,200,20,100,(x,t)=>20+80*exp(-x/t),'Time (s)','Temperature (°C)','T=20+80 exp(−t/τ). Greater thermal capacity increases τ. Check Bi<0.1 first. Constant film and no radiation.'],
+ transient:['First wall mode','Fourier number',.2,2,.1,.5,0,1,0,1,(x,t)=>2*sqrt(2)/(PI/2+1)*cos(PI*x/4)*exp(-PI*PI*t/16),'Distance x/L','Excess ratio','First term with Bi=π/4 and λ=π/4. The cosine shape persists while amplitude decays. Uniform initial temperature, constant properties. Check higher terms near Fo=0.2.'],
+ 'semi-infinite':['Penetration of a step','Time (s)',10,200,10,100,0,60,0,1,(x,t)=>erfc(x/(2*sqrt(t))),'Depth (mm)','Fraction changed','erfc[x/(2√αt)] for α=1 mm²/s. Quadruple time to double depth at equal change. Rear face must remain unaffected. Gaussian approximation error below 2×10⁻⁷.'],
+ convection:['Local heat transfer','Coefficient at 1 m (W/m² K)',2,10,1,6,.04,1,0,50,(x,k)=>k/sqrt(x),'Distance (m)','Local h (W/m² K)','Laminar isothermal plate h=C/√x for x in metres. The thickening layer reduces wall gradient. The ideal leading-edge singularity is excluded.'],
+ scaling:['Thermal layer scaling','Prandtl number',1,10,1,2,0,1,0,16,(x,p)=>15.81*sqrt(x)*p**(-1/3),'Distance (m)','Thickness scale (mm)','Laminar flat plate U=1.5 m/s and ν=1.5×10⁻⁵ m²/s. Plot 5√(νx/U) Pr^(−1/3). High Pr slows heat diffusion. Approximate thickness only.'],
+ external:['Mean plate Nusselt number','Prandtl number',1,6,1,2,0,500000,0,900,(x,p)=>.664*sqrt(x)*p**(1/3),'Reynolds number','Mean Nu','Laminar isothermal plate. Nu=0.664√Re Pr^(1/3). Faster flow thins the layer. Zero is a mathematical limit. Transition depends on disturbances.'],
+ internal:['Constant wall heating','h (W/m² K)',50,500,50,200,0,10,20,80,(x,h)=>80-60*exp(-h*PI*.02*x/100),'Length (m)','Bulk T (°C)','Wall 80°C, inlet 20°C, D=20 mm, capacity rate 100 W/K. Gap decays as exp(−hπDx/C). More area gives diminishing returns as the driving gap closes.'],
+ natural:['Buoyant vertical layer','Prandtl number',1,10,1,2,2,10,0,340,(x,p)=>(.825+.387*10**(x/6)/(1+(.492/p)**(9/16))**(8/27))**2,'log₁₀ Ra','Mean Nu','Churchill–Chu vertical plate relation in this chapter. Increasing buoyancy strengthens renewal at the wall. Isolated surface with film properties. Horizontal surfaces require another relation.'],
+ lmtd:['Parallel stream gap','Capacity ratio',0,1,.1,.5,0,4,0,100,(x,r)=>100*exp(-(1+r)*x),'UA(x) / Cmin','Local gap (K)','Inlets differ by 100 K. ΔT=100 exp[−(1+Cr)N]. When both streams change temperature the gap closes faster. Constant capacities, insulated parallel flow.'],
+ ntu:['Counterflow rating','Capacity ratio',0,1,.1,.5,0,5,0,1,(x,r)=>effectiveness(x,r),'NTU','Effectiveness','Counterflow ε from the chapter energy balance. Compare Cr=0 with Cr=1. A smaller second-stream temperature change preserves the driving difference. Constant U, no losses.'],
+ radiation:['Blackbody spectrum','Temperature (K)',300,1200,50,600,.5,20,0,35000,(x,t)=>3.74177e8/(x**5*Math.expm1(14387.77/(x*t))),'Wavelength (µm)','Eλ (W/m² µm⁻¹)','Planck hemispherical spectrum per micrometre. Raising T shifts the peak toward shorter wavelengths. Check λpeak T≈2898 µm K. The finite window excludes part of the total power.'],
+ 'view-factors':['Concentric spheres','Outer radius (m)',1,3,.25,2,.05,.99,0,1,(x,r)=>(x/r)**2,'Inner radius (m)','Shell to core F','Reciprocity gives F=(ri/ro)² because the inner sphere sees only the shell. The remainder is shell self-view. Transparent gap.'],
+ 'rad-networks':['Three-surface exchange','Common emissivity',.1,1,.1,.8,300,700,-600,14000,(x,e)=>network([x,300,400],[e,e,e],[1,1,1]).Q[0],'Face 1 (K)','Power out (W)','Three 1 m² planar faces with mutual F=0.5. Faces 2 and 3 at 300 and 400 K. Solve J=εEb+(1−ε)FJ. Lower emissivity increases reflection. A negative rate means absorption.'],
+ 'gas-radiation':['Transmission through gas','Absorption (1/m)',0,2,.1,.5,0,5,0,1,(x,k)=>exp(-k*x),'Path (m)','Transmission','Beer–Lambert exp(−κL). Increasing κ shortens the e-folding length. Only the transmitted incident component is plotted. Uniform nonscattering gas.']
+};
