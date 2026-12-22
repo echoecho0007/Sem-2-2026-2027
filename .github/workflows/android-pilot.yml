@@ -37,6 +37,8 @@ jobs:
           if [ "$GITHUB_REF_NAME" != 'integration/shared-runtime' ]; then
             node courses/AML2060/analysis.test.mjs
             node tests/aml2060.test.mjs
+            if [ -f courses/AML2060/tutoring/course.test.mjs ]; then node courses/AML2060/tutoring/course.test.mjs --math; fi
+            if [ -f courses/AML2070/test.mjs ]; then node courses/AML2070/test.mjs; fi
           fi
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -56,6 +58,7 @@ jobs:
           APK=android-pilot/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           unzip -l "$APK" | grep 'assets/courses/AML2060/index.mjs'
+          if [ -f courses/AML2070/learning/assemble.mjs ]; then unzip -l "$APK" | grep 'assets/courses/AML2070/learning/assemble.mjs'; fi
           sha256sum "$APK" | tee android-pilot/app/build/outputs/apk/debug/SHA256.txt
       - uses: actions/upload-artifact@v4
         with:
