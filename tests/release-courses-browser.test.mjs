@@ -27,7 +27,8 @@ try{
    assert.equal(await topics.count(),chapterSections(c,course.sections[i],course.lessons?.[i]??[]).length);
    assert.equal(await page.locator('main .math-error').count(),0,code+' chapter '+(i+1));
    assert.equal(await page.locator('.book-page').count(),0);
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),code+' overflow chapter '+(i+1));
+   const overflow=await page.evaluate(()=>{if(document.documentElement.scrollWidth<=innerWidth+2)return null;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&!el.closest('.equation,.inline-equation,table')}).slice(0,12).map(el=>({tag:el.tagName,cls:el.className,rect:el.getBoundingClientRect().toJSON(),text:el.textContent.slice(0,120)}))}});
+   assert.equal(overflow,null,code+' overflow chapter '+(i+1)+': '+JSON.stringify(overflow));
    const imgs=page.locator('.studio-stream img');assert(await imgs.count()>0,code+' missing diagrams '+(i+1));
    await imgs.evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
    const slider=page.locator('.studio-stream input[type=range]').first();

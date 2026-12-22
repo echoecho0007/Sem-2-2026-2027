@@ -67,3 +67,16 @@
 @media(min-width:1100px){.studio-grid{grid-template-columns:200px minmax(0,1fr) 210px;gap:22px}.studio-left,.studio-right{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}.studio-stream{padding:0 8px}html:has(.studio-workspace) body{max-width:1480px}}
 @media(max-width:1099px){.studio-left{grid-row:1}.studio-right{grid-row:3}.studio-stream{grid-row:2}.studio-focus .studio-stream{grid-row:auto}}
 @media(max-width:480px){.studio-group{padding:12px}.studio-stream .book-figure,.studio-stream .book-lab,.studio-component{padding:12px}.studio-open-row small{font-size:.65rem}.studio-stream .katex{font-size:1em}.studio-navigation select{padding:8px 10px}.studio-topic-actions button{flex:1}}
+
+
+/* Imported transcript layouts: keep long inline equations and wide tables
+   scrollable within their topic instead of widening the whole viewport. */
+.studio-workspace .inline-equation{display:inline-block;max-width:100%;min-width:0;overflow-x:auto;vertical-align:middle;line-height:1.6}
+.studio-stream .studio-topic>div,.studio-stream .studio-component>div{min-width:0;max-width:100%}
+.studio-stream .studio-topic>div:has(>table){display:block;overflow-x:auto}
+.studio-stream .studio-topic>div:has(>.visualization){display:block}
+.studio-stream .visualization{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.studio-stream .visualization>div{min-width:0;max-width:100%}
+.studio-stream .visualization label{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.studio-stream .visualization input[type=range]{min-width:0;max-width:100%}
+.studio-stream figure img{display:block;max-width:100%;height:auto}
