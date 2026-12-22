@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {createServer} from 'node:http';
+import {readFile,mkdir} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {courses} from '../courses/registry.mjs';
+import {chapterSections} from '../android-pilot/app/src/main/assets/notes-structure.mjs';
+const root=resolve('browser-stage');
+const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf'};
+const server=createServer(async(req,res)=>{try{const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!path.startsWith(root+sep))throw Error('invalid');res.writeHead(200,{'Content-Type':mime[extname(path)]||'application/octet-stream'});res.end(await readFile(path))}catch{res.writeHead(404);res.end()}});
+await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+server.address().port;
+let browser;
+try{
+ browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:393,height:852},deviceScaleFactor:1});
+ const external=[],errors=[];
+ await context.route('**/*',route=>{if(route.request().url().startsWith(origin+'/')||route.request().url().startsWith('blob:'))return route.continue();external.push(route.request().url());return route.abort()});
+ const page=await context.newPage();page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));await mkdir('qa-screenshots',{recursive:true});
+ await page.goto(origin+'/index.html');await page.waitForFunction(()=>!!window.katex);await page.getByRole('heading',{name:'AML2050',exact:true}).waitFor();
+ const nav=async name=>{if(!await page.locator('#hub-drawer').evaluate(d=>d.open))await page.getByRole('button',{name:'Open navigation',exact:true}).click();await page.locator('#nav').getByRole('button',{name,exact:true}).click();await page.locator('#hub-drawer').waitFor({state:'hidden'})};
+ for(const [code,count] of [['AML2080',14],['ELL1000',11]]){
+  const course=courses.find(c=>c.code===code);assert.equal(course.chapters.length,count);
+  await nav('Home');await page.getByRole('button',{name:'Open '+code,exact:true}).click();await page.getByRole('heading',{name:'Learning Studio',exact:true}).waitFor();
+  for(const [i,c] of course.chapters.entries()){
+   await page.locator('main').getByRole('button',{name:new RegExp('^'+(i+1)+'\\. ')}).first().click();
+   const topics=page.locator('.studio-topic');
+   assert.equal(await topics.count(),chapterSections(c,course.sections[i],course.lessons?.[i]??[]).length);
+   assert.equal(await page.locator('main .math-error').count(),0,code+' chapter '+(i+1));
+   assert.equal(await page.locator('.book-page').count(),0);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),code+' overflow chapter '+(i+1));
+   const imgs=page.locator('.studio-stream img');assert(await imgs.count()>0,code+' missing diagrams '+(i+1));
+   await imgs.evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+   const slider=page.locator('.studio-stream input[type=range]').first();
+   if(await slider.count()){await slider.fill(await slider.getAttribute('max'));await slider.fill(await slider.getAttribute('min'));}
+   if(i===0||i===count-1){
+    await page.screenshot({path:'qa-screenshots/'+code+'-chapter-'+(i+1)+'.png'});
+    await page.locator('.studio-stream img').first().scrollIntoViewIfNeeded();await page.screenshot({path:'qa-screenshots/'+code+'-figure-'+(i+1)+'.png'});
+    if(await slider.count()){await slider.scrollIntoViewIfNeeded();await page.screenshot({path:'qa-screenshots/'+code+'-lab-'+(i+1)+'.png'});}
+   }
+   console.log('PASS browser',code,i+1,c.title);
+   await page.getByRole('button',{name:'← Chapter index',exact:true}).click();
+  }
+  await nav('Formulas');assert.equal(await page.locator('main .equation').count(),course.chapters.reduce((n,c)=>n+c.formulas.length,0));assert.equal(await page.locator('.math-error').count(),0);
+  await nav('Practice');await page.getByText(/matching questions/).first().waitFor();assert.equal(await page.locator('.math-error').count(),0);
+  if(code==='AML2080'){await page.getByText('Practice scope',{exact:true}).waitFor();await nav('Analysis');await page.locator('main input,main select').first().waitFor();await page.screenshot({path:'qa-screenshots/AML2080-analysis.png'});}
+  await nav('Revision');assert.equal(await page.locator('main article h2').count(),Math.ceil(count/3));assert.equal(await page.locator('.math-error').count(),0);
+ }
+ // PYL is also covered by the detailed dedicated test; capture its real rendered UI here.
+ await nav('Home');await page.getByRole('button',{name:'Open PYL1002',exact:true}).click();await page.getByRole('heading',{name:'Learning Studio',exact:true}).waitFor();
+ await page.locator('main').getByRole('button',{name:/^1\. /}).first().click();await page.locator('.pyl-audit').waitFor();await page.screenshot({path:'qa-screenshots/PYL1002-chapter-1.png'});
+ const lab=page.locator('.pyl-lab').first();await lab.scrollIntoViewIfNeeded();await page.screenshot({path:'qa-screenshots/PYL1002-lab-1.png'});
+ await page.setViewportSize({width:1440,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.screenshot({path:'qa-screenshots/PYL1002-desktop.png'});
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS new course browser QA, formula counts, image decode, mobile layout and offline routing');
+}finally{await browser?.close();server.close()}
