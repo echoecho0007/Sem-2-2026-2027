@@ -39,6 +39,12 @@ jobs:
             node tests/aml2060.test.mjs
             if [ -f courses/AML2060/tutoring/course.test.mjs ]; then node courses/AML2060/tutoring/course.test.mjs --math; fi
             if [ -f courses/AML2070/test.mjs ]; then node courses/AML2070/test.mjs; fi
+            if [ -f courses/AML2080/test.mjs ]; then node courses/AML2080/test.mjs; fi
+            if [ -f courses/ELL1000/test.mjs ]; then node courses/ELL1000/test.mjs; fi
+            if [ -f courses/PYL1002/validate.mjs ]; then
+              node courses/PYL1002/validate.mjs
+              node courses/PYL1002/validate-math.cjs
+            fi
           fi
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -47,6 +53,9 @@ jobs:
           cp -r shared-vendor/. browser-stage/
           cp -r courses/. browser-stage/courses/
           node tests/runtime-browser.test.mjs
+          if [ -f courses/ELL1000/studio/test-renderer.mjs ]; then node courses/ELL1000/studio/test-renderer.mjs browser-stage; fi
+          if [ -f tests/release-courses-browser.test.mjs ]; then node tests/release-courses-browser.test.mjs; fi
+          if [ -f courses/PYL1002/validate-browser.mjs ]; then ACADEMIC_HUB_ASSETS=browser-stage node courses/PYL1002/validate-browser.mjs; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -59,10 +68,12 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           unzip -l "$APK" | grep 'assets/courses/AML2060/index.mjs'
           if [ -f courses/AML2070/learning/assemble.mjs ]; then unzip -l "$APK" | grep 'assets/courses/AML2070/learning/assemble.mjs'; fi
-          sha256sum "$APK" | tee android-pilot/app/build/outputs/apk/debug/SHA256.txt
+          for c in AML2080 ELL1000 PYL1002; do unzip -l "$APK" | grep "assets/courses/$c/index.mjs"; done
+          sha256sum "$APK"  | tee android-pilot/app/build/outputs/apk/debug/SHA256.txt
       - uses: actions/upload-artifact@v4
         with:
           name: AcademicHub-Android-${{ github.sha }}
           path: |
             android-pilot/app/build/outputs/apk/debug/app-debug.apk
             android-pilot/app/build/outputs/apk/debug/SHA256.txt
+
