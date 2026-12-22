@@ -1,0 +1,392 @@
+# Line number, then row specifications in original row order; ~ separates columns.
+# A blank specification preserves existing text. Supplied values are original reconstructions.
+394
+A~~
+\omega~~
+T~~
+f~~
+\phi~~
+\omega t+\phi~~
+530
+x=A~~-A\omega^2
+x=0~~
+x=-A~~A\omega^2
+785
+~~~~
+~~
+~~
+~~
+~~
+~~
+\omega=\sqrt{k/m}~\omega=1/\sqrt{LC}
+883
+~\omega=\sqrt{U''(x_0)/m}
+~\ddot x+\omega^2x=0
+~x=A\cos(\omega t+\phi)
+~x=x_0\cos\omega t+(v_0/\omega)\sin\omega t
+~A=\sqrt{x_0^2+(v_0/\omega)^2}
+~\omega=\sqrt{k/m}
+~v_{\max}=A\omega
+~a_{\max}=A\omega^2
+~E=\frac12m\omega^2A^2
+~v^2=\omega^2(A^2-x^2)
+~T=2\pi\sqrt{l/g}
+~T=2\pi\sqrt{I/(mgd)}
+~\omega=1/\sqrt{LC}
+1113
+~F=-bv
+~F=-F_c\operatorname{sgn}(v)
+~F=-cv|v|
+1173
+~\omega_0=\sqrt{k/m}
+~\gamma=b/m
+~\beta=\gamma/2
+~\zeta=\gamma/(2\omega_0)
+1518
+~\zeta<1~\zeta=1~\zeta>1
+1825
+~~
+~\omega_d~\omega
+2389
+~\omega_0
+~\omega_d=\sqrt{\omega_0^2-\gamma^2/4}
+~\omega_r=\sqrt{\omega_0^2-\gamma^2/2}
+~\omega_0
+2432
+~~
+~~
+~1/C
+2611
+~\ddot x+\gamma\dot x+\omega_0^2x=0
+~\gamma=b/m
+~\zeta=\gamma/(2\omega_0)
+~b_c=2\sqrt{km}
+~r_\pm=-\gamma/2\pm\sqrt{\gamma^2/4-\omega_0^2}
+~\omega_d=\sqrt{\omega_0^2-\gamma^2/4}
+~x=Ae^{-\gamma t/2}\cos(\omega_dt+\phi)
+~x=(C+Dt)e^{-\gamma t/2}
+~\tau_A=2/\gamma
+~\tau_E=1/\gamma
+~\dot E=-b\dot x^2
+~\Lambda=\gamma\pi/\omega_d
+~Q=\omega_0/\gamma
+2629
+~m\ddot x+b\dot x+kx=F_0\cos\omega t
+~x=A(\omega)\cos(\omega t-\delta)
+~\delta=\operatorname{atan2}(\gamma\omega,\omega_0^2-\omega^2)
+~\omega_r=\sqrt{\omega_0^2-\gamma^2/2}
+~A_{\max}=F_0/(b\omega_d)
+~\omega=\omega_0
+~\langle P\rangle=b\omega^2A^2/2
+~P_{\max}=F_0^2/(2b)
+~\Delta\omega=\gamma
+~Q=\omega_0/\gamma
+3089
+~x_1=x_2~x_1=-x_2
+~0~\pi
+~~
+~k~k+2\kappa
+~\omega_1=\sqrt{k/m}~\omega_2=\sqrt{(k+2\kappa)/m}
+4715
+~\sqrt{ka/\mu}
+~\sqrt{\mathcal T/\mu}
+~\sqrt{E/\rho}
+~\sqrt{B/\rho}
+~1/\sqrt{\mu_0\epsilon_0}
+5276
+~20\sin(\pi/10)~
+~20\sin(2\pi/10)~
+~20\sin(3\pi/10)~
+~20\sin(4\pi/10)~
+5336
+~\omega_1=\sqrt{k/m}
+~\omega_2=\sqrt{(k+2\kappa)/m}
+~q_s=x_1+x_2
+~q_a=x_1-x_2
+~x_1=(q_s+q_a)/2,\quad x_2=(q_s-q_a)/2
+~\bar\omega=(\omega_1+\omega_2)/2
+~\Omega=(\omega_2-\omega_1)/2
+~\Delta\omega=\omega_2-\omega_1
+~T_b=2\pi/\Delta\omega
+~t=\pi/\Delta\omega
+5351
+~M\ddot{\mathbf x}+K\mathbf x=0
+~K\mathbf a=\omega^2 M\mathbf a
+~\det(K-\omega^2M)=0
+~\mathbf a_r^TM\mathbf a_s=0
+~\omega^2=\mathbf a^TK\mathbf a/(\mathbf a^TM\mathbf a)
+5381
+~\mu=m/a
+~ka
+~c=\sqrt{ka/\mu}
+~\psi_{tt}=c^2\psi_{xx}
+~q_r=r\pi/L
+~\omega_r=cq_r
+~f_r=rc/(2L)
+~\lambda_r=2L/r
+5910
+a_0/2~
+n=1~
+n=2~
+n~
+6439
+~~O(n^{-1})
+~~O(n^{-1})
+~~O(n^{-2})
+6941
+~C(k)=\frac1{2\pi}\int f(x)e^{-ikx}dx~f(x)=\int C(k)e^{ikx}dk
+~F(k)=\int f(x)e^{-ikx}dx~f(x)=\frac1{2\pi}\int F(k)e^{ikx}dk
+~\hat f(k)=\frac1{\sqrt{2\pi}}\int f(x)e^{-ikx}dx~f(x)=\frac1{\sqrt{2\pi}}\int\hat f(k)e^{ikx}dk
+7032
+~~
+~~
+~C(-k)=C(k)^*
+7401
+~~!Gaussian decay in k²
+~~O(k^{-2})
+8585
+a_0~\frac1L\int_{-L}^L f(x)dx
+a_n~\frac1L\int_{-L}^L f(x)\cos(n\pi x/L)dx
+b_n~\frac1L\int_{-L}^L f(x)\sin(n\pi x/L)dx
+c_n~\frac1{2L}\int_{-L}^L f(x)e^{-in\pi x/L}dx
+f(x)~\sum_{n\in\mathbb Z}c_ne^{in\pi x/L}
+~c_{-n}=c_n^*
+~\frac1{2L}\int_{-L}^L|f|^2dx=\sum_n|c_n|^2
+8606
+1~\delta(k)
+\delta(x)~1/(2\pi)
+!Rectangular pulse, height A, width 2a~A\sin(ka)/(\pi k)
+e^{-\alpha|x|}~\alpha/[\pi(\alpha^2+k^2)]
+e^{-\alpha x^2}~\frac1{2\sqrt{\pi\alpha}}e^{-k^2/(4\alpha)}
+e^{ik_0x}~\delta(k-k_0)
+\cos(k_0x)~\tfrac12[\delta(k-k_0)+\delta(k+k_0)]
+8618
+f(x-x_0)~e^{-ikx_0}C(k)
+e^{ik_0x}f(x)~C(k-k_0)
+f(ax)~C(k/a)/|a|
+f'(x)~ikC(k)
+xf(x)~iC'(k)
+(f*g)(x)~2\pi C_f(k)C_g(k)
+f(x)g(x)~\int C_f(q)C_g(k-q)dq
+\int|f|^2dx~2\pi\int|C|^2dk
+8641
+~
+~
+~
+~
+~
+~
+!The delta scaling factor can be negative~!The denominator must be the absolute value of the scaling derivative.
+9000
+~A~
+~\lambda~
+~T~
+~f~
+~\omega~2\pi f
+~k~2\pi/\lambda
+~c~
+9412
+F(x-ct)~
+G(x+ct)~
+10690
+~\lambda/2
+~\lambda/2
+~\lambda/4
+10702
+~A\cos(kx-\omega t+\phi)~2A\sin(kx)\cos(\omega t)
+10850
+n=1~~
+n=2~~
+n=3~~
+n=4~~
+11013
+~\sin(n\pi x/L)~nc/(2L)
+~\cos(n\pi x/L)~nc/(2L),\ n\ge0
+~\sin[(2n-1)\pi x/(2L)]~(2n-1)c/(4L)
+11734
+~\mu=M/L
+~y_{tt}=c^2y_{xx}
+~c=\sqrt{\mathcal T/\mu}
+~F(x-ct)+G(x+ct)
+~k=2\pi/\lambda
+~\omega=2\pi f
+~\omega=ck
+~A\omega
+~A\omega^2
+11762
+~nc/(2L),\ n\ge1
+~nc/(2L),\ n\ge1
+~(2n-1)c/(4L)
+11779
+~
+~
+~
+~
+~
+~
+!Amplitudes must add in power ratios~!Displacement continuity gives 1+r=τ.
+!R+T=1 means amplitudes are conserved~
+12143
+\partial\xi/\partial x=0~
+\partial\xi/\partial x>0~
+\partial\xi/\partial x<0~
+12326
+~~\sqrt{\mathcal T/\mu}
+~~a\sqrt{k/m}
+~~\sqrt{E/\rho}
+~~\sqrt{B/\rho}
+12348
+\xi~~
+u~~
+p_0~~
+p'~~
+\rho_0~~
+\rho'~~
+B~~
+\kappa~~
+c~~
+13114
+~0
+~0
+~\pi
+~\pi/2
+~\pi
+13236
+~p'/u=\rho_0c
+~F/u=\rho_0cS
+~p'/U=\rho_0c/S
+13578
+~p_{\max}^2/(2\rho_0c)
+~p_{\mathrm{rms}}^2/(\rho_0c)
+13865
+~0\text{ or }\pi~\pi/2
+~~
+~~
+~~
+~\pm\rho_0c~
+14433
+~a\sqrt{k/m}
+~\sqrt{E/\rho}
+~\sqrt{B/\rho}
+~\sqrt{\gamma p_0/\rho_0}
+~\sqrt{\gamma RT/M}
+14460
+~nc/(2L),\ n\ge1
+~nc/(2L),\ n\ge1
+~(2n-1)c/(4L),\ n\ge1
+14825
+~x<0~x>0
+~\mu_1~\mu_2
+~\mathcal T_1~\mathcal T_2
+~c_1=\sqrt{\mathcal T_1/\mu_1}~c_2=\sqrt{\mathcal T_2/\mu_2}
+~Z_1=\sqrt{\mathcal T_1\mu_1}~Z_2=\sqrt{\mathcal T_2\mu_2}
+15533
+b=0~
+b=Z~
+b\to\infty~
+15865
+~(Z_1-Z_2)/(Z_1+Z_2)~2Z_1/(Z_1+Z_2)
+~(Z_1-Z_2)/(Z_1+Z_2)~2Z_1/(Z_1+Z_2)
+~(Z_1-Z_2)/(Z_1+Z_2)~2Z_1/(Z_1+Z_2)
+~(Z_2-Z_1)/(Z_1+Z_2)~2Z_2/(Z_1+Z_2)
+16011
+~+1~-1
+~-1~+1
+16267
+~v_s>0
+~v_s<0
+~v_o<0
+~v_o>0
+16437
+\theta=0~f_s c/(c-v_s)
+\theta=\pi/2~f_s
+\theta=\pi~f_s c/(c+v_s)
+16760
+~f_o=f_s(c+v_o)/c
+~f_o=f_s(c-v_o)/c
+~f_o=f_sc/(c-v_s)
+~f_o=f_sc/(c+v_s)
+17163
+~~
+~~
+~~c=1/\sqrt{\mu_0\epsilon_0}
+17366
+~\nabla\cdot\mathbf E=\rho/\epsilon_0
+~\nabla\cdot\mathbf B=0
+~\nabla\times\mathbf E=-\partial_t\mathbf B
+~\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\epsilon_0\partial_t\mathbf E
+17993
+\partial_t u~
+\nabla\cdot\mathbf S~
+\mathbf J\cdot\mathbf E~
+18536
+~\delta=0,\pi~
+A=B~\delta=\pm\pi/2~
+A\ne B~\delta=\pm\pi/2~
+~~
+~~
+18786
+~\begin{pmatrix}1\\0\end{pmatrix}
+~\begin{pmatrix}0\\1\end{pmatrix}
+!Linear at angle θ~\begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix}
+~\frac1{\sqrt2}\begin{pmatrix}1\\ i\end{pmatrix}
+~\frac1{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix}
+19110
+~D_{2n}-D_{1n}=\sigma_f
+~B_{2n}=B_{1n}
+~\mathbf E_{2t}=\mathbf E_{1t}
+~\hat{\mathbf n}\times(\mathbf H_2-\mathbf H_1)=\mathbf K_f
+20497
+~Ae^{i(\mathbf k\cdot\mathbf r-\omega t)}
+~\frac A r e^{i(kr-\omega t)}
+~\frac A{\sqrt r}e^{i(kr-\omega t)}
+20789
+\Delta r=m\lambda~
+\Delta r=(m+1/2)\lambda~
+21182
+~\pi
+~0
+21255
+\pi~2nt\cos\theta_t=(m+1/2)\lambda_0~2nt\cos\theta_t=m\lambda_0
+0~2nt\cos\theta_t=m\lambda_0~2nt\cos\theta_t=(m+1/2)\lambda_0
+21353
+N_F\ll1~
+N_F\sim1~
+N_F\gg1~
+22017
+N=1~
+N=2~
+a\to0~
+a=d~!One continuous slit of width Na
+23299
+v_g=v_p~!No difference between phase and group speeds
+dv_p/dk>0~v_g>v_p
+dv_p/dk<0~v_g<v_p
+23325
+~\omega=ck~v_g=c
+~\omega=\sqrt{gk}~v_g=\tfrac12\sqrt{g/k}
+~\omega=\sqrt{\sigma/\rho}k^{3/2}~v_g=\tfrac32\sqrt{\sigma k/\rho}
+~\omega=\hbar k^2/(2m)~v_g=\hbar k/m
+~\omega=\sqrt{EI/\mu}k^2~v_g=2\sqrt{EI/\mu}k
+23485
+~
+v_p=\omega/k~v_g=d\omega/dk
+!Constant phase~!Stationary phase across k
+24039
+\omega>\omega_0~!Real k: propagating waves
+\omega=\omega_0~!k=0: uniform oscillation
+\omega<\omega_0~!Imaginary k: evanescent waves
+24193
+\mu~
+\mathcal T~
+E~
+I~
+25061
+M<1~
+M=1~
+M>1~
+25298
+~~
+~\omega=ck~\omega=\sqrt{gk}
+~v_g=c~v_g=v_p/2
+~\sin^{-1}(1/M)~!Approximately 19.47° in classical deep-water theory

@@ -1,0 +1,53 @@
+# Original reconstructed continuation; not recovered conversation text.
+H|10.65 Surface waves and seismic dispersion
+T|P and S waves are body waves. Surface waves are concentrated near Earth's surface. Rayleigh waves are coupled longitudinal and vertical transverse motion and Love waves are horizontal shear motion guided by layers. Layering can make both phase and group velocity frequency dependent; a seismogram can therefore show arrivals separated by frequency as well as by wave type.
+T|For a homogeneous isotropic elastic solid, use the bulk modulus K, shear modulus G and density ρ. A homogeneous ideal fluid has G=0 and does not support ordinary elastic shear waves.
+M|v_P=\sqrt{\frac{K+4G/3}{\rho}},\qquad v_S=\sqrt{\frac{G}{\rho}}
+H|10.66 Worked example — P and S arrival separation
+T|In the ideal homogeneous model, if a station is distance d from a source, both waves travel on the same straight path at constant speeds.
+M|\Delta t=t_S-t_P=d\left(\frac1{v_S}-\frac1{v_P}\right)
+T|For vP=6 km/s, vS=3.5 km/s and Δt=25 s, estimate the distance.
+M|d=\frac{25}{1/3.5-1/6}\ \mathrm{km}=210\ \mathrm{km}
+T|Real Earth models account for refraction, curved paths, variable wave speed and arrival identification. This estimate is a simple illustration, not an earthquake location algorithm.
+H|Part J — Complete revision and practice problems (reconstructed continuation)
+H|10.67 Formula revision and conceptual checks
+M|v_p=\frac{\omega}{k},\qquad v_g=\frac{d\omega}{dk}=v_p+k\frac{dv_p}{dk}=v_p-\lambda\frac{dv_p}{d\lambda}
+M|\psi=\int C(k)e^{i(kx-\omega(k)t)}\,dk
+M|\omega(k)\approx\omega_0+v_g(k-k_0)+\frac12D_2(k-k_0)^2,\qquad D_2=\omega''(k_0)
+M|\sigma(t)=\sigma_0\sqrt{1+\left(\frac{D_2t}{2\sigma_0^2}\right)^2}
+M|\omega=2\sqrt{\frac{\mathcal T}{ma}}\left|\sin\frac{ka}{2}\right|,\qquad v_g=a\sqrt{\frac{\mathcal T}{ma}}\cos\frac{ka}{2}\quad (0<ka<\pi)
+M|\omega^2=\omega_s^2+c^2k^2,\qquad \ell_p=\frac{c}{\sqrt{\omega_s^2-\omega^2}}\quad(\omega<\omega_s)
+M|\omega^2=\left(gk+\frac{\sigma}{\rho}k^3\right)\tanh(kh)
+M|\omega=\frac{\hbar k^2}{2m},\qquad v_g=\frac{\hbar k}{m}
+M|v_p=\frac c{n(\omega)},\qquad v_g=\frac c{n+\omega\,dn/d\omega}
+M|M=U/c,\qquad \sin\mu=1/M\quad(M>1)
+M|\omega(\mathbf k)=\mathbf k\cdot\mathbf U\quad\text{(stationary wake in source frame)}
+T|Do not confuse the speed of a carrier phase with the speed of its envelope. Group and energy velocities often coincide in lossless systems, but a group velocity in an absorbing or strongly dispersive medium is not a universal signal speed. A cutoff gives an imaginary wave number, not a freely propagating wave. A Kelvin wake angle follows from deep-water gravity-wave dispersion, whereas a Mach angle follows from source speed relative to a nondispersive wave speed. Finite-amplitude shocks need nonlinear physics.
+H|10.68 Practice problems
+Q|For ω=2k², find phase and group speeds at k=3.|vp=ω/k=6; vg=dω/dk=4k=12, in consistent units.
+Q|For ω=akᵖ, derive the ratio vg/vp.|vp=ak^(p−1), vg=ap k^(p−1), so vg/vp=p for nonzero vp.
+Q|A Gaussian packet has σ₀=2 m and D₂=4 m²/s. Find its width after 2 s.|σ=σ₀√(1+(D₂t/(2σ₀²))²)=2√2 m.
+Q|Derive group speed for a fixed-spacing beaded string with ω=2Ω sin(ka/2).|Differentiate: vg=aΩ cos(ka/2); it tends to aΩ for long wavelengths and vanishes at ka=π.
+Q|For ω²=ωs²+c²k², ωs=10 rad/s, c=5 m/s and ω=6 rad/s, find penetration depth.|κ=√(100−36)/5=1.6 m⁻¹; ℓp=1/κ=0.625 m.
+Q|Derive the deep-water gravity-wave group speed.|ω=√(gk), vg=(1/2)√(g/k)=vp/2.
+Q|Derive the capillary-wave group speed in deep water when gravity is negligible.|ω=√(σ/ρ)k^(3/2), vg=(3/2)√(σk/ρ)=3vp/2.
+Q|A long water wave travels in depth 100 m. Estimate speed.|For kh≪1, tanh kh≈kh and ω≈k√(gh); c≈√981=31.3 m/s.
+Q|Find the wavelength at which gravity and capillary restoring contributions are equal.|gk=(σ/ρ)k³, k=√(ρg/σ); λ=2π√(σ/(ρg)).
+Q|A source travels at Mach 2.5. Find the Mach half-angle.|μ=arcsin(1/2.5)≈23.58°.
+Q|Derive the stationary wake condition in a frame translating at U.|Phase k·r−ωt=k·r′+(k·U−ω)t; stationarity requires ω=k·U.
+Q|An isotropic solid has K=50 GPa, G=30 GPa, ρ=3000 kg/m³. Find P and S speeds.|vP=√((50+40)×10⁹/3000)≈5477 m/s; vS=√(30×10⁹/3000)≈3162 m/s.
+Q|Show that a dispersion law ω=ck+b can have differing phase and group speeds without quadratic packet spreading.|vp=c+b/k, vg=c, and ω″=0. Every Fourier component acquires the same envelope translation plus common phase factor.
+Q|Derive group speed in terms of n(ω) for light in a transparent dispersive medium.|k=n(ω)ω/c. dk/dω=(n+ωn′)/c; invert to obtain vg=c/(n+ωn′).
+Q|A packet has carrier k₀ and a small spread Δk. Explain why dispersion can produce broadening.|Taylor expand ω: linear term translates envelope at vg; quadratic phase exp(−iD₂(k−k₀)²t/2) changes relative phases, generally broadening a localized packet.
+H|10.69 Mastery checklist
+P|0/10
+C|Explain phase velocity and group velocity from constant phase and stationary phase.
+C|Derive the envelope velocity from superposition and Fourier analysis.
+C|Calculate Gaussian packet spreading with second-order dispersion.
+C|Derive discrete-chain dispersion and the continuum limit.
+C|Distinguish above-cutoff propagation from evanescent decay.
+C|Analyze optical group velocity and group-velocity dispersion.
+C|Derive and interpret gravity-capillary, shallow-water and deep-water limits.
+C|Distinguish Mach wave geometry from nonlinear shock physics.
+C|Explain stationarity of wakes and Kelvin wake geometry.
+C|Derive P- and S-wave velocities and estimate arrival separation.

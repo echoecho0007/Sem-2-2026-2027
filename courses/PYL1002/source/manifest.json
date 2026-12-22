@@ -1,0 +1,227 @@
+{
+  "source": "chapters.txt",
+  "sha256": "03b50c28cab386a4d0ad6308876888c5c1dc6f2620b2a4d42ac17f5b70c95e48",
+  "parserVersion": 2,
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Oscillation Foundations",
+      "sourceStart": 1,
+      "sourceEnd": 998,
+      "sourceSha256": "d86346d462494d82ed526fbf1376314531a7ef38b34c88859818a85b61f25de0",
+      "blocks": 458,
+      "equations": 118,
+      "sections": 22,
+      "formulas": 13,
+      "practice": 8,
+      "checklist": 12,
+      "images": 0,
+      "gaps": 16,
+      "repairs": {
+        "inline": 13,
+        "cells": 24,
+        "solutions": 8,
+        "supplement": 0
+      },
+      "unresolved": 0
+    },
+    {
+      "chapter": 2,
+      "title": "Damping and Driving",
+      "sourceStart": 999,
+      "sourceEnd": 2818,
+      "sourceSha256": "6e36cb202199a2eaa1a6aef4d5d15c7beebe62c37b6e188fe3b6ad4ddcca4e89",
+      "blocks": 823,
+      "equations": 228,
+      "sections": 39,
+      "formulas": 23,
+      "practice": 12,
+      "checklist": 18,
+      "images": 3,
+      "gaps": 27,
+      "repairs": {
+        "inline": 24,
+        "cells": 40,
+        "solutions": 12,
+        "supplement": 0
+      },
+      "unresolved": 0
+    },
+    {
+      "chapter": 3,
+      "title": "Coupled Oscillators and Normal Modes",
+      "sourceStart": 2819,
+      "sourceEnd": 5620,
+      "sourceSha256": "10880fa659e2978c676ad8c330e8fa1fe2504d90c89252e09efa9d8cc1463852",
+      "blocks": 1202,
+      "equations": 344,
+      "sections": 68,
+      "formulas": 45,
+      "practice": 15,
+      "checklist": 23,
+      "images": 0,
+      "gaps": 30,
+      "repairs": {
+        "inline": 30,
+        "cells": 40,
+        "solutions": 15,
+        "supplement": 0
+      },
+      "unresolved": 0
+    },
+    {
+      "chapter": 4,
+      "title": "Fourier Analysis",
+      "sourceStart": 5621,
+      "sourceEnd": 8883,
+      "sourceSha256": "706f35802b9cb3f3ee33f89088a94a66e29f70f7e0adb72f3081e41c364a08a6",
+      "blocks": 1324,
+      "equations": 397,
+      "sections": 84,
+      "formulas": 61,
+      "practice": 17,
+      "checklist": 25,
+      "images": 0,
+      "gaps": 43,
+      "repairs": {
+        "inline": 36,
+        "cells": 24,
+        "solutions": 17,
+        "supplement": 0
+      },
+      "unresolved": 0
+    },
+    {
+      "chapter": 5,
+      "title": "Mechanical Wave Fundamentals",
+      "sourceStart": 8884,
+      "sourceEnd": 12034,
+      "sourceSha256": "691ca6497360486cc4e0a6ab8a36b902e41a731f3f693de704cbb139230bdd26",
+      "blocks": 1394,
+      "equations": 433,
+      "sections": 71,
+      "formulas": 60,
+      "practice": 19,
+      "checklist": 25,
+      "images": 0,
+      "gaps": 32,
+      "repairs": {
+        "inline": 28,
+        "cells": 41,
+        "solutions": 19,
+        "supplement": 0
+      },
+      "unresolved": 0
+    },
+    {
+      "chapter": 6,
+      "title": "Longitudinal Waves and Sound",
+      "sourceStart": 12035,
+      "sourceEnd": 14755,
+      "sourceSha256": "d7a205ef1d105c7def11edf29b201c99d2a2d400eb1500be264aac9c6f3a2ad7",
+      "blocks": 1232,
+      "equations": 374,
+      "sections": 66,
+      "formulas": 59,
+      "practice": 22,
+      "checklist": 27,
+      "images": 3,
+      "gaps": 29,
+      "repairs": {
+        "inline": 24,
+        "cells": 37,
+        "solutions": 22,
+        "supplement": 0
+      },
+      "unresolved": 0
+    },
+    {
+      "chapter": 7,
+      "title": "Boundaries and Doppler Applications",
+      "sourceStart": 14756,
+      "sourceEnd": 17095,
+      "sourceSha256": "ed9d174cfeb1ba09fda19245f34fc7fb9dcdf38b92c1e80f433da5dbd2c8ab18",
+      "blocks": 1029,
+      "equations": 291,
+      "sections": 59,
+      "formulas": 54,
+      "practice": 24,
+      "checklist": 30,
+      "images": 0,
+      "gaps": 28,
+      "repairs": {
+        "inline": 24,
+        "cells": 33,
+        "solutions": 24,
+        "supplement": 0
+      },
+      "unresolved": 0
+    },
+    {
+      "chapter": 8,
+      "title": "Electromagnetic Waves and Polarization",
+      "sourceStart": 17096,
+      "sourceEnd": 20395,
+      "sourceSha256": "c9509a9d27a95b0c3b4d96230fea1410094b21e93c95a96a2535a0e57b581586",
+      "blocks": 1425,
+      "equations": 415,
+      "sections": 83,
+      "formulas": 85,
+      "practice": 36,
+      "checklist": 36,
+      "images": 0,
+      "gaps": 24,
+      "repairs": {
+        "inline": 24,
+        "cells": 23,
+        "solutions": 36,
+        "supplement": 0
+      },
+      "unresolved": 0
+    },
+    {
+      "chapter": 9,
+      "title": "Wavefronts, Interference and Diffraction",
+      "sourceStart": 20396,
+      "sourceEnd": 22901,
+      "sourceSha256": "bc51798f8d624f9e47cae24bb69df4e3652e244065dea4a2cfcb7ce4c23a5133",
+      "blocks": 1124,
+      "equations": 274,
+      "sections": 81,
+      "formulas": 72,
+      "practice": 34,
+      "checklist": 34,
+      "images": 20,
+      "gaps": 29,
+      "repairs": {
+        "inline": 29,
+        "cells": 15,
+        "solutions": 34,
+        "supplement": 0
+      },
+      "unresolved": 0
+    },
+    {
+      "chapter": 10,
+      "title": "Dispersion and Advanced Wave Examples",
+      "sourceStart": 22902,
+      "sourceEnd": 25460,
+      "sourceSha256": "acc11576783a8564f0476c7a7293ea628d913e292b04856ff810fe79970bca95",
+      "blocks": 1205,
+      "equations": 367,
+      "sections": 82,
+      "formulas": 61,
+      "practice": 15,
+      "checklist": 10,
+      "images": 15,
+      "gaps": 33,
+      "repairs": {
+        "inline": 33,
+        "cells": 33,
+        "solutions": 15,
+        "supplement": 52
+      },
+      "unresolved": 0
+    }
+  ]
+}

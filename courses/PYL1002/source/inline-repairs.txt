@@ -1,0 +1,266 @@
+# source line | reconstructed sentence. Math in [[...]]; original source remains immutable.
+97|where [[T]] is the smallest positive repetition time, called the period.
+142|If [[U''(x_0)=0]], higher-order terms must be examined.
+154|Suppose a particle moves in an arbitrary smooth potential [[U(x)]], with stable equilibrium at [[x_0]].
+173|For sufficiently small displacement, assuming [[U''(x_0)>0]], neglect the higher-order terms.
+368|At maximum displacement [[x=A]], velocity is zero, so
+443|At [[t=0]],
+452|At [[t=0]],
+494|Since [[\omega=4]],
+552|Since [[m\omega^2=k]],
+587|Kinetic and potential energies oscillate with angular frequency [[2\omega]], not [[\omega]].
+589|When [[U=K]],
+747|An ideal LC circuit consists of an inductor [[L]] and a capacitor [[C]], with no resistance.
+1131|Consider a mass [[m]], attached to a spring of stiffness [[k]] and a viscous damper of damping coefficient [[b]].
+1297|Since [[\omega_d<\omega_0]],
+1316|At [[t=0]],
+1349|where [[b_c=2\sqrt{km}]] is the critical damping coefficient.
+1476|Using [[\omega_0^2=k/m]] and [[2\beta=b/m]],
+1536|The origin represents [[(x,v)=(0,0)]], the final equilibrium state.
+1568|Since [[b\ge0]] and [[\dot x^2\ge0]],
+1639|Let their magnitudes be [[A_n]] and [[A_{n+1}]].
+1653|where [[\Lambda=\ln(A_n/A_{n+1})]] is called the logarithmic decrement.
+1767|Do not confuse [[\omega]] with [[\omega_0]]. They are generally different.
+1854|where [[\tilde A]] is a complex constant.
+1922|Morin uses an equivalent negative phase convention, [[x_{ss}=A\cos(\omega t+\phi)]], where [[\phi=-\delta]]. His phase-response graphs appear around printed pages 22–23.
+1998|The displacement lags the force by [[\pi/2]], but the velocity is in phase with the force.
+2059|To maximise [[A(\omega)]], minimise the squared denominator:
+2153|Try setting the damping ratio to [[\zeta=0.1]] and [[\zeta=0.8]] to compare the regimes.
+2157|The phase lag at [[\omega=\omega_0]], however, remains [[\pi/2]] for every positive damping coefficient.
+2485|Since [[\zeta<1]], the system is underdamped.
+2518|Find [[\beta]], [[\gamma]] and [[\omega_0]].
+3291|When [[\kappa=0]], the stiffness matrix becomes diagonal and the oscillators become independent.
+3299|where [[\mathbf a]] is a constant amplitude vector.
+3318|For identical masses, [[M=mI]], so
+3413|For [[\kappa>0]], the two eigenvalues are distinct. At [[\kappa=0]], they are degenerate and other independent mode bases are also possible.
+3430|For a conservative linear system with symmetric stiffness matrix [[K]] and symmetric positive-definite mass matrix [[M]], eigenvectors corresponding to distinct eigenfrequencies are orthogonal with respect to the mass matrix.
+3480|For identical masses, [[M=mI]], so this reduces to ordinary Euclidean orthogonality.
+3580|Collecting the terms involving [[\dot x_1]] and [[\dot x_2]],
+3845|Suppose each mass experiences viscous damping with coefficient [[b]], and an external periodic force acts only on the first mass.
+4078|For [[\omega^2=2k/m]], the first row gives
+4179|Consider [[N]] identical masses [[m]], connected by identical springs of stiffness [[k]], between two fixed walls.
+4209|for [[n=1,2,\ldots,N]].
+4277|At [[n=0]],
+4285|At [[n=N+1]],
+4334|This is correct because the effective stiffness is [[2k]].
+4341|This agrees with the earlier two-mass result when the coupling spring also has stiffness [[k]], meaning [[\kappa=k]].
+4395|where [[\delta_{rs}]] is the Kronecker delta:
+4436|Introduce the spatial wave number [[q]], defined by
+4573|Instead of describing the displacement using discrete coordinates [[x_n(t)]], we introduce a continuous displacement field
+4731|Consider a continuous medium of length [[L]], fixed at both ends.
+4895|For fixed [[r]] and [[a\to0]],
+4960|At [[t=0]],
+5017|Allow the outer spring constants to be [[k_1]] and [[k_2]], with coupling stiffness [[\kappa]].
+5167|If only the first mass is initially displaced by [[A]], the equations of motion are
+5270|with [[\omega_0=10\ \mathrm{rad/s}]], and [[N=4]],
+5699|General nonperiodic functions: [[\int_{-\infty}^{\infty}C(\omega)e^{i\omega t}d\omega]]
+5745|Therefore, any linear combination of these harmonics is also periodic with period [[T]], although its smallest period may be shorter.
+5772|For real functions defined on [[\left(-\pi,\pi\right)]], define the inner product
+5824|When [[m\ne n]],
+5834|When [[m=n]],
+5876|Replacing [[x]] with [[\omega_0t]], we obtain
+5890|These hold for positive integer indices. The constant function has squared norm [[T]], not [[T/2]].
+5898|For a sufficiently well-behaved periodic function of period [[2\pi]], we can write
+5980|* Every cosine term vanishes except the one with [[n=m]].
+6012|Suppose [[f]] has period [[2L]], rather than [[2\pi]].
+6039|For a temporal function with period [[T]], equivalently,
+6157|Since [[f(-x)=-f(x)]],
+6310|for [[n\ge1]].
+6388|Its Fourier coefficients decrease as [[1/n^2]], instead of [[1/n]].
+6455|We can still construct a Fourier series by extending it to [[-L\le x\le L]].
+6585|For [[n\ne m]],
+6591|For [[n=m]],
+7118|At [[k=0]],
+7135|Since the spatial width is [[2a]],
+7358|At [[k=0]],
+7482|If [[|a|>1]], the original function becomes narrower, while its spectrum becomes wider.
+7484|If [[0<|a|<1]], the opposite happens.
+7580|Differentiating the transform with respect to [[k]],
+7701|The delta selects the value at [[x=x_0]].
+7756|Suppose [[g(x)]] has simple roots [[x_i]], meaning
+7814|The simple-root condition is essential. The formula cannot be directly applied to a repeated root where [[g'(x_i)=0]].
+8109|For a jump from [[f(x_0^-)]] to [[f(x_0^+)]], the jump magnitude is [[|f(x_0^+)-f(x_0^-)|]].
+8148|Since [[S_N(0)=0]],
+8201|Therefore, the series converges to [[f(x)]].
+8217|Even if we explicitly assign [[f(0)\ne0]], the Fourier series still converges to zero at that point.
+8331|For each fixed [[k]], this is an ordinary harmonic oscillator equation.
+8404|Consider a string of length [[L]], fixed at both ends.
+8447|For odd [[n]], the coefficients alternate in sign and decrease as [[1/n^2]].
+8485|For a square-integrable function, define the spatial variance using the distribution proportional to [[|f(x)|^2]], and the spectral variance using the distribution proportional to [[|C(k)|^2]].
+8966|where [[y(x,t)]] represents the transverse displacement of the material point whose equilibrium position is [[x]].
+9058|Consider an infinitesimal string element between [[x]] and [[x+dx]].
+9072|Let the angles of the string tangents at the two ends be [[\theta(x)]] and [[\theta(x+dx)]].
+9181|A string has mass [[M]], length [[L]], and tension [[\mathcal T]].
+9252|The same proof works for [[G(x+ct)]].
+9303|Integrating with respect to [[\xi]],
+9307|Integrating with respect to [[\eta]],
+9485|For small-slope waves, [[kA\ll1]], so the maximum transverse particle speed is much smaller than the propagation speed.
+9563|Suppose two strings with different linear mass densities are joined at [[x=0]].
+9651|At [[x=0]],
+9657|Differentiating the wave functions with respect to [[x]],
+9930|If the incident pulse lasts for a time [[\Delta t]], its spatial width is
+10467|Integrating between [[a]] and [[b]],
+10530|Substituting the expression for [[\tau]],
+10698|Particles in neighbouring loops oscillate with a phase difference of [[\pi]].
+10761|The boundary conditions determine the allowed values of [[k]].
+10875|Applying [[X'(0)=0]], for [[k\ne0]],
+11048|Multiply the first equation by [[X_m]] and the second by [[X_n]], then subtract:
+11105|At [[t=0]],
+11155|where [[B_n]] is the maximum standing-wave amplitude.
+11336|where [[b]] is the viscous damping coefficient per unit length.
+11670|Suppose a string ends at [[x=0]], where it is attached to a massless viscous damper with damping coefficient [[b]].
+11695|At [[x=0]],
+12157|Consider identical masses [[m]], separated by equilibrium distance [[a]], connected by springs of stiffness [[k]].
+12220|The discrete system is dispersive because [[\omega]] is not generally proportional to [[q]].
+12708|Since [[B=\rho_0c^2]],
+12858|At [[0^\circ\mathrm C]], approximately,
+12917|At [[0^\circ\mathrm C]],
+12977|where [[T]] is the absolute temperature in kelvin.
+13044|where [[G]] is the shear modulus.
+13376|Its oscillatory velocity is [[u=\partial\xi/\partial t]].
+13463|Since [[B=\rho_0c^2]],
+13491|The fluid velocity is [[u]].
+13558|Since [[u_m=\omega A]],
+13636|If the source emits total acoustic power [[P]], that power is distributed over a spherical surface of area
+13658|If the intensity at [[2\ \mathrm m]] from an ideal point source is [[I_0]], then at [[6\ \mathrm m]],
+13739|Suppose two mutually incoherent sound sources produce intensities [[I_1]] and [[I_2]].
+13745|If their intensity levels are [[L_1]] and [[L_2]], then
+13761|Two independent sources of level [[L]] produce approximately [[L+3.01\ \mathrm{dB}]], not [[2L]].
+13999|Consider a pipe of length [[L]], open at both ends.
+14101|Suppose the pipe is closed at [[x=0]] and open at [[x=L]].
+14274|per open end, where [[r]] is the pipe radius.
+14349|If the air plug moves inward by [[x]], the cavity volume changes by
+14823|Consider two semi-infinite strings joined at [[x=0]].
+14873|Suppose the incident wave oscillates with frequency [[\omega_i]], while the transmitted wave oscillates with frequency [[\omega_t]].
+14891|Since [[\lambda=2\pi/k]],
+14906|The strings remain connected at [[x=0]].
+14954|At [[x=0]],
+15424|Experiment with three situations: [[Z_2<Z_1]], [[Z_2=Z_1]] and [[Z_2>Z_1]].
+15461|It is positive for [[q<1]] and negative for [[q>1]].
+15479|with equality if and only if [[Z_1=Z_2]].
+15517|Consider a string of impedance [[Z]], terminated by a viscous damper with damping coefficient [[b]].
+15668|Consider three lossless media with impedances [[Z_1,Z_m,Z_2]], where the intermediate layer has thickness [[d]].
+15670|For an acoustic layer, use pressure [[p]] and particle velocity [[u]], with the harmonic convention [[e^{-i\omega t}]].
+15683|At [[x=0]],
+15695|At [[x=d]],
+16024|Consider a two-dimensional plane wave approaching a stationary planar interface at an angle [[\theta_i]], measured from the normal.
+16177|Suppose the original frequency is [[f_s]], and the same speed [[v]] is used in both experiments.
+16209|For [[v/c\ll1]],
+16372|Differentiating the travel-time equation with respect to [[t_r]],
+16504|The sound speed relative to the air is [[c]].
+16506|The source and observer have ground-relative velocities [[V_s]] and [[V_o]].
+17190|Let [[V_n]] denote the voltage at node [[n]], and [[I_n]] the current entering that node from the preceding inductor.
+17251|Since [[L'=L/a]] and [[C'=C/a]],
+17266|For an ideal coaxial cable with inner radius [[a]], outer radius [[b]], and vacuum between the conductors, Morin gives
+17836|Their temporal oscillations also differ in phase by [[\pi/2]], unlike the travelling-wave case.
+18047|and [[\mathbf E\cdot\hat{\mathbf n}=0]],
+18295|For an opaque surface with energy reflectance [[R]], assuming normal incidence,
+18328|For a wave travelling along [[z]], the electric field must lie in the transverse [[xy]]-plane.
+18731|Now insert a third polarizer between them, oriented at [[45^\circ]].
+18746|Adding another polarizer has increased the final transmitted intensity from zero to [[I_0/8]].
+18834|After travelling through thickness [[d]], the two components acquire different phases.
+18908|Therefore, the polarization angle changes from [[\theta]] to [[-\theta]], relative to the chosen axis.
+18960|Since intensity is proportional to [[|\mathbf E|^2]],
+19217|The reflected electric field undergoes a phase reversal of [[\pi]].
+19305|Since [[k_i=k_r]],
+19431|Some textbooks define the reflected p-polarization basis in the opposite direction, which reverses the sign of [[r_p]]. The predicted reflectance is unchanged.
+19673|Therefore, if a moving source emits light with proper frequency [[f_s]], its emission rate measured in the observer's frame is
+19739|Replacing [[\beta]] with [[-\beta]],
+19810|For a source moving with speed [[v]], let [[\theta]] denote the angle between its velocity and the emitted ray direction in the observer's frame.
+20547|If the wave speed is [[v]], each secondary wavelet expands by
+20559|During time [[\Delta t]], one part of the wavefront travels distance
+20575|Since [[BC=AD]],
+20587|Consider an interface between two media with wave speeds [[v_1]] and [[v_2]].
+20733|Why is the maximum intensity [[4I_0]], rather than [[2I_0]]?
+20763|Try setting equal intensities and changing the phase difference from [[0]] to [[\pi]]. Notice how the resultant wave disappears continuously.
+20848|For a source with spectral bandwidth [[\Delta f]], the characteristic coherence time is approximately
+21187|A phase change of [[\pi]] is equivalent, for interference purposes, to an additional optical path difference of [[\lambda_0/2]].
+21207|For surrounding medium of index [[n]], this correction is
+21359|For an aperture of full width [[a]], the same definition becomes
+21371|Consider a slit of width [[a]], uniformly illuminated by a monochromatic plane wave.
+21456|* The minima are regularly spaced in [[\sin\theta]], not necessarily in angle.
+21476|Substituting the definition of [[\beta]],
+21518|Provided [[\lambda/a\ll1]], the angular width between these minima is
+21663|Let each slit have width [[a]], and let their centres be separated by [[d]].
+21754|If [[d/a]] is an integer [[q]], the nominal interference orders inside the central diffraction lobe satisfy
+21762|For [[q=4]], there are seven nominal bright orders inside the central envelope.
+21912|where [[\alpha]] is not a multiple of [[\pi]].
+22024|The last limiting case follows directly from cancellation of the factors when [[a=d]].
+22161|But this is precisely the Fourier transform of [[A(y)]], using the convention
+22252|For a uniformly illuminated circular aperture of diameter [[D]], the Fraunhofer intensity is
+22314|Now consider a point on the screen at transverse coordinate [[Y]], distance [[D]] away.
+22421|For aperture endpoints corresponding to [[u_1]] and [[u_2]],
+23078|However, a linear relation with a nonzero intercept requires more care: its phase velocity can vary with [[k]], even though its group velocity is constant and its envelope does not spread.
+23227|On a graph of [[\omega]] versus [[k]],
+23339|At [[k=2]],
+23370|The physical displacement can be taken as the real part of [[\psi(x,t)]].
+23465|For neighboring wave numbers to interfere constructively, their phase must vary slowly with [[k]].
+23521|If [[D_2=0]], second-order spreading vanishes locally, although higher-order dispersion may still cause distortion.
+23577|* The packet centre moves at [[v_g]].
+23589|At [[t=t_D]],
+23657|Consider an infinitely long massless string under tension [[\mathcal T]], carrying identical beads of mass [[m]], separated by distance [[a]].
+23721|For the positive-frequency branch with [[0\le ka\le\pi]],
+23797|At small [[ka]], both velocities approach [[a\Omega]].
+23799|At [[ka=\pi]], the group velocity becomes zero, even though the individual beads can continue oscillating.
+23817|Since [[\sin(ka/2)\approx ka/2]],
+23934|has no real solution for [[\omega>2\Omega]].
+23982|Consider a continuous string of linear density [[\mu]] and tension [[\mathcal T]], attached to a rigid support by distributed springs.
+24031|Solving for [[k]],
+24072|At [[x=\ell_p]], the amplitude is [[e^{-1}]] times its boundary value.
+24368|In such regions, the group velocity can exceed the phase velocity, become greater than [[c]], or even become negative.
+24450|For a thin prism of apex angle [[A]], the small-angle deviation is approximately
+24482|The quantity [[d^2k/d\omega^2]], often denoted [[\beta_2]], is called the group-velocity dispersion parameter.
+24680|Take the equilibrium water surface at [[z=0]], with the bottom at [[z=-h]].
+24846|For an ocean depth of [[4000\ \mathrm m]],
+24920|The gravity contribution dominates at small [[k]], while the surface-tension contribution dominates at large [[k]].
+25076|where [[\gamma]] is the ratio of specific heats and [[M_m]] is molar mass.
+25084|After time [[t]], the source has moved a distance
+25110|The complete cone angle is [[2\mu]].
+2516|The amplitude of a damped oscillator decreases from 10 to 6 (in the same displacement units) after five complete cycles. Its damped cycle interval is [[0.5\ \mathrm s]].
+16283|A source emits sound at [[600\ \mathrm{Hz}]].
+16285|The source moves towards the observer at [[30\ \mathrm{m/s}]], and the observer moves towards the source at [[20\ \mathrm{m/s}]].
+751|Let [[Q]] denote the charge on the capacitor.
+1761|* [[F_0]] is the driving-force amplitude.
+1763|* [[\omega]] is the driving angular frequency.
+1765|* [[\omega_0]] is the oscillator's natural angular frequency.
+2101|For example, an oscillator with [[\zeta=0.8]] is underdamped, but its maximum steady-state displacement amplitude occurs at zero frequency.
+3175|Here the subscripts [[s]] and [[f]] denote the slow and fast modes, following Morin's notation.
+3326|is an eigenvalue of the stiffness matrix, and [[\mathbf a]] is its corresponding eigenvector.
+4663|The units of [[\mathcal E]] are newtons.
+4713|The wave equation appears in many physical systems, but the expression for [[c]] depends on the restoring mechanism and inertia.
+4723|Here [[\mathcal T]] is string tension, [[E]] is Young's modulus, [[B]] is bulk modulus and [[\rho]] is volume mass density.
+5069|Suppose [[M]] is positive definite and [[K]] is positive definite.
+5906|where [[a_0,a_n,b_n]] are called Fourier coefficients.
+8279|Let [[S_N]] be the Fourier partial sum.
+9042|and has units [[\mathrm{kg/m}]].
+9924|Since [[r]] and [[\tau]] are frequency-independent for this ideal junction, every Fourier component is multiplied by the same coefficient.
+10157|The total energy between positions [[a]] and [[b]] is
+10739|For oscillatory modes, choose the constant to be [[-k^2]] in the spatial equation.
+10914|and the boundary conditions require [[X]] to be constant.
+12090|Let [[x]] denote the equilibrium position of a material particle.
+12414|The product [[\rho'\xi_x]] is second order and can be neglected.
+12949|Let [[M]] denote the molar mass.
+13234|Let [[S]] be the cross-sectional area and [[U=Su]] the volume flow rate.
+16243|Let [[v_s]] and [[v_o]] be their signed velocity components in that direction.
+16422|Let [[\theta]] be the angle between the source velocity at emission and the wave propagation direction.
+16623|The factor of [[2]] is essential because the wave travels to the reflecting surface and back.
+18340|* [[A]] is the amplitude of the [[x]]-component.
+18342|* [[B]] is the amplitude of the [[y]]-component.
+18344|* [[\delta]] is their relative phase difference.
+18950|and [[\theta]] is the angle between the oscillation axis and the observation direction.
+19117|Here [[\sigma_f]] and [[\mathbf K_f]] are free surface charge and surface current densities.
+19669|Time dilation states that a moving clock with proper time interval [[\Delta\tau]] is measured in another inertial frame to have interval
+21381|Let [[y]] denote position across the slit:
+21385|In the Fraunhofer approximation, the relative path difference from an element at [[y]] is, with an appropriate sign convention,
+21393|Let [[d\tilde E]] be the contribution to the complex amplitude from an infinitesimal element.
+22062|An order exactly at [[\theta=90^\circ]] is a grazing direction and does not appear at a finite position on an ordinary parallel screen.
+22263|and [[J_1]] is the first-order Bessel function.
+22265|The first positive zero of [[J_1]] is approximately
+23231|[[v_p]] is the slope of the line joining the origin to the selected point.
+23237|[[v_g]] is the slope of the tangent at that point.
+23984|Let [[K]] be the spring stiffness per unit length.
+25049|Here [[U]] is the source speed and [[c]] is the wave speed in the medium.
+25352|* [[\lambda]] is the first Lamé parameter.
+25354|* [[G]] is the shear modulus.
+25356|* [[\rho]] is the material density.
+2468|A mass of [[2\ \mathrm{kg}]] is attached to a spring with [[k=50\ \mathrm{N/m}]] and damping coefficient [[b=12\ \mathrm{kg/s}]].
