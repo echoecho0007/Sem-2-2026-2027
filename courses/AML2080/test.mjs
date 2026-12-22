@@ -24,9 +24,9 @@ assert.equal(courses.length,7);
 assert.equal(courses.find(c=>c.code==='AML2080'),course);
 assert.equal(course.syllabus.flatMap(c=>c.topics).length,44);
 assert.deepEqual(course.revisionSets.map(x=>x.ids.length),[3,3,3,3,2]);
-assert.equal(course.practiceQuestions.length,89);
+assert.equal(course.practiceQuestions.length,117);
 assert.equal(course.academicArtifactSpecs.length,19);
-assert.equal(course.chapters.flatMap(c=>c.formulas).length,65);
+assert.equal(course.chapters.flatMap(c=>c.formulas).length,70);
 const ids=new Set();
 for(const obj of [...course.chapters,...course.syllabus.flatMap(c=>c.topics),...course.chapters.flatMap(c=>c.formulas),...course.practiceQuestions,...course.academicArtifactSpecs]){
  assert.ok(obj.id&&!ids.has(obj.id),obj.id);ids.add(obj.id);
@@ -68,4 +68,10 @@ assert.throws(()=>network([1,2,3],[1,1,1],[1,1,4]));
 analyses.forEach((a,i)=>{assert.ok(calculate(i,a[2]));assert.throws(()=>calculate(i,['']))});
 assert.ok(calculate(1,[1,1,1,10,100,350,300,1]).decision);
 assert.ok(calculate(2,[1,1,1,.1,1]).decision);
-console.log('14 chapters, 44 topics, 65 formulas, 89 questions, 19 plots and 5 analyses passed');
+console.log('14 chapters, 44 topics, 70 formulas, 117 questions, 19 plots and 5 analyses passed');
+for(const chapter of course.chapters){
+ const bank=course.practiceQuestions.filter(q=>q.tags.includes(chapter.id));
+ for(const topic of chapter.topics)assert.ok(bank.some(q=>q.tags.includes(topic.id)),topic.id);
+ assert.ok(bank.every(q=>q.tags.slice(1).every(id=>chapter.topics.some(t=>t.id===id))));
+ assert.ok(chapter.formulas.every(f=>f.topicIds.every(id=>chapter.topics.some(t=>t.id===id))));
+}

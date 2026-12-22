@@ -1,3 +1,4 @@
+import {linkTopics} from './topics.mjs';
 import {metadata,syllabus} from './syllabus.mjs';
 import {foundation} from './learning/foundations.mjs';
 import conduction from './learning/conduction.mjs';
@@ -6,6 +7,7 @@ import exchange from './learning/exchange.mjs';
 import {extra} from './reference.mjs';
 import {plots} from './plots.mjs';
 import {tutorials} from './tutorials.mjs';
+import investigations from './learning/investigations.mjs';
 import {studio} from './learning/studio.mjs';
 import {analysisWorkspace} from './thermal.mjs';
 const lessons=[...conduction,...convection,...exchange];
@@ -15,7 +17,7 @@ function addLab(unit,c,i,j,section){
  const spec=plots[unit.slice(8)];
  if(!j){visualizations[i]=spec;firstLabSection[i]=section}
  else additionalLabs[i].push({section,spec});
- academicArtifactSpecs.push({id:unit+'-explorer',chapterId:c.id,section,title:spec[0],parameter:spec[1],axes:spec.slice(11,13),model:spec[13]});
+ academicArtifactSpecs.push({id:unit==='aml2080-foundations'?unit+'-wall-explorer':unit+'-explorer',chapterId:c.id,section,title:spec[0],parameter:spec[1],axes:spec.slice(11,13),model:spec[13]});
 }
 const exercises=[];
 const chapters=syllabus.map((c,i)=>{
@@ -54,11 +56,25 @@ const chapters=syllabus.map((c,i)=>{
  });
  }
  section('Engineering reasoning');put(extension,'Engineering application');put(warning,'Exam tip');
+ const [caseTitle,...caseRows]=investigations[i];
+ section(caseTitle);
+ for(const line of caseRows){
+  if(line.startsWith('?'))continue;
+  if(line.startsWith('='))put(line.slice(1),'Equation','math');
+  else put(line);
+ }
  section('Tutorial '+(i+1)+' · guided solution');
  const [question,hint,answer]=tutorials[i];put(question,'Problem');put(hint,'Hint');put(answer,'Worked example');
  const tags=[id,...topics.map(t=>t.id)];
  exercises.push([{id:id+'-tutorial',type:'Tutorial',difficulty:'Advanced',marks:10,question,hint,answer,tags},
  {id:id+'-choice',type:'Multiple choice',difficulty:'Intermediate',marks:3,question:mc,hint:warning,answer:solution,tags}]);
+ const more=caseRows.filter(x=>x.startsWith('?')).map((line,k)=>{
+  const [question,hint,answer]=line.slice(1).split('|');
+  return {id:id+'-case-'+k,question,hint,answer,tags,type:k?'Integrated':'Interpretation',difficulty:k?'Advanced':'Intermediate',marks:k?9:5};
+ });
+ exercises[i].push(...more);
+ chapter.id=id;
+ linkTopics(i,chapter,topics,exercises[i]);
  section('Recall and review');put(chapter.shortNotes.trim());put(c.check);put('Reading · '+c.reading+' (Incropera 7e, Holman 10e).');
  revisionGuide.push(warning,c.check);
  for(const f of formulas){f.chapterId=id;f.topicIds??=tags.slice(1);f.significance??=f.example}
