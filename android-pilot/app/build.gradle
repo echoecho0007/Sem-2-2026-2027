@@ -1,8 +1,9 @@
 plugins { id 'com.android.application' }
 android { namespace 'in.academichub.pilot'; compileSdk 35
- defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode 10; versionName '0.10-learning-studio' }
+ defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode 11; versionName '0.11-course-release' }
  sourceSets { main { assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), '../../shared-vendor'] } }
 }
 tasks.register('copyCourse', Copy) { from('../../courses') { exclude 'test.mjs', 'README.md' }; into(layout.buildDirectory.dir('generated/courseAssets').get().dir('courses')) }
 tasks.named('preBuild').configure { dependsOn 'copyCourse' }
+
 
