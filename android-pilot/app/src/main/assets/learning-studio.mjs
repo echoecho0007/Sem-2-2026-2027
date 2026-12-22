@@ -44,13 +44,19 @@ export function reader(root,ctx){
  function numberFor(kind){return ++nums[kind]}
  function typeKey(type){return type==='Definition'?'definition':type==='Theorem'||type==='Lemma'?'theorem':type==='Proof'?'proof':type==='Worked example'?'example':'other'}
  function math(tex,p,id){let wrap=e('div',undefined,p);wrap.className='numbered-equation';wrap.id=id;equation(tex,wrap);e('small','('+ (selected+1)+'.'+numberFor('equation')+')',wrap)}
- function block(b,p){if(b.kind==='math'){math(b.value,p,b.id);return}if(b.kind==='diagram'){let f=e('figure',undefined,p),im=e('img',undefined,f);im.src=b.value;im.alt='Course illustration';e('figcaption','Original course illustration',f);return}
+ function block(b,p){
+ // Optional typed blocks used by transcript-based course modules. Legacy course blocks are unchanged.
+ if(c.transcript&&b.type==='Section')return;
+ if(b.kind==='subheading'){let h=e('h3',b.value,p);h.id=b.id;return}
+ if(b.kind==='artifact'&&course.mountArtifact){let holder=e('div',undefined,p);holder.id=b.id;course.mountArtifact(b.value,holder);return}
+ if(b.kind==='table'){let holder=e('div',undefined,p);holder.id=b.id;holder.style.overflowX='auto';let table=e('table',undefined,holder);for(const [i,row] of b.rows.entries()){let tr=e('tr',undefined,table);for(const cell of row){let td=e(i?'td':'th',undefined,tr);if(cell.kind==='math')equation(cell.value,td,false);else prose(cell.value,td)}}return}
+ if(b.kind==='math'){math(b.value,p,b.id);return}if(b.kind==='diagram'){let f=e('figure',undefined,p),im=e('img',undefined,f);im.src=b.value;im.alt='Course illustration';e('figcaption',b.caption||'Original course illustration',f);return}
  let type=b.type||componentType(b.value??''),kind=typeKey(type);
  if(b.kind==='text'&&type==='Concept'){let p2=prose(b.value,p);if(p2)p2.id=b.id;return}
  const collapsible=['Proof','Derivation','Worked example','Checkpoint','Solution'].includes(type);
  let wrap=e(collapsible?'details':'section',undefined,p);wrap.className='studio-component';wrap.dataset.type=type;wrap.id=b.id;
  numberFor(kind);let label=b.title?(type+' · '+b.title):type;
- if(collapsible){wrap.open=true;e('summary',label,wrap)}else e('h3',label,wrap);if(b.scope)e('small',b.scope,wrap);
+ if(collapsible){wrap.open=b.collapsed!==true;e('summary',label,wrap)}else e('h3',label,wrap);if(b.scope)e('small',b.scope,wrap);
  if(b.kind==='component')for(const [i,x] of b.blocks.entries()){if(x.kind==='math')math(x.value,wrap,b.id+'-eq-'+i);else if(x.kind==='text')prose(x.value,wrap);else if(x.kind==='subheading')e('h4',x.value,wrap);else if(x.kind==='diagram')block(x,wrap)}
  else prose(b.value,wrap);
  }
@@ -75,4 +81,3 @@ export function reader(root,ctx){
  let formula=e('details',undefined,right);e('summary','Chapter formulas',formula);for(const f of c.formulas){equation(f.tex,formula);prose(f.conditions,formula)}
  requestAnimationFrame(()=>{if(anchor)jump(section,anchor);else if(section>0)jump(section);else window.scrollTo(0,0)});
 }
-

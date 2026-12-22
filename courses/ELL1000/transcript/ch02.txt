@@ -1,0 +1,1318 @@
+### Chapter 2 — DC Network Analysis
+
+This is where electrical engineering becomes substantially more mathematical. In Chapter 1, we studied the behaviour of individual electrical elements. Now we will learn how to analyse entire networks of interconnected elements.
+
+The objective is not merely to calculate unknown currents and voltages, but to understand why the network theorems work, how to derive them and when to apply them.
+
+Our primary reference is Hughes, 10th edition, Chapters 3 and 4.
+
+### Chapter roadmap
+
+* Network topology: nodes, branches and loops
+
+* Kirchhoff's current law (KCL)
+
+* Kirchhoff's voltage law (KVL)
+
+* Series and parallel networks
+
+* Voltage and current division
+
+* Nodal analysis
+
+* Mesh analysis
+
+* Superposition theorem
+
+* Thévenin's theorem
+
+* Norton's theorem and source transformation
+
+* Star–delta transformation
+
+* Maximum power transfer theorem
+
+### 2.1 Network topology
+
+Before solving a circuit, you must understand its connectivity. Interestingly, electrical network topology is closely related to graph theory.
+
+A circuit can be represented as a graph in which vertices represent nodes and edges represent branches.
+
+Four nodes, five branches and two independent loops.
+
+### Node
+
+A node is a set of electrically connected points having the same potential under the ideal-wire approximation.
+
+Notice that the entire bottom wire in the diagram represents a single node, D.
+
+### Branch
+
+A branch connects two nodes and, in our graph representation, contains one circuit element.
+
+### Loop
+
+A closed path that returns to its starting node without repeating intermediate nodes.
+
+### Mesh
+
+A loop containing no other loops inside it in a planar circuit drawing.
+
+Every mesh is a loop, but not every loop is a mesh.
+
+### Independent circuit equations
+
+For a connected network with nodes and branches,
+
+\\boxed{\\text{Independent KCL equations}=n-1}\\boxed{\\text{Independent KVL equations}=b-n+1}
+
+For the circuit above,
+
+n=4,\\qquad b=5
+
+Therefore, there are three independent KCL equations and two independent KVL equations.
+
+The second result is exactly the cycle-space dimension of a connected graph.
+
+This connection becomes useful when analysing large electrical networks computationally.
+
+### 2.2 Kirchhoff's current law (KCL)
+
+### Physical intuition: conservation of charge
+
+Imagine a junction where several conducting branches meet. Charge cannot spontaneously appear or disappear at that junction.
+
+Blue: enteringGreen: leaving
+
+The total incoming current must equal the total outgoing current, assuming no net charge accumulation at the ideal node.
+
+\\boxed{\\sum I_{\\rm entering}=\\sum I_{\\rm leaving}}
+
+Equivalently, assigning positive signs to incoming currents and negative signs to outgoing currents,
+
+\\boxed{\\sum_{k=1}^{n}I_k=0}
+
+### Mathematical derivation
+
+From conservation of charge,
+
+\\frac{dq_{\\rm node}}{dt}
+=\\sum I_{\\rm entering}-\\sum I_{\\rm leaving}
+
+An ideal circuit node does not accumulate net charge. Therefore,
+
+\\frac{dq_{\\rm node}}{dt}=0
+
+Consequently,
+
+\\sum I_{\\rm entering}-\\sum I_{\\rm leaving}=0
+
+This is Kirchhoff's current law.
+
+### Interactive KCL explorer
+
+Incoming current I₁
+
+5 A
+
+Incoming current I₂
+
+3 A
+
+Outgoing current I₃
+
+6 A
+
+Calculated outgoing reference current I₄
+
+### 2 A
+
+I_4=5+3-6=2\\ \\mathrm A
+
+The fourth branch carries current away from the junction.
+
+### Example 1 — Adapted from Hughes, Example 3.10
+
+Three signed branch currents satisfy KCL. The first two are A and A. Determine the third.
+
+I_1+I_2+I_3=02.5-1.5+I_3=0\\boxed{I_3=-1\\ \\mathrm A}
+
+The negative sign indicates that the actual current direction is opposite to its assumed reference direction.
+
+Never change your assumed current directions halfway through solving an equation. Let the mathematics determine the actual direction.
+
+### 2.3 Kirchhoff's voltage law (KVL)
+
+### Physical intuition: conservation of energy
+
+Consider a charge travelling around a closed circuit loop. When it returns to its starting node, it returns to the same electric potential.
+
+Therefore, the algebraic sum of all voltage changes around the loop must be zero.
+
+\\boxed{\\sum_{\\rm loop}V_k=0}
+
+The source supplies 12 J per coulomb. The two resistors absorb 4 J and 8 J per coulomb respectively.
+
+Energy supplied equals energy absorbed.
+
+### Visualising potential around the loop
+
+The potential rises across the source, falls across the resistors and returns to its initial value.
+
+### Mathematical proof
+
+Consider a closed path through nodes
+
+1\\rightarrow2\\rightarrow3\\rightarrow\\cdots
+\\rightarrow n\\rightarrow1
+
+The sum of potential differences is
+
+\\begin{aligned}
+\\sum V_k={}&(V_1-V_2)+(V_2-V_3)\\\\
+&+\\cdots+(V_n-V_1)
+\\end{aligned}
+
+Every node potential cancels.
+
+\\boxed{\\sum V_k=0}
+
+This telescoping-sum proof applies to lumped circuits with consistently defined node potentials. In systems with appreciable time-varying magnetic flux, electromagnetic induction must also be accounted for.
+
+### Sign convention
+
+Voltage rise: +V
+
+Voltage drop: −V
+
+When traversing a loop, moving from negative to positive polarity gives a voltage rise; moving from positive to negative gives a voltage drop.
+
+### 2.4 Series and parallel networks
+
+### A. Series connection
+
+Two elements are in series if they carry the same current by virtue of their connection, with no additional branch at their shared node.
+
+By KCL,
+
+I=I_1=I_2=I_3
+
+By KVL,
+
+V=V_1+V_2+V_3
+
+Using Ohm's law,
+
+V=IR_1+IR_2+IR_3V=I(R_1+R_2+R_3)
+
+Therefore,
+
+\\boxed{R_{\\rm eq}=\\sum_{k=1}^nR_k}
+
+For positive resistances, the equivalent series resistance is larger than every individual resistance when at least two are present.
+
+### Example 2 — Hughes, Example 3.3
+
+Three series resistors have values 40 Ω, 50 Ω and 70 Ω. For a theoretical supply of 100 V, determine the current.
+
+R_{\\rm eq}=40+50+70=160\\ \\OmegaI=\\frac{100}{160}\\boxed{I=0.625\\ \\mathrm A}
+
+### B. Parallel connection
+
+Elements are in parallel if both their terminals connect to the same two nodes.
+
+By KCL,
+
+I=I_1+I_2+I_3
+
+Because every branch has the same voltage,
+
+I=\\frac V{R_1}+\\frac V{R_2}+\\frac V{R_3}I=V\\left(\\frac1{R_1}+\\frac1{R_2}+\\frac1{R_3}\\right)
+
+Therefore,
+
+\\boxed{\\frac1{R_{\\rm eq}}=\\sum_{k=1}^n\\frac1{R_k}}
+
+For exactly two resistors,
+
+\\boxed{R_{\\rm eq}=\\frac{R_1R_2}{R_1+R_2}}
+
+For identical resistors,
+
+\\boxed{R_{\\rm eq}=\\frac Rn}
+
+### Why is parallel resistance always smaller?
+
+For two positive resistors,
+
+\\frac1{R_{\\rm eq}}
+=\\frac1{R_1}+\\frac1{R_2}
+>\\frac1{R_1}
+
+Taking reciprocals,
+
+R_{\\rm eq}<R_1
+
+Similarly,
+
+R_{\\rm eq}<R_2
+
+Adding parallel branches increases total conductance.
+
+### Interactive series–parallel comparison
+
+Resistance R₁
+
+6 Ω
+
+Resistance R₂
+
+3 Ω
+
+R₁
+
+6.00 Ω
+
+R₂
+
+3.00 Ω
+
+Series equivalent
+
+9.00 Ω
+
+Parallel equivalent
+
+2.00 Ω
+
+### 2.5 Voltage and current division
+
+### A. Voltage divider rule
+
+A series network divides the applied voltage in proportion to its resistances.
+
+The common current is
+
+I=\\frac{V_{\\rm in}}{R_1+R_2}
+
+The output voltage across is
+
+V_{\\rm out}=IR_2
+
+Therefore,
+
+\\boxed{V_{\\rm out}=V_{\\rm in}\\frac{R_2}{R_1+R_2}}
+
+### Example 3 — Hughes, Example 3.4
+
+A voltage divider has an input of 30 V and a desired output of 10 V. The lower resistance is 100 Ω. Determine the upper resistance.
+
+10=30\\frac{100}{R_1+100}R_1+100=300\\boxed{R_1=200\\ \\Omega}
+
+### Loading effect — very important
+
+The voltage-divider formula above assumes no additional current is drawn from the output.
+
+If a load is connected across , the lower equivalent resistance becomes
+
+R_p=R_2\\parallel R_L
+=\\frac{R_2R_L}{R_2+R_L}
+
+Consequently,
+
+\\boxed{V_{\\rm out}=V_{\\rm in}
+\\frac{R_2\\parallel R_L}{R_1+R_2\\parallel R_L}}
+
+### Loaded voltage divider
+
+Load resistance
+
+10 kΩ
+
+Unloaded output
+
+### 5.00 V
+
+Loaded output
+
+### 3.33 V
+
+As load resistance increases, the output approaches its unloaded value.
+
+This concept is especially important later when studying amplifiers, sensors and measurement circuits.
+
+### B. Current divider rule
+
+Parallel branches divide current in proportion to their conductances.
+
+For two resistors,
+
+I=I_1+I_2
+
+Since their voltages are equal,
+
+I_1R_1=I_2R_2
+
+Solving these simultaneous equations gives
+
+\\boxed{I_1=I\\frac{R_2}{R_1+R_2}}\\boxed{I_2=I\\frac{R_1}{R_1+R_2}}
+
+Notice the opposite resistance in the numerator.
+
+The general formula is
+
+\\boxed{I_k=I\\frac{G_k}{\\sum_jG_j}}
+
+### Example 4 — Hughes, Example 3.7
+
+A total current of 8 A divides between two parallel resistors of 4 Ω and 2 Ω.
+
+Current through the 2 Ω resistor:
+
+I_2=8\\frac4{4+2}\\boxed{I_2=5.33\\ \\mathrm A}
+
+Current through the 4 Ω resistor:
+
+I_1=8-5.33\\boxed{I_1=2.67\\ \\mathrm A}
+
+### Key comparison
+
+| Voltage division                      | Current division                       |
+| ------------------------------------- | -------------------------------------- |
+| Series network                        | Parallel network                       |
+| Same current                          | Same voltage                           |
+|                                       |                                        |
+| Larger resistance gets larger voltage | Smaller resistance gets larger current |
+
+### 2.6 Nodal analysis (Node voltage method)
+
+Series and parallel reduction works only when the circuit has a suitable topology. Many networks cannot be simplified directly.
+
+Nodal analysis provides a systematic method for solving such networks using KCL.
+
+The central idea is:
+
+Instead of finding every branch current independently, find the node voltages first. Every resistor current can then be calculated using Ohm's law.
+
+### Fundamental equation
+
+For a resistor between nodes and ,
+
+\\boxed{I_{ab}=\\frac{V_a-V_b}{R_{ab}}}
+
+At node , applying KCL gives
+
+\\boxed{\\sum_b\\frac{V_a-V_b}{R_{ab}}
+=I_{\\rm injected}}
+
+where is the net independent current injected into that node.
+
+### Systematic procedure
+
+Hughes §4.4 develops nodal analysis using a reference node, unknown node potentials and simultaneous KCL equations.
+
+* Choose a reference node with voltage zero.
+
+* Assign voltages to all remaining nodes.
+
+* Express branch currents using voltage differences.
+
+* Apply KCL at each unknown node.
+
+* Solve the simultaneous equations.
+
+* Calculate the required branch currents and powers.
+
+### Worked example — Two unknown nodes
+
+Consider the following original circuit, illustrating the method in Hughes §4.4.
+
+### Step 1: Apply KCL at node
+
+Assume every resistor current leaves the node.
+
+\\frac{V_1-12}{2}
++\\frac{V_1}{4}
++\\frac{V_1-V_2}{4}=0
+
+Multiplying by 4,
+
+2V_1-24+V_1+V_1-V_2=0\\boxed{4V_1-V_2=24}\\tag{1}
+
+### Step 2: Apply KCL at node
+
+\\frac{V_2-V_1}{4}+\\frac{V_2}{4}=0\\boxed{-V_1+2V_2=0}\\tag{2}
+
+### Step 3: Solve the simultaneous equations
+
+From equation (2),
+
+V_1=2V_2
+
+Substitute into equation (1):
+
+8V_2-V_2=24\\boxed{V_2=\\frac{24}{7}=3.429\\ \\mathrm V}\\boxed{V_1=\\frac{48}{7}=6.857\\ \\mathrm V}
+
+### Step 4: Calculate branch currents
+
+I_{\\rm source}=\\frac{12-V_1}{2}
+=\\frac{18}{7}\\ \\mathrm AI_{V_1\\rightarrow0}=\\frac{V_1}{4}
+=\\frac{12}{7}\\ \\mathrm AI_{V_1\\rightarrow V_2}
+=\\frac{V_1-V_2}{4}
+=\\frac67\\ \\mathrm A
+
+Verify KCL at node :
+
+\\frac{18}{7}=\\frac{12}{7}+\\frac67
+
+The result satisfies charge conservation.
+
+### Matrix formulation
+
+The same simultaneous equations can be written as
+
+\\begin{bmatrix}
+4&-1\\\\
+-1&2
+\\end{bmatrix}
+\\begin{bmatrix}
+V_1\\\\V_2
+\\end{bmatrix}
+=
+\\begin{bmatrix}
+24\\\\0
+\\end{bmatrix}
+
+In general, for a resistive network with independent current injections,
+
+\\boxed{\\mathbf G\\mathbf V=\\mathbf I}
+
+Here, is the nodal conductance matrix.
+
+Its entries are constructed as follows:
+
+G_{ii}=\\sum_{k}g_{ik}G_{ij}=-g_{ij},\\qquad i\\ne j
+
+The diagonal entries represent total conductance connected to a node, while off-diagonal entries represent negative mutual conductances.
+
+### Connection to graph theory
+
+For an oriented reduced incidence matrix and diagonal branch conductance matrix ,
+
+\\boxed{\\mathbf G=\\mathbf A\\mathbf D\\mathbf A^T}
+
+This is a reduced weighted graph Laplacian.
+
+For a connected resistive network with strictly positive conductances and a fixed reference node, is symmetric positive definite. Consequently, the node-voltage solution is unique.
+
+This is an important computational engineering connection: large resistive networks can be solved using sparse linear algebra.
+
+### Special case: Supernode
+
+What happens when an ideal voltage source lies between two unknown nodes?
+
+You cannot write its current as , because an ideal voltage source does not obey that resistive constitutive law.
+
+Instead, combine the two nodes into a supernode.
+
+Apply KCL to the complete supernode boundary and add the voltage-source constraint:
+
+\\boxed{V_a-V_b=E}
+
+For the isolated example above,
+
+\\frac{V_a}{R_1}+\\frac{V_b}{R_2}=0
+
+These two equations determine the two unknown node voltages.
+
+### 2.7 Mesh analysis
+
+Nodal analysis uses KCL to determine voltages. Mesh analysis uses KVL to determine circulating currents.
+
+Ordinary mesh analysis applies to planar networks.
+
+### Mesh current vs branch current
+
+A mesh current is a mathematical circulating-current variable assigned to a mesh. It is not necessarily the actual current through every element in that mesh.
+
+Assign both mesh currents clockwise.
+
+In the shared 3 Ω resistor, the two mesh currents act in opposite directions.
+
+Therefore, the downward branch current is
+
+I_{\\rm shared}=I_1-I_2
+
+### Worked example
+
+For the circuit above, determine the two mesh currents.
+
+### Left mesh
+
+Applying KVL clockwise,
+
+10-2I_1-3(I_1-I_2)=0\\boxed{5I_1-3I_2=10}\\tag{1}
+
+### Right mesh
+
+The 5 V source is traversed from positive to negative, so it represents a voltage drop.
+
+-5-4I_2-3(I_2-I_1)=0\\boxed{-3I_1+7I_2=-5}\\tag{2}
+
+### Solve
+
+\\begin{bmatrix}
+5&-3\\\\
+-3&7
+\\end{bmatrix}
+\\begin{bmatrix}
+I_1\\\\I_2
+\\end{bmatrix}
+=
+\\begin{bmatrix}
+10\\\\-5
+\\end{bmatrix}
+
+The determinant is
+
+\\Delta=35-9=26
+
+Therefore,
+
+\\boxed{I_1=\\frac{55}{26}=2.115\\ \\mathrm A}\\boxed{I_2=\\frac5{26}=0.1923\\ \\mathrm A}
+
+Shared branch current:
+
+I_{\\rm shared}=\\frac{55-5}{26}\\boxed{I_{\\rm shared}=\\frac{25}{13}
+=1.923\\ \\mathrm A}
+
+### General mesh matrix
+
+For consistently clockwise mesh currents in a planar resistive network,
+
+\\boxed{\\mathbf R\\mathbf I=\\mathbf E}
+
+The diagonal entries are the sum of resistances around each mesh. The off-diagonal entries are the negative sum of resistances shared between meshes.
+
+For two meshes,
+
+\\begin{bmatrix}
+R_1+R_s&-R_s\\\\
+-R_s&R_2+R_s
+\\end{bmatrix}
+\\begin{bmatrix}
+I_1\\\\I_2
+\\end{bmatrix}
+=
+\\begin{bmatrix}
+E_1\\\\E_2
+\\end{bmatrix}
+
+### Special case: Supermesh
+
+If an ideal current source lies in the common branch of two meshes, its voltage is generally unknown.
+
+Instead of writing separate KVL equations through that source, form a supermesh around the outer boundary.
+
+Write KVL around the outer boundary and include the constraint
+
+\\boxed{I_1-I_2=I_s}
+
+The supermesh is the current-source counterpart of the supernode.
+
+### Nodal vs mesh analysis
+
+| Property                     | Nodal analysis  | Mesh analysis   |
+| ---------------------------- | --------------- | --------------- |
+| Fundamental law              | KCL             | KVL             |
+| Unknowns                     | Node voltages   | Mesh currents   |
+| Basic equation count         |                 |                 |
+| Particularly convenient with | Current sources | Voltage sources |
+| Special technique            | Supernode       | Supermesh       |
+| Planarity required           | No              | Yes             |
+
+In large computational circuit models, nodal analysis and its extension, modified nodal analysis, are particularly important.
+
+### 2.8 Superposition theorem
+
+This theorem follows directly from the mathematical principle of linearity.
+
+### Statement
+
+In a linear electrical network containing multiple independent sources, the voltage or current response in any branch equals the algebraic sum of the responses produced by the independent sources acting individually.
+
+Hughes introduces this method in §4.5.
+
+### How are sources deactivated?
+
+Voltage source
+
+Replace with an ideal short.
+
+Current source
+
+Replace with an ideal open.
+
+These substitutions are performed on mathematical circuit diagrams only.
+
+Internal resistances remain in the network. Dependent sources must also remain active.
+
+### Mathematical proof
+
+Suppose a linear network is represented by
+
+\\mathbf A\\mathbf x=\\mathbf b
+
+where the excitation vector is the sum of two independent source contributions:
+
+\\mathbf b=\\mathbf b_1+\\mathbf b_2
+
+Assuming a unique solution,
+
+\\mathbf x=\\mathbf A^{-1}(\\mathbf b_1+\\mathbf b_2)
+
+By linearity,
+
+\\mathbf x=\\mathbf A^{-1}\\mathbf b_1+
+\\mathbf A^{-1}\\mathbf b_2
+
+Hence,
+
+\\boxed{\\mathbf x=\\mathbf x_1+\\mathbf x_2}
+
+This is the fundamental mathematical justification of superposition.
+
+### Worked example — Based on Hughes, Example 4.13
+
+The textbook uses two sources of 10 V and 20 V with resistances of 1 Ω, 2 Ω and 18 Ω. We can redraw its network in an equivalent form with a central unknown voltage .
+
+### Case 1: Only the 10 V source acts
+
+The deactivated 20 V source becomes an ideal short.
+
+R_p=2\\parallel18
+=\\frac{2(18)}{2+18}=1.8\\ \\Omega
+
+Using voltage division,
+
+V^{(1)}=10\\frac{1.8}{1+1.8}V^{(1)}=\\frac{45}{7}\\ \\mathrm V
+
+### Case 2: Only the 20 V source acts
+
+R_p=1\\parallel18=\\frac{18}{19}\\ \\OmegaV^{(2)}=20\\frac{18/19}{2+18/19}V^{(2)}=\\frac{45}{7}\\ \\mathrm V
+
+### Case 3: Combine both responses
+
+V=V^{(1)}+V^{(2)}\\boxed{V=\\frac{90}{7}=12.857\\ \\mathrm V}
+
+Current through the 18 Ω resistor:
+
+\\boxed{I=\\frac{V}{18}=\\frac57\\ \\mathrm A}
+
+10 V source contribution
+
+6.429 V
+
+20 V source contribution
+
+6.429 V
+
+Combined response
+
+12.857 V
+
+### Why does superposition not apply directly to power?
+
+Suppose two independent sources produce current contributions and through a resistor.
+
+The actual power is
+
+P=R(I_1+I_2)^2
+
+Expanding,
+
+P=RI_1^2+RI_2^2+2RI_1I_2
+
+But adding the individual powers gives
+
+P_1+P_2=RI_1^2+RI_2^2
+
+The cross term is missing.
+
+Therefore,
+
+\\boxed{P\\ne P_1+P_2\\quad\\text{in general}}
+
+Superposition applies to linear responses such as voltage and current, not directly to nonlinear quantities such as power.
+
+### 2.9 Thévenin's theorem
+
+This is one of the most powerful concepts in the entire chapter.
+
+### The central idea
+
+Imagine a complicated circuit containing dozens of resistors and sources. You are interested only in the behaviour of a load connected between two terminals.
+
+You do not need to retain the complete internal network.
+
+Under suitable linearity conditions, the entire network can be replaced by a single voltage source in series with one equivalent resistance.
+
+Both networks exhibit the same terminal voltage-current relationship.
+
+### Statement
+
+A linear two-terminal network admitting a finite Thévenin equivalent can be represented by an ideal voltage source in series with a resistance .
+
+\\boxed{V_{\\rm th}=V_{\\rm oc}}
+
+where is the open-circuit terminal voltage.
+
+### How to calculate the Thévenin equivalent
+
+* Remove the load from the mathematical circuit.
+
+* Calculate the open-circuit terminal voltage.
+
+* Find the resistance looking into the terminals with independent sources deactivated.
+
+* Reconnect the load to the equivalent circuit.
+
+If dependent sources are present, keep them active and use a test voltage or current to determine the equivalent resistance.
+
+### Mathematical proof
+
+For a linear two-terminal network, its terminal voltage must be an affine function of the current drawn from it, provided the relevant solution exists uniquely.
+
+Thus,
+
+V=a+bI
+
+At open circuit,
+
+I=0\\implies V=V_{\\rm oc}
+
+Therefore,
+
+a=V_{\\rm oc}
+
+Define
+
+R_{\\rm th}=-b
+
+Then,
+
+\\boxed{V=V_{\\rm oc}-IR_{\\rm th}}
+
+This is precisely the terminal equation of an ideal voltage source in series with a resistance.
+
+Hence the original network and the Thévenin equivalent are indistinguishable from their output terminals.
+
+### Worked example
+
+Find the Thévenin equivalent at terminals A and B.
+
+### Step 1: Remove the load
+
+The remaining circuit is a voltage divider.
+
+V_{\\rm th}=12\\frac8{4+8}\\boxed{V_{\\rm th}=8\\ \\mathrm V}
+
+### Step 2: Deactivate the independent source
+
+In the mathematical model, the ideal voltage source becomes a short. The 4 Ω and 8 Ω resistors now appear in parallel between A and B.
+
+R_{\\rm th}=4\\parallel8\\boxed{R_{\\rm th}=\\frac83\\ \\Omega}
+
+### Step 3: Equivalent circuit
+
+For any positive load resistance,
+
+\\boxed{I_L=\\frac8{R_L+8/3}}
+
+For example, when ,
+
+I_L=\\frac8{4+8/3}=1.2\\ \\mathrm AV_L=I_LR_L=4.8\\ \\mathrm V
+
+Once the equivalent is known, changing the load does not require reanalysing the original network.
+
+### 2.10 Norton's theorem and source transformation
+
+Norton's theorem represents a linear two-terminal network using a current source in parallel with an equivalent resistance.
+
+For a network admitting finite Thévenin and Norton equivalents,
+
+\\boxed{I_N=I_{\\rm sc}}\\boxed{R_N=R_{\\rm th}}
+
+where is the theoretical short-circuit terminal current.
+
+### Relationship between Thévenin and Norton
+
+From the Thévenin terminal equation,
+
+V=V_{\\rm th}-IR_{\\rm th}
+
+Setting the terminal voltage to zero mathematically,
+
+0=V_{\\rm th}-I_{\\rm sc}R_{\\rm th}
+
+Therefore,
+
+\\boxed{I_N=\\frac{V_{\\rm th}}{R_{\\rm th}}}
+
+Conversely,
+
+\\boxed{V_{\\rm th}=I_NR_N}
+
+### Visual comparison
+
+Thévenin
+
+Norton
+
+Both are equivalent to the network in our previous example.
+
+Using current division for a 4 Ω load,
+
+I_L=3\\frac{8/3}{4+8/3}\\boxed{I_L=1.2\\ \\mathrm A}
+
+Exactly the same result as Thévenin's theorem.
+
+### Interactive equivalent-circuit explorer
+
+Load resistance
+
+4.0 Ω
+
+Thévenin load current
+
+### 1.200 A
+
+\\frac{V_{th}}{R_{th}+R_L}
+
+Norton load current
+
+### 1.200 A
+
+I_N\\frac{R_N}{R_N+R_L}
+
+Identical terminal behaviour
+
+Load voltage
+
+### 4.800 V
+
+Important limitation: Source transformation preserves external terminal behaviour, not necessarily the individual internal currents, powers or energy losses of the original circuit.
+
+### 2.11 Star–delta transformation (Y–Δ)
+
+Some resistor networks cannot be simplified using ordinary series and parallel combinations.
+
+A particularly common example is the bridge network.
+
+The central branch prevents ordinary series–parallel reduction in the general case.
+
+Star–delta transformation allows us to change the internal topology while preserving the external electrical behaviour.
+
+### Star and delta configurations
+
+Star (Y)
+
+Delta (Δ)
+
+### Derivation of delta-to-star conversion
+
+For the two networks to be equivalent, the resistance measured between every pair of external terminals, with the third terminal open, must be equal.
+
+Let
+
+S=R_{AB}+R_{BC}+R_{CA}
+
+Between A and B, the star network gives
+
+R_{AB}^{(Y)}=R_A+R_B
+
+The delta network gives
+
+R_{AB}^{(\\Delta)}
+=R_{AB}\\parallel(R_{CA}+R_{BC})
+
+Therefore,
+
+R_A+R_B=\\frac{R_{AB}(R_{CA}+R_{BC})}{S}
+\\tag{1}
+
+Similarly,
+
+R_B+R_C=\\frac{R_{BC}(R_{AB}+R_{CA})}{S}
+\\tag{2}R_C+R_A=\\frac{R_{CA}(R_{AB}+R_{BC})}{S}
+\\tag{3}
+
+Adding equations (1) and (3), then subtracting equation (2),
+
+2R_A=\\frac{2R_{AB}R_{CA}}{S}
+
+Hence,
+
+\\boxed{R_A=\\frac{R_{AB}R_{CA}}S}
+
+Similarly,
+
+\\boxed{R_B=\\frac{R_{AB}R_{BC}}S}\\boxed{R_C=\\frac{R_{BC}R_{CA}}S}
+
+The rule is simple: multiply the two delta resistances adjacent to the required terminal and divide by the sum of all three delta resistances.
+
+### Star-to-delta conversion
+
+Define
+
+P=R_AR_B+R_BR_C+R_CR_A
+
+Then,
+
+\\boxed{R_{AB}=\\frac P{R_C}}\\boxed{R_{BC}=\\frac P{R_A}}\\boxed{R_{CA}=\\frac P{R_B}}
+
+Equivalently,
+
+R_{AB}=R_A+R_B+\\frac{R_AR_B}{R_C}
+
+The denominator is the star resistance opposite the required delta side.
+
+These transformations correspond to Hughes §§4.9–4.10.
+
+### Interactive star–delta converter
+
+Delta resistance RAB
+
+6 Ω
+
+Delta resistance RBC
+
+9 Ω
+
+Delta resistance RCA
+
+3 Ω
+
+Equivalent resistance between A and B, with C open
+
+Delta network
+
+### 4.000 Ω
+
+Star network
+
+### 4.000 Ω
+
+### Balanced networks
+
+If all three delta resistances are identical,
+
+R_A=\\frac{R_\\Delta^2}{3R_\\Delta}\\boxed{R_Y=\\frac{R_\\Delta}{3}}
+
+Conversely,
+
+\\boxed{R_\\Delta=3R_Y}
+
+These special relationships will become particularly useful in Chapter 6, when we study three-phase circuits.
+
+### 2.12 Maximum power transfer theorem
+
+Suppose a network has been replaced by its Thévenin equivalent.
+
+We now ask an optimisation question:
+
+What load resistance maximises the power delivered to the load?
+
+The answer is not zero resistance, and it is not infinite resistance.
+
+### Mathematical derivation
+
+Consider a Thévenin source with fixed voltage , positive internal resistance , and variable positive load resistance .
+
+The current is
+
+I=\\frac{V_{\\rm th}}{R_{\\rm th}+R_L}
+
+Load power is
+
+P_L=I^2R_L
+
+Therefore,
+
+\\boxed{P_L=\\frac{V_{\\rm th}^2R_L}
+{(R_{\\rm th}+R_L)^2}}
+
+Differentiate with respect to :
+
+\\frac{dP_L}{dR_L}
+=V_{\\rm th}^2
+\\frac{(R_{\\rm th}+R_L)^2
+-2R_L(R_{\\rm th}+R_L)}
+{(R_{\\rm th}+R_L)^4}
+
+Simplifying,
+
+\\frac{dP_L}{dR_L}
+=\\frac{V_{\\rm th}^2(R_{\\rm th}-R_L)}
+{(R_{\\rm th}+R_L)^3}
+
+For a nonzero source voltage, the stationary point satisfies
+
+R_{\\rm th}-R_L=0
+
+Therefore,
+
+\\boxed{R_L=R_{\\rm th}}
+
+### Proof that it is a maximum
+
+For ,
+
+\\frac{dP_L}{dR_L}>0
+
+For ,
+
+\\frac{dP_L}{dR_L}<0
+
+The function increases before the stationary point and decreases afterwards. Hence it is a global maximum over positive load resistances.
+
+Substituting ,
+
+P_{\\max}
+=\\frac{V_{\\rm th}^2R_{\\rm th}}{4R_{\\rm th}^2}\\boxed{P_{\\max}=\\frac{V_{\\rm th}^2}{4R_{\\rm th}}}
+
+### Interactive maximum power transfer explorer
+
+### Load matching and efficiency
+
+Normalised power and efficiency versus load resistance
+
+Power / maximum power
+
+Efficiency
+
+Load resistance ratio
+
+1.00
+
+Relative load power
+
+### 100.0%
+
+Efficiency
+
+### 50.0%
+
+Set matched load
+
+### Maximum power does not mean maximum efficiency
+
+The power supplied by the ideal source is
+
+P_{\\rm source}=V_{\\rm th}I
+
+Load power is
+
+P_L=I^2R_L
+
+Therefore, the efficiency of this simple source-resistance model is
+
+\\eta=\\frac{I^2R_L}{I^2(R_{\\rm th}+R_L)}\\boxed{\\eta=\\frac{R_L}{R_{\\rm th}+R_L}}
+
+At maximum power transfer,
+
+R_L=R_{\\rm th}
+
+Thus,
+
+\\boxed{\\eta=50\\%}
+
+Half the supplied power is dissipated in the internal resistance of this model.
+
+This explains why maximum power matching is useful in certain signal and communication applications but is not generally the desired operating condition for electrical power transmission. Hughes discusses this distinction in §4.11.
+
+### Worked example
+
+Using our previous Thévenin equivalent,
+
+V_{\\rm th}=8\\ \\mathrm V,\\qquad
+R_{\\rm th}=\\frac83\\ \\Omega
+
+Maximum power occurs at
+
+\\boxed{R_L=\\frac83\\ \\Omega}
+
+The maximum power is
+
+P_{\\max}=\\frac{8^2}{4(8/3)}\\boxed{P_{\\max}=6\\ \\mathrm W}
+
+The load voltage at this condition is 4 V, exactly half the open-circuit voltage.
+
+### 2.13 Additional important concept — Dependent sources
+
+Dependent sources are essential for modelling transistors, amplifiers and other electronic systems.
+
+Unlike independent sources, their output depends on another voltage or current in the circuit.
+
+Voltage-controlled voltage source
+
+v_s=\\mu v_x
+
+Current-controlled voltage source
+
+v_s=r_m i_x
+
+Voltage-controlled current source
+
+i_s=g_m v_x
+
+Current-controlled current source
+
+i_s=\\beta i_x
+
+Linear dependent sources do not invalidate superposition or network equivalence. However, they must not be deactivated when finding the equivalent resistance.
+
+Instead, after deactivating independent sources, apply a theoretical test source at the output terminals:
+
+\\boxed{R_{\\rm th}=\\frac{V_{\\rm test}}{I_{\\rm test}}}
+
+where the test current enters the network.
+
+We will use these concepts extensively when studying operational amplifiers.
+
+### 2.14 Which method should you use in an exam?
+
+| Problem characteristic                   | Preferred approach                |
+| ---------------------------------------- | --------------------------------- |
+| Simple resistor combinations             | Series–parallel reduction         |
+| Many current sources                     | Nodal analysis                    |
+| Few planar meshes                        | Mesh analysis                     |
+| Individual source contributions required | Superposition                     |
+| Variable load resistance                 | Thévenin or Norton                |
+| Three-terminal resistor network          | Star–delta transformation         |
+| Maximum load power                       | Thévenin followed by optimisation |
+
+These are practical preferences, not absolute mathematical restrictions. Several methods can solve the same network.
+
+### Chapter 2 — Conceptual mastery test
+
+These questions test understanding rather than formula memorisation.
+
+0 of 12 answers revealed
+
+Q1. Why are only n−1 KCL equations independent in a connected network with n nodes?
+
+Reveal answer
+
+Q2. Can two resistors carrying equal currents always be called series-connected?
+
+Reveal answer
+
+Q3. Why does adding a positive parallel resistance decrease equivalent resistance?
+
+Reveal answer
+
+Q4. Why is the common branch current in clockwise mesh analysis I₁−I₂ rather than I₁+I₂?
+
+Reveal answer
+
+Q5. Why must dependent sources remain active during superposition?
+
+Reveal answer
+
+Q6. Can superposition be applied directly to resistor power?
+
+Reveal answer
+
+Q7. Does a Thévenin equivalent preserve every internal branch current?
+
+Reveal answer
+
+Q8. Can a network have zero Thévenin resistance?
+
+Reveal answer
+
+Q9. For a balanced delta network of 12 Ω per branch, what is each equivalent star resistance?
+
+Reveal answer
+
+Q10. Why is efficiency only 50% at maximum power transfer in the positive-resistance Thévenin model?
+
+Reveal answer
+
+Q11. Can ordinary mesh analysis be applied to every nonplanar network?
+
+Reveal answer
+
+Q12. If an ideal current source connects two meshes, how many extra constraints does that source provide?
+
+Reveal answer
+
+### Chapter 2 — Formula revision sheet
+
+| Concept                    | Formula |
+| -------------------------- | ------- |
+| KCL                        |         |
+| KVL                        |         |
+| Independent KCL equations  |         |
+| Independent loop equations |         |
+| Series resistance          |         |
+| Parallel resistance        |         |
+| Two parallel resistors     |         |
+| Voltage divider            |         |
+| Current divider            |         |
+| Nodal analysis             |         |
+| Mesh analysis              |         |
+| Superposition              |         |
+| Thévenin voltage           |         |
+| Norton current             |         |
+| Source conversion          |         |
+| Delta to star              |         |
+| Star to delta              |         |
+| Load power                 |         |
+| Maximum power condition    |         |
+| Maximum power              |         |
+
+### Recommended textbook reading
+
+The following are the relevant sections from your uploaded Hughes, 10th edition. Page numbers refer to the printed textbook.
+
+| Section | Topic                                 | Page |
+| ------- | ------------------------------------- | ---- |
+| 3.1     | Series circuits                       | 31   |
+| 3.2     | Parallel networks                     | 36   |
+| 3.3     | Series versus parallel                | 41   |
+| 3.4     | Kirchhoff's laws                      | 42   |
+| 4.2     | Kirchhoff's laws and network solution | 62   |
+| 4.3     | Mesh analysis                         | 70   |
+| 4.4     | Nodal analysis                        | 72   |
+| 4.5     | Superposition                         | 75   |
+| 4.6     | Thévenin's theorem                    | 77   |
+| 4.7     | Constant-current generator            | 81   |
+| 4.8     | Norton's theorem                      | 84   |
+| 4.9     | Delta–star transformation             | 86   |
+| 4.10    | Star–delta transformation             | 87   |
+| 4.11    | Maximum power transfer                | 88   |
+
+The numbered textbook examples above were checked against the uploaded Hughes text. The other worked circuits, diagrams, interactive models and graph-theoretic extensions are original supplementary teaching material. The chapter organisation follows our ELL1000 study plan.
+
+Course learning progress
+
+2/11 chapters
+
+Chapter 1 — Electrical quantities and circuit elements
+
+Chapter 2 — DC network analysis
+
+Up next
+
+Chapter 3 — Capacitors, inductors and transient response
+
+Differential equations, initial conditions, RC and RL circuits, time constants, exponential response and energy conservation.
+
+Chapter 3 is where we move from algebraic circuit equations to differential equations and study how electrical systems evolve with time.
+
+
+
+Worked for 19s
+

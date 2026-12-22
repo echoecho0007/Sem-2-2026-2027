@@ -1,0 +1,1992 @@
+### ELL1000 — Chapter 10
+
+### Comparators and Signal Interfacing
+
+Chapter 10 of 11 · Analogue and digital electronics
+
+In Chapter 9, we studied how negative feedback allows operational amplifiers to perform continuous mathematical operations.
+
+In this chapter, we will study how electronic circuits make decisions.
+
+A comparator can determine whether a voltage is above or below a reference value and represent that decision using two distinct output levels.
+
+This is a fundamental connection between the analogue and digital worlds.
+
+### 10.1 Fundamental principle of a comparator
+
+A comparator is an electronic circuit that compares two input voltages and produces a high or low output depending on which input is greater.
+
+V_o=\\begin{cases}V_{OH},&V_+>V_-\\\\V_{OL},&V_+<V_-\\end{cases}VOH and VOL represent the high and low output levels respectively.
+
+Recall the open-loop op-amp equation:
+
+V_o=A_{OL}(V_+-V_-)
+
+Since the open-loop gain is extremely large, even a small differential voltage can drive the output towards one of its limiting values.
+
+Unlike an ordinary amplifier, a comparator is intentionally operated as a switching device.
+
+At exact equality of the inputs, the ideal switching model does not specify a unique high or low state. Practical behaviour depends on offset, noise and circuit characteristics.
+
+### 10.2 Comparator versus linear amplifier
+
+Our primary references for this chapter are Hughes §24.7 and Neamen §15.3, as specified in the course plan.
+
+Linear amplifier
+
+Continuous relationship between input and output within the linear range.
+
+Comparator
+
+Switches between two output levels at a threshold.
+
+| Property       | Linear amplifier                         | Comparator                     |
+| -------------- | ---------------------------------------- | ------------------------------ |
+| Operation      | Linear                                   | Nonlinear switching            |
+| Feedback       | Usually negative                         | None or positive               |
+| Output         | Continuous                               | Two nominal levels             |
+| Virtual short  | Applicable under ideal linear conditions | Generally not applicable       |
+| Main objective | Amplification                            | Decision-making                |
+| Saturation     | Usually undesirable                      | Limiting output is intentional |
+
+The biggest mistake you can make in this chapter is applying the virtual-short condition to a comparator.
+
+The comparator generally operates with
+
+V_+\\neq V_-
+
+The sign of this difference determines the output state.
+
+### 10.3 Non-inverting comparator
+
+The input signal is applied to the non-inverting terminal, and a constant reference voltage is applied to the inverting terminal.
+
+The differential input is
+
+V_d=V_{\\rm in}-V_{\\rm ref}
+
+Therefore,
+
+\\boxed{
+V_o=
+\\begin{cases}
+V_{OH},&V_{\\rm in}>V_{\\rm ref}\\\\
+V_{OL},&V_{\\rm in}<V_{\\rm ref}
+\\end{cases}
+}
+
+The switching threshold is simply
+
+\\boxed{V_T=V_{\\rm ref}}
+
+### Interactive comparator
+
+Non-invertingInverting
+
+Input voltage
+
+3.0 V
+
+Reference voltage
+
+2.0 V
+
+Differential input
+
+### 1.00 V
+
+Output voltage
+
+### +5 V
+
+Ideal comparator model with symmetrical ±5 V output levels.
+
+### Worked example 1
+
+Consider a non-inverting comparator with
+
+V_{\\rm ref}=2\\text{ V}
+
+and output levels of ±5 V.
+
+| Input voltage | Differential voltage | Output               |
+| ------------- | -------------------- | -------------------- |
+| −1 V          | −3 V                 | −5 V                 |
+| 1.5 V         | −0.5 V               | −5 V                 |
+| 2 V           | 0 V                  | Undetermined ideally |
+| 2.1 V         | 0.1 V                | +5 V                 |
+| 4 V           | 2 V                  | +5 V                 |
+
+Notice that the magnitude of the input difference does not determine the output magnitude in the ideal switching model. Only its sign matters.
+
+### 10.4 Inverting comparator
+
+The input signal is now applied to the inverting terminal.
+
+Now,
+
+V_d=V_{\\rm ref}-V_{\\rm in}
+
+Hence,
+
+\\boxed{
+V_o=
+\\begin{cases}
+V_{OH},&V_{\\rm in}<V_{\\rm ref}\\\\
+V_{OL},&V_{\\rm in}>V_{\\rm ref}
+\\end{cases}
+}
+
+The threshold remains unchanged, but the output logic is reversed.
+
+### Transfer characteristics
+
+Non-inverting
+
+Inverting
+
+### 10.5 Zero-crossing detector
+
+A zero-crossing detector is a comparator whose reference voltage is zero.
+
+V_{\\rm ref}=0
+
+For a non-inverting configuration,
+
+\\boxed{
+V_o=
+\\begin{cases}
+V_{OH},&v_i(t)>0\\\\
+V_{OL},&v_i(t)<0
+\\end{cases}
+}
+
+Consider a sinusoidal input:
+
+v_i(t)=V_m\\sin\\omega t
+
+The output changes state whenever
+
+V_m\\sin\\omega t=0
+
+Therefore,
+
+\\omega t=n\\pi
+
+Since ,
+
+\\boxed{t_n=\\frac{n}{2f}}
+
+The output switches every half-cycle.
+
+A zero-crossing detector converts a sinusoidal waveform into a rectangular waveform of the same frequency.
+
+### Worked example 2
+
+Given
+
+v_i(t)=4\\sin(100\\pi t)
+
+Comparing with ,
+
+2\\pi f=100\\pif=50\\text{ Hz}
+
+The period is
+
+T=\\frac1{50}=20\\text{ ms}
+
+The output changes state every
+
+\\boxed{\\frac T2=10\\text{ ms}}
+
+The output frequency remains 50 Hz, but there are 100 transitions per second.
+
+Frequency and switching-event rate are not the same quantity.
+
+### 10.6 Reference voltage using a voltage divider
+
+A reference voltage can be represented using a resistive voltage divider.
+
+Assuming negligible comparator input current,
+
+I=\\frac{V_s}{R_1+R_2}
+
+Therefore,
+
+V_{\\rm ref}=IR_2
+
+Hence,
+
+\\boxed{V_{\\rm ref}=V_s\\frac{R_2}{R_1+R_2}}
+
+### Worked example 3
+
+For a theoretical circuit with
+
+V_s=5\\text{ V},\\quad R_1=15\\text{ k}\\Omega,
+\\quad R_2=10\\text{ k}\\Omega
+
+we obtain
+
+V_{\\rm ref}=5\\frac{10}{15+10}\\boxed{V_{\\rm ref}=2\\text{ V}}
+
+The non-inverting comparator changes to its high state when the input rises above 2 V.
+
+### 10.7 Sinusoidal input with a nonzero threshold
+
+This is an important mathematical extension of the zero-crossing detector.
+
+Suppose
+
+v_i(t)=V_m\\sin\\omega t
+
+and the comparator has a reference voltage .
+
+The switching instants satisfy
+
+V_m\\sin\\omega t=V_{\\rm ref}
+
+Therefore,
+
+\\sin\\omega t=\\frac{V_{\\rm ref}}{V_m}
+
+For
+
+-V_m<V_{\\rm ref}<V_m
+
+define
+
+\\alpha=\\sin^{-1}\\left(\\frac{V_{\\rm ref}}{V_m}\\right)
+
+The output is high over the angular interval
+
+\\alpha<\\omega t<\\pi-\\alpha
+
+interpreted periodically.
+
+The high-state duration is
+
+T_H=\\frac{\\pi-2\\alpha}{\\omega}
+
+### Duty cycle
+
+Duty cycle is the fraction of a period for which the output is high.
+
+D=\\frac{T_H}{T}
+
+Since
+
+T=\\frac{2\\pi}{\\omega}
+
+we obtain
+
+D=\\frac{\\pi-2\\alpha}{2\\pi}
+
+Thus,
+
+\\boxed{
+D=\\frac12-\\frac1\\pi
+\\sin^{-1}\\left(\\frac{V_{\\rm ref}}{V_m}\\right)
+}
+
+This formula applies to the non-inverting comparator with a zero-mean sinusoidal input and a threshold strictly between its extrema.
+
+### Interactive threshold and duty-cycle visualisation
+
+Input peak amplitude
+
+3.0 V
+
+Reference voltage
+
+1.0 V
+
+High-state duty cycle
+
+### 39.18%
+
+Low-state duty cycle
+
+### 60.82%
+
+### Worked example 4
+
+A comparator receives
+
+v_i(t)=4\\sin(200\\pi t)
+
+with
+
+V_{\\rm ref}=2\\text{ V}
+
+Then
+
+\\alpha=\\sin^{-1}\\left(\\frac24\\right)
+=\\frac{\\pi}{6}
+
+Therefore,
+
+D=\\frac12-\\frac16\\boxed{D=\\frac13=33.33\\%}
+
+The frequency is 100 Hz, so
+
+T=10\\text{ ms}
+
+The high-state duration is
+
+\\boxed{T_H=3.333\\text{ ms}}
+
+The low-state duration is
+
+\\boxed{T_L=6.667\\text{ ms}}
+
+### Average output voltage
+
+For any two-level periodic output,
+
+\\boxed{\\overline V_o=DV_{OH}+(1-D)V_{OL}}
+
+For symmetrical output levels,
+
+V_{OH}=+V_{\\rm sat},\\qquad
+V_{OL}=-V_{\\rm sat}
+
+we obtain
+
+\\boxed{\\overline V_o=V_{\\rm sat}(2D-1)}
+
+This connects comparator theory with the average-value calculations studied in Chapter 4.
+
+### 10.8 The problem of noise
+
+Suppose a sensor produces a slowly increasing voltage, and we want to detect when it exceeds a particular threshold.
+
+In an ideal noise-free system, the comparator switches exactly once.
+
+But real signals contain noise.
+
+When the signal is close to the reference voltage, noise can cause it to cross the threshold repeatedly.
+
+This produces unwanted output transitions, known as chattering.
+
+An ordinary comparator has no mechanism for remembering its previous state. Every crossing can produce another transition.
+
+To solve this problem, we introduce hysteresis.
+
+### 10.9 Positive feedback
+
+In Chapter 9, negative feedback was used to oppose changes and maintain linear operation.
+
+Positive feedback does the opposite: it reinforces changes in the output.
+
+The mathematical equation is
+
+V_o=A(V_i+\\beta V_o)
+
+Rearranging,
+
+V_o(1-A\\beta)=AV_i
+
+Therefore, a formal linear equilibrium would satisfy
+
+\\boxed{\\frac{V_o}{V_i}=\\frac{A}{1-A\\beta}}
+
+However, this algebraic equation does not establish that the equilibrium is stable.
+
+For a simple dominant-pole amplifier, sufficiently large positive loop gain makes the linear equilibrium unstable, causing the output to move towards one of its limiting states.
+
+This regenerative behaviour is useful for fast and decisive switching.
+
+| Negative feedback             | Positive feedback               |
+| ----------------------------- | ------------------------------- |
+| Opposes input error           | Reinforces changes              |
+| Used for linear amplification | Used for regenerative switching |
+| Can improve linearity         | Can create bistability          |
+| Chapter 9                     | Chapter 10                      |
+
+### 10.10 Schmitt trigger and hysteresis
+
+A Schmitt trigger is a comparator with positive feedback that produces two different switching thresholds.
+
+These thresholds are:
+
+V_{UT}=\\text{Upper threshold voltage}V_{LT}=\\text{Lower threshold voltage}
+
+The difference between them is called the hysteresis width.
+
+\\boxed{V_H=V_{UT}-V_{LT}}
+
+Increasing input
+
+Decreasing input
+
+Transfer characteristic of an inverting Schmitt trigger.
+
+The key difference from an ordinary comparator is that the output depends on both the current input and the previous output state.
+
+This is a form of memory.
+
+For an inverting Schmitt trigger:
+
+* When the input increases above , the output switches low.
+
+* When the input decreases below , the output switches high.
+
+* Between the thresholds, the output retains its previous state.
+
+Mathematically,
+
+\\boxed{
+q_{\\rm new}=
+\\begin{cases}
+0,&V_i>V_{UT}\\\\
+1,&V_i<V_{LT}\\\\
+q_{\\rm old},&V_{LT}<V_i<V_{UT}
+\\end{cases}
+}
+
+where represents the high state and represents the low state.
+
+Exact threshold equality is omitted from this ideal model.
+
+### 10.11 Inverting Schmitt trigger — complete derivation
+
+This is one of the most important circuit derivations in the chapter.
+
+Here, the input is connected to the inverting terminal.
+
+V_-=V_i
+
+The non-inverting terminal receives a fraction of the output voltage.
+
+Using the voltage-divider equation,
+
+V_+=\\frac{R_g}{R_f+R_g}V_o
+
+Define the feedback factor
+
+\\boxed{\\beta=\\frac{R_g}{R_f+R_g}}
+
+Then
+
+V_+=\\beta V_o
+
+### Case 1: Output initially high
+
+Suppose
+
+V_o=V_{OH}
+
+Then
+
+V_+=\\beta V_{OH}
+
+The high state is maintained while
+
+V_i<\\beta V_{OH}
+
+As the input increases past this value, the output switches low.
+
+Therefore,
+
+\\boxed{V_{UT}=\\beta V_{OH}}
+
+### Case 2: Output initially low
+
+Now suppose
+
+V_o=V_{OL}
+
+Then
+
+V_+=\\beta V_{OL}
+
+The low state is maintained while
+
+V_i>\\beta V_{OL}
+
+As the input decreases below this value, the output switches high.
+
+Therefore,
+
+\\boxed{V_{LT}=\\beta V_{OL}}
+
+### Hysteresis width
+
+Subtracting,
+
+V_H=\\beta V_{OH}-\\beta V_{OL}
+
+Hence,
+
+\\boxed{V_H=\\beta(V_{OH}-V_{OL})}
+
+For symmetrical output levels,
+
+V_{OH}=+V_{\\rm sat}V_{OL}=-V_{\\rm sat}
+
+we obtain
+
+\\boxed{V_{UT}=+\\beta V_{\\rm sat}}\\boxed{V_{LT}=-\\beta V_{\\rm sat}}\\boxed{V_H=2\\beta V_{\\rm sat}}
+
+### Mathematical explanation of bistability
+
+Consider the interval
+
+\\beta V_{OL}<V_i<\\beta V_{OH}
+
+If the output is high, then
+
+V_+=\\beta V_{OH}>V_i
+
+so the high state is self-consistent.
+
+If the output is low, then
+
+V_+=\\beta V_{OL}<V_i
+
+so the low state is also self-consistent.
+
+Therefore, both output states are possible for the same input voltage.
+
+This proves that the circuit exhibits bistability within the hysteresis interval.
+
+### 10.12 Interactive Schmitt trigger simulator
+
+Move the input slider slowly from negative to positive voltage, then reverse its direction.
+
+Observe that the output switches at different input voltages.
+
+Feedback resistance Rf
+
+40 kΩ
+
+Ground resistance Rg
+
+10 kΩ
+
+Input voltage
+
+0.0 V
+
+Upper threshold
+
+### 1.000 V
+
+Lower threshold
+
+### -1.000 V
+
+Hysteresis width
+
+### 2.000 V
+
+Current output
+
+### +5 V
+
+Input lies inside the hysteresis region. The previous output state is retained.
+
+Reset to high state
+
+### Worked example 5
+
+Given
+
+R_f=40\\text{ k}\\Omega,\\quad
+R_g=10\\text{ k}\\Omega
+
+and
+
+V_{\\rm sat}=5\\text{ V}
+
+the feedback factor is
+
+\\beta=\\frac{10}{40+10}=0.2
+
+Therefore,
+
+\\boxed{V_{UT}=1\\text{ V}}\\boxed{V_{LT}=-1\\text{ V}}\\boxed{V_H=2\\text{ V}}
+
+Suppose the input follows this sequence, starting with a high output:
+
+| Input  | Output | Reason                      |
+| ------ | ------ | --------------------------- |
+| −2 V   | +5 V   | Below lower threshold       |
+| 0 V    | +5 V   | Previous state retained     |
+| 0.8 V  | +5 V   | Upper threshold not crossed |
+| 1.2 V  | −5 V   | Upper threshold crossed     |
+| 0.5 V  | −5 V   | Previous state retained     |
+| −0.8 V | −5 V   | Lower threshold not crossed |
+| −1.2 V | +5 V   | Lower threshold crossed     |
+
+Notice that the same input voltage can produce different output voltages depending on the circuit's history.
+
+### 10.13 How hysteresis eliminates chattering
+
+Consider a noisy signal that crosses a threshold.
+
+An ordinary comparator can switch repeatedly around that threshold. A Schmitt trigger requires the input to cross the opposite threshold before switching back.
+
+Noise peak amplitude
+
+0.50 V
+
+Hysteresis width
+
+1.40 V
+
+Ordinary comparator transitions
+
+### 5
+
+Schmitt trigger transitions
+
+### 1
+
+Numerical illustration using a rising ramp with sinusoidal noise.
+
+If the hysteresis width exceeds the peak-to-peak noise amplitude, a monotonically increasing underlying signal cannot be driven back across the opposite threshold by that bounded noise alone.
+
+For noise bounded by
+
+|n(t)|\\leq V_n
+
+a sufficient condition under this assumption is
+
+\\boxed{V_H>2V_n}
+
+This is not a universal guarantee against all disturbances. Large signal reversals and other nonidealities can still cause switching.
+
+Also, hysteresis involves a trade-off: increasing noise immunity reduces sensitivity to small input changes.
+
+### 10.14 Schmitt trigger with a nonzero reference voltage
+
+So far, our thresholds have been centred around zero.
+
+We can shift the hysteresis region by replacing the ground reference of the feedback divider with .
+
+Apply KCL at the non-inverting terminal:
+
+\\frac{V_+-V_o}{R_f}
++\\frac{V_+-V_{\\rm ref}}{R_g}=0
+
+Multiplying through by ,
+
+R_g(V_+-V_o)+R_f(V_+-V_{\\rm ref})=0
+
+Rearranging,
+
+V_+(R_f+R_g)=R_gV_o+R_fV_{\\rm ref}
+
+Therefore,
+
+\\boxed{
+V_+=\\beta V_o+(1-\\beta)V_{\\rm ref}
+}
+
+where
+
+\\beta=\\frac{R_g}{R_f+R_g}
+
+The upper threshold is
+
+\\boxed{
+V_{UT}=\\beta V_{OH}+(1-\\beta)V_{\\rm ref}
+}
+
+The lower threshold is
+
+\\boxed{
+V_{LT}=\\beta V_{OL}+(1-\\beta)V_{\\rm ref}
+}
+
+Subtracting,
+
+\\boxed{V_H=\\beta(V_{OH}-V_{OL})}
+
+The centre of the hysteresis region is
+
+V_C=\\frac{V_{UT}+V_{LT}}2
+
+Therefore,
+
+\\boxed{
+V_C=\\beta\\frac{V_{OH}+V_{OL}}2
++(1-\\beta)V_{\\rm ref}
+}
+
+For symmetrical output levels,
+
+\\boxed{V_C=(1-\\beta)V_{\\rm ref}}
+
+Notice that the hysteresis centre is not necessarily equal to the reference voltage.
+
+### Worked example 6
+
+Suppose
+
+V_{OH}=5\\text{ V},\\quad V_{OL}=-5\\text{ V}\\beta=0.2,\\quad V_{\\rm ref}=2\\text{ V}
+
+Then
+
+V_{UT}=0.2(5)+0.8(2)\\boxed{V_{UT}=2.6\\text{ V}}
+
+Similarly,
+
+V_{LT}=0.2(-5)+0.8(2)\\boxed{V_{LT}=0.6\\text{ V}}
+
+The hysteresis width is
+
+\\boxed{V_H=2\\text{ V}}
+
+The centre is
+
+\\boxed{V_C=1.6\\text{ V}}
+
+### 10.15 Non-inverting Schmitt trigger
+
+In this configuration, both the input and the positive feedback signal are applied through resistors to the non-inverting terminal.
+
+Applying KCL at the non-inverting input,
+
+\\frac{V_i-V_+}{R_i}
++\\frac{V_o-V_+}{R_f}=0
+
+Hence,
+
+\\boxed{
+V_+=\\frac{R_fV_i+R_iV_o}{R_i+R_f}
+}
+
+At the switching boundary,
+
+V_+=V_-=V_{\\rm ref}
+
+This equality is used only to determine the switching boundary, not throughout comparator operation.
+
+Therefore,
+
+R_fV_i+R_iV_o=(R_i+R_f)V_{\\rm ref}
+
+Solving for the input,
+
+V_i=
+\\left(1+\\frac{R_i}{R_f}\\right)V_{\\rm ref}
+-\\frac{R_i}{R_f}V_o
+
+Define
+
+k=\\frac{R_i}{R_f}
+
+When the input is increasing, the output is initially low. Thus,
+
+\\boxed{V_{UT}=(1+k)V_{\\rm ref}-kV_{OL}}
+
+When the input is decreasing, the output is initially high. Thus,
+
+\\boxed{V_{LT}=(1+k)V_{\\rm ref}-kV_{OH}}
+
+Therefore,
+
+\\boxed{V_H=k(V_{OH}-V_{OL})}
+
+For zero reference and symmetrical output levels,
+
+\\boxed{V_{UT}=+kV_{\\rm sat}}\\boxed{V_{LT}=-kV_{\\rm sat}}
+
+### Comparison of Schmitt trigger configurations
+
+Inverting
+
+Increasing input eventually switches the output low.
+
+Non-inverting
+
+Increasing input eventually switches the output high.
+
+| Property                   | Inverting   | Non-inverting |
+| -------------------------- | ----------- | ------------- |
+| Rising input transition    | High to low | Low to high   |
+| Falling input transition   | Low to high | High to low   |
+| Feedback factor used above |             |               |
+| Memory within hysteresis   | Yes         | Yes           |
+
+### 10.16 Window comparator
+
+An ordinary comparator checks whether a signal exceeds one threshold.
+
+A window comparator checks whether the signal lies between two thresholds.
+
+Let
+
+V_L<V_U
+
+The desired logic output is
+
+\\boxed{
+Y=
+\\begin{cases}
+1,&V_L<V_i<V_U\\\\
+0,&\\text{otherwise}
+\\end{cases}
+}
+
+This can be represented using two comparators and an AND operation.
+
+The first comparator determines
+
+C_1=(V_i>V_L)
+
+The second determines
+
+C_2=(V_i<V_U)
+
+Therefore,
+
+\\boxed{Y=C_1\\land C_2}
+
+### Truth table
+
+| Input condition       |     |     | Output |
+| --------------------- | --- | --- | ------ |
+| Below lower threshold | 0   | 1   | 0      |
+| Inside window         | 1   | 1   | 1      |
+| Above upper threshold | 1   | 0   | 0      |
+
+### Interactive window comparator
+
+Lower threshold
+
+1.0 V
+
+Upper threshold
+
+4.0 V
+
+Input voltage
+
+2.5 V
+
+C1
+
+### 1
+
+C2
+
+### 1
+
+AND output
+
+### 1
+
+Window comparators are useful for detecting whether a measured physical quantity remains within a specified range.
+
+### Window comparator versus Schmitt trigger
+
+Do not confuse these two circuits merely because both have two thresholds.
+
+A window comparator tests whether the input is inside a range. Its ideal output is determined by the present input.
+
+A Schmitt trigger uses different switching thresholds depending on the previous output state.
+
+### 10.17 Voltage limiters and clipping circuits
+
+A comparator and a voltage limiter both exhibit nonlinear behaviour, but their functions are different.
+
+An ideal symmetrical limiter has the characteristic
+
+\\boxed{
+V_o=
+\\begin{cases}
++V_L,&V_i>V_L\\\\
+V_i,&|V_i|\\leq V_L\\\\
+-V_L,&V_i<-V_L
+\\end{cases}
+}
+
+Unlike a comparator, a limiter preserves continuous variations within its linear region.
+
+| Device            | Function                                   |
+| ----------------- | ------------------------------------------ |
+| Amplifier         | Scales a signal                            |
+| Comparator        | Makes a threshold decision                 |
+| Schmitt trigger   | Makes a threshold decision with hysteresis |
+| Window comparator | Tests membership within a range            |
+| Limiter           | Restricts signal amplitude                 |
+
+### 10.18 Analogue and digital signals
+
+We now move to signal interfacing, covered as supporting material in Hughes Chapter 24.
+
+An analogue signal can represent a continuously varying physical quantity.
+
+A digital signal represents information using discrete symbols or levels.
+
+Three concepts must be distinguished:
+
+Sampling: converting a continuous-time signal into a sequence of values measured at discrete times.
+
+Quantisation: approximating each sample using one of a finite number of amplitude levels.
+
+Encoding: representing each quantised level using a digital code.
+
+A comparator can be viewed as a simple one-bit amplitude quantiser because it distinguishes between two input regions.
+
+### 10.19 Analogue-to-digital converter (ADC)
+
+An ADC converts an analogue input into a digital representation.
+
+An -bit ADC has
+
+\\boxed{L=2^N}
+
+possible digital codes.
+
+For a uniform ideal ADC with input span
+
+V_{\\rm span}=V_{\\max}-V_{\\min}
+
+the quantisation step is
+
+\\boxed{\\Delta=\\frac{V_{\\rm span}}{2^N}}
+
+For a unipolar ADC covering ,
+
+\\boxed{\\Delta=\\frac{V_{\\rm ref}}{2^N}}
+
+### Resolution comparison
+
+| ADC bits | Number of codes | Step for 5 V span |
+| -------- | --------------- | ----------------- |
+| 1        | 2               | 2.5 V             |
+| 2        | 4               | 1.25 V            |
+| 4        | 16              | 312.5 mV          |
+| 8        | 256             | 19.531 mV         |
+| 10       | 1024            | 4.883 mV          |
+| 12       | 4096            | 1.221 mV          |
+| 16       | 65536           | 76.294 µV         |
+
+Increasing the bit count by one doubles the number of available codes and halves the ideal quantisation step.
+
+### Interactive ADC simulator
+
+ADC resolution
+
+2-bit3-bit4-bit8-bit12-bit
+
+Input span
+
+5.0 V
+
+Input voltage
+
+2.700 V
+
+Quantisation step
+
+### 625.000 mV
+
+Decimal code
+
+### 4
+
+Binary output
+
+1
+
+0
+
+0
+
+Reconstructed bin midpoint
+
+### 2.8125 V
+
+Reconstruction error
+
+### -112.500 mV
+
+Ideal uniform quantiser using floor-based encoding and midpoint reconstruction. The graph simplifies very high-resolution staircases.
+
+### Quantisation error
+
+If each quantisation interval is represented by its midpoint, then the error within the specified input range satisfies
+
+\\boxed{|e_q|\\leq\\frac{\\Delta}{2}}
+
+Assuming the error is uniformly distributed over
+
+-\\frac{\\Delta}{2}\\leq e_q\\leq\\frac{\\Delta}{2}
+
+its mean-square value is
+
+E\[e_q^2\]=\\frac1\\Delta
+\\int_{-\\Delta/2}^{\\Delta/2}e_q^2\\,de_q
+
+Evaluating,
+
+E\[e_q^2\]=\\frac{\\Delta^2}{12}
+
+Therefore, the RMS quantisation error is
+
+\\boxed{e_{q,\\rm RMS}=\\frac{\\Delta}{\\sqrt{12}}}
+
+The uniform-error assumption is an approximation, not a universal property of every sampled signal.
+
+### Worked example 7
+
+A 10-bit ADC has an input span of 5 V.
+
+The number of codes is
+
+L=2^{10}=1024
+
+The quantisation step is
+
+\\Delta=\\frac5{1024}\\boxed{\\Delta=4.883\\text{ mV}}
+
+For midpoint reconstruction,
+
+|e_q|_{\\max}=\\frac{\\Delta}{2}\\boxed{|e_q|_{\\max}=2.441\\text{ mV}}
+
+For an input of 2 V, using floor-based encoding,
+
+k=\\left\\lfloor\\frac2{5/1024}\\right\\rfloor\\boxed{k=409}
+
+Its 10-bit binary representation is
+
+\\boxed{0110011001}
+
+### 10.20 Flash ADC
+
+A flash ADC uses multiple comparators operating in parallel.
+
+It demonstrates how comparator decisions can be combined to obtain a multi-bit digital representation.
+
+For an -bit flash ADC, the number of internal thresholds is
+
+\\boxed{2^N-1}
+
+Therefore, a conventional flash ADC requires
+
+\\boxed{N_{\\rm comparators}=2^N-1}
+
+### Two-bit flash ADC
+
+A two-bit ADC has four output codes and three internal thresholds.
+
+For a reference span of 4 V, the thresholds are
+
+1\\text{ V},\\quad2\\text{ V},\\quad3\\text{ V}
+
+| Input interval | Comparator code (3 V, 2 V, 1 V) | Binary output |
+| -------------- | ------------------------------- | ------------- |
+| 0–1 V          | 000                             | 00            |
+| 1–2 V          | 001                             | 01            |
+| 2–3 V          | 011                             | 10            |
+| 3–4 V          | 111                             | 11            |
+
+The table uses lower-inclusive, upper-exclusive intervals, with ideal threshold tie-breaking assumed.
+
+The intermediate representation is called a thermometer code because progressively more comparators become active as the input increases.
+
+### Advantages and limitations
+
+Flash ADCs are fast because all comparisons occur in parallel.
+
+However, the number of comparators increases exponentially with resolution.
+
+An 8-bit flash ADC requires
+
+2^8-1=255
+
+comparators, while a 12-bit flash ADC requires 4095 comparators.
+
+This makes high-resolution flash architectures expensive in hardware area and power.
+
+### 10.21 Successive approximation ADC
+
+A successive approximation register ADC, or SAR ADC, avoids using an exponential number of comparators.
+
+It uses a comparator, an internal DAC and a sequence of trial codes.
+
+The underlying idea resembles binary search.
+
+### Interactive binary-search conversion
+
+Ideal four-bit SAR ADC, 5 V input span
+
+Analogue input
+
+2.70 V
+
+Current register
+
+### 0000
+
+0 of 4 comparison steps
+
+ResetNext comparison
+
+For an ideal -bit SAR conversion, successive bit decisions are required, excluding sampling and other overhead.
+
+This is conceptually related to the binary-search algorithm studied in computer science.
+
+### 10.22 Digital-to-analogue converter (DAC)
+
+A DAC performs the reverse representation process.
+
+It converts a digital code into an analogue output level.
+
+For an ideal unipolar DAC with bits,
+
+\\boxed{V_o=V_{\\rm ref}\\frac{k}{2^N}}
+
+where
+
+0\\leq k\\leq 2^N-1
+
+The maximum output is therefore
+
+\\boxed{
+V_{o,\\max}=V_{\\rm ref}\\left(1-\\frac1{2^N}\\right)
+}
+
+under this particular scaling convention.
+
+### Binary-weighted summation
+
+Let the binary code be
+
+b_{N-1}b_{N-2}\\cdots b_0
+
+Its decimal value is
+
+k=\\sum_{i=0}^{N-1}b_i2^i
+
+Substituting,
+
+V_o=\\frac{V_{\\rm ref}}{2^N}
+\\sum_{i=0}^{N-1}b_i2^i
+
+Therefore,
+
+\\boxed{
+V_o=V_{\\rm ref}
+\\left(
+\\frac{b_{N-1}}2+
+\\frac{b_{N-2}}4+\\cdots+
+\\frac{b_0}{2^N}
+\\right)
+}
+
+This is another application of the weighted-summation principle studied in Chapter 9.
+
+### Interactive four-bit DAC
+
+Toggle each digital input bit.
+
+b31Weight 8
+
+2.500 V
+
+b20Weight 4
+
+0.000 V
+
+b11Weight 2
+
+0.625 V
+
+b01Weight 1
+
+0.313 V
+
+Decimal input
+
+### 11
+
+Analogue output
+
+### 3.4375 V
+
+Reference voltage = 5 V. Each least-significant-bit increment changes the output by 0.3125 V.
+
+### Worked example 8
+
+An eight-bit DAC has
+
+V_{\\rm ref}=5\\text{ V}
+
+The input code is
+
+10110010_2
+
+Its decimal equivalent is
+
+k=128+32+16+2=178
+
+Therefore,
+
+V_o=5\\frac{178}{256}\\boxed{V_o=3.47656\\text{ V}}
+
+The maximum output is
+
+V_{o,\\max}=5\\frac{255}{256}\\boxed{V_{o,\\max}=4.98047\\text{ V}}
+
+Some DACs use different full-scale conventions. Always follow the definition specified in the problem.
+
+### 10.23 Sampling theorem and aliasing
+
+This is useful supplementary material for understanding sensor-to-microcontroller interfacing.
+
+Suppose an analogue signal is sampled at frequency .
+
+The sampling interval is
+
+\\boxed{T_s=\\frac1{f_s}}
+
+The resulting sequence is
+
+\\boxed{x\[n\]=x(nT_s)}
+
+For an ideally band-limited signal with maximum frequency , the standard sufficient sampling condition for ideal reconstruction is
+
+\\boxed{f_s>2f_{\\max}}
+
+This is the Nyquist–Shannon sampling principle.
+
+If the sampling frequency is too low, higher-frequency signals can appear as lower-frequency signals. This phenomenon is called aliasing.
+
+### Mathematical explanation
+
+Consider
+
+x(t)=\\cos(2\\pi ft)
+
+After sampling,
+
+x\[n\]=\\cos\\left(2\\pi\\frac f{f_s}n\\right)
+
+Now consider a second frequency
+
+f'=f+kf_s
+
+Its samples are
+
+x'\[n\]=\\cos\\left(2\\pi\\frac{f+kf_s}{f_s}n\\right)=\\cos\\left(2\\pi\\frac f{f_s}n+2\\pi kn\\right)
+
+Since and are integers,
+
+\\boxed{x'\[n\]=x\[n\]}
+
+Thus, different continuous-time frequencies can produce identical sampled sequences.
+
+### Interactive sampling visualisation
+
+Signal frequency
+
+5 Hz
+
+Sampling frequency
+
+8 Hz
+
+Nyquist frequency
+
+### 4 Hz
+
+Baseband alias frequency
+
+### 3 Hz
+
+Undersampling — aliasing occurs
+
+### Worked example 9
+
+A 70 Hz cosine signal is sampled at 100 Hz.
+
+The Nyquist frequency is
+
+f_N=\\frac{100}{2}=50\\text{ Hz}
+
+Since 70 Hz exceeds 50 Hz, aliasing occurs.
+
+The baseband alias is
+
+f_{\\rm alias}=|70-100|\\boxed{f_{\\rm alias}=30\\text{ Hz}}
+
+An anti-aliasing low-pass filter is commonly used before an ADC to reduce frequency components outside the intended sampling bandwidth.
+
+### 10.24 Practical comparator characteristics
+
+An ordinary operational amplifier and a dedicated comparator are not always interchangeable.
+
+A dedicated comparator is designed specifically for switching operation.
+
+![Voltaje de saturación  - Amplificadores operacionales - Solución ingenieril](https://images.openai.com/static-rsc-4/Bbr1tj6uF2QEEVgxzBbkjoKT7-_vxzvVMFRbvpXv1sZ3NMUgoc900P01vocs5OAfL5UHJWXJwqobUK_RTzFu52Y8gqGbyG4BZEjzICP-kVE0USBKTENYefrTGyDl4Lk47xxFdk4Y0PhWOn41TJt8AKmBbsnRfPwmxFtC3P3vFt8FrGxQb39ZxC-vV49r9sDz?purpose=fullsize)
+
+LM741
+
+Classic general-purpose operational amplifier.
+
+![LM393 Dual Comparator IC DIP-8 - synthCube](https://images.openai.com/static-rsc-4/-q16rp5bgWBsVk3wtO9YcWfjl9yMN4wIbJ7nNAipjSzhsNEWVODJDD4bc2BejayxlV2D_j8D1CtfbMCDl0lppxj_Wc6evm6wf3-wb4cINgiwdvTZXD7hLT_ezrm4rnt3kdw4LjtINyIo8bgMjaO3yw5fsNIXkWiZCUPULOUGr1BHchTph9JRiRf77LHSQ8kW?purpose=fullsize)
+
+LM393
+
+Example of a dedicated voltage comparator.
+
+### A. Propagation delay
+
+The output does not change instantaneously after the input crosses the threshold.
+
+The delay between the input event and the specified output transition is called propagation delay.
+
+### B. Input offset voltage
+
+A practical comparator may switch at a slightly different differential voltage from zero.
+
+If the model is
+
+V_d=V_i-V_{\\rm ref}+V_{OS}
+
+then switching occurs when , giving
+
+\\boxed{V_T=V_{\\rm ref}-V_{OS}}
+
+The sign depends on how the offset voltage is defined.
+
+### C. Output voltage levels
+
+Practical high and low output voltages are not necessarily equal to the supply voltages.
+
+Actual output levels should be used when calculating hysteresis thresholds.
+
+### D. Open-collector and open-drain outputs
+
+Some comparators actively pull the output low but rely on an external pull-up network to establish the high state.
+
+Others have push-pull outputs that actively drive both states.
+
+### E. Input common-mode range
+
+Both input voltages must remain within the permitted operating range.
+
+A correct voltage comparison alone does not guarantee correct device operation outside its specified limits.
+
+### F. Saturation recovery
+
+A general-purpose op-amp may recover slowly from saturation, making it unsuitable for some fast comparator applications.
+
+### 10.25 Sensor and microcontroller interfacing
+
+This section brings together Chapters 9 and 10.
+
+A sensor converts a physical quantity into an electrical signal. The signal may require amplification, filtering, comparison or digitisation before it can be processed.
+
+There are two fundamentally different information paths.
+
+Comparator path: tells the processor whether a physical quantity has crossed a threshold.
+
+ADC path: tells the processor approximately how large the physical quantity is.
+
+### Worked example 10 — Strain measurement
+
+Consider a hypothetical strain sensor whose conditioned voltage follows
+
+V_s=0.002\\varepsilon
+
+where is the numerical strain value in microstrain.
+
+Suppose the desired detection threshold is
+
+\\varepsilon_T=500
+
+Then the corresponding voltage is
+
+V_T=0.002(500)\\boxed{V_T=1\\text{ V}}
+
+An ideal non-inverting comparator referenced to 1 V distinguishes strain values above and below 500 microstrain.
+
+Alternatively, a 12-bit ADC with a 5 V span has voltage resolution
+
+\\Delta V=\\frac5{4096}
+
+The equivalent strain increment is
+
+\\Delta\\varepsilon=\\frac{\\Delta V}{0.002}\\boxed{\\Delta\\varepsilon\\approx0.6104\\text{ microstrain}}
+
+This is ideal quantisation resolution, not guaranteed measurement accuracy. Actual accuracy also depends on sensor calibration, noise, offset and other errors.
+
+This example illustrates why signal conditioning and data acquisition are important in experimental and computational mechanics.
+
+### 10.26 Connection to artificial intelligence
+
+The comparator is closely related to the mathematical threshold activation function.
+
+Consider a perceptron:
+
+z=\\sum_{i=1}^{n}w_ix_i+b
+
+Its binary output is
+
+y=
+\\begin{cases}
+1,&z>0\\\\
+0,&z<0
+\\end{cases}
+
+An analogue summation stage can represent the weighted sum, and a comparator can represent the threshold decision.
+
+### Interactive threshold neuron
+
+Model: z = x₁ + x₂ + b
+
+Input x₁
+
+01
+
+Input x₂
+
+01
+
+Bias
+
+-1.5
+
+Weighted sum
+
+### 0.50
+
+Threshold output
+
+### 1
+
+AND configurationOR configuration
+
+A single threshold neuron can represent linearly separable decision functions such as AND and OR, but cannot represent XOR.
+
+The mathematical connection is genuine, although modern AI accelerators use much more sophisticated architectures than a simple comparator-based neuron.
+
+### Chapter 10 — Complete formula sheet
+
+33 of 33 formulas
+
+Comparator differential inputV_d=V_+-V_-
+
+Non-inverting comparatorV_o=V_{OH}\\;(V_i>V_{ref}),\\quad V_{OL}\\;(V_i<V_{ref})
+
+Inverting comparatorV_o=V_{OH}\\;(V_i<V_{ref}),\\quad V_{OL}\\;(V_i>V_{ref})
+
+Voltage divider referenceV_{ref}=V_s\\frac{R_2}{R_1+R_2}
+
+Zero-crossing instantst_n=\\frac{n}{2f}
+
+Sine wave switching angle\\alpha=\\sin^{-1}(V_{ref}/V_m)
+
+Comparator duty cycleD=\\frac12-\\frac1\\pi\\sin^{-1}(V_{ref}/V_m)
+
+High-state durationT_H=DT
+
+Average two-level output\\overline V_o=DV_{OH}+(1-D)V_{OL}
+
+Formal positive-feedback gainA_f=\\frac{A}{1-A\\beta}
+
+Inverting Schmitt feedback factor\\beta=\\frac{R_g}{R_f+R_g}
+
+Inverting upper thresholdV_{UT}=\\beta V_{OH}
+
+Inverting lower thresholdV_{LT}=\\beta V_{OL}
+
+Hysteresis widthV_H=V_{UT}-V_{LT}
+
+Inverting hysteresis widthV_H=\\beta(V_{OH}-V_{OL})
+
+Symmetrical inverting thresholdsV_{UT}=\\beta V_{sat},\\quad V_{LT}=-\\beta V_{sat}
+
+Referenced upper thresholdV_{UT}=\\beta V_{OH}+(1-\\beta)V_{ref}
+
+Referenced lower thresholdV_{LT}=\\beta V_{OL}+(1-\\beta)V_{ref}
+
+Hysteresis centreV_C=(V_{UT}+V_{LT})/2
+
+Non-inverting Schmitt ratiok=R_i/R_f
+
+Non-inverting upper thresholdV_{UT}=(1+k)V_{ref}-kV_{OL}
+
+Non-inverting lower thresholdV_{LT}=(1+k)V_{ref}-kV_{OH}
+
+Non-inverting hysteresis widthV_H=k(V_{OH}-V_{OL})
+
+ADC number of codesL=2^N
+
+ADC quantisation step\\Delta=V_{span}/2^N
+
+Ideal midpoint quantisation error|e_q|\\leq\\Delta/2
+
+Uniform RMS quantisation errore_{q,RMS}=\\Delta/\\sqrt{12}
+
+Flash ADC comparator countN_c=2^N-1
+
+Ideal DAC outputV_o=V_{ref}\\frac{k}{2^N}
+
+DAC maximum outputV_{o,max}=V_{ref}(1-2^{-N})
+
+Sampling intervalT_s=1/f_s
+
+Sampling conditionf_s>2f_{max}
+
+Baseband alias frequencyf_a=|f-kf_s|,\\quad k=\\operatorname{round}(f/f_s)
+
+### Conceptual mastery test
+
+Try answering each question before revealing its answer.
+
+0 of 20 answers revealed
+
+Q1. Why is the virtual-short assumption invalid for an ordinary comparator?
+
+Reveal answer
+
+Q2. What happens when both comparator inputs are exactly equal?
+
+Reveal answer
+
+Q3. Why does a zero-crossing detector produce two transitions per sinusoidal period?
+
+Reveal answer
+
+Q4. Does a zero-crossing detector double the signal frequency?
+
+Reveal answer
+
+Q5. How does increasing a non-inverting comparator's reference affect the duty cycle of a fixed sine wave?
+
+Reveal answer
+
+Q6. Why does noise cause comparator chattering?
+
+Reveal answer
+
+Q7. What is the fundamental role of positive feedback in a Schmitt trigger?
+
+Reveal answer
+
+Q8. Why does a Schmitt trigger have memory?
+
+Reveal answer
+
+Q9. What is the difference between upper threshold and hysteresis width?
+
+Reveal answer
+
+Q10. What happens when the feedback factor of an inverting Schmitt trigger increases?
+
+Reveal answer
+
+Q11. Can a Schmitt trigger eliminate noise of arbitrarily large amplitude?
+
+Reveal answer
+
+Q12. How does a window comparator differ from a Schmitt trigger?
+
+Reveal answer
+
+Q13. What is the difference between sampling and quantisation?
+
+Reveal answer
+
+Q14. Why is a comparator conceptually a one-bit quantiser?
+
+Reveal answer
+
+Q15. What happens to quantisation step when ADC resolution increases by one bit?
+
+Reveal answer
+
+Q16. Does a 12-bit ADC guarantee 12-bit measurement accuracy?
+
+Reveal answer
+
+Q17. Why does a flash ADC require exponentially many comparators?
+
+Reveal answer
+
+Q18. Why is a SAR ADC related to binary search?
+
+Reveal answer
+
+Q19. Why can two different analogue frequencies produce identical samples?
+
+Reveal answer
+
+Q20. Why is a dedicated comparator sometimes preferred to an ordinary op-amp?
+
+Reveal answer
+
+### IIT-level examination practice
+
+These problems include mathematical derivations, circuit analysis, waveform interpretation and multi-concept questions.
+
+16 problems
+
+90 marks
+
+Problem 1
+
+4 marks
+
+A non-inverting comparator has reference 1.5 V and output levels +5 V and −5 V. Determine the output for inputs −2 V, 1 V, 1.6 V and 3 V.
+
+HintSolution
+
+Problem 2
+
+4 marks
+
+A zero-crossing detector receives vi=6 sin(400πt). Find its output frequency, period and transition rate.
+
+HintSolution
+
+Problem 3
+
+8 marks
+
+Derive the duty-cycle expression for a non-inverting comparator receiving a sinusoidal input with a constant reference voltage.
+
+HintSolution
+
+Problem 4
+
+6 marks
+
+A comparator receives vi=5 sin(100πt), with Vref=2.5 V and output levels ±6 V. Find duty cycle, high duration and average output.
+
+HintSolution
+
+Problem 5
+
+8 marks
+
+Derive the upper and lower switching thresholds of an inverting Schmitt trigger with a grounded feedback divider.
+
+HintSolution
+
+Problem 6
+
+4 marks
+
+An inverting Schmitt trigger has Rf=90 kΩ, Rg=10 kΩ and output levels ±5 V. Determine both thresholds and hysteresis width.
+
+HintSolution
+
+Problem 7
+
+8 marks
+
+Prove that an ideal inverting Schmitt trigger has two self-consistent output states inside its hysteresis interval.
+
+HintSolution
+
+Problem 8
+
+8 marks
+
+An inverting Schmitt trigger has β=0.25, reference voltage 2 V, and output levels +5 V and −3 V. Calculate the upper threshold, lower threshold, width and centre.
+
+HintSolution
+
+Problem 9
+
+6 marks
+
+For a non-inverting Schmitt trigger, Ri=10 kΩ, Rf=50 kΩ, reference=0 and output levels ±5 V. Derive the thresholds.
+
+HintSolution
+
+Problem 10
+
+4 marks
+
+A window comparator has thresholds 1.2 V and 3.8 V. Determine the output for 0.5 V, 2 V and 4 V, and explain whether it exhibits memory.
+
+HintSolution
+
+Problem 11
+
+5 marks
+
+A 12-bit ADC has a 3.3 V input span. Find its number of codes, quantisation step and maximum midpoint reconstruction error.
+
+HintSolution
+
+Problem 12
+
+6 marks
+
+Derive the RMS quantisation error for a uniform error distribution.
+
+HintSolution
+
+Problem 13
+
+4 marks
+
+Compare the comparator requirements of a conventional 10-bit flash ADC and a basic 10-bit SAR ADC.
+
+HintSolution
+
+Problem 14
+
+4 marks
+
+An ideal 8-bit DAC with 4 V reference receives code 11001000. Find its output voltage.
+
+HintSolution
+
+Problem 15
+
+6 marks
+
+A cosine signal of frequency 130 Hz is sampled at 100 Hz. Determine its baseband alias frequency and prove the equivalence using discrete-time samples.
+
+HintSolution
+
+Problem 16
+
+5 marks
+
+An inverting Schmitt trigger has symmetrical output levels ±5 V and desired switching thresholds ±1.25 V. Determine Rf/Rg.
+
+HintSolution
+
+### Common examination mistakes
+
+| Mistake                                           | Correct approach                                      |
+| ------------------------------------------------- | ----------------------------------------------------- |
+| Applying virtual ground to comparators            | Compare the actual terminal voltages                  |
+| Confusing inverting and non-inverting logic       | Identify which terminal receives the signal           |
+| Assuming equality always produces zero output     | Equality is undetermined in the ideal switching model |
+| Confusing output frequency with transition rate   | A square wave has two transitions per period          |
+| Using only one threshold for a Schmitt trigger    | Calculate both output-dependent thresholds            |
+| Ignoring the previous output state                | Track the input history inside hysteresis             |
+| Assuming hysteresis is centred at the reference   | Derive the actual threshold centre                    |
+| Confusing window comparators and Schmitt triggers | Distinguish range detection from memory               |
+| Using for the number of ADC codes                 | There are codes                                       |
+| Confusing ADC resolution with accuracy            | Include real measurement errors                       |
+| Ignoring ADC scaling conventions                  | Use the quantiser definition in the question          |
+| Ignoring sampling frequency                       | Check the Nyquist condition                           |
+
+### Recommended textbook reading
+
+The following references follow the uploaded ELL1000 course plan.
+
+| Reference              | Topic                                       | Printed pages              |
+| ---------------------- | ------------------------------------------- | -------------------------- |
+| Hughes §24.7           | Simple comparator                           | 501                        |
+| Neamen §15.3.1         | Comparator circuit analysis                 | 948                        |
+| Neamen §§15.3.2–15.3.4 | Schmitt triggers and comparator variants    | 951–959                    |
+| Hughes §§24.1–24.6     | Analogue/digital interfacing                | Within 491–504             |
+| Hughes §§24.8–24.9     | Further interfacing concepts                | Within 491–504             |
+| Neamen §§15.2 and 15.4 | Feedback, oscillators and timing extensions | Selected sections, 937–970 |
+
+### Recommended examination priorities
+
+Basic comparator operation and transfer characteristics
+
+Core
+
+Zero-crossing and reference-level detectors
+
+Core
+
+Positive feedback and hysteresis
+
+High priority
+
+Inverting Schmitt trigger derivations
+
+High priority
+
+Referenced and non-inverting Schmitt triggers
+
+Important extension
+
+Waveform and duty-cycle calculations
+
+Important extension
+
+ADC and DAC fundamentals
+
+Supporting material
+
+Flash ADC, SAR ADC and sampling
+
+Supplementary
+
+AI connections and advanced applications
+
+Enrichment
+
+These are recommended study priorities, not confirmed examination weightages.
+
+The chapter follows the textbook sections identified in your course plan. The individual textbook examples could not be independently verified during this chapter, so the worked numerical examples, diagrams and examination problems are original. ADC architectures, sampling theory and AI applications are supplementary rather than confirmed compulsory examination topics. Circuit demonstrations are theoretical models, not device-specific laboratory instructions.
+
+### Chapter 10 — Mastery checklist
+
+Self-assessed mastery
+
+### 0%
+
+Explain the fundamental comparator equation
+
+Distinguish comparators from linear op-amp amplifiers
+
+Analyse inverting and non-inverting comparators
+
+Draw comparator transfer characteristics
+
+Analyse zero-crossing detectors
+
+Calculate voltage-divider references
+
+Derive sinusoidal comparator duty cycle
+
+Calculate average two-level output voltage
+
+Explain positive feedback
+
+Explain noise-induced chattering
+
+Derive inverting Schmitt trigger thresholds
+
+Prove bistability within the hysteresis interval
+
+Analyse Schmitt triggers with nonzero references
+
+Derive non-inverting Schmitt trigger thresholds
+
+Analyse window comparators
+
+Distinguish sampling, quantisation and encoding
+
+Calculate ADC resolution and quantisation error
+
+Explain flash and SAR ADC principles
+
+Calculate ideal DAC output
+
+Explain sampling and aliasing
+
+Understand sensor signal interfacing
+
+### Final conceptual summary
+
+The entire chapter can be understood through four fundamental mathematical operations.
+
+Comparator — Decision
+
+y=H(x-x_T)Determines whether a signal crosses a threshold.
+
+Schmitt trigger — Decision with memory
+
+q_{new}=f(x,q_{old})Uses two thresholds to provide hysteresis.
+
+Window comparator — Range detection
+
+y=\\mathbf1_{(V_L,V_U)}(x)Checks whether the input lies inside an interval.
+
+ADC — Quantisation
+
+k=\\lfloor x/\\Delta\\rfloorMaps continuous amplitude into discrete digital codes within its input range.
+
+If you understand these four operations, their derivations and their operating assumptions, you have understood the central conceptual structure of this chapter.
+
+### Overall ELL1000 progress
+
+Course content delivered
+
+### 90.9%
+
+10 / 11 chapters
+
+1. Electrical quantities and circuit elements
+
+2. DC network analysis
+
+3. Capacitors, inductors and transients
+
+4. Sinusoidal AC circuits
+
+5. Electromagnetism and magnetic circuits
+
+6. Three-phase circuits
+
+7. Transformers
+
+8. Electrical machines and motors
+
+9. Operational amplifiers
+
+10. Comparators and signal interfacing
+
+11. Measurement, instruments and practical integration
+
+### 26
+
+Teaching sections
+
+### 33
+
+Searchable formulas
+
+### 20
+
+Conceptual questions
+
+### 16
+
+Examination problems
+
+Progress represents coverage of the planned chapters, not independently assessed mastery.
+
+### Next chapter — Chapter 11
+
+### Measurement, Instruments and Practical Integration
+
+![Oscilloscope Waveform and Signal Analysis — Hanmatek](https://images.openai.com/static-rsc-4/GJ_PPk9DWei0nJFIwMT9RAJomjkFKDGLDqPdeCjnL_LEOw6GzLzAwEcq1-hINYcByqFzIxYmPpGYU002UAMxKnrxn0_mO9Bm9vc2pH6CMIarm3Zr27njhyJG_LFPBAN1i2oHzIqe6ScuLXquuyKfnRaY5NmkUp1qMBjraYTxCcqf9_fgd8VFVLpkJdjl4nKf?purpose=fullsize)
+
+Oscilloscopes
+
+![Siglent Technologies 40 MHz Arbitrary Waveform Function Generator (SDG2042X) - Walmart.com](https://images.openai.com/static-rsc-4/uO-mPhO3rb_bh-EeFVKxYgL0d9NGpsOdysZCV68SqSCswd2pAAZwXogiTEiLJvA18eYajdCOJIn4llKHtv61IIRJaebCh5IiMV1nx8wwKszrO82zoS4Bl3abPbMfGeAfplNzubNg6kz2_qtbkp0UKUtyNh2SJq10n3QinfFzMtNwC_ixvwPXUFTBKkO_XOb2?purpose=fullsize)
+
+Function generators
+
+![Voltmetre amperemetre au meilleur prix | Leroy Merlin](https://images.openai.com/static-rsc-4/L5Wze-Viwgg5UgpTUsOK_yTGsqh4hmsPh32rfcUDUM3di4iwytoSEUQgUiDpVA8jvH9glA3BJWJ0kNLforYZtkuLL71Wubh4Q8Kq42x31XCTCoZGe5qGtbvcm3R_SERao-bBNeGXDJ4dE3Hfiu8-m3gbknhWKF4TBs_OZ7ba7dT0XJ1bv_d5J2F4DaeC_BN3?purpose=fullsize)
+
+Multimeters
+
+![Solderless Breadboard (Full Size) 830 tie point MB-102 bread board](https://images.openai.com/static-rsc-4/_G-MOnQXh_PQOs7xl8Gyk692Pn76ib4GkxiP5oYSbiwKg-I3KswstRrMQQkT81FePQId4vQM2DV2c5_3M1IqH7xfyDhb8qSL5TWxLsn7hGk4aiMZ-_m3U7QIbkNcMhALFxBDjzwWiBke7R7VcdYUH1Etigb7ogVaoO6q7f9DcioaBKOvTbxy2ETwD9dUC0_P?purpose=fullsize)
+
+Breadboards
+
+![Strain Gauges & Load Cells: The Complete Guide to Force and Weight Mea – Sensors & Gauges](https://images.openai.com/static-rsc-4/n0Jt_Mj548PWmiAbfAO6pAA4YohUqXHV2iA-IBa-RnvTPl82WCbM0EbUHhq3V3Vk2I8qQEI3knxEios3eJdCUJIQslEZhCaLaG7ic2E6uEL8_8mtX_HgSlxLADV7DO4xDhHZs8OTngtEvvRnVyR4olojA8x14k04ScDz1dr7GFFZhRu7XP4xmGceBPkjXQ6r?purpose=fullsize)
+
+Sensors
+
+![Инженер программист микроконтроллеров](https://images.openai.com/static-rsc-4/vDPYc4tx5Id_ERm6_PdL3OyuoOOYvild5omgle2eXb5OogjidfooFeikb0s3F-ITy18TTrs-uVfyQXsbeD6z_GIyYMulsZKO5JpW9zr3nq239rU9ZMfOJFrBsMoMl0_LiLLCmC8t6rD8Mv31-lyNdfefI5glbEZbSp9EVGCTTZq9kgalklGmuvga0pcqXKpk?purpose=fullsize)
+
+Microcontrollers
+
+The final chapter will cover measurement principles, instrument loading, oscilloscope waveform analysis, amplitude and phase measurements, Wheatstone bridges, measurement errors, calibration, uncertainty and the integration of sensors with electronic systems.
+
+It will bring together the theoretical concepts from all ten preceding chapters.
+
+Chapter 10 is now complete. Only the final chapter of ELL1000 remains.
+
+
+
+
+Worked for 12s
+

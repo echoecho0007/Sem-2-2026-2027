@@ -6,20 +6,20 @@ let count=0;
 const check=(name,fn)=>{fn();count++;console.log('PASS '+name);};
 const near=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(a),Math.abs(b)),`${a} != ${b}`);
 check('course identity and registration contract',()=>{
- assert.equal(course.code,'ELL1000');assert.deepEqual(course.ltp,[2,1,2]);assert.equal(course.syllabus.length,11);assert.equal(course.chapters.length,4);
- assert.equal(course.syllabus.filter(s=>s.status.includes('authored-draft')).length,course.chapters.length);
+ assert.equal(course.code,'ELL1000');assert.deepEqual(course.ltp,[2,1,2]);assert.equal(course.syllabus.length,11);assert.equal(course.chapters.length,11);
+ assert.equal(course.syllabus.filter(s=>s.status.includes('transcript-integrated')).length,course.chapters.length);
  assert.equal(course.sections.length,course.chapters.length);assert.equal(course.exercises.length,course.chapters.length);
- assert.equal(course.visualizations.length,course.chapters.length);assert.equal(course.firstLabSection.length,course.chapters.length);assert.equal(course.additionalLabs.length,course.chapters.length);for(let i=0;i<course.chapters.length;i++){assert.ok(course.firstLabSection[i]>=0&&course.firstLabSection[i]<course.sections[i].length);for(const lab of course.additionalLabs[i])assert.ok(lab.section>=0&&lab.section<course.sections[i].length);}
+ assert.equal(course.visualizations.length,4);assert.equal(course.firstLabSection.length,course.visualizations.length);assert.equal(course.additionalLabs.length,course.visualizations.length);for(let i=0;i<course.visualizations.length;i++){assert.ok(course.firstLabSection[i]>=0&&course.firstLabSection[i]<course.sections[i].length);for(const lab of course.additionalLabs[i])assert.ok(lab.section>=0&&lab.section<course.sections[i].length);}
 });
 check('ordered topics, text/math/diagram contract and stable globally unique IDs',()=>{
  const allIds=[],allQuestions=[],allFormulaIds=[];
  for(const [i,c] of course.chapters.entries()){
   const s=course.syllabus[i];assert.equal(c.id,s.id);allIds.push(c.id);
-  assert.equal(c.sections.length,s.topics.length);
+  assert.ok(c.sections.length>=s.topics.length);assert.equal(new Set(c.sections.map(x=>x[2])).size,c.sections.length);
   assert.ok(c.sections.every(([j],k)=>c.blocks[j]?.type==='Section'&&(k===0||j>c.sections[k-1][0])));
   if(c.topics){assert.deepEqual(c.topics.map(t=>t.id),s.topics.map(t=>t.id));allIds.push(...c.topics.map(t=>t.id));}
   for(const b of c.blocks){
-   assert.ok(['text','math','diagram'].includes(b.kind));assert.ok(b.value.trim());
+   assert.ok(['text','math','diagram','subheading','table','artifact','component'].includes(b.kind));assert.ok(b.kind==='component'?b.blocks.length:b.value.trim());
    if(b.kind==='diagram'){
     assert.ok(b.value.startsWith('courses/ELL1000/assets/'));const filepath=new URL(b.value.replace('courses/ELL1000/','./'),import.meta.url);
     assert.ok(existsSync(filepath));const content=readFileSync(filepath,'utf8');assert.ok(content.includes('<svg'));assert.ok(!/<script|<image|https?:\/\/(?!www\.w3\.org\/2000\/svg)/i.test(content));
@@ -31,7 +31,7 @@ check('ordered topics, text/math/diagram contract and stable globally unique IDs
   assert.ok(c.shortNotes);assert.strictEqual(course.exercises[i],c.practice);
  }
  for(const ids of [allIds,allQuestions,allFormulaIds])assert.equal(ids.length,new Set(ids).size);
- assert.deepEqual(course.practiceQuestions.map(q=>q.id),allQuestions);assert.equal(course.revisionGuides.length,4);assert.equal(course.revisionGroups.length,1);assert.equal(course.revisionGroups[0].chapterIds.length,3);assert.ok(course.revisionGroups[0].notes.length>=3);
+ assert.deepEqual(course.practiceQuestions.map(q=>q.id),allQuestions);assert.equal(course.revisionGuides.length,11);assert.equal(course.revisionGroups.length,4);assert.deepEqual(course.revisionGroups.flatMap(r=>r.chapterIds),course.chapters.map(c=>c.id));assert.ok(course.revisionGroups[0].notes.length>=3);
 });
 check('ohmic graph numeric checks',()=>{for(const [v,r,out] of [[3,2,1.5],[-3,2,-1.5],[0,5,0],[3,.5,6],[3,5,.6]])near(ohmicCurrent(v,r),out);assert.throws(()=>ohmicCurrent(3,0),RangeError);});
 check('loaded divider exact values and limiting behavior',()=>{
@@ -98,3 +98,26 @@ check('resonance curve and exact half-power roots',()=>{
  assert.ok(seriesResonance(.8,5)<seriesResonance(.8,1));assert.throws(()=>seriesResonance(-1,2),RangeError);
 });
 console.log(`${count} ELL1000 named test groups passed`);
+
+import {createHash} from 'node:crypto';
+import {transcripts,artifactRegistry} from './studio/course.mjs';
+import {artifactConfigs,computeArtifact} from './studio/artifacts.mjs';
+check('complete source transcript integrity and all extracted chapter blocks in order',()=>{
+ const hashes=transcripts.map((raw,i)=>createHash('sha256').update(readFileSync(new URL('./transcript/ch'+String(i+1).padStart(2,'0')+'.txt',import.meta.url))).digest('hex'));
+ assert.deepEqual(hashes,transcripts.map(c=>c.sourceSha256));assert.equal(hashes.length,11);
+ for(const [i,raw] of transcripts.entries()){let last=0;for(const b of raw.blocks){if(b.sourceLine){assert.ok(b.sourceLine>=last);last=b.sourceLine;}}assert.ok(course.chapters[i].blocks.length>=raw.blocks.length);}
+});
+check('all interactive reconstructions registered, parameter extremes finite',()=>{
+ assert.equal(artifactRegistry.size,80);let values=0;
+ for(const c of artifactConfigs.flat()){const sets=[c.params.map(p=>p.value),c.params.map(p=>p.min),c.params.map(p=>p.max)];for(let i=0;i<c.params.length;i++){sets.push(c.params.map((p,j)=>i===j?p.min:p.value));sets.push(c.params.map((p,j)=>i===j?p.max:p.value));}
+ for(const set of sets){for(const val of computeArtifact(c,set,{})){assert.ok(typeof val.value==='string'||Number.isFinite(val.value));values++;}for(const curve of c.series??[]){for(let j=0;j<=100;j++){const x=c.range[0]+(c.range[1]-c.range[0])*j/100;assert.ok(Number.isFinite(curve.fn(x,set)));values++;}}}
+ }assert.ok(values>10000);
+ const schmitt=artifactConfigs[9][2],state={};assert.equal(computeArtifact(schmitt,[0,40,10],state).at(-1).value,5);assert.equal(computeArtifact(schmitt,[2,40,10],state).at(-1).value,-5);assert.equal(computeArtifact(schmitt,[0,40,10],state).at(-1).value,-5);assert.equal(computeArtifact(schmitt,[-2,40,10],state).at(-1).value,5);
+ const adc=artifactConfigs[9][4];assert.equal(computeArtifact(adc,[4,5,2.7],{}).find(x=>x.name==='Code').value,8);
+});
+check('preserve old progress and source draft question/formula IDs',()=>{
+ for(const [i,ids] of [[0,[0,10,16,24,35,42]],[1,[0,13,22,39,44,52]],[2,[0,14,24,40,50]],[3,[0,11,21,28,37,46]]])for(const id of ids)assert.ok(course.sections[i].some(s=>s[2]===course.chapters[i].id+'-s'+id));
+ assert.equal(course.practiceQuestions.length,324);
+ assert.ok(course.chapters.every(c=>c.formulas.length&&c.practice.length));
+});
+console.log(count+' total named test groups passed');

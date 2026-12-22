@@ -1,0 +1,116 @@
+{
+  "sourceSha256": "c859a6541928013c2df4b4b8c97e4d024047816893273efef68787c89fbddc89",
+  "bytes": 437907,
+  "chapters": [
+    {
+      "sections": 13,
+      "blocks": 359,
+      "formulas": 18,
+      "questions": 10,
+      "artifacts": 1,
+      "images": 2,
+      "chapter": 1,
+      "lines": 767
+    },
+    {
+      "sections": 17,
+      "blocks": 604,
+      "formulas": 20,
+      "questions": 12,
+      "artifacts": 6,
+      "images": 0,
+      "chapter": 2,
+      "lines": 1318
+    },
+    {
+      "sections": 24,
+      "blocks": 844,
+      "formulas": 24,
+      "questions": 14,
+      "artifacts": 7,
+      "images": 0,
+      "chapter": 3,
+      "lines": 1772
+    },
+    {
+      "sections": 28,
+      "blocks": 1086,
+      "formulas": 36,
+      "questions": 18,
+      "artifacts": 12,
+      "images": 0,
+      "chapter": 4,
+      "lines": 2184
+    },
+    {
+      "sections": 27,
+      "blocks": 960,
+      "formulas": 44,
+      "questions": 18,
+      "artifacts": 5,
+      "images": 0,
+      "chapter": 5,
+      "lines": 1934
+    },
+    {
+      "sections": 22,
+      "blocks": 710,
+      "formulas": 28,
+      "questions": 14,
+      "artifacts": 5,
+      "images": 0,
+      "chapter": 6,
+      "lines": 1463
+    },
+    {
+      "sections": 23,
+      "blocks": 950,
+      "formulas": 42,
+      "questions": 18,
+      "artifacts": 6,
+      "images": 8,
+      "chapter": 7,
+      "lines": 1930
+    },
+    {
+      "sections": 28,
+      "blocks": 1017,
+      "formulas": 41,
+      "questions": 20,
+      "artifacts": 9,
+      "images": 12,
+      "chapter": 8,
+      "lines": 2123
+    },
+    {
+      "sections": 26,
+      "blocks": 814,
+      "formulas": 14,
+      "questions": 0,
+      "artifacts": 11,
+      "images": 1,
+      "chapter": 9,
+      "lines": 1678
+    },
+    {
+      "sections": 31,
+      "blocks": 961,
+      "formulas": 33,
+      "questions": 20,
+      "artifacts": 9,
+      "images": 8,
+      "chapter": 10,
+      "lines": 1992
+    },
+    {
+      "sections": 32,
+      "blocks": 1027,
+      "formulas": 39,
+      "questions": 20,
+      "artifacts": 9,
+      "images": 15,
+      "chapter": 11,
+      "lines": 2051
+    }
+  ]
+}

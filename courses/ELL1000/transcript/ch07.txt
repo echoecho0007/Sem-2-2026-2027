@@ -1,0 +1,1930 @@
+### ELL1000 — Chapter 7
+
+### Transformers
+
+A transformer is one of the most elegant applications of electromagnetic induction. It transfers electrical energy between circuits through a shared magnetic field, without requiring mechanical motion.
+
+Almost everything we study in this chapter follows from three concepts we have already covered:
+
+* Chapter 3: Self-inductance and mutual inductance.
+
+* Chapter 4: AC phasors, impedance and complex power.
+
+* Chapter 5: Magnetic circuits and Faraday's law.
+
+Our objective is to understand transformers from first principles rather than simply memorising the turns-ratio formula.
+
+Primary textbook: Hughes, Chapter 34 — Transformers, §§34.1–34.19, printed pages 681–705.
+
+### Chapter roadmap
+
+* Construction and working principle
+
+* Derivation of the transformer EMF equation
+
+* Ideal transformer and transformation ratios
+
+* Impedance reflection
+
+* Transformer operation at no load
+
+* Transformer operation under load
+
+* Practical transformer losses
+
+* Exact and approximate equivalent circuits
+
+* Transformer phasor diagrams
+
+* Voltage regulation
+
+* Efficiency and maximum efficiency
+
+* Open-circuit and short-circuit test theory
+
+* Transformer ratings and special types
+
+* Formula sheet and examination problems
+
+### 7.1 What is a transformer?
+
+A transformer is a static electromagnetic device that transfers AC electrical energy between circuits through mutual induction.
+
+Conceptual transformer: two electrically separate windings share a magnetic core.
+
+A conventional two-winding transformer has three main components.
+
+| Component         | Function                                             |
+| ----------------- | ---------------------------------------------------- |
+| Primary winding   | Receives electrical energy                           |
+| Magnetic core     | Provides a low-reluctance path for magnetic flux     |
+| Secondary winding | Receives induced EMF and supplies energy to the load |
+
+The primary and secondary windings need not have the same number of turns.
+
+### How does energy transfer occur?
+
+* Alternating voltage exists across the primary winding.
+
+* Primary current establishes alternating magnetic flux in the core.
+
+* The changing flux links the secondary winding.
+
+* Faraday's law produces a secondary EMF.
+
+* With a load present, secondary current flows and energy is transferred.
+
+The governing equation is
+
+\\boxed{e=-N\\frac{d\\Phi}{dt}}
+
+The transformer does not generate energy. It changes the relationship between voltage and current while transferring energy.
+
+### Why does a transformer require changing flux?
+
+Suppose the magnetic flux becomes constant:
+
+\\Phi(t)=\\Phi_0
+
+Then
+
+\\frac{d\\Phi}{dt}=0
+
+Consequently,
+
+e_2=-N_2\\frac{d\\Phi}{dt}=0
+
+A steady magnetic flux cannot sustain secondary EMF.
+
+This explains why an ordinary transformer does not perform continuous voltage transformation using steady DC. Real transformers can also suffer saturation, excessive current and overheating under inappropriate excitation.
+
+### 7.2 Transformer construction and core materials
+
+Recall the magnetic reluctance equation:
+
+\\mathcal R=\\frac{l}{\\mu A}
+
+and the magnetic circuit law:
+
+\\Phi=\\frac{NI}{\\mathcal R}
+
+A transformer core is designed to have low magnetic reluctance so that a relatively small magnetising current can establish the required magnetic flux.
+
+### Core-type and shell-type transformers
+
+![23.7 Transformers - College Physics 2e | OpenStax](https://images.openai.com/static-rsc-4/BCdhsUpGKhbZyVmys-mOBOLGB5xp8TFuVeYDh9hwBMEl2LvJ1GYe_rJXapODSrrWKWawlLrDMXoMK6paeSDgslFrQvsNOLblmiliUZBL2t1C-LalaevUMC_ez5cxpQpV6MMLupYwiJY12JGrlw2nRnaMn5ffsMp_rHFM7T-UhbvjOQnSCfKk_Km0UTHsfhGY?purpose=fullsize)
+
+Core type
+
+Windings surround different limbs of the magnetic core.
+
+![Understanding AC Transformer Construction: Core-type and Shell-Type AC Transformers | ADM MEAN WELL Power Supplies](https://images.openai.com/static-rsc-4/vYJ3Jp0bleA3bpfyUQNp0u9sOBw8s0h0CvYmmM1EGAW4f4BOVw-hKmF8UGEB9gEdJGujxtc7v5xs3UPyNy5sffhUh1lGkzPhcGVc5g2S8YKRYRd4aaLRukL2GwdxyEZQ-pAWrT4qOs55Wc4pykZOrnatc1DKPgz6nJCQl3iSmaOvADEYPSpnWNuAXZ4ZMEMP?purpose=fullsize)
+
+Shell type
+
+The magnetic core surrounds a substantial portion of the windings.
+
+### Why are transformer cores laminated?
+
+An alternating magnetic flux induces EMF not only in the windings but also within the electrically conducting core.
+
+This produces circulating currents known as eddy currents.
+
+These currents dissipate energy through resistive heating.
+
+Solid core
+
+Large circulating current paths.
+
+Laminated core
+
+Restricted circulating current paths.
+
+The approximate eddy-current loss relationship is
+
+\\boxed{P_e\\propto B_m^2f^2t^2}
+
+where is the lamination thickness, for otherwise fixed material properties and core volume.
+
+Reducing the thickness reduces eddy-current losses.
+
+### Desirable core properties
+
+| Property                         | Reason                               |
+| -------------------------------- | ------------------------------------ |
+| High permeability                | Reduces magnetising current          |
+| High electrical resistivity      | Reduces eddy-current loss            |
+| Narrow hysteresis loop           | Reduces hysteresis loss              |
+| Suitable saturation flux density | Supports the required operating flux |
+
+Silicon steel is commonly used in power-frequency transformers, while ferrite materials are widely used in higher-frequency applications.
+
+### 7.3 Derivation of the transformer EMF equation
+
+Core derivation
+
+This is one of the most important mathematical results of the chapter.
+
+Suppose the core flux varies sinusoidally:
+
+\\boxed{\\Phi(t)=\\Phi_m\\sin\\omega t}
+
+According to Faraday's law,
+
+e(t)=-N\\frac{d\\Phi}{dt}
+
+Differentiating,
+
+e(t)=-N\\omega\\Phi_m\\cos\\omega t
+
+Therefore, the maximum magnitude of the induced EMF is
+
+E_m=N\\omega\\Phi_m
+
+Since
+
+\\omega=2\\pi f
+
+we obtain
+
+E_m=2\\pi fN\\Phi_m
+
+For a sinusoidal waveform,
+
+E_{\\rm rms}=\\frac{E_m}{\\sqrt2}
+
+Thus,
+
+E_{\\rm rms}=\\frac{2\\pi}{\\sqrt2}fN\\Phi_m
+
+Since
+
+\\frac{2\\pi}{\\sqrt2}=4.44288\\ldots
+
+we arrive at
+
+\\boxed{E_{\\rm rms}=4.44fN\\Phi_m}
+
+For the primary and secondary windings respectively,
+
+\\boxed{E_1=4.44fN_1\\Phi_m}\\boxed{E_2=4.44fN_2\\Phi_m}
+
+Using
+
+\\Phi_m=B_mA
+
+the equation can also be written as
+
+\\boxed{E=4.44fNB_mA}
+
+### Visualising flux and induced EMF
+
+Magnetic flux
+
+Induced EMF
+
+Electrical angle
+
+45°
+
+Normalised flux
+
+### 0.707
+
+Normalised EMF
+
+### -0.707
+
+Observe the following:
+
+* When flux is maximum, induced EMF is zero.
+
+* When flux crosses zero, induced EMF magnitude is maximum.
+
+* Flux and induced EMF are separated by .
+
+The EMF depends on the rate of change of flux, not the instantaneous magnitude of flux.
+
+### Worked example 1 — EMF equation
+
+Consider a transformer with
+
+N_1=500,\\qquad N_2=100f=50\\text{ Hz},\\qquad \\Phi_m=0.002\\text{ Wb}
+
+The primary induced EMF is
+
+E_1=4.44(50)(500)(0.002)\\boxed{E_1=222\\text{ V}}
+
+Similarly,
+
+E_2=4.44(50)(100)(0.002)\\boxed{E_2=44.4\\text{ V}}
+
+Both windings experience the same mutual flux, but the induced voltages differ because their turns differ.
+
+### 7.4 Ideal transformer
+
+An ideal transformer is a mathematical model with the following assumptions:
+
+* Zero winding resistance.
+
+* No leakage flux.
+
+* Infinite core permeability.
+
+* No hysteresis or eddy-current losses.
+
+* Perfect magnetic coupling.
+
+Consequently,
+
+P_{\\rm in}=P_{\\rm out}
+
+and
+
+\\boxed{\\eta=100\\%}
+
+### Voltage transformation ratio
+
+From the EMF equations,
+
+\\frac{E_1}{E_2}
+=
+\\frac{4.44fN_1\\Phi_m}{4.44fN_2\\Phi_m}
+
+Therefore,
+
+\\boxed{\\frac{E_1}{E_2}=\\frac{N_1}{N_2}}
+
+For an ideal transformer, the terminal-voltage magnitudes equal the corresponding induced-EMF magnitudes.
+
+Define the turns ratio
+
+\\boxed{a=\\frac{N_1}{N_2}}
+
+Then
+
+\\boxed{\\frac{V_1}{V_2}=a}
+
+Some textbooks define the transformation ratio as . In that notation, . We will consistently use .
+
+### Current transformation ratio
+
+For an ideal transformer, apparent power is conserved:
+
+V_1I_1=V_2I_2
+
+Therefore,
+
+\\frac{I_1}{I_2}=\\frac{V_2}{V_1}
+
+Substituting the turns ratio,
+
+\\boxed{\\frac{I_1}{I_2}=\\frac{N_2}{N_1}=\\frac1a}
+
+Combining both relationships,
+
+\\boxed{
+\\frac{V_1}{V_2}
+=\\frac{N_1}{N_2}
+=\\frac{I_2}{I_1}
+}
+
+These are magnitude relationships. Phasor signs depend on winding polarity and the chosen current directions.
+
+### Step-up and step-down transformers
+
+Step-up
+
+N_2>N_1Voltage increases; current decreases for the same apparent power.
+
+Step-down
+
+N_2<N_1Voltage decreases; current increases for the same apparent power.
+
+### Interactive ideal transformer
+
+Virtual ideal transformer with a 12 V RMS primary and 200 primary turns.
+
+Secondary turns
+
+200
+
+Secondary load resistance
+
+10 Ω
+
+Primary voltage
+
+### 12 V
+
+Secondary voltage
+
+### 12.00 V
+
+Primary current
+
+### 1.200 A
+
+Secondary current
+
+### 1.200 A
+
+Input power
+
+### 14.400 W
+
+Output power
+
+### 14.400 W
+
+Unity turns ratio
+
+Energy is conserved. Changing the turns ratio changes voltage, current and the impedance presented to the source.
+
+### 7.5 Impedance reflection
+
+This is particularly important for circuit analysis and computational modelling.
+
+Suppose an ideal transformer supplies a secondary load
+
+Z_L=\\frac{\\underline V_2}{\\underline I_2}
+
+What impedance does the primary source experience?
+
+Using
+
+\\underline V_1=a\\underline V_2
+
+and, with consistent load-current reference directions,
+
+\\underline I_1=\\frac{\\underline I_2}{a}
+
+we obtain
+
+Z_{\\rm in}
+=\\frac{\\underline V_1}{\\underline I_1}=\\frac{a\\underline V_2}{\\underline I_2/a}=a^2\\frac{\\underline V_2}{\\underline I_2}
+
+Therefore,
+
+\\boxed{Z_{\\rm in}=a^2Z_L}
+
+This is called impedance reflection or impedance transformation.
+
+For a complex load,
+
+Z_L=R+jX
+
+we obtain
+
+\\boxed{Z_{\\rm in}=a^2R+ja^2X}
+
+Notice that the impedance angle does not change:
+
+\\arg Z_{\\rm in}=\\arg Z_L
+
+Therefore, an ideal transformer preserves the load power factor.
+
+### Worked example 2
+
+Consider an ideal transformer with
+
+N_1:N_2=5:1
+
+and secondary impedance
+
+Z_L=4+j3\\ \\Omega
+
+Since ,
+
+Z_{\\rm in}=25(4+j3)\\boxed{Z_{\\rm in}=100+j75\\ \\Omega}
+
+Its magnitude is
+
+|Z_{\\rm in}|=\\sqrt{100^2+75^2}\\boxed{|Z_{\\rm in}|=125\\ \\Omega}
+
+The power factor remains
+
+\\cos\\phi=\\frac{100}{125}=0.8
+
+The transformer has changed the apparent impedance without changing its angle.
+
+### Interactive impedance reflection
+
+Turns ratio a
+
+3.0
+
+Load resistance
+
+4 Ω
+
+Load reactance
+
+3 Ω
+
+Secondary impedance4+j3\\ \\OmegaImpedance referred to primary
+
+### 36.00 + j27.00 Ω
+
+Impedance multiplication factor
+
+9.00×
+
+Power factor on both sides
+
+0.800
+
+### 7.6 Transformer operation at no load
+
+Until now, we assumed the transformer was ideal.
+
+A real transformer requires a small primary current even when its secondary supplies no load current.
+
+I_2=0,\\qquad I_1=I_0
+
+Why?
+
+Because the primary must establish magnetic flux and supply the energy dissipated in the core.
+
+### Components of no-load current
+
+The no-load current has two fundamental components.
+
+### 1\. Magnetising current
+
+This establishes alternating magnetic flux.
+
+In the linear sinusoidal approximation, it lags the applied voltage by .
+
+### 2\. Core-loss current
+
+This accounts for active power consumed by hysteresis and eddy-current losses.
+
+It is approximately in phase with the applied voltage.
+
+Therefore,
+
+\\boxed{\\underline I_0=I_c-jI_m}
+
+and
+
+\\boxed{I_0=\\sqrt{I_c^2+I_m^2}}
+
+### No-load phasor diagram
+
+Approximate sinusoidal no-load phasors, with primary voltage as reference.
+
+The no-load power factor is
+
+\\boxed{\\cos\\phi_0=\\frac{I_c}{I_0}}
+
+The approximate no-load active power is
+
+\\boxed{P_0=V_1I_0\\cos\\phi_0=V_1I_c}
+
+### Equivalent excitation branch
+
+We represent the two current components using a parallel resistance and inductive reactance.
+
+Rc models core losses; Xm models the magnetising behaviour of the core.
+
+Approximately,
+
+\\boxed{R_c=\\frac{V_1}{I_c}=\\frac{V_1^2}{P_c}}\\boxed{X_m=\\frac{V_1}{I_m}}
+
+The excitation admittance is
+
+\\boxed{Y_0=\\frac1{R_c}-j\\frac1{X_m}}
+
+For a linear core,
+
+X_m=\\omega L_m
+
+and from Chapter 5,
+
+L_m=\\frac{N_1^2}{\\mathcal R}
+
+Hence,
+
+\\boxed{X_m=\\frac{\\omega N_1^2}{\\mathcal R}}
+
+This connects the magnetic circuit directly to the electrical equivalent circuit.
+
+### 7.7 Transformer operation under load
+
+This section explains one of the most interesting aspects of transformer behaviour.
+
+Suppose the secondary supplies a load current .
+
+According to Lenz's law, the secondary current produces a magnetomotive force opposing the original flux-producing action.
+
+The primary consequently draws an additional load component of current.
+
+### Ampere-turn balance
+
+For a linear magnetic circuit, with consistent current reference directions,
+
+N_1\\underline I_1-N_2\\underline I_2
+=\\mathcal R\\underline\\Phi
+
+At no load, approximately,
+
+N_1\\underline I_m=\\mathcal R\\underline\\Phi
+
+Therefore, neglecting core-loss current for this magnetic balance,
+
+N_1(\\underline I_1-\\underline I_m)
+=N_2\\underline I_2
+
+The additional primary current is
+
+\\boxed{\\underline I_2'=\\frac{N_2}{N_1}\\underline I_2}
+
+Including the complete excitation current,
+
+\\boxed{\\underline I_1=\\underline I_0+\\underline I_2'}
+
+or
+
+\\boxed{\\underline I_1=\\underline I_0+\\frac{\\underline I_2}{a}}
+
+### Why does core flux remain approximately constant?
+
+The primary EMF equation gives
+
+E_1=4.44fN_1\\Phi_m
+
+If primary winding voltage drops are small,
+
+V_1\\approx E_1
+
+Therefore,
+
+\\boxed{\\Phi_m\\approx\\frac{V_1}{4.44fN_1}}
+
+The core flux is determined mainly by the applied voltage, frequency and primary turns.
+
+It is not primarily determined by the load current.
+
+This is why transformer core flux does not simply double when the secondary load current doubles.
+
+### 7.8 Useful flux and leakage flux
+
+Not all magnetic flux produced by a winding links both windings.
+
+### Mutual flux
+
+The flux that links both primary and secondary windings and contributes to energy transfer.
+
+### Leakage flux
+
+The flux that links one winding without linking the other.
+
+Conceptual flux paths, not a quantitative magnetic-field simulation.
+
+Leakage flux produces leakage inductance.
+
+The associated reactances are
+
+\\boxed{X_1=\\omega L_{\\sigma1}}\\boxed{X_2=\\omega L_{\\sigma2}}
+
+These reactances cause load-dependent voltage drops.
+
+An ideal leakage inductance does not consume average active power, but it affects the voltage regulation and reactive power of the transformer.
+
+### Connection to coupled inductors
+
+Recall the coefficient of coupling:
+
+\\boxed{k_c=\\frac{M}{\\sqrt{L_1L_2}}}
+
+For perfectly coupled windings,
+
+k_c=1
+
+For imperfect coupling,
+
+k_c<1
+
+A linear coupled-inductor model can be expressed as
+
+\\begin{bmatrix}
+\\lambda_1\\\\
+\\lambda_2
+\\end{bmatrix}
+=
+\\begin{bmatrix}
+L_1&M\\\\
+M&L_2
+\\end{bmatrix}
+\\begin{bmatrix}
+i_1\\\\
+i_2
+\\end{bmatrix}
+
+assuming matching dot-reference conventions.
+
+The stored magnetic energy is
+
+W_m=\\frac12L_1i_1^2+\\frac12L_2i_2^2+Mi_1i_2
+
+For a passive linear magnetic system, this energy must be nonnegative for every current pair.
+
+Consequently,
+
+L_1L_2-M^2\\geq0
+
+which proves
+
+\\boxed{|M|\\leq\\sqrt{L_1L_2}}
+
+This is a useful connection between transformer theory, quadratic forms and positive semidefinite matrices.
+
+### 7.9 Practical transformer equivalent circuit
+
+A real transformer has five principal nonideal electrical effects.
+
+| Parameter | Physical meaning             |
+| --------- | ---------------------------- |
+|           | Primary winding resistance   |
+|           | Secondary winding resistance |
+|           | Leakage reactances           |
+|           | Core-loss resistance         |
+|           | Magnetising reactance        |
+
+### Exact equivalent circuit
+
+The standard equivalent circuit separates excitation, winding voltage drops and ideal transformation.
+
+This circuit allows us to analyse a transformer using ordinary AC circuit laws.
+
+### Referring all quantities to the primary
+
+Recall
+
+Z'=a^2Z
+
+Therefore,
+
+\\boxed{R_2'=a^2R_2}\\boxed{X_2'=a^2X_2}\\boxed{Z_L'=a^2Z_L}
+
+The referred voltage and current are
+
+\\boxed{V_2'=aV_2}\\boxed{I_2'=\\frac{I_2}{a}}
+
+After referral, the ideal transformer can be removed from the circuit model.
+
+### Approximate equivalent circuit
+
+Because the no-load current is usually small relative to the rated load current, the excitation branch can often be moved approximately to the input terminals.
+
+The total equivalent series parameters become
+
+\\boxed{R_{\\rm eq}=R_1+a^2R_2}\\boxed{X_{\\rm eq}=X_1+a^2X_2}\\boxed{Z_{\\rm eq}=R_{\\rm eq}+jX_{\\rm eq}}
+
+Approximate equivalent circuit referred entirely to the primary side.
+
+Neglecting excitation current when calculating the load-path voltage,
+
+\\boxed{\\underline V_1\\approx
+\\underline V_2'+\\underline I_2'Z_{\\rm eq}}
+
+This equation is central to voltage-regulation calculations.
+
+### Worked example 3 — Equivalent circuit parameters
+
+Suppose
+
+a=4R_1=0.8\\ \\Omega,\\qquad X_1=1.2\\ \\OmegaR_2=0.05\\ \\Omega,\\qquad X_2=0.08\\ \\Omega
+
+Referring the secondary parameters to the primary,
+
+R_2'=16(0.05)=0.8\\ \\OmegaX_2'=16(0.08)=1.28\\ \\Omega
+
+Therefore,
+
+R_{\\rm eq}=0.8+0.8=1.6\\ \\OmegaX_{\\rm eq}=1.2+1.28=2.48\\ \\Omega\\boxed{Z_{\\rm eq}=1.6+j2.48\\ \\Omega}
+
+Important: Never directly add primary and secondary impedances without referring them to a common side.
+
+### 7.10 Transformer phasor diagrams
+
+For simplicity, consider the approximate equivalent circuit referred to the secondary side.
+
+The voltage equation becomes
+
+\\boxed{\\underline E_2
+=\\underline V_2+\\underline I_2R_{\\rm eq}
++j\\underline I_2X_{\\rm eq}}
+
+All parameters in this equation are secondary-referred.
+
+There are three important load conditions:
+
+| Load       | Current relationship          |
+| ---------- | ----------------------------- |
+| Resistive  | Current in phase with voltage |
+| Inductive  | Current lags voltage          |
+| Capacitive | Current leads voltage         |
+
+### Interactive loaded-transformer phasor diagram
+
+LaggingUnityLeading
+
+Terminal voltage
+
+Current
+
+IR drop
+
+jIX drop
+
+Induced voltage
+
+Load impedance angle
+
+35°
+
+Current in per unit
+
+1.0 pu
+
+Terminal voltage
+
+### 1.000 pu
+
+Required induced voltage
+
+### 1.1198 pu
+
+Illustrative equivalent impedance: 0.06 + j0.12 pu. Terminal voltage is held constant in this model.
+
+Notice how the reactance-drop vector changes direction as the load becomes capacitive.
+
+This is the reason capacitive loads can produce negative voltage regulation.
+
+### 7.11 Voltage regulation
+
+Voltage regulation describes how much the secondary terminal voltage changes between no-load and specified load conditions, with primary voltage and frequency held constant.
+
+Using the loaded voltage as the denominator,
+
+\\boxed{
+\\%VR=
+\\frac{|V_{2,\\rm NL}|-|V_{2,\\rm FL}|}
+{|V_{2,\\rm FL}|}\\times100
+}
+
+Here, FL denotes full load.
+
+A transformer with excellent voltage regulation maintains a nearly constant output voltage as the load changes.
+
+### Derivation of approximate voltage regulation
+
+Choose the secondary terminal voltage as reference:
+
+\\underline V_2=V_2\\angle0^\\circ
+
+For a lagging load,
+
+\\underline I_2=I_2(\\cos\\phi-j\\sin\\phi)
+
+The series voltage drop is
+
+\\underline I_2(R+jX)
+
+Expanding,
+
+=I_2(R\\cos\\phi+X\\sin\\phi)+jI_2(X\\cos\\phi-R\\sin\\phi)
+
+Therefore,
+
+\\underline E_2=
+V_2+I_2(R\\cos\\phi+X\\sin\\phi)+jI_2(X\\cos\\phi-R\\sin\\phi)
+
+When the internal voltage drop is small compared with the terminal voltage, the first-order magnitude approximation is
+
+|E_2|-V_2
+\\approx I_2(R\\cos\\phi+X\\sin\\phi)
+
+Hence, for lagging power factor,
+
+\\boxed{
+\\%VR\\approx
+\\frac{I_2(R\\cos\\phi+X\\sin\\phi)}
+{V_2}\\times100
+}
+
+For leading power factor,
+
+\\boxed{
+\\%VR\\approx
+\\frac{I_2(R\\cos\\phi-X\\sin\\phi)}
+{V_2}\\times100
+}
+
+where is the positive magnitude of the load angle in these two expressions.
+
+### Condition for approximately zero voltage regulation
+
+For a leading load,
+
+R\\cos\\phi-X\\sin\\phi=0
+
+Therefore,
+
+R\\cos\\phi=X\\sin\\phi\\boxed{\\tan\\phi=\\frac RX}
+
+This is the approximate zero-regulation condition.
+
+### Interactive voltage regulation explorer
+
+Leading loads are on the left; lagging loads are on the right.
+
+Resistance drop at rated current
+
+3%
+
+Reactance drop at rated current
+
+5%
+
+Load angle
+
+40°
+
+Approximate regulation
+
+### 5.512%
+
+Exact series-model regulation
+
+### 5.529%
+
+Approximate zero regulation occurs at a leading angle of 30.96°.
+
+### Worked example 4
+
+A theoretical transformer has secondary-referred parameters
+
+R_{\\rm eq}=0.2\\ \\OmegaX_{\\rm eq}=0.4\\ \\Omega
+
+At a specified operating point,
+
+V_2=200\\text{ V},\\qquad I_2=10\\text{ A}
+
+and the power factor is 0.8 lagging.
+
+Since
+
+\\cos\\phi=0.8,\\qquad\\sin\\phi=0.6\\%VR\\approx
+\\frac{10(0.2\\times0.8+0.4\\times0.6)}
+{200}\\times100\\boxed{\\%VR\\approx2\\%}
+
+For the same magnitude of leading power factor,
+
+\\%VR\\approx
+\\frac{10(0.16-0.24)}{200}\\times100\\boxed{\\%VR\\approx-0.4\\%}
+
+Negative voltage regulation is physically possible. It indicates that the loaded terminal voltage exceeds the no-load terminal voltage under the stated conditions.
+
+### 7.12 Transformer losses
+
+Real transformers dissipate energy primarily through winding losses and core losses.
+
+### 1\. Copper losses
+
+The winding resistances dissipate active power:
+
+\\boxed{P_{\\rm cu}=I_1^2R_1+I_2^2R_2}
+
+Using a common reference side and neglecting the small excitation-current contribution,
+
+\\boxed{P_{\\rm cu}\\approx I^2R_{\\rm eq}}
+
+If denotes the fraction of rated current,
+
+x=\\frac I{I_{\\rm rated}}
+
+then
+
+\\boxed{P_{\\rm cu}(x)=x^2P_{\\rm cu,FL}}
+
+For example, at half rated current,
+
+P_{\\rm cu}(0.5)=0.25P_{\\rm cu,FL}
+
+Copper losses therefore grow quadratically with current.
+
+### 2\. Hysteresis losses
+
+The core undergoes repeated magnetisation and demagnetisation.
+
+An empirical approximation is
+
+\\boxed{P_h=K_hfB_m^n}
+
+where is a material-dependent exponent.
+
+### 3\. Eddy-current losses
+
+An approximate relationship is
+
+\\boxed{P_e=K_ef^2B_m^2}
+
+where the constant incorporates geometry, material properties and lamination thickness.
+
+The total core loss is
+
+\\boxed{P_c=P_h+P_e}
+
+At fixed voltage and frequency, core loss is approximately constant over the normal loading range.
+
+Real transformers can also exhibit stray-load losses and dielectric losses. We neglect these in the standard introductory efficiency model.
+
+### 7.13 Transformer efficiency
+
+Efficiency is defined as
+
+\\boxed{\\eta=\\frac{P_{\\rm out}}{P_{\\rm in}}}
+
+Since
+
+P_{\\rm in}=P_{\\rm out}+P_{\\rm loss}
+
+we obtain
+
+\\boxed{
+\\eta=
+\\frac{P_{\\rm out}}
+{P_{\\rm out}+P_c+P_{\\rm cu}}
+}
+
+For a transformer with rated apparent power , approximately rated terminal voltage and load fraction ,
+
+P_{\\rm out}=xS_r\\cos\\phi
+
+Therefore,
+
+\\boxed{
+\\eta(x)=
+\\frac{xS_r\\cos\\phi}
+{xS_r\\cos\\phi+P_c+x^2P_{\\rm cu,FL}}
+}
+
+### Why is efficiency low at very small loads?
+
+Even when the output power becomes very small, the transformer continues to consume core-loss power.
+
+At no load,
+
+P_{\\rm out}=0
+
+Therefore, for a real energised transformer,
+
+\\eta=0
+
+As load increases, efficiency improves until copper losses become sufficiently large to reverse the trend.
+
+### Derivation of maximum efficiency
+
+Important examination proof
+
+Let
+
+A=S_r\\cos\\phiB=P_c,\\qquad C=P_{\\rm cu,FL}
+
+Then
+
+\\eta(x)=\\frac{Ax}{Ax+B+Cx^2}
+
+Differentiating using the quotient rule,
+
+\\frac{d\\eta}{dx}
+=
+\\frac{A(Ax+B+Cx^2)-Ax(A+2Cx)}
+{(Ax+B+Cx^2)^2}
+
+Simplifying,
+
+\\boxed{
+\\frac{d\\eta}{dx}
+=
+\\frac{A(B-Cx^2)}
+{(Ax+B+Cx^2)^2}
+}
+
+For a positive load power factor, the stationary point satisfies
+
+B-Cx^2=0
+
+Therefore,
+
+x^2C=B
+
+Substituting the original quantities,
+
+\\boxed{x^2P_{\\rm cu,FL}=P_c}
+
+Since
+
+P_{\\rm cu}(x)=x^2P_{\\rm cu,FL}
+
+we obtain the fundamental result:
+
+\\boxed{P_{\\rm cu}=P_c}
+
+Maximum efficiency occurs when the variable copper loss equals the approximately constant core loss.
+
+The corresponding load fraction is
+
+\\boxed{x_{\\rm max}=\\sqrt{\\frac{P_c}{P_{\\rm cu,FL}}}}
+
+This is the unconstrained optimum. If it exceeds the rated operating range, the maximum within that range occurs at its upper boundary.
+
+### Interactive efficiency and loss curves
+
+Virtual 10 kVA transformerEfficiency versus load fraction. Orange marks the unconstrained optimum when visible.
+
+Core loss
+
+Copper loss
+
+Core loss
+
+150 W
+
+Full-load copper loss
+
+300 W
+
+Power factor
+
+0.80
+
+Load fraction
+
+70%
+
+Current efficiency
+
+### 94.964%
+
+Optimum within rated range
+
+### 70.71% load
+
+Core loss
+
+### 150 W
+
+Copper loss
+
+### 147.00 W
+
+Explore optimum load
+
+### Worked example 5 — Hughes-based efficiency example
+
+The maximum-efficiency example near the end of Hughes §34.16 illustrates an operating point of approximately 433 kVA, a power factor of 0.8 and core losses of 2.9 kW.
+
+At maximum efficiency,
+
+P_{\\rm cu}=P_c=2.9\\text{ kW}
+
+Therefore,
+
+P_{\\rm loss}=5.8\\text{ kW}
+
+The useful output power is
+
+P_{\\rm out}=433(0.8)=346.4\\text{ kW}
+
+Consequently,
+
+\\eta=\\frac{346.4}{346.4+5.8}\\boxed{\\eta\\approx98.35\\%}
+
+This agrees with the textbook's rounded result of approximately 98.4%.
+
+### Important conceptual observation
+
+Under the assumptions used in the derivation,
+
+x_{\\rm max}=\\sqrt{\\frac{P_c}{P_{\\rm cu,FL}}}
+
+does not contain the power factor.
+
+Thus, the load current at which maximum efficiency occurs is independent of the load power factor.
+
+However, the numerical value of maximum efficiency does depend on the power factor.
+
+### 7.14 Open-circuit and short-circuit test theory
+
+These two standard transformer tests allow engineers to estimate equivalent circuit parameters, efficiency and regulation without directly measuring full-load input and output power.
+
+Hughes discusses their theoretical basis in §§34.17–34.19.
+
+We will study the interpretation of hypothetical measurement data and the associated circuit mathematics. Actual transformer testing requires an approved laboratory setup and qualified supervision.
+
+### Open-circuit test
+
+The open-circuit condition means that the secondary load current is zero:
+
+I_2=0
+
+The equivalent circuit is dominated by the excitation branch.
+
+The measured quantities are represented by
+
+V_0,\\quad I_0,\\quad P_0
+
+Under the usual approximation that no-load winding losses are negligible,
+
+\\boxed{P_c\\approx P_0}
+
+The no-load power factor is
+
+\\boxed{\\cos\\phi_0=\\frac{P_0}{V_0I_0}}
+
+The core-loss component of current is
+
+\\boxed{I_c=\\frac{P_0}{V_0}}
+
+The magnetising component is
+
+\\boxed{I_m=\\sqrt{I_0^2-I_c^2}}
+
+Therefore,
+
+\\boxed{R_c=\\frac{V_0^2}{P_0}}\\boxed{X_m=\\frac{V_0}{I_m}}
+
+### Short-circuit test
+
+The short-circuit test model is dominated by the series equivalent impedance. Under the standard test assumptions, core losses are negligible relative to winding losses.
+
+The hypothetical measurement quantities are
+
+V_{\\rm sc},\\quad I_{\\rm sc},\\quad P_{\\rm sc}
+
+The equivalent impedance magnitude is
+
+\\boxed{Z_{\\rm eq}=\\frac{V_{\\rm sc}}{I_{\\rm sc}}}
+
+The equivalent resistance is
+
+\\boxed{R_{\\rm eq}=\\frac{P_{\\rm sc}}{I_{\\rm sc}^2}}
+
+Consequently,
+
+\\boxed{X_{\\rm eq}=\\sqrt{Z_{\\rm eq}^2-R_{\\rm eq}^2}}
+
+If the measurement corresponds to rated current,
+
+\\boxed{P_{\\rm cu,FL}\\approx P_{\\rm sc}}
+
+### What does each test reveal?
+
+Open-circuit model
+
+Core loss and excitation parameters.
+
+Short-circuit model
+
+Winding losses and series impedance parameters.
+
+### Interactive transformer data analyser
+
+Open-circuit dataShort-circuit data
+
+Mathematical analysis of supplied measurement data only.Recorded voltage (V)
+
+Recorded current (A)
+
+Recorded active power (W)
+
+Core loss
+
+### 30.00 W
+
+No-load PF
+
+### 0.5000
+
+Core-loss current
+
+### 0.2500 A
+
+Magnetising current
+
+### 0.4330 A
+
+Rc
+
+### 480.00 Ω
+
+Xm
+
+### 277.13 Ω
+
+### Worked example 6 — Parameter identification
+
+Suppose hypothetical open-circuit measurement data are
+
+V_0=200\\text{ V},\\quad I_0=0.5\\text{ A}P_0=60\\text{ W}
+
+Then
+
+I_c=\\frac{60}{200}=0.3\\text{ A}I_m=\\sqrt{0.5^2-0.3^2}=0.4\\text{ A}
+
+Therefore,
+
+\\boxed{R_c=666.67\\ \\Omega}\\boxed{X_m=500\\ \\Omega}
+
+Now consider separate short-circuit measurement data referred to the same side:
+
+V_{\\rm sc}=10\\text{ V}I_{\\rm sc}=5\\text{ A},\\qquad P_{\\rm sc}=30\\text{ W}
+
+Then
+
+Z_{\\rm eq}=\\frac{10}{5}=2\\ \\OmegaR_{\\rm eq}=\\frac{30}{25}=1.2\\ \\OmegaX_{\\rm eq}=\\sqrt{2^2-1.2^2}\\boxed{X_{\\rm eq}=1.6\\ \\Omega}
+
+Thus,
+
+\\boxed{Z_{\\rm eq}=1.2+j1.6\\ \\Omega}
+
+We have identified all four parameters of the approximate equivalent circuit.
+
+### 7.15 Why are transformers rated in kVA?
+
+Transformer ratings are normally expressed in apparent power rather than active power.
+
+\\boxed{S=VI}
+
+For a single-phase transformer,
+
+S_r=V_rI_r
+
+For a balanced three-phase transformer,
+
+S_r=\\sqrt3V_LI_L
+
+Why not use kW?
+
+Because the principal losses depend primarily on voltage, frequency and current.
+
+P_c\\approx f(V,f)P_{\\rm cu}\\propto I^2
+
+But useful active power depends additionally on the load power factor:
+
+P=VI\\cos\\phi
+
+Consider a hypothetical 10 kVA transformer.
+
+Active output at the same apparent-power rating
+
+PF 1.0
+
+10 kW
+
+PF 0.8
+
+8 kW
+
+PF 0.6
+
+6 kW
+
+PF 0.4
+
+4 kW
+
+All four cases have the same apparent power. At the same voltage, they also have the same current magnitude.
+
+However, they deliver different active powers.
+
+The transformer's thermal and electrical limits are more directly associated with voltage and current than with the external load's power factor.
+
+### 7.16 Frequency, flux and saturation
+
+Rearranging the EMF equation,
+
+\\boxed{B_m=\\frac{V_1}{4.44fN_1A}}
+
+For fixed turns and core area,
+
+\\boxed{B_m\\propto\\frac Vf}
+
+This relationship is important because the magnetic core has a nonlinear characteristic.
+
+At sufficiently high magnetic flux density, the core enters saturation.
+
+Qualitative magnetisation curve. Beyond the knee, a large increase in field strength produces only a small increase in flux density.
+
+As saturation develops, effective permeability decreases and the magnetising current can increase substantially.
+
+The simple linear excitation model becomes less accurate, and the magnetising-current waveform may become distorted.
+
+### Theoretical frequency–flux explorer
+
+Normalised mathematical model relative to a reference operating point at 50 Hz.
+
+Frequency
+
+50 Hz
+
+Normalised voltage
+
+1.00 pu
+
+### 1.000 pu flux density
+
+Flux density is at or below the reference value.
+
+### 7.17 Special transformer types
+
+These topics are useful extensions of the basic transformer model. Hughes covers them in §§34.20–34.22.
+
+![Ansys Maxwell: 3PH Transformer Inductance Calculations](https://images.openai.com/static-rsc-4/GK5exCnHtXufRXUh5XASL-6TL9KDzVIgLMyheMGTC7ut1zWzQU4mdz2NpAwaKUlIlf7qbOcvtZLbufMKabgFFw-9oR_RFZiXhzLSSy7WFpDASjtsRAKWXKTnLGnGXqobskhEjDFFYvvxpqEuKiHcYYf-Hx_qPkM-2jnbGePasv0ZnPyNxEjgy_Ac7CDzNOHg?purpose=fullsize)
+
+Three-phase transformer
+
+Transfers energy between three-phase systems. The windings may be represented by star or delta configurations, combining Chapters 6 and 7.
+
+![Autotransformer - Its Types, Operation, Advantages and Applications](https://images.openai.com/static-rsc-4/Zw1gAdI0YLI9JbQr9tJaoAdOm694a9qXRvhLJRDqvUa7s1mquY0blPu8NT2Mdy4YpopD_BDJm_DdcPRDO-DnL-fl9VuLGPzjDbmfPCy044XmBT1jhbJP8-YGMz7BHSfdcuQdIvienTbl2URZZg55idAmT9SXH-RTaVdDDZSLWgRb5fC9pFmKmlYHfaSwIvhh?purpose=fullsize)
+
+Autotransformer
+
+Uses a shared winding rather than two completely separate windings. It can offer material savings but does not provide galvanic isolation between its input and output.
+
+![CT Accuracy Classes: Metering vs. Protection | ETCC India](https://images.openai.com/static-rsc-4/u5EIb2YJQydHh897j9ugi-h7hPZMgH-Y8LyqH5TM8Yiegc5nlYHdrZOm5ntPvpZD4qFmyIUM-CZJmLqypxjGZWMqbcMk78CpbTDF3PhpHFyaAIU-23YTxnK7IihYN65wnjUt3fJBdMHqpCcxhb_JaVDOv9QKxmmfpPSqQDbLnUZ7vXA2Nmvx_gUxRnqXYVvG?purpose=fullsize)
+
+Current transformer
+
+Produces a scaled representation of an alternating current for measurement and protection systems. Its secondary circuit requires specialised safety provisions.
+
+### Three-phase transformer voltage ratios
+
+Let the per-phase turns ratio be
+
+a=\\frac{N_1}{N_2}
+
+From Chapter 6, we know that star and delta connections have different line-to-phase voltage relationships.
+
+Therefore, the line-voltage ratio depends on both the turns ratio and the winding configuration.
+
+| Primary–secondary configuration |     |
+| ------------------------------- | --- |
+| Star–star                       |     |
+| Delta–delta                     |     |
+| Star–delta                      |     |
+| Delta–star                      |     |
+
+For example, in the star–delta case,
+
+V_{L1}=\\sqrt3V_{\\rm ph1}V_{L2}=V_{\\rm ph2}
+
+Therefore,
+
+\\frac{V_{L1}}{V_{L2}}
+=\\sqrt3\\frac{V_{\\rm ph1}}{V_{\\rm ph2}}\\boxed{\\frac{V_{L1}}{V_{L2}}=\\sqrt3a}
+
+The star–delta and delta–star configurations can also introduce a phase displacement, whose sign depends on the winding polarity and vector group.
+
+### 7.18 Computational engineering perspective
+
+A transformer can be represented as a two-port network.
+
+Using the primary input current and secondary output current convention,
+
+\\begin{bmatrix}
+\\underline V_1\\\\
+\\underline I_1
+\\end{bmatrix}
+=
+\\begin{bmatrix}
+a&0\\\\
+0&1/a
+\\end{bmatrix}
+\\begin{bmatrix}
+\\underline V_2\\\\
+\\underline I_2
+\\end{bmatrix}
+
+Define the transformation matrix
+
+T(a)=
+\\begin{bmatrix}
+a&0\\\\
+0&1/a
+\\end{bmatrix}
+
+Its determinant is
+
+\\det T=a\\frac1a=1
+
+### Cascaded ideal transformers
+
+For two ideal transformers connected in cascade,
+
+T_{\\rm total}=T(a_1)T(a_2)
+
+Multiplying,
+
+T_{\\rm total}=
+\\begin{bmatrix}
+a_1a_2&0\\\\
+0&1/(a_1a_2)
+\\end{bmatrix}
+
+Therefore,
+
+\\boxed{a_{\\rm total}=a_1a_2}
+
+Also,
+
+\\boxed{T(a)^{-1}=T(1/a)}
+
+This matrix representation provides a compact way to model cascaded electrical systems.
+
+It connects transformer theory with linear algebra, network modelling and numerical simulation — particularly relevant to Engineering and Computational Mechanics.
+
+This section is mathematical enrichment rather than a confirmed ELL1000 examination requirement.
+
+### Chapter 7 — Searchable formula sheet
+
+42 of 42 formulas
+
+Faraday's lawe=-N\\frac{d\\Phi}{dt}
+
+Maximum induced EMFE_m=2\\pi fN\\Phi_m
+
+RMS EMF equationE=4.44fN\\Phi_m
+
+EMF using flux densityE=4.44fNB_mA
+
+Turns ratioa=N_1/N_2
+
+Ideal voltage ratioV_1/V_2=a
+
+Ideal current ratioI_1/I_2=1/a
+
+Ideal apparent powerV_1I_1=V_2I_2
+
+Impedance reflectionZ'=a^2Z
+
+Referred secondary voltageV_2'=aV_2
+
+Referred secondary currentI_2'=I_2/a
+
+No-load currentI_0=\\sqrt{I_c^2+I_m^2}
+
+No-load power factor\\cos\\phi_0=I_c/I_0
+
+Core loss resistanceR_c=V^2/P_c
+
+Magnetising reactanceX_m=V/I_m
+
+Magnetising inductanceL_m=N_1^2/\\mathcal R
+
+Leakage reactanceX_\\sigma=\\omega L_\\sigma
+
+Loaded primary current\\underline I_1=\\underline I_0+\\underline I_2/a
+
+Coupling coefficientk_c=M/\\sqrt{L_1L_2}
+
+Equivalent resistanceR_{eq}=R_1+a^2R_2
+
+Equivalent reactanceX_{eq}=X_1+a^2X_2
+
+Voltage regulation definitionVR=100\\frac{|V_{NL}|-|V_{FL}|}{|V_{FL}|}
+
+Lagging voltage regulationVR\\approx100\\frac{I(R\\cos\\phi+X\\sin\\phi)}{V}
+
+Leading voltage regulationVR\\approx100\\frac{I(R\\cos\\phi-X\\sin\\phi)}{V}
+
+Zero regulation condition\\tan\\phi=R/X
+
+Copper lossesP_{cu}=I_1^2R_1+I_2^2R_2
+
+Fractional-load copper lossP_{cu}(x)=x^2P_{cu,FL}
+
+Core lossP_c=P_h+P_e
+
+Hysteresis lossP_h=K_hfB_m^n
+
+Eddy current lossP_e=K_ef^2B_m^2
+
+Efficiency\\eta=\\frac{P_{out}}{P_{out}+P_c+P_{cu}}
+
+Fractional-load efficiency\\eta=\\frac{xS_r\\cos\\phi}{xS_r\\cos\\phi+P_c+x^2P_{cu,FL}}
+
+Maximum efficiency conditionP_{cu}=P_c
+
+Optimum load fractionx_{max}=\\sqrt{P_c/P_{cu,FL}}
+
+Open-circuit power factor\\cos\\phi_0=P_0/(V_0I_0)
+
+Open-circuit loss currentI_c=P_0/V_0
+
+Short-circuit impedanceZ_{eq}=V_{sc}/I_{sc}
+
+Short-circuit resistanceR_{eq}=P_{sc}/I_{sc}^2
+
+Short-circuit reactanceX_{eq}=\\sqrt{Z_{eq}^2-R_{eq}^2}
+
+Flux density equationB_m=V/(4.44fNA)
+
+Single-phase apparent powerS=VI
+
+Three-phase apparent powerS=\\sqrt3V_LI_L
+
+### Chapter 7 — Conceptual mastery test
+
+0 of 18 answers revealed
+
+Q1. Why does a transformer require changing magnetic flux?
+
+Reveal answer
+
+Q2. Why are transformer cores laminated?
+
+Reveal answer
+
+Q3. Does a transformer change frequency?
+
+Reveal answer
+
+Q4. Why does current decrease in an ideal step-up transformer?
+
+Reveal answer
+
+Q5. Why does impedance reflection involve the square of the turns ratio?
+
+Reveal answer
+
+Q6. Does an ideal transformer change load power factor?
+
+Reveal answer
+
+Q7. Why does a real transformer draw current at no load?
+
+Reveal answer
+
+Q8. Why does core flux remain nearly constant as load increases?
+
+Reveal answer
+
+Q9. Does leakage reactance directly consume active power?
+
+Reveal answer
+
+Q10. Can transformer voltage regulation be negative?
+
+Reveal answer
+
+Q11. Why are transformers rated in kVA?
+
+Reveal answer
+
+Q12. When does maximum efficiency occur?
+
+Reveal answer
+
+Q13. Does maximum efficiency necessarily occur at full load?
+
+Reveal answer
+
+Q14. What parameters are obtained from open-circuit data?
+
+Reveal answer
+
+Q15. What parameters are obtained from short-circuit data?
+
+Reveal answer
+
+Q16. Why does decreasing frequency at fixed voltage increase flux?
+
+Reveal answer
+
+Q17. Why must winding impedances be referred to the same side?
+
+Reveal answer
+
+Q18. What is the major isolation difference between an autotransformer and a conventional two-winding transformer?
+
+Reveal answer
+
+### Chapter 7 — IIT-level examination practice
+
+These are original examination-style problems designed around the Hughes chapter, with emphasis on derivations and analytical reasoning. They are not official IIT Delhi past-paper questions.
+
+16 problems
+
+91 marks
+
+Problem 1 · Derivation
+
+6 marks
+
+Derive the RMS EMF equation of a transformer assuming sinusoidal mutual flux.
+
+HintSolution
+
+Problem 2 · Numerical
+
+4 marks
+
+A transformer has 800 primary turns, 200 secondary turns, frequency 50 Hz and maximum flux 1.5 mWb. Determine both induced RMS voltages.
+
+HintSolution
+
+Problem 3 · Proof
+
+5 marks
+
+Prove that an ideal transformer preserves the complex impedance angle of its load.
+
+HintSolution
+
+Problem 4 · Numerical
+
+4 marks
+
+An ideal transformer with turns ratio 4 supplies a load impedance 3+j4 Ω. Find the impedance presented to its primary.
+
+HintSolution
+
+Problem 5 · Derivation
+
+6 marks
+
+Derive the approximate relationship between primary current, excitation current and secondary load current.
+
+HintSolution
+
+Problem 6 · Advanced proof
+
+8 marks
+
+Prove that the mutual inductance of a passive linear coupled-inductor system satisfies M²≤L₁L₂.
+
+HintSolution
+
+Problem 7 · Derivation
+
+8 marks
+
+Derive the approximate voltage regulation equation for a lagging power-factor load.
+
+HintSolution
+
+Problem 8 · Numerical
+
+5 marks
+
+A transformer has secondary-referred resistance 0.1 Ω and reactance 0.3 Ω. Determine the leading power factor for approximately zero regulation.
+
+HintSolution
+
+Problem 9 · Numerical
+
+5 marks
+
+A 20 kVA transformer has core loss 200 W and full-load copper loss 450 W. Determine its maximum-efficiency load fraction.
+
+HintSolution
+
+Problem 10 · Numerical
+
+5 marks
+
+For the transformer in the previous problem, determine maximum efficiency at 0.8 power factor.
+
+HintSolution
+
+Problem 11 · Proof
+
+8 marks
+
+Prove by differentiation that maximum transformer efficiency occurs when copper loss equals core loss.
+
+HintSolution
+
+Problem 12 · Parameter identification
+
+5 marks
+
+Hypothetical open-circuit data are V₀=100 V, I₀=1 A and P₀=60 W. Determine Rc and Xm.
+
+HintSolution
+
+Problem 13 · Parameter identification
+
+5 marks
+
+Hypothetical short-circuit data are Vsc=8 V, Isc=4 A and Psc=16 W. Determine the equivalent impedance.
+
+HintSolution
+
+Problem 14 · Conceptual proof
+
+6 marks
+
+Explain mathematically why a transformer can exhibit negative voltage regulation despite having positive winding resistance.
+
+HintSolution
+
+Problem 15 · Derivation
+
+5 marks
+
+Derive the line-voltage transformation ratio for a star–delta three-phase transformer.
+
+HintSolution
+
+Problem 16 · Advanced proof
+
+6 marks
+
+Two ideal transformers with turns ratios a₁ and a₂ are cascaded. Prove that the equivalent input impedance is (a₁a₂)²ZL.
+
+HintSolution
+
+### Chapter 7 — Common examination mistakes
+
+| Incorrect approach                              | Correct approach                             |
+| ----------------------------------------------- | -------------------------------------------- |
+| Using peak flux as RMS flux                     | EMF equation uses maximum flux               |
+| Current ratio equals voltage ratio              | Current ratio is the inverse                 |
+| Reflecting impedance using                      | Use                                          |
+| Adding winding impedances directly              | Refer them to a common side                  |
+| Assuming no-load current is zero                | Real transformers require excitation current |
+| Treating leakage reactance as active loss       | Ideal reactance causes reactive voltage drop |
+| Using the lagging formula for leading loads     | Reverse the reactance-term sign              |
+| Assuming copper loss varies linearly with load  | It varies approximately as current squared   |
+| Assuming maximum efficiency occurs at full load | Derive the optimum from equal losses         |
+| Confusing kW with kVA                           | Include power factor for active power        |
+
+### Chapter 7 — Final mastery checklist
+
+Self-assessed mastery
+
+### 0%
+
+Explain transformer action using Faraday's law
+
+Explain lamination and core material selection
+
+Derive the 4.44fNΦm equation
+
+Derive ideal voltage and current ratios
+
+Derive impedance reflection
+
+Draw the no-load phasor diagram
+
+Explain primary current compensation under load
+
+Distinguish mutual and leakage flux
+
+Draw and analyse the equivalent circuit
+
+Refer impedances between windings
+
+Derive voltage regulation for leading and lagging loads
+
+Explain negative voltage regulation
+
+Derive the maximum-efficiency condition
+
+Extract equivalent parameters from hypothetical test data
+
+Explain kVA ratings and V/f dependence
+
+Derive three-phase transformer voltage ratios
+
+### Recommended textbook reading
+
+The following reading sequence is based on your uploaded Hughes Electrical and Electronic Technology, 10th edition, Chapter 34.
+
+| Section     | Topic                              | Printed pages |
+| ----------- | ---------------------------------- | ------------- |
+| 34.1–34.3   | Construction and working principle | 681–682       |
+| 34.4        | EMF equation                       | 683–684       |
+| 34.5–34.6   | No-load and loaded phasors         | 685–688       |
+| 34.7–34.9   | Leakage flux and reactance         | 689–691       |
+| 34.10–34.13 | Equivalent circuits                | 692–695       |
+| 34.14       | Voltage regulation                 | 696–699       |
+| 34.15–34.16 | Efficiency and maximum efficiency  | 700–702       |
+| 34.17–34.19 | Transformer test theory            | 703–705       |
+| 34.20–34.22 | Special transformer types          | 706–707       |
+
+Highest priority: EMF equation, equivalent circuits, impedance reflection, phasor diagrams, voltage regulation, efficiency derivation and test-data interpretation.
+
+The explanations follow Hughes' chapter structure. The maximum-efficiency example is based on the retrieved textbook example; the other worked examples and practice questions are original. The coupled-inductor matrix proof and two-port representation are additional mathematical enrichment.
+
+### Overall ELL1000 progress
+
+Course content delivered
+
+### 63.6%
+
+7 / 11 chapters
+
+1. Electrical quantities and circuit elements
+
+2. DC network analysis
+
+3. Capacitors, inductors and transients
+
+4. Sinusoidal AC circuits
+
+5. Electromagnetism and magnetic circuits
+
+6. Three-phase circuits
+
+7. Transformers
+
+8. Electrical machines and motors
+
+9. Operational amplifiers
+
+10. Comparators and signal interfacing
+
+11. Measurement and practical integration
+
+### 18
+
+Teaching sections
+
+### 42
+
+Searchable formulas
+
+### 18
+
+Conceptual questions
+
+### 16
+
+Examination problems
+
+Progress represents teaching content delivered in chat, not verified mastery or GitHub implementation.
+
+### Up next: Chapter 8 — Electrical Machines and Motors
+
+![Üç Fazlı Asenkron Motorlar](https://images.openai.com/static-rsc-4/BKSPLjA2u3JiUnR-_K13TxeCO-4XHex3VD_zMfhOLWF8gQWDu1v7rMMkj9d-x0-MwPs7kClhHYFJ-iBav0pT1b5mUVgR3E5BI6XFhxdU19DjcarzTOiVH6tEIW0RWSsKW_DQ_3JtCIcwHvvgw7BbOX4Ob3BRRtHLwRGMYAjHUQpKFVfEHm8oX_2dBWzKuLYu?purpose=fullsize)
+
+![What is a Brushed DC Motor](https://images.openai.com/static-rsc-4/dvIwIwLGlvPmit9TBGN8bSvD540xQEkoeiN_XK64XTeZG3fxXgMuHohmw7TMX5LWmYpNPmo-Xwt6ZkIpcDTX_ht2cAn_5SmH_6gO2wtA4gNwguks3e_jIL1N4PlRiJG42Zt5EmIdyA-2sTTG8d2uDdc4zL5ddldmxPFbpMbDu0hK3EfaBZf-xS8WuDc6qJ1K?purpose=fullsize)
+
+![Synchronous AC motor, principle, construction | Instrumentation and Control Engineering](https://images.openai.com/static-rsc-4/urmv453-gjX_DJ9oPU7n8XfW6EZHPES1auVWmWRHvJ78wcMQigm2vGRPAQcpphmxiY5MADFuPxo2Ahkhxq-K_cZEi77Hrh-6hEYqu2d3l8q-TpDL_XvTQkb6E0Qx82Nv6bWazybEALC0siaZ-rkwmbUTWLyV_mOtTcBA_nfvNq0nkpSt25KFPfoZreqXZtWH?purpose=fullsize)
+
+Chapter 8 is where electrical engineering meets mechanics most directly. We will study electromechanical energy conversion, torque production, rotating magnetic fields, synchronous machines, induction motors, slip, torque–speed characteristics and DC motors.
+
+The central question will be: How does electrical energy become mechanical motion?
+
+
+
+
+Worked for 13s
+

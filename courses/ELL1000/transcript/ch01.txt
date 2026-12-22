@@ -1,0 +1,767 @@
+Worked for 13s
+
+### Chapter 1 — Electrical Quantities and Circuit Elements
+
+We'll study ELL1000 chapter by chapter, focusing on physical intuition, mathematical understanding, derivations and IIT-level problem-solving, rather than simply memorising formulas.
+
+I'll follow Hughes Electrical and Electronic Technology as the primary reference for the circuit theory chapters, with original explanations and additional examples wherever useful.
+
+### 1.1 What exactly is an electrical circuit?
+
+Before understanding current and voltage, understand what we are actually modelling.
+
+An electrical circuit is an interconnected collection of electrical elements through which electrical energy can be transferred, dissipated or stored.
+
+The battery supplies electrical energy, the resistor converts electrical energy into heat, and the conducting wires connect the elements.
+
+Instead of studying billions of individual electrons, circuit theory describes each element using two fundamental quantities:
+
+* Voltage: energy transferred per unit charge.
+
+* Current: charge transported per unit time.
+
+Almost everything in elementary circuit theory builds upon these two quantities.
+
+### 1.2 Electric charge and current
+
+### Electric charge
+
+Electric charge is a fundamental property of matter. Protons carry positive charge, while electrons carry negative charge.
+
+e=1.602176634\\times10^{-19}\\ \\mathrm C
+
+One coulomb corresponds to the magnitude of charge carried by approximately electrons.
+
+But having charge present inside a conductor does not necessarily mean that current exists.
+
+### How does current originate?
+
+Simplified microscopic representation. Random thermal motion still exists when an electric field is applied.
+
+Inside a metallic conductor, free electrons are already moving randomly. Without a driving electric field, their average directed motion is zero.
+
+When an electric field is established, the electrons acquire a small average velocity called drift velocity. This produces a net flow of charge.
+
+### Conventional current vs electron flow
+
+Conventional current is defined in the direction in which positive charge would move. Therefore, in metals, it is opposite to electron drift.
+
+### Mathematical definition of current
+
+Suppose an amount of charge crosses a cross-section of a conductor in time .
+
+The average current is
+
+I_{\\rm avg}=\\frac{\\Delta q}{\\Delta t}
+
+Taking the limit as the time interval approaches zero,
+
+\\boxed{i(t)=\\frac{dq}{dt}}
+
+The inverse relationship is
+
+\\boxed{\\Delta q=\\int_{t_1}^{t_2}i(t)\\,dt}
+
+For constant current, this simplifies to
+
+Q=It
+
+The SI unit is the ampere.
+
+1\\ \\mathrm A=1\\ \\mathrm{C/s}
+
+### Example 1 — Based on Hughes, Example 2.1
+
+A charge of 25 C is transported in 125 ms. Calculate the average current.
+
+Solution:
+
+t=125\\times10^{-3}\\ \\mathrm sI=\\frac Qt=\\frac{25}{0.125}\\boxed{I=200\\ \\mathrm A}
+
+### Example 2 — Time-dependent current
+
+An original example to extend the textbook concept:
+
+i(t)=2t\\ \\mathrm A
+
+Find the charge transported between and seconds.
+
+Charge is the area under the current-time curve.
+
+Q=\\int_0^4 2t\\,dtQ=\[t^2\]_0^4\\boxed{Q=16\\ \\mathrm C}
+
+The instantaneous current at 4 seconds is 8 A, whereas the average current is 4 A.
+
+These are different physical quantities.
+
+### Microscopic derivation of current
+
+Let be the number of free charge carriers per unit volume, the cross-sectional area, the magnitude of charge per carrier and the drift speed.
+
+In time , the carriers travel a distance
+
+dx=v_d\\,dt
+
+The volume containing the carriers that cross the section is
+
+d\\mathcal V=Av_d\\,dt
+
+Number of carriers:
+
+dN=nAv_d\\,dt
+
+Magnitude of transported charge:
+
+dq=neAv_d\\,dt
+
+Therefore,
+
+\\boxed{I=neAv_d}
+
+Current density is current per unit cross-sectional area for uniform normal flow:
+
+\\boxed{J=\\frac IA=nev_d}
+
+More generally,
+
+I=\\int_A\\mathbf J\\cdot d\\mathbf A
+
+This connects microscopic charge motion to macroscopic circuit theory.
+
+### 1.3 Electric potential and voltage
+
+Current tells us how much charge moves. Voltage tells us how much energy is associated with that movement.
+
+### Mechanical analogy
+
+Consider a mass at two different heights.
+
+Gravitational potential
+
+Energy per unit mass
+
+Electric potential
+
+Energy per unit charge
+
+In mechanics,
+
+\\Delta U=mg\\Delta h
+
+In electrostatics,
+
+\\Delta U=q\\Delta V
+
+Therefore,
+
+\\boxed{\\Delta V=\\frac{\\Delta U}{q}}
+
+One volt means one joule per coulomb.
+
+1\\ \\mathrm V=1\\ \\mathrm{J/C}
+
+### Voltage is always relative
+
+Suppose two nodes have potentials
+
+V_A=10\\ \\mathrm V,\\qquad V_B=4\\ \\mathrm VV_{AB}=V_A-V_B=6\\ \\mathrm VV_{BA}=V_B-V_A=-6\\ \\mathrm V
+
+If we change the reference so that B becomes zero, A becomes 6 V. The potential difference remains unchanged.
+
+### Electromotive force (EMF)
+
+EMF represents energy supplied per unit charge by a source.
+
+\\boxed{\\mathcal E=\\frac{W_{\\rm supplied}}q}
+
+For example, an ideal 5 V source supplies 5 J of energy per coulomb transported through its source mechanism.
+
+Despite its name, EMF is not a mechanical force. It is measured in volts, not newtons.
+
+Hughes distinguishes EMF, which provides the driving influence for current, from potential difference, which describes energy transfer between circuit points.
+
+| EMF                                | Potential difference          |
+| ---------------------------------- | ----------------------------- |
+| Associated with a source mechanism | Exists between two points     |
+| Energy supplied per unit charge    | Energy change per unit charge |
+| Symbol or                          | Symbol                        |
+| Unit: volt                         | Unit: volt                    |
+
+Important conceptual point: Voltage can exist without current. A potential difference across an open circuit is a simple example.
+
+### 1.4 Electrical power and energy
+
+Energy measures how much work is transferred or converted. Power measures how quickly that happens.
+
+P=\\frac{dW}{dt}
+
+Since voltage represents energy per unit charge,
+
+dW=v\\,dq
+
+Therefore,
+
+p=v\\frac{dq}{dt}
+
+Using ,
+
+\\boxed{p(t)=v(t)i(t)}
+
+This is one of the most fundamental equations in electrical engineering.
+
+### Passive sign convention
+
+The equation represents absorbed power when the reference current enters the positive-voltage terminal.
+
+Absorbing energy
+
+Positive current enters +
+
+Delivering energy
+
+Positive current leaves +
+
+Under passive references, positive calculated power means absorption and negative calculated power means delivery.
+
+Negative power does not mean that energy has disappeared.
+
+### Example 3 — Based on Hughes, Example 2.2
+
+A circuit transfers energy at 20 W with a current of 10 A. Determine the energy transferred per coulomb.
+
+V=\\frac PI=\\frac{20}{10}=2\\ \\mathrm V
+
+Hence,
+
+\\boxed{W=2\\ \\mathrm J\\ per\\ coulomb}
+
+### Electrical energy
+
+Since power is the rate of energy transfer,
+
+\\boxed{W=\\int_{t_1}^{t_2}v(t)i(t)\\,dt}
+
+For constant voltage and current,
+
+W=VIt=Pt
+
+### Units of electrical energy
+
+| Unit                | Equivalent |
+| ------------------- | ---------- |
+| Joule (J)           | 1 W·s      |
+| Watt-hour (Wh)      | 3,600 J    |
+| Kilowatt-hour (kWh) | J          |
+
+A kilowatt-hour is a unit of energy, not power.
+
+### Conservation of power
+
+For a complete lumped electrical circuit,
+
+\\boxed{\\sum_{k=1}^{N}p_k=0}
+
+where all powers are expressed using passive references.
+
+In this steady-state example,
+
+-100+80+20=0
+
+The efficiency is
+
+\\eta=\\frac{P_{\\rm useful}}{P_{\\rm input}}
+=\\frac{80}{100}=80\\%
+
+### 1.5 Resistance and Ohm's law
+
+### Physical origin of resistance
+
+When electrons drift through a material, interactions with the atomic lattice, impurities and other scattering mechanisms oppose their directed motion.
+
+Electrical energy is consequently transferred into thermal energy.
+
+Resistance characterises this opposition to current.
+
+For an ideal linear resistor,
+
+\\boxed{V=IR}
+
+Ohm's law applies when the relevant physical conditions, particularly temperature, remain unchanged.
+
+Not every electrical element obeys Ohm's law.
+
+### Voltage-current characteristics
+
+### Interactive Ohm's law explorer
+
+Resistance
+
+4.0 Ω
+
+Current at 10 V
+
+### 2.50 A
+
+Conductance
+
+### 0.250 S
+
+Increase resistance and observe how the I–V curve becomes flatter.
+
+Notice that the slope of an I versus V graph is
+
+\\frac{dI}{dV}=\\frac1R
+
+But the slope of a V versus I graph is
+
+\\frac{dV}{dI}=R
+
+This distinction is frequently tested in conceptual questions.
+
+The reciprocal of resistance is called conductance:
+
+\\boxed{G=\\frac1R}
+
+Its unit is the siemens (S).
+
+### Linear and nonlinear elements
+
+For a nonlinear element, two different resistance quantities can be defined.
+
+Static resistance:
+
+R_{\\rm static}=\\frac VI
+
+Differential resistance:
+
+r_d=\\frac{dV}{dI}
+
+They need not be equal.
+
+For example, if
+
+V=kI^3
+
+then
+
+R_{\\rm static}=kI^2
+
+but
+
+r_d=3kI^2
+
+For nonzero current, the differential resistance is three times the static resistance.
+
+### 1.6 Resistivity and geometrical dependence
+
+Resistance depends on both the material and the geometry of a conductor.
+
+For a uniform conductor,
+
+\\boxed{R=\\rho\\frac{\\ell}{A}}
+
+where is resistivity, measured in Ω·m.
+
+### Derivation from the microscopic form of Ohm's law
+
+The local relationship between electric field and current density is
+
+\\mathbf J=\\sigma\\mathbf E
+
+where is electrical conductivity.
+
+Since
+
+\\rho=\\frac1\\sigma
+
+we obtain
+
+E=\\rho J
+
+For a uniform conductor,
+
+E=\\frac V\\ell,\\qquad J=\\frac IA
+
+Substituting,
+
+\\frac V\\ell=\\rho\\frac IAV=I\\frac{\\rho\\ell}{A}
+
+Comparing with ,
+
+\\boxed{R=\\frac{\\rho\\ell}{A}}
+
+### Geometrical intuition
+
+Original conductor
+
+### R
+
+Double the length
+
+### 2R
+
+Double the diameter
+
+### R/4
+
+Resistivity remains constant. Each change is relative to the original conductor.
+
+### Example 4 — Important derivation problem
+
+A wire is stretched until its length doubles. Assume constant volume and resistivity. Determine its new resistance.
+
+Initially,
+
+R=\\frac{\\rho\\ell}{A}
+
+Since volume is constant,
+
+A\\ell=A'\\ell'
+
+Given ,
+
+A'=\\frac A2
+
+Therefore,
+
+R'=\\rho\\frac{2\\ell}{A/2}\\boxed{R'=4R}
+
+More generally, if the length becomes times its original value at constant volume,
+
+\\boxed{R'=k^2R}
+
+### 1.7 Temperature dependence of resistance
+
+For many metallic conductors, increasing temperature increases electrical resistance because lattice scattering generally becomes stronger.
+
+Over a suitable temperature range, we use the approximate linear model
+
+\\boxed{R_T=R_0(1+\\alpha_0T)}
+
+where is resistance at 0°C and is the temperature coefficient referred to 0°C.
+
+If resistance is known at two nonzero temperatures,
+
+R_1=R_0(1+\\alpha_0T_1)R_2=R_0(1+\\alpha_0T_2)
+
+Dividing,
+
+\\boxed{\\frac{R_2}{R_1}
+=\\frac{1+\\alpha_0T_2}{1+\\alpha_0T_1}}
+
+### Example 5 — Adapted from Hughes, Example 3.25
+
+A copper coil initially carries 1 A at 20°C with a constant applied voltage of 10 V. Its current subsequently decreases to 0.95 A.
+
+Determine its final temperature using
+
+\\alpha_0=4.28\\times10^{-3}\\ ^\\circ\\mathrm C^{-1}
+
+Step 1: Initial resistance
+
+R_1=\\frac{10}{1}=10\\ \\Omega
+
+Step 2: Final resistance
+
+R_2=\\frac{10}{0.95}=10.5263\\ \\Omega
+
+Step 3: Apply the temperature relationship
+
+\\frac{10.5263}{10}
+=\\frac{1+0.00428T_2}{1+0.00428(20)}
+
+Solving,
+
+\\boxed{T_2\\approx33.35^\\circ\\mathrm C}
+
+Important exam trap: The reference temperature of the temperature coefficient matters. You cannot automatically use a coefficient defined at 0°C as though it were defined at 20°C.
+
+### 1.8 Power dissipated by a resistor
+
+Starting with
+
+P=VI
+
+and applying Ohm's law,
+
+P=(IR)I
+
+Hence,
+
+\\boxed{P=I^2R}
+
+Alternatively,
+
+\\boxed{P=\\frac{V^2}{R}}
+
+Both expressions are equivalent, but their interpretation depends on which variable is held constant.
+
+### How resistance affects power
+
+Constant voltageConstant current
+
+P=\\frac{36}{R}\\quad(V=6\\ \\mathrm V)
+
+Increasing resistance decreases power at fixed voltage.
+
+This is a particularly important conceptual distinction. Increasing resistance does not universally increase or decrease heating; it depends on the circuit constraints.
+
+### Example 6 — Based on Hughes, Example 2.3
+
+For an 8 Ω resistor carrying 5 A, determine its power dissipation and energy converted into heat over 30 seconds.
+
+P=I^2R=5^2(8)\\boxed{P=200\\ \\mathrm W}W=Pt=200(30)\\boxed{W=6000\\ \\mathrm J}
+
+### 1.9 Ideal electrical sources
+
+There are two fundamental independent source models.
+
+Ideal voltage source
+
+Maintains specified voltage
+
+Ideal current source
+
+Maintains specified current
+
+An ideal voltage source fixes its terminal voltage. The connected circuit determines its current.
+
+An ideal current source fixes its current. The connected circuit determines its voltage.
+
+Real sources have physical limitations, so these are mathematical idealisations.
+
+### Practical voltage-source model
+
+A simple model of a real voltage source includes internal resistance .
+
+The terminal voltage during delivery of current is
+
+\\boxed{V=E-Ir}
+
+The difference represents the internal voltage drop.
+
+At open circuit, , so
+
+V=E
+
+We will explore source equivalents and loading much more deeply in Chapter 2.
+
+### Open circuit and short circuit
+
+Ideal open circuit
+
+R\\rightarrow\\infty
+
+Voltage need not be zero.
+
+Ideal short circuit
+
+R=0
+
+Current need not be zero.
+
+These are ideal circuit-analysis models, not instructions to physically short electrical sources.
+
+### 1.10 Resistor, capacitor and inductor
+
+These three passive elements form the foundation of electrical circuit theory.
+
+Resistor
+
+v=RiDissipates energy
+
+Capacitor
+
+i=C\\frac{dv}{dt}Electric-field energy
+
+Inductor
+
+v=L\\frac{di}{dt}Magnetic-field energy
+
+### A. Resistor
+
+An ideal positive resistor continuously dissipates energy whenever nonzero current passes through it.
+
+p_R=i^2R\\geq0
+
+It does not store recoverable energy in the ideal circuit model.
+
+### B. Capacitor
+
+![PPT - Electric Potential PowerPoint Presentation, free download - ID:2605662](https://images.openai.com/static-rsc-4/nWoqqNTmg0lypG2dGWPVgSpId8QSnO8xjrtb337yraHhbM8AEJsd8FjJMSEotrSwKrlgFx8cBwDiLbOkwZ5-GTbwy0XTDgejE6r-_1bugLbUAFDjfGQGDvT4gtMP3RFgWDqi7wsqYnY1ZzgUPG0RyTDfRzXkCE-UiE9MJ6pXIzcGzMDzOXh0161rJbGU3OnO?purpose=fullsize)
+
+A capacitor stores energy in an electric field.
+
+The charge-voltage relationship is
+
+q=Cv
+
+Differentiating with respect to time,
+
+i=\\frac{dq}{dt}
+
+For constant capacitance,
+
+\\boxed{i_C=C\\frac{dv_C}{dt}}
+
+Physical meaning: Capacitor current depends on how quickly its voltage changes.
+
+A capacitor can have a nonzero voltage while carrying zero current.
+
+### Derivation of stored energy
+
+p=vi
+
+Substitute the capacitor equation:
+
+p=Cv\\frac{dv}{dt}
+
+Since ,
+
+dW=Cv\\,dv
+
+Integrating from zero voltage to ,
+
+W_C=\\int_0^V Cv\\,dv\\boxed{W_C=\\frac12CV^2}
+
+### C. Inductor
+
+![Magnetic Field Lines  | Brilliant Math & Science Wiki](https://images.openai.com/static-rsc-4/Dv-JSbDlbfR4bnPFrBUGKLc_BKxyZcoR18OkugR0BAiyn0KSaKsf1RCa50mgwG2hxSxLfhxtfjqQQLqafqZB89RT4D_Y-UYOKIcDDnkICpLEsX1kxH13gEiT7zdcldTV655-uSutLbZKNGUe9EKA50oW6ObT9-ZzrXfIv4fR6dfTJ29aJB3TrDNgGMOmUzDD?purpose=fullsize)
+
+An inductor stores energy in a magnetic field.
+
+For an ideal linear inductor, flux linkage is
+
+\\lambda=Li
+
+Using the passive terminal-voltage convention,
+
+v=\\frac{d\\lambda}{dt}
+
+Therefore,
+
+\\boxed{v_L=L\\frac{di_L}{dt}}
+
+Physical meaning: Inductor voltage depends on how quickly its current changes.
+
+An ideal inductor can carry nonzero constant current while having zero terminal voltage.
+
+### Derivation of stored energy
+
+p=vip=Li\\frac{di}{dt}
+
+Therefore,
+
+dW=Li\\,di
+
+Integrating,
+
+W_L=\\int_0^I Li\\,di\\boxed{W_L=\\frac12LI^2}
+
+### Comparison under DC steady state
+
+| Property              | Resistor    | Capacitor    | Inductor      |
+| --------------------- | ----------- | ------------ | ------------- |
+| Constitutive equation |             |              |               |
+| SI unit               | Ω           | F            | H             |
+| Energy behaviour      | Dissipation | Storage      | Storage       |
+| Stored energy         | 0           |              |               |
+| DC steady-state model | Resistance  | Open circuit | Short circuit |
+
+The capacitor and inductor steady-state models are valid only under appropriate ideal DC conditions, not throughout a transient.
+
+We will study their complete time-dependent behaviour in Chapter 3.
+
+### Chapter 1 — Conceptual mastery test
+
+Try these questions before revealing the answers.
+
+10 conceptual questions · 0 answers revealed
+
+Q1. Can current exist when the voltage across an element is zero?
+
+Reveal answer
+
+Q2. Can voltage exist without current?
+
+Reveal answer
+
+Q3. Does negative absorbed power violate conservation of energy?
+
+Reveal answer
+
+Q4. If both voltage and current references are reversed, does absorbed power change?
+
+Reveal answer
+
+Q5. A wire's diameter doubles at fixed length and resistivity. What happens to its resistance?
+
+Reveal answer
+
+Q6. Does increasing resistance always increase heat dissipation?
+
+Reveal answer
+
+Q7. Is every passive element a linear element?
+
+Reveal answer
+
+Q8. Can a capacitor store energy while its instantaneous power is zero?
+
+Reveal answer
+
+Q9. Why cannot an ideal capacitor voltage change instantaneously under finite current?
+
+Reveal answer
+
+Q10. Why cannot an ideal inductor current change instantaneously under finite voltage?
+
+Reveal answer
+
+### Chapter 1 — Quick revision sheet
+
+| Quantity               | Fundamental relationship |
+| ---------------------- | ------------------------ |
+| Current                |                          |
+| Charge                 |                          |
+| Drift current          |                          |
+| Current density        |                          |
+| Potential difference   |                          |
+| Power                  |                          |
+| Energy                 |                          |
+| Ohm's law              |                          |
+| Resistance             |                          |
+| Conductance            |                          |
+| Joule dissipation      |                          |
+| Temperature dependence |                          |
+| Terminal voltage       |                          |
+| Capacitor current      |                          |
+| Inductor voltage       |                          |
+| Capacitor energy       |                          |
+| Inductor energy        |                          |
+| Efficiency             |                          |
+
+### Textbook reading
+
+For our Chapter 1, the corresponding portions of Hughes, 10th edition, are primarily:
+
+| Textbook sections | Topics                             |
+| ----------------- | ---------------------------------- |
+| 1.1–1.7           | Electrical engineering foundations |
+| 2.1–2.12          | Introduction to electrical systems |
+| 3.5–3.8           | Energy, resistance and temperature |
+| 5.3–5.4, 5.19     | Capacitor fundamentals and energy  |
+| 8.2–8.3, 8.10     | Inductor fundamentals and energy   |
+
+I have verified the numbered Hughes examples used above against the uploaded textbook. The remaining examples, interactive graphs, derivations and teaching illustrations are original supplementary explanations. Our chapter numbering follows the ELL1000 study plan, not the textbook's chapter numbering.
+
+Next chapter: DC Network Analysis — Kirchhoff's laws, series and parallel networks, nodal analysis, mesh analysis, superposition, Thévenin's theorem, Norton's theorem, star–delta transformation and maximum power transfer.
+
+That is where the more substantial mathematical problem-solving begins.
+
+
+
+
+
+Worked for 1m 7s
+

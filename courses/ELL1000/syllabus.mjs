@@ -33,7 +33,7 @@ export default [
       }
     ],
     "artifactPlan": "Ohmic current–voltage explorer; component symbols",
-    "status": "initial-authored-draft"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-dc",
@@ -68,7 +68,7 @@ export default [
       }
     ],
     "artifactPlan": "Nodal solver; divider loading",
-    "status": "authored-draft-review-pending"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-transients",
@@ -99,7 +99,7 @@ export default [
       }
     ],
     "artifactPlan": "RC/RL response and energy",
-    "status": "authored-draft-review-pending"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-ac",
@@ -134,7 +134,7 @@ export default [
       }
     ],
     "artifactPlan": "Phasors, power triangle, resonance",
-    "status": "authored-draft-review-pending"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-magnetics",
@@ -161,7 +161,7 @@ export default [
       }
     ],
     "artifactPlan": "Magnetic circuit model",
-    "status": "planned-not-authored"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-three-phase",
@@ -192,7 +192,7 @@ export default [
       }
     ],
     "artifactPlan": "Three-phase waveform and phasors",
-    "status": "planned-not-authored"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-transformers",
@@ -223,7 +223,7 @@ export default [
       }
     ],
     "artifactPlan": "Ideal transformer and regulation",
-    "status": "planned-not-authored"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-machines",
@@ -258,7 +258,7 @@ export default [
       }
     ],
     "artifactPlan": "Torque/speed and slip model",
-    "status": "planned-not-authored"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-opamps",
@@ -289,7 +289,7 @@ export default [
       }
     ],
     "artifactPlan": "Closed-loop gain and clipping",
-    "status": "planned-not-authored"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-comparators",
@@ -316,7 +316,7 @@ export default [
       }
     ],
     "artifactPlan": "Threshold and hysteresis simulator",
-    "status": "planned-not-authored"
+    "status": "transcript-integrated-reconstructed-review-pending"
   },
   {
     "id": "ell1000-instruments",
@@ -355,7 +355,7 @@ export default [
       }
     ],
     "artifactPlan": "Virtual scope, calibration and ADC models",
-    "status": "planned-not-authored"
+    "status": "transcript-integrated-reconstructed-review-pending"
   }
 ]
 

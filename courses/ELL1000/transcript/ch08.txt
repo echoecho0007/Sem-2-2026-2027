@@ -1,0 +1,2123 @@
+### ELL1000 — Chapter 8
+
+### Electrical Machines and Motors
+
+This chapter is particularly relevant to Engineering and Computational Mechanics because it brings together electromagnetism, rotational dynamics, energy conversion and mechanical torque.
+
+In Chapter 7, we studied transformers, which transfer electrical energy without mechanical motion. Now we will study machines that convert energy between electrical and mechanical forms.
+
+### Chapter roadmap
+
+* Fundamentals of electromechanical energy conversion
+
+* Magnetic force, torque and induced EMF
+
+* Construction of electrical machines
+
+* DC generators and motors
+
+* Back EMF and DC motor torque equation
+
+* DC motor characteristics
+
+* Three-phase rotating magnetic field
+
+* Synchronous machines
+
+* Induction motors and slip
+
+* Induction motor equivalent circuit
+
+* Power flow and torque–speed characteristics
+
+* Comparison, formula sheet and examination practice
+
+### 8.1 Fundamentals of electrical machines
+
+An electrical machine uses electromagnetic interactions to transfer or convert energy.
+
+![Electric Motor](https://images.openai.com/static-rsc-4/2oCRX2biwlHGsVs6cbNPC9hppOgTZl8y5W__wsFm1TTi79qCRonkuOYpsHs-m65XX8xz-l1E7b3CX48TJ6UYrDWkc90BA6uJAzr0yYAlZuQqUO0v07zTApMPp1Y7THceirvAyAAQQ4hom-gSKCWU0xY-YSEWdjjdtfMmwzmjqLYkKeplpjq-k6RqFx2rcIRq?purpose=fullsize)
+
+Motor
+
+![Tipuri de generatoare electrice: definiț... - Alternativo.ro](https://images.openai.com/static-rsc-4/XDcOKl2RaZU65_JCsQ_cGx0dBbjRdvyOAYOBZbZD5OFBsXVz4f9GVf1rzvdht0Tic2f-uRsdp5Jd501LXsetLp3utGHDRvuSUPbKFWuYjBMdRjm2XwqVUeJOdLT3H-f6I67012o6gRmR7ZgNlbPHECrRMlFx8XBhNIK0_YG5S1U1NbiBLlTtJIXZiOACXvp6?purpose=fullsize)
+
+Generator
+
+Interestingly, many electrical machines are fundamentally reversible. The same electromagnetic principles govern both motor and generator operation.
+
+| Machine     | Input      | Output     |
+| ----------- | ---------- | ---------- |
+| Transformer | Electrical | Electrical |
+| Motor       | Electrical | Mechanical |
+| Generator   | Mechanical | Electrical |
+
+The two fundamental physical laws behind rotating electrical machines are the magnetic force law and Faraday's law of electromagnetic induction.
+
+### 8.2 Magnetic force and torque production
+
+### Force on a current-carrying conductor
+
+Consider a conductor carrying current in a magnetic field .
+
+The electromagnetic force is
+
+\\boxed{\\vec F=I\\vec l\\times\\vec B}
+
+Its magnitude is
+
+\\boxed{F=BIl\\sin\\theta}
+
+where is the angle between the current direction and magnetic field.
+
+The force is perpendicular to both the magnetic field and the current.
+
+Three special cases are worth remembering.
+
+| Angle | Force    |
+| ----- | -------- |
+|       | Zero     |
+|       | Maximum, |
+|       | Zero     |
+
+The direction follows the vector cross product, or equivalently Fleming's left-hand rule for motor action.
+
+### From force to rotational torque
+
+A single force can produce linear motion. To produce rotation, we require torque about an axis.
+
+\\boxed{\\vec T=\\vec r\\times\\vec F}
+
+Consider a rectangular coil containing turns, carrying current , placed in a uniform magnetic field.
+
+Equal and opposite forces form a couple, producing rotation without a net translational force.
+
+The magnetic dipole moment of the coil is
+
+\\vec m=NIA\\hat n
+
+where is the unit normal to the coil.
+
+Therefore,
+
+\\vec T=\\vec m\\times\\vec B
+
+and
+
+\\boxed{T=NBIA\\sin\\theta}
+
+Here, is the angle between the coil normal and the magnetic field.
+
+### Interactive torque visualisation
+
+Coil angle
+
+60°
+
+Model current
+
+2.0 A
+
+Electromagnetic torque
+
+### 0.866 N·m
+
+Idealised coil: N = 100, B = 0.5 T, A = 0.01 m².
+
+Notice that the torque of a simple coil is not constant throughout its rotation.
+
+This creates an important engineering problem: how can we maintain continuous rotation? Different types of motors solve this problem in different ways.
+
+### 8.3 Generator action and motional EMF
+
+Motor action produces force from current.
+
+Generator action produces EMF from motion.
+
+Consider a conductor moving with velocity through a magnetic field.
+
+A charge inside the conductor experiences the magnetic force
+
+\\vec F=q(\\vec v\\times\\vec B)
+
+Charge separation establishes an electric field. The resulting motional EMF is
+
+\\boxed{e=\\int(\\vec v\\times\\vec B)\\cdot d\\vec l}
+
+For mutually perpendicular velocity, conductor and magnetic field,
+
+\\boxed{e=Blv}
+
+### Rotating-coil generator
+
+Consider a coil rotating with angular velocity .
+
+Its flux linkage is
+
+\\lambda=NBA\\cos\\omega t
+
+By Faraday's law,
+
+e=-\\frac{d\\lambda}{dt}
+
+Therefore,
+
+\\boxed{e=NBA\\omega\\sin\\omega t}
+
+The maximum induced EMF is
+
+\\boxed{E_m=NBA\\omega}
+
+### Interactive generator model
+
+Rotor angle
+
+45°
+
+Normalised flux
+
+### 0.707
+
+Normalised EMF
+
+### 0.707
+
+This is the fundamental principle behind AC generation.
+
+### 8.4 Electromechanical energy conversion
+
+Hughes Chapter 35 develops machine theory through magnetic field energy, alignment forces, energy balance and rotary motion.
+
+This is especially important from a mechanics perspective.
+
+For rotational motion,
+
+dW_{\\rm mech}=T\\,d\\theta
+
+Dividing by time,
+
+P_{\\rm mech}=T\\frac{d\\theta}{dt}
+
+Hence,
+
+\\boxed{P_{\\rm mech}=T\\omega}
+
+If speed is measured in revolutions per minute,
+
+\\omega=\\frac{2\\pi n}{60}
+
+Therefore,
+
+\\boxed{P_{\\rm mech}=\\frac{2\\pi nT}{60}}
+
+or, using power in kilowatts,
+
+\\boxed{T=\\frac{9550P_{\\rm kW}}{n_{\\rm rpm}}}
+
+### Worked example 1
+
+A motor produces mechanical power of 2 kW at 1500 rpm.
+
+\\omega=\\frac{2\\pi(1500)}{60}=50\\pi
+
+Therefore,
+
+T=\\frac{2000}{50\\pi}\\boxed{T=12.73\\text{ N·m}}
+
+Power and torque are not interchangeable. The same mechanical power can correspond to different torques at different rotational speeds.
+
+### Magnetic energy and reluctance torque
+
+Consider a linear magnetic system whose inductance depends on rotor position:
+
+\\lambda=L(\\theta)i
+
+Its magnetic co-energy is
+
+W_m'=\\int_0^i\\lambda(i',\\theta)\\,di'
+
+Therefore,
+
+W_m'=\\frac12L(\\theta)i^2
+
+The electromagnetic torque at constant current is
+
+T_e=\\left.\\frac{\\partial W_m'}{\\partial\\theta}\\right|_i
+
+Hence,
+
+\\boxed{T_e=\\frac12i^2\\frac{dL}{d\\theta}}
+
+Recall that
+
+L=\\frac{N^2}{\\mathcal R}
+
+Consequently, the rotor tends towards a position of higher inductance and lower magnetic reluctance.
+
+Misaligned rotor
+
+Higher reluctance and nonzero alignment torque.
+
+Aligned rotor
+
+Lower reluctance and equilibrium position.
+
+This is the principle of a reluctance motor.
+
+It demonstrates that torque can be generated through magnetic alignment even without a permanent magnet on the rotor.
+
+### 8.5 Construction of electrical machines
+
+![Electric Motor: Parts, Types and Applications](https://images.openai.com/static-rsc-4/oJ4GSKN5OAnZzyKSs-HYCdFzatwK3RyvjzhI-KSEQCEJDZ2MmlAKmvZvd0LpvsirSE3b1_HOA9gHhh0hXKo3iqoyVpkERVWiDo4ztscn-OtRbSDPmcwd_mZjMbvchjhGCsXX0P8b0WrZqSzE6wSckFQb0HeVvhGmsIb_VqMKyIhDHnUueXYzhjKMO6Vlcmxk?purpose=fullsize)
+
+| Component     | Function                                    |
+| ------------- | ------------------------------------------- |
+| Stator        | Stationary electromagnetic structure        |
+| Rotor         | Rotating electromagnetic structure          |
+| Air gap       | Separates stator and rotor                  |
+| Shaft         | Transfers mechanical torque                 |
+| Bearings      | Support rotation and reduce friction        |
+| Windings      | Produce magnetic fields or induced currents |
+| Magnetic core | Provides a low-reluctance flux path         |
+
+The principal difference between motor types is how their stator and rotor magnetic fields are produced and how those fields interact.
+
+### 8.6 DC machines
+
+Hughes covers DC machine construction in Chapter 41 and DC motor operation in Chapter 42.
+
+### Construction of a conventional brushed DC motor
+
+![Project - Speed Control of a Direct Current (DC) motor](https://images.openai.com/static-rsc-4/nbsiuU_ntvFkXAikgjzntrnyASQOoKtg54E2wOletc_RdTAAdeyK6hhvoTzbrLCiZFFEUDTno7oIYUk5tTng4A1LtUXl6GR5OyiQfFBXC1b1_szIWU6rL5AWt6W8iqeLymvLyjFB5nylwPcBR-h9TIEOgFdwijPxxDR85sQZOyUydCWeDXMbAydHSiZ1Ya2s?purpose=fullsize)
+
+The important additional components are the armature, field system, brushes and commutator.
+
+The field system establishes magnetic flux. The armature carries current and experiences electromagnetic torque.
+
+### Why is a commutator required?
+
+Consider a simple current-carrying coil rotating between magnetic poles.
+
+Without commutation, the torque reverses direction after half a revolution.
+
+The commutator reverses the coil current at the appropriate angular positions, allowing the average torque to remain in the same rotational direction.
+
+Without commutation
+
+Idealised torque with commutation
+
+Practical DC machines use multiple armature coils to reduce torque ripple.
+
+### 8.7 DC machine EMF equation
+
+Let
+
+* : number of magnetic poles.
+
+* : magnetic flux per pole.
+
+* : total armature conductors.
+
+* : number of parallel armature paths.
+
+* : rotational speed in rpm.
+
+During one revolution, each conductor cuts a total flux of
+
+p\\Phi
+
+The time required for one revolution is
+
+t=\\frac{60}{n}
+
+Therefore, the average EMF generated per conductor is
+
+e=\\frac{p\\Phi}{60/n}e=\\frac{p\\Phi n}{60}
+
+The number of series conductors per parallel path is
+
+\\frac Za
+
+Thus, the total generated EMF is
+
+E=\\frac{p\\Phi n}{60}\\frac Za
+
+Hence,
+
+\\boxed{E=\\frac{p\\Phi Zn}{60a}}
+
+This is the standard DC machine EMF equation.
+
+For a given machine, are constants.
+
+Therefore,
+
+\\boxed{E\\propto\\Phi n}
+
+Using angular velocity,
+
+n=\\frac{60\\omega}{2\\pi}
+
+we obtain
+
+\\boxed{E=K\\Phi\\omega}
+
+where
+
+K=\\frac{pZ}{2\\pi a}
+
+### 8.8 Back EMF in a DC motor
+
+This is arguably the most important concept in DC motor theory.
+
+When the armature rotates in a magnetic field, an EMF is induced in its conductors.
+
+According to Lenz's law, this induced EMF opposes the applied voltage during normal motor operation.
+
+It is called back EMF.
+
+Steady-state DC motor armature equivalent circuit, neglecting brush voltage drop.
+
+Applying KVL,
+
+V-E_b-I_aR_a=0
+
+Therefore,
+
+\\boxed{V=E_b+I_aR_a}
+
+and
+
+\\boxed{I_a=\\frac{V-E_b}{R_a}}
+
+But
+
+E_b=K\\Phi\\omega
+
+Consequently,
+
+\\boxed{I_a=\\frac{V-K\\Phi\\omega}{R_a}}
+
+### Why does a motor draw more current when mechanically loaded?
+
+Suppose the mechanical load increases.
+
+* Mechanical resisting torque increases.
+
+* The rotor initially slows down.
+
+* Back EMF decreases because .
+
+* Armature current increases.
+
+* Electromagnetic torque increases.
+
+* A new equilibrium may be established at a lower speed.
+
+This is a natural electromechanical feedback mechanism.
+
+### Interactive back-EMF model
+
+Virtual constant-flux DC motor: V = 12 V, Ra = 2 Ω.
+
+Rotor speed
+
+900 rpm
+
+Applied voltage distribution
+
+9.0 V
+
+3.0 V
+
+Back EMF
+
+Resistive drop
+
+Back EMF
+
+### 9.00 V
+
+Armature current
+
+### 1.500 A
+
+Converted power
+
+### 13.50 W
+
+Armature copper loss
+
+### 4.50 W
+
+At standstill, back EMF is zero. The theoretical armature current is then limited mainly by winding resistance, which explains why starting-current management is important in practical motors.
+
+### 8.9 DC motor torque equation
+
+We already know that
+
+V=E_b+I_aR_a
+
+Multiplying by armature current,
+
+VI_a=E_bI_a+I_a^2R_a
+
+This is an electrical power balance.
+
+\\underbrace{VI_a}_{\\text{Armature input}}
+=
+\\underbrace{E_bI_a}_{\\text{Converted power}}
++
+\\underbrace{I_a^2R_a}_{\\text{Copper loss}}
+
+Therefore,
+
+P_{\\rm conv}=E_bI_a
+
+But mechanically,
+
+P_{\\rm conv}=T_e\\omega
+
+Hence,
+
+T_e\\omega=E_bI_a
+
+Substituting
+
+E_b=K\\Phi\\omega
+
+gives
+
+T_e\\omega=K\\Phi\\omega I_a
+
+Therefore,
+
+\\boxed{T_e=K\\Phi I_a}
+
+Using the machine construction constant,
+
+\\boxed{T_e=\\frac{pZ}{2\\pi a}\\Phi I_a}
+
+The two fundamental DC machine equations are thus
+
+\\boxed{E_b=K\\Phi\\omega}\\boxed{T_e=K\\Phi I_a}
+
+The same machine constant appears in both equations because electromagnetic energy conversion must satisfy power conservation.
+
+### Worked example 2 — DC motor analysis
+
+Consider a theoretical DC motor with
+
+V=100\\text{ V},\\quad R_a=1\\ \\OmegaI_a=10\\text{ A},\\quad n=1200\\text{ rpm}
+
+The back EMF is
+
+E_b=100-10(1)\\boxed{E_b=90\\text{ V}}
+
+Converted mechanical power:
+
+P_{\\rm conv}=90(10)=900\\text{ W}
+
+Angular velocity:
+
+\\omega=\\frac{2\\pi(1200)}{60}=40\\pi
+
+Electromagnetic torque:
+
+T_e=\\frac{900}{40\\pi}\\boxed{T_e=7.162\\text{ N·m}}
+
+Armature copper loss:
+
+P_{\\rm cu}=10^2(1)=100\\text{ W}
+
+The power balance is
+
+1000=900+100
+
+The actual shaft output would be lower than 900 W if mechanical and other rotational losses were included.
+
+### 8.10 Types of DC motors
+
+DC motors are classified according to how the magnetic field is produced.
+
+Shunt motor
+
+Field winding in parallel with armature.
+
+Series motor
+
+Field winding carries armature current.
+
+Separately excited
+
+Field and armature have separate excitation.
+
+Permanent-magnet DC
+
+Permanent magnets establish field flux.
+
+A compound motor combines series and shunt field windings.
+
+### DC shunt motor characteristics
+
+For a shunt motor with approximately constant field flux,
+
+\\Phi\\approx\\text{constant}
+
+Since
+
+T=K\\Phi I_a
+
+we obtain
+
+\\boxed{T\\propto I_a}
+
+Also,
+
+\\omega=\\frac{V-I_aR_a}{K\\Phi}
+
+Substituting
+
+I_a=\\frac{T}{K\\Phi}
+
+gives
+
+\\boxed{
+\\omega=
+\\frac{V}{K\\Phi}
+-\\frac{R_a}{(K\\Phi)^2}T
+}
+
+This is a linear torque–speed relationship in the idealised constant-flux model.
+
+### DC series motor characteristics
+
+Before magnetic saturation, approximately,
+
+\\Phi\\propto I_a
+
+Therefore,
+
+T=K\\Phi I_a
+
+implies
+
+\\boxed{T\\propto I_a^2}
+
+After significant saturation, flux becomes less dependent on current, so the relationship approaches
+
+T\\propto I_a
+
+Series motors can produce substantial starting torque, but their speed is strongly dependent on mechanical load. Very light loading can lead to excessive speed.
+
+### Comparing torque characteristics
+
+Qualitative torque–current characteristics; actual curves depend on machine parameters and saturation.
+
+| Motor type         | Main characteristic            | Typical application          |
+| ------------------ | ------------------------------ | ---------------------------- |
+| Shunt              | Approximately constant speed   | Machine tools                |
+| Series             | High starting torque           | Traditional traction systems |
+| Compound           | Combination of both behaviours | Variable mechanical loads    |
+| PMDC               | Compact constant-flux design   | Small actuators and robotics |
+| Separately excited | Independent field control      | Controlled-speed drives      |
+
+### 8.11 Three-phase rotating magnetic field
+
+Fundamental AC machine derivation
+
+This is the most important concept for understanding both synchronous and induction motors.
+
+A stationary set of three-phase windings can produce a rotating magnetic field without physically rotating itself.
+
+How?
+
+Three sinusoidal currents are displaced by in time, while their respective winding axes are displaced by electrically in space.
+
+Hughes develops this concept in §§36.5–36.7.
+
+### Interactive rotating magnetic field
+
+Resultant rotating field
+
+Electrical angle
+
+30°
+
+ABC sequenceACB sequence
+
+Phase A
+
+0.866
+
+Phase B
+
+0.000
+
+Phase C
+
+-0.866
+
+Normalised resultant field magnitude = 1.5. Its direction rotates continuously while its magnitude remains constant in the ideal balanced model.
+
+### Mathematical proof
+
+Let the three winding axes be
+
+\\alpha_k=\\frac{2\\pi k}{3},
+\\qquad k=0,1,2
+
+The corresponding magnetic field contributions can be represented by
+
+\\vec B_k=
+B_m\\cos(\\omega t-\\alpha_k)
+\\begin{bmatrix}
+\\cos\\alpha_k\\\\
+\\sin\\alpha_k
+\\end{bmatrix}
+
+The resultant field is
+
+\\vec B=\\sum_{k=0}^{2}\\vec B_k
+
+Using complex notation,
+
+B=B_m\\sum_{k=0}^{2}
+\\cos(\\omega t-\\alpha_k)e^{j\\alpha_k}
+
+From Euler's identity,
+
+\\cos x=\\frac{e^{jx}+e^{-jx}}2
+
+Therefore,
+
+B=\\frac{B_m}{2}
+\\sum_{k=0}^{2}
+\\left(e^{j\\omega t}
++e^{-j\\omega t}e^{j2\\alpha_k}\\right)
+
+But
+
+\\sum_{k=0}^{2}e^{j2\\alpha_k}
+=1+e^{j4\\pi/3}+e^{j8\\pi/3}
+
+Using the roots of unity,
+
+1+e^{j2\\pi/3}+e^{j4\\pi/3}=0
+
+Hence,
+
+B=\\frac{3B_m}{2}e^{j\\omega t}
+
+Returning to vector notation,
+
+\\boxed{
+\\vec B(t)=
+\\frac32B_m
+\\begin{bmatrix}
+\\cos\\omega t\\\\
+\\sin\\omega t
+\\end{bmatrix}
+}
+
+The magnitude is
+
+|\\vec B(t)|=
+\\frac32B_m
+\\sqrt{\\cos^2\\omega t+\\sin^2\\omega t}
+
+Thus,
+
+\\boxed{|\\vec B|=\\frac32B_m}
+
+The magnitude is constant, while the direction rotates.
+
+This is an elegant application of vector addition, complex numbers and the roots of unity.
+
+### 8.12 Synchronous speed
+
+The speed of the rotating magnetic field depends on the supply frequency and the number of magnetic poles.
+
+Let
+
+p=\\text{number of poles}
+
+The number of pole pairs is
+
+q=\\frac p2
+
+One mechanical revolution corresponds to electrical cycles.
+
+Therefore,
+
+f=q\\frac{n_s}{60}
+
+Substituting ,
+
+f=\\frac{pn_s}{120}
+
+Hence,
+
+\\boxed{n_s=\\frac{120f}{p}}
+
+where is in rpm.
+
+The mechanical angular velocity of the rotating field is
+
+\\boxed{\\omega_s=\\frac{4\\pi f}{p}}
+
+### Synchronous speeds at 50 Hz
+
+### Interactive synchronous speed calculator
+
+Electrical frequency
+
+50 Hz
+
+Number of poles
+
+246812
+
+Synchronous speed
+
+### 1500.0 rpm
+
+Mechanical angular velocity: 157.08 rad/s
+
+Important: Electrical frequency and mechanical rotational frequency are not necessarily equal. The number of pole pairs connects them.
+
+### 8.13 Synchronous machines
+
+A synchronous motor has a rotor magnetic field that rotates at exactly the speed of the stator's rotating magnetic field during steady synchronous operation.
+
+\\boxed{n_r=n_s}
+
+![SYNCHRONOUS MOTOR](https://images.openai.com/static-rsc-4/4yhpDqEB3EgrzdEtFERpvJTJ-f8RN8UUWXHOiFdT6u3-aOCNJ6Gwht3MPgqIZI4gsyCIZd-6q19I9y8AAT1NVv7oB7pPmST9ce94cNa-bfnSMJuQBYfIHv-QIfFr9gzuESBjXJ0sUwh7l5DbB6otaehNC3wJgt1Zkxc3VSrw043-oTP1dXo_MF99LZeW91Eo?purpose=fullsize)
+
+The rotor field may be established by DC excitation or permanent magnets.
+
+### Magnetic locking
+
+Imagine two magnetic fields:
+
+* The stator field rotates at synchronous speed.
+
+* The rotor field tends to align with the stator field.
+
+When synchronism is established, the two fields rotate together with a relatively constant angular displacement.
+
+The angular separation δ is associated with electromagnetic torque production.
+
+As the mechanical load increases, the rotor's torque angle generally increases while its steady-state speed remains synchronous, provided the machine stays within its stability limits.
+
+### Synchronous machine power-angle equation
+
+For a simplified cylindrical-rotor synchronous motor, neglecting stator resistance,
+
+\\underline V=\\underline E+jX_s\\underline I
+
+Take the terminal phase voltage as reference:
+
+\\underline V=V\\angle0
+
+For motor operation, let the internal EMF lag by angle :
+
+\\underline E=E\\angle(-\\delta)
+
+Then
+
+\\underline I=\\frac{V-Ee^{-j\\delta}}{jX_s}
+
+Expanding,
+
+\\underline I=
+\\frac{E\\sin\\delta}{X_s}
+-j\\frac{V-E\\cos\\delta}{X_s}
+
+The three-phase active power is
+
+P=3\\operatorname{Re}(\\underline V\\underline I^\*)
+
+Therefore,
+
+\\boxed{P=\\frac{3VE}{X_s}\\sin\\delta}
+
+The corresponding electromagnetic torque is
+
+\\boxed{
+T_e=\\frac{3VE}{\\omega_sX_s}\\sin\\delta
+}
+
+Here, and are RMS phase voltages.
+
+### Power-angle characteristic
+
+Simplified steady-state power-angle curve for a cylindrical-rotor machine connected to a stiff supply.
+
+For this simplified model,
+
+P_{\\max}=\\frac{3VE}{X_s}
+
+at
+
+\\delta=90^\\circ
+
+The conventional synchronous motor does not inherently develop a sustained starting torque from standstill using its synchronous torque mechanism alone. Practical machines use additional starting or control arrangements.
+
+### 8.14 Induction motors
+
+The induction motor is one of the most widely used electrical machines.
+
+Unlike a conventional wound-field synchronous motor, it does not require a separately excited rotor magnetic field. Rotor currents arise through electromagnetic induction.
+
+Hughes Chapter 38 develops induction motor action, slip, equivalent circuits, torque and speed characteristics.
+
+### Construction
+
+![Wajib Tahu! Ini Dia Bagian Bagian Motor Listrik 3 Fasa dan Fungsinya - Rodaku](https://images.openai.com/static-rsc-4/Rqh15GqM57J4L1bg3-jzj_LJKWOmKUYfxYNSiq0yUAyK8fTmYigxNQm8K_R0yAQ8SYjdU7_77-6IFQlqvVePgCSWgLhFJTnrvILKiHILtKQ94f9kEDKzy0k9VYwq0804cIe8-H1-UoYXcaYsYLY_O-Jd-aK-r0HvrPx5C-_OgoJFwzchYatBTq3ID4x0xXEW?purpose=fullsize)
+
+Two important rotor types are:
+
+![Squirrel Cage Induction Motor: Construction and Working Principle](https://images.openai.com/static-rsc-4/VtZbVU_5o7HTBVJqIEINldoj_EnhM0OkLNggFYi-HQkrKL8BIkfA0jjopFmax8AEIU12ZIxLZcKV2G8QvZQbti6tGhpxdeunybZUwH6slwsoAn7ZrVpdYsqaYl_p2T2Zp-DmQE5j1Avj57r0awfworo4vInKtxTyztT55N3bf8Ui10SZ16eHeuxTwZfGmTVY?purpose=fullsize)
+
+Squirrel-cage rotor
+
+Conductive bars connected by end rings form closed rotor-current paths.
+
+![Difference Between Stator & Rotor - electrical and electronics technology degree](https://images.openai.com/static-rsc-4/-wfD7S9MCa14FnCqkUpwsC4vr-McuXUtZn889udUqCNt72RTQ10GhgDFtosNTVSa5J-VEDSuo1soo5Ps9bAnJOyJJdAL3xTeucWUlOQ-rkpOvsCLhS0zti_CQPf_k9VFwiEktvmxllvLwdYdUcHQXuvKRxQbuPdmbg9PAgwkqH7DYv9kyH1nObJE_6hPPIP3?purpose=fullsize)
+
+Wound rotor
+
+Contains distributed rotor windings, commonly associated with slip rings.
+
+### Principle of operation
+
+The stator produces a rotating magnetic field.
+
+If the rotor moves more slowly than this field, there is relative motion between the rotor conductors and magnetic flux.
+
+This induces rotor EMF and current.
+
+The interaction between rotor current and magnetic field produces torque that tends to reduce the relative motion.
+
+This follows directly from Faraday's and Lenz's laws.
+
+### Why can an induction motor not sustain motoring torque at synchronous speed?
+
+Suppose
+
+n_r=n_s
+
+Then the relative speed becomes zero.
+
+Consequently,
+
+E_{\\rm rotor}=0
+
+In the ordinary steady-state induction motor model,
+
+I_{\\rm rotor}=0
+
+Therefore,
+
+T_e=0
+
+A loaded induction motor requires nonzero electromagnetic torque.
+
+Hence, during normal motoring operation,
+
+\\boxed{n_r<n_s}
+
+The difference is essential to induction motor operation.
+
+### 8.15 Slip
+
+Essential examination concept
+
+Slip is the fractional difference between synchronous speed and rotor speed.
+
+\\boxed{s=\\frac{n_s-n_r}{n_s}}
+
+Therefore,
+
+\\boxed{n_r=(1-s)n_s}
+
+Percentage slip is
+
+\\boxed{\\%s=100s}
+
+### Interactive slip visualisation
+
+Stator field
+
+Rotor position
+
+Slip
+
+4%
+
+Elapsed field rotation
+
+90°
+
+Synchronous speed
+
+### 1500 rpm
+
+Rotor speed
+
+### 1440 rpm
+
+Relative speed
+
+### 60 rpm
+
+Rotor frequency
+
+### 2.00 Hz
+
+Illustrative four-pole, 50 Hz induction machine. The rotation is a conceptual kinematic model.
+
+### Physical interpretation of slip
+
+| Slip | Operating condition                                 |
+| ---- | --------------------------------------------------- |
+|      | Rotor stationary                                    |
+|      | Normal forward motoring                             |
+|      | Synchronous speed                                   |
+|      | Rotor above synchronous speed; generating region    |
+|      | Rotor moving opposite to the field; plugging region |
+
+### Worked example 3
+
+Consider a four-pole, 50 Hz induction motor operating at 1440 rpm.
+
+n_s=\\frac{120(50)}4=1500\\text{ rpm}
+
+Therefore,
+
+s=\\frac{1500-1440}{1500}\\boxed{s=0.04=4\\%}
+
+### 8.16 Rotor frequency and rotor EMF
+
+The rotor experiences magnetic flux variation at the relative rotational speed.
+
+The relative speed is
+
+n_s-n_r=sn_s
+
+Therefore, the rotor electrical frequency is
+
+f_r=\\frac{p(n_s-n_r)}{120}
+
+Substituting,
+
+f_r=s\\frac{pn_s}{120}
+
+But
+
+f=\\frac{pn_s}{120}
+
+Hence,
+
+\\boxed{f_r=sf}
+
+This expression uses signed slip; the physical frequency magnitude is .
+
+For ordinary motoring, is positive.
+
+At standstill,
+
+s=1\\implies f_r=f
+
+At synchronous speed,
+
+s=0\\implies f_r=0
+
+### Rotor EMF
+
+Let denote the rotor EMF at standstill.
+
+Since induced EMF is proportional to frequency for approximately constant flux,
+
+\\boxed{E_2(s)=sE_{20}}
+
+The rotor leakage reactance is
+
+X_2(s)=2\\pi f_rL_2
+
+Therefore,
+
+\\boxed{X_2(s)=sX_{20}}
+
+where is the standstill rotor leakage reactance.
+
+The rotor resistance is approximately independent of slip in the elementary model.
+
+### Worked example 4
+
+For the previous motor with 4% slip and 50 Hz supply,
+
+f_r=0.04(50)\\boxed{f_r=2\\text{ Hz}}
+
+Notice that the rotor current frequency is only 2 Hz even though the stator supply frequency is 50 Hz.
+
+### 8.17 Induction motor equivalent circuit
+
+An induction motor can be understood as a transformer with a rotating secondary.
+
+Recall Chapter 7:
+
+* The stator corresponds to the transformer primary.
+
+* The rotor corresponds to the transformer secondary.
+
+* The air-gap magnetic field provides electromagnetic coupling.
+
+However, the induction motor has an additional mechanism: mechanical energy conversion.
+
+### Rotor circuit derivation
+
+At slip ,
+
+\\underline I_2=
+\\frac{s\\underline E_{20}}
+{R_2+jsX_{20}}
+
+Dividing numerator and denominator by ,
+
+\\boxed{
+\\underline I_2=
+\\frac{\\underline E_{20}}
+{R_2/s+jX_{20}}
+}
+
+This is a crucial mathematical transformation.
+
+Instead of working with slip-dependent EMF and reactance, we can represent the rotor using a constant-frequency equivalent circuit with slip-dependent effective resistance:
+
+\\boxed{R_{\\rm effective}=\\frac{R_2}{s}}
+
+### Per-phase equivalent circuit
+
+Compare this with the transformer equivalent circuit.
+
+The main new term is
+
+\\frac{R_2'}s
+
+### Physical interpretation of effective rotor resistance
+
+We can decompose it as
+
+\\frac{R_2'}s
+=R_2'+R_2'\\left(\\frac1s-1\\right)
+
+Therefore,
+
+\\boxed{
+\\frac{R_2'}s=
+R_2'+R_2'\\frac{1-s}{s}
+}
+
+The first resistance represents actual rotor copper losses.
+
+The second is a fictitious equivalent resistance representing mechanical energy conversion.
+
+It is not a physical resistor inside the motor.
+
+### 8.18 Induction motor power flow
+
+This section is extremely important for numerical problems.
+
+### 1\. Input electrical power
+
+For a balanced three-phase motor,
+
+\\boxed{P_{\\rm in}=\\sqrt3V_LI_L\\cos\\phi}
+
+### 2\. Air-gap power
+
+Using the stator-referred rotor circuit,
+
+\\boxed{
+P_g=3I_2'^2\\frac{R_2'}s
+}
+
+This is the electromagnetic power transferred from stator to rotor.
+
+### 3\. Rotor copper loss
+
+P_{\\rm rcu}=3I_2'^2R_2'
+
+Comparing with air-gap power,
+
+\\boxed{P_{\\rm rcu}=sP_g}
+
+### 4\. Converted mechanical power
+
+P_{\\rm conv}=P_g-P_{\\rm rcu}
+
+Therefore,
+
+\\boxed{P_{\\rm conv}=(1-s)P_g}
+
+Combining the results,
+
+\\boxed{
+P_g:P_{\\rm rcu}:P_{\\rm conv}
+=
+1:s:(1-s)
+}
+
+This ratio is one of the most useful results in induction motor theory.
+
+### 5\. Electromagnetic torque
+
+Since
+
+P_{\\rm conv}=T_e\\omega_r
+
+and
+
+\\omega_r=(1-s)\\omega_s
+
+we obtain
+
+T_e=\\frac{(1-s)P_g}{(1-s)\\omega_s}
+
+Therefore,
+
+\\boxed{T_e=\\frac{P_g}{\\omega_s}}
+
+This expression also gives the limiting starting torque at standstill.
+
+The two equivalent torque expressions are
+
+\\boxed{
+T_e=\\frac{P_g}{\\omega_s}
+=\\frac{P_{\\rm conv}}{\\omega_r}
+}
+
+The second expression requires nonzero rotor speed.
+
+### Interactive power-flow model
+
+Air-gap power
+
+10.0 kW
+
+Slip
+
+5%
+
+Mechanical losses
+
+200 W
+
+Air-gap power distribution
+
+95% converted
+
+Rotor copper loss
+
+500 W
+
+Converted mechanical power
+
+9500 W
+
+Shaft output power
+
+### 9.300 kW
+
+Rotor speed
+
+### 1425 rpm
+
+Electromagnetic torque
+
+### 63.66 N·m
+
+Four-pole, 50 Hz mathematical power-balance model. Air-gap power is independently specified, not calculated from a fixed-voltage equivalent circuit.
+
+### Worked example 5 — Complete power-flow problem
+
+A theoretical four-pole, 50 Hz induction motor has
+
+P_g=12\\text{ kW},\\qquad s=0.05
+
+Mechanical losses are 300 W and stator losses are 500 W.
+
+Find rotor speed, rotor copper loss, converted power, shaft output, torque and efficiency.
+
+Step 1: Synchronous and rotor speed
+
+n_s=\\frac{120(50)}4=1500n_r=1500(0.95)\\boxed{n_r=1425\\text{ rpm}}
+
+Step 2: Rotor copper loss
+
+P_{\\rm rcu}=0.05(12000)\\boxed{P_{\\rm rcu}=600\\text{ W}}
+
+Step 3: Converted mechanical power
+
+P_{\\rm conv}=0.95(12000)\\boxed{P_{\\rm conv}=11400\\text{ W}}
+
+Step 4: Shaft output
+
+P_{\\rm out}=11400-300\\boxed{P_{\\rm out}=11100\\text{ W}}
+
+Step 5: Electromagnetic torque
+
+T_e=\\frac{12000}{2\\pi(1500)/60}\\boxed{T_e=76.39\\text{ N·m}}
+
+Step 6: Efficiency
+
+P_{\\rm in}=12000+500=12500\\text{ W}\\eta=\\frac{11100}{12500}\\boxed{\\eta=88.8\\%}
+
+### 8.19 Induction motor torque–slip equation
+
+We will first derive the simplified rotor-circuit expression, neglecting stator impedance and assuming approximately constant air-gap flux.
+
+From the rotor equivalent circuit,
+
+I_2=
+\\frac{E_{20}}
+{\\sqrt{(R_2/s)^2+X_{20}^2}}
+
+The air-gap power is
+
+P_g=3I_2^2\\frac{R_2}s
+
+Therefore,
+
+T_e=\\frac{3I_2^2R_2}{s\\omega_s}
+
+Substituting the current expression,
+
+T_e=
+\\frac{3E_{20}^2(R_2/s)}
+{\\omega_s\[(R_2/s)^2+X_{20}^2\]}
+
+Multiplying numerator and denominator by ,
+
+\\boxed{
+T_e=
+\\frac{3E_{20}^2sR_2}
+{\\omega_s(R_2^2+s^2X_{20}^2)}
+}
+
+For fixed supply conditions, write
+
+\\boxed{
+T(s)=C\\frac{sR_2}{R_2^2+s^2X_{20}^2}
+}
+
+where
+
+C=\\frac{3E_{20}^2}{\\omega_s}
+
+### Low-slip approximation
+
+When
+
+sX_{20}\\ll R_2
+
+the denominator becomes approximately .
+
+Therefore,
+
+T\\approx C\\frac{s}{R_2}
+
+Hence,
+
+\\boxed{T\\propto s}
+
+This explains the nearly linear torque–slip relationship near synchronous speed.
+
+### High-slip approximation
+
+When
+
+sX_{20}\\gg R_2
+
+the denominator becomes approximately .
+
+Therefore,
+
+T\\approx\\frac{CR_2}{sX_{20}^2}
+
+Hence,
+
+\\boxed{T\\propto\\frac1s}
+
+### Derivation of maximum torque condition
+
+Differentiate the torque equation:
+
+\\frac{dT}{ds}
+=
+CR_2
+\\frac{R_2^2-s^2X_{20}^2}
+{(R_2^2+s^2X_{20}^2)^2}
+
+At maximum torque,
+
+\\frac{dT}{ds}=0
+
+Therefore,
+
+R_2^2=s^2X_{20}^2
+
+For positive slip,
+
+\\boxed{s_{\\max}=\\frac{R_2}{X_{20}}}
+
+Substituting this into the torque equation,
+
+\\boxed{
+T_{\\max}=\\frac{3E_{20}^2}{2\\omega_sX_{20}}
+}
+
+Two important conclusions follow in this simplified model:
+
+* Maximum torque is independent of rotor resistance.
+
+* The slip at maximum torque is proportional to rotor resistance.
+
+If the calculated maximum-torque slip exceeds one, the unconstrained peak lies outside the ordinary forward-motoring interval.
+
+### Interactive torque–speed characteristic
+
+Rotor resistance
+
+0.20 Ω
+
+Standstill reactance
+
+1.00 Ω
+
+Operating slip
+
+5%
+
+Peak-torque slip
+
+### 20.0%
+
+Normalised operating torque
+
+### 0.471
+
+Rotor speed
+
+### 1425 rpm
+
+Starting torque / peak torque
+
+### 0.385
+
+Blue: torque–speed curve. Orange: theoretical maximum-torque point when inside the plotted range. Green: selected operating point.
+
+### Important torque–speed terminology
+
+| Term              | Meaning                                             |
+| ----------------- | --------------------------------------------------- |
+| Starting torque   | Torque at zero rotor speed                          |
+| Rated torque      | Torque at rated operating conditions                |
+| Breakdown torque  | Maximum available electromagnetic torque            |
+| Synchronous speed | Speed at which steady induction torque becomes zero |
+
+### 8.20 More accurate torque equation using Thévenin's theorem
+
+Remember Chapter 2?
+
+Thévenin's theorem can simplify the stator and excitation network of an induction motor.
+
+Represent that network by
+
+\\underline V_{\\rm th}
+
+and
+
+Z_{\\rm th}=R_{\\rm th}+jX_{\\rm th}
+
+The rotor branch is
+
+Z_2=\\frac{R_2'}s+jX_2'
+
+Therefore,
+
+I_2'=
+\\frac{V_{\\rm th}}
+{\\sqrt{(R_{\\rm th}+R_2'/s)^2+
+(X_{\\rm th}+X_2')^2}}
+
+Using
+
+T_e=\\frac{3I_2'^2R_2'}{s\\omega_s}
+
+gives
+
+\\boxed{
+T_e=
+\\frac{3V_{\\rm th}^2(R_2'/s)}
+{\\omega_s\[
+(R_{\\rm th}+R_2'/s)^2+
+(X_{\\rm th}+X_2')^2\]}
+}
+
+The corresponding maximum-torque condition is
+
+\\boxed{
+\\frac{R_2'}{s_{\\max}}=
+\\sqrt{R_{\\rm th}^2+(X_{\\rm th}+X_2')^2}
+}
+
+Hence,
+
+\\boxed{
+s_{\\max}=
+\\frac{R_2'}
+{\\sqrt{R_{\\rm th}^2+(X_{\\rm th}+X_2')^2}}
+}
+
+This is a more complete result than the simplified expression .
+
+The earlier result is recovered when stator-side impedance is neglected.
+
+This section is useful mathematical enrichment for harder analytical problems.
+
+### 8.21 Single-phase induction motors
+
+A single-phase stator winding produces a pulsating magnetic field rather than the constant-magnitude rotating field of a balanced three-phase system.
+
+The field distribution can be represented as
+
+B(\\theta,t)=B_m\\cos\\theta\\cos\\omega t
+
+Using the product-to-sum identity,
+
+\\cos A\\cos B=
+\\frac12\[\\cos(A-B)+\\cos(A+B)\]
+
+we obtain
+
+\\boxed{
+B(\\theta,t)=
+\\frac{B_m}{2}\\cos(\\theta-\\omega t)
++
+\\frac{B_m}{2}\\cos(\\theta+\\omega t)
+}
+
+Thus, a pulsating field is equivalent to two equal magnetic fields rotating in opposite directions.
+
+This is called the double revolving field theory.
+
+At standstill, both rotating fields produce equal and opposite torque.
+
+Therefore,
+
+\\boxed{T_{\\rm starting,net}=0}
+
+An ideal single-phase induction motor is not inherently self-starting.
+
+Practical designs overcome this using auxiliary electromagnetic arrangements, such as capacitor-run, split-phase and shaded-pole designs. These types are covered in Hughes §§38.11–38.14.
+
+### 8.22 Motor dynamics — Computational Mechanics perspective
+
+Until now, most equations have described steady-state behaviour.
+
+However, a motor is also a dynamic mechanical system.
+
+Newton's second law for rotation gives
+
+\\boxed{
+J\\frac{d\\omega}{dt}
+=T_e-T_L-b\\omega
+}
+
+where
+
+| Symbol | Meaning                          |
+| ------ | -------------------------------- |
+|        | Rotor and load moment of inertia |
+|        | Electromagnetic torque           |
+|        | External resisting torque        |
+|        | Viscous friction coefficient     |
+|        | Angular velocity                 |
+
+For a constant-flux DC motor, the electrical differential equation is
+
+\\boxed{
+L_a\\frac{di}{dt}+R_ai+K_e\\omega=V
+}
+
+The mechanical equation is
+
+\\boxed{
+J\\frac{d\\omega}{dt}+b\\omega=K_ti-T_L
+}
+
+These are coupled differential equations.
+
+The electrical subsystem determines torque, while the mechanical subsystem determines back EMF.
+
+### State-space representation
+
+Define
+
+\\mathbf x=
+\\begin{bmatrix}
+i\\\\
+\\omega
+\\end{bmatrix}
+
+Then
+
+\\boxed{
+\\dot{\\mathbf x}=
+\\begin{bmatrix}
+-R_a/L_a&-K_e/L_a\\\\
+K_t/J&-b/J
+\\end{bmatrix}
+\\mathbf x+
+\\begin{bmatrix}
+1/L_a\\\\
+0
+\\end{bmatrix}V+
+\\begin{bmatrix}
+0\\\\
+-1/J
+\\end{bmatrix}T_L
+}
+
+This model connects:
+
+* Electrical circuit theory.
+
+* Ordinary differential equations.
+
+* Rotational mechanics.
+
+* Linear algebra.
+
+* Control systems.
+
+* Robotics and autonomous systems.
+
+### Interactive motor dynamic response
+
+Simplified DC motor response, neglecting armature inductance.
+
+Model input voltage
+
+6 V
+
+Moment of inertia
+
+0.050 kg·m²
+
+Resisting load torque
+
+0.05 N·m
+
+Steady-state speed
+
+### 16.67 rad/s
+
+Mechanical time constant
+
+### 3.333 s
+
+Model constants: Ra = 2 Ω, Ke = Kt = 0.1 in consistent SI units, b = 0.01 N·m·s/rad.
+
+Increasing inertia increases the time required to reach steady speed but does not change the final equilibrium speed when all other parameters remain constant.
+
+This is an additional computational-engineering connection rather than a confirmed examination requirement.
+
+### 8.23 Motor comparison
+
+![Motors, Control Options Advance Robotic Opportunities | Mouser](https://images.openai.com/static-rsc-4/2dxQ_4UD5fLtHs34lA_11o6sJ9ljpLCVWRF5m457NukTNMvDvdmWITYN11TxRMjzcM7YEirsD7e3R83d_JjVrRTaVHIfuLXItyipE36_qRvp-x8PNseRS1Yq-GiLVK8TPCGMz_cJ74mBx-HQwrPRi5QV4A0a29pB4YJDGWU2c2fopmZ2A0YDP4mnGzvySnKz?purpose=fullsize)
+
+Brushed DC motor
+
+Mechanical commutation.
+
+![Üç Fazlı Asenkron Motorlar](https://images.openai.com/static-rsc-4/BKSPLjA2u3JiUnR-_K13TxeCO-4XHex3VD_zMfhOLWF8gQWDu1v7rMMkj9d-x0-MwPs7kClhHYFJ-iBav0pT1b5mUVgR3E5BI6XFhxdU19DjcarzTOiVH6tEIW0RWSsKW_DQ_3JtCIcwHvvgw7BbOX4Ob3BRRtHLwRGMYAjHUQpKFVfEHm8oX_2dBWzKuLYu?purpose=fullsize)
+
+Induction motor
+
+Rotor currents produced by induction.
+
+![Optimization of a Permanent Magnet Synchronous Motor for e-Mobility Using Metamodels | MDPI](https://images.openai.com/static-rsc-4/BH9xsQTTxhoE8gIPUF45peTBH4mjXTYTLfC7bZU4a--1JYIuylDcdQlYM0BR6gNvKZCI0g11Zjpxa7nhdpF5TT2fuCB-1-rbw8QEIcX_HsqggfrIntoUf0KRAbbhvw3_zKG_BKtFHhfG569nJH5l1-KmlklGEeYvlUAHqsHFzeBrDrhPzQHktA12TivMLr-w?purpose=fullsize)
+
+PMSM
+
+Permanent-magnet rotor operating synchronously.
+
+![Hybrid Stepper Motors | Lin Engineering](https://images.openai.com/static-rsc-4/qdFzkigrQn2fbgkO5Tnz1n2UwVgYpDtpIeKnQWq7iSc7kKfhk-_KYqNoQgKz1XHF-Ey0Lkj1lV9aA-mj3ruyoHnNOAYyjTxFCzWoA82nAvBzixq6Ktjr_d91xYHInmWRb0LvHGwdbxtg--u6qxOGWviaOMFdLx6IsZnLICygEzYeu2krYlPFRbN6-hKxirJ8?purpose=fullsize)
+
+Stepper motor
+
+Controlled discrete angular movement.
+
+| Feature                   | DC motor                     | Induction motor                       | Synchronous motor                         |
+| ------------------------- | ---------------------------- | ------------------------------------- | ----------------------------------------- |
+| Basic excitation          | DC                           | AC                                    | AC stator, excited or magnetic rotor      |
+| Steady speed              | Load dependent               | Below synchronous speed when motoring | Synchronous speed                         |
+| Rotor induction essential | No                           | Yes                                   | No                                        |
+| Back EMF                  | Yes                          | Yes                                   | Yes                                       |
+| Slip required             | Not applicable               | Yes                                   | No                                        |
+| Typical applications      | Actuators, controlled drives | Pumps, fans, industrial drives        | Precision drives, EVs, industrial systems |
+
+Stepper motors and electronically commutated brushless motors are also important for robotics and motion control.
+
+### Chapter 8 — Searchable formula sheet
+
+42 of 42 formulas
+
+Magnetic force\\vec F=I\\vec l\\times\\vec B
+
+Force magnitudeF=BIl\\sin\\theta
+
+Coil torqueT=NBIA\\sin\\theta
+
+Motional EMFe=Blv
+
+Rotating coil EMFe=NBA\\omega\\sin\\omega t
+
+Angular velocity\\omega=2\\pi n/60
+
+Mechanical powerP=T\\omega
+
+Torque using kW and rpmT=9550P_{kW}/n
+
+Magnetic co-energyW_m'=\\frac12L(\\theta)i^2
+
+Reluctance torqueT=\\frac12i^2\\frac{dL}{d\\theta}
+
+DC machine EMFE=\\frac{p\\Phi Zn}{60a}
+
+Back EMFE_b=K\\Phi\\omega
+
+DC armature voltageV=E_b+I_aR_a
+
+Armature currentI_a=(V-E_b)/R_a
+
+DC converted powerP_{conv}=E_bI_a
+
+DC electromagnetic torqueT_e=K\\Phi I_a
+
+DC motor speed\\omega=\\frac{V-I_aR_a}{K\\Phi}
+
+Constant-flux torque-speed\\omega=\\frac{V}{K\\Phi}-\\frac{R_aT}{(K\\Phi)^2}
+
+Unsaturated series motor torqueT\\propto I_a^2
+
+Rotating magnetic fieldB=\\frac32B_me^{j\\omega t}
+
+Synchronous speedn_s=120f/p
+
+Synchronous angular velocity\\omega_s=4\\pi f/p
+
+Synchronous power-angleP=\\frac{3VE}{X_s}\\sin\\delta
+
+Slips=\\frac{n_s-n_r}{n_s}
+
+Rotor speedn_r=(1-s)n_s
+
+Rotor frequencyf_r=sf
+
+Rotor EMFE_2=sE_{20}
+
+Rotor reactanceX_2=sX_{20}
+
+Rotor equivalent current\\underline I_2=\\frac{\\underline E_{20}}{R_2/s+jX_{20}}
+
+Effective rotor resistance\\frac{R_2}{s}=R_2+R_2\\frac{1-s}{s}
+
+Three-phase input powerP_{in}=\\sqrt3V_LI_L\\cos\\phi
+
+Air-gap powerP_g=3I_2'^2R_2'/s
+
+Rotor copper lossP_{rcu}=sP_g
+
+Converted mechanical powerP_{conv}=(1-s)P_g
+
+Induction motor torqueT_e=P_g/\\omega_s
+
+Simplified torque-slip equationT_e=\\frac{3E_{20}^2sR_2}{\\omega_s(R_2^2+s^2X_{20}^2)}
+
+Maximum-torque slips_{max}=R_2/X_{20}
+
+Maximum torqueT_{max}=\\frac{3E_{20}^2}{2\\omega_sX_{20}}
+
+Thevenin maximum-torque slips_{max}=\\frac{R_2'}{\\sqrt{R_{th}^2+(X_{th}+X_2')^2}}
+
+Motor efficiency\\eta=P_{out}/P_{in}
+
+Rotational dynamicsJ\\dot\\omega=T_e-T_L-b\\omega
+
+DC electrical dynamicsL_a\\dot i+R_ai+K_e\\omega=V
+
+### Chapter 8 — Conceptual mastery test
+
+0 of 20 answers revealed
+
+Q1. What is the fundamental difference between motor and generator action?
+
+Reveal answer
+
+Q2. Why does a current-carrying coil experience torque in a magnetic field?
+
+Reveal answer
+
+Q3. Why does a DC motor need commutation?
+
+Reveal answer
+
+Q4. Why is back EMF called back EMF?
+
+Reveal answer
+
+Q5. Why does a loaded DC motor draw more current?
+
+Reveal answer
+
+Q6. Why is torque proportional to armature current in a shunt motor?
+
+Reveal answer
+
+Q7. Why is unsaturated series motor torque proportional to current squared?
+
+Reveal answer
+
+Q8. Why does a balanced three-phase winding produce a constant-magnitude rotating field?
+
+Reveal answer
+
+Q9. What determines synchronous speed?
+
+Reveal answer
+
+Q10. Can a loaded induction motor run exactly at synchronous speed?
+
+Reveal answer
+
+Q11. What is the physical meaning of slip?
+
+Reveal answer
+
+Q12. Why is rotor frequency different from supply frequency?
+
+Reveal answer
+
+Q13. What does R₂/s represent?
+
+Reveal answer
+
+Q14. What fraction of air-gap power is lost as rotor copper loss?
+
+Reveal answer
+
+Q15. What fraction of air-gap power becomes converted mechanical power?
+
+Reveal answer
+
+Q16. Why is electromagnetic torque equal to air-gap power divided by synchronous angular speed?
+
+Reveal answer
+
+Q17. Does rotor resistance affect maximum torque?
+
+Reveal answer
+
+Q18. Why is a single-phase induction motor not inherently self-starting?
+
+Reveal answer
+
+Q19. Why does a synchronous motor maintain constant steady-state speed as load increases?
+
+Reveal answer
+
+Q20. What determines whether a motor accelerates?
+
+Reveal answer
+
+### Chapter 8 — IIT-level examination practice
+
+These are original problems based on the mathematical topics covered in Hughes. Attempt the derivations before revealing their solutions.
+
+16 problems
+
+100 marks
+
+Problem 1
+
+6 marks
+
+Derive the torque equation T=NBIA sinθ for a rectangular current-carrying coil.
+
+HintSolution
+
+Problem 2
+
+8 marks
+
+Derive the generated EMF equation of a DC machine.
+
+HintSolution
+
+Problem 3
+
+6 marks
+
+Derive the DC motor torque equation from electrical power balance.
+
+HintSolution
+
+Problem 4
+
+5 marks
+
+A DC motor has V=120 V, Ra=0.5 Ω, Ia=20 A and speed 1000 rpm. Find back EMF and electromagnetic torque.
+
+HintSolution
+
+Problem 5
+
+6 marks
+
+Derive the linear torque-speed characteristic of a constant-flux DC motor.
+
+HintSolution
+
+Problem 6
+
+10 marks
+
+Prove that a balanced three-phase winding produces a constant-magnitude rotating magnetic field.
+
+HintSolution
+
+Problem 7
+
+5 marks
+
+A six-pole, 50 Hz induction motor rotates at 960 rpm. Find synchronous speed, slip and rotor frequency.
+
+HintSolution
+
+Problem 8
+
+5 marks
+
+Prove that an induction motor cannot sustain ordinary steady-state motoring torque at synchronous speed.
+
+HintSolution
+
+Problem 9
+
+6 marks
+
+Derive the rotor equivalent resistance R₂/s.
+
+HintSolution
+
+Problem 10
+
+5 marks
+
+Prove that rotor copper loss equals s times air-gap power.
+
+HintSolution
+
+Problem 11
+
+4 marks
+
+An induction motor has air-gap power 25 kW and slip 3%. Find rotor copper loss and converted mechanical power.
+
+HintSolution
+
+Problem 12
+
+4 marks
+
+A four-pole, 50 Hz induction motor receives 15 kW of air-gap power. Find its electromagnetic torque.
+
+HintSolution
+
+Problem 13
+
+8 marks
+
+Derive the simplified induction motor torque-slip equation.
+
+HintSolution
+
+Problem 14
+
+8 marks
+
+Derive the maximum-torque condition for an induction motor.
+
+HintSolution
+
+Problem 15
+
+6 marks
+
+Prove that a single-phase pulsating magnetic field is equivalent to two counter-rotating fields.
+
+HintSolution
+
+Problem 16
+
+8 marks
+
+Derive the steady-state speed of a constant-flux DC motor with viscous friction and constant load torque.
+
+HintSolution
+
+### Common examination mistakes
+
+| Incorrect                                               | Correct                                          |
+| ------------------------------------------------------- | ------------------------------------------------ |
+| Using rpm directly in                                   | Convert rpm to rad/s                             |
+| Treating back EMF as an energy loss                     | It represents electromechanical conversion       |
+| Assuming motor torque always equals shaft torque        | Account for mechanical losses                    |
+| Confusing poles with pole pairs                         | , where counts poles                             |
+| Assuming induction motor speed equals synchronous speed | Nonzero slip is required for motoring torque     |
+| Using percentage slip directly in formulas              | Convert percentage to decimal                    |
+| Assuming rotor frequency equals supply frequency        |                                                  |
+| Treating as physical winding resistance                 | It is an equivalent circuit quantity             |
+| Using rotor speed in                                    | Use synchronous angular speed                    |
+| Assuming maximum torque occurs at maximum speed         | Determine the peak from the torque–slip equation |
+
+### Chapter 8 — Mastery checklist
+
+Self-assessed mastery
+
+### 0%
+
+Derive magnetic force and coil torque equations
+
+Explain motor and generator action
+
+Derive reluctance torque using magnetic co-energy
+
+Derive the DC machine EMF equation
+
+Understand back EMF and load-current feedback
+
+Derive DC motor torque and speed equations
+
+Compare DC shunt and series motor characteristics
+
+Prove the rotating magnetic field equation
+
+Derive synchronous speed
+
+Explain synchronous motor operation
+
+Understand induction motor construction
+
+Derive slip and rotor frequency relationships
+
+Derive the induction motor equivalent circuit
+
+Analyse induction motor power flow
+
+Derive torque-slip and maximum-torque conditions
+
+Explain single-phase induction motor behaviour
+
+Formulate the coupled motor dynamic equations
+
+### Recommended textbook reading
+
+Based on your uploaded Hughes Electrical and Electronic Technology, 10th edition, the following are the relevant sections.
+
+| Section     | Topic                                  | Printed pages |
+| ----------- | -------------------------------------- | ------------- |
+| 35.1–35.7   | Machine theory and energy conversion   | 715–723       |
+| 35.9–35.11  | Rotary motion and reluctance motors    | 727–731       |
+| 36.1–36.4   | Synchronous machine construction       | 737–742       |
+| 36.5–36.7   | Rotating magnetic fields               | 742–746       |
+| 37.5–37.6   | Synchronous motors                     | 757–758       |
+| 38.1–38.2   | Induction motor action and slip        | 761–762       |
+| 38.3        | Equivalent circuit                     | 763–768       |
+| 38.4        | Mechanical power and torque            | 769–772       |
+| 38.5        | Torque–speed characteristics           | 773–774       |
+| 38.11–38.14 | Single-phase induction motors          | 783–786       |
+| 41.1–41.3   | DC machines and EMF equation           | 856–860       |
+| 42.1–42.6   | DC motor operation and characteristics | 870–876       |
+| 43.5–43.6   | Stepper and reluctance motors          | 889–890       |
+| 44.10–44.12 | Machine losses and efficiency          | 907–910       |
+
+Highest examination preparation priority: DC motor EMF and torque derivations, rotating magnetic fields, synchronous speed, slip, induction motor equivalent circuits, power flow and torque–speed characteristics.
+
+The textbook's relevant contents and induction motor explanations were checked. The numerical examples, interactive models and practice problems above are original rather than verified reproductions of Hughes exercises. The detailed state-space model is additional enrichment, and the exact instructor-specific examination scope remains unconfirmed.
+
+### Overall ELL1000 progress
+
+Course content delivered
+
+### 72.7%
+
+8 / 11 chapters
+
+1. Electrical quantities and circuit elements
+
+2. DC network analysis
+
+3. Capacitors, inductors and transients
+
+4. Sinusoidal AC circuits
+
+5. Electromagnetism and magnetic circuits
+
+6. Three-phase circuits
+
+7. Transformers
+
+8. Electrical machines and motors
+
+9. Operational amplifiers
+
+10. Comparators and signal interfacing
+
+11. Measurement and practical integration
+
+### 23
+
+Teaching sections
+
+### 42
+
+Searchable formulas
+
+### 20
+
+Conceptual questions
+
+### 16
+
+Examination problems
+
+Progress measures content delivered, not verified mastery.
+
+### Up next: Chapter 9 — Operational Amplifiers
+
+V_o=A_{OL}(V_+-V_-)
+
+We will move from power engineering to analogue electronics, covering ideal and practical op-amps, negative feedback, virtual ground, inverting and non-inverting amplifiers, summing amplifiers, differential amplifiers, integrators and differentiators.
+
+This will also establish the foundation for sensors, signal processing and electronic computation.
+
+
+
+Worked for 15s
+

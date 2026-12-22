@@ -1,0 +1,492 @@
+{
+  "1:663": {
+    "1": [
+      null,
+      "v=Ri",
+      "i=C\\,dv/dt",
+      "v=L\\,di/dt"
+    ],
+    "4": [
+      null,
+      null,
+      "Cv^2/2",
+      "Li^2/2"
+    ]
+  },
+  "2:625": {
+    "3": [
+      null,
+      "n-1",
+      "b-n+1"
+    ]
+  },
+  "3:541": {
+    "1": [
+      null,
+      "L_{eq}=\\sum L_i"
+    ],
+    "2": [
+      null,
+      "1/L_{eq}=\\sum 1/L_i"
+    ],
+    "3": [
+      null,
+      "L_1L_2/(L_1+L_2)"
+    ]
+  },
+  "3:803": {
+    "1": [
+      "0",
+      null,
+      null
+    ],
+    "2": [
+      "1\\tau",
+      null,
+      null
+    ],
+    "3": [
+      "2\\tau",
+      null,
+      null
+    ],
+    "4": [
+      "3\\tau",
+      null,
+      null
+    ],
+    "5": [
+      "4\\tau",
+      null,
+      null
+    ],
+    "6": [
+      "5\\tau",
+      null,
+      null
+    ]
+  },
+  "3:1114": {
+    "1": [
+      null,
+      "v_C",
+      "i_L"
+    ],
+    "2": [
+      null,
+      "RC",
+      "L/R"
+    ],
+    "3": [
+      null,
+      "V_s/(RC)",
+      "V_s/L"
+    ],
+    "4": [
+      null,
+      "V_s",
+      "V_s/R"
+    ],
+    "5": [
+      null,
+      "V_0e^{-t/(RC)}",
+      "I_0e^{-Rt/L}"
+    ]
+  },
+  "3:1653": {
+    "1": [
+      null,
+      "v=Ri",
+      "i=C\\,\\dot v",
+      "v=L\\,\\dot i"
+    ],
+    "4": [
+      null,
+      "Ri^2",
+      "Cv\\,\\dot v",
+      "Li\\,\\dot i"
+    ],
+    "5": [
+      null,
+      null,
+      "Cv^2/2",
+      "Li^2/2"
+    ]
+  },
+  "4:57": {
+    "1": [
+      "V_m",
+      null,
+      null
+    ],
+    "2": [
+      "\\omega",
+      null,
+      null
+    ],
+    "3": [
+      "t",
+      null,
+      null
+    ],
+    "4": [
+      "\\phi",
+      null,
+      null
+    ],
+    "5": [
+      "T",
+      null,
+      null
+    ],
+    "6": [
+      "f",
+      null,
+      null
+    ]
+  },
+  "4:664": {
+    "1": [
+      null,
+      "R",
+      "j\\omega L",
+      "1/(j\\omega C)"
+    ],
+    "5": [
+      null,
+      "I^2R",
+      null,
+      null
+    ]
+  },
+  "4:968": {
+    "1": [
+      null,
+      "\\mathbf V=Z\\mathbf I"
+    ],
+    "2": [
+      null,
+      "\\sum\\mathbf I=0"
+    ],
+    "3": [
+      null,
+      "\\sum\\mathbf V=0"
+    ],
+    "6": [
+      null,
+      "\\mathbf V_{th}=\\mathbf V_{oc},\\ Z_{th}"
+    ],
+    "7": [
+      null,
+      "\\mathbf I_N=\\mathbf I_{sc},\\ Z_N=Z_{th}"
+    ]
+  },
+  "4:1288": {
+    "6": [
+      null,
+      "\\omega_0L/R",
+      "R/(\\omega_0L)"
+    ]
+  },
+  "4:1768": {
+    "6": [
+      null,
+      "\\omega_0=1/\\sqrt{LC}"
+    ]
+  },
+  "4:2070": {
+    "3": [
+      "text:Writing scalar impedance without phase",
+      "text:Use complex impedance and phase."
+    ],
+    "5": [
+      "text:Using VI instead of the complex conjugate product",
+      null
+    ]
+  },
+  "5:135": {
+    "1": [
+      "0^\\circ",
+      "\\Phi=BA"
+    ],
+    "2": [
+      "90^\\circ",
+      null
+    ],
+    "3": [
+      "180^\\circ",
+      "\\Phi=-BA"
+    ]
+  },
+  "5:1794": {
+    "1": [
+      "text:Confusing B and H",
+      null
+    ],
+    "3": [
+      null,
+      "1\\ \\mathrm{cm^2}=10^{-4}\\ \\mathrm{m^2}"
+    ],
+    "4": [
+      "text:Assuming equal flux means equal flux density",
+      null
+    ],
+    "9": [
+      "text:Using M=√(L₁L₂) for every coil pair",
+      null
+    ]
+  },
+  "7:687": {
+    "1": [
+      "R_1",
+      null
+    ],
+    "2": [
+      "R_2",
+      null
+    ],
+    "3": [
+      "X_1,X_2",
+      null
+    ],
+    "4": [
+      "R_c",
+      null
+    ],
+    "5": [
+      "X_m",
+      null
+    ]
+  },
+  "7:1415": {
+    "0": [
+      null,
+      "V_{L1}/V_{L2}"
+    ],
+    "1": [
+      null,
+      "a"
+    ],
+    "2": [
+      null,
+      "a"
+    ],
+    "3": [
+      null,
+      "\\sqrt3a"
+    ],
+    "4": [
+      null,
+      "a/\\sqrt3"
+    ]
+  },
+  "8:77": {
+    "1": [
+      "0^\\circ",
+      null
+    ],
+    "2": [
+      "90^\\circ",
+      "BIl"
+    ],
+    "3": [
+      "180^\\circ",
+      null
+    ]
+  },
+  "8:983": {
+    "1": [
+      "s=1",
+      null
+    ],
+    "2": [
+      "0<s<1",
+      null
+    ],
+    "3": [
+      "s=0",
+      null
+    ],
+    "4": [
+      "s<0",
+      null
+    ],
+    "5": [
+      "s>1",
+      null
+    ]
+  },
+  "8:1542": {
+    "1": [
+      "J",
+      null
+    ],
+    "2": [
+      "T_e",
+      null
+    ],
+    "3": [
+      "T_L",
+      null
+    ],
+    "4": [
+      "b",
+      null
+    ],
+    "5": [
+      "\\omega",
+      null
+    ]
+  },
+  "8:1986": {
+    "1": [
+      "text:Using rpm directly in P=Tω",
+      null
+    ],
+    "4": [
+      null,
+      "n_s=120f/P"
+    ],
+    "6": [
+      null,
+      "f_r=sf"
+    ],
+    "7": [
+      "text:Treating R₂/s as physical winding resistance",
+      null
+    ],
+    "8": [
+      "text:Using rotor speed in Te=Pg/ωs",
+      null
+    ]
+  },
+  "9:43": {
+    "1": [
+      "V_+",
+      null
+    ],
+    "2": [
+      "V_-",
+      null
+    ],
+    "3": [
+      "V_o",
+      null
+    ],
+    "4": [
+      "V_{CC}",
+      null
+    ],
+    "5": [
+      "V_{EE}",
+      null
+    ]
+  },
+  "9:622": {
+    "1": [
+      null,
+      "-R_f/R_{in}",
+      "1+R_f/R_g"
+    ],
+    "3": [
+      null,
+      "R_{in}",
+      null
+    ]
+  },
+  "9:1009": {
+    "1": [
+      null,
+      "R",
+      "R"
+    ],
+    "2": [
+      null,
+      "1/(sC)",
+      "1/(j\\omega C)"
+    ],
+    "3": [
+      null,
+      "sL",
+      "j\\omega L"
+    ]
+  },
+  "10:808": {
+    "3": [
+      null,
+      "\\beta=R_g/(R_f+R_g)",
+      "k=R_i/R_f"
+    ]
+  },
+  "10:851": {
+    "0": [
+      null,
+      "V_i>V_L",
+      "V_i<V_U",
+      null
+    ]
+  },
+  "11:516": {
+    "1": [
+      null,
+      "V_m/\\sqrt2",
+      "2V_m/\\pi"
+    ],
+    "2": [
+      null,
+      "V_m",
+      "V_m"
+    ],
+    "3": [
+      null,
+      "V_m/\\sqrt3",
+      "V_m/2"
+    ]
+  },
+  "11:1828": {
+    "1": [
+      null,
+      "i=dq/dt,\\quad v=Ri"
+    ],
+    "2": [
+      null,
+      "\\sum i=0,\\quad\\sum v=0"
+    ],
+    "3": [
+      null,
+      "x=x_\\infty+(x_0-x_\\infty)e^{-t/\\tau}"
+    ],
+    "4": [
+      null,
+      "Z=R+jX,\\quad S=VI^*"
+    ],
+    "5": [
+      null,
+      "\\Phi=NI/\\mathcal R,\\quad e=-d\\lambda/dt"
+    ],
+    "6": [
+      null,
+      "P=\\sqrt3V_LI_L\\cos\\phi"
+    ],
+    "7": [
+      null,
+      "E=4.44fN\\Phi_m"
+    ],
+    "8": [
+      null,
+      "n_s=120f/P,\\quad P=T\\omega"
+    ],
+    "9": [
+      null,
+      "v_o=A(v_+-v_-)"
+    ],
+    "10": [
+      null,
+      "\\Delta=V_{span}/2^N"
+    ],
+    "11": [
+      null,
+      "e=x_m-x_t,\\quad y=ax+b"
+    ]
+  }
+}

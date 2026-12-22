@@ -1,0 +1,174 @@
+# 1
+Yes. An ideal short or an ideal inductor carrying steady DC can have zero voltage and nonzero current.
+Yes. An open ideal branch can sustain a potential difference while transporting no charge.
+No. Negative absorbed power means the element delivers energy; total signed power remains balanced.
+No. Both factors change sign, so their product is unchanged.
+Area becomes four times larger; R becomes R/4.
+No. For fixed current P=I²R rises, whereas for fixed applied voltage P=V²/R falls.
+No. Passivity concerns energy; for instance a positive nonlinear resistor may be passive.
+Yes. A capacitor charged to a constant nonzero voltage stores Cv²/2 with i=0.
+Integrating i=C dv/dt over a vanishing interval gives Δv=0 for bounded current.
+Integrating v=L di/dt over a vanishing interval gives Δi=0 for bounded voltage.
+# 2
+Summing all node equations cancels every branch current once positive and once negative; one is dependent on the rest.
+No. Series connectivity requires a shared node with no other branch, not merely an accidental equality of currents.
+The total positive conductance increases when another conductance is added; its reciprocal falls.
+The two clockwise mesh arrows oppose each other along the shared edge, so their signed contributions subtract.
+Their controlling variable may respond to the remaining independent source. Turning them off changes the circuit model.
+No. Power is quadratic: the square of a sum contains cross terms.
+No. It preserves only the terminal voltage-current relationship.
+Yes. An ideal voltage source has zero output resistance; use an ideal-source model rather than dividing by zero.
+For a balanced delta, each star branch is RΔ/3=4 Ω.
+At matching, equal current passes through equal source and load resistances, so the two dissipations are equal.
+No. Ordinary mesh analysis requires a planar graph; general loop or nodal analysis remains valid.
+One independent current constraint relates the two mesh currents; use a supermesh voltage equation for the remaining relation.
+# 3
+Its voltage depends on the integral of earlier current plus its initial voltage.
+Yes. Constant nonzero voltage has zero derivative, hence zero ideal capacitor current.
+Not under finite current; a finite jump requires an impulsive current.
+Yes. Finite voltage may jump while inductor current remains continuous.
+The sum of positive reciprocal capacitances exceeds every single reciprocal, so the equivalent reciprocal is larger.
+τRC=RC grows with R, while τRL=L/R shrinks.
+No. At 5τ the remaining deviation is e⁻⁵≈0.00674 of the initial deviation.
+Set e^(−t/τ)=1/2, giving t=τ ln 2.
+Stored energy CV²/2 becomes four times as large.
+Energy is proportional to squared state; e^(−t/τ) squared is e^(−2t/τ).
+No. The deviation from the final equilibrium decays, and that equilibrium may be nonzero.
+The exponential coefficient is zero; the state remains at the common equilibrium.
+The energy quadratic form must be nonnegative for every pair of currents, requiring M²≤L₁L₂.
+Yes. For example forward Euler at h>2τ produces amplification with magnitude greater than one.
+# 4
+Positive and negative half-cycles cancel in the mean, but squaring produces a nonnegative mean square.
+RMS gives the equivalent DC heating for a fixed resistor.
+Multiplication by j=e^(jπ/2) adds π/2 to a complex argument and leaves magnitude unchanged.
+Differentiating e^(jωt) produces jωe^(jωt); the constant complex amplitude is multiplied by jω.
+No. Ordinary phasors describe one-frequency steady state, not the natural transient.
+v=L di/dt; the sinusoidal derivative leads by π/2, so current lags voltage.
+i=C dv/dt; sinusoidal differentiation makes current lead voltage by π/2.
+They return their stored energy over a complete period; net energy transfer is zero.
+The voltages have different phases and must be added as complex vectors.
+XL=XC, net reactance vanishes, Z=R and current is maximal for a fixed source.
+At fixed ω₀, bandwidth is ω₀/Q; increasing Q lowers damping and narrows the response.
+The conjugate makes the complex product phase equal to voltage phase minus current phase.
+No. Power factor describes active/apparent power, not the proportion lost internally.
+No single steady-state phasor represents different frequencies; treat each frequency independently.
+Inductive and capacitive susceptance cancel, leaving the minimum admittance magnitude in the ideal parallel model.
+ωc=1/(RC)=1/τ.
+Negative Q indicates voltage/current phase and reversible energy exchange, not negative average real power.
+With positive Rth, choose ZL=Zth* to cancel reactance and match resistance.
+# 5
+Flux integrates the field over a surface (Wb); flux density is field per oriented area (T).
+The magnetic field has zero divergence; there are no isolated magnetic sources in this model.
+B measures magnetic flux density; H is magnetic field intensity, related by B=μ₀(H+M).
+MMF=NI is an ampere-turn quantity, not a force in newtons.
+Air has relative permeability near unity, so g/(μ₀A) can dominate core reluctance.
+Only for equal perpendicular area; B=Φ/A in the uniform approximation.
+No. Ideal linear reluctance determines flux and stored energy, unlike a resistor which dissipates heat.
+Flux is divergence-free; outgoing flux sums to incoming flux.
+Domain alignment and saturation cause a nonlinear, history-dependent B-H relationship.
+Further increases in H produce relatively small increases in magnetization after domains nearly align.
+The area ∮H dB equals energy dissipated per unit volume per cycle.
+Thin insulated laminations interrupt circulating eddy-current paths, reducing losses.
+No. EMF is proportional to the time derivative of flux linkage.
+The induced effect opposes the change in flux, consistent with conservation of energy.
+Φ=NI/ℛ and λ=NΦ, so λ/I=N²/ℛ.
+Positive magnetic energy for all currents implies M²≤L₁L₂.
+For the same B, linear energy density B²/(2μ) is large in low-permeability air.
+F=q v×B is perpendicular to velocity; F·v=0.
+# 6
+Three identical phase axes evenly spaced around a cycle are separated by 360°/3=120°.
+The three unit complex roots of unity sum to zero; scaling and rotating them preserves the sum.
+No. Their complex impedances must agree in angle as well as magnitude.
+The line phasor is the difference of two equal phase vectors 120° apart, giving √3 times their magnitude.
+Each delta line current is the difference of two equal branch current phasors 120° apart.
+The balanced phase current phasors have equal magnitude and sum to zero.
+Yes. The three differences of delta branch currents telescope to zero by KCL even if their magnitudes differ.
+At fixed line voltage with identical branch impedances, delta sees √3 times phase voltage and therefore three times total power.
+The twice-frequency terms have phases 120° apart and cancel; only the three identical average terms remain.
+The neutral node shifts to the admittance-weighted average source potential, changing load phase voltages.
+For the convention W₂=VLIL cos(30°+φ), W₂ is negative for a lagging angle above 60° (the reciprocal sign case exchanges meters).
+No. The sum follows from instantaneous KCL for any three-wire load.
+No. The difference formula assumes balanced phase quantities.
+It fixes the order in which phase maxima occur and hence the direction of the resulting rotating field.
+# 7
+Faraday's law requires time-varying flux linkage to induce EMF.
+Lamination reduces eddy-current paths and their associated losses.
+No. The ideal transformer changes magnitude, not sinusoidal frequency.
+Equal ideal apparent power requires current to fall as voltage rises.
+Voltage changes by a and current by 1/a; their ratio changes by a².
+No. Multiplication of complex impedance by positive real a² leaves its argument unchanged.
+Magnetizing current establishes flux and core-loss current supplies hysteresis and eddy-current loss.
+At fixed applied frequency and nearly fixed winding terminal voltage, the EMF equation fixes approximate mutual flux; primary current compensates secondary MMF.
+No, ideal leakage reactance has zero mean real power; it affects voltage drop.
+Yes. A sufficiently leading load can make the reactive contribution outweigh resistive drop.
+Heating depends primarily on voltage/frequency-related core loss and current-related copper loss, not solely real output power.
+For constant voltage and power factor, maximum efficiency occurs when variable copper loss equals fixed core loss.
+No. The optimum fraction is √(Pc/Pcu,FL), which need not be unity.
+Core-loss resistance and magnetizing reactance (approximate shunt parameters) from the hypothetical data.
+Equivalent series resistance, impedance magnitude and leakage reactance referred to the measurement side.
+Bm≈V/(4.44 f N A), so it rises as f falls when V is fixed.
+Voltages, currents, and impedances transform differently; combine circuit elements only after referring them to a common side.
+A conventional two-winding transformer may provide galvanic isolation; an autotransformer uses a shared electrical winding and does not.
+# 8
+Motors convert electrical to mechanical energy; generators convert mechanical to electrical energy.
+Opposite magnetic forces on the two active coil sides form a couple.
+Commutation reverses the armature coil current at appropriate rotor positions, maintaining the desired torque direction.
+It opposes the applied voltage in the motoring voltage equation through Lenz's law.
+In a constant-flux steady model, a greater opposing torque reduces speed initially, lowering back EMF and increasing armature current.
+Flux is approximately constant and T=kΦIa.
+In the unsaturated series model Φ∝Ia, so T=kΦIa∝Ia².
+The backward rotating spatial terms cancel in a balanced three-phase sum, leaving one constant rotating vector.
+Supply frequency and pole count: ns=120f/P.
+No. At synchronous speed slip and induced rotor frequency vanish; ordinary induction torque vanishes.
+It is fractional relative speed between the rotating stator field and rotor.
+Rotor sees the field at relative speed; therefore fr=sf.
+It is an effective rotor-circuit resistance combining physical copper resistance with modeled mechanical conversion.
+s, in the ordinary motor regime.
+1−s, before mechanical friction and other output losses.
+Pconv=(1−s)Pg and ωr=(1−s)ωs; taking their ratio yields Pg/ωs.
+In the simplified model it changes the slip at peak torque, not the peak magnitude; more complete models may shift the value.
+At standstill its two opposite rotating field components produce equal opposing torque.
+The rotor remains locked to the rotating field while torque angle changes up to stability limits.
+Net torque is J dω/dt; acceleration sign follows electromagnetic torque minus load and friction.
+# 10
+An uncompensated comparator operates in a switching or saturated regime, not stable negative-feedback linear operation.
+An ideal sign function leaves equality unspecified; real offset/noise can determine the state.
+A sinusoid crosses zero twice in each period.
+No. It produces a high/low waveform with the same period, and two transitions per period.
+It decreases the fraction of the cycle spent above threshold.
+Noise can repeatedly cross a single switching threshold near the decision point.
+Positive feedback shifts the reference according to the output, creating separate switching thresholds.
+Within the hysteresis band either state can be consistent, depending on previous input history.
+The upper threshold is one crossing voltage; width is upper minus lower threshold.
+Both threshold magnitudes increase for symmetrical saturation, giving a wider band.
+No. Noise large enough to span both thresholds can still cause repeated switching.
+A window comparator identifies an interval; a Schmitt trigger uses history-dependent thresholds.
+Sampling chooses discrete times; quantization maps continuous amplitudes to discrete codes.
+It selects between two output states based on one threshold.
+It halves for the same input span.
+No. Offset, gain, noise, nonlinearity and reference errors can dominate.
+Each of the 2^N−1 interior thresholds requires a comparison in a conventional flash architecture.
+It successively tests each binary bit, narrowing the code interval one bit at a time.
+Frequencies differing by integer multiples of the sample rate have identical complex samples; real signals also have sign-reflection ambiguity.
+A dedicated comparator may provide predictable saturation recovery, speed and suitable digital output behavior.
+# 11
+Its finite input resistance draws current, changing the terminal voltage of a finite-resistance source.
+A series ammeter should add no voltage drop and hence should not change the original current.
+Yes. Repeated tightly clustered measurements may have a systematic offset.
+No. Averaging may reduce independent random noise but cannot remove fixed bias.
+With uniform radial field, electromagnetic torque is proportional to current; the linear spring restoring torque is proportional to angle.
+Damping suppresses oscillation and excessively long settling.
+It responds to the rectified average and applies a sinusoidal form factor, which may not hold for other waveforms.
+No. It changes the display scaling.
+No. It changes the displayed time scale.
+It aligns sweeps or acquisitions with a reproducible event, stabilizing the displayed waveform.
+Limited bandwidth attenuates or distorts high-frequency components and fast edges.
+The two signals have zero relative phase, apart from whole periods, with positive amplitude ratios.
+Balance is detected as zero potential difference between the midpoint nodes.
+At balance, no detector current flows regardless of finite detector resistance.
+The relative change GFε is small, so bridge output can be very small.
+Resolution is the nominal code spacing; accuracy also depends on offset, gain, noise, and reference uncertainty.
+Output impedance and actual load determine the loaded signal amplitude.
+Calibration relates the instrument output to physical input, accounting for sensitivity and offset.
+A discrete digital code representing a quantized sample.
+The instrument is an additional circuit element with nonideal impedance and bandwidth, so it can affect the quantity measured.
