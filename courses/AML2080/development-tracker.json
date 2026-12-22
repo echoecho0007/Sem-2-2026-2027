@@ -1,0 +1,648 @@
+{
+  "date": "2026-12-22",
+  "phase": "8 · ready for integration review, native acceptance pending",
+  "branch": "course/AML2080",
+  "target": "integration/ui-refurbish",
+  "baseline": "e54a85ef8fffe7c96630af07abc2a00a9bb02140",
+  "commits": {
+    "initial14": "ae9fe630cb46a16d8c25ebae8815091f945ef501",
+    "studioSync": "6ff6f6a47fbc7c68a1d300389be86e0faeedb64b",
+    "investigations": "a602edffea9ca4f0c19d9a79dd8cd7695b1c5a54",
+    "sharedAdapter": "89a285491db91f7f4de936568bb06a32300d6f98"
+  },
+  "sourceStatus": {
+    "curriculum": "Verified official catalogue, including outcomes and prereqs",
+    "registration": "Registration screenshot lists Narsing Kumar Jha (Waiting), slot E. Final assignment unconfirmed. Catalogue screenshot dated 2025-06-16 displays Anupam Dewan.",
+    "references": "Incropera et al. 7e and Holman 10e, selected theory, figures and correlations checked. No independent full textbook audit.",
+    "coursePlan": "Uploaded DOCX module table controls the 14 exact chapter titles. The catalogue defines scope. Weekly pacing is provisional.",
+    "calendar": "Official 2026-27 II dated 11 Nov 2026 and project PDF match teaching dates"
+  },
+  "scope": {
+    "A": "modes and basic balances",
+    "B": "Fourier law, diffusion, steady conduction, fins, generation",
+    "C": "lumped and 1-D transient conduction, semi-infinite solid",
+    "D": "forced/free h, mass momentum energy, scaling, dimensionless groups and thermal boundary layers",
+    "E": "laminar/turbulent external/internal and correlations",
+    "F": "exchanger types, LMTD, effectiveness–NTU",
+    "G": "radiation properties, laws, view factor, three-surface diffuse-gray network, gas radiation"
+  },
+  "calendar": {
+    "source": "https://timetable.iitd.ac.in/storage/uploads/schedule/IITD_Academic_Calendar_2027_new_Sem2_1794398346.pdf",
+    "first": "2027-01-04",
+    "last": "2027-04-29",
+    "midterm": [
+      "2027-02-22",
+      "2027-02-27"
+    ],
+    "endterm": [
+      "2027-05-01",
+      "2027-05-07"
+    ],
+    "replacements": {
+      "2027-01-09": "Tuesday",
+      "2027-01-23": "Thursday",
+      "2027-04-10": "Friday",
+      "2027-04-13": "Thursday",
+      "2027-04-29": "Friday"
+    },
+    "noRegularClasses": [
+      "2027-01-14",
+      "2027-01-26",
+      "2027-01-29",
+      "2027-03-10",
+      "2027-03-12",
+      "2027-03-13",
+      "2027-04-15",
+      "2027-04-19"
+    ],
+    "break": [
+      "2027-03-20",
+      "2027-03-28"
+    ],
+    "examCancellation": "Shared policy configurable; no course-level cancellation or attendance data changes"
+  },
+  "plannedChapters": 14,
+  "chaptersAuthored": 14,
+  "chaptersRemaining": 0,
+  "plannedTopics": 44,
+  "chapters": [
+    {
+      "order": 1,
+      "id": "aml2080-foundations",
+      "title": "Heat-transfer language and energy balance",
+      "scope": "A",
+      "topics": [
+        {
+          "id": "aml2080-foundations-t1",
+          "title": "Heat, temperature and flux"
+        },
+        {
+          "id": "aml2080-foundations-t2",
+          "title": "Conduction, convection, radiation"
+        },
+        {
+          "id": "aml2080-foundations-t3",
+          "title": "First-law control volume; steady and transient balances; dimensional consistency"
+        }
+      ],
+      "reading": "Incropera 1.1–1.5 · Holman 1-1 to 1-6",
+      "previous": [],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/modes.svg",
+        "courses/AML2080/assets/balance.svg"
+      ],
+      "plots": [
+        "aml2080-foundations-wall-explorer"
+      ],
+      "questions": 11,
+      "formulas": 10
+    },
+    {
+      "order": 2,
+      "id": "aml2080-diffusion",
+      "title": "Fourier’s law and the conduction equation",
+      "scope": "B",
+      "topics": [
+        {
+          "id": "aml2080-diffusion-t1",
+          "title": "Conductivity and diffusivity"
+        },
+        {
+          "id": "aml2080-diffusion-t2",
+          "title": "Differential energy conservation; variable k; Cartesian, cylindrical and spherical forms"
+        },
+        {
+          "id": "aml2080-diffusion-t3",
+          "title": "Dirichlet, Neumann, Robin and initial conditions"
+        }
+      ],
+      "reading": "Incropera 2.1–2.4 · Holman 1-1, 1-2; selected Ch. 2 examples",
+      "previous": [
+        "aml2080-foundations"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/diffusion.svg"
+      ],
+      "plots": [
+        "aml2080-diffusion-explorer"
+      ],
+      "questions": 7,
+      "formulas": 3
+    },
+    {
+      "order": 3,
+      "id": "aml2080-steady",
+      "title": "One-dimensional steady conduction",
+      "scope": "B",
+      "topics": [
+        {
+          "id": "aml2080-steady-t1",
+          "title": "Plane wall"
+        },
+        {
+          "id": "aml2080-steady-t2",
+          "title": "Composite and contact resistance"
+        },
+        {
+          "id": "aml2080-steady-t3",
+          "title": "Cylinder and sphere; critical insulation"
+        }
+      ],
+      "reading": "Incropera 3.1–3.4 · Holman 2-2 to 2-6, 2-9 and 2-11",
+      "previous": [
+        "aml2080-diffusion"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/steady.svg"
+      ],
+      "plots": [
+        "aml2080-steady-explorer"
+      ],
+      "questions": 7,
+      "formulas": 3
+    },
+    {
+      "order": 4,
+      "id": "aml2080-generation",
+      "title": "Heat generation and fins",
+      "scope": "B",
+      "topics": [
+        {
+          "id": "aml2080-generation-t1",
+          "title": "Plane wall and radial generation"
+        },
+        {
+          "id": "aml2080-generation-t2",
+          "title": "Symmetry, maximum temperature, convection boundary"
+        },
+        {
+          "id": "aml2080-fins-t1",
+          "title": "Uniform and nonuniform fin equations and tip conditions"
+        },
+        {
+          "id": "aml2080-fins-t2",
+          "title": "Efficiency, effectiveness, overall surface efficiency"
+        }
+      ],
+      "reading": "Incropera 3.5–3.6 · Holman 2-7, 2-8 and 2-10",
+      "previous": [
+        "aml2080-steady"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/generation.svg",
+        "courses/AML2080/assets/fins.svg"
+      ],
+      "plots": [
+        "aml2080-generation-explorer",
+        "aml2080-fins-explorer"
+      ],
+      "questions": 10,
+      "formulas": 6
+    },
+    {
+      "order": 5,
+      "id": "aml2080-lumped",
+      "title": "Transient conduction I: lumped model",
+      "scope": "C",
+      "topics": [
+        {
+          "id": "aml2080-lumped-t1",
+          "title": "Biot criterion, thermal time constant"
+        },
+        {
+          "id": "aml2080-lumped-t2",
+          "title": "Cooling/heating, generation, radiation limitations"
+        }
+      ],
+      "reading": "Incropera 5.1–5.3 · Holman 4-2",
+      "previous": [
+        "aml2080-generation"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/lumped.svg"
+      ],
+      "plots": [
+        "aml2080-lumped-explorer"
+      ],
+      "questions": 7,
+      "formulas": 3
+    },
+    {
+      "order": 6,
+      "id": "aml2080-transient",
+      "title": "Transient conduction II: spatial effects and semi-infinite wall",
+      "scope": "C",
+      "topics": [
+        {
+          "id": "aml2080-transient-t1",
+          "title": "Separation of variables; eigenvalues"
+        },
+        {
+          "id": "aml2080-transient-t2",
+          "title": "Plane wall, cylinder, sphere; Fourier number; one-term approximation"
+        },
+        {
+          "id": "aml2080-semi-infinite-t1",
+          "title": "Similarity variable and error function"
+        },
+        {
+          "id": "aml2080-semi-infinite-t2",
+          "title": "Surface temperature, flux, convection conditions; penetration depth"
+        }
+      ],
+      "reading": "Incropera 5.4–5.8 · Holman 4-3 and 4-4",
+      "previous": [
+        "aml2080-lumped"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/transient.svg",
+        "courses/AML2080/assets/semi-infinite.svg"
+      ],
+      "plots": [
+        "aml2080-transient-explorer",
+        "aml2080-semi-infinite-explorer"
+      ],
+      "questions": 10,
+      "formulas": 7
+    },
+    {
+      "order": 7,
+      "id": "aml2080-convection",
+      "title": "Convection fundamentals and scaling",
+      "scope": "D",
+      "topics": [
+        {
+          "id": "aml2080-convection-t1",
+          "title": "Continuity, momentum and energy"
+        },
+        {
+          "id": "aml2080-convection-t2",
+          "title": "Wall flux; local and mean h; boundary layers; laminar and turbulent regimes"
+        },
+        {
+          "id": "aml2080-scaling-t1",
+          "title": "Boundary layer scaling; normalized equations"
+        },
+        {
+          "id": "aml2080-scaling-t2",
+          "title": "Re, Pr, Pe, Nu, Stanton; Reynolds analogy and limits"
+        }
+      ],
+      "reading": "Incropera 6.1–6.7 and 6S.1.1–6S.1.3 · Holman 5-2 to 5-8",
+      "previous": [
+        "aml2080-transient"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/convection.svg",
+        "courses/AML2080/assets/scaling.svg"
+      ],
+      "plots": [
+        "aml2080-convection-explorer",
+        "aml2080-scaling-explorer"
+      ],
+      "questions": 10,
+      "formulas": 6
+    },
+    {
+      "order": 8,
+      "id": "aml2080-external",
+      "title": "External forced convection",
+      "scope": "E",
+      "topics": [
+        {
+          "id": "aml2080-external-t1",
+          "title": "Flat plate laminar/turbulent/mixed"
+        },
+        {
+          "id": "aml2080-external-t2",
+          "title": "Cylinder and sphere; correlation selection and validity"
+        }
+      ],
+      "reading": "Incropera 7.1–7.5 · Holman 6-3; Ch. 5 boundary-layer sections",
+      "previous": [
+        "aml2080-convection"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/external.svg"
+      ],
+      "plots": [
+        "aml2080-external-explorer"
+      ],
+      "questions": 7,
+      "formulas": 4
+    },
+    {
+      "order": 9,
+      "id": "aml2080-internal",
+      "title": "Internal forced convection",
+      "scope": "E",
+      "topics": [
+        {
+          "id": "aml2080-internal-t1",
+          "title": "Bulk temperature; entry lengths"
+        },
+        {
+          "id": "aml2080-internal-t2",
+          "title": "Constant wall temperature/flux; fully developed laminar Nu"
+        },
+        {
+          "id": "aml2080-internal-t3",
+          "title": "Turbulent correlations; noncircular ducts"
+        }
+      ],
+      "reading": "Incropera 8.1–8.6 · Holman 5-10, 5-11 and 6-2",
+      "previous": [
+        "aml2080-external"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/internal.svg"
+      ],
+      "plots": [
+        "aml2080-internal-explorer"
+      ],
+      "questions": 7,
+      "formulas": 5
+    },
+    {
+      "order": 10,
+      "id": "aml2080-natural",
+      "title": "Free convection",
+      "scope": "D,E",
+      "topics": [
+        {
+          "id": "aml2080-natural-t1",
+          "title": "Buoyancy and Boussinesq approximation"
+        },
+        {
+          "id": "aml2080-natural-t2",
+          "title": "Gr, Ra and free convection scaling"
+        },
+        {
+          "id": "aml2080-natural-t3",
+          "title": "External and enclosed laminar/turbulent flows; correlations"
+        }
+      ],
+      "reading": "Incropera 9.1–9.6 and 9.8 · Holman 7-1 to 7-11",
+      "previous": [
+        "aml2080-internal"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/natural.svg"
+      ],
+      "plots": [
+        "aml2080-natural-explorer"
+      ],
+      "questions": 7,
+      "formulas": 5
+    },
+    {
+      "order": 11,
+      "id": "aml2080-lmtd",
+      "title": "Heat exchangers I: types and LMTD",
+      "scope": "F",
+      "topics": [
+        {
+          "id": "aml2080-lmtd-t1",
+          "title": "Parallel, counter, crossflow and shell/tube types"
+        },
+        {
+          "id": "aml2080-lmtd-t2",
+          "title": "Overall U, fouling, capacity rates; energy balance; LMTD and correction"
+        }
+      ],
+      "reading": "Incropera 11.1–11.3 · Holman 10-2 to 10-5",
+      "previous": [
+        "aml2080-natural"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/lmtd.svg"
+      ],
+      "plots": [
+        "aml2080-lmtd-explorer"
+      ],
+      "questions": 7,
+      "formulas": 3
+    },
+    {
+      "order": 12,
+      "id": "aml2080-ntu",
+      "title": "Heat exchangers II: effectiveness–NTU",
+      "scope": "F",
+      "topics": [
+        {
+          "id": "aml2080-ntu-t1",
+          "title": "Effectiveness, Cmin/Cmax, NTU"
+        },
+        {
+          "id": "aml2080-ntu-t2",
+          "title": "Parallel/counterflow derivations and limits; configuration selection"
+        }
+      ],
+      "reading": "Incropera 11.4–11.6 · Holman 10-6 to 10-9",
+      "previous": [
+        "aml2080-lmtd"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/ntu.svg"
+      ],
+      "plots": [
+        "aml2080-ntu-explorer"
+      ],
+      "questions": 7,
+      "formulas": 4
+    },
+    {
+      "order": 13,
+      "id": "aml2080-radiation",
+      "title": "Radiation I: properties and laws",
+      "scope": "G",
+      "topics": [
+        {
+          "id": "aml2080-radiation-t1",
+          "title": "Spectral/directional quantities"
+        },
+        {
+          "id": "aml2080-radiation-t2",
+          "title": "Planck, Wien, Stefan–Boltzmann"
+        },
+        {
+          "id": "aml2080-radiation-t3",
+          "title": "Absorption, reflection, transmission, Kirchhoff and gray/diffuse models"
+        }
+      ],
+      "reading": "Incropera 12.1–12.8 · Holman 8-1 to 8-3 and 8-6",
+      "previous": [
+        "aml2080-ntu"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/radiation.svg"
+      ],
+      "plots": [
+        "aml2080-radiation-explorer"
+      ],
+      "questions": 7,
+      "formulas": 4
+    },
+    {
+      "order": 14,
+      "id": "aml2080-view-factors",
+      "title": "Radiation II: view factors, networks and gas radiation",
+      "scope": "G",
+      "topics": [
+        {
+          "id": "aml2080-view-factors-t1",
+          "title": "View-factor integral; reciprocity; summation"
+        },
+        {
+          "id": "aml2080-view-factors-t2",
+          "title": "Blackbody enclosure exchange"
+        },
+        {
+          "id": "aml2080-rad-networks-t1",
+          "title": "Radiosity/irradiation; surface/space resistance"
+        },
+        {
+          "id": "aml2080-rad-networks-t2",
+          "title": "Two- and three-surface enclosure; reradiating surfaces; conservation"
+        },
+        {
+          "id": "aml2080-gas-radiation-t1",
+          "title": "Absorption, emission and optical thickness"
+        },
+        {
+          "id": "aml2080-gas-radiation-t2",
+          "title": "Gas emissivity and path length; gas/surface exchange; limits"
+        }
+      ],
+      "reading": "Incropera 13.1, 13.3 and 13.6 · Holman 8-4 to 8-10",
+      "previous": [
+        "aml2080-radiation"
+      ],
+      "status": "authored-draft-review-pending",
+      "diagrams": [
+        "courses/AML2080/assets/view-factors.svg",
+        "courses/AML2080/assets/rad-networks.svg",
+        "courses/AML2080/assets/gas-radiation.svg"
+      ],
+      "plots": [
+        "aml2080-view-factors-explorer",
+        "aml2080-rad-networks-explorer",
+        "aml2080-gas-radiation-explorer"
+      ],
+      "questions": 13,
+      "formulas": 7
+    }
+  ],
+  "revision": [
+    {
+      "start": 0,
+      "end": 3,
+      "ids": [
+        "aml2080-foundations",
+        "aml2080-diffusion",
+        "aml2080-steady"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 6,
+      "ids": [
+        "aml2080-generation",
+        "aml2080-lumped",
+        "aml2080-transient"
+      ]
+    },
+    {
+      "start": 6,
+      "end": 9,
+      "ids": [
+        "aml2080-convection",
+        "aml2080-external",
+        "aml2080-internal"
+      ]
+    },
+    {
+      "start": 9,
+      "end": 12,
+      "ids": [
+        "aml2080-natural",
+        "aml2080-lmtd",
+        "aml2080-ntu"
+      ]
+    },
+    {
+      "start": 12,
+      "end": 14,
+      "ids": [
+        "aml2080-radiation",
+        "aml2080-view-factors"
+      ]
+    }
+  ],
+  "mocks": [
+    [
+      "Revision 1–3",
+      0,
+      3
+    ],
+    [
+      "Revision 4–6",
+      3,
+      6
+    ],
+    [
+      "Revision 7–9",
+      6,
+      9
+    ],
+    [
+      "Revision 10–12",
+      9,
+      12
+    ],
+    [
+      "Revision 13–14",
+      12,
+      14
+    ],
+    [
+      "Minor practice · 1–7",
+      0,
+      7
+    ],
+    [
+      "Major practice · 8–14",
+      7,
+      14
+    ],
+    [
+      "Full course · 1–14",
+      0,
+      14
+    ]
+  ],
+  "assessment": "117 original questions, including 14 tutorial problems. User-defined durations and suggested marks. Shared manual scoring.",
+  "qa": {
+    "node": "Passed module and model tests",
+    "browser": "Local Chromium, Learning Studio v0.10, 320/360/1280 px. 14 chapters, 129 rendered sections, 20 SVGs, 19 plots, 70 formula entries, 5 calculators and CSV. Saved mock, grading, topic scores, annotations, progress, PNG/PDF/DOCX preview and backup round trip passed. Adjacent course smoke checks passed.",
+    "native": "Not executed. No Android SDK or Gradle installation here. Windows packaging and physical devices untested."
+  },
+  "remaining": [
+    "Independent subject review and instructor-specific updates",
+    "Verify registration, slot times, grading and attendance policy when published",
+    "Shared review, CI, native offline installation and physical-device acceptance"
+  ]
+}

@@ -9,14 +9,14 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const ns='http://www.w3.org/2000/svg';
 function svg(p,tag,attrs){let x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,String(v));p.append(x);return x}
 function chart(p,series,labels){let s=svg(p,'svg',{viewBox:'0 0 360 158',role:'img','aria-label':'Attendance percentages from recorded classes'});for(let y=0;y<=100;y+=25){const yy=130-1.12*y;svg(s,'path',{d:'M36 '+yy+'H348',stroke:'currentColor',opacity:.12});let t=svg(s,'text',{x:4,y:yy+4,fill:'currentColor','font-size':10});t.textContent=y+'%'}for(let i=0;i<labels.length;i++){let t=svg(s,'text',{x:40+300*i/Math.max(1,labels.length-1),y:147,fill:'currentColor','font-size':9,'text-anchor':'middle'});t.textContent=labels[i]}for(const [values,color] of series){let path='',open=false;values.forEach((v,i)=>{if(v===null){open=false;return}let x=40+300*i/Math.max(1,values.length-1),y=130-1.12*v;path+=(open?'L':'M')+x+' '+y;open=true;svg(s,'circle',{cx:x,cy:y,r:3,fill:color})});svg(s,'path',{d:path,stroke:color,'stroke-width':2.3,fill:'none'})}}
-export function attendance(root,{get,put,e,button,render,courseCode='AML2050',courseCodes=[courseCode],readCourse,writeCourse}){
+export function attendance(root,{get,put,e,button,render,courseCode='AML2050',courseCodes=[courseCode],calendarDefaults,readCourse,writeCourse}){
  const today=localDate(),fallback=today<firstDay?firstDay:today>lastDay?lastDay:today;
  let tab=get('attendance:tab','Overview'),scope=get('attendance:scope',courseCode),selected=get('attendance:date',fallback),period=get('attendance:period','month');
  if(!courseCodes.includes(scope)&&scope!=='all')scope=courseCode;
  const read=(code,k,d)=>readCourse?readCourse(code,'attendance:'+k,d):get('attendance:'+k,d);
  const write=(code,k,v)=>writeCourse?writeCourse(code,'attendance:'+k,v):put('attendance:'+k,v);
  const data=code=>({slots:read(code,'slots',[]),records:read(code,'records',{}),extras:read(code,'extras',[]),overrides:read(code,'overrides',{}),policy:read(code,'policy','exclude'),target:read(code,'target',null)});
- const byCourse=courseCodes.map(code=>{let d=data(code);let rows=schedule(d.slots,d.records,d.extras,d.overrides).map(r=>({...r,course:code}));return {code,d,rows,stat:statistics(rows,today,d.target,d.policy)}});
+ const byCourse=courseCodes.map(code=>{let d=data(code);let rows=schedule(d.slots,d.records,d.extras,{...calendarDefaults?.(code),...d.overrides}).map(r=>({...r,course:code}));return {code,d,rows,stat:statistics(rows,today,d.target,d.policy)}});
  const active=byCourse.find(c=>c.code===scope),allRows=byCourse.flatMap(c=>c.rows).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),rows=active?.rows??allRows;
  const combined=()=>{const a=byCourse.map(c=>c.stat),sum=k=>a.reduce((s,c)=>s+c[k],0),p=sum('p'),n=sum('n'),remaining=sum('remaining');return {p,n,remaining,present:sum('present'),absent:sum('absent'),excused:sum('excused'),cancelled:sum('cancelled'),pending:sum('pending'),percent:n?100*p/n:null,maximum:n+remaining?100*(p+remaining)/(n+remaining):null,required:null,safe:null,possible:null}};
  const st=active?.stat??combined(),target=active?.d.target??null;
