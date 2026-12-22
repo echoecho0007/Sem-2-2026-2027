@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import course from './index.mjs';
-import {ohmicCurrent,loadedDivider,normalizedLoadPower,firstOrder,rcResponse,rlResponse,solveResistorNetwork,rcPlot,rlPlot} from './models.mjs';
+import {ohmicCurrent,loadedDivider,normalizedLoadPower,firstOrder,rcResponse,rlResponse,solveResistorNetwork,rcPlot,rlPlot,sinusoidPhase,displacementPF,seriesResonance,seriesRLC} from './models.mjs';
 let count=0;
 const check=(name,fn)=>{fn();count++;console.log('PASS '+name);};
 const near=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(a),Math.abs(b)),`${a} != ${b}`);
 check('course identity and registration contract',()=>{
- assert.equal(course.code,'ELL1000');assert.deepEqual(course.ltp,[2,1,2]);assert.equal(course.syllabus.length,11);assert.equal(course.chapters.length,3);
+ assert.equal(course.code,'ELL1000');assert.deepEqual(course.ltp,[2,1,2]);assert.equal(course.syllabus.length,11);assert.equal(course.chapters.length,4);
  assert.equal(course.syllabus.filter(s=>s.status.includes('authored-draft')).length,course.chapters.length);
  assert.equal(course.sections.length,course.chapters.length);assert.equal(course.exercises.length,course.chapters.length);
- assert.equal(course.visualizations.length,course.chapters.length);
+ assert.equal(course.visualizations.length,course.chapters.length);assert.equal(course.firstLabSection.length,course.chapters.length);assert.equal(course.additionalLabs.length,course.chapters.length);for(let i=0;i<course.chapters.length;i++){assert.ok(course.firstLabSection[i]>=0&&course.firstLabSection[i]<course.sections[i].length);for(const lab of course.additionalLabs[i])assert.ok(lab.section>=0&&lab.section<course.sections[i].length);}
 });
 check('ordered topics, text/math/diagram contract and stable globally unique IDs',()=>{
  const allIds=[],allQuestions=[],allFormulaIds=[];
@@ -31,7 +31,7 @@ check('ordered topics, text/math/diagram contract and stable globally unique IDs
   assert.ok(c.shortNotes);assert.strictEqual(course.exercises[i],c.practice);
  }
  for(const ids of [allIds,allQuestions,allFormulaIds])assert.equal(ids.length,new Set(ids).size);
- assert.deepEqual(course.practiceQuestions.map(q=>q.id),allQuestions);assert.equal(course.revisionGuides.length,1);assert.ok(course.revisionGuides[0].length>=3);
+ assert.deepEqual(course.practiceQuestions.map(q=>q.id),allQuestions);assert.equal(course.revisionGuides.length,4);assert.equal(course.revisionGroups.length,1);assert.equal(course.revisionGroups[0].chapterIds.length,3);assert.ok(course.revisionGroups[0].notes.length>=3);
 });
 check('ohmic graph numeric checks',()=>{for(const [v,r,out] of [[3,2,1.5],[-3,2,-1.5],[0,5,0],[3,.5,6],[3,5,.6]])near(ohmicCurrent(v,r),out);assert.throws(()=>ohmicCurrent(3,0),RangeError);});
 check('loaded divider exact values and limiting behavior',()=>{
@@ -79,9 +79,22 @@ check('nonzero-voltage RC energy balance and mutual-inductance exercise',()=>{
  const L1=.2,L2=.8,M=.5*Math.sqrt(L1*L2),i1=.1,i2=.05;near(M,.2);near(.5*L1*i1*i1+M*i1*i2+.5*L2*i2*i2,.003);near(L1+L2+2*M,1.4);
 });
 check('every interactive graph finite and within bounds at endpoints and slider extremes',()=>{
- for(const spec of course.visualizations){const [title,param,pmin,pmax,step,initial,xmin,xmax,ymin,ymax,fn]=spec;
+ for(const spec of [...course.visualizations,...course.additionalLabs.flatMap(labs=>labs.map(l=>l.spec))]){const [title,param,pmin,pmax,step,initial,xmin,xmax,ymin,ymax,fn]=spec;
  assert.ok(title&&param&&step>0&&initial>=pmin&&initial<=pmax&&xmin<xmax&&ymin<ymax);
  for(const p of [pmin,initial,pmax])for(let k=0;k<=100;k++){const x=xmin+(xmax-xmin)*k/100;const y=fn(x,p);assert.ok(Number.isFinite(y)&&y>=ymin-1e-10&&y<=ymax+1e-10);}
  }
+});
+check('AC phase, sinusoidal RMS, PF and limiting cases',()=>{
+ near(sinusoidPhase(0,60),.5);near(sinusoidPhase(Math.PI/3,-60),1);near(displacementPF(45),Math.SQRT1_2);near(displacementPF(-45),Math.SQRT1_2);near(displacementPF(90),0);assert.throws(()=>displacementPF(91),RangeError);
+ let ms=0;for(let n=0;n<1000;n++)ms+=sinusoidPhase(2*Math.PI*n/1000,37)**2/1000;near(ms,.5);
+});
+check('series RLC exact worked example and complex power',()=>{
+ const z=seriesRLC({omega:1000,R:100,L:.2,C:10e-6,voltageRms:2});
+ near(z.reactance,100);near(z.magnitude,100*Math.SQRT2);near(z.phase,Math.PI/4);near(z.current,.01*Math.SQRT2);near(z.P,.02);near(z.Q,.02);near(z.apparent,Math.sqrt(.0008));near(z.powerFactor,Math.SQRT1_2);near(z.P**2+z.Q**2,z.apparent**2);
+ const v=seriesRLC({omega:1000,R:100,L:.1,C:10e-6,voltageRms:2});near(v.reactance,0);near(v.current,.02);near(v.powerFactor,1);near(v.omega0,1000);
+});
+check('resonance curve and exact half-power roots',()=>{
+ for(const q of [.5,1,2,8]){near(seriesResonance(0,q),0);near(seriesResonance(1,q),1);near(seriesResonance(.5,q),seriesResonance(2,q));const d=Math.sqrt(1+4*q*q),lo=(d-1)/(2*q),hi=(d+1)/(2*q);near(lo*hi,1);near(hi-lo,1/q);near(seriesResonance(lo,q),Math.SQRT1_2);near(seriesResonance(hi,q),Math.SQRT1_2);}
+ assert.ok(seriesResonance(.8,5)<seriesResonance(.8,1));assert.throws(()=>seriesResonance(-1,2),RangeError);
 });
 console.log(`${count} ELL1000 named test groups passed`);

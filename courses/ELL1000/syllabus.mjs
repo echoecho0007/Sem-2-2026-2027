@@ -134,7 +134,7 @@ export default [
       }
     ],
     "artifactPlan": "Phasors, power triangle, resonance",
-    "status": "planned-not-authored"
+    "status": "authored-draft-review-pending"
   },
   {
     "id": "ell1000-magnetics",

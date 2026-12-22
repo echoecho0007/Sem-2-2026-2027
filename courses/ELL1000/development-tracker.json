@@ -1,36 +1,37 @@
 {
-  "phase": "3–5: chapters 1–3 learning data, figures, model functions and cumulative revision authored; phase 6 partial module integration; phase 7 partial QA",
-  "baseline": "82c55c9f2caeb27e499c424be24516238c4ca072",
+  "phase": "3–5: Chapters 1–4 authored drafts; phase 6 partial Learning Studio integration; phase 7 partial QA",
+  "baseline": "e54a85ef8fffe7c96630af07abc2a00a9bb02140",
   "previousBranchHead": "dbbb2c60e391836676f5e45b91d1a2bf5903ff29",
   "chaptersPlanned": 11,
-  "chaptersAuthored": 3,
+  "chaptersAuthored": 4,
   "chaptersFinal": 0,
   "topicCountPlanned": 59,
-  "illustrationsAuthored": 17,
-  "interactiveModels": 3,
-  "formulas": 56,
-  "questions": 35,
+  "illustrationsAuthored": 22,
+  "interactiveModels": 8,
+  "formulas": 76,
+  "questions": 47,
   "revisionGroupsCompleted": 1,
-  "chapterRevisionNotes": 3,
+  "chapterRevisionNotes": 4,
   "officialScopeAreasMapped": 11,
   "releaseReady": false,
   "qa": {
-    "nodeTest": "Executed: 14 named test groups passed (module structure, ID uniqueness, diagrams, graph domains, grounded nodal solver, limiting and energy checks).",
-    "svg": "All 17 SVGs parsed as XML; 15 new diagrams rasterized at width 350 in Inkscape, visually inspected, four corrected and rerendered.",
-    "browser": "Not run in shared runtime",
+    "nodeTest": "17 named test groups passed locally, including all current graphs and AC/RLC analytical checks.",
+    "svg": "22 SVGs parsed as XML; 20 new diagrams rendered at 350 px in Inkscape and visually inspected.",
+    "rendererContract": "8 graph specs instantiated with actual shared visualization module in a minimal DOM harness; all slider and reset callbacks and plot values checked.",
+    "browser": "Attempted Playwright; executable missing. Real browser layout, real shared math rendering and full runtime test remain pending.",
     "android": "Not run",
     "desktop": "Not run",
-    "fullRegistryTests": "Not run: full repository checkout unavailable in local environment; course files retrieved via GitHub connector."
+    "fullRegistryTests": "Not run in local partial checkout."
   },
   "outstanding": [
-    "Independent academic review, deepen all authored chapters with additional material and harder problems as needed",
-    "Author Chapters 4–11, visuals, problem banks and remaining revision groups",
-    "Verify final registration, instructor, X/group mapping, evaluation, attendance and official lab manual; screenshot status Waiting",
-    "Expose additional nodal/RL/load-power numerical models inside approved shared analysis/notes UI; add lab workspace using official supervised material and virtual simulations",
-    "Full runtime, offline, mobile/desktop, backup/restore and Android build QA",
-    "Final handover and pull request after completion"
+    "Independent academic review and enrichment of Chapters 1–4",
+    "Author Chapters 5–11, remaining visuals, practice bank, revision groups, mock examinations and tutorial workspace",
+    "Verify final enrollment, instructor/group mapping, evaluation, attendance, official lab manual",
+    "Integrate grounded nodal and series RLC numerical model APIs into shared analysis workspace after central UI approval; develop approved supervised/virtual lab resources",
+    "Full shared Learning Studio runtime, KaTeX, accessibility, offline, mobile/desktop, backup and Android build QA",
+    "Final handover and reviewed pull request"
   ],
-  "topicsAuthored": 17,
-  "additionalNumericalModelsWithoutUI": 3,
-  "previousCheckpointCommit": "56a5be0f391feea3ab63eda9b5209425f002795d"
+  "topicsAuthored": 23,
+  "additionalNumericalModelsWithoutUI": 2,
+  "previousCheckpointCommit": "5921fda2de68b0e29aced4a0c3edb539e43a2ee4"
 }

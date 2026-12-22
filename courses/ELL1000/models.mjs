@@ -70,3 +70,29 @@ export const additionalModels=[
  {id:'ell1000-transients-rl',title:'RL current response',units:{x:'s',slider:'Ω',y:'mA'},model:rlPlot,domain:[0,.05],slider:[40,200],assumptions:'L=0.5 H, Vs=2 V, i0=5 mA; ideal first-order virtual model.'},
  {id:'ell1000-dc-nodal',title:'Grounded nodal solver',units:{resistance:'Ω',potential:'V',injection:'A'},model:solveResistorNetwork,assumptions:'Positive finite resistor branches and fixed node potentials; dense solver, maximum 64 unknown nodes.'}
 ];
+
+// Current shared Learning Studio places graph definitions by zero-based topic index.
+// Marker mode puts the slider-controlled point on the full normalized power curve.
+export const firstLabSection=[3,0,2];
+export const additionalLabs=[
+ [],
+ [{section:5,spec:['Maximum load power','Load ratio Rᴸ/Rₜₕ',0,5,0.05,1,0,5,0,1,normalizedLoadPower,'Load ratio','Pᴸ/Pmax','Virtual fixed positive Thévenin port. Slide along the curve: the marker peaks at ratio 1, and reciprocal ratios have equal power. This is normalized output power, not physical efficiency.','marker']}],
+ [{section:2,spec:['RL first-order response','Resistance (Ω)',40,200,5,100,0,.05,0,50,rlPlot,'Time (s)','Current (mA)','Ideal constant 2 V source, L=0.5 H, initial current 5 mA. Increasing resistance decreases τ=L/R and also lowers final current 2/R. Virtual model only.']}]
+];
+
+// Sinusoidal steady-state, normalized independent models.
+export function sinusoidPhase(theta,phaseDegrees){return Math.cos(finite(theta,'Angle')+finite(phaseDegrees,'Phase')*Math.PI/180);}
+export function displacementPF(phaseDegrees){finite(phaseDegrees,'Phase');if(Math.abs(phaseDegrees)>90)throw new RangeError('Passive displacement range is ±90°');return Math.cos(phaseDegrees*Math.PI/180);}
+export function seriesResonance(r,q){nonnegative(r,'Frequency ratio');positive(q,'Quality factor');if(r===0)return 0;return 1/Math.hypot(1,q*(r-1/r));}
+export function seriesRLC({omega,R,L,C,voltageRms}){
+ positive(omega,'Angular frequency');positive(R,'Resistance');positive(L,'Inductance');positive(C,'Capacitance');nonnegative(voltageRms,'RMS voltage');
+ const reactance=omega*L-1/(omega*C),magnitude=Math.hypot(R,reactance),phase=Math.atan2(reactance,R),current=voltageRms/magnitude;
+ return {reactance,magnitude,phase,current,P:current**2*R,Q:current**2*reactance,apparent:voltageRms*current,powerFactor:Math.cos(phase),omega0:1/Math.sqrt(L*C)};
+}
+visualizations.push(['Sinusoidal phase shift','Phase (degrees)',-180,180,5,60,0,2*Math.PI,-1,1,sinusoidPhase,'Angle (rad)','Normalized amplitude','Virtual sinusoid x/A=cos(θ+φ). Change φ: positive phase shifts the waveform earlier; amplitude and period remain unchanged.']);
+firstLabSection.push(0);
+additionalLabs.push([
+ {section:3,spec:['Displacement power factor','Voltage lead φ (degrees)',-90,90,1,30,-90,90,0,1,displacementPF,'Phase φ (deg)','Power factor','Pure sinusoidal passive load model. φ>0 is lagging current; φ<0 is leading. Both equal-magnitude phase angles have the same displacement power factor.','marker']},
+ {section:4,spec:['Series RLC resonance','Quality factor Q',0.5,8,0.1,2,0,3,0,1,seriesResonance,'Frequency ratio ω/ω₀','Normalized current','Fixed virtual RMS source and positive R,L,C. All curves peak at resonance r=1; increasing Q narrows the peak. The value at zero is the analytical limiting value.']}
+]);
+additionalModels.push({id:'ell1000-ac-series-rlc',title:'Series RLC analyser',units:{omega:'rad/s',R:'Ω',L:'H',C:'F',voltageRms:'V'},model:seriesRLC,assumptions:'Ideal positive series R,L,C, single-frequency sinusoidal steady state; RMS voltage magnitude.'});
