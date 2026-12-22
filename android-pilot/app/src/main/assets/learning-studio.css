@@ -80,3 +80,7 @@
 .studio-stream .visualization label{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .studio-stream .visualization input[type=range]{min-width:0;max-width:100%}
 .studio-stream figure img{display:block;max-width:100%;height:auto}
+/* Scroll within a topic if an imported equation/table intrinsically exceeds
+   its container. Topic content remains reachable; the sticky jump menu does not move horizontally. */
+.studio-stream .studio-topic{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
+.studio-stream .studio-heading,.studio-right,.studio-left{overflow-x:auto;max-width:100%}
