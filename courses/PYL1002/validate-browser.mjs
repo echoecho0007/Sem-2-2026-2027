@@ -26,10 +26,11 @@ let browser;try{
   console.log('PASS chapter',i+1,d.chapter.title);
   await page.getByRole('button',{name:'← Chapter index',exact:true}).click();
  }
- await nav('Visuals');const choose=page.getByLabel('Choose offline simulation');await choose.waitFor();
+ await nav('Visuals');const choose=page.locator('select[aria-label="Choose offline simulation"]');await choose.waitFor({state:'attached'});assert.equal(await choose.locator('option').count(),labs.length);
  for(let i=0;i<labs.length;i++){await choose.selectOption(String(i));const lab=page.locator('.pyl-lab');assert.equal(await lab.getAttribute('data-lab'),labs[i].title);assert(await lab.locator('svg').count());for(const c of labs[i].controls){const input=lab.getByLabel(c.label,{exact:true});if(c.options)await input.selectOption(c.options.at(-1));else await input.fill(String(c.max));assert.equal(await lab.locator('.pyl-metrics').count(),1)}await lab.getByRole('button',{name:'Reset',exact:true}).click()}
  await nav('Practice');await page.getByText('202 matching questions',{exact:true}).waitFor();
  await nav('Formulas');assert.equal(await page.locator('.math-error').count(),0);
  await nav('Attendance');assert.equal(await page.locator('html').getAttribute('data-course'),'PYL1002');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS all 10 chapters, all 41 labs and controls, practice, formula rendering, persisted checklist and topic state, mobile layout; no JS errors or external requests');
 }finally{await browser?.close();server.close()}
+
