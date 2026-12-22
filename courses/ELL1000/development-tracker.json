@@ -1,32 +1,36 @@
 {
-  "phase": "3 initial academic authoring; phases 1–2 initial audit and plan",
+  "phase": "3–5: chapters 1–3 learning data, figures, model functions and cumulative revision authored; phase 6 partial module integration; phase 7 partial QA",
   "baseline": "82c55c9f2caeb27e499c424be24516238c4ca072",
   "previousBranchHead": "dbbb2c60e391836676f5e45b91d1a2bf5903ff29",
   "chaptersPlanned": 11,
-  "chaptersAuthored": 1,
+  "chaptersAuthored": 3,
   "chaptersFinal": 0,
   "topicCountPlanned": 59,
-  "illustrationsAuthored": 2,
-  "interactiveModels": 1,
-  "formulas": 14,
-  "questions": 10,
-  "revisionGroupsCompleted": 0,
-  "chapterRevisionNotes": 1,
+  "illustrationsAuthored": 17,
+  "interactiveModels": 3,
+  "formulas": 56,
+  "questions": 35,
+  "revisionGroupsCompleted": 1,
+  "chapterRevisionNotes": 3,
   "officialScopeAreasMapped": 11,
   "releaseReady": false,
   "qa": {
-    "executed": "Six analytical model checks and structural ID/boundary checks in authoring tool before commit",
-    "nodeTest": "Added; not executed in Node in this turn",
-    "browser": "Not run",
+    "nodeTest": "Executed: 14 named test groups passed (module structure, ID uniqueness, diagrams, graph domains, grounded nodal solver, limiting and energy checks).",
+    "svg": "All 17 SVGs parsed as XML; 15 new diagrams rasterized at width 350 in Inkscape, visually inspected, four corrected and rerendered.",
+    "browser": "Not run in shared runtime",
     "android": "Not run",
-    "desktop": "Not run"
+    "desktop": "Not run",
+    "fullRegistryTests": "Not run: full repository checkout unavailable in local environment; course files retrieved via GitHub connector."
   },
   "outstanding": [
-    "Independent academic review and deepen chapter 1",
-    "Author chapters 2–11, visuals, problem banks and cumulative revision",
-    "Verify instructor, slot/group, assessment, attendance and lab manual",
-    "Add approved supervised lab resources, virtual analyses and test coverage",
-    "Shared runtime analysis integration review; device and offline validation",
-    "Final handover and pull request after full development"
-  ]
+    "Independent academic review, deepen all authored chapters with additional material and harder problems as needed",
+    "Author Chapters 4–11, visuals, problem banks and remaining revision groups",
+    "Verify final registration, instructor, X/group mapping, evaluation, attendance and official lab manual; screenshot status Waiting",
+    "Expose additional nodal/RL/load-power numerical models inside approved shared analysis/notes UI; add lab workspace using official supervised material and virtual simulations",
+    "Full runtime, offline, mobile/desktop, backup/restore and Android build QA",
+    "Final handover and pull request after completion"
+  ],
+  "topicsAuthored": 17,
+  "additionalNumericalModelsWithoutUI": 3,
+  "previousCheckpointCommit": "56a5be0f391feea3ab63eda9b5209425f002795d"
 }

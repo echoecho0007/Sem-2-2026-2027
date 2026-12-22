@@ -1,0 +1,10 @@
+// Original cumulative revision for shared revision renderer. Not an official assessment structure.
+export const foundationRevision=[
+ 'Quantities and references: i=dq/dt, v_ab=V_a−V_b, p=vi with current entering positive terminal. Positive resistor dissipates i²R; negative absorbed power indicates delivery. Energy is the time integral of power. Check SI prefixes: V/kΩ=mA and V²/kΩ=mW.',
+ 'Networks: nodes are equipotential ideal connections. Series R add, parallel G add. KCL sums signed currents, KVL sums signed potential changes. Use independent equations, supernodes for ideal voltage constraints, supermeshes for current constraints. Verify with residual and power checks.',
+ 'Equivalents: superpose signed voltages or currents, not powers. Thévenin v=V_oc−R_th i; Norton I_N=V_oc/R_th. Retain controlled sources for test-source resistance. Δ–Y preserves three-terminal response. Matching load maximizes load power for a fixed positive R_th port, not actual system efficiency.',
+ 'Dynamic elements: i_C=C dv_C/dt and v_L=L di_L/dt. Electric and magnetic energies Cv²/2 and Li²/2. For uncoupled components C adds in parallel, L adds in series. Finite currents/voltages enforce continuity of capacitor voltage/inductor current.',
+ 'First-order workflow: find x(0−), transfer state by continuity, identify final topology and x∞, derive τ=R_seen C or L/R_seen. Use x=x∞+(x₀−x∞) exp(−t/τ). At τ, 63.2% of change is complete; at 5τ a nonzero residual remains. Source-free stored energy decays with exp(−2t/τ).',
+ 'Energy and coupling: constant-source RC settling dissipation C(V_f−v₀)²/2. Compare source energy, storage change and loss using passive signs. With coupled inductors under consistent dot references W=½L₁i₁²+Mi₁i₂+½L₂i₂²; |M|≤√(L₁L₂).',
+ 'Common mistakes: classify series/parallel by node connectivity rather than appearance; never interpret a negative reference current as an algebra error without checking; never use zero initial voltage or current unless justified; do not mistake terminal equivalence for internal loss equivalence; specify whether a response is instantaneous, at 0+, or settled.'
+];

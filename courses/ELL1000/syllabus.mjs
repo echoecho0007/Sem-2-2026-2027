@@ -68,7 +68,7 @@ export default [
       }
     ],
     "artifactPlan": "Nodal solver; divider loading",
-    "status": "planned-not-authored"
+    "status": "authored-draft-review-pending"
   },
   {
     "id": "ell1000-transients",
@@ -99,7 +99,7 @@ export default [
       }
     ],
     "artifactPlan": "RC/RL response and energy",
-    "status": "planned-not-authored"
+    "status": "authored-draft-review-pending"
   },
   {
     "id": "ell1000-ac",
@@ -358,3 +358,4 @@ export default [
     "status": "planned-not-authored"
   }
 ]
+

@@ -13,3 +13,11 @@ Existing registry already imports index.mjs. Use existing chapter blocks, sectio
 
 ## Validation and continuation
 Run node courses/ELL1000/test.mjs and node tests/modules.test.mjs from repository root. Numerical and structure checks were executed on in-memory authoring data, not the committed Node module; full build, browser, physical device, offline and backup validation pending. Read development-tracker.json and syllabus.mjs before continuing. Author chapters 2–11 and expand chapter 1 as needed. Do not submit final PR until complete and reviewed.
+
+
+## Development checkpoint 2 — circuit foundations
+- Chapters 2–3 now contain original structured explanations, derivations, checkpoint questions and worked solutions, using Hughes chapters 3–5 and 8 as the primary academic references; chapter 1 blocks and practice IDs retained.
+- Chapter plan: 3 of 11 drafted, 17 mapped topics authored, 56 categorized formulas, 35 original practice items (new tutorial selections are question IDs, reused rather than duplicated), 17 original SVG diagrams, 3 shared graph definitions and one cumulative revision group. The bank marks and difficulty are suggestions, not instructor-issued examination patterns.
+- Three extra numerical model APIs (normalized load-power curve, RL transient and grounded nodal solve) are exported for a **future approved adapter**, not claimed as functioning independent application UI. The existing shared graph adapter is used for I–V, divider loading and RC response. No external runtime dependencies.
+- Read the project-provided registration screenshot: ELL1000 is shown as X, 4 credits, General Engineering, instructor Madhusudan Singh, but registration status is Waiting and course plan Not Available. This supports the provisional allocation, not final registration or group mapping. The uploaded official semester calendar agrees with the previously recorded teaching dates and substitutions; no scheduling data was auto-applied.
+- Executed `node courses/ELL1000/test.mjs` locally (14 named groups passing); all SVG files parsed, new diagrams rendered in Inkscape at 350 px and inspected. Full shared renderer, registry, offline, backup/restore, Android and device testing remain pending. No global or other-course changes.
