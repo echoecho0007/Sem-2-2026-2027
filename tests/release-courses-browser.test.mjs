@@ -42,7 +42,16 @@ try{
   }
   await nav('Formulas');assert.equal(await page.locator('main .equation').count(),course.chapters.reduce((n,c)=>n+c.formulas.length,0));assert.equal(await page.locator('.math-error').count(),0);
   await nav('Practice');await page.getByText(/matching questions/).first().waitFor();assert.equal(await page.locator('.math-error').count(),0);
-  if(code==='AML2080'){await page.getByText('Practice scope',{exact:true}).waitFor();await nav('Analysis');await page.locator('main input,main select').first().waitFor();await page.screenshot({path:'qa-screenshots/AML2080-analysis.png'});}
+  if(code==='AML2080'){
+   const scope=page.locator('main select').nth(4);
+   assert.equal(await scope.locator('option').first().textContent(),'All material');
+   const match=page.getByText(/matching questions/).first(),all=Number((await match.textContent()).split(' ')[0]);
+   await scope.selectOption('0');
+   const scoped=Number((await match.textContent()).split(' ')[0]);assert(scoped>0&&scoped<all,'revision scope should filter questions');
+   await nav('Analysis');await page.getByRole('heading',{name:'Heat transfer analysis',exact:true}).waitFor();
+   await page.getByRole('button',{name:'Calculate',exact:true}).first().click();await page.getByText(/Power \(W\) =/).first().waitFor();
+   await page.screenshot({path:'qa-screenshots/AML2080-analysis.png'});
+  }
   await nav('Revision');assert.equal(await page.locator('main article h2').count(),Math.ceil(count/3));assert.equal(await page.locator('.math-error').count(),0);
  }
  // PYL is also covered by the detailed dedicated test; capture its real rendered UI here.
