@@ -1,0 +1,2051 @@
+### ELL1000 — Chapter 11
+
+### Measurement, Instruments and Practical Integration 🔥
+
+Final chapter · Introduction to Electrical Engineering
+
+11 / 11
+
+We've reached the final chapter! From Kirchhoff's laws and electromagnetic induction to electrical machines, operational amplifiers and comparators, we have covered the major theoretical foundations of ELL1000.
+
+Now we will connect everything through measurement and instrumentation.
+
+The central question of this chapter is deceptively simple:
+
+How do we measure an electrical or physical quantity without significantly disturbing the system being measured?
+
+### 11.1 Fundamentals of measurement
+
+Measurement is the process of determining the numerical value of a physical quantity relative to an established standard.
+
+A measuring instrument is itself a physical system. Connecting it to another system can change the quantity we intend to measure.
+
+An ideal instrument would have perfect accuracy, infinite resolution, instantaneous response and no influence on the system.
+
+Real instruments have limitations. Understanding these limitations is just as important as understanding their readings.
+
+### 11.2 Understanding measuring instruments
+
+Our primary textbook references for this chapter are Hughes Chapters 46 and 47, supplemented by the laboratory-related topics identified in the ELL1000 course plan.
+
+![KYORITSU KEW1110 KYORITSU ANALOGUE MULTIMETER   - Radio Parts](https://images.openai.com/static-rsc-4/EIjBWQiv4X_5pRCf0EImOF28dAVO1VS3jZbIK7EHl7-TlpeBvutBkEpZAUIWbaXGY2wYftjnY5DKbUAGBuAQc0dtlchMAH88Zm47aJNU-gIKfNv-5Nkt7PW3TXp9QJbnB1RQOmu_PACUSx2EKx7oVbEyVf_uhdSpOlhkCNJMn8xxOpDsFISKxjD6QeAS7mju?purpose=fullsize)
+
+Analogue instrument
+
+Represents a measured quantity through continuous pointer displacement.
+
+![Robot or human?](https://images.openai.com/static-rsc-4/_YRR2dNKpu25l5LO-QFtYlWB6Ykgl-c1Ikmvbfz1xUPH0DBLMflOxkvLgk6XXlzScboj96-L3Ug8Pf1bvaR-UFyZ1UQ1EIM02jZywGRUOtSwJKl6AbX__ni0nPkI_Hc-h9HHh4hfoZYIklDXoJK688JpDQ8J533iUCfyGv8JDUPbQqjr0z3QgYJzU9unBlcG?purpose=fullsize)
+
+Digital instrument
+
+Represents a measured quantity numerically using discrete codes.
+
+![Tektronix TDS3012B-NV 100MHz Digital Oscilloscope | eBay](https://images.openai.com/static-rsc-4/9nM-V6TjcBUlz3hLJmnQXEQhjqP8APkW_xnx2J6XrL7_giUauxYoBwQdBDU4Ks8RfGKXTegO_-C3Zz0BdUtRFAZ6ielDcvPglty24ZIS7smtb3ad4lGcE_UTgkh5VbNGF0-Gb1UpNhzIfwAqTQsdIZiWf7MpFriksGUJFogDkPXrmZIgzylouOA7xHxAWSCR?purpose=fullsize)
+
+Oscilloscope
+
+Displays the variation of an electrical signal with time.
+
+![Buy RS PRO RSFG-2110 Function Generator, 25MHz Max, FM Modulation Model No 1919722 Online at Best Prices - Industrybuying.](https://images.openai.com/static-rsc-4/yaiQkGVSeDTM31EI7AXnXnZbXsS-DMpy4SLYLYjQoYqBUIMGBwh41AH6lvWNuT0oEDsCzs98jOYS2sozpNdr57vWe0UOsSUTgb3zDBt7D83PdOJkcXqevTCZK9tYB4oo-rFBOEv9imJ1k-y87-odlLCZIhYaHXE4qLPmasD82slasxBf56EeQGWfrYEhgTsK?purpose=fullsize)
+
+Function generator
+
+Produces controlled electrical test signals.
+
+| Instrument         | Quantity                                     |
+| ------------------ | -------------------------------------------- |
+| Ammeter            | Current                                      |
+| Voltmeter          | Potential difference                         |
+| Ohmmeter           | Resistance                                   |
+| Wattmeter          | Active power                                 |
+| LCR meter          | Inductance, capacitance and resistance       |
+| Oscilloscope       | Waveform, amplitude, time and phase          |
+| Frequency counter  | Frequency                                    |
+| Function generator | Generates signals rather than measuring them |
+
+### 11.3 Accuracy, precision, resolution and sensitivity
+
+These four concepts are frequently confused, but they describe fundamentally different properties.
+
+Accurate and precise
+
+Precise but inaccurate
+
+Accurate on average, imprecise
+
+Inaccurate and imprecise
+
+### Accuracy
+
+Closeness of a measured value to its true or accepted reference value.
+
+### Precision
+
+Closeness of repeated measurements to one another under specified conditions.
+
+An instrument can be highly precise but inaccurate because of a systematic offset.
+
+### Resolution
+
+The smallest change in the measured quantity that the instrument can distinguish.
+
+For example, a digital voltmeter displaying 2.345 V has a displayed increment of 0.001 V on that range. This does not necessarily mean its accuracy is 0.001 V.
+
+### Sensitivity
+
+The change in instrument output per unit change in input.
+
+If the output is , then the local sensitivity is
+
+\\boxed{S=\\frac{dy}{dx}}
+
+For a linear instrument,
+
+y=Sx+b
+
+where is the zero offset.
+
+### 11.4 Measurement errors
+
+Let the reference value be and the measured value be .
+
+The signed measurement error is
+
+\\boxed{e=x_m-x_t}
+
+The absolute error magnitude is
+
+\\boxed{|e|=|x_m-x_t|}
+
+The relative error is
+
+\\boxed{e_r=\\frac{x_m-x_t}{x_t}}
+
+The percentage error magnitude is
+
+\\boxed{\\%e=\\frac{|x_m-x_t|}{|x_t|}\\times100}
+
+Relative error requires a nonzero reference value.
+
+### Interactive measurement error calculator
+
+Reference voltage (V)
+
+Measured voltage (V)
+
+Signed error
+
+### -0.1500 V
+
+Percentage error
+
+### 3.000%
+
+### Types of measurement errors
+
+| Error        | Origin                           | Example                     |
+| ------------ | -------------------------------- | --------------------------- |
+| Systematic   | Consistent measurement bias      | Incorrect calibration       |
+| Random       | Unpredictable fluctuations       | Electronic noise            |
+| Gross        | Human or procedural mistake      | Incorrect reading           |
+| Loading      | Instrument changes the system    | Finite voltmeter resistance |
+| Quantisation | Finite digital resolution        | ADC rounding                |
+| Dynamic      | Instrument cannot follow changes | Limited bandwidth           |
+
+Averaging repeated measurements can reduce independent random errors, but it does not generally eliminate systematic errors.
+
+### 11.5 Ideal and practical voltmeters
+
+A voltmeter measures the potential difference between two nodes.
+
+Ideally, it should draw no current.
+
+Therefore,
+
+\\boxed{R_{V,\\text{ideal}}\\rightarrow\\infty}
+
+A practical voltmeter has a finite input resistance .
+
+Consequently, it draws a small current:
+
+I_V=\\frac{V}{R_V}
+
+This changes the circuit and introduces loading error.
+
+### 11.6 Voltmeter loading — complete derivation
+
+Recall Thévenin's theorem from Chapter 2.
+
+Any linear two-terminal resistive network can be represented by an equivalent voltage source and resistance .
+
+The true open-circuit voltage is
+
+V_{\\rm true}=V_{\\rm th}
+
+After including the voltmeter resistance, voltage division gives
+
+\\boxed{V_m=V_{\\rm th}\\frac{R_V}{R_{\\rm th}+R_V}}
+
+Therefore, the relative loading error is
+
+\\frac{V_{\\rm th}-V_m}{V_{\\rm th}}
+=1-\\frac{R_V}{R_{\\rm th}+R_V}
+
+Hence,
+
+\\boxed{\\epsilon_V=\\frac{R_{\\rm th}}{R_{\\rm th}+R_V}}
+
+For negligible loading,
+
+\\boxed{R_V\\gg R_{\\rm th}}
+
+### Interactive loading simulator
+
+Thévenin source voltage = 5 V
+
+Source resistance
+
+100 kΩ
+
+Voltmeter resistance
+
+1000 kΩ
+
+DC VOLTAGE
+
+### 4.5455 V
+
+True voltage
+
+5.000 V
+
+Measured voltage
+
+4.545 V
+
+Loading error
+
+### 9.091%
+
+### Worked example 1
+
+A network has
+
+V_{\\rm th}=5\\text{ V},\\quad R_{\\rm th}=100\\text{ k}\\Omega
+
+A voltmeter has
+
+R_V=1\\text{ M}\\Omega
+
+Then
+
+V_m=5\\frac{1000}{100+1000}\\boxed{V_m=4.5455\\text{ V}}
+
+The loading error is
+
+\\boxed{\\epsilon_V=9.09\\%}
+
+Even a voltmeter with a resistance of one megaohm can introduce substantial error if the source resistance is sufficiently large.
+
+### 11.7 Ideal and practical ammeters
+
+An ammeter measures the current passing through a branch.
+
+An ideal ammeter introduces no additional resistance:
+
+\\boxed{R_{A,\\text{ideal}}=0}
+
+For a simple resistive circuit, the original current is
+
+I_{\\rm true}=\\frac{V}{R}
+
+Including the ammeter resistance,
+
+I_m=\\frac{V}{R+R_A}
+
+The relative loading error becomes
+
+\\boxed{\\epsilon_A=\\frac{R_A}{R+R_A}}
+
+For negligible loading,
+
+\\boxed{R_A\\ll R}
+
+### Burden voltage
+
+The potential difference introduced across an ammeter is called its burden voltage.
+
+In a simple resistive model,
+
+\\boxed{V_b=I_mR_A}
+
+### Worked example 2
+
+Consider an abstract circuit with
+
+V=2\\text{ V},\\quad R=20\\Omega
+
+and ammeter resistance
+
+R_A=1\\Omega
+
+Without the instrument,
+
+I_{\\rm true}=\\frac2{20}=100\\text{ mA}
+
+With the instrument,
+
+I_m=\\frac2{21}=95.238\\text{ mA}
+
+Therefore,
+
+\\boxed{\\epsilon_A=4.762\\%}
+
+The burden voltage is
+
+\\boxed{V_b=95.238\\text{ mV}}
+
+### 11.8 Fundamental comparison
+
+| Property               | Voltmeter                  | Ammeter                            |
+| ---------------------- | -------------------------- | ---------------------------------- |
+| Measured quantity      | Voltage                    | Current                            |
+| Circuit representation | Parallel                   | Series                             |
+| Ideal resistance       | Infinite                   | Zero                               |
+| Practical objective    | Very high input resistance | Very low series resistance         |
+| Loading mechanism      | Draws additional current   | Introduces additional voltage drop |
+
+These are theoretical circuit models. Actual instrument connections, ratings and laboratory procedures must follow the approved supervised lab instructions.
+
+### 11.9 Permanent-magnet moving-coil instrument
+
+The permanent-magnet moving-coil instrument, abbreviated PMMC, provides a beautiful connection between electromagnetism and mechanical equilibrium.
+
+![PPT - Lecture 8 Magnetic Fields Ch. 29 PowerPoint Presentation, free download - ID:587552](https://images.openai.com/static-rsc-4/vlykx47L9EB1s6kGEfZzeOARJhskhz16zDHyxXs6t4s1w5STOszMVPNuJWHdKftQ6mWNuiTaNN1CCfjqdyFd43gwxLm2br78-XIewFhOTLi_dGhbTtGqL4UOczQI41SykWLEaI4kYjFqgKnhe1O-UdpXtOSb4wodvj4ZPJgznLr3BoP4QC6ClRCJcxuPpDBt?purpose=fullsize)
+
+Its main elements are a permanent magnet, a current-carrying coil, a pointer, controlling springs and a damping mechanism.
+
+From Chapter 5, the torque on a current-carrying coil in a magnetic field is
+
+\\tau=NBIA\\sin\\theta
+
+For the ideal radial magnetic field arrangement of a PMMC instrument,
+
+\\boxed{\\tau_e=NBIA}
+
+where is the number of turns and is the coil area.
+
+The controlling spring produces an opposing torque:
+
+\\tau_s=k\\alpha
+
+where is the pointer deflection.
+
+At equilibrium,
+
+\\tau_e=\\tau_s
+
+Therefore,
+
+NBIA=k\\alpha
+
+and
+
+\\boxed{\\alpha=\\frac{NBA}{k}I}
+
+This proves that pointer deflection is proportional to current under the ideal model.
+
+Hence, the PMMC instrument has a uniform scale.
+
+### Mechanical dynamics
+
+The motion of the pointer can be represented by
+
+\\boxed{
+J\\ddot\\alpha+c\\dot\\alpha+k\\alpha=NBAI(t)
+}
+
+where is the rotational inertia and is the damping coefficient.
+
+This is precisely the rotational equivalent of a mass-spring-damper system.
+
+### Interactive pointer response
+
+Damping ratio ζ
+
+0.30
+
+Underdamped — oscillatory response
+
+Ideal second-order instrument model with zero initial displacement and velocity.
+
+The damping ratio is
+
+\\boxed{\\zeta=\\frac{c}{2\\sqrt{kJ}}}
+
+This demonstrates why mechanical dynamics are important even in electrical measuring instruments.
+
+### 11.10 Analogue instrument range extension
+
+A sensitive moving-coil instrument has internal resistance and full-scale current .
+
+The textbook treats range extension using series multiplier resistances and parallel shunt resistances in Chapter 47.
+
+### Voltmeter model
+
+For a theoretical full-scale voltage , the total required resistance is
+
+R_{\\rm total}=\\frac{V_F}{I_m}
+
+Therefore, the additional series resistance is
+
+\\boxed{R_s=\\frac{V_F}{I_m}-R_m}
+
+### Ammeter model
+
+Let the desired full-scale current be .
+
+The current through the parallel shunt is
+
+I_{\\rm sh}=I_F-I_m
+
+Since both branches have the same voltage,
+
+I_mR_m=(I_F-I_m)R_{\\rm sh}
+
+Thus,
+
+\\boxed{R_{\\rm sh}=\\frac{I_mR_m}{I_F-I_m}}
+
+### Worked example 3 — Textbook-based concept
+
+Consider a hypothetical moving-coil instrument with
+
+I_m=1\\text{ mA},\\qquad R_m=100\\Omega
+
+For a theoretical voltage range of 5 V,
+
+R_s=\\frac5{0.001}-100\\boxed{R_s=4.9\\text{ k}\\Omega}
+
+For a theoretical current range of 10 mA,
+
+R_{\\rm sh}=\\frac{0.001(100)}{0.01-0.001}\\boxed{R_{\\rm sh}=11.11\\Omega}
+
+The numerical values are original, while the underlying problem type follows Hughes Chapter 47.
+
+### 11.11 Digital voltmeters and multimeters
+
+A digital voltmeter converts an analogue voltage into a numerical representation.
+
+Hughes §46.2 illustrates this principle using a comparator, counter and DAC-based conversion system.
+
+This is a direct application of Chapter 10.
+
+A digital ammeter can measure the voltage developed across a known sensing resistance and infer current using
+
+I=\\frac{V_s}{R_s}
+
+A digital ohmmeter can infer resistance from a known test excitation and the resulting voltage or current.
+
+The displayed digits alone do not establish measurement accuracy.
+
+### Digital meter accuracy specification
+
+A common specification has the form
+
+\\pm(a\\%\\text{ of reading}+b\\text{ counts})
+
+If the displayed increment is , the corresponding error limit is
+
+\\boxed{E_{\\max}=\\frac{a}{100}|x_m|+bq}
+
+### Worked example 4
+
+A meter displays
+
+V_m=4.250\\text{ V}
+
+Its accuracy specification is
+
+\\pm(0.5\\%\\text{ of reading}+2\\text{ counts})
+
+with a displayed increment of 1 mV.
+
+The error limit is
+
+E_{\\max}=0.005(4.250)+2(0.001)=0.02325\\text{ V}
+
+Therefore, under the specified operating conditions,
+
+\\boxed{V\\approx4.250\\pm0.02325\\text{ V}}
+
+The corresponding interval is approximately 4.22675–4.27325 V.
+
+### 11.12 RMS measurement and true-RMS instruments
+
+From Chapter 4,
+
+\\boxed{
+V_{\\rm RMS}=\\sqrt{\\frac1T\\int_0^T v^2(t)\\,dt}
+}
+
+RMS represents the equivalent heating effect of a voltage across a fixed resistor.
+
+For a sinusoidal waveform,
+
+V_{\\rm RMS}=\\frac{V_m}{\\sqrt2}
+
+But this conversion is not valid for every waveform.
+
+SineSquareTriangle
+
+Peak voltage
+
+4.0 V
+
+True RMS
+
+### 2.828 V
+
+Average-responding, sine-calibrated meter
+
+### 2.828 V
+
+Ideal comparison for symmetrical, zero-mean periodic waveforms.
+
+| Waveform | True RMS | Rectified average |
+| -------- | -------- | ----------------- |
+| Sine     |          |                   |
+| Square   |          |                   |
+| Triangle |          |                   |
+
+An average-responding meter calibrated for sine waves multiplies the rectified average by approximately 1.1107.
+
+For nonsinusoidal signals, this can produce incorrect readings. A true-RMS instrument estimates RMS directly, subject to its bandwidth, crest-factor and other specifications.
+
+### 11.13 Oscilloscope fundamentals
+
+An oscilloscope is arguably the most important visual instrument in an introductory electronics laboratory.
+
+A voltmeter gives a numerical reading. An oscilloscope reveals how the signal changes with time.
+
+![Oscilloscopes: Introduction | Ham Radio Electronics Course - Ham Radio Base -Powered By Ham CQ DX](https://images.openai.com/static-rsc-4/SW1lsa384qN7anm0V_CsRJ-t9C6YqwLJgAPPg4YoAAAMPhsyVRrf_hLyF0EgpGRvhwXhjCMC3sjg8PjhMeL8JHt7hxp8LEpNYePGq6MN-fbH3dYsF_4vjvndxpLzT8-Po_axEnlxCqpGO5PKh4SVoP-zLZy75rtEYpn6wrIGMKFJCYPu00C195jCrBa13UuZ?purpose=fullsize)
+
+An oscilloscope can represent amplitude, frequency, period, phase difference, DC offset, transient response, distortion and noise.
+
+### Cathode-ray oscilloscope (CRO)
+
+![What is Cathode Ray Tube (CRT)? Working, Diagram, Construction & Applications](https://images.openai.com/static-rsc-4/ARNdB001p3lJyyOFmV4DYeHhN_pc6a4E4cyPRu7diIZiNcYYNgyzcmKLvatZ1OT_VO8ns1Hxd0gQ0VNLQnESqHjbDw2NI5rDZpPFKuzUwXdtDGwXFzdGlde6rFOGZtm_KzvoakkS4TL-qg1u2TOBhheBacuLNkvq0wTrv69Jo1RFwswoBI--NcHlYForH9Du?purpose=fullsize)
+
+A traditional CRO uses an electron beam. Electric fields deflect the beam horizontally and vertically, and a fluorescent screen makes its position visible.
+
+The vertical deflection represents the input signal, while the horizontal deflection commonly represents time.
+
+### Digital storage oscilloscope (DSO)
+
+A DSO samples the input, digitises it, stores the samples and reconstructs the displayed waveform.
+
+This explains why ADC resolution, sampling frequency and instrument bandwidth are important.
+
+### 11.14 Oscilloscope amplitude and frequency measurement
+
+The two fundamental display scales are:
+
+S_V=\\text{volts per division}S_T=\\text{seconds per division}
+
+If a waveform occupies vertical divisions from its minimum to maximum,
+
+\\boxed{V_{pp}=n_VS_V}
+
+If one complete period occupies horizontal divisions,
+
+\\boxed{T=n_TS_T}
+
+Therefore,
+
+\\boxed{f=\\frac1{n_TS_T}}
+
+For a sinusoidal waveform with zero DC offset,
+
+\\boxed{V_{\\rm RMS}=\\frac{V_{pp}}{2\\sqrt2}}
+
+### Interactive virtual oscilloscope
+
+CH1: 1 V/div
+
+2 ms/div
+
+Peak amplitude
+
+2.0 V
+
+Signal frequency
+
+100 Hz
+
+DC offset
+
+0.0 V
+
+Vertical scale1 V/div
+
+Time scale2 ms/div
+
+Peak-to-peak voltage
+
+### 4.00 V
+
+Period
+
+### 10.000 ms
+
+Vertical divisions, peak-to-peak
+
+### 4.00
+
+Horizontal divisions per period
+
+### 5.00
+
+AC component RMS
+
+### 1.414 V
+
+Total RMS including offset
+
+### 1.414 V
+
+Virtual ideal oscilloscope. Signals exceeding the selected display range are clipped visually.
+
+Observe that changing volts per division changes the displayed size, not the actual signal voltage.
+
+Similarly, changing time per division changes the displayed number of cycles, not the actual signal frequency.
+
+### Worked example 5
+
+An oscilloscope displays a sinusoidal waveform occupying six vertical divisions peak-to-peak and four horizontal divisions per period.
+
+Given
+
+S_V=0.5\\text{ V/div}S_T=2\\text{ ms/div}
+
+we obtain
+
+V_{pp}=6(0.5)=3\\text{ V}V_m=1.5\\text{ V}\\boxed{V_{\\rm RMS}=1.061\\text{ V}}
+
+The period is
+
+T=4(2)=8\\text{ ms}
+
+Therefore,
+
+\\boxed{f=125\\text{ Hz}}
+
+### 11.15 Phase difference measurement
+
+Consider two sinusoidal signals of equal frequency:
+
+v_1(t)=V_1\\sin\\omega tv_2(t)=V_2\\sin(\\omega t-\\phi)
+
+The second signal lags the first by .
+
+If their corresponding zero crossings are separated by ,
+
+\\phi=\\omega\\Delta t
+
+Since
+
+\\omega=\\frac{2\\pi}{T}
+
+we obtain
+
+\\boxed{\\phi=2\\pi\\frac{\\Delta t}{T}}
+
+In degrees,
+
+\\boxed{\\phi=360^\\circ\\frac{\\Delta t}{T}}
+
+### Interactive phase measurement
+
+Phase lag
+
+60°
+
+Frequency
+
+100 Hz
+
+Time displacement
+
+### 1.667 ms
+
+Period
+
+### 10.000 ms
+
+### Worked example 6
+
+Two waveforms have a frequency of 200 Hz. The second waveform reaches its corresponding peak 0.75 ms after the first.
+
+T=\\frac1{200}=5\\text{ ms}
+
+Therefore,
+
+\\phi=360^\\circ\\frac{0.75}{5}\\boxed{\\phi=54^\\circ\\text{ lagging}}
+
+### 11.16 Lissajous figures
+
+An oscilloscope can also represent one signal along the horizontal axis and another along the vertical axis.
+
+Suppose
+
+x=A\\sin\\omega ty=B\\sin(\\omega t+\\phi)
+
+Using the angle-addition identity,
+
+\\frac yB=\\sin\\omega t\\cos\\phi+
+\\cos\\omega t\\sin\\phi
+
+Since
+
+\\sin\\omega t=\\frac xA
+
+we obtain
+
+\\frac yB-\\frac xA\\cos\\phi
+=\\cos\\omega t\\sin\\phi
+
+Squaring and simplifying,
+
+\\boxed{
+\\frac{x^2}{A^2}+\\frac{y^2}{B^2}
+-\\frac{2xy}{AB}\\cos\\phi=\\sin^2\\phi
+}
+
+This is generally the equation of an ellipse.
+
+### Interactive Lissajous visualisation
+
+Phase parameter
+
+45°
+
+Horizontal frequency ratio
+
+123
+
+Vertical frequency ratio
+
+123
+
+Equal frequencies: the figure represents a fixed phase difference.
+
+For equal amplitudes and frequencies:
+
+0°
+
+45°
+
+90°
+
+180°
+
+At ,
+
+|y|=B|\\sin\\phi|
+
+Therefore,
+
+\\boxed{|\\sin\\phi|=\\frac{|y_0|}{B}}
+
+The intercept ratio alone does not uniquely determine the phase quadrant or whether a signal leads or lags.
+
+### 11.17 Oscilloscope bandwidth, sampling and triggering
+
+### Bandwidth
+
+An oscilloscope has a limited frequency response.
+
+For a simple first-order model,
+
+|H(f)|=\\frac1{\\sqrt{1+(f/f_B)^2}}
+
+At the bandwidth frequency ,
+
+|H(f_B)|=\\frac1{\\sqrt2}
+
+Thus, the displayed amplitude is approximately 70.7% of the input amplitude.
+
+This corresponds to the familiar −3 dB point.
+
+### Rise time
+
+For a first-order system,
+
+y(t)=1-e^{-t/\\tau}
+
+The time required to rise from 10% to 90% is
+
+t_r=\\tau\\ln9
+
+Since
+
+f_B=\\frac1{2\\pi\\tau}
+
+we obtain
+
+\\boxed{t_r\\approx\\frac{0.35}{f_B}}
+
+This relationship is model-dependent but widely useful.
+
+### Sampling
+
+A digital oscilloscope must acquire samples rapidly enough to represent the signal.
+
+Recall the ideal sampling condition:
+
+f_s>2f_{\\max}
+
+In practice, accurate waveform shape and transient measurements often require substantially more samples.
+
+### Triggering
+
+Triggering establishes a repeatable time reference for waveform acquisition.
+
+Without a consistent trigger reference, successive waveform acquisitions can appear to move horizontally across the display.
+
+### 11.18 Function generators
+
+A function generator produces a controlled electrical signal that can be represented mathematically.
+
+Sine
+
+Square
+
+Triangle
+
+For a sinusoidal output,
+
+\\boxed{v(t)=V_{\\rm DC}+V_m\\sin(2\\pi ft+\\phi)}
+
+The important parameters are frequency, amplitude, offset, phase, waveform shape and, for pulse waveforms, duty cycle.
+
+### RMS with DC offset
+
+Consider
+
+v(t)=V_{\\rm DC}+V_m\\sin\\omega t
+
+Squaring and averaging over one period,
+
+V_{\\rm RMS}^2=
+V_{\\rm DC}^2+
+2V_{\\rm DC}V_m\\overline{\\sin\\omega t}
++V_m^2\\overline{\\sin^2\\omega t}
+
+Since
+
+\\overline{\\sin\\omega t}=0,\\qquad
+\\overline{\\sin^2\\omega t}=\\frac12
+
+we obtain
+
+\\boxed{
+V_{\\rm RMS}=\\sqrt{V_{\\rm DC}^2+\\frac{V_m^2}{2}}
+}
+
+### Output impedance
+
+A real function generator has finite output impedance.
+
+In a resistive Thévenin model,
+
+\\boxed{V_L=V_{\\rm oc}\\frac{R_L}{R_s+R_L}}
+
+For a matched load ,
+
+V_L=\\frac{V_{\\rm oc}}2
+
+This explains why an instrument's specified amplitude may differ depending on its assumed load impedance.
+
+### 11.19 Wheatstone bridge
+
+The Wheatstone bridge is an important resistance-measurement network covered in Hughes §47.10.
+
+It is also fundamental to strain gauges and experimental mechanics.
+
+The bridge is balanced when the detector current is zero.
+
+At balance,
+
+V_A=V_B
+
+The left-side voltage is
+
+V_A=V_s\\frac{R_2}{R_1+R_2}
+
+The right-side voltage is
+
+V_B=V_s\\frac{R_x}{R_3+R_x}
+
+Equating,
+
+\\frac{R_2}{R_1+R_2}
+=\\frac{R_x}{R_3+R_x}
+
+Cross-multiplying,
+
+R_2R_3+R_2R_x=R_1R_x+R_2R_x
+
+Hence,
+
+\\boxed{R_1R_x=R_2R_3}
+
+or
+
+\\boxed{R_x=\\frac{R_2R_3}{R_1}}
+
+### Interactive Wheatstone bridge
+
+R1
+
+100 Ω
+
+R2
+
+100 Ω
+
+R3
+
+200 Ω
+
+Rx
+
+150 Ω
+
+Open-circuit bridge output
+
+### 0.3571 V
+
+Required Rx for balance
+
+### 200.00 Ω
+
+Bridge unbalanced
+
+Ideal unloaded detector model.
+
+### Worked example 7
+
+Given
+
+R_1=200\\Omega,\\quad R_2=300\\Omega,\\quad R_3=400\\Omega
+
+At balance,
+
+R_x=\\frac{300(400)}{200}\\boxed{R_x=600\\Omega}
+
+### Why null measurement is powerful
+
+At balance, the detector ideally draws no current.
+
+Consequently, its internal resistance does not affect the ideal balance condition.
+
+This is why null-based measurement methods can achieve high accuracy.
+
+### 11.20 Strain gauges and bridge sensitivity
+
+This section is particularly relevant to Engineering and Computational Mechanics.
+
+A strain gauge converts mechanical deformation into a change in electrical resistance.
+
+![Vibrating Wire Strain Gauge vs. Electrical Strain Gauge : Key Differences](https://images.openai.com/static-rsc-4/-nxgaTqKKmIRM3wyMshpVViVITOl8NnSxsgNXQlTtskalWVlpJ7TvTo98UDTbfhKOt9UDO8wmrd8af_uz0LwsMxrc-c-y-Z8JJpLOcFj0vxjMmZZXaD3OQlP4t7mvY1UjagG4HvwCEVbcNVroxrenmEhHBi1YFQWIPpmWG0B14NQ7FHCkBeUYjLoh2nReHCj?purpose=fullsize)
+
+Resistive strain gauge
+
+![Cantilever beam: (a) schematic diagram, (b) setup with the test fixture... | Download Scientific Diagram](https://images.openai.com/static-rsc-4/KQJo9iRqeYz1G3kbNverWWYyMyTaiGQGYcnCM9qW_y_j59CO-cFPObpwWiVmH3VOVj9v2iTR9Ft_5dL5f970uSes5dc_KWomb5TOLTrApMqmtnvyBMVQWWAcvJPGyYQ_xy-QAuTFqNYsCcyKTqC3AitdmRuUjWh2N6UAZBgy60MiU6TnAgMNH-tlJyIG_2dC?purpose=fullsize)
+
+Experimental strain measurement
+
+Recall
+
+R=\\rho\\frac LA
+
+Taking a first-order logarithmic differential,
+
+\\frac{\\Delta R}{R}
+\\approx\\frac{\\Delta\\rho}{\\rho}
++\\frac{\\Delta L}{L}
+-\\frac{\\Delta A}{A}
+
+For axial strain,
+
+\\varepsilon=\\frac{\\Delta L}{L}
+
+For an isotropic material undergoing small uniaxial deformation,
+
+\\frac{\\Delta A}{A}\\approx-2\\nu\\varepsilon
+
+where is Poisson's ratio.
+
+Thus,
+
+\\frac{\\Delta R}{R}
+\\approx(1+2\\nu)\\varepsilon+\\frac{\\Delta\\rho}{\\rho}
+
+Define the gauge factor:
+
+\\boxed{GF=\\frac{\\Delta R/R}{\\varepsilon}}
+
+Therefore,
+
+\\boxed{\\frac{\\Delta R}{R}=GF\\varepsilon}
+
+### Quarter-bridge derivation
+
+Suppose three bridge resistances equal , while the fourth equals .
+
+For the orientation used in the previous section,
+
+V_A=\\frac{V_s}{2}V_B=V_s\\frac{R+\\Delta R}{2R+\\Delta R}
+
+The output is
+
+V_o=V_A-V_B
+
+Simplifying,
+
+\\boxed{
+V_o=-\\frac{V_s\\Delta R}{2(2R+\\Delta R)}
+}
+
+For small resistance changes,
+
+|\\Delta R|\\ll R
+
+Therefore,
+
+V_o\\approx-\\frac{V_s}{4}\\frac{\\Delta R}{R}
+
+Substituting the gauge-factor relation,
+
+\\boxed{V_o\\approx-\\frac{V_sGF\\varepsilon}{4}}
+
+The sign depends on which bridge arm contains the active gauge and the chosen output polarity.
+
+### Interactive virtual strain measurement
+
+Axial strain
+
+500 µε
+
+Gauge factor
+
+2.0
+
+Ideal amplifier gain
+
+200
+
+Resistance change, 120 Ω gauge
+
+### 0.1200 Ω
+
+Bridge output
+
+### -1.2494 mV
+
+Ideal amplified output
+
+### -0.2499 V
+
+Stress, assuming E = 200 GPa
+
+### 100.0 MPa
+
+Abstract quarter-bridge model with 5 V excitation, ideal amplification and linear-elastic stress calculation.
+
+Notice how a small mechanical deformation becomes a tiny resistance change, then a voltage difference, and finally a measurable electrical signal.
+
+### 11.21 Potentiometer and null measurement
+
+A uniform resistive element carrying constant current has a constant potential gradient.
+
+If its length is and total potential difference is ,
+
+\\boxed{k=\\frac VL}
+
+The potential difference corresponding to length is
+
+\\boxed{V_x=kl}
+
+If two unknown or reference voltages are balanced against the same potential gradient,
+
+V_1=kl_1V_2=kl_2
+
+Dividing,
+
+\\boxed{\\frac{V_1}{V_2}=\\frac{l_1}{l_2}}
+
+At the null condition, the source under measurement ideally supplies no current to the detector.
+
+This distinguishes the classical null potentiometer measurement from ordinary loaded voltage-divider measurements.
+
+### 11.22 Electrical power measurement
+
+A wattmeter measures active electrical power.
+
+The instantaneous power is
+
+p(t)=v(t)i(t)
+
+The average power over one period is
+
+\\boxed{P=\\frac1T\\int_0^T v(t)i(t)\\,dt}
+
+For sinusoidal voltage and current,
+
+\\boxed{P=VI\\cos\\phi}
+
+where and are RMS quantities.
+
+### Electrodynamic wattmeter principle
+
+An ideal electrodynamic wattmeter develops torque proportional to the product of the currents in its two interacting coils.
+
+With one current proportional to circuit current and the other proportional to voltage,
+
+\\tau(t)\\propto v(t)i(t)
+
+The average deflection therefore represents average active power.
+
+### Digital wattmeter principle
+
+If corresponding voltage and current samples are available,
+
+\\boxed{P\\approx\\frac1N\\sum_{n=0}^{N-1}v\[n\]i\[n\]}
+
+Similarly,
+
+V_{\\rm RMS}\\approx
+\\sqrt{\\frac1N\\sum_{n=0}^{N-1}v^2\[n\]}I_{\\rm RMS}\\approx
+\\sqrt{\\frac1N\\sum_{n=0}^{N-1}i^2\[n\]}
+
+The power factor is then
+
+\\boxed{PF=\\frac{P}{V_{\\rm RMS}I_{\\rm RMS}}}
+
+This definition also applies to nonsinusoidal periodic signals, whereas the simple expression generally assumes sinusoidal voltage and current.
+
+### 11.23 Calibration and measurement uncertainty
+
+Calibration establishes the relationship between an instrument's indications and known reference values.
+
+A simple linear calibration model is
+
+y=ax+b
+
+where is the reference input and is the instrument indication.
+
+For two calibration points,
+
+\\boxed{a=\\frac{y_2-y_1}{x_2-x_1}}\\boxed{b=y_1-ax_1}
+
+The corrected input estimate is
+
+\\boxed{\\hat x=\\frac{y-b}{a}}
+
+### Interactive calibration model
+
+Ideal
+
+Actual instrument
+
+Gain coefficient
+
+1.08
+
+Zero offset
+
+0.30
+
+y=1.08x+0.30Gain error changes the slope; zero error shifts the calibration curve.
+
+### Repeated measurements
+
+For measurements,
+
+\\boxed{\\bar x=\\frac1n\\sum_{i=1}^n x_i}
+
+The sample standard deviation is
+
+\\boxed{
+s=\\sqrt{\\frac{\\sum_{i=1}^n(x_i-\\bar x)^2}{n-1}}
+}
+
+For independent repeated observations, the estimated standard uncertainty of the mean is
+
+\\boxed{u_{\\bar x}=\\frac{s}{\\sqrt n}}
+
+This does not include all possible systematic uncertainty contributions.
+
+### Uncertainty propagation
+
+If
+
+z=f(x,y)
+
+then, for small independent input uncertainties,
+
+\\boxed{
+u_z^2\\approx
+\\left(\\frac{\\partial f}{\\partial x}u_x\\right)^2+
+\\left(\\frac{\\partial f}{\\partial y}u_y\\right)^2
+}
+
+For correlated inputs, an additional covariance term is required.
+
+### Worked example 8
+
+Resistance is calculated using
+
+R=\\frac VI
+
+Given
+
+V=4.00\\pm0.02\\text{ V}I=0.200\\pm0.002\\text{ A}
+
+assuming independent standard uncertainties,
+
+R=20\\Omega
+
+The relative uncertainty is
+
+\\frac{u_R}{R}=
+\\sqrt{
+\\left(\\frac{u_V}{V}\\right)^2+
+\\left(\\frac{u_I}{I}\\right)^2
+}
+
+Substituting,
+
+\\frac{u_R}{R}=
+\\sqrt{0.005^2+0.01^2}
+
+Therefore,
+
+u_R=0.2236\\Omega
+
+The result may be reported as
+
+\\boxed{R=20.00\\pm0.22\\Omega}
+
+### 11.24 Breadboards and circuit representation
+
+![Breadboard vs Perfboard: The Pros and Cons of Each Platform
+– Learn to Solder Kits](https://images.openai.com/static-rsc-4/8ocYZe1ppjKd2jSuW9WLX6iWSte8-3xSb_AQNgfmHr94J63D6Hy6E1QzahZKoWELB-SxhalfOw1rrjQWHlOtzGnkD9FlHfoVhzGcnfS0fy13Q0zGyoAGXy4a5okypvFDS2MScA2xmerzaSTG9yXqiJwso2AVZVL46ERYfoVgLopAxb8YgSaPCeb1ygBsZ2YS?purpose=fullsize)
+
+A solderless breadboard provides temporary electrical connections between components.
+
+The central conceptual distinction is between a physical arrangement and an electrical circuit topology.
+
+Components may appear close together physically without being electrically connected. Conversely, components separated physically can belong to the same electrical node.
+
+This is precisely the graph-theoretic concept of nodes studied in Chapter 2.
+
+| Circuit theory | Physical representation                   |
+| -------------- | ----------------------------------------- |
+| Node           | Electrically connected group of terminals |
+| Branch         | Component between two nodes               |
+| Loop           | Closed electrical path                    |
+| Reference node | Chosen voltage reference                  |
+| Open circuit   | Interrupted conducting path               |
+| Short circuit  | Very low-impedance connection             |
+
+Breadboard layouts and rail continuity vary between models. The course plan appropriately reserves actual assembly procedures for the laboratory handout.
+
+### 11.25 Sensors and transducers
+
+A transducer converts one form of physical information or energy into another.
+
+A sensor is a device that responds to a measured physical quantity.
+
+![NTC Temperature Sensor With Arduino - Instructables](https://images.openai.com/static-rsc-4/Ebadfz3nOE0JKGv7O97GwvBesBCPePrObpEkLU0EhMMCCVsaMEwYfbx1ztSBrfdSVrfAIkyAX7jXOkQ3xB-pjhF4VsbDDeSEWTIAvNW_BkwD_GGI691tYQ0b1O4YrX8foKhY_IW5JRnCM6VPa3VT28iYZlXYvMFA0cejydiRPsepPcnQ3lI8gejduPtt-XcN?purpose=fullsize)
+
+Thermistor
+
+Temperature-dependent resistance.
+
+![How to connect a Light... | Creative Technology Lab Wiki](https://images.openai.com/static-rsc-4/Pcm8mFZ6uWuQ9aOka_mMaYRjNwXnCjeGKXQUgnDKa3B4IGoWOupiaRUaoYYsok9jDAI82-GCeGZCiFVZYdXrDk7XU4Ux3-vjrOHBSPv7lP6-l7ZGoyujAHQAXZgaz_74J0cJFLJqAgxiLlamnv4kgSXhnRKkTz2hK0Yhs6JWFS7c1Jt2fSJt3TjI7RkqC9SD?purpose=fullsize)
+
+Photoresistor
+
+Light-dependent resistance.
+
+![ストレインゲージ紹介ガイド](https://images.openai.com/static-rsc-4/2MxraA5zuSTVXzSDcKhdGxnmBRPBxyt14lBfi8nF8HHDCmFFo3FFSEFz5kA86BDJdaS4041zUa4WG3V5pEeHjBa9dXYg8M3WWk0qsQhyOON0Q-TACTFp_kCvj4fimPVUlmIsOkc-BSsCiuGhPpl-sqyNe4IQK6rpdhdOiNPff5uzm7u2vrxy498_wYx7hNvf?purpose=fullsize)
+
+Load cell
+
+Mechanical force converted into an electrical signal.
+
+![MEMS | Circuit Digest](https://images.openai.com/static-rsc-4/msnxhiJVVVfCQtsTubN7A7yTzTpPMSi2UsqtT-uR0ZFkpmAzHuOB1fTfWXh6_A3L0PamlU2Imot37-Qjs4VW_UkYXR-oLiCaPLIS_UTnQYdCc3QniNem4buqdAOq1aRloeM6GnyNqm_Bb2sxtFEr0gQmeuZqKQ5sASb3FievD8d-ItdLRg-vSrOt8GTgtia2?purpose=fullsize)
+
+Accelerometer
+
+Acceleration converted into a measurable signal.
+
+A sensor can be characterised by a transfer function
+
+y=f(x)
+
+For a small perturbation around an operating point ,
+
+f(x_0+\\Delta x)
+\\approx f(x_0)+f'(x_0)\\Delta x
+
+Therefore,
+
+\\boxed{\\Delta y\\approx S(x_0)\\Delta x}
+
+where
+
+S(x_0)=f'(x_0)
+
+This is the mathematical basis of local sensor linearisation.
+
+### Sensor signal conditioning
+
+Signal conditioning transforms the sensor output into a form suitable for measurement or processing.
+
+It can include amplification, filtering, offset correction, linearisation, isolation and analogue-to-digital conversion.
+
+The op-amp and comparator circuits studied in Chapters 9 and 10 are central to these operations.
+
+### 11.26 Microcontrollers and data acquisition
+
+A microcontroller is a compact computing system containing a processor, memory and peripheral interfaces.
+
+![Robotics & Automation Series Part 7: Embedded Systems & Microcontrollers - Wasil Zafar](https://images.openai.com/static-rsc-4/sbs8dnrm_Y1hXXOdwJMQ0b_IgpeMf0ibq2tLPV9tNi8OVABa5B_HI5xVPCl7GOO0TCWWPtbFVJ9hZLnnnozmg9_yo7jnO6SKerg99X3AFLbZBnZkLxzziYRRsuHHHGP1ZSZm18jzCeuklU_30I304mWK3sI9zMqeCZU2mI55c9jZPAOUQBjqbbzqa3cHEa9n?purpose=fullsize)
+
+Its role in instrumentation is to convert electrical measurements into useful numerical information.
+
+A typical measurement system follows this structure:
+
+The microcontroller does not directly understand temperature, strain or displacement.
+
+It receives electrical measurements and uses mathematical models to estimate those physical quantities.
+
+For example, if a calibrated sensor satisfies
+
+V_s=Sx+b
+
+then
+
+\\boxed{\\hat x=\\frac{\\hat V_s-b}{S}}
+
+where is the voltage estimated from the digital measurement.
+
+This is the foundation of data acquisition, embedded systems, experimental mechanics and many AI-based sensing applications.
+
+### 11.27 Final integrated case study
+
+### From mechanical force to digital information
+
+This problem brings together almost the entire electronics portion of ELL1000 and demonstrates its relevance to your ECM background.
+
+Consider an idealised force-measurement system with a strain gauge attached to an axially loaded elastic specimen.
+
+Given
+
+E=200\\text{ GPa},\\qquad A=10\\text{ mm}^2F=1000\\text{ N},\\qquad GF=2
+
+The theoretical bridge excitation is 5 V, amplifier magnitude gain is 200, and ADC resolution is 12 bits over a 5 V span.
+
+### Step 1: Mechanical stress
+
+\\sigma=\\frac FA\\sigma=\\frac{1000}{10\\times10^{-6}}\\boxed{\\sigma=100\\text{ MPa}}
+
+### Step 2: Mechanical strain
+
+Using Hooke's law,
+
+\\varepsilon=\\frac{\\sigma}{E}\\varepsilon=\\frac{100\\times10^6}{200\\times10^9}\\boxed{\\varepsilon=500\\text{ µstrain}}
+
+### Step 3: Resistance change
+
+\\frac{\\Delta R}{R}=GF\\varepsilon=2(500\\times10^{-6})\\boxed{\\frac{\\Delta R}{R}=0.001}
+
+For a nominal 120 Ω gauge,
+
+\\boxed{\\Delta R=0.12\\Omega}
+
+### Step 4: Bridge output
+
+Using the small-strain approximation and selecting the positive output polarity,
+
+V_b\\approx\\frac{V_sGF\\varepsilon}{4}V_b\\approx\\frac{5(2)(0.0005)}4\\boxed{V_b\\approx1.25\\text{ mV}}
+
+### Step 5: Signal amplification
+
+V_a=GV_b=200(0.00125)\\boxed{V_a\\approx0.25\\text{ V}}
+
+### Step 6: Digital conversion
+
+The ADC quantisation step is
+
+\\Delta=\\frac5{4096}\\boxed{\\Delta=1.2207\\text{ mV}}
+
+For floor-based encoding,
+
+k=\\left\\lfloor\\frac{0.25}{5/4096}\\right\\rfloor\\boxed{k=204}
+
+The corresponding 12-bit code is
+
+\\boxed{000011001100_2}
+
+### Complete virtual measurement system
+
+Applied force
+
+1000 N
+
+1
+
+Mechanical force
+
+1000 N
+
+2
+
+Mechanical stress
+
+100.00 MPa
+
+3
+
+Mechanical strain
+
+500.00 µε
+
+4
+
+Gauge resistance change
+
+0.1200 Ω
+
+5
+
+Bridge voltage
+
+1.2500 mV
+
+6
+
+Amplified voltage
+
+0.2500 V
+
+7
+
+ADC decimal code
+
+204
+
+12-bit digital representation
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+Idealised linear-elastic, small-strain measurement model. Noise, saturation, temperature effects and calibration errors are neglected.
+
+This single example combines resistance, circuit analysis, bridge networks, operational amplifiers, ADCs, measurement and mechanical engineering.
+
+It is also an example of how physical information becomes data that computational and AI systems can process.
+
+### Chapter 11 — Complete formula sheet
+
+39 of 39 formulas
+
+Signed measurement errore=x_m-x_t
+
+Percentage error\\%e=100|x_m-x_t|/|x_t|
+
+SensitivityS=dy/dx
+
+Voltmeter loadingV_m=V_{th}\\frac{R_V}{R_{th}+R_V}
+
+Voltmeter relative loading error\\epsilon_V=\\frac{R_{th}}{R_{th}+R_V}
+
+Ammeter loadingI_m=\\frac{V}{R+R_A}
+
+Ammeter relative loading error\\epsilon_A=\\frac{R_A}{R+R_A}
+
+Burden voltageV_b=I_mR_A
+
+PMMC electromagnetic torque\\tau=NBAI
+
+PMMC pointer deflection\\alpha=NBAI/k
+
+Instrument dynamicsJ\\ddot\\alpha+c\\dot\\alpha+k\\alpha=NBAI
+
+Damping ratio\\zeta=c/(2\\sqrt{kJ})
+
+Voltmeter multiplier resistanceR_s=V_F/I_m-R_m
+
+Ammeter shunt resistanceR_{sh}=I_mR_m/(I_F-I_m)
+
+Digital meter error limitE_{max}=a|x_m|/100+bq
+
+General RMSV_{RMS}=\\sqrt{\\frac1T\\int_0^T v^2(t)dt}
+
+Oscilloscope peak-to-peak voltageV_{pp}=n_VS_V
+
+Oscilloscope periodT=n_TS_T
+
+Frequencyf=1/T
+
+Sinusoidal RMS voltageV_{RMS}=V_{pp}/(2\\sqrt2)
+
+Phase displacement\\phi=360^\\circ\\Delta t/T
+
+Lissajous ellipsex^2/A^2+y^2/B^2-2xy\\cos\\phi/(AB)=\\sin^2\\phi
+
+First-order rise timet_r\\approx0.35/f_B
+
+RMS with DC offsetV_{RMS}=\\sqrt{V_{DC}^2+V_m^2/2}
+
+Wheatstone bridge balanceR_1R_x=R_2R_3
+
+Gauge factorGF=(\\Delta R/R)/\\varepsilon
+
+Quarter-bridge magnitude approximation|V_o|\\approx V_sGF|\\varepsilon|/4
+
+Potentiometer potential gradientk=V/L
+
+Potentiometer balance ratioV_1/V_2=l_1/l_2
+
+Average powerP=\\frac1T\\int_0^T v(t)i(t)dt
+
+Sampled average powerP\\approx\\frac1N\\sum_{n=0}^{N-1}v\[n\]i\[n\]
+
+Calibration modely=ax+b
+
+Corrected measurement\\hat x=(y-b)/a
+
+Sample mean\\bar x=\\frac1n\\sum_i x_i
+
+Sample standard deviations=\\sqrt{\\frac{\\sum_i(x_i-\\bar x)^2}{n-1}}
+
+Standard uncertainty of meanu_{\\bar x}=s/\\sqrt n
+
+Independent uncertainty propagationu_z^2\\approx\\sum_i(\\frac{\\partial f}{\\partial x_i}u_i)^2
+
+ADC quantisation step\\Delta=V_{span}/2^N
+
+Sensor local sensitivity\\Delta y\\approx f'(x_0)\\Delta x
+
+### Conceptual mastery test
+
+0 of 20 answers revealed
+
+Q1. Why does a practical voltmeter disturb the circuit?
+
+Reveal answer
+
+Q2. Why must an ideal ammeter have zero resistance?
+
+Reveal answer
+
+Q3. Can a precise instrument be inaccurate?
+
+Reveal answer
+
+Q4. Does averaging eliminate calibration error?
+
+Reveal answer
+
+Q5. Why does a PMMC instrument have a uniform scale?
+
+Reveal answer
+
+Q6. Why is damping required in an analogue instrument?
+
+Reveal answer
+
+Q7. Why does an average-responding meter give incorrect RMS readings for some waveforms?
+
+Reveal answer
+
+Q8. Does changing volts per division change the actual voltage?
+
+Reveal answer
+
+Q9. Does changing time per division change the signal frequency?
+
+Reveal answer
+
+Q10. What is the purpose of oscilloscope triggering?
+
+Reveal answer
+
+Q11. Why is oscilloscope bandwidth important?
+
+Reveal answer
+
+Q12. What does a straight positive-slope Lissajous figure indicate for equal-frequency sinusoids?
+
+Reveal answer
+
+Q13. Why is the Wheatstone bridge called a null measurement method?
+
+Reveal answer
+
+Q14. Why does detector resistance not affect ideal bridge balance?
+
+Reveal answer
+
+Q15. Why is amplification commonly required for strain measurements?
+
+Reveal answer
+
+Q16. What is the difference between ADC resolution and measurement accuracy?
+
+Reveal answer
+
+Q17. Why does a function generator's output impedance matter?
+
+Reveal answer
+
+Q18. Why is a sensor calibration model required?
+
+Reveal answer
+
+Q19. What does a microcontroller receive from an ADC?
+
+Reveal answer
+
+Q20. Why is instrument selection part of circuit analysis?
+
+Reveal answer
+
+### Chapter 11 — Examination practice
+
+These are original examination-style problems based on the chapter's concepts.
+
+15 problems
+
+82 marks
+
+Problem 1
+
+5 marks
+
+A network has Thévenin voltage 4 V and resistance 200 kΩ. A voltmeter has input resistance 800 kΩ. Determine its reading and percentage loading error.
+
+HintSolution
+
+Problem 2
+
+6 marks
+
+Derive the minimum voltmeter resistance required to keep loading error below 1%.
+
+HintSolution
+
+Problem 3
+
+4 marks
+
+A 2 V source supplies a 40 Ω resistance. A theoretical ammeter introduces 2 Ω additional resistance. Calculate the indicated current and loading error.
+
+HintSolution
+
+Problem 4
+
+6 marks
+
+Derive the linear current-deflection relationship for an ideal PMMC instrument.
+
+HintSolution
+
+Problem 5
+
+5 marks
+
+A digital meter displays 3.250 V. Its accuracy is ±(0.8% of reading + 3 counts), with a displayed increment of 1 mV. Determine its error limit.
+
+HintSolution
+
+Problem 6
+
+5 marks
+
+A symmetrical square wave has peak amplitude 3 V. Calculate its true RMS and the indication of an ideal average-responding sine-calibrated meter.
+
+HintSolution
+
+Problem 7
+
+5 marks
+
+An oscilloscope waveform occupies five vertical divisions peak-to-peak and four horizontal divisions per period. Scales are 0.5 V/div and 1 ms/div. Calculate peak voltage, sinusoidal RMS and frequency.
+
+HintSolution
+
+Problem 8
+
+4 marks
+
+Two equal-frequency sinusoids have a period of 8 ms. The second lags the first by 1.5 ms. Find the phase difference.
+
+HintSolution
+
+Problem 9
+
+8 marks
+
+Derive the equal-frequency Lissajous ellipse equation from x=A sin(ωt) and y=B sin(ωt+φ).
+
+HintSolution
+
+Problem 10
+
+4 marks
+
+A balanced Wheatstone bridge has R1=150 Ω, R2=200 Ω and R3=300 Ω. Determine Rx.
+
+HintSolution
+
+Problem 11
+
+8 marks
+
+Derive the first-order output voltage of a quarter bridge containing one active strain gauge.
+
+HintSolution
+
+Problem 12
+
+4 marks
+
+A sensor has gauge factor 2.1 and experiences 800 microstrain. Its nominal resistance is 120 Ω. Calculate its resistance change.
+
+HintSolution
+
+Problem 13
+
+6 marks
+
+A voltage measurement is 5.00 V with standard uncertainty 0.05 V, and current is 0.100 A with uncertainty 0.002 A. Estimate resistance and its combined standard uncertainty assuming independence.
+
+HintSolution
+
+Problem 14
+
+6 marks
+
+A sensor's indicated outputs are 0.3 V at zero input and 4.5 V at an input of 100 units. Find its linear calibration equation and estimate the input corresponding to 2.4 V.
+
+HintSolution
+
+Problem 15
+
+6 marks
+
+Prove the RMS expression for a sinusoidal voltage containing a DC offset.
+
+HintSolution
+
+### Recommended textbook reading
+
+The following printed-page references are taken from your ELL1000 course plan.
+
+| Hughes section | Topic                            | Pages   |
+| -------------- | -------------------------------- | ------- |
+| §§46.1–46.3    | Electronic measuring instruments | 936–939 |
+| §§46.4–46.8    | Graphical displays and CRT       | 939–942 |
+| §§46.9–46.10   | Oscilloscope principles          | 943–952 |
+| §46.11         | Digital oscilloscope             | 953     |
+| §§47.1–47.9    | Analogue instruments             | 956–965 |
+| §§47.10–47.13  | Bridges and potentiometers       | 965–968 |
+| §§47.14–47.16  | Calibration and errors           | 968–975 |
+
+The textbook's measurement principles, moving-coil instrument problems and bridge analysis informed this chapter. Numerical examples and interactive models are original. Strain-gauge integration, statistical uncertainty propagation and second-order instrument dynamics are useful extensions, not confirmed compulsory examination topics.
+
+The official laboratory manual and device-specific instructions remain unverified, so actual laboratory procedures are not included.
+
+### ELL1000 — Complete course revision
+
+We have now finished all eleven planned chapters. Before closing the course, it is worth seeing how they fit together rather than treating them as eleven unrelated topics.
+
+### The complete conceptual map
+
+There are three broad pillars of ELL1000:
+
+Circuit theory
+
+Chapters 1–4
+
+Mathematical modelling of electrical networks and dynamic systems.
+
+Energy conversion
+
+Chapters 5–8
+
+Electromagnetism, power systems, transformers and machines.
+
+Electronics
+
+Chapters 9–11
+
+Signal processing, decisions, measurement and data acquisition.
+
+### The most fundamental equations of ELL1000
+
+If you had to reconstruct the entire course from a small collection of fundamental principles, these would be the equations to start with.
+
+| Chapter         | Central equations |
+| --------------- | ----------------- |
+| 1. Fundamentals |                   |
+| 2. DC circuits  |                   |
+| 3. Transients   |                   |
+| 4. AC circuits  |                   |
+| 5. Magnetics    |                   |
+| 6. Three-phase  |                   |
+| 7. Transformers |                   |
+| 8. Machines     |                   |
+| 9. Op-amps      |                   |
+| 10. Comparators |                   |
+| 11. Measurement |                   |
+
+Each equation must be used with its corresponding assumptions. For example, the three-phase power expression assumes a balanced sinusoidal system, and the transformer voltage ratio is the ideal transformer relationship.
+
+### Final course mastery assessment
+
+Use this checklist to identify what you can independently derive and solve, rather than simply recognise.
+
+Self-assessed course mastery
+
+### 0%
+
+0/33 skills
+
+1\. Electrical fundamentals
+
+0/3
+
+Explain voltage, current, energy and power
+
+Apply passive sign convention
+
+Distinguish ideal and practical circuit elements
+
+2\. DC network analysis
+
+0/3
+
+Solve nodal and mesh equations
+
+Apply superposition, Thévenin and Norton
+
+Derive maximum power transfer and star-delta relations
+
+3\. Transients
+
+0/3
+
+Derive RC and RL responses
+
+Explain capacitor voltage and inductor current continuity
+
+Solve switching problems with initial conditions
+
+4\. AC circuits
+
+0/3
+
+Use phasors and complex impedance
+
+Calculate active, reactive and apparent power
+
+Derive resonance and bandwidth relationships
+
+5\. Magnetics
+
+0/3
+
+Apply Ampère's and Faraday's laws
+
+Analyse magnetic circuits and air gaps
+
+Explain saturation, hysteresis and magnetic energy
+
+6\. Three-phase circuits
+
+0/3
+
+Derive star and delta voltage-current relationships
+
+Analyse balanced and unbalanced loads
+
+Calculate three-phase power
+
+7\. Transformers
+
+0/3
+
+Derive the transformer EMF equation
+
+Analyse reflected impedance and equivalent circuits
+
+Calculate efficiency and voltage regulation
+
+8\. Electrical machines
+
+0/3
+
+Explain electrical-mechanical energy conversion
+
+Analyse basic DC machine relationships
+
+Understand rotating fields, synchronous speed and induction motor slip
+
+9\. Operational amplifiers
+
+0/3
+
+Derive inverting and non-inverting gains
+
+Analyse summing, differential and integrating circuits
+
+Explain ideal assumptions and practical limitations
+
+10\. Comparators
+
+0/3
+
+Analyse threshold detectors and waveforms
+
+Derive Schmitt trigger thresholds
+
+Explain hysteresis, ADC and DAC fundamentals
+
+11\. Measurement
+
+0/3
+
+Calculate instrument loading and errors
+
+Analyse oscilloscope measurements
+
+Derive bridge balance and explain sensor data acquisition
+
+### Final examination preparation strategy
+
+For a rigorous IIT Delhi written examination, I recommend dividing revision into four blocks.
+
+| Block | Chapters | Main objective                                |
+| ----- | -------- | --------------------------------------------- |
+| I     | 1–3      | Circuit analysis and differential equations   |
+| II    | 4–6      | Phasors, power and electromagnetic principles |
+| III   | 7–8      | Transformers and electrical machines          |
+| IV    | 9–11     | Electronic circuits and instrumentation       |
+
+Within each block, practise deriving the equations from fundamental principles, solving unfamiliar numerical problems, drawing correct circuit and phasor diagrams, and explaining the assumptions behind each result.
+
+Do not rely exclusively on memorised formulas. A question that slightly changes the circuit configuration can make a memorised shortcut useless.
+
+The strongest preparation is being able to reconstruct the result using KCL, KVL, electromagnetic laws, energy conservation and appropriate device models.
+
+### ELL1000 — Course completed 🎓
+
+### 100% content coverage
+
+ELL1000 · Introduction to Electrical Engineering
+
+1\. Electrical fundamentals
+
+Covered
+
+2\. DC network analysis
+
+Covered
+
+3\. Transients
+
+Covered
+
+4\. AC circuits
+
+Covered
+
+5\. Magnetics
+
+Covered
+
+6\. Three-phase circuits
+
+Covered
+
+7\. Transformers
+
+Covered
+
+8\. Electrical machines
+
+Covered
+
+9\. Operational amplifiers
+
+Covered
+
+10\. Comparators
+
+Covered
+
+11\. Measurement
+
+Covered
+
+InstitutionIIT Delhi
+
+Course credits4
+
+Chapters completed
+
+### 11/11
+
+Primary textbooksHughes & Neamen
+
+Completion refers to delivery of all eleven planned teaching chapters, not official academic credit or assessed mastery.
+
+From understanding what an electric current actually is to analysing how mechanical forces become digital information, we have covered the complete planned theoretical course.
+
+For your Engineering and Computational Mechanics background and future interest in AI, the connections between dynamic systems, electrical machines, signal processing, sensors and computation will be especially valuable.
+
+All eleven chapters are now available for revision. What remains is independent problem-solving, textbook practice, supervised laboratory work and examination preparation.
+
+Chapter 11 complete.
+
+ELL1000 — FINISHED. 🔥🎓

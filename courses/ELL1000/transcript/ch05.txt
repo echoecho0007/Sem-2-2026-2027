@@ -1,0 +1,1934 @@
+### ELL1000 — Chapter 5
+
+### Electromagnetism and Magnetic Circuits
+
+In Chapter 4, we studied how inductors behave in AC circuits using the relationship
+
+v_L=L\\frac{di}{dt}
+
+But several fundamental questions remain unanswered:
+
+* Why does electric current produce a magnetic field?
+
+* What physically determines inductance?
+
+* How does a changing magnetic field generate voltage?
+
+* Can magnetic fields be analysed using something similar to Kirchhoff's laws?
+
+* How do transformers and electrical motors actually work?
+
+This chapter answers these questions by connecting electrical circuit theory with electromagnetic field theory.
+
+### Chapter roadmap
+
+* Magnetic fields and magnetic flux
+
+* Magnetic flux density and field intensity
+
+* Permeability and magnetic materials
+
+* Biot–Savart law and Ampère's law
+
+* Magnetomotive force and reluctance
+
+* Series and parallel magnetic circuits
+
+* Magnetic circuits with air gaps
+
+* Magnetic saturation and B–H curves
+
+* Hysteresis and eddy current losses
+
+* Faraday's law and Lenz's law
+
+* Self-inductance and mutual inductance
+
+* Magnetic energy, force and torque
+
+### 5.1 Magnetic fields
+
+A magnetic field is a vector field associated with moving electric charges, magnetic materials and changing electric fields.
+
+We represent magnetic flux density using the vector
+
+\\mathbf B(x,y,z,t)
+
+Its SI unit is the tesla (T).
+
+### Magnetic field of a permanent magnet
+
+Magnetic field lines travel from north to south outside the magnet and return through its interior.
+
+Important properties of magnetic field lines:
+
+* They form continuous loops.
+
+* They never intersect.
+
+* Their tangent indicates the local field direction.
+
+* Greater line density qualitatively represents a stronger field.
+
+* They are mathematical visualisations, not physical threads.
+
+Unlike electric charges, isolated magnetic poles have not been experimentally established.
+
+This is expressed mathematically by Gauss's law for magnetism:
+
+\\boxed{\\oint_S\\mathbf B\\cdot d\\mathbf A=0}
+
+In differential form,
+
+\\boxed{\\nabla\\cdot\\mathbf B=0}
+
+The net magnetic flux through any closed surface is zero.
+
+This is the fundamental reason magnetic flux is conserved at junctions in ideal magnetic circuit models.
+
+### 5.2 Magnetic flux and flux density
+
+### A. Magnetic flux
+
+Magnetic flux measures the magnetic field passing through a specified surface.
+
+It is denoted by .
+
+For an infinitesimal surface element,
+
+d\\Phi=\\mathbf B\\cdot d\\mathbf A
+
+Integrating over the entire surface,
+
+\\boxed{\\Phi=\\int_S\\mathbf B\\cdot d\\mathbf A}
+
+For a uniform magnetic field and a flat surface,
+
+\\boxed{\\Phi=BA\\cos\\theta}
+
+where is the angle between the magnetic field and the normal to the surface, not the surface itself.
+
+The SI unit of magnetic flux is the weber (Wb).
+
+### Interactive magnetic flux visualisation
+
+Magnetic flux density
+
+0.50 T
+
+Surface area
+
+20 cm²
+
+Angle θ
+
+30°
+
+Magnetic flux through the surface
+
+### 0.8660 mWb
+
+\\Phi=BA\\cos\\theta
+
+Observe three special cases:
+
+| Angle | Magnetic flux           |
+| ----- | ----------------------- |
+|       | , maximum positive flux |
+|       | Zero flux               |
+|       | , maximum negative flux |
+
+Negative flux indicates orientation opposite to the chosen surface normal.
+
+### B. Magnetic flux density
+
+For a uniform field perpendicular to a surface,
+
+\\boxed{B=\\frac{\\Phi}{A}}
+
+Its SI unit is
+
+1\\ \\mathrm T=1\\ \\mathrm{Wb/m^2}
+
+Think of flux density as the concentration of magnetic flux.
+
+Lower flux density
+
+Higher flux density
+
+For the same flux, decreasing the cross-sectional area increases flux density.
+
+### Worked example 1
+
+A magnetic core carries a flux of through a cross-sectional area of .
+
+Determine its flux density.
+
+Converting to SI units,
+
+\\Phi=0.6\\times10^{-3}\\ \\mathrm{Wb}A=5\\times10^{-4}\\ \\mathrm{m^2}
+
+Therefore,
+
+B=\\frac{0.6\\times10^{-3}}{5\\times10^{-4}}\\boxed{B=1.2\\ \\mathrm T}
+
+### 5.3 Magnetic field intensity and permeability
+
+Two different quantities describe magnetic fields:
+
+* Magnetic field intensity .
+
+* Magnetic flux density .
+
+Understanding their distinction is essential.
+
+### Magnetic field intensity
+
+Magnetic field intensity describes the magnetising field associated with free electric currents.
+
+Its unit is ampere per metre (A/m).
+
+For an approximately uniform magnetic path of length , linked by turns carrying current ,
+
+\\boxed{H=\\frac{NI}{l}}
+
+We will derive this from Ampère's law shortly.
+
+### Magnetic permeability
+
+Permeability describes how a material responds to a magnetising field.
+
+For a linear, isotropic magnetic material,
+
+\\boxed{\\mathbf B=\\mu\\mathbf H}
+
+where
+
+\\boxed{\\mu=\\mu_0\\mu_r}
+
+Here,
+
+\\mu_0\\approx4\\pi\\times10^{-7}\\ \\mathrm{H/m}
+
+is the permeability of free space, and is the dimensionless relative permeability.
+
+### Physical origin of magnetisation
+
+The more general relationship is
+
+\\boxed{\\mathbf B=\\mu_0(\\mathbf H+\\mathbf M)}
+
+where is the magnetisation of the material.
+
+For a linear isotropic material,
+
+\\mathbf M=\\chi_m\\mathbf H
+
+Therefore,
+
+\\mathbf B=\\mu_0(1+\\chi_m)\\mathbf H
+
+Comparing with ,
+
+\\boxed{\\mu_r=1+\\chi_m}
+
+Here, is magnetic susceptibility.
+
+### Classification of magnetic materials
+
+| Material class | Relative permeability      | Behaviour                                   |
+| -------------- | -------------------------- | ------------------------------------------- |
+| Diamagnetic    | Slightly below 1           | Weakly opposes an applied field             |
+| Paramagnetic   | Slightly above 1           | Weakly attracted to an applied field        |
+| Ferromagnetic  | Can be much greater than 1 | Strong, nonlinear magnetisation             |
+| Ferrimagnetic  | Can be much greater than 1 | Strong magnetic response; includes ferrites |
+
+Ferromagnetic materials are particularly important in transformers and electrical machines.
+
+Their permeability is generally not constant.
+
+### Magnetic domains
+
+Conceptual domain model: an applied magnetic field favours domains aligned with the field.
+
+As magnetisation increases, domain walls move and magnetic moments rotate. Eventually, the material approaches saturation.
+
+### 5.4 Magnetic field produced by electric current
+
+Electric current produces a circulating magnetic field around its path.
+
+### Right-hand grip rule
+
+Current out of page
+
+Counterclockwise magnetic field.
+
+Current into page
+
+Clockwise magnetic field.
+
+The dot represents an arrow approaching the observer. The cross represents an arrow travelling away.
+
+### Biot–Savart law
+
+For steady currents in free space, the magnetic field contribution from a differential current element is
+
+\\boxed{
+d\\mathbf B=
+\\frac{\\mu_0}{4\\pi}
+\\frac{I\\,d\\mathbf l\\times\\hat{\\mathbf r}}{r^2}
+}
+
+The total field is obtained by integrating over the current distribution.
+
+\\mathbf B=
+\\frac{\\mu_0I}{4\\pi}
+\\int\\frac{d\\mathbf l\\times\\hat{\\mathbf r}}{r^2}
+
+This law is analogous to Coulomb's law, but the magnetic contribution depends on the cross product of the current element and the displacement direction.
+
+### Important standard results
+
+For an infinitely long straight conductor in free space,
+
+\\boxed{B=\\frac{\\mu_0I}{2\\pi r}}
+
+For the centre of an ideal circular coil of turns and radius ,
+
+\\boxed{B=\\frac{\\mu_0NI}{2a}}
+
+For an ideal long solenoid,
+
+\\boxed{B=\\mu_0nI}
+
+where
+
+n=\\frac Nl
+
+is the number of turns per unit length.
+
+### 5.5 Ampère's circuital law
+
+This is the mathematical foundation of magnetic circuit analysis.
+
+For magnetostatic conditions,
+
+\\boxed{\\oint_C\\mathbf H\\cdot d\\mathbf l=I_{\\rm enclosed}}
+
+For a closed path linking turns, each carrying current ,
+
+\\boxed{\\oint_C\\mathbf H\\cdot d\\mathbf l=NI}
+
+The line integral measures the circulation of magnetic field intensity around a closed path.
+
+### Derivation: field around a straight conductor
+
+By cylindrical symmetry, the magnetic field around an infinitely long straight conductor has constant magnitude along a circular path of radius .
+
+Therefore,
+
+\\oint_C\\mathbf H\\cdot d\\mathbf l
+=H\\oint_C dl
+
+Since the circumference is ,
+
+H(2\\pi r)=I
+
+Hence,
+
+\\boxed{H=\\frac I{2\\pi r}}
+
+In free space,
+
+B=\\mu_0H
+
+Therefore,
+
+\\boxed{B=\\frac{\\mu_0I}{2\\pi r}}
+
+Notice that Ampère's law gives this result without requiring the direct integration of Biot–Savart's law.
+
+### Derivation: magnetic field inside a toroidal core
+
+For an ideal toroid with uniformly distributed windings,
+
+\\oint_C\\mathbf H\\cdot d\\mathbf l=NI
+
+By symmetry,
+
+H(2\\pi r)=NI
+
+Therefore,
+
+\\boxed{H(r)=\\frac{NI}{2\\pi r}}
+
+For a linear magnetic material,
+
+\\boxed{B(r)=\\frac{\\mu NI}{2\\pi r}}
+
+### Important approximation
+
+The field is not perfectly uniform across the cross-section of a thick toroid because varies with radius.
+
+For a sufficiently thin core, we approximate the magnetic path using its mean radius :
+
+l_m=2\\pi r_m
+
+Hence,
+
+\\boxed{H\\approx\\frac{NI}{l_m}}
+
+This mean-path approximation is extensively used in magnetic circuit problems.
+
+### 5.6 Magnetomotive force
+
+In electrical circuits, voltage drives electric current.
+
+In magnetic circuits, magnetomotive force drives magnetic flux.
+
+Magnetomotive force is abbreviated MMF and denoted by .
+
+\\boxed{\\mathcal F=NI}
+
+Its conventional unit is ampere-turn (At).
+
+Despite its name, magnetomotive force is not a mechanical force and is not measured in newtons.
+
+For a uniform magnetic path,
+
+\\mathcal F=Hl
+
+Therefore,
+
+\\boxed{NI=Hl}
+
+For a nonuniform magnetic path,
+
+\\boxed{NI=\\oint_C\\mathbf H\\cdot d\\mathbf l}
+
+This is the general relationship from which magnetic circuit equations are developed.
+
+### 5.7 Magnetic reluctance and Hopkinson's law
+
+Reluctance measures the opposition of a magnetic path to the establishment of magnetic flux.
+
+It plays a role analogous to electrical resistance.
+
+### Derivation of magnetic circuit law
+
+Start with Ampère's law for a uniform magnetic path:
+
+NI=Hl
+
+From the linear material relationship,
+
+H=\\frac B\\mu
+
+Therefore,
+
+NI=\\frac{Bl}{\\mu}
+
+Since
+
+B=\\frac{\\Phi}{A}
+
+we obtain
+
+NI=\\frac{\\Phi l}{\\mu A}
+
+Define magnetic reluctance as
+
+\\boxed{\\mathcal R=\\frac l{\\mu A}}
+
+Then,
+
+\\boxed{\\mathcal F=\\Phi\\mathcal R}
+
+or
+
+\\boxed{\\Phi=\\frac{NI}{\\mathcal R}}
+
+This is known as Hopkinson's law.
+
+Reluctance has units of ampere-turn per weber, equivalently inverse henry.
+
+### Magnetic permeance
+
+Permeance is the reciprocal of reluctance.
+
+\\boxed{\\mathcal P=\\frac1{\\mathcal R}=\\frac{\\mu A}{l}}
+
+Its unit is the henry.
+
+Therefore,
+
+\\boxed{\\Phi=\\mathcal P\\mathcal F}
+
+### Electrical–magnetic circuit analogy
+
+Electrical circuit
+
+I=\\frac VR
+
+Magnetic circuit
+
+\\Phi=\\frac{NI}{\\mathcal R}
+
+| Electrical quantity | Magnetic equivalent      |
+| ------------------- | ------------------------ |
+| EMF                 | MMF                      |
+| Current             | Flux                     |
+| Resistance          | Reluctance               |
+| Conductance         | Permeance                |
+| Current density     | Flux density             |
+| Electric field      | Magnetic field intensity |
+| Conductivity        | Permeability             |
+|                     |                          |
+
+### Where the analogy breaks down
+
+Magnetic flux is not a physical flow of particles comparable to electric current.
+
+An ideal magnetic reluctance does not continuously dissipate energy like an electrical resistor.
+
+Furthermore, magnetic permeability can depend strongly on the field and magnetisation history, making magnetic circuits nonlinear.
+
+### 5.8 Uniform magnetic circuit analysis
+
+### Worked example 2
+
+Consider an idealised magnetic core with
+
+l=0.4\\ \\mathrm mA=4\\times10^{-4}\\ \\mathrm{m^2}\\mu_r=1000,\\qquad NI=200\\ \\mathrm{At}
+
+Determine field intensity, flux density, reluctance and magnetic flux.
+
+### Step 1: Field intensity
+
+H=\\frac{NI}{l}
+=\\frac{200}{0.4}\\boxed{H=500\\ \\mathrm{A/m}}
+
+### Step 2: Permeability
+
+\\mu=\\mu_0\\mu_r\\mu=4\\pi\\times10^{-7}\\times1000\\mu=1.2566\\times10^{-3}\\ \\mathrm{H/m}
+
+### Step 3: Flux density
+
+B=\\mu H\\boxed{B=0.6283\\ \\mathrm T}
+
+### Step 4: Reluctance
+
+\\mathcal R=\\frac{0.4}
+{(1.2566\\times10^{-3})(4\\times10^{-4})}\\boxed{\\mathcal R=7.958\\times10^5\\ \\mathrm{At/Wb}}
+
+### Step 5: Magnetic flux
+
+\\Phi=\\frac{200}{7.958\\times10^5}\\boxed{\\Phi=0.2513\\ \\mathrm{mWb}}
+
+Verification:
+
+\\Phi=BA
+=0.6283(4\\times10^{-4})
+
+Both methods give the same result.
+
+### 5.9 Series magnetic circuits
+
+A series magnetic circuit contains multiple magnetic sections through which the same flux passes, assuming negligible leakage.
+
+The same magnetic flux passes through both materials in the ideal series model.
+
+Applying Ampère's law,
+
+NI=H_1l_1+H_2l_2+\\cdots+H_nl_n
+
+For each linear magnetic section,
+
+H_k=\\frac{\\Phi}{\\mu_kA_k}
+
+Therefore,
+
+NI=\\Phi\\sum_{k=1}^n
+\\frac{l_k}{\\mu_kA_k}
+
+Hence,
+
+\\boxed{\\mathcal R_{\\rm eq}
+=\\mathcal R_1+\\mathcal R_2+\\cdots+\\mathcal R_n}
+
+and
+
+\\boxed{\\Phi=\\frac{NI}{\\mathcal R_{\\rm eq}}}
+
+### MMF drop
+
+The MMF drop across a magnetic section is
+
+\\boxed{\\mathcal F_k=\\Phi\\mathcal R_k}
+
+Therefore,
+
+\\boxed{NI=\\sum_k\\mathcal F_k}
+
+This resembles Kirchhoff's voltage law.
+
+### Important distinction
+
+In a series magnetic circuit,
+
+\\Phi_1=\\Phi_2
+
+but
+
+B_1=\\frac{\\Phi}{A_1},\\qquad
+B_2=\\frac{\\Phi}{A_2}
+
+Consequently, equal flux does not imply equal flux density when the cross-sectional areas differ.
+
+### 5.10 Parallel magnetic circuits
+
+When a magnetic path divides into branches, the total flux divides between them.
+
+From magnetic flux conservation,
+
+\\boxed{\\Phi=\\Phi_1+\\Phi_2}
+
+If two parallel branches experience the same MMF difference,
+
+\\Phi_1\\mathcal R_1
+=\\Phi_2\\mathcal R_2
+
+Therefore,
+
+\\boxed{\\frac{\\Phi_1}{\\Phi_2}
+=\\frac{\\mathcal R_2}{\\mathcal R_1}}
+
+The branch with lower reluctance carries greater flux.
+
+### Equivalent reluctance
+
+\\boxed{
+\\frac1{\\mathcal R_{\\rm eq}}
+=\\frac1{\\mathcal R_1}
++\\frac1{\\mathcal R_2}
+}
+
+For two branches,
+
+\\boxed{
+\\mathcal R_{\\rm eq}
+=\\frac{\\mathcal R_1\\mathcal R_2}
+{\\mathcal R_1+\\mathcal R_2}
+}
+
+### Interactive flux division
+
+Linear magnetic circuit · fixed MMF of 100 At
+
+Common reluctance
+
+1.0 MAt/Wb
+
+Branch 1 reluctance
+
+2.0 MAt/Wb
+
+Branch 2 reluctance
+
+4.0 MAt/Wb
+
+Branch 1 flux
+
+### 28.57 μWb
+
+Branch 2 flux
+
+### 14.29 μWb
+
+Equivalent reluctance
+
+### 2.333 MAt/Wb
+
+Parallel MMF drop
+
+### 57.14 At
+
+### Worked example 3
+
+A magnetic circuit contains a common reluctance of
+
+\\mathcal R_c=10^6\\ \\mathrm{At/Wb}
+
+and two parallel branches:
+
+\\mathcal R_1=2\\times10^6\\mathcal R_2=4\\times10^6
+
+The applied MMF is .
+
+First, calculate the parallel equivalent:
+
+\\mathcal R_p
+=\\frac{2\\times4}{2+4}\\times10^6\\mathcal R_p=1.3333\\times10^6
+
+Total reluctance:
+
+\\mathcal R_{\\rm eq}
+=2.3333\\times10^6
+
+Total flux:
+
+\\Phi=\\frac{700}{2.3333\\times10^6}\\boxed{\\Phi=0.3\\ \\mathrm{mWb}}
+
+Using the flux division rule,
+
+\\Phi_1=\\Phi\\frac{\\mathcal R_2}
+{\\mathcal R_1+\\mathcal R_2}\\boxed{\\Phi_1=0.2\\ \\mathrm{mWb}}
+
+Similarly,
+
+\\boxed{\\Phi_2=0.1\\ \\mathrm{mWb}}
+
+Verification:
+
+\\Phi_1+\\Phi_2=\\Phi
+
+### 5.11 Magnetic circuits with air gaps
+
+Air gaps are extremely important in electrical machines and magnetic components.
+
+Although an air gap may be much shorter than the magnetic core, its reluctance can be comparable to or greater than that of the entire core.
+
+Why?
+
+Because air has a much smaller permeability than typical unsaturated ferromagnetic materials.
+
+### Reluctance of the core
+
+\\boxed{\\mathcal R_c=\\frac{l_c}{\\mu_0\\mu_rA_c}}
+
+### Reluctance of the air gap
+
+\\boxed{\\mathcal R_g=\\frac g{\\mu_0A_g}}
+
+Neglecting leakage and fringing,
+
+\\boxed{\\mathcal R_{\\rm total}
+=\\mathcal R_c+\\mathcal R_g}
+
+Therefore,
+
+\\boxed{
+\\Phi=
+\\frac{NI}{
+\\frac{l_c}{\\mu_0\\mu_rA_c}
++\\frac g{\\mu_0A_g}}
+}
+
+For equal core and gap areas,
+
+\\boxed{
+B=\\frac{\\mu_0NI}{l_c/\\mu_r+g}
+}
+
+### Why small air gaps matter
+
+For equal cross-sectional areas,
+
+\\frac{\\mathcal R_g}{\\mathcal R_c}
+=
+\\frac{g/(\\mu_0A)}
+{l_c/(\\mu_0\\mu_rA)}
+
+Therefore,
+
+\\boxed{
+\\frac{\\mathcal R_g}{\\mathcal R_c}
+=\\frac{\\mu_rg}{l_c}
+}
+
+The air gap and core have equal reluctance when
+
+\\boxed{g=\\frac{l_c}{\\mu_r}}
+
+For example, if the core length is and its relative permeability is 2000, a gap of just contributes as much reluctance as the entire core.
+
+### Interactive air-gap model
+
+### Air-gap reluctance explorer
+
+Ideal linear model: core length 0.5 m, equal cross-sectional areas, negligible leakage and fringing.
+
+Air-gap length
+
+0.50 mm
+
+Relative permeability
+
+2000
+
+Distribution of total reluctance and MMF drop
+
+Core
+
+### 33.3%
+
+Air gap
+
+### 66.7%
+
+Equal-reluctance gap length: 0.250 mm
+
+The key observation is that increasing core permeability makes the air gap increasingly dominant.
+
+### Fringing and leakage
+
+Real magnetic circuits do not perfectly confine their flux.
+
+Fringing
+
+Flux spreads outward near the gap.
+
+Leakage
+
+Some flux follows unintended paths.
+
+Fringing generally increases the effective gap area compared with the simple geometric area.
+
+Leakage means not all generated flux links every intended winding or magnetic section.
+
+Both effects limit the accuracy of ideal reluctance models.
+
+### 5.12 Magnetic saturation and B–H characteristics
+
+So far, we have assumed
+
+B=\\mu H
+
+with constant permeability.
+
+This is only an approximation for ferromagnetic materials.
+
+Their actual relationship is nonlinear.
+
+### Initial magnetisation curve
+
+Illustrative initial magnetisation characteristic, not measured data for a particular material.
+
+The curve has three broad regions.
+
+Initial region: Magnetisation begins as domains respond to the applied field.
+
+High-permeability region: A relatively small increase in produces a substantial increase in .
+
+Saturation region: Most magnetic moments are aligned, so further increases in produce relatively small increases in magnetisation.
+
+Even after magnetisation saturates, continues to increase because of the contribution.
+
+### Secant versus differential permeability
+
+For a nonlinear material, we distinguish
+
+\\boxed{\\mu_{\\rm sec}=\\frac BH}
+
+from
+
+\\boxed{\\mu_{\\rm diff}=\\frac{dB}{dH}}
+
+The first describes the slope of a line from the origin to an operating point.
+
+The second describes the local tangent slope at that operating point.
+
+These quantities are generally unequal.
+
+### Interactive nonlinear magnetisation model
+
+Magnetic field intensity
+
+500 A/m
+
+Flux density
+
+### 1.2731 T
+
+Secant relative permeability
+
+### 2026
+
+Differential relative permeability
+
+### 837.80
+
+This uses a synthetic saturation model, not experimental material data.
+
+### Solving nonlinear magnetic circuits
+
+For nonlinear materials, we cannot generally calculate flux using a single constant reluctance.
+
+Instead, use the material's measured B–H characteristic.
+
+For a series magnetic circuit,
+
+\\boxed{
+NI=\\sum_k l_kH_k\\left(\\frac{\\Phi}{A_k}\\right)
+}
+
+This is a nonlinear equation in .
+
+A computational solution may use numerical root-finding, such as bisection or Newton–Raphson, provided the relevant material characteristic is known.
+
+This is an important connection to computational engineering: the simple linear circuit becomes a nonlinear numerical model.
+
+### 5.13 Magnetic hysteresis
+
+When a ferromagnetic material undergoes a complete magnetisation cycle, its flux density depends not only on the present field intensity but also on its magnetic history.
+
+This phenomenon is called hysteresis.
+
+The relationship between and forms a closed loop.
+
+### Hysteresis loop
+
+The enclosed area represents energy dissipated per unit volume during one complete magnetisation cycle.
+
+### Important definitions
+
+| Quantity   | Meaning                                                 |
+| ---------- | ------------------------------------------------------- |
+| Saturation | Magnetisation approaches its maximum                    |
+| Remanence  | Remaining flux density when after magnetisation         |
+| Coercivity | Reverse field magnitude required to bring to zero       |
+| Hysteresis | Dependence of magnetisation on previous magnetic states |
+
+### Soft and hard magnetic materials
+
+Soft magnetic
+
+Narrow loop, relatively low coercivity. Useful in alternating-field cores.
+
+Hard magnetic
+
+Wider loop, relatively high coercivity. Useful for permanent magnets.
+
+Soft and hard refer to magnetic behaviour, not necessarily mechanical hardness.
+
+### Derivation of hysteresis energy loss
+
+Consider a uniform magnetic core of volume
+
+V_c=Al
+
+The electrical energy supplied to its ideal winding is
+
+dW=vi\\,dt
+
+Using
+
+v=N\\frac{d\\Phi}{dt}
+
+we obtain
+
+dW=Ni\\,d\\Phi
+
+From Ampère's law,
+
+Ni=Hl
+
+and
+
+d\\Phi=A\\,dB
+
+Therefore,
+
+dW=HlA\\,dB
+
+Since ,
+
+dW=V_cH\\,dB
+
+Thus, energy supplied per unit volume is
+
+\\boxed{dw=H\\,dB}
+
+Integrating over one complete magnetisation cycle,
+
+\\boxed{w_h=\\oint H\\,dB}
+
+The magnitude of this integral equals the enclosed B–H loop area.
+
+For frequency ,
+
+\\boxed{P_h=fV_cw_h}
+
+This explains why hysteresis losses increase with repeated magnetisation cycles.
+
+### 5.14 Eddy currents and magnetic core losses
+
+A changing magnetic field can induce circulating currents within electrically conducting magnetic materials.
+
+These are called eddy currents.
+
+They produce resistive heating inside the material.
+
+Solid core
+
+Relatively large circulating current paths.
+
+Laminated core
+
+Insulated layers restrict circulating current paths.
+
+For a simplified thin-lamination model under sinusoidal excitation,
+
+\\boxed{P_e\\propto
+\\frac{B_m^2f^2t^2}{\\rho}}
+
+where is lamination thickness and is electrical resistivity, with other geometric factors fixed.
+
+The approximate total magnetic core loss is
+
+\\boxed{P_{\\rm core}\\approx P_h+P_e}
+
+More accurate material models can include additional dynamic losses.
+
+### Hysteresis versus eddy current loss
+
+| Property               | Hysteresis loss                      | Eddy current loss                    |
+| ---------------------- | ------------------------------------ | ------------------------------------ |
+| Physical cause         | Irreversible magnetisation processes | Induced circulating currents         |
+| Frequency dependence   | Approximately for fixed loop         | Approximately in the classical model |
+| Material consideration | Narrow hysteresis loop               | Higher electrical resistivity        |
+| Energy conversion      | Heat                                 | Resistive heating                    |
+
+### 5.15 Electromagnetic induction
+
+We now reverse the relationship studied earlier.
+
+Previously,
+
+\\text{Electric current}\\longrightarrow\\text{Magnetic field}
+
+Now,
+
+\\text{Changing magnetic flux}\\longrightarrow\\text{Induced EMF}
+
+This is the fundamental principle underlying transformers and electrical generators.
+
+### Faraday's law
+
+For a stationary coil linking magnetic flux,
+
+\\boxed{e=-\\frac{d\\lambda}{dt}}
+
+where is flux linkage.
+
+If every turn links the same flux,
+
+\\lambda=N\\Phi
+
+Therefore,
+
+\\boxed{e=-N\\frac{d\\Phi}{dt}}
+
+The negative sign represents Lenz's law.
+
+### Interactive induction explorer
+
+### Flux and induced EMF
+
+Normalised sinusoidal magnetic flux model
+
+Magnetic flux
+
+Induced EMF
+
+Cycle position
+
+45°
+
+Frequency
+
+10 Hz
+
+Normalised flux
+
+### 0.707
+
+Normalised EMF
+
+### 0.707
+
+Rate-of-change amplitude per unit peak flux linkage
+
+### 62.83 s⁻¹
+
+Each curve is normalised to its own amplitude. Frequency changes the physical EMF amplitude, but not the normalised shape.
+
+The most important observation:
+
+Induced EMF depends on the rate of change of magnetic flux, not simply on its magnitude.
+
+When flux is maximum, its instantaneous derivative is zero.
+
+When sinusoidal flux crosses zero, its rate of change is maximum.
+
+### Derivation of sinusoidal induced EMF
+
+Let
+
+\\Phi(t)=\\Phi_m\\cos\\omega t
+
+Then,
+
+e(t)=-N\\frac{d}{dt}(\\Phi_m\\cos\\omega t)
+
+Therefore,
+
+e(t)=N\\omega\\Phi_m\\sin\\omega t
+
+The peak EMF is
+
+E_m=N\\omega\\Phi_m
+
+Its RMS value is
+
+E_{\\rm rms}=\\frac{N\\omega\\Phi_m}{\\sqrt2}
+
+Substituting ,
+
+E_{\\rm rms}=\\frac{2\\pi}{\\sqrt2}fN\\Phi_m
+
+Hence,
+
+\\boxed{E_{\\rm rms}=4.44fN\\Phi_m}
+
+This equation is extremely important. We will use it extensively in Chapter 7 for transformer analysis.
+
+It assumes sinusoidal flux and equal flux linkage for all turns.
+
+### 5.16 Lenz's law
+
+Lenz's law states that the direction of an induced current is such that its magnetic effect opposes the change in flux responsible for producing it.
+
+The important word is change.
+
+The induced field does not necessarily oppose the original magnetic field. It opposes the change in linked flux.
+
+Magnet approaching
+
+Magnet receding
+
+### Connection with conservation of energy
+
+Suppose the induced magnetic effect reinforced the change producing it.
+
+An approaching magnet could then induce a current whose magnetic effect encouraged further approach, generating additional current without a corresponding external energy input.
+
+This would contradict conservation of energy for a passive system.
+
+Lenz's law ensures the induced response is consistent with energy conservation.
+
+### 5.17 Self-inductance revisited
+
+In Chapter 3, inductance was introduced as a circuit parameter.
+
+We can now derive it from the underlying magnetic circuit.
+
+Flux linkage is
+
+\\lambda=N\\Phi
+
+For a linear magnetic circuit,
+
+\\Phi=\\frac{NI}{\\mathcal R}
+
+Therefore,
+
+\\lambda=\\frac{N^2I}{\\mathcal R}
+
+By definition,
+
+L=\\frac{\\lambda}{I}
+
+Hence,
+
+\\boxed{L=\\frac{N^2}{\\mathcal R}}
+
+For a uniform magnetic core,
+
+\\mathcal R=\\frac l{\\mu A}
+
+Therefore,
+
+\\boxed{L=\\frac{\\mu N^2A}{l}}
+
+This is the connection between inductance and magnetic geometry.
+
+### Why inductance depends on the square of turns
+
+One factor of comes from the MMF:
+
+\\mathcal F=NI
+
+The second factor comes from flux linkage:
+
+\\lambda=N\\Phi
+
+Combining them produces .
+
+### Inductance in nonlinear magnetic materials
+
+When flux linkage is not proportional to current,
+
+\\boxed{L_{\\rm sec}=\\frac{\\lambda}{I}}
+
+while incremental inductance is
+
+\\boxed{L_{\\rm diff}=\\frac{d\\lambda}{dI}}
+
+For a fixed geometry,
+
+v=\\frac{d\\lambda}{dt}
+
+Using the chain rule,
+
+\\boxed{v=L_{\\rm diff}\\frac{di}{dt}}
+
+Thus, the familiar equation with constant is a special case of a more general electromagnetic relationship.
+
+### 5.18 Mutual inductance
+
+Consider two coils sharing a magnetic field.
+
+Current in the first coil produces magnetic flux, part of which links the second coil.
+
+Define the mutual inductance between coils as
+
+\\boxed{M_{21}=\\frac{\\lambda_{21}}{I_1}}
+
+where is the flux linkage of coil 2 caused by current in coil 1.
+
+For a linear, perfectly coupled magnetic circuit,
+
+\\Phi=\\frac{N_1I_1}{\\mathcal R}
+
+Therefore,
+
+\\lambda_{21}=N_2\\Phi
+=\\frac{N_1N_2I_1}{\\mathcal R}
+
+Hence,
+
+\\boxed{M=\\frac{N_1N_2}{\\mathcal R}}
+
+The individual self-inductances are
+
+L_1=\\frac{N_1^2}{\\mathcal R}L_2=\\frac{N_2^2}{\\mathcal R}
+
+Therefore, for perfect coupling,
+
+\\boxed{M=\\sqrt{L_1L_2}}
+
+### Coefficient of coupling
+
+Real coils may not share all their flux.
+
+Define the coupling coefficient :
+
+\\boxed{M=k\\sqrt{L_1L_2}}
+
+where
+
+0\\leq k\\leq1
+
+For reciprocal linear magnetic systems,
+
+M_{12}=M_{21}
+
+The sign of mutual voltage terms depends on winding orientation and the chosen dot convention.
+
+### Proof of the coupling bound
+
+The energy stored in two linear coupled inductors can be written as
+
+W=\\frac12L_1i_1^2
++\\frac12L_2i_2^2+Mi_1i_2
+
+For a passive system, stored energy must be nonnegative for every possible current pair.
+
+The inductance matrix
+
+\\mathbf L=
+\\begin{bmatrix}
+L_1&M\\\\
+M&L_2
+\\end{bmatrix}
+
+must therefore be positive semidefinite.
+
+Its determinant must satisfy
+
+L_1L_2-M^2\\geq0
+
+Hence,
+
+\\boxed{|M|\\leq\\sqrt{L_1L_2}}
+
+This proves the physical bound on magnetic coupling.
+
+### 5.19 Energy stored in a magnetic field
+
+For an ideal linear inductor,
+
+v=L\\frac{di}{dt}
+
+The instantaneous power entering it is
+
+p=vi
+
+Therefore,
+
+p=Li\\frac{di}{dt}
+
+Integrating from zero current to current ,
+
+W_m=\\int_0^I Li\\,di
+
+Hence,
+
+\\boxed{W_m=\\frac12LI^2}
+
+Substituting
+
+L=\\frac{N^2}{\\mathcal R}
+
+gives
+
+W_m=\\frac{N^2I^2}{2\\mathcal R}
+
+Since ,
+
+\\boxed{W_m=\\frac12\\mathcal R\\Phi^2}
+
+Equivalently,
+
+\\boxed{W_m=\\frac12\\mathcal F\\Phi}
+
+### Magnetic energy density
+
+For a uniform linear magnetic material,
+
+W_m=\\frac12\\Phi^2\\frac l{\\mu A}
+
+Using ,
+
+W_m=\\frac{B^2}{2\\mu}Al
+
+Dividing by the material volume,
+
+\\boxed{u_m=\\frac{B^2}{2\\mu}}
+
+Since ,
+
+\\boxed{u_m=\\frac12BH=\\frac12\\mu H^2}
+
+Unit: joules per cubic metre.
+
+For a reversible nonlinear magnetic material,
+
+\\boxed{u_m=\\int_0^B H(B')\\,dB'}
+
+The linear expression is not generally valid for nonlinear materials.
+
+### Why air gaps store substantial magnetic energy
+
+For equal flux density in the core and air gap,
+
+u_g=\\frac{B^2}{2\\mu_0}u_c=\\frac{B^2}{2\\mu_0\\mu_r}
+
+Therefore,
+
+\\boxed{\\frac{u_g}{u_c}=\\mu_r}
+
+Although the air gap may occupy a small volume, its magnetic energy density can be much larger than that of the core.
+
+### 5.20 Magnetic force on moving charges
+
+A moving electric charge in a magnetic field experiences the magnetic component of the Lorentz force.
+
+\\boxed{\\mathbf F=q(\\mathbf v\\times\\mathbf B)}
+
+Its magnitude is
+
+\\boxed{F=|q|vB\\sin\\theta}
+
+where is the angle between velocity and magnetic flux density.
+
+The complete electromagnetic Lorentz force is
+
+\\boxed{\\mathbf F=q(\\mathbf E+\\mathbf v\\times\\mathbf B)}
+
+### Why a magnetic field does no work on an individual charge
+
+Mechanical power is
+
+P=\\mathbf F\\cdot\\mathbf v
+
+For the magnetic force,
+
+P=q(\\mathbf v\\times\\mathbf B)\\cdot\\mathbf v
+
+A cross product is perpendicular to its original vectors.
+
+Therefore,
+
+\\boxed{P=0}
+
+A magnetic field can change the direction of a charged particle's velocity without directly changing its kinetic energy.
+
+### Force on a current-carrying conductor
+
+For a straight conductor in a uniform magnetic field,
+
+\\boxed{\\mathbf F=I\\mathbf l\\times\\mathbf B}
+
+Therefore,
+
+\\boxed{F=BIl\\sin\\theta}
+
+The force is perpendicular to both the current direction and magnetic field.
+
+This is the fundamental electromagnetic force principle behind electrical motors.
+
+### 5.21 Torque on a current-carrying coil
+
+A current-carrying coil placed in a uniform magnetic field experiences a torque.
+
+Define its magnetic dipole moment:
+
+\\boxed{\\mathbf m=NIA\\hat{\\mathbf n}}
+
+Then,
+
+\\boxed{\\boldsymbol\\tau=\\mathbf m\\times\\mathbf B}
+
+Its magnitude is
+
+\\boxed{\\tau=NIAB\\sin\\theta}
+
+where is the angle between the coil's magnetic moment and the external field.
+
+The torque tends to align the magnetic moment with the magnetic field.
+
+Its potential energy is
+
+\\boxed{U=-\\mathbf m\\cdot\\mathbf B}
+
+or
+
+\\boxed{U=-mB\\cos\\theta}
+
+The torque relationship can also be obtained from the energy gradient:
+
+\\tau_\\theta=-\\frac{dU}{d\\theta}\\tau_\\theta=-mB\\sin\\theta
+
+The negative sign indicates a tendency to reduce the angular displacement.
+
+This provides a direct connection between electromagnetism and rotational mechanics.
+
+### 5.22 Computational mechanics perspective
+
+This enrichment section is particularly relevant to Engineering and Computational Mechanics.
+
+A magnetic circuit is essentially a lumped-parameter approximation of a continuous electromagnetic field problem.
+
+Compare three different physical systems:
+
+| System                 | Driving potential      | Flow quantity      | Opposition         |
+| ---------------------- | ---------------------- | ------------------ | ------------------ |
+| Electrical conduction  | Voltage                | Current            | Resistance         |
+| Magnetic circuit       | MMF                    | Flux               | Reluctance         |
+| Steady heat conduction | Temperature difference | Heat-transfer rate | Thermal resistance |
+
+Their mathematical forms are remarkably similar.
+
+Electrical:
+
+I=\\frac{\\Delta V}{R_e}
+
+Magnetic:
+
+\\Phi=\\frac{\\mathcal F}{\\mathcal R}
+
+Thermal:
+
+\\dot Q=\\frac{\\Delta T}{R_{\\rm th}}
+
+For a uniform conducting region,
+
+R_e=\\frac l{\\sigma A}\\mathcal R=\\frac l{\\mu A}R_{\\rm th}=\\frac l{k_{\\rm th}A}
+
+The underlying mathematical structure is shared across multiple engineering disciplines.
+
+### Magnetic vector potential
+
+Because
+
+\\nabla\\cdot\\mathbf B=0
+
+we can represent the magnetic field using a vector potential :
+
+\\boxed{\\mathbf B=\\nabla\\times\\mathbf A_m}
+
+This automatically satisfies the divergence-free condition because
+
+\\nabla\\cdot(\\nabla\\times\\mathbf A_m)=0
+
+Under magnetostatic conditions,
+
+\\nabla\\times\\mathbf H=\\mathbf J
+
+For a linear isotropic material,
+
+\\mathbf H=\\frac1\\mu\\mathbf B
+
+Therefore,
+
+\\boxed{
+\\nabla\\times\\left(
+\\frac1\\mu\\nabla\\times\\mathbf A_m
+\\right)=\\mathbf J
+}
+
+This is one of the governing equations used in computational magnetostatics.
+
+Illustration of a discretised field domain, not the output of an actual finite-element simulation.
+
+This leads naturally to advanced subjects such as:
+
+* Finite element analysis.
+
+* Electromagnetic field simulation.
+
+* Multiphysics modelling.
+
+* Numerical optimisation.
+
+* Electromechanical system modelling.
+
+These connections are enrichment rather than confirmed ELL1000 examination requirements.
+
+### Chapter 5 — Conceptual mastery test
+
+Try answering each question before revealing its explanation.
+
+0 of 18 answers revealed
+
+Q1. What is the difference between magnetic flux and flux density?
+
+Reveal answer
+
+Q2. Why do magnetic field lines form continuous loops?
+
+Reveal answer
+
+Q3. What is the difference between B and H?
+
+Reveal answer
+
+Q4. Why is MMF not a mechanical force?
+
+Reveal answer
+
+Q5. Why does an air gap have high reluctance?
+
+Reveal answer
+
+Q6. Does the same flux imply the same flux density?
+
+Reveal answer
+
+Q7. Does magnetic reluctance dissipate energy like electrical resistance?
+
+Reveal answer
+
+Q8. Why does magnetic flux divide at a junction?
+
+Reveal answer
+
+Q9. Why is permeability not constant in ferromagnetic materials?
+
+Reveal answer
+
+Q10. What is magnetic saturation?
+
+Reveal answer
+
+Q11. What does the area of a hysteresis loop represent?
+
+Reveal answer
+
+Q12. Why are laminated cores useful?
+
+Reveal answer
+
+Q13. Can a constant nonzero magnetic flux induce EMF in a stationary coil?
+
+Reveal answer
+
+Q14. Why does Lenz's law oppose the change in flux?
+
+Reveal answer
+
+Q15. Why is inductance proportional to N² in the linear ideal model?
+
+Reveal answer
+
+Q16. Why is the coupling coefficient at most one?
+
+Reveal answer
+
+Q17. Why can an air gap contain substantial magnetic energy?
+
+Reveal answer
+
+Q18. Why does the magnetic Lorentz force do no work on an individual charge?
+
+Reveal answer
+
+### Chapter 5 — Examination practice
+
+These are original practice problems designed to test mathematical reasoning, derivations and magnetic circuit analysis.
+
+12 original problems
+
+67 marks total
+
+Problem 1 · Foundational
+
+5 marks
+
+Starting from Ampère's law, derive Hopkinson's law for a uniform linear magnetic circuit.
+
+HintSolution
+
+Problem 2 · Intermediate
+
+5 marks
+
+A uniform magnetic core has length 0.3 m, area 6 cm², relative permeability 800 and applied MMF 150 At. Calculate H, B and Φ.
+
+HintSolution
+
+Problem 3 · Foundational
+
+5 marks
+
+Prove that a series magnetic circuit has equivalent reluctance equal to the sum of its individual reluctances.
+
+HintSolution
+
+Problem 4 · Intermediate
+
+5 marks
+
+Two parallel magnetic branches have reluctances 3 and 6 MAt/Wb. Their total flux is 0.6 mWb. Calculate individual fluxes and the common MMF drop.
+
+HintSolution
+
+Problem 5 · Intermediate
+
+5 marks
+
+For a core and air gap with equal cross-sectional areas, derive the gap length at which both have equal reluctance.
+
+HintSolution
+
+Problem 6 · Intermediate
+
+4 marks
+
+A core has two series sections with cross-sectional areas A and 2A. Prove that the smaller section has twice the flux density, assuming negligible leakage.
+
+HintSolution
+
+Problem 7 · Advanced
+
+8 marks
+
+Derive the expression for hysteresis energy loss per unit volume in one magnetisation cycle.
+
+HintSolution
+
+Problem 8 · Intermediate
+
+5 marks
+
+A theoretical coil links sinusoidal magnetic flux with peak value 0.2 mWb, frequency 50 Hz and 100 turns. Determine the peak and RMS induced EMF.
+
+HintSolution
+
+Problem 9 · Advanced
+
+7 marks
+
+Derive L=N²/ℛ for a linear magnetic circuit and express its stored energy in terms of reluctance and flux.
+
+HintSolution
+
+Problem 10 · Intermediate
+
+5 marks
+
+Two coupled inductors have self-inductances 4 H and 9 H. Their mutual inductance is 3 H. Calculate their coupling coefficient and verify physical consistency.
+
+HintSolution
+
+Problem 11 · Advanced
+
+8 marks
+
+Prove that the inductance matrix of a passive two-coil linear magnetic system must satisfy M²≤L₁L₂.
+
+HintSolution
+
+Problem 12 · Advanced
+
+5 marks
+
+Prove that the magnetic Lorentz force cannot directly change the kinetic energy of an individual charged particle.
+
+HintSolution
+
+### Chapter 5 — Searchable formula sheet
+
+43 of 43 formulas
+
+Magnetic flux\\Phi=\\int_S\\mathbf B\\cdot d\\mathbf A
+
+Uniform magnetic flux\\Phi=BA\\cos\\theta
+
+Flux densityB=\\Phi/A
+
+Gauss law for magnetism\\nabla\\cdot\\mathbf B=0
+
+Magnetisation\\mathbf B=\\mu_0(\\mathbf H+\\mathbf M)
+
+Linear material relationshipB=\\mu H
+
+Permeability\\mu=\\mu_0\\mu_r
+
+Relative permeability\\mu_r=1+\\chi_m
+
+Biot–Savart lawd\\mathbf B=\\frac{\\mu_0I}{4\\pi}\\frac{d\\mathbf l\\times\\hat{\\mathbf r}}{r^2}
+
+Straight conductor fieldB=\\mu_0I/(2\\pi r)
+
+Circular coil centre fieldB=\\mu_0NI/(2a)
+
+Ampere law\\oint\\mathbf H\\cdot d\\mathbf l=NI
+
+Magnetic field intensityH=NI/l
+
+Magnetomotive force\\mathcal F=NI
+
+Reluctance\\mathcal R=l/(\\mu A)
+
+Permeance\\mathcal P=1/\\mathcal R
+
+Hopkinson law\\Phi=NI/\\mathcal R
+
+Series reluctance\\mathcal R_{eq}=\\sum_k\\mathcal R_k
+
+Parallel reluctance1/\\mathcal R_{eq}=\\sum_k1/\\mathcal R_k
+
+Flux conservation\\Phi=\\sum_k\\Phi_k
+
+Air-gap reluctance\\mathcal R_g=g/(\\mu_0A_g)
+
+Core-gap reluctance ratio\\mathcal R_g/\\mathcal R_c=\\mu_rg/l_c
+
+Secant permeability\\mu_{sec}=B/H
+
+Differential permeability\\mu_{diff}=dB/dH
+
+Hysteresis energy density lossw_h=\\oint H\\,dB
+
+Hysteresis power lossP_h=fV_cw_h
+
+Faraday lawe=-N\\,d\\Phi/dt
+
+Flux linkage\\lambda=N\\Phi
+
+Sinusoidal RMS EMFE=4.44fN\\Phi_m
+
+Self-inductanceL=N^2/\\mathcal R
+
+Uniform core inductanceL=\\mu N^2A/l
+
+Mutual inductanceM=k\\sqrt{L_1L_2}
+
+Coupling boundM^2\\leq L_1L_2
+
+Magnetic energyW_m=LI^2/2
+
+Reluctance energy expressionW_m=\\mathcal R\\Phi^2/2
+
+Magnetic energy densityu_m=B^2/(2\\mu)
+
+Nonlinear reversible magnetic energy densityu_m=\\int_0^B H\\,dB
+
+Magnetic Lorentz force\\mathbf F=q\\mathbf v\\times\\mathbf B
+
+Force on a conductor\\mathbf F=I\\mathbf l\\times\\mathbf B
+
+Magnetic dipole moment\\mathbf m=NIA\\hat{\\mathbf n}
+
+Magnetic torque\\boldsymbol\\tau=\\mathbf m\\times\\mathbf B
+
+Magnetic dipole potential energyU=-\\mathbf m\\cdot\\mathbf B
+
+Magnetic vector potential\\mathbf B=\\nabla\\times\\mathbf A_m
+
+### Important examination traps
+
+| Common mistake                                   | Correct understanding                                        |
+| ------------------------------------------------ | ------------------------------------------------------------ |
+| Confusing and                                    | They represent different physical quantities                 |
+| Measuring MMF in newtons                         | MMF is measured in ampere-turns                              |
+| Using cm² directly in SI equations               |                                                              |
+| Assuming equal flux means equal                  | Flux density also depends on area                            |
+| Neglecting air-gap reluctance automatically      | Even small gaps can dominate reluctance                      |
+| Assuming constant permeability everywhere        | Ferromagnetic materials are nonlinear                        |
+| Confusing remanence with coercivity              | Remanence is a flux density; coercivity is a field intensity |
+| Assuming maximum flux gives maximum EMF          | EMF depends on the derivative of flux                        |
+| Forgetting the negative sign in Faraday's law    | It represents Lenz's law                                     |
+| Using for every coil pair                        | This requires perfect coupling                               |
+| Treating magnetic reluctance as energy loss      | Ideal reluctance does not dissipate power                    |
+| Using linear energy equations in saturated cores | Nonlinear materials require integration                      |
+
+### Chapter 5 — Mastery checklist
+
+Conceptual readiness
+
+0%
+
+Explain magnetic field lines and flux conservation
+
+Calculate magnetic flux using surface integrals
+
+Distinguish B, H, M and permeability
+
+Understand Biot–Savart law
+
+Derive magnetic fields using Ampère's law
+
+Derive Hopkinson's law
+
+Solve uniform magnetic circuits
+
+Solve series magnetic circuits
+
+Solve parallel magnetic circuits
+
+Analyse ideal magnetic circuits containing air gaps
+
+Explain leakage and fringing
+
+Interpret nonlinear B–H characteristics
+
+Explain saturation and hysteresis
+
+Derive hysteresis energy loss
+
+Distinguish hysteresis and eddy current losses
+
+Apply Faraday's law and Lenz's law
+
+Derive the 4.44fNΦm EMF equation
+
+Derive self-inductance and mutual inductance
+
+Prove the magnetic coupling bound
+
+Derive magnetic energy and energy density
+
+Explain electromagnetic force and torque
+
+### Recommended textbook reading
+
+According to Module 5 of your uploaded ELL1000 Complete Course Plan, Hughes is the primary reference for this chapter. Neamen is not required for magnetic circuit fundamentals.
+
+| Hughes section | Topic                                   | Printed pages |
+| -------------- | --------------------------------------- | ------------- |
+| 6.1–6.5        | Magnetic fields and flux                | 133–135       |
+| 6.6–6.7        | Electromagnetic force                   | 136–138       |
+| 6.8–6.11       | Induction and induced EMF               | 140–143       |
+| 7.1–7.2        | Magnetic circuits and MMF               | 148–149       |
+| 7.3–7.6        | Permeability and reluctance             | 149–153       |
+| 7.7–7.8        | B–H characteristics and circuit analogy | 156–158       |
+
+The detailed vector-field mathematics, inductance matrix proof, nonlinear numerical modelling and computational magnetostatics are additional enrichment. Their examination relevance has not been confirmed by your instructor.
+
+All interactive models are theoretical educational simulations, not instructions for operating electrical equipment.
+
+ELL1000 — Learning progress
+
+5/11 chapters
+
+### 45.5%
+
+1. Electrical quantities and circuit elements
+
+2. DC network analysis
+
+3. Capacitors, inductors and transients
+
+4. Sinusoidal AC circuits
+
+5. Electromagnetism and magnetic circuits
+
+6. Three-phase circuits
+
+7. Transformers
+
+8. Electrical machines and motors
+
+9. Operational amplifiers
+
+10. Comparators and signal interfacing
+
+11. Measurement and practical integration
+
+### 22
+
+Teaching sections
+
+### 43
+
+Searchable formulas
+
+### 18
+
+Conceptual questions
+
+### 12
+
+Examination problems
+
+Progress represents chapters delivered in chat, not verified mastery. No GitHub repository changes were made in this turn.
+
+### Up next: Chapter 6 — Three-Phase Circuits
+
+We will study three-phase generation, phase sequences, star and delta connections, balanced and unbalanced loads, neutral current, phasor derivations and three-phase power.
+
+One particularly beautiful result we will prove is that the total instantaneous power of a balanced sinusoidal three-phase system is constant:
+
+\\boxed{p_{\\rm total}(t)=3V_{\\rm ph}I_{\\rm ph}\\cos\\phi}
+
+Unlike single-phase AC, its total power has no twice-frequency oscillation. This is one of the fundamental advantages of balanced three-phase systems.
+
+
+
+
+Worked for 15s
+

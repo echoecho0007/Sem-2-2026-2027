@@ -1,0 +1,45 @@
+{
+  "source": "https://timetable.iitd.ac.in/storage/uploads/schedule/IITD_Academic_Calendar_2027_new_Sem2_1794316640.pdf",
+  "start": "2027-01-04",
+  "lastTeachingDay": "2027-04-29",
+  "midsem": [
+    "2027-02-22",
+    "2027-02-27"
+  ],
+  "endsem": [
+    "2027-05-01",
+    "2027-05-07"
+  ],
+  "break": [
+    "2027-03-20",
+    "2027-03-28"
+  ],
+  "noRegularClasses": [
+    [
+      "2027-01-29",
+      "2027-01-31"
+    ],
+    [
+      "2027-03-12",
+      "2027-03-13"
+    ]
+  ],
+  "holidays": [
+    "2027-01-14",
+    "2027-01-26",
+    "2027-03-10",
+    "2027-03-23",
+    "2027-03-26",
+    "2027-04-15",
+    "2027-04-19"
+  ],
+  "substitutions": {
+    "2027-01-09": "Tue",
+    "2027-01-23": "Thu",
+    "2027-04-10": "Fri",
+    "2027-04-13": "Thu",
+    "2027-04-29": "Fri"
+  },
+  "apply": false,
+  "note": "Reference only; shared attendance engine remains authoritative; no automatic exam cancellation or schedule overwrite."
+}

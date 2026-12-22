@@ -1,0 +1,113 @@
+# 3
+At t=2, v=28 V, dv/dt=23 V/s. Thus i=C dv/dt=460 µA; W=Cv²/2=7.84 mJ.
+Ceq=6×3/(6+3)=2 µF. Q=Ceq V=24 µC. Voltages are 4 V and 8 V. W=Ceq V²/2=144 µJ.
+KVL gives RC dv/dt+v=Vs. Separate the deviation v−Vs: dv/(v−Vs)=−dt/(RC). Apply v(0)=V₀ to obtain Vs+(V₀−Vs)e^(−t/RC).
+τ=L/R=0.02 s. i=0.4e^(−50t) A. W/W₀=e^(−100t)=1/4, so t=ln(4)/100=13.86 ms.
+For i=(Vs/R)e^(−t/RC), integrate Ri² from zero to infinity: (Vs²/R)(RC/2)=CVs²/2. R cancels.
+τ=8 kΩ×50 µF=0.4 s. v=7−6e^(−t/0.4) V. At 5 V, e^(−t/0.4)=1/3, giving 0.4394 s.
+Δv=(1/C)∫i dt and Δi=(1/L)∫v dt. Bounded integrands imply both integrals tend to zero on a shrinking interval; therefore jumps require impulses.
+W=½L₁i₁²+Mi₁i₂+½L₂i₂². Choose i₁=−Mi₂/L₁ for L₁>0; W=½(L₂−M²/L₁)i₂²≥0. Hence M²≤L₁L₂.
+# 4
+Set I_DC²RT=∫I_m² sin²(ωt) R dt=I_m²RT/2 over a full period. Hence I_RMS=I_m/√2.
+Mean =6/3−3×2/3=0 V. Mean square=36/3+9×2/3=18 V², RMS=√18=4.243 V.
+Represent x=Re[Xe^(jωt)]. Differentiation gives Re[jωXe^(jωt)], so phasor derivative is jωX.
+Z=6+j8=10∠53.13° Ω. I=1∠−53.13° A. P=I²R=6 W, Q=I²X=8 var, lagging PF=0.6.
+Y=0.1−j0.05+j0.1=0.1+j0.05 S. Z=1/Y=(0.1−j0.05)/0.0125=8−j4 Ω.
+p=vC dv/dt=d(Cv²/2)/dt. The period integral is the difference of identical endpoint energies, zero.
+Half power implies |ωL−1/(ωC)|=R. Positive roots are (√(R²+4L/C)∓R)/(2L); their product is 1/(LC)=ω₀².
+ω₀=1/√(0.2×50e−6)=316.23 rad/s; f₀=50.33 Hz. Q=ω₀L/R=12.65. BW=R/(2πL)=3.979 Hz.
+PL=|Vth|²RL/[(Rth+RL)²+(Xth+XL)²]. For fixed RL set XL=−Xth. Differentiate remaining expression: numerator is proportional to Rth−RL, so RL=Rth maximizes power.
+Voltage division gives H=R/[R+1/(jωC)]=jωRC/(1+jωRC). |H|=ωRC/√(1+(ωRC)²), cutoff ω=1/RC and f=1/(2πRC).
+# 5
+For a uniform closed core, Ampère law gives Hl=NI. B=μH and Φ=BA; hence NI=Φ l/(μA)=Φℛ.
+H=150/0.3=500 A/m, μ=800μ₀, B=0.50265 T; Φ=B×0.0006=0.3016 mWb.
+With no leakage all series sections carry Φ. NI=ΣHi li=ΦΣli/(μi Ai)=ΦΣℛi, so reluctances add.
+Flux divides inversely with reluctance: Φ₁=0.4 mWb and Φ₂=0.2 mWb. MMF=3e6×0.0004=1200 At.
+Set g/(μ₀A)=lc/(μ₀μrA). Then g=lc/μr under equal areas, linear material and no fringing.
+Both carry the same flux Φ; B₁=Φ/A, B₂=Φ/(2A), so B₁=2B₂.
+Incremental magnetic energy per volume is H dB. Over a complete irreversible B-H cycle the net integral ∮H dB is the energy dissipated per volume; loop area gives its magnitude.
+Epeak=2πfNΦm=6.283 V; Erms=Epeak/√2=4.443 V.
+Φ=NI/ℛ; λ=NΦ=N²I/ℛ, hence L=N²/ℛ. W=½LI²=½ℛΦ².
+k=M/√(L₁L₂)=3/6=0.5; M²=9≤36, valid.
+The symmetric inductance matrix must be positive semidefinite because W=½iᵀLi≥0. Its determinant L₁L₂−M² is nonnegative, proving the bound.
+The magnetic force qv×B is orthogonal to v; instantaneous power is F·v=0 and thus dK/dt=0.
+# 6
+Sum Vm Re[e^(jωt)(1+a+a²)], a=e^(j2π/3). Since a³=1 and a≠1, 1+a+a²=0.
+VRY=Vph[1−e^(−j120°)]=Vph(3/2+j√3/2)=√3Vph∠30°. Positive sequence assumed.
+IR=IRY−IBR=Iph[1−e^(j120°)]=√3Iph∠−30°, with IRY as reference.
+Vph=400/√3, |Z|=10, IL=23.094 A. PF=0.6, sinφ=0.8. P=9.60 kW, Q=12.80 kvar.
+Delta phase voltage is 400 V, each phase current=40 A; P=3×400×40×0.6=28.8 kW.
+For star IL=VL/(√3 ZY); delta IL=√3 VL/ZΔ (with matching complex phase relationships). Equating gives ZΔ=3ZY.
+Use product-to-sum on each phase: p=VI[cosφ+cos(2θk−φ)]. The oscillating terms are three equally spaced cosines and sum to zero; Ptotal=3VI cosφ.
+Sum =12+8(cos−120+j sin−120)+8(cos120+j sin120)=4∠0° A for the defined neutral return convention.
+Apply KCL ΣYk(Vk−Vn)=0. Rearrange Vn=ΣYkVk/ΣYk when the sum of admittances is nonzero.
+P=6 kW, Q=√3(8−(−2))=17.32 kvar. PF=P/√(P²+Q²)=0.3273 lagging for stated convention.
+With reference line B, instantaneous readings sum to (vR−vB)iR+(vY−vB)iY. KCL gives iB=−iR−iY, so sum equals total p; average over time.
+No. Each phase exchanges reactive energy. Their oscillating instantaneous powers sum to zero, while all three RMS currents can be nonzero.
+# 7
+Assume Φ=Φm sinωt. Faraday gives e=−NωΦm cosωt, RMS magnitude=NωΦm/√2≈4.44fNΦm.
+E₁≈4.44×50×800×0.0015=266.4 V, E₂=66.6 V (rounded EMF coefficient).
+Zin=a²ZL. Since a² is positive real for a nonzero real turns ratio, Arg Zin=Arg ZL.
+a²=16. Zin=48+j64 Ω.
+Primary load component counterbalances the secondary MMF: with the consistent referred-current convention I₁≈I₀+I₂/a, a=N₁/N₂; phasor addition is required.
+W=½L₁i₁²+Mi₁i₂+½L₂i₂²; minimize over i₁ with i₂ fixed. Nonnegative result demands M²≤L₁L₂.
+E=V+I(R+jX). I lags V by φ, giving in-phase drop I(Rcosφ+Xsinφ). For small drop relative to V, VR≈100I(Rcosφ+Xsinφ)/V.
+Leading regulation zero requires tanφ=R/X=1/3; cosφ=3/√10≈0.9487 leading.
+x=√(200/450)=2/3 of rated load.
+Output=(2/3)×20 kVA×0.8=10.667 kW; copper loss=200 W, core loss=200 W. η=10666.7/11066.7≈96.39%.
+η=Ax/(Ax+B+Cx²). Differentiate: sign of η′ follows B−Cx²; maximum at Cx²=B for positive constants and interior optimum.
+Ic=P₀/V₀=0.6 A, Im=√(1²−0.6²)=0.8 A. Rc=100/0.6=166.7 Ω; Xm=100/0.8=125 Ω.
+Z=8/4=2 Ω; R=16/4²=1 Ω; X=√(4−1)=√3 Ω. Zeq=1+j1.732 Ω.
+For leading current, projected drop is I(Rcosφ−Xsinφ), which is negative when Xsinφ>Rcosφ; positive resistive heating is not contradicted.
+For star primary and delta secondary, V1L=√3V1ph and V2L=V2ph. V1ph/V2ph=N₁/N₂=a, so line ratio=√3a.
+Second transformer presents a₂²ZL to first; first transforms it to a₁²(a₂²ZL)=(a₁a₂)²ZL.
+# 8
+Two opposite sides experience force BIl. The perpendicular lever-arm separation is w sinθ; torque=BI lw sinθ=BIA sinθ for one loop, multiplied by N.
+Each conductor cuts flux PΦ per revolution, or PΦn/60 Wb/s. Z/a conductors in series per parallel path yield E=PΦZn/(60a).
+Converted electrical power is EbIa=Tω. With Eb=KΦω, T=KΦIa.
+Eb=120−20×0.5=110 V. Pconv=2200 W; ω=1000×2π/60, T=21.0 N·m.
+Ia=T/(KΦ). Substitute into V=KΦω+IaRa to get ω=V/(KΦ)−Ra T/(KΦ)², at fixed Φ.
+Resolve phase space-time waves via cos a cos b=½[cos(a−b)+cos(a+b)]. The three backward terms cancel by 120° spacing; forward terms add to (3/2)Bm cos(θ−ωt).
+ns=120×50/6=1000 rpm, s=(1000−960)/1000=0.04, fr=2 Hz.
+At s=0 the field has zero relative frequency in the rotor; induced rotor EMF is zero, hence no ordinary steady induced current or torque.
+Rotor current I₂=sE₂₀/(R₂+jsX₂₀)=E₂₀/(R₂/s+jX₂₀) for nonzero slip.
+Pg=3I₂²R₂/s, Pcu=3I₂²R₂, hence Pcu=sPg.
+Pcu=0.03×25=0.75 kW, Pconv=24.25 kW.
+ns=1500 rpm, ωs=2π×25=157.08 rad/s. T=15000/157.08=95.49 N·m.
+Use I₂=sE₂₀/√(R₂²+s²X₂₀²); Pg=3I₂²R₂/s and T=Pg/ωs. Thus T=3E₂₀²sR₂/[ωs(R₂²+s²X₂₀²)].
+Differentiate s/(R₂²+s²X₂₀²); numerator R₂²−s²X₂₀² vanishes at s=R₂/X₂₀. This is interior motoring optimum only if s≤1.
+B cosθ cosωt=(B/2)[cos(θ−ωt)+cos(θ+ωt)], two equal fields rotating oppositely.
+At steady state 0=Kt(V−Keω)/Ra−TL−bω; hence ω=(KtV/Ra−TL)/(b+KtKe/Ra) for constant positive model coefficients.
+# 10
+For −2 V and 1 V, output −5 V; for 1.6 V and 3 V, output +5 V, since the threshold is 1.5 V.
+ω=400π so f=200 Hz, T=5 ms, two transitions per cycle means 400 transitions/s.
+For |Vref|<Vm, the high interval in angle is from arcsin(r) to π−arcsin(r), width π−2arcsin(r); D=1/2−arcsin(r)/π, clipped to 0/1 outside span.
+r=0.5, α=π/6, D=1/3; f=50 Hz, T=20 ms, high duration 6.667 ms. Average=6/3−6×2/3=−2 V.
+The feedback divider gives v+=βvo with β=Rg/(Rf+Rg). Switch when vi=v+: high→low at βVOH, low→high at βVOL.
+β=10/100=0.1; thresholds +0.5 and −0.5 V; width 1 V.
+When βVOL<vi<βVOH, high output gives v+>vi, consistent with high, while low gives v+<vi, consistent with low. History determines state.
+VUT=0.25×5+0.75×2=2.75 V; VLT=0.25×(−3)+1.5=0.75 V; width=2 V; centre=1.75 V.
+k=Ri/Rf=0.2. At balance vi=(1+k)Vref−kvo. Rising input from low output crosses +1 V; falling input from high output crosses −1 V.
+Output indicates outside, inside, outside respectively. Two fixed independent threshold comparisons have no inherent memory.
+Codes=4096; step=3.3/4096=0.80566 mV; maximum ideal midpoint error=0.40283 mV.
+For uniform e∈[−Δ/2,Δ/2], E[e²]=(1/Δ)∫e²de=Δ²/12; RMS=Δ/√12.
+Flash requires 2¹⁰−1=1023 comparators. Basic SAR uses one comparator repeatedly with a DAC over 10 decisions (ignoring auxiliary overhead).
+11001000₂=200. Ideal output=4×200/256=3.125 V.
+Alias=|130−100|=30 Hz. At t=n/100, cos(2π130n/100)=cos(2π30n/100+2πn)=cos(2π30n/100).
+β=1.25/5=0.25=Rg/(Rf+Rg), so Rf/Rg=3.
+# 11
+Vm=4×800/(200+800)=3.2 V. Relative loading error=(4−3.2)/4=20%.
+ε=Rth/(Rth+RV)<0.01⇒RV>99 Rth; equality corresponds to exactly 1%.
+True I=2/40=0.05 A; indicated I=2/42=47.619 mA. Error=2/42=4.762% low.
+Uniform radial field gives torque NBAI, spring torque kα. At equilibrium α=NBAI/k; thus scale is linear for constant B,N,A,k.
+0.008×3.250+3×0.001=0.029 V, so stated error limit is ±29 mV.
+True RMS=3 V. Rectified average=3 V; sine-calibration factor π/(2√2) gives indicated 3.332 V.
+Vpp=5×0.5=2.5 V; peak=1.25 V; RMS=0.884 V. T=4 ms, f=250 Hz.
+φ=360°×1.5/8=67.5° lag.
+With X=x/A, Y=y/B, Y=Xcosφ+cosωt sinφ. Squaring and substituting cos²ωt=1−X² gives X²+Y²−2XYcosφ=sin²φ.
+Using R₁Rx=R₂R₃, Rx=200×300/150=400 Ω.
+For one active resistor R+ΔR, divider difference from half supply is Vs[(R+ΔR)/(2R+ΔR)−1/2]≈Vs ΔR/(4R). Substitute ΔR/R=GFε; sign depends on chosen bridge polarity.
+ΔR=R GF ε=120×2.1×800e−6=0.2016 Ω.
+R=V/I=50 Ω. Independent relative uncertainty √[(0.05/5)²+(0.002/0.1)²]=0.02236; uR=1.118 Ω.
+y=0.3+0.042x (V). At y=2.4, x=(2.4−0.3)/0.042=50 units.
+For v=Vdc+Vm sinωt, mean(v²)=Vdc²+2VdcVm mean(sin)+Vm² mean(sin²)=Vdc²+Vm²/2. RMS is its square root.

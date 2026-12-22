@@ -1,0 +1,36 @@
+{
+  "phase": "Phase 6 transcript integration complete; Phase 7 partial automated validation; ready for central review, not release-certified",
+  "baseline": "e54a85ef8fffe7c96630af07abc2a00a9bb02140",
+  "parent": "86d2345268bbdeff63ddca156ec60bb79f4e77a3",
+  "chaptersPlanned": 11,
+  "chaptersImported": 11,
+  "outlineSections": 272,
+  "blocks": 9388,
+  "sourceBytes": 437907,
+  "sourceSHA256": "c859a6541928013c2df4b4b8c97e4d024047816893273efef68787c89fbddc89",
+  "illustrations": 84,
+  "inStreamDiagramPlacements": 85,
+  "reconstructedTools": 80,
+  "legacyGraphModels": 8,
+  "formulaEntries": 415,
+  "practiceQuestions": 324,
+  "revisionGroups": 4,
+  "releaseReady": false,
+  "qa": {
+    "source": "Exact byte-for-byte concatenation of eleven archived transcript pieces verified",
+    "courseTests": "20 named test groups passed",
+    "renderer": "11 chapters through actual shared reader with minimal DOM; 3594 math parse/render calls passed; 172 slider callbacks exercised; 8 legacy graphs separately rendered and reset",
+    "svg": "84 SVGs parsed",
+    "browser": "Blocked: chromium wrapper installed but /usr/lib/chromium/chromium missing; device layout not verified",
+    "android": "Not built, user requested no APK",
+    "windows": "Not tested",
+    "offline": "Models, diagrams, learning content and KaTeX locally packaged; actual browser offline operation unverified"
+  },
+  "outstanding": [
+    "Independent equation and source comparison; incomplete source symbols, hidden answers and Chapter 9 missing content are reconstructed rather than recovered",
+    "Physical device UI, browser layout, backup/restore and central whole-app regression checks",
+    "Term-specific registration, instructor, timetable, assessment, attendance and approved laboratory instructions remain provisional",
+    "Existing analysis model APIs retained; no new global analysis UI or official lab procedures",
+    "Central integration review; no merge or version bump"
+  ]
+}

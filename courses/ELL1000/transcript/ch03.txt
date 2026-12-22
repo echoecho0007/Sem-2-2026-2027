@@ -1,0 +1,1772 @@
+### Chapter 3 — Capacitors, Inductors and Transient Response
+
+Until now, we have studied resistive circuits, where voltage and current are related through algebraic equations.
+
+In this chapter, that changes fundamentally.
+
+Capacitors and inductors can store energy and introduce memory into electrical systems. Their behaviour depends not only on the present excitation but also on the previous state of the circuit.
+
+This takes us from algebraic equations to differential equations, dynamical systems and mathematical modelling — particularly relevant to Engineering and Computational Mechanics.
+
+### Chapter roadmap
+
+* Capacitance and electric fields
+
+* Mathematical model of a capacitor
+
+* Energy stored in capacitors
+
+* Series and parallel capacitors
+
+* Inductance and magnetic fields
+
+* Mathematical model of an inductor
+
+* Energy stored in inductors
+
+* Initial and final conditions
+
+* RC charging and discharging
+
+* RL transient response
+
+* General first-order circuit analysis
+
+* Mutual inductance
+
+### 3.1 Capacitance
+
+### Physical intuition
+
+A capacitor consists of two conducting surfaces separated by an insulating material called a dielectric.
+
+Opposite charges accumulate on the plates, establishing an electric field between them.
+
+The greater the charge stored for a given potential difference, the greater the capacitance.
+
+\\boxed{C=\\frac QV}
+
+where is capacitance in farads (F), is charge in coulombs and is potential difference in volts.
+
+One farad is a relatively large capacitance. Common units include
+
+1\\,\\mu\\mathrm F=10^{-6}\\mathrm F1\\,\\mathrm{nF}=10^{-9}\\mathrm F1\\,\\mathrm{pF}=10^{-12}\\mathrm F
+
+### Derivation of parallel-plate capacitance
+
+Consider two large parallel plates of area , separated by distance , with dielectric permittivity .
+
+Neglecting edge effects, the surface charge density is
+
+\\sigma=\\frac QA
+
+From Gauss's law,
+
+E=\\frac{\\sigma}{\\varepsilon}
+=\\frac{Q}{\\varepsilon A}
+
+The potential difference is
+
+V=Ed=\\frac{Qd}{\\varepsilon A}
+
+Since ,
+
+\\boxed{C=\\frac{\\varepsilon A}{d}}
+
+where
+
+\\varepsilon=\\varepsilon_0\\varepsilon_r
+
+and
+
+\\varepsilon_0\\approx8.854\\times10^{-12}\\ \\mathrm{F/m}
+
+### Interactive capacitance explorer
+
+Plate area
+
+100 cm²
+
+Plate separation
+
+1 mm
+
+Relative permittivity
+
+2
+
+Calculated capacitance
+
+### 177.08 pF
+
+C=\\frac{\\varepsilon_0\\varepsilon_r A}{d}
+
+Notice that increasing plate area or dielectric permittivity increases capacitance, while increasing plate separation decreases it.
+
+### 3.2 Mathematical model of a capacitor
+
+For an ideal capacitor with constant capacitance,
+
+q(t)=Cv(t)
+
+We already know that current is the rate of flow of charge:
+
+i(t)=\\frac{dq(t)}{dt}
+
+Differentiating the charge–voltage relationship,
+
+i(t)=\\frac{d}{dt}\[Cv(t)\]
+
+Therefore,
+
+\\boxed{i_C(t)=C\\frac{dv_C(t)}{dt}}
+
+This is the fundamental constitutive equation of a capacitor, also developed in Hughes §5.14.
+
+Capacitor symbol with passive sign convention.
+
+### What does this equation actually mean?
+
+Unlike a resistor, capacitor current depends on the rate of change of voltage, rather than the voltage itself.
+
+Consider three different voltage functions.
+
+Case 1: Constant voltage
+
+dv/dt = 0, therefore i = 0.
+
+Case 2: Linearly increasing voltage
+
+dv/dt is positive and constant, so current is constant.
+
+Case 3: Linearly decreasing voltage
+
+dv/dt is negative, so current is negative.
+
+A capacitor can have a nonzero voltage across its terminals while carrying zero current.
+
+This is impossible for an ordinary finite resistor.
+
+### Integral form
+
+Starting with
+
+i_C=C\\frac{dv_C}{dt}
+
+Rearrange:
+
+dv_C=\\frac{i_C}{C}dt
+
+Integrating between and ,
+
+v_C(t)-v_C(t_0)
+=\\frac1C\\int_{t_0}^{t}i_C(\\lambda)\\,d\\lambda
+
+Therefore,
+
+\\boxed{
+v_C(t)=v_C(t_0)+
+\\frac1C\\int_{t_0}^{t}i_C(\\lambda)\\,d\\lambda
+}
+
+This equation reveals why a capacitor is a memory element.
+
+Its present voltage depends on its initial voltage and the entire accumulated current history since that initial time.
+
+### Worked example 1
+
+A capacitor of has voltage
+
+v_C(t)=3t^2+2t+5
+
+Determine the current at seconds.
+
+Differentiating,
+
+\\frac{dv_C}{dt}=6t+2
+
+Hence,
+
+i_C(t)=4\\times10^{-6}(6t+2)
+
+At ,
+
+i_C(2)=4\\times10^{-6}(14)\\boxed{i_C(2)=56\\,\\mu\\mathrm A}
+
+### Worked example 2
+
+A capacitor initially has a voltage of 2 V. A constant theoretical current of enters its positive terminal for three seconds.
+
+Using the integral equation,
+
+v_C(t)=2+
+\\frac{20\\times10^{-6}}{10\\times10^{-6}}tv_C(t)=2+2t
+
+Therefore,
+
+\\boxed{v_C(3)=8\\ \\mathrm V}
+
+### 3.3 Energy stored in a capacitor
+
+A capacitor stores energy in its electric field.
+
+Instantaneous power absorbed by the capacitor is
+
+p(t)=v_C(t)i_C(t)
+
+Substituting the constitutive equation,
+
+p(t)=Cv_C(t)\\frac{dv_C}{dt}
+
+Since power is the rate of energy transfer,
+
+\\frac{dW_C}{dt}
+=Cv_C\\frac{dv_C}{dt}
+
+Consequently,
+
+dW_C=Cv_C\\,dv_C
+
+Integrating from the uncharged state to voltage ,
+
+W_C=\\int_0^V Cv\\,dv\\boxed{W_C=\\frac12CV^2}
+
+Using , we obtain two equivalent expressions:
+
+\\boxed{W_C=\\frac{Q^2}{2C}=\\frac12QV}
+
+### Why does the factor ½ appear?
+
+During charging, the capacitor voltage increases from zero to . Each additional increment of charge requires progressively more energy.
+
+The stored energy is the triangular area under the voltage–charge curve.
+
+### Energy density of an electric field
+
+For a parallel-plate capacitor,
+
+W_C=\\frac12CV^2
+
+Substituting and ,
+
+W_C=\\frac12\\frac{\\varepsilon A}{d}(Ed)^2W_C=\\frac12\\varepsilon E^2(Ad)
+
+Since is the volume between the plates,
+
+\\boxed{u_E=\\frac12\\varepsilon E^2}
+
+This is the electric-field energy density in joules per cubic metre for a linear dielectric.
+
+### Interactive energy explorer
+
+Capacitance
+
+100 μF
+
+Voltage
+
+5 V
+
+Stored charge
+
+### 500.0 μC
+
+Stored energy
+
+### 1.250 mJ
+
+Doubling the voltage quadruples the stored energy, whereas doubling capacitance at fixed voltage merely doubles it.
+
+### 3.4 Series and parallel capacitors
+
+Interestingly, capacitor combination rules are the reverse of resistor combination rules.
+
+### A. Parallel capacitors
+
+All capacitors have the same voltage.
+
+V_1=V_2=V_3=V
+
+The total charge is
+
+Q=Q_1+Q_2+Q_3
+
+Substituting ,
+
+Q=(C_1+C_2+C_3)V
+
+Therefore,
+
+\\boxed{C_{\\rm eq}=\\sum_{k=1}^{n}C_k}
+
+### Physical interpretation
+
+Connecting capacitors in parallel is analogous to increasing the effective plate area.
+
+Greater plate area means greater capacitance.
+
+### B. Series capacitors
+
+For initially uncharged capacitors with isolated neutral intermediate nodes, each capacitor acquires the same charge magnitude.
+
+Q_1=Q_2=Q_3=Q
+
+By KVL,
+
+V=V_1+V_2+V_3V=\\frac Q{C_1}+\\frac Q{C_2}+\\frac Q{C_3}
+
+Therefore,
+
+\\boxed{\\frac1{C_{\\rm eq}}=\\sum_{k=1}^{n}\\frac1{C_k}}
+
+For two capacitors,
+
+\\boxed{C_{\\rm eq}=\\frac{C_1C_2}{C_1+C_2}}
+
+### Voltage division in series capacitors
+
+Since ,
+
+\\boxed{\\frac{V_1}{V_2}=\\frac{C_2}{C_1}}
+
+For two initially uncharged series capacitors,
+
+\\boxed{V_1=V\\frac{C_2}{C_1+C_2}}
+
+The smaller capacitor receives the larger voltage.
+
+### Interactive capacitor network
+
+SeriesParallel
+
+C₁
+
+6 μF
+
+C₂
+
+3 μF
+
+Equivalent capacitance
+
+### 2.000 μF
+
+For a theoretical 12 V excitation, assuming initially uncharged capacitors.
+
+### 3.5 Inductance
+
+A capacitor stores energy in an electric field. An inductor stores energy in a magnetic field.
+
+An inductor is commonly represented physically by a coil of conducting wire.
+
+Current through a coil establishes a magnetic field. Changing current changes the magnetic flux.
+
+### Magnetic flux linkage
+
+Magnetic flux through a surface is
+
+\\Phi=\\int_S\\mathbf B\\cdot d\\mathbf A
+
+For a uniform magnetic field perpendicular to the surface,
+
+\\Phi=BA
+
+For a coil of turns, each linking the same flux,
+
+\\lambda=N\\Phi
+
+For a linear inductor,
+
+\\lambda=Li
+
+Therefore,
+
+\\boxed{L=\\frac{\\lambda}{i}=\\frac{N\\Phi}{i}}
+
+The SI unit of inductance is the henry (H).
+
+1\\ \\mathrm H=1\\ \\frac{\\mathrm{V\\,s}}{\\mathrm A}
+
+### Derivation of solenoid inductance
+
+Consider an ideal long solenoid with turns, cross-sectional area , length and constant magnetic permeability .
+
+From Ampère's law,
+
+B=\\frac{\\mu Ni}{\\ell}
+
+Flux through each turn is
+
+\\Phi=BA=\\frac{\\mu NiA}{\\ell}
+
+Total flux linkage is
+
+\\lambda=N\\Phi=\\frac{\\mu N^2iA}{\\ell}
+
+Therefore,
+
+\\boxed{L=\\frac{\\mu N^2A}{\\ell}}
+
+where
+
+\\mu=\\mu_0\\mu_r
+
+### Important observations
+
+* Inductance is proportional to the square of the number of turns.
+
+* Inductance increases with magnetic permeability.
+
+* Inductance increases with cross-sectional area.
+
+* Inductance decreases with magnetic path length in this idealised model.
+
+These concepts will be developed more rigorously in Chapter 5, on magnetic circuits.
+
+### 3.6 Mathematical model of an inductor
+
+Faraday's law states that the induced electromotive force is
+
+e=-\\frac{d\\lambda}{dt}
+
+The negative sign expresses Lenz's law: the induced EMF opposes the change in flux that produces it.
+
+Using the passive sign convention, the terminal voltage across an ideal inductor is
+
+v_L=\\frac{d\\lambda}{dt}
+
+For a linear, constant inductance,
+
+\\lambda=Li
+
+Hence,
+
+\\boxed{v_L(t)=L\\frac{di_L(t)}{dt}}
+
+An inductor opposes changes in current, not current itself.
+
+For constant current,
+
+\\frac{di_L}{dt}=0
+
+Consequently,
+
+v_L=0
+
+An ideal inductor therefore behaves like a short circuit in DC steady state, provided the current has reached a finite constant value.
+
+### Integral form
+
+di_L=\\frac{v_L}{L}dt
+
+Integrating,
+
+\\boxed{
+i_L(t)=i_L(t_0)+
+\\frac1L\\int_{t_0}^{t}v_L(\\lambda)\\,d\\lambda
+}
+
+The current through an inductor depends on its initial current and accumulated voltage history.
+
+### Capacitor–inductor duality
+
+Capacitor
+
+i=C\\frac{dv}{dt}Voltage is the state variable.Stores electric-field energy.
+
+Inductor
+
+v=L\\frac{di}{dt}Current is the state variable.Stores magnetic-field energy.
+
+### Worked example 3
+
+An ideal inductor has inductance and current
+
+i_L(t)=4t^3+2t
+
+Determine its voltage at second.
+
+\\frac{di_L}{dt}=12t^2+2v_L(t)=0.2(12t^2+2)
+
+Therefore,
+
+\\boxed{v_L(1)=2.8\\ \\mathrm V}
+
+### 3.7 Energy stored in an inductor
+
+Instantaneous absorbed power is
+
+p_L=v_Li_L
+
+Substitute :
+
+p_L=Li_L\\frac{di_L}{dt}
+
+Since ,
+
+dW_L=Li_L\\,di_L
+
+Integrating from zero current to ,
+
+W_L=\\int_0^I Li\\,di
+
+Therefore,
+
+\\boxed{W_L=\\frac12LI^2}
+
+### Magnetic-field energy density
+
+For an ideal linear solenoid,
+
+L=\\frac{\\mu N^2A}{\\ell}
+
+and
+
+B=\\frac{\\mu NI}{\\ell}
+
+Substituting into the energy equation gives
+
+W_L=\\frac{B^2}{2\\mu}A\\ell
+
+Dividing by the field volume,
+
+\\boxed{u_B=\\frac{B^2}{2\\mu}}
+
+This is the magnetic-field energy density for a linear magnetic medium.
+
+### Series and parallel inductors
+
+For ideal inductors with negligible mutual coupling:
+
+| Connection      | Equivalent inductance |
+| --------------- | --------------------- |
+| Series          |                       |
+| Parallel        |                       |
+| Two in parallel |                       |
+
+The derivation follows directly from KVL, KCL and the inductor constitutive equation.
+
+For series inductors,
+
+v=\\sum_kv_k
+=\\sum_kL_k\\frac{di}{dt}
+
+Therefore,
+
+v=\\left(\\sum_kL_k\\right)\\frac{di}{dt}
+
+which proves the series combination rule.
+
+### 3.8 Initial and final conditions
+
+This is one of the most important theoretical sections of the chapter.
+
+Before solving transient problems, you must understand what can and cannot change instantaneously.
+
+### The capacitor voltage continuity theorem
+
+Statement: The voltage across an ideal capacitor cannot change discontinuously if its current remains finite and contains no impulse.
+
+### Proof
+
+From the integral constitutive equation,
+
+v_C(0^+)-v_C(0^-)
+=\\frac1C\\lim_{\\epsilon\\to0^+}
+\\int_{-\\epsilon}^{+\\epsilon}i_C(t)\\,dt
+
+If the current is bounded by some finite constant ,
+
+\\left|\\int_{-\\epsilon}^{+\\epsilon}i_C(t)\\,dt\\right|
+\\leq2M\\epsilon
+
+As , the right-hand side approaches zero.
+
+Therefore,
+
+\\boxed{v_C(0^+)=v_C(0^-)}
+
+### The inductor current continuity theorem
+
+Statement: The current through an ideal inductor cannot change discontinuously if its voltage remains finite and contains no impulse.
+
+### Proof
+
+Similarly,
+
+i_L(0^+)-i_L(0^-)
+=\\frac1L\\lim_{\\epsilon\\to0^+}
+\\int_{-\\epsilon}^{+\\epsilon}v_L(t)\\,dt
+
+For bounded voltage, the integral approaches zero.
+
+Hence,
+
+\\boxed{i_L(0^+)=i_L(0^-)}
+
+Capacitor voltage
+
+Continuous across switching.
+
+Inductor current
+
+Continuous across switching.
+
+### Behaviour at different times
+
+| Condition                   | Capacitor                 | Inductor                  |
+| --------------------------- | ------------------------- | ------------------------- |
+| Immediately after switching | Preserves initial voltage | Preserves initial current |
+| Initially unenergised, at   | Zero-voltage constraint   | Zero-current constraint   |
+| DC steady state             | Open circuit              | Short circuit             |
+| Continuous variable         | Voltage                   | Current                   |
+| Variable that may jump      | Current                   | Voltage                   |
+
+The steady-state open/short rules apply only when a finite DC steady state exists.
+
+Common exam trap: A capacitor is not always a short circuit immediately after switching. That special approximation applies only when its initial voltage is zero. Similarly, an inductor initially behaves as a zero-current branch only when its initial current is zero.
+
+### 3.9 RC charging circuit
+
+Now we arrive at the main application of capacitor dynamics.
+
+Consider an ideal mathematical circuit consisting of a constant voltage source , resistor and initially uncharged capacitor .
+
+### Step 1: Apply KVL
+
+V_s=v_R+v_C
+
+Using Ohm's law,
+
+V_s=Ri+v_C
+
+For the capacitor,
+
+i=C\\frac{dv_C}{dt}
+
+Therefore,
+
+\\boxed{RC\\frac{dv_C}{dt}+v_C=V_s}
+
+This is a first-order linear ordinary differential equation.
+
+### Step 2: Solve the differential equation
+
+Rearrange:
+
+\\frac{dv_C}{dt}=\\frac{V_s-v_C}{RC}
+
+Separate the variables:
+
+\\frac{dv_C}{V_s-v_C}=\\frac{dt}{RC}
+
+Integrate:
+
+-\\ln|V_s-v_C|=\\frac{t}{RC}+K
+
+For a positive source and an initially uncharged capacitor,
+
+V_s-v_C=Ae^{-t/(RC)}
+
+Apply the initial condition :
+
+A=V_s
+
+Hence,
+
+\\boxed{v_C(t)=V_s(1-e^{-t/(RC)})}
+
+### Step 3: Determine current
+
+i(t)=C\\frac{dv_C}{dt}
+
+Differentiating,
+
+i(t)=C\\frac{V_s}{RC}e^{-t/(RC)}
+
+Therefore,
+
+\\boxed{i(t)=\\frac{V_s}{R}e^{-t/(RC)}}
+
+The resistor voltage is
+
+\\boxed{v_R(t)=V_se^{-t/(RC)}}
+
+The capacitor voltage increases exponentially while the current and resistor voltage decrease exponentially.
+
+These results agree with Hughes §§5.15–5.16.
+
+### Interactive RC charging simulator
+
+### RC step response
+
+Capacitor voltage / Vₛ
+
+Current / initial current
+
+Resistance
+
+10 kΩ
+
+Capacitance
+
+100 μF
+
+Source voltage
+
+5 V
+
+Elapsed time
+
+1.000 s
+
+Time constant
+
+### 1.000 s
+
+Capacitor voltage
+
+### 3.161 V
+
+Resistor voltage
+
+### 1.839 V
+
+Charging current
+
+### 0.184 mA
+
+Reset to initial condition
+
+### 3.10 Time constant
+
+The quantity
+
+\\boxed{\\tau=RC}
+
+is called the time constant of an RC circuit.
+
+It determines how rapidly the circuit approaches equilibrium.
+
+### Dimensional verification
+
+\[RC\]=\\Omega\\cdot\\mathrm F
+
+Since
+
+\\Omega=\\frac{\\mathrm V}{\\mathrm A},
+\\qquad
+\\mathrm F=\\frac{\\mathrm A\\cdot s}{\\mathrm V}
+
+we obtain
+
+\[RC\]=\\mathrm s
+
+### Physical meaning
+
+At ,
+
+v_C(\\tau)=V_s(1-e^{-1})
+
+Since ,
+
+\\boxed{v_C(\\tau)=0.6321V_s}
+
+After one time constant, the capacitor completes approximately 63.2% of its transition toward the final voltage.
+
+0τ
+
+0.00%
+
+1τ
+
+63.21%
+
+2τ
+
+86.47%
+
+3τ
+
+95.02%
+
+4τ
+
+98.17%
+
+5τ
+
+99.33%
+
+Percentage of the total transition completed.
+
+| Time | Charging completed | Remaining error |
+| ---- | ------------------ | --------------- |
+|      | 0%                 | 100%            |
+|      | 63.21%             | 36.79%          |
+|      | 86.47%             | 13.53%          |
+|      | 95.02%             | 4.98%           |
+|      | 98.17%             | 1.83%           |
+|      | 99.33%             | 0.67%           |
+
+A circuit is often treated as approximately settled after five time constants.
+
+Mathematically, however, the exponential response reaches its final value exactly only as , unless it begins at equilibrium.
+
+### Time required to reach a specified voltage
+
+Starting from
+
+v_C=V_s(1-e^{-t/\\tau})
+
+we obtain
+
+e^{-t/\\tau}=1-\\frac{v_C}{V_s}
+
+Taking logarithms,
+
+\\boxed{t=-\\tau\\ln\\left(1-\\frac{v_C}{V_s}\\right)}
+
+### Worked example 4
+
+A theoretical RC network has
+
+R=20\\,\\mathrm{k}\\Omega,\\qquad
+C=100\\,\\mu\\mathrm F,\\qquad V_s=5\\ \\mathrm V
+
+Find the time constant, initial current, capacitor voltage after two seconds and time required to reach 4 V.
+
+Time constant:
+
+\\tau=20\\times10^3\\times100\\times10^{-6}\\boxed{\\tau=2\\ \\mathrm s}
+
+Initial current:
+
+i(0)=\\frac5{20\\times10^3}\\boxed{i(0)=250\\,\\mu\\mathrm A}
+
+Voltage after two seconds:
+
+v_C(2)=5(1-e^{-1})\\boxed{v_C(2)=3.161\\ \\mathrm V}
+
+Time to reach 4 V:
+
+4=5(1-e^{-t/2})e^{-t/2}=0.2t=2\\ln5\\boxed{t=3.219\\ \\mathrm s}
+
+### 3.11 RC discharging circuit
+
+Consider a mathematical circuit with a capacitor initially at voltage , connected across a resistor with no independent source.
+
+With capacitor current defined according to passive sign convention, KCL gives
+
+i_C+\\frac{v_C}{R}=0
+
+Therefore,
+
+C\\frac{dv_C}{dt}+\\frac{v_C}{R}=0\\boxed{RC\\frac{dv_C}{dt}+v_C=0}
+
+Separating variables,
+
+\\frac{dv_C}{v_C}=-\\frac{dt}{RC}
+
+Integrating and applying the initial condition,
+
+\\boxed{v_C(t)=V_0e^{-t/(RC)}}
+
+The signed capacitor current is
+
+\\boxed{i_C(t)=-\\frac{V_0}{R}e^{-t/(RC)}}
+
+The negative sign indicates that current leaves the capacitor's positive terminal.
+
+### Charging versus discharging
+
+Charging and discharging curves with the same initial/final voltage magnitude are complementary:
+
+\\frac{v_{\\rm charge}}{V_0}
++\\frac{v_{\\rm discharge}}{V_0}=1
+
+They intersect when
+
+1-e^{-t/\\tau}=e^{-t/\\tau}e^{-t/\\tau}=\\frac12\\boxed{t=\\tau\\ln2\\approx0.693\\tau}
+
+### Energy during discharge
+
+Since
+
+W_C(t)=\\frac12Cv_C^2(t)
+
+we obtain
+
+\\boxed{W_C(t)=\\frac12CV_0^2e^{-2t/\\tau}}
+
+Notice the factor of two in the exponent.
+
+The voltage decays with time constant , but the stored energy decays with time constant .
+
+### 3.12 Energy conservation in an RC charging circuit
+
+This is an excellent derivation-based examination topic.
+
+Suppose an initially uncharged capacitor is charged in the ideal series RC model by a constant voltage source .
+
+The current is
+
+i(t)=\\frac{V_s}{R}e^{-t/(RC)}
+
+### Energy supplied by the source
+
+W_s=\\int_0^\\infty V_si(t)\\,dtW_s=\\frac{V_s^2}{R}
+\\int_0^\\infty e^{-t/(RC)}dt
+
+Since
+
+\\int_0^\\infty e^{-t/(RC)}dt=RC
+
+we obtain
+
+\\boxed{W_s=CV_s^2}
+
+### Energy stored in the capacitor
+
+\\boxed{W_C=\\frac12CV_s^2}
+
+### Energy dissipated in the resistor
+
+W_R=\\int_0^\\infty Ri^2(t)\\,dt
+
+Substituting the current,
+
+W_R=\\frac{V_s^2}{R}
+\\int_0^\\infty e^{-2t/(RC)}dtW_R=\\frac{V_s^2}{R}\\frac{RC}{2}
+
+Therefore,
+
+\\boxed{W_R=\\frac12CV_s^2}
+
+Hence,
+
+\\boxed{W_s=W_C+W_R}
+
+### Energy distribution after complete charging
+
+For charging an initially uncharged ideal capacitor from a fixed ideal voltage source through a positive series resistance.
+
+### Surprising result
+
+The total energy dissipated in the resistor is independent of the value of .
+
+Increasing resistance reduces instantaneous current but increases the charging duration. These effects exactly compensate in the energy integral.
+
+The 50% result is specific to this charging model. It is not a universal efficiency limit for all capacitor-charging systems.
+
+### 3.13 RL growth circuit
+
+Consider an ideal series circuit containing a voltage source , resistor and inductor , with initial current zero.
+
+### Derivation
+
+Apply KVL:
+
+V_s=Ri+L\\frac{di}{dt}
+
+Therefore,
+
+\\boxed{L\\frac{di}{dt}+Ri=V_s}
+
+Rearrange:
+
+\\frac{di}{dt}=\\frac RL\\left(\\frac{V_s}{R}-i\\right)
+
+Separating variables and integrating,
+
+i(t)=\\frac{V_s}{R}+Ae^{-Rt/L}
+
+Apply :
+
+A=-\\frac{V_s}{R}
+
+Hence,
+
+\\boxed{i(t)=\\frac{V_s}{R}(1-e^{-Rt/L})}
+
+Define the RL time constant,
+
+\\boxed{\\tau=\\frac LR}
+
+Then,
+
+\\boxed{i(t)=\\frac{V_s}{R}(1-e^{-t/\\tau})}
+
+The inductor voltage is
+
+v_L=L\\frac{di}{dt}\\boxed{v_L(t)=V_se^{-t/\\tau}}
+
+The resistor voltage is
+
+\\boxed{v_R(t)=V_s(1-e^{-t/\\tau})}
+
+### Interactive RL simulator
+
+### RL step response
+
+Current / final current
+
+Inductor voltage / Vₛ
+
+Inductance
+
+100 mH
+
+Resistance
+
+10 Ω
+
+Source voltage
+
+5 V
+
+Elapsed time
+
+10.00 ms
+
+Time constant
+
+### 10.00 ms
+
+Inductor current
+
+### 316.06 mA
+
+Inductor voltage
+
+### 1.839 V
+
+Stored energy
+
+### 4.995 mJ
+
+### Worked example 5
+
+For a theoretical series RL network,
+
+R=20\\ \\Omega,\\qquad L=0.4\\ \\mathrm H,\\qquad V_s=10\\ \\mathrm V
+
+Determine the time constant, final current and current after 20 ms.
+
+\\tau=\\frac{0.4}{20}\\boxed{\\tau=20\\ \\mathrm{ms}}
+
+Final current:
+
+I_\\infty=\\frac{10}{20}\\boxed{I_\\infty=0.5\\ \\mathrm A}
+
+At ,
+
+i(\\tau)=0.5(1-e^{-1})\\boxed{i(\\tau)=0.3161\\ \\mathrm A}
+
+Inductor voltage at the same instant:
+
+v_L(\\tau)=10e^{-1}\\boxed{v_L(\\tau)=3.679\\ \\mathrm V}
+
+### 3.14 RL decay circuit
+
+Consider a source-free ideal RL network with initial current .
+
+Applying KVL,
+
+L\\frac{di}{dt}+Ri=0
+
+Rearranging,
+
+\\frac{di}{i}=-\\frac RLdt
+
+Integrating and applying the initial condition,
+
+\\boxed{i(t)=I_0e^{-Rt/L}}
+
+or
+
+\\boxed{i(t)=I_0e^{-t/\\tau}}
+
+The inductor voltage under passive sign convention is
+
+v_L=L\\frac{di}{dt}\\boxed{v_L(t)=-RI_0e^{-t/\\tau}}
+
+The negative voltage indicates that the inductor is delivering previously stored energy to the resistive network.
+
+### Energy conservation
+
+The initial magnetic energy is
+
+W_L(0)=\\frac12LI_0^2
+
+The energy dissipated by the resistor is
+
+W_R=\\int_0^\\infty Ri^2(t)\\,dtW_R=RI_0^2\\int_0^\\infty e^{-2Rt/L}dtW_R=RI_0^2\\frac L{2R}
+
+Therefore,
+
+\\boxed{W_R=\\frac12LI_0^2}
+
+All the initially stored magnetic energy is eventually dissipated in the resistor of this ideal source-free model.
+
+### RC versus RL comparison
+
+| Property                | RC circuit                 | RL circuit                 |
+| ----------------------- | -------------------------- | -------------------------- |
+| State variable          |                            |                            |
+| Time constant           |                            |                            |
+| Initial slope from zero |                            |                            |
+| Final state             |                            |                            |
+| Natural response        |                            |                            |
+| Increasing              | Slower normalised response | Faster normalised response |
+
+The last row is particularly important.
+
+Resistance has opposite effects on the time constants of RC and RL circuits.
+
+### 3.15 General first-order circuit analysis
+
+You do not need to memorise separate equations for every possible RC and RL switching problem.
+
+Almost every stable linear first-order circuit with constant post-switch excitation can be solved using one master equation.
+
+\\boxed{
+x(t)=x(\\infty)+
+\[x(0^+)-x(\\infty)\]e^{-t/\\tau}
+}
+
+Here, is either capacitor voltage or inductor current.
+
+### Mathematical derivation
+
+Consider the general first-order equation
+
+\\frac{dx}{dt}+ax=b
+
+where and are constants.
+
+The equilibrium satisfies
+
+\\frac{dx}{dt}=0
+
+Therefore,
+
+x_\\infty=\\frac ba
+
+Define the deviation from equilibrium,
+
+y=x-x_\\infty
+
+Then,
+
+\\frac{dy}{dt}+ay=0
+
+Solving,
+
+y(t)=y(0)e^{-at}
+
+Consequently,
+
+x(t)=x_\\infty+(x_0-x_\\infty)e^{-at}
+
+Defining ,
+
+\\boxed{x(t)=x_\\infty+(x_0-x_\\infty)e^{-t/\\tau}}
+
+### Interactive general response explorer
+
+Initial state
+
+2
+
+Final state
+
+8
+
+Time constant
+
+1 s
+
+Evaluation time
+
+1.00 s
+
+Present state
+
+### 5.7927
+
+x(t)=8+(2-8)e^{-t/1}
+
+The state grows toward equilibrium.
+
+Try setting the initial state greater than the final state. The same equation automatically produces a decaying response.
+
+### Natural response and forced response
+
+The complete solution can be written as
+
+x(t)=\\underbrace{x_\\infty}_{\\text{particular solution}}
++\\underbrace{(x_0-x_\\infty)e^{-t/\\tau}}_{\\text{homogeneous solution}}
+
+The homogeneous term describes the transient deviation from equilibrium.
+
+The particular solution represents the constant forced equilibrium in this case.
+
+This mathematical structure also appears in thermal systems, fluid systems, mechanical damping and control theory.
+
+### 3.16 Solving complicated switching circuits
+
+The network theorems from Chapter 2 now become extremely useful.
+
+For a linear first-order circuit containing one independent energy-storage element, the rest of the network can often be reduced to its Thévenin equivalent.
+
+For an RC network,
+
+\\boxed{\\tau=R_{\\rm th}C}
+
+For an RL network,
+
+\\boxed{\\tau=\\frac{L}{R_{\\rm th}}}
+
+Here, is the resistance seen by the storage element in the post-switch network with independent sources deactivated.
+
+Dependent sources, if present, remain active.
+
+### Universal examination procedure
+
+* Analyse the circuit at . Determine the initial capacitor voltage or inductor current.
+
+* Apply the continuity theorem. Transfer the state from to .
+
+* Analyse the post-switch DC steady state. Determine the final state .
+
+* Calculate the equivalent resistance. Look into the storage-element terminals in the post-switch circuit.
+
+* Determine the time constant. Use or , as appropriate.
+
+* Apply the master equation. Substitute the initial state, final state and time constant.
+
+* Verify the answer. Check initial value, final value, units and physical consistency.
+
+### Worked example 6 — Multi-resistor RC circuit
+
+Consider the following post-switch mathematical network. The capacitor initially has voltage 2 V.
+
+Determine .
+
+### Step 1: Initial condition
+
+By continuity,
+
+v_C(0^+)=v_C(0^-)=2\\ \\mathrm V
+
+### Step 2: Final condition
+
+At DC steady state, the capacitor is an open circuit.
+
+Using voltage division,
+
+v_C(\\infty)=10\\frac6{4+6}\\boxed{v_C(\\infty)=6\\ \\mathrm V}
+
+### Step 3: Thévenin resistance
+
+Deactivate the ideal voltage source in the circuit model.
+
+The resistors are now in parallel as viewed from the capacitor terminals.
+
+R_{\\rm th}=4\\parallel6R_{\\rm th}=\\frac{4(6)}{4+6}\\boxed{R_{\\rm th}=2.4\\ \\mathrm{k}\\Omega}
+
+### Step 4: Time constant
+
+\\tau=2.4\\times10^3\\times100\\times10^{-6}\\boxed{\\tau=0.24\\ \\mathrm s}
+
+### Step 5: Complete solution
+
+v_C(t)=6+(2-6)e^{-t/0.24}\\boxed{v_C(t)=6-4e^{-t/0.24}\\ \\mathrm V}
+
+The capacitor current is
+
+i_C(t)=C\\frac{dv_C}{dt}\\boxed{i_C(t)=1.667e^{-t/0.24}\\ \\mathrm{mA}}
+
+This is the kind of problem where combining network theorems and differential equations makes the solution considerably easier.
+
+### 3.17 Mutual inductance
+
+Supplementary topic — important preparation for transformer theory.
+
+When current through one coil changes, its magnetic field can induce an EMF in another nearby coil.
+
+This phenomenon is called mutual induction.
+
+If current in coil 1 produces flux linkage in coil 2,
+
+\\lambda_{21}=Mi_1
+
+where is the mutual inductance.
+
+For constant ,
+
+\\boxed{|v_2|=M\\left|\\frac{di_1}{dt}\\right|}
+
+The voltage polarity depends on the winding orientation and reference directions.
+
+### Coupling coefficient
+
+\\boxed{M=k\\sqrt{L_1L_2}}
+
+where
+
+0\\leq k\\leq1
+
+* : no magnetic coupling.
+
+* : perfect coupling in the ideal model.
+
+* Intermediate values represent partial coupling.
+
+### Dot convention
+
+When increasing current enters the dotted terminal of one coil, its mutual contribution makes the dotted terminal of the other coil positive.
+
+With both currents entering dotted terminals and voltages measured from dotted to undotted terminals,
+
+\\boxed{v_1=L_1\\frac{di_1}{dt}+M\\frac{di_2}{dt}}\\boxed{v_2=M\\frac{di_1}{dt}+L_2\\frac{di_2}{dt}}
+
+### Energy-based proof of the coupling limit
+
+The total stored energy of two linear coupled inductors is
+
+W=\\frac12L_1i_1^2+\\frac12L_2i_2^2+Mi_1i_2
+
+For a passive magnetic system, stored energy must be nonnegative for every possible current pair.
+
+In matrix form,
+
+W=\\frac12
+\\begin{bmatrix}i_1&i_2\\end{bmatrix}
+\\begin{bmatrix}L_1&M\\\\M&L_2\\end{bmatrix}
+\\begin{bmatrix}i_1\\\\i_2\\end{bmatrix}
+
+The inductance matrix must be positive semidefinite.
+
+Therefore,
+
+L_1L_2-M^2\\geq0
+
+Hence,
+
+\\boxed{|M|\\leq\\sqrt{L_1L_2}}
+
+This provides a rigorous mathematical justification for the coupling coefficient limit.
+
+### Coupled inductors in series
+
+For series-aiding connection,
+
+\\boxed{L_{\\rm eq}=L_1+L_2+2M}
+
+For series-opposing connection,
+
+\\boxed{L_{\\rm eq}=L_1+L_2-2M}
+
+Mutual inductance is a selective extension in your course plan, corresponding to Hughes §§8.11–8.13.
+
+### 3.18 Computational engineering connection
+
+### Electrical and mechanical system analogy
+
+The differential equations studied in this chapter are not unique to electrical engineering.
+
+Consider a mass moving under a constant force with viscous damping.
+
+Newton's second law gives
+
+m\\frac{dv}{dt}+bv=F
+
+Compare this with the RL circuit equation,
+
+L\\frac{di}{dt}+Ri=V_s
+
+They have exactly the same mathematical structure.
+
+Mechanical system
+
+m\\dot v+bv=F
+
+Electrical system
+
+L\\dot i+Ri=V_s
+
+| Mechanical quantity | Electrical counterpart |
+| ------------------- | ---------------------- |
+| Mass                | Inductance             |
+| Damping coefficient | Resistance             |
+| Velocity            | Current                |
+| Applied force       | Voltage                |
+| Kinetic energy      | Magnetic energy        |
+| Time constant       | Time constant          |
+
+This is called the force–voltage analogy.
+
+The same mathematical solution methods can be applied to both physical systems.
+
+### Numerical solution using Euler's method
+
+For a general first-order circuit,
+
+\\frac{dx}{dt}=\\frac{x_\\infty-x}{\\tau}
+
+Approximate the derivative by a forward difference:
+
+\\frac{x_{n+1}-x_n}{h}
+\\approx\\frac{x_\\infty-x_n}{\\tau}
+
+Rearranging,
+
+\\boxed{x_{n+1}=x_n+\\frac h\\tau(x_\\infty-x_n)}
+
+This allows a computer to approximate the transient response at discrete time steps.
+
+### Stability derivation
+
+Define the numerical error relative to equilibrium:
+
+e_n=x_n-x_\\infty
+
+Then,
+
+e_{n+1}=\\left(1-\\frac h\\tau\\right)e_n
+
+After iterations,
+
+e_n=\\left(1-\\frac h\\tau\\right)^ne_0
+
+For the numerical solution to converge toward equilibrium,
+
+\\left|1-\\frac h\\tau\\right|<1
+
+Hence,
+
+\\boxed{0<h<2\\tau}
+
+This is the forward Euler stability condition for this particular first-order system.
+
+### Interactive numerical stability experiment
+
+### Exact solution vs Euler approximation
+
+Normalised system with initial state 0, final state 1 and time constant 1 s.
+
+Exact solution
+
+Euler approximation
+
+Numerical step size h
+
+0.5 s
+
+Stable, non-oscillatory convergence
+
+e_{n+1}=(0.5)e_nThe physical system remains stable. The instability comes from the numerical approximation.
+
+This is a fundamental idea in computational engineering: a physically correct mathematical model can still produce incorrect numerical results if the numerical method is unsuitable.
+
+### Chapter 3 — Conceptual mastery test
+
+0 of 14 answers revealed
+
+Q1. Why is a capacitor called a memory element?
+
+Reveal answer
+
+Q2. Can an ideal capacitor have nonzero voltage and zero current?
+
+Reveal answer
+
+Q3. Can capacitor voltage change instantaneously?
+
+Reveal answer
+
+Q4. Can inductor voltage change instantaneously?
+
+Reveal answer
+
+Q5. Why is equivalent series capacitance smaller than the smallest individual capacitance?
+
+Reveal answer
+
+Q6. Why does increasing resistance slow RC charging but accelerate normalised RL decay?
+
+Reveal answer
+
+Q7. Does a capacitor reach its final charging voltage exactly after 5τ?
+
+Reveal answer
+
+Q8. At what time does an exponential natural response reach half its initial value?
+
+Reveal answer
+
+Q9. What happens to stored capacitor energy when voltage doubles?
+
+Reveal answer
+
+Q10. Why is the time constant of stored energy during natural decay half that of voltage or current?
+
+Reveal answer
+
+Q11. Does a first-order transient necessarily decay toward zero?
+
+Reveal answer
+
+Q12. What is the response if initial and final states are equal?
+
+Reveal answer
+
+Q13. Why is the coupling coefficient at most one?
+
+Reveal answer
+
+Q14. Can a stable physical circuit produce an unstable numerical solution?
+
+Reveal answer
+
+### Chapter 3 — Examination practice
+
+These are original practice problems designed for written, derivation-oriented university examinations.
+
+8 problems
+
+47 marks total
+
+Problem 1 · Basic
+
+4 marks
+
+A 20 μF capacitor has voltage v(t)=5t²+3t+2. Determine current at t=2 s and stored energy at that instant.
+
+HintSolution
+
+Problem 2 · Basic
+
+4 marks
+
+A 6 μF and a 3 μF capacitor are connected in series in an ideal initially uncharged network across 12 V. Determine equivalent capacitance, individual voltages and total stored energy.
+
+HintSolution
+
+Problem 3 · Intermediate
+
+6 marks
+
+Derive the complete response of a capacitor with initial voltage V₀ in a series RC network excited by constant voltage Vₛ.
+
+HintSolution
+
+Problem 4 · Intermediate
+
+5 marks
+
+An RL circuit has L=0.5 H, R=25 Ω and initial current 0.4 A. Determine the source-free current and time required for its stored energy to become one-quarter of the initial value.
+
+HintSolution
+
+Problem 5 · Advanced
+
+6 marks
+
+Prove that the total resistor energy during ideal RC charging from zero voltage is independent of resistance.
+
+HintSolution
+
+Problem 6 · Intermediate
+
+6 marks
+
+A 50 μF capacitor initially at 1 V sees a Thévenin equivalent of 7 V in series with 8 kΩ. Determine its voltage function and time to reach 5 V.
+
+HintSolution
+
+Problem 7 · Advanced
+
+8 marks
+
+Prove the capacitor voltage and inductor current continuity theorems using their integral constitutive equations.
+
+HintSolution
+
+Problem 8 · Advanced
+
+8 marks
+
+For two linear coupled inductors, prove M²≤L₁L₂ using the nonnegativity of stored magnetic energy.
+
+HintSolution
+
+### Chapter 3 — Formula revision sheet
+
+| Concept                      | Formula |
+| ---------------------------- | ------- |
+| Capacitance                  |         |
+| Parallel-plate capacitor     |         |
+| Capacitor current            |         |
+| Capacitor voltage            |         |
+| Capacitor energy             |         |
+| Electric energy density      |         |
+| Parallel capacitance         |         |
+| Series capacitance           |         |
+| Inductance                   |         |
+| Ideal solenoid inductance    |         |
+| Inductor voltage             |         |
+| Inductor current             |         |
+| Inductor energy              |         |
+| Magnetic energy density      |         |
+| RC time constant             |         |
+| RL time constant             |         |
+| RC charging voltage          |         |
+| RC discharging voltage       |         |
+| RL growth current            |         |
+| RL decay current             |         |
+| General first-order response |         |
+| Half-life                    |         |
+| Mutual inductance            |         |
+| Coupled series inductance    |         |
+
+### Cumulative revision — Chapters 1–3
+
+We have now completed the first major learning block of ELL1000: electrical circuit foundations.
+
+### The three fundamental passive circuit elements
+
+Resistor
+
+v=RiDissipates energyNo memory
+
+Capacitor
+
+i=C\\dot vElectric energyVoltage memory
+
+Inductor
+
+v=L\\dot iMagnetic energyCurrent memory
+
+| Property           | Resistor   | Capacitor    | Inductor     |
+| ------------------ | ---------- | ------------ | ------------ |
+| Governing relation |            |              |              |
+| Unit               | Ω          | F            | H            |
+| DC steady state    | Resistance | Open         | Short        |
+| Power              |            |              |              |
+| Stored energy      | None       |              |              |
+| Mathematical model | Algebraic  | Differential | Differential |
+
+### Master conceptual map
+
+The key insight is that KCL and KVL remain valid throughout our lumped circuit analysis. What changes is the mathematical relationship governing each component.
+
+### First-block mastery checklist
+
+Conceptual readiness
+
+0%
+
+Electrical quantities, SI units and passive sign convention
+
+Ohm's law, power and energy
+
+Kirchhoff's laws and network topology
+
+Nodal and mesh analysis
+
+Superposition theorem
+
+Thévenin and Norton equivalents
+
+Star–delta transformation
+
+Maximum power transfer proof
+
+Capacitor and inductor constitutive equations
+
+Energy-storage derivations
+
+Initial and final condition theorems
+
+RC and RL differential equation solutions
+
+General first-order response
+
+Time constants and transient interpretation
+
+### Recommended textbook reading
+
+The following sections correspond to the uploaded Hughes 10th edition and the ELL1000 course plan.
+
+| Hughes section | Topic                            | Printed pages |
+| -------------- | -------------------------------- | ------------- |
+| 5.1–5.8        | Capacitors and combinations      | 93–98         |
+| 5.9–5.11       | Electric fields and permittivity | 99–101        |
+| 5.14–5.19      | RC transients and energy         | 106–120       |
+| 8.1–8.5        | Inductance fundamentals          | 163–171       |
+| 8.6–8.9        | RL growth, decay and transients  | 172–181       |
+| 8.10           | Inductor energy                  | 182 onward    |
+| 8.11–8.13      | Mutual inductance and coupling   | 185–189       |
+
+The worked examples, proofs, diagrams and interactive simulators in this lesson are original teaching material. The computational stability section is an additional enrichment topic, rather than a confirmed examination requirement. All circuit simulations are theoretical.
+
+ELL1000 — Learning progress
+
+3/11 chapters
+
+### 27.3%
+
+1. Electrical quantities and circuit elements
+
+2. DC network analysis
+
+3. Capacitors, inductors and transient response
+
+4. Sinusoidal AC circuits
+
+5. Electromagnetism and magnetic circuits
+
+6. Three-phase circuits
+
+7. Transformers
+
+8. Electrical machines and motors
+
+9. Operational amplifiers
+
+10. Comparators and signal interfacing
+
+11. Measurement and practical integration
+
+First cumulative revision block covered
+
+Progress represents lessons delivered, not verified mastery or application development.
+
+### Up next: Chapter 4 — Sinusoidal AC Circuits
+
+We will enter one of the most mathematically interesting parts of electrical engineering:
+
+* Sinusoidal waveforms, frequency, phase and RMS values.
+
+* Complex numbers and phasor representation.
+
+* Impedance and admittance.
+
+* Series and parallel RLC circuits.
+
+* Resonance, bandwidth and quality factor.
+
+* Active, reactive and apparent power.
+
+* Power factor and complex power.
+
+The differential equations we studied today will become algebraic equations again — through the remarkable use of complex numbers and phasors.
+
+
+
+
+Worked for 14s
+

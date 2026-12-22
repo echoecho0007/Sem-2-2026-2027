@@ -1,0 +1,1678 @@
+### ELL1000 — Chapter 9
+
+### Operational Amplifiers (Op-Amps)
+
+We are now moving from electrical power engineering to analogue electronics.
+
+Operational amplifiers are particularly interesting because they allow electronic circuits to perform mathematical operations such as addition, subtraction, amplification, integration and differentiation.
+
+They also form an important foundation for signal processing, instrumentation, sensors, robotics and control systems.
+
+### Chapter roadmap
+
+* Fundamentals of operational amplifiers
+
+* Ideal and practical op-amp characteristics
+
+* Open-loop operation and saturation
+
+* Negative feedback and virtual ground
+
+* Inverting amplifier
+
+* Non-inverting amplifier
+
+* Voltage follower and impedance buffering
+
+* Summing and differential amplifiers
+
+* Integrators and differentiators
+
+* Practical limitations, bandwidth and slew rate
+
+* Formula sheet and examination practice
+
+### 9.1 What is an operational amplifier?
+
+An operational amplifier is a high-gain differential voltage amplifier.
+
+The word differential means that it amplifies the difference between two input voltages, rather than simply amplifying one input voltage.
+
+Standard operational amplifier symbol, including power supply terminals.
+
+| Terminal | Meaning              |
+| -------- | -------------------- |
+|          | Non-inverting input  |
+|          | Inverting input      |
+|          | Output voltage       |
+|          | Positive supply rail |
+|          | Negative supply rail |
+
+The fundamental equation is
+
+\\boxed{V_o=A_{OL}(V_+-V_-)}
+
+where is the open-loop voltage gain.
+
+This equation applies while the amplifier is operating in its linear region.
+
+The differential input voltage is
+
+V_d=V_+-V_-
+
+Therefore,
+
+V_o=A_{OL}V_d
+
+A positive change at the non-inverting input tends to increase the output. A positive change at the inverting input tends to decrease it.
+
+![Amplificador Operacional (LM741)](https://images.openai.com/static-rsc-4/n9PIkyGVWE5iy2axARWKf_tcKwgBhtGKGX8J8ltfzYu-e7Qk2gXVk3seM0_KCEIIsBZClLDy9wzy3z2CPgl0lhrPSblW-UjiW-CVzfS2tSGTdkVqswrKZKnv0FA1Uehwa888fWTpaG6QpJV_cqaHkj-39Q437e2uNqoROq2Jgkpfj_3MniKXNHG8AOEgpy1y?purpose=fullsize)
+
+A physical operational amplifier
+
+The 741 is a classic educational example. Internally, an op-amp contains transistor-based differential input stages, amplification stages and an output stage.
+
+### 9.2 Ideal versus practical op-amp
+
+We will follow Hughes §§23.3–23.8 for the fundamental amplifier configurations, followed by the more mathematical treatment outlined in Neamen Chapters 9 and 14.
+
+An ideal op-amp is a mathematical abstraction that makes circuit analysis remarkably simple.
+
+| Parameter            | Ideal op-amp | Practical op-amp |
+| -------------------- | ------------ | ---------------- |
+| Open-loop gain       | Infinite     | Very large       |
+| Input resistance     | Infinite     | Very high        |
+| Output resistance    | Zero         | Small            |
+| Bandwidth            | Infinite     | Finite           |
+| Input offset voltage | Zero         | Small, nonzero   |
+| Slew rate            | Infinite     | Finite           |
+| CMRR                 | Infinite     | Large            |
+| Input bias current   | Zero         | Small, nonzero   |
+
+Three properties are particularly important.
+
+### Property 1 — Infinite input resistance
+
+Since
+
+R_{\\rm in}\\rightarrow\\infty
+
+the currents entering the input terminals are zero.
+
+\\boxed{i_+=i_-=0}
+
+This does not mean that the entire circuit carries zero current. Current can still flow through external resistors and the feedback network.
+
+### Property 2 — Infinite open-loop gain
+
+A_{OL}\\rightarrow\\infty
+
+From
+
+V_o=A_{OL}(V_+-V_-)
+
+we obtain
+
+V_+-V_-=\\frac{V_o}{A_{OL}}
+
+For a finite output voltage in linear operation,
+
+\\lim_{A_{OL}\\rightarrow\\infty}
+\\frac{V_o}{A_{OL}}=0
+
+Therefore,
+
+\\boxed{V_+=V_-}
+
+This condition is fundamental to ideal op-amp circuit analysis, but it is not universally valid. We will establish its conditions shortly.
+
+### Property 3 — Zero output resistance
+
+The ideal op-amp behaves like an ideal controlled voltage source at its output.
+
+Its output voltage is independent of load current within the ideal model.
+
+Equivalent circuit: differential input resistance, voltage-controlled voltage source and output resistance.
+
+### 9.3 Open-loop operation and saturation
+
+Consider an op-amp with open-loop gain
+
+A_{OL}=100000
+
+Suppose
+
+V_+=1.0001\\text{ V},\\qquad V_-=1.0000\\text{ V}
+
+Then
+
+V_d=0.0001\\text{ V}
+
+and
+
+V_o=100000(0.0001)=10\\text{ V}
+
+A difference of only 100 microvolts produces a theoretical output of 10 V.
+
+But what if the differential voltage becomes 1 mV?
+
+V_o=100000(0.001)=100\\text{ V}
+
+An op-amp cannot normally produce an output voltage beyond its available supply limits.
+
+The output therefore enters saturation.
+
+For an idealised symmetrical output limit ,
+
+V_o=
+\\begin{cases}
++V_{\\rm sat},&AV_d>V_{\\rm sat}\\\\
+AV_d,&|AV_d|\\leq V_{\\rm sat}\\\\
+-V_{\\rm sat},&AV_d<-V_{\\rm sat}
+\\end{cases}
+
+### Interactive open-loop characteristic
+
+Open-loop gain
+
+100,000
+
+Differential input
+
+50 µV
+
+Unrestricted output
+
+### 5.00 V
+
+Actual model output
+
+### 5.00 V
+
+Linear region
+
+Illustrative output limits: ±10 V.
+
+The enormous open-loop gain is actually inconvenient for ordinary amplification. Even a tiny input difference can saturate the output.
+
+The solution is negative feedback.
+
+### 9.4 Negative feedback
+
+Most important concept
+
+Feedback means returning a portion of the output signal to the input.
+
+In negative feedback, the returned signal opposes the original input error.
+
+Let
+
+V_f=\\beta V_o
+
+where is the feedback factor.
+
+The error signal is
+
+e=V_i-\\beta V_o
+
+The amplifier produces
+
+V_o=Ae
+
+Substituting,
+
+V_o=A(V_i-\\beta V_o)
+
+Rearranging,
+
+V_o+A\\beta V_o=AV_i
+
+Therefore,
+
+\\boxed{A_{CL}=\\frac{V_o}{V_i}
+=\\frac{A}{1+A\\beta}}
+
+This is the general negative-feedback gain equation.
+
+If
+
+A\\beta\\gg1
+
+then
+
+\\boxed{A_{CL}\\approx\\frac1\\beta}
+
+### Why is this remarkable?
+
+The closed-loop gain becomes approximately independent of the op-amp's enormous and potentially variable internal gain.
+
+Instead, the gain is determined primarily by the external feedback components.
+
+### Interactive feedback model
+
+Open-loop gain A
+
+1000
+
+Feedback factor β
+
+0.10
+
+Exact closed-loop gain
+
+### 9.9010
+
+Ideal closed-loop gain
+
+### 10.0000
+
+Loop gain Aβ
+
+### 100.00
+
+Relative gain error
+
+### 0.990%
+
+Negative feedback can also improve linearity, reduce sensitivity to internal gain variations and increase usable bandwidth. Stability must still be ensured.
+
+### Gain sensitivity derivation
+
+Let
+
+G=\\frac{A}{1+A\\beta}
+
+Differentiating with respect to ,
+
+\\frac{dG}{dA}=\\frac1{(1+A\\beta)^2}
+
+The relative sensitivity is
+
+S_A^G=\\frac{A}{G}\\frac{dG}{dA}
+
+Therefore,
+
+\\boxed{S_A^G=\\frac1{1+A\\beta}}
+
+This shows mathematically why negative feedback makes the amplifier gain more predictable.
+
+### 9.5 Virtual short and virtual ground
+
+The two golden rules of ideal op-amp analysis are
+
+\\boxed{i_+=i_-=0}\\boxed{V_+=V_-}
+
+The second rule applies when the amplifier is operating linearly under appropriate negative feedback.
+
+### Virtual short
+
+Two nodes have approximately the same voltage without being physically connected.
+
+Actual short
+
+Same voltage; current may flow through the connection.
+
+Virtual short
+
+Same voltage in ideal linear operation; no input current.
+
+### Virtual ground
+
+If the non-inverting input is grounded,
+
+V_+=0
+
+then negative feedback establishes
+
+\\boxed{V_-\\approx0}
+
+The inverting terminal is called a virtual ground.
+
+It is at approximately zero potential, but it is not physically connected to ground.
+
+Critical examination distinction: A virtual ground is a voltage condition, not a conducting connection to ground.
+
+### When can you use the golden rules?
+
+| Operating condition                     | ?            |
+| --------------------------------------- | ------------ |
+| Stable negative feedback, linear region | Yes, ideally |
+| Open-loop operation                     | Generally no |
+| Positive feedback                       | Generally no |
+| Output saturation                       | Generally no |
+
+Never blindly equate the two input voltages without examining the feedback and operating region.
+
+### 9.6 Inverting amplifier
+
+This is the first major op-amp configuration in Hughes §23.4.
+
+The output is fed back to the inverting input through Rf.
+
+### Gain derivation using KCL
+
+The non-inverting terminal is grounded:
+
+V_+=0
+
+By the virtual-ground condition,
+
+V_-=0
+
+Current entering the summing node through :
+
+I_{\\rm in}=\\frac{V_i-V_-}{R_{\\rm in}}
+
+Therefore,
+
+I_{\\rm in}=\\frac{V_i}{R_{\\rm in}}
+
+Current leaving the node through the feedback resistor:
+
+I_f=\\frac{V_--V_o}{R_f}
+
+Hence,
+
+I_f=-\\frac{V_o}{R_f}
+
+Since no current enters the op-amp terminal, KCL gives
+
+I_{\\rm in}=I_f
+
+Thus,
+
+\\frac{V_i}{R_{\\rm in}}=-\\frac{V_o}{R_f}
+
+Rearranging,
+
+\\boxed{V_o=-\\frac{R_f}{R_{\\rm in}}V_i}
+
+The voltage gain is
+
+\\boxed{A_v=-\\frac{R_f}{R_{\\rm in}}}
+
+The negative sign represents inversion. For a sinusoidal signal, this corresponds to a phase reversal in the ideal resistive model.
+
+### Interactive inverting amplifier
+
+Input
+
+Output
+
+Input resistance
+
+10 kΩ
+
+Feedback resistance
+
+40 kΩ
+
+Input peak voltage
+
+1.0 V
+
+Voltage gain
+
+### -4.00
+
+Output peak magnitude
+
+### 4.00 V
+
+Output remains within the model's linear range.
+
+Try increasing the feedback resistance. Observe both the amplification and the onset of clipping.
+
+### Worked example 1
+
+An inverting amplifier has
+
+R_{\\rm in}=20\\text{ k}\\Omega,\\quad
+R_f=100\\text{ k}\\Omega
+
+and
+
+V_i=0.8\\text{ V}
+
+The voltage gain is
+
+A_v=-\\frac{100}{20}=-5
+
+Therefore,
+
+\\boxed{V_o=-4\\text{ V}}
+
+The input resistor current is
+
+I_{\\rm in}=\\frac{0.8}{20000}\\boxed{I_{\\rm in}=40\\ \\mu\\text{A}}
+
+The feedback resistor carries the same current.
+
+However,
+
+\\boxed{i_-=0}
+
+Do not confuse the input resistor current with the current entering the op-amp input terminal.
+
+### Input resistance of the complete amplifier
+
+Although the ideal op-amp itself has infinite input resistance, the source sees
+
+R_{\\rm input,circuit}=\\frac{V_i}{I_{\\rm in}}
+
+Therefore,
+
+\\boxed{R_{\\rm input,circuit}=R_{\\rm in}}
+
+This distinction is frequently tested.
+
+### 9.7 Inverting amplifier with finite open-loop gain
+
+Let us remove the ideal infinite-gain assumption.
+
+Since
+
+V_+=0
+
+we have
+
+V_o=A(0-V_-)
+
+Therefore,
+
+V_-=-\\frac{V_o}{A}
+
+Applying KCL at the inverting input,
+
+\\frac{V_i-V_-}{R_{\\rm in}}
+=
+\\frac{V_--V_o}{R_f}
+
+Substituting,
+
+\\frac{V_i+V_o/A}{R_{\\rm in}}
+=
+\\frac{-V_o/A-V_o}{R_f}
+
+Rearranging,
+
+\\boxed{
+\\frac{V_o}{V_i}
+=
+-\\frac{R_f/R_{\\rm in}}
+{1+\\frac{1+R_f/R_{\\rm in}}{A}}
+}
+
+As ,
+
+\\frac{V_o}{V_i}\\rightarrow-\\frac{R_f}{R_{\\rm in}}
+
+This proves that the familiar ideal gain equation is the limiting case of a finite-gain amplifier.
+
+### Worked example 2
+
+Suppose
+
+\\frac{R_f}{R_{\\rm in}}=100,\\qquad A=10000
+
+The exact gain is
+
+A_v=\\frac{-100}{1+101/10000}\\boxed{A_v\\approx-99.0001}
+
+The ideal prediction is .
+
+The relative gain error is approximately 1%.
+
+This derivation is useful for more mathematically demanding examination questions.
+
+### 9.8 Non-inverting amplifier
+
+In this configuration, the signal is applied directly to the non-inverting input.
+
+Feedback resistors form a voltage divider between output and ground.
+
+### Gain derivation
+
+Since the input is connected to the non-inverting terminal,
+
+V_+=V_i
+
+Under ideal negative feedback,
+
+V_-=V_i
+
+The feedback network is a voltage divider. Because no current enters the op-amp input,
+
+V_-=\\frac{R_1}{R_1+R_f}V_o
+
+Substituting ,
+
+V_i=\\frac{R_1}{R_1+R_f}V_o
+
+Therefore,
+
+\\boxed{
+V_o=\\left(1+\\frac{R_f}{R_1}\\right)V_i
+}
+
+and
+
+\\boxed{A_v=1+\\frac{R_f}{R_1}}
+
+Notice the positive sign.
+
+The output has the same polarity as the input.
+
+### Interactive non-inverting amplifier
+
+Input
+
+Output
+
+Ground resistor R1
+
+10 kΩ
+
+Feedback resistor Rf
+
+30 kΩ
+
+Input peak voltage
+
+1.0 V
+
+Voltage gain
+
+### 4.00
+
+Output peak
+
+### 4.00 V
+
+Input and output are in phase.
+
+### Worked example 3 — Amplifier design
+
+Design an ideal non-inverting amplifier with voltage gain 11.
+
+We require
+
+1+\\frac{R_f}{R_1}=11
+
+Therefore,
+
+\\frac{R_f}{R_1}=10
+
+Choose
+
+R_1=10\\text{ k}\\Omega
+
+Then
+
+\\boxed{R_f=100\\text{ k}\\Omega}
+
+If the input voltage is 0.5 V,
+
+\\boxed{V_o=5.5\\text{ V}}
+
+assuming the output remains within its permitted voltage range.
+
+### Inverting versus non-inverting
+
+| Property                           | Inverting         | Non-inverting     |
+| ---------------------------------- | ----------------- | ----------------- |
+| Gain                               |                   |                   |
+| Phase reversal                     | Yes               | No                |
+| Ideal circuit input resistance     |                   | Infinite          |
+| Gain magnitude below one possible? | Yes               | No                |
+| Input applied to                   | Negative terminal | Positive terminal |
+| Virtual ground                     | Usually present   | Generally absent  |
+
+### 9.9 Voltage follower
+
+A voltage follower is a special non-inverting amplifier with unity gain.
+
+The output is directly fed back to the inverting terminal.
+
+Since
+
+V_-=V_o
+
+and
+
+V_+=V_i
+
+the ideal virtual-short condition gives
+
+\\boxed{V_o=V_i}
+
+Hence,
+
+\\boxed{A_v=1}
+
+### Why use an amplifier that does not amplify voltage?
+
+Because it provides impedance buffering.
+
+A weak signal source may be unable to supply the current required by a load. Connecting the load directly can significantly reduce the signal voltage.
+
+A voltage follower isolates the source from this loading effect.
+
+### Interactive loading demonstration
+
+Ideal 5 V source with internal resistance Rs.
+
+Source resistance
+
+10 kΩ
+
+Load resistance
+
+10 kΩ
+
+Without buffer
+
+### 2.50 V
+
+With ideal buffer
+
+### 5.00 V
+
+The buffer draws zero input current in the ideal model. Its output power comes from the amplifier's power supply.
+
+Voltage followers are especially useful for sensor signal conditioning, measurement circuits and analogue-to-digital converter interfaces.
+
+### 9.10 Summing amplifier
+
+An op-amp can perform weighted addition of several input signals.
+
+This is a direct extension of the inverting amplifier, as developed in Hughes §23.5.
+
+Since the inverting terminal is at virtual ground,
+
+I_1=\\frac{V_1}{R_1}I_2=\\frac{V_2}{R_2}I_3=\\frac{V_3}{R_3}
+
+By KCL,
+
+I_f=I_1+I_2+I_3
+
+But
+
+I_f=-\\frac{V_o}{R_f}
+
+Therefore,
+
+-\\frac{V_o}{R_f}
+=
+\\frac{V_1}{R_1}+
+\\frac{V_2}{R_2}+
+\\frac{V_3}{R_3}
+
+Hence,
+
+\\boxed{
+V_o=-R_f
+\\left(
+\\frac{V_1}{R_1}+
+\\frac{V_2}{R_2}+
+\\frac{V_3}{R_3}
+\\right)
+}
+
+For inputs,
+
+\\boxed{V_o=-\\sum_{k=1}^{n}\\frac{R_f}{R_k}V_k}
+
+### Special case: Equal resistances
+
+If
+
+R_f=R_1=R_2=R_3
+
+then
+
+\\boxed{V_o=-(V_1+V_2+V_3)}
+
+### Special case: Averaging amplifier
+
+If all input resistors equal , and
+
+R_f=\\frac Rn
+
+then
+
+\\boxed{V_o=-\\frac1n\\sum_{k=1}^nV_k}
+
+The circuit computes the negative arithmetic mean.
+
+### Interactive weighted summation
+
+Mathematical model: Vo = −(2V₁ + V₂ + 0.5V₃)
+
+V₁ — weight 2
+
+1.0 V
+
+V₂ — weight 1
+
+-2.0 V
+
+V₃ — weight 0.5
+
+1.0 V
+
+Ideal weighted output
+
+### -0.500 V
+
+### Worked example 4 — Hughes Example 23.5
+
+Using the numerical data from the textbook example:
+
+V_A=0.6\\text{ V},\\quad V_B=-1.4\\text{ V}R_A=400\\text{ k}\\Omega,\\quad
+R_B=100\\text{ k}\\OmegaR_f=200\\text{ k}\\Omega
+
+Applying the summing amplifier equation,
+
+V_o=-200
+\\left(
+\\frac{0.6}{400}+
+\\frac{-1.4}{100}
+\\right)V_o=-200(0.0015-0.014)\\boxed{V_o=2.5\\text{ V}}
+
+This agrees with the textbook result.
+
+### Connection to artificial intelligence
+
+The weighted summation operation
+
+y=\\sum_{k=1}^nw_kx_k
+
+is also the fundamental linear operation performed by artificial neurons.
+
+y=f\\left(\\sum_iw_ix_i+b\\right)
+
+An analogue summing amplifier can implement the weighted linear portion of this computation. Additional circuitry is required to represent bias, arbitrary signed weights and nonlinear activation functions.
+
+This is one conceptual connection between analogue electronics and AI hardware.
+
+### 9.11 Differential amplifier
+
+A differential amplifier produces an output proportional to the difference between two input signals.
+
+V_o\\propto V_2-V_1
+
+### Complete mathematical derivation
+
+First, apply the voltage divider equation to the non-inverting terminal.
+
+V_+=\\frac{R_4}{R_3+R_4}V_2
+
+By virtual short,
+
+V_-=V_+
+
+Let this common voltage be .
+
+Apply KCL at the inverting input:
+
+\\frac{V_1-V_x}{R_1}
+=
+\\frac{V_x-V_o}{R_2}
+
+Multiplying through,
+
+R_2V_1-R_2V_x
+=
+R_1V_x-R_1V_o
+
+Rearranging,
+
+V_o=
+\\left(1+\\frac{R_2}{R_1}\\right)V_x
+-\\frac{R_2}{R_1}V_1
+
+Substituting ,
+
+\\boxed{
+V_o=
+\\left(1+\\frac{R_2}{R_1}\\right)
+\\frac{R_4}{R_3+R_4}V_2
+-\\frac{R_2}{R_1}V_1
+}
+
+This is the general differential amplifier equation.
+
+### Matched resistor ratios
+
+Suppose
+
+\\frac{R_2}{R_1}=
+\\frac{R_4}{R_3}=k
+
+Then
+
+\\frac{R_4}{R_3+R_4}
+=\\frac{k}{1+k}
+
+Therefore,
+
+V_o=(1+k)\\frac{k}{1+k}V_2-kV_1
+
+Hence,
+
+\\boxed{V_o=k(V_2-V_1)}
+
+or
+
+\\boxed{V_o=\\frac{R_2}{R_1}(V_2-V_1)}
+
+The resistor ratios must match. The simplified difference equation is not valid for arbitrary resistor values.
+
+### Worked example 5
+
+Let
+
+R_1=R_3=10\\text{ k}\\OmegaR_2=R_4=50\\text{ k}\\Omega
+
+The input voltages are
+
+V_1=2.1\\text{ V},\\quad V_2=2.4\\text{ V}
+
+Then
+
+V_o=5(2.4-2.1)\\boxed{V_o=1.5\\text{ V}}
+
+The amplifier rejects the shared portion of the two input voltages and amplifies their difference.
+
+### 9.12 Common-mode signals and CMRR
+
+Suppose two signals contain the same unwanted noise.
+
+V_1=s_1+nV_2=s_2+n
+
+Subtracting,
+
+V_2-V_1=s_2-s_1
+
+The common noise cancels.
+
+This is a major reason differential amplifiers are used in measurement systems.
+
+### Differential and common-mode components
+
+Define
+
+\\boxed{V_d=V_2-V_1}
+
+and
+
+\\boxed{V_{cm}=\\frac{V_1+V_2}{2}}
+
+Then the original signals can be reconstructed as
+
+V_2=V_{cm}+\\frac{V_d}{2}V_1=V_{cm}-\\frac{V_d}{2}
+
+For a practical differential amplifier,
+
+\\boxed{V_o=A_dV_d+A_{cm}V_{cm}}
+
+where is differential gain and is common-mode gain.
+
+Ideally,
+
+A_{cm}=0
+
+### Common-mode rejection ratio
+
+\\boxed{\\mathrm{CMRR}=
+\\left|\\frac{A_d}{A_{cm}}\\right|}
+
+Expressed in decibels,
+
+\\boxed{\\mathrm{CMRR}_{dB}
+=20\\log_{10}\\left|\\frac{A_d}{A_{cm}}\\right|}
+
+A larger CMRR means better rejection of common-mode signals.
+
+### Interactive common-mode rejection
+
+Differential input = 10 mV; differential gain = 100.
+
+Common-mode amplitude
+
+2.0 V
+
+CMRR
+
+60 dB
+
+Desired output amplitude
+
+### 1.000 V
+
+Residual common-mode amplitude
+
+### 200.000 mV
+
+Waveforms are independently scaled for conceptual clarity.
+
+### Worked example 6 — Hughes Example 23.8
+
+The textbook considers a differential amplifier with differential gain 100. A common-mode input of 3.20 V produces an unwanted output of 26 mV.
+
+The common-mode gain is
+
+A_{cm}=\\frac{0.026}{3.20}A_{cm}=0.008125
+
+Therefore,
+
+\\mathrm{CMRR}=\\frac{100}{0.008125}\\boxed{\\mathrm{CMRR}\\approx12307.7}
+
+In decibels,
+
+\\mathrm{CMRR}_{dB}=20\\log_{10}(12307.7)\\boxed{\\mathrm{CMRR}_{dB}\\approx81.8\\text{ dB}}
+
+This matches Hughes' rounded result.
+
+### 9.13 Generalised impedance amplifier
+
+This section connects op-amps with Chapter 4, where we studied complex impedance.
+
+Instead of resistors, suppose the input and feedback networks have impedances
+
+Z_{\\rm in}(s),\\qquad Z_f(s)
+
+Here, is the Laplace variable, not the induction motor slip used in Chapter 8.
+
+Applying the same KCL argument as before,
+
+\\frac{V_i(s)}{Z_{\\rm in}(s)}
+=
+-\\frac{V_o(s)}{Z_f(s)}
+
+Therefore,
+
+\\boxed{
+H(s)=\\frac{V_o(s)}{V_i(s)}
+=-\\frac{Z_f(s)}{Z_{\\rm in}(s)}
+}
+
+For sinusoidal steady-state analysis,
+
+\\boxed{
+H(j\\omega)=-\\frac{Z_f(j\\omega)}{Z_{\\rm in}(j\\omega)}
+}
+
+Recall the component impedances:
+
+| Component | Laplace impedance | AC impedance |
+| --------- | ----------------- | ------------ |
+| Resistor  |                   |              |
+| Capacitor |                   |              |
+| Inductor  |                   |              |
+
+The transfer-function representation assumes zero initial conditions.
+
+By choosing different input and feedback impedances, we can construct circuits that perform calculus and frequency filtering.
+
+### 9.14 Operational amplifier integrator
+
+An integrator uses a resistor at the input and a capacitor in the feedback path.
+
+### Time-domain derivation
+
+By virtual ground,
+
+V_-=0
+
+The input resistor current is
+
+i_R=\\frac{v_i(t)}R
+
+The capacitor current from the summing node towards the output is
+
+i_C=C\\frac{d(V_--v_o)}{dt}
+
+Since ,
+
+i_C=-C\\frac{dv_o}{dt}
+
+By KCL,
+
+i_R=i_C
+
+Therefore,
+
+\\frac{v_i(t)}R=-C\\frac{dv_o}{dt}
+
+Hence,
+
+\\boxed{
+\\frac{dv_o}{dt}=-\\frac{v_i(t)}{RC}
+}
+
+Integrating from to ,
+
+\\boxed{
+v_o(t)=v_o(t_0)
+-\\frac1{RC}\\int_{t_0}^{t}v_i(\\tau)\\,d\\tau
+}
+
+This is the complete integrator equation, including the initial output voltage.
+
+For zero initial output,
+
+\\boxed{
+v_o(t)=-\\frac1{RC}\\int_0^t v_i(\\tau)\\,d\\tau
+}
+
+### Transfer-function derivation
+
+Z_{\\rm in}=RZ_f=\\frac1{sC}
+
+Therefore,
+
+\\boxed{H(s)=-\\frac1{sRC}}
+
+For sinusoidal steady state,
+
+H(j\\omega)=-\\frac1{j\\omega RC}
+
+Since ,
+
+\\boxed{H(j\\omega)=\\frac{j}{\\omega RC}}
+
+Thus,
+
+|H(j\\omega)|=\\frac1{\\omega RC}
+
+and the phase shift is .
+
+### Interactive integration visualisation
+
+SquareSineConstant
+
+RC time constant
+
+0.50 s
+
+Input amplitude
+
+1.0 V
+
+Initial output
+
+### 0 V
+
+Output at 0.5 s
+
+### -1.000 V
+
+Ideal mathematical integration without output saturation. The output plot is automatically scaled.
+
+The waveform transformations are important.
+
+| Input            | Integrated output                                |
+| ---------------- | ------------------------------------------------ |
+| Constant voltage | Linear ramp                                      |
+| Square wave      | Triangular wave                                  |
+| Sine wave        | Cosine component plus initial-condition constant |
+| Linear ramp      | Quadratic waveform                               |
+
+### Worked example 7
+
+An ideal integrator has
+
+R=100\\text{ k}\\Omega,\\qquad C=10\\ \\mu\\text{F}
+
+Therefore,
+
+RC=1\\text{ s}
+
+Suppose
+
+v_i(t)=2t
+
+and
+
+v_o(0)=1\\text{ V}
+
+Then
+
+v_o(t)=1-\\frac1{1}\\int_0^t2\\tau\\,d\\tau
+
+Therefore,
+
+\\boxed{v_o(t)=1-t^2}
+
+At ,
+
+\\boxed{v_o(2)=-3\\text{ V}}
+
+### 9.15 Practical integrator
+
+The ideal integrator has a significant limitation.
+
+At DC,
+
+\\omega=0
+
+and its theoretical gain becomes infinite.
+
+Even a small constant input offset can accumulate until the output saturates.
+
+A practical integrator places a resistor in parallel with the feedback capacitor.
+
+The feedback impedance becomes
+
+Z_f=R_f\\parallel\\frac1{sC}
+
+Therefore,
+
+Z_f=\\frac{R_f}{1+sR_fC}
+
+Hence,
+
+\\boxed{
+H(s)=-\\frac{R_f/R}{1+sR_fC}
+}
+
+At low frequencies,
+
+H(s)\\approx-\\frac{R_f}{R}
+
+At sufficiently high frequencies,
+
+|sR_fC|\\gg1
+
+and
+
+H(s)\\approx-\\frac1{sRC}
+
+Thus, the circuit behaves as an integrator over a suitable frequency range while maintaining finite DC gain.
+
+### 9.16 Operational amplifier differentiator
+
+A differentiator interchanges the positions of the resistor and capacitor in the ideal integrator.
+
+The capacitor input current is
+
+i_C=C\\frac{d(v_i-V_-)}{dt}
+
+Since ,
+
+i_C=C\\frac{dv_i}{dt}
+
+The feedback resistor current is
+
+i_R=-\\frac{v_o}{R}
+
+By KCL,
+
+C\\frac{dv_i}{dt}=-\\frac{v_o}{R}
+
+Therefore,
+
+\\boxed{v_o(t)=-RC\\frac{dv_i(t)}{dt}}
+
+The transfer function is
+
+\\boxed{H(s)=-sRC}
+
+For sinusoidal steady state,
+
+H(j\\omega)=-j\\omega RC
+
+Therefore,
+
+\\boxed{|H(j\\omega)|=\\omega RC}
+
+with phase shift .
+
+### Interactive differentiator
+
+SineTriangleRamp
+
+RC product
+
+0.20 s
+
+Input frequency
+
+1.0 Hz
+
+Output magnitude for the selected ideal input
+
+### 1.257 V
+
+Automatically scaled output. The triangle-wave derivative is defined away from its corners.
+
+| Input           | Differentiated output               |
+| --------------- | ----------------------------------- |
+| Constant        | Zero                                |
+| Linear ramp     | Constant                            |
+| Triangular wave | Square wave                         |
+| Sine wave       | Negative cosine wave                |
+| Ideal step      | Impulse in the distributional model |
+
+### Worked example 8
+
+Suppose
+
+R=20\\text{ k}\\Omega,\\quad C=10\\ \\mu\\text{F}
+
+Then
+
+RC=0.2\\text{ s}
+
+For
+
+v_i(t)=3t^2+2t+1
+
+the output is
+
+v_o(t)=-0.2(6t+2)
+
+Hence,
+
+\\boxed{v_o(t)=-1.2t-0.4}
+
+At ,
+
+\\boxed{v_o(2)=-2.8\\text{ V}}
+
+### Why ideal differentiators are problematic
+
+Since
+
+|H(j\\omega)|=\\omega RC
+
+the gain increases with frequency.
+
+High-frequency noise can therefore be amplified strongly. Practical differentiators limit the useful differentiation bandwidth using additional components.
+
+### 9.17 Frequency response comparison
+
+The integrator and differentiator have opposite frequency-dependent characteristics.
+
+Ideal Bode magnitude plots on a logarithmic frequency axis.
+
+For the integrator,
+
+20\\log_{10}|H|
+=-20\\log_{10}(\\omega RC)
+
+The slope is
+
+\\boxed{-20\\text{ dB/decade}}
+
+For the differentiator,
+
+20\\log_{10}|H|
+=20\\log_{10}(\\omega RC)
+
+The slope is
+
+\\boxed{+20\\text{ dB/decade}}
+
+These results connect directly to the frequency-response concepts from AC circuit analysis.
+
+### 9.18 Instrumentation amplifier
+
+An ordinary differential amplifier can suffer from finite circuit input resistance and resistor-ratio mismatch.
+
+An instrumentation amplifier addresses these problems using buffered inputs and a differential output stage.
+
+Conceptual three-op-amp instrumentation amplifier architecture.
+
+For the standard symmetrical first stage, the differential gain is
+
+A_1=1+\\frac{2R}{R_g}
+
+If the final differential stage has gain , the total gain is
+
+\\boxed{
+V_o=k\\left(1+\\frac{2R}{R_g}\\right)(V_2-V_1)
+}
+
+The principal advantages are high input resistance, adjustable differential gain and potentially excellent common-mode rejection.
+
+Typical applications include strain-gauge measurements, pressure sensors and precision instrumentation.
+
+This configuration is especially relevant to experimental mechanics.
+
+### 9.19 Current-to-voltage converter
+
+Also called a transimpedance amplifier, this circuit converts an input current into a proportional voltage.
+
+Applying KCL,
+
+I_{\\rm in}=\\frac{0-V_o}{R_f}
+
+Therefore,
+
+\\boxed{V_o=-I_{\\rm in}R_f}
+
+Its gain has units of ohms:
+
+\\boxed{\\frac{V_o}{I_{\\rm in}}=-R_f}
+
+For example, a theoretical sensor producing a current of , with feedback resistance , gives
+
+V_o=-(20\\times10^{-6})(100\\times10^3)\\boxed{V_o=-2\\text{ V}}
+
+Photodiode signal processing is a common application.
+
+### 9.20 Practical op-amp limitations
+
+So far, we have assumed ideal operation. Real amplifiers have several important limitations.
+
+### A. Output voltage swing
+
+The output cannot exceed the available output swing.
+
+If an amplifier has gain 20 and output limits of ±10 V, then the largest undistorted symmetrical input amplitude is
+
+|V_i|_{\\max}=\\frac{10}{20}\\boxed{|V_i|_{\\max}=0.5\\text{ V}}
+
+The permitted output swing may be smaller than the supply voltages.
+
+### B. Input common-mode voltage range
+
+Even if the differential input voltage is nearly zero, the absolute voltages at the input terminals must remain within the device's permitted common-mode range.
+
+Consequently,
+
+V_+\\approx V_-
+
+does not by itself guarantee correct operation.
+
+### C. Gain-bandwidth product
+
+A practical op-amp's open-loop gain decreases as frequency increases.
+
+For a dominant-pole model,
+
+A(s)=\\frac{A_0}{1+s/\\omega_p}
+
+where is DC open-loop gain.
+
+At frequencies well above the dominant pole,
+
+|A(j\\omega)|\\approx\\frac{A_0\\omega_p}{\\omega}
+
+The unity-gain frequency is approximately
+
+\\boxed{f_T\\approx A_0f_p}
+
+For a conventional compensated voltage-feedback op-amp,
+
+\\boxed{\\mathrm{GBW}\\approx A_{\\rm noise}f_{\\rm BW}}
+
+For a non-inverting amplifier, noise gain equals signal gain:
+
+A_{\\rm noise}=1+\\frac{R_f}{R_1}
+
+For an inverting amplifier,
+
+\\boxed{A_{\\rm noise}=1+\\frac{R_f}{R_{\\rm in}}}
+
+Notice that this differs from the magnitude of the inverting signal gain.
+
+### Interactive gain-bandwidth model
+
+Open-loop gain
+
+Closed-loop gain
+
+Gain-bandwidth product
+
+1.0 MHz
+
+Closed-loop noise gain
+
+20
+
+Approximate closed-loop bandwidth
+
+### 50.00 kHz
+
+Dominant-pole approximation; graph truncates gains below 0 dB.
+
+For example, an op-amp with GBW = 1 MHz and non-inverting gain 100 has approximate bandwidth
+
+f_{\\rm BW}=\\frac{10^6}{100}\\boxed{f_{\\rm BW}=10\\text{ kHz}}
+
+Increasing gain generally reduces bandwidth.
+
+### 9.21 Slew rate
+
+Bandwidth is not the only frequency limitation.
+
+A practical op-amp also has a maximum rate at which its output voltage can change.
+
+This is called the slew rate:
+
+\\boxed{
+SR=\\max\\left|\\frac{dv_o}{dt}\\right|
+}
+
+It is commonly measured in V/µs.
+
+Suppose the required output is sinusoidal:
+
+v_o(t)=V_m\\sin\\omega t
+
+Differentiating,
+
+\\frac{dv_o}{dt}=\\omega V_m\\cos\\omega t
+
+The maximum required rate of change is
+
+\\max\\left|\\frac{dv_o}{dt}\\right|=\\omega V_m
+
+Therefore, to avoid slew-rate distortion,
+
+\\omega V_m\\leq SR
+
+Since ,
+
+\\boxed{SR_{\\rm required}=2\\pi fV_m}
+
+The maximum frequency for an undistorted sine wave of peak amplitude is
+
+\\boxed{f_{\\max}=\\frac{SR}{2\\pi V_m}}
+
+This is the slew-rate-limited full-power bandwidth.
+
+### Interactive slew-rate distortion
+
+Desired output
+
+Rate-limited model
+
+Slew rate
+
+0.50 V/µs
+
+Output peak amplitude
+
+5 V
+
+Signal frequency
+
+30 kHz
+
+Required slew rate
+
+### 0.942 V/µs
+
+Maximum sine frequency
+
+### 15.92 kHz
+
+Slew-rate distortion occurs
+
+Illustrative numerical rate-limiter, excluding other amplifier nonidealities.
+
+### Worked example 9
+
+An op-amp has
+
+SR=0.5\\text{ V}/\\mu\\text{s}
+
+The required output amplitude is 5 V.
+
+Convert the slew rate to SI units:
+
+SR=0.5\\times10^6\\text{ V/s}
+
+Then
+
+f_{\\max}=\\frac{0.5\\times10^6}{2\\pi(5)}\\boxed{f_{\\max}=15.92\\text{ kHz}}
+
+A higher-frequency signal of the same amplitude would require a faster rate of voltage change.
+
+### Bandwidth versus slew rate
+
+| Bandwidth limitation               | Slew-rate limitation                 |
+| ---------------------------------- | ------------------------------------ |
+| Small-signal frequency response    | Large-signal rate of change          |
+| Causes attenuation and phase shift | Causes nonlinear waveform distortion |
+| Depends strongly on noise gain     | Depends on frequency and amplitude   |
+| Characterised by GBW               | Characterised by V/µs                |
+
+### 9.22 Offset voltage and bias currents
+
+### Input offset voltage
+
+An ideal op-amp produces zero output when both inputs are equal.
+
+In a practical device, a small differential input voltage may be required to establish zero output.
+
+This is called the input offset voltage .
+
+In a typical feedback amplifier, its approximate output contribution has magnitude
+
+\\boxed{|V_{o,\\rm offset}|\\approx
+A_{\\rm noise}|V_{OS}|}
+
+For example, if
+
+V_{OS}=2\\text{ mV}
+
+and noise gain is 101,
+
+|V_{o,\\rm offset}|\\approx101(0.002)\\boxed{|V_{o,\\rm offset}|\\approx0.202\\text{ V}}
+
+### Input bias current
+
+Real op-amp inputs draw small currents.
+
+The average input bias current is conventionally defined as
+
+\\boxed{I_B=\\frac{I_{B+}+I_{B-}}2}
+
+The input offset current is
+
+\\boxed{I_{OS}=|I_{B+}-I_{B-}|}
+
+These currents flowing through external resistances create additional voltage errors.
+
+For an inverting amplifier, a common compensation arrangement uses a resistance at the non-inverting terminal approximately equal to
+
+\\boxed{R_B=R_{\\rm in}\\parallel R_f}
+
+Under the assumption of approximately equal input bias currents, this can reduce the resulting output offset.
+
+### 9.23 A universal method for solving op-amp circuits
+
+Instead of memorising every possible circuit, learn this general procedure.
+
+* Identify the feedback path. Determine whether the circuit is intended for stable negative-feedback operation.
+
+* Assume linear operation initially. Use the ideal input-current and virtual-short conditions.
+
+* Calculate . Use voltage division, nodal analysis or the given source voltage.
+
+* Set . Do not automatically assume either voltage is zero.
+
+* Apply KCL. Include every resistor, capacitor or other branch connected to the summing node.
+
+* Solve for the output. Use algebra or differential equations as appropriate.
+
+* Verify the operating region. Check saturation and any stated current, common-mode, bandwidth or slew-rate limits.
+
+### General referenced inverting amplifier
+
+Suppose the non-inverting terminal is connected to a reference voltage , rather than ground.
+
+Then
+
+V_-=V_+=V_{\\rm ref}
+
+Applying KCL,
+
+\\frac{V_i-V_{\\rm ref}}{R_{\\rm in}}
+=
+\\frac{V_{\\rm ref}-V_o}{R_f}
+
+Therefore,
+
+\\boxed{
+V_o=
+\\left(1+\\frac{R_f}{R_{\\rm in}}\\right)V_{\\rm ref}
+-\\frac{R_f}{R_{\\rm in}}V_i
+}
+
+This is a useful generalisation because it allows amplification and voltage shifting in the same circuit.
+
+### Worked example 10 — Nonzero virtual potential
+
+Consider
+
+V_{\\rm ref}=2\\text{ V},\\quad V_i=3\\text{ V}R_{\\rm in}=10\\text{ k}\\Omega,\\quad R_f=20\\text{ k}\\Omega
+
+Then
+
+V_o=(1+2)(2)-2(3)\\boxed{V_o=0\\text{ V}}
+
+Notice that the inverting input voltage is 2 V, even though the output voltage is zero.
+
+This demonstrates why understanding KCL and virtual short is more powerful than memorising the ordinary inverting-amplifier equation.
+
+### 9.24 Operational amplifiers as analogue computers
+
+Historically, operational amplifiers were used to solve mathematical equations electronically.
+
+Consider the differential equation of a mass–spring–damper system:
+
+m\\ddot x+c\\dot x+kx=F(t)
+
+Rearranging,
+
+\\ddot x=\\frac{F(t)-c\\dot x-kx}{m}
+
+This equation can be represented using summing amplifiers, scaling stages and integrators.
+
+The first integrator converts acceleration into velocity:
+
+v(t)=v(0)+\\int_0^ta(\\tau)\\,d\\tau
+
+The second converts velocity into displacement:
+
+x(t)=x(0)+\\int_0^tv(\\tau)\\,d\\tau
+
+The feedback paths represent damping and spring forces.
+
+This is the same dynamical system that can be solved numerically using computational mechanics. The diagram represents mathematical blocks; practical op-amp implementations must account for the inversion of individual stages and signal scaling.
+
+### Chapter 9 — Searchable formula sheet
+
+
+
+Worked for 12s
+
+Understood. I'll make sure this chapter has a complete explanation, worked examples, examination practice, revision sheet and a proper conclusion.
+

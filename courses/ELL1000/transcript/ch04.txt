@@ -1,0 +1,2184 @@
+### ELL1000 — Chapter 4
+
+### Sinusoidal AC Circuits
+
+In Chapter 3, we discovered that capacitors and inductors introduce differential equations into electrical circuits.
+
+Now we will discover an exceptionally elegant mathematical technique that converts these differential equations into algebraic equations involving complex numbers.
+
+This technique is called phasor analysis.
+
+AC circuit theory forms the foundation for understanding transformers, electrical machines, power systems, signal processing and frequency-domain analysis.
+
+### Chapter roadmap
+
+* Alternating quantities and sinusoidal waveforms
+
+* Average, RMS, peak and form factors
+
+* Phase difference and phase relationships
+
+* Complex numbers and phasors
+
+* AC behaviour of resistors, capacitors and inductors
+
+* Impedance and admittance
+
+* Series and parallel RLC circuits
+
+* AC network analysis
+
+* Resonance, bandwidth and quality factor
+
+* Active, reactive and apparent power
+
+* Complex power and power factor correction
+
+* Frequency response and computational engineering applications
+
+### 4.1 Alternating current fundamentals
+
+### DC versus AC
+
+Direct current flows in a fixed direction, whereas alternating current periodically reverses direction.
+
+Constant DC voltage
+
+Sinusoidal AC voltage
+
+Unlike constant DC, a sinusoidal AC voltage periodically changes magnitude and polarity.
+
+The general mathematical representation of a sinusoidal voltage is
+
+\\boxed{v(t)=V_m\\sin(\\omega t+\\phi)}
+
+where:
+
+| Symbol | Meaning             | Unit  |
+| ------ | ------------------- | ----- |
+|        | Peak amplitude      | V     |
+|        | Angular frequency   | rad/s |
+|        | Time                | s     |
+|        | Initial phase angle | rad   |
+|        | Time period         | s     |
+|        | Frequency           | Hz    |
+
+The fundamental relationships are
+
+\\boxed{f=\\frac1T}\\boxed{\\omega=2\\pi f=\\frac{2\\pi}{T}}
+
+### Why sinusoidal waveforms?
+
+Sinusoids are particularly important because differentiation and integration preserve their sinusoidal form.
+
+\\frac{d}{dt}\\sin(\\omega t)=\\omega\\cos(\\omega t)\\int\\sin(\\omega t)\\,dt
+=-\\frac1\\omega\\cos(\\omega t)+K
+
+Only the amplitude and phase change.
+
+This property makes sinusoidal excitation exceptionally convenient for analysing linear differential equations.
+
+### Interactive waveform explorer
+
+Peak amplitude
+
+5 V
+
+Frequency
+
+50 Hz
+
+Initial phase
+
+0°
+
+Time period
+
+### 20.00 ms
+
+Angular frequency
+
+### 314.16 rad/s
+
+RMS voltage
+
+### 3.536 V
+
+Peak-to-peak voltage
+
+### 10 V
+
+v(t)=5\\sin(314.16t+0^\\circ)
+
+Increasing frequency compresses the waveform horizontally. Increasing amplitude stretches it vertically. Changing phase translates it horizontally without changing its shape.
+
+### 4.2 Generation of sinusoidal EMF
+
+Consider the idealised mathematical model of a coil rotating in a uniform magnetic field.
+
+Suppose the coil has turns, area , angular velocity , and experiences magnetic flux density .
+
+The magnetic flux through each turn is
+
+\\Phi(t)=BA\\cos(\\omega t)
+
+From Faraday's law,
+
+e(t)=-N\\frac{d\\Phi}{dt}
+
+Differentiating,
+
+e(t)=NBA\\omega\\sin(\\omega t)
+
+Therefore,
+
+\\boxed{e(t)=E_m\\sin(\\omega t)}
+
+where
+
+\\boxed{E_m=NBA\\omega}
+
+This explains the sinusoidal EMF produced by an ideal rotating-coil generator.
+
+Notice how differentiation transforms the cosine variation of magnetic flux into a sine variation of induced EMF.
+
+### 4.3 Average and RMS values
+
+An alternating voltage is continuously changing. Consequently, its instantaneous value alone is insufficient to describe its overall electrical effect.
+
+We need meaningful representative quantities.
+
+### A. Average value
+
+For a periodic waveform,
+
+\\boxed{V_{\\rm avg}=\\frac1T\\int_0^T v(t)\\,dt}
+
+For a sinusoid,
+
+V_{\\rm avg}=\\frac1T\\int_0^T V_m\\sin(\\omega t)\\,dt
+
+Over one complete cycle,
+
+\\boxed{V_{\\rm avg}=0}
+
+The positive and negative areas cancel.
+
+### Half-cycle average
+
+For a sinusoid, the positive half-cycle average is
+
+V_{\\rm avg,half}
+=\\frac1\\pi\\int_0^\\pi V_m\\sin\\theta\\,d\\theta=\\frac{V_m}{\\pi}\[-\\cos\\theta\]_0^\\pi
+
+Therefore,
+
+\\boxed{V_{\\rm avg,half}=\\frac{2V_m}{\\pi}}\\boxed{V_{\\rm avg,half}\\approx0.637V_m}
+
+This is also the full-cycle average of the full-wave rectified sinusoid.
+
+### B. Root mean square value
+
+RMS is one of the most important concepts in AC engineering.
+
+Definition: The RMS value of an alternating current is the constant DC current that would produce the same average heating effect in an identical resistor.
+
+For an arbitrary periodic current,
+
+\\boxed{I_{\\rm rms}=
+\\sqrt{\\frac1T\\int_0^T i^2(t)\\,dt}}
+
+Similarly,
+
+\\boxed{V_{\\rm rms}=
+\\sqrt{\\frac1T\\int_0^T v^2(t)\\,dt}}
+
+### Derivation from energy conservation
+
+Consider a resistor carrying alternating current .
+
+Its instantaneous power is
+
+p(t)=Ri^2(t)
+
+Average power over a period is
+
+P_{\\rm avg}=\\frac RT\\int_0^T i^2(t)\\,dt
+
+An equivalent DC current would dissipate
+
+P_{\\rm DC}=RI_{\\rm eq}^2
+
+Equating these powers,
+
+RI_{\\rm eq}^2=\\frac RT\\int_0^T i^2(t)\\,dt
+
+Cancelling ,
+
+I_{\\rm eq}^2=\\frac1T\\int_0^T i^2(t)\\,dt
+
+Hence,
+
+\\boxed{I_{\\rm eq}=I_{\\rm rms}}
+
+This is the physical origin of the RMS definition.
+
+### RMS of a sinusoidal waveform
+
+Let
+
+i(t)=I_m\\sin(\\omega t)
+
+Then
+
+I_{\\rm rms}^2
+=\\frac{I_m^2}{T}\\int_0^T\\sin^2(\\omega t)\\,dt
+
+Using the trigonometric identity
+
+\\sin^2\\theta=\\frac{1-\\cos2\\theta}{2}
+
+we obtain
+
+I_{\\rm rms}^2=
+\\frac{I_m^2}{2T}
+\\int_0^T\[1-\\cos(2\\omega t)\]\\,dt
+
+The cosine integral over the complete period is zero.
+
+Therefore,
+
+I_{\\rm rms}^2=\\frac{I_m^2}{2}\\boxed{I_{\\rm rms}=\\frac{I_m}{\\sqrt2}}
+
+Similarly,
+
+\\boxed{V_{\\rm rms}=\\frac{V_m}{\\sqrt2}}
+
+These peak-to-RMS conversion formulas apply specifically to pure sinusoids.
+
+### Visualising RMS
+
+Although the average current is zero, its mean square is positive. Therefore, AC can deliver energy to a resistor.
+
+### C. Form factor and crest factor
+
+Form factor is defined as
+
+\\boxed{K_f=\\frac{V_{\\rm rms}}{V_{\\rm avg,rectified}}}
+
+For a sinusoid,
+
+K_f=\\frac{V_m/\\sqrt2}{2V_m/\\pi}\\boxed{K_f=\\frac{\\pi}{2\\sqrt2}\\approx1.111}
+
+Crest factor, also called peak factor, is
+
+\\boxed{K_p=\\frac{|V|_{\\rm peak}}{V_{\\rm rms}}}
+
+For a sinusoid,
+
+\\boxed{K_p=\\sqrt2\\approx1.414}
+
+### Comparison of common waveforms
+
+For symmetric bipolar waveforms with peak magnitude :
+
+Sinusoidal
+
+RMS: A/√2
+
+Rectified mean: 2A/πCrest factor: √2
+
+Square
+
+RMS: A
+
+Rectified mean: ACrest factor: 1
+
+Triangular
+
+RMS: A/√3
+
+Rectified mean: A/2Crest factor: √3
+
+### Worked example 1
+
+Given
+
+v(t)=20\\sin(100\\pi t+30^\\circ)
+
+Determine frequency, time period, RMS voltage, rectified average and peak-to-peak voltage.
+
+Comparing with the general sinusoidal equation,
+
+V_m=20,\\qquad \\omega=100\\pi
+
+Therefore,
+
+f=\\frac{100\\pi}{2\\pi}=50\\ \\mathrm{Hz}T=\\frac1{50}=20\\ \\mathrm{ms}V_{\\rm rms}=\\frac{20}{\\sqrt2}=14.142\\ \\mathrm VV_{\\rm avg,rectified}=\\frac{40}{\\pi}=12.732\\ \\mathrm VV_{\\rm pp}=2V_m=40\\ \\mathrm V
+
+### 4.4 Phase difference
+
+Consider two sinusoids of equal frequency:
+
+v(t)=V_m\\sin(\\omega t+\\phi_v)i(t)=I_m\\sin(\\omega t+\\phi_i)
+
+Their phase difference is
+
+\\boxed{\\phi=\\phi_v-\\phi_i}
+
+If voltage reaches its corresponding maximum earlier than current, voltage leads current.
+
+Equivalently, current lags voltage.
+
+### Interactive phase relationship
+
+Voltage
+
+Current
+
+Voltage phase − current phase
+
+60°
+
+Current lags voltage by 60°.
+
+Equivalent signed time lag at 50 Hz: 3.333 ms
+
+The relationship between phase difference and time displacement is
+
+\\boxed{\\phi=\\omega\\Delta t}
+
+or, in degrees,
+
+\\boxed{\\phi^\\circ=360^\\circ f\\Delta t}
+
+A constant phase difference between two sinusoids is meaningful when they have the same frequency.
+
+### 4.5 Complex numbers and phasors
+
+This is the mathematical heart of the chapter.
+
+### Complex number representation
+
+A complex number can be expressed in rectangular form:
+
+z=a+jb
+
+where
+
+j=\\sqrt{-1},\\qquad j^2=-1
+
+Electrical engineering uses instead of to avoid confusion with current.
+
+In polar form,
+
+z=r\\angle\\theta
+
+where
+
+r=\\sqrt{a^2+b^2}\\theta=\\operatorname{atan2}(b,a)
+
+Euler's formula states that
+
+\\boxed{e^{j\\theta}=\\cos\\theta+j\\sin\\theta}
+
+Therefore,
+
+z=re^{j\\theta}
+
+### Interactive complex plane
+
+Real component
+
+3
+
+Imaginary component
+
+4
+
+Magnitude
+
+### 5.000
+
+Phase angle
+
+### 53.13°
+
+z=3+j4
+
+### Important complex number operations
+
+For addition and subtraction, rectangular form is convenient:
+
+(a+jb)+(c+jd)=(a+c)+j(b+d)
+
+For multiplication and division, polar form is convenient:
+
+(r_1\\angle\\theta_1)(r_2\\angle\\theta_2)
+=r_1r_2\\angle(\\theta_1+\\theta_2)\\frac{r_1\\angle\\theta_1}{r_2\\angle\\theta_2}
+=\\frac{r_1}{r_2}\\angle(\\theta_1-\\theta_2)
+
+Multiplication by rotates a complex number counterclockwise by .
+
+Division by rotates it clockwise by .
+
+\\frac1j=-j
+
+These two facts will explain the phase relationships of inductors and capacitors.
+
+### 4.6 The phasor transformation
+
+From this section onward, we will use a cosine reference and RMS-valued phasors consistently.
+
+Consider
+
+v(t)=\\sqrt2V\\cos(\\omega t+\\phi)
+
+Using Euler's formula,
+
+v(t)=\\sqrt2\\operatorname{Re}
+\\left\\{Ve^{j\\phi}e^{j\\omega t}\\right\\}
+
+Define the phasor
+
+\\boxed{\\mathbf V=Ve^{j\\phi}=V\\angle\\phi}
+
+Then
+
+v(t)=\\sqrt2\\operatorname{Re}
+\\left\\{\\mathbf Ve^{j\\omega t}\\right\\}
+
+The phasor contains the amplitude and phase information, while the common time dependence is represented by .
+
+### Interactive rotating phasor
+
+Rotation angle
+
+45°
+
+Real projection
+
+### 0.707
+
+Imaginary projection
+
+### 0.707
+
+### Why phasors eliminate differential equations
+
+Suppose
+
+x(t)=\\sqrt2\\operatorname{Re}
+\\{\\mathbf Xe^{j\\omega t}\\}
+
+Differentiating,
+
+\\frac{dx}{dt}
+=\\sqrt2\\operatorname{Re}
+\\{j\\omega\\mathbf Xe^{j\\omega t}\\}
+
+Therefore, differentiation corresponds to multiplication by :
+
+\\boxed{\\frac d{dt}\\longleftrightarrow j\\omega}
+
+Similarly, sinusoidal integration corresponds to division by :
+
+\\boxed{\\int dt\\longleftrightarrow\\frac1{j\\omega}}
+
+This is the fundamental mathematical principle behind AC circuit analysis.
+
+Time-domain differential equationL\\frac{di}{dt}+Ri=v(t)Phasor-domain algebraic equationj\\omega L\\mathbf I+R\\mathbf I=\\mathbf VDirect algebraic solution\\boxed{\\mathbf I=\\frac{\\mathbf V}{R+j\\omega L}}
+
+Limitation: Ordinary phasor analysis describes sinusoidal steady-state behaviour. It does not automatically include switching transients or initial-condition effects.
+
+### 4.7 Pure resistive AC circuit
+
+For a resistor,
+
+v(t)=Ri(t)
+
+Suppose
+
+v(t)=V_m\\cos\\omega t
+
+Then
+
+i(t)=\\frac{V_m}{R}\\cos\\omega t
+
+Voltage and current have identical phase.
+
+Voltage and current reach their maxima and zero crossings simultaneously.
+
+In phasor form,
+
+\\mathbf V=R\\mathbf I
+
+Define impedance as
+
+\\boxed{Z=\\frac{\\mathbf V}{\\mathbf I}}
+
+For a pure resistor,
+
+\\boxed{Z_R=R=R\\angle0^\\circ}
+
+### 4.8 Pure inductive AC circuit
+
+From Chapter 3,
+
+v_L=L\\frac{di_L}{dt}
+
+Suppose
+
+i_L(t)=I_m\\cos\\omega t
+
+Differentiating,
+
+v_L(t)=-\\omega LI_m\\sin\\omega t
+
+Using
+
+-\\sin\\theta=\\cos(\\theta+90^\\circ)
+
+we obtain
+
+v_L(t)=\\omega LI_m\\cos(\\omega t+90^\\circ)
+
+Therefore, voltage leads current by .
+
+Equivalently,
+
+Current lags voltage by in a pure inductor.
+
+Inductive current lags the voltage reference by one-quarter cycle.
+
+### Inductive reactance
+
+The peak voltage-to-current ratio is
+
+\\frac{V_m}{I_m}=\\omega L
+
+Define inductive reactance:
+
+\\boxed{X_L=\\omega L=2\\pi fL}
+
+Its unit is ohms.
+
+Using the phasor differentiation rule,
+
+\\mathbf V_L=j\\omega L\\mathbf I_L
+
+Therefore,
+
+\\boxed{Z_L=j\\omega L=jX_L}
+
+In polar form,
+
+\\boxed{Z_L=X_L\\angle90^\\circ}
+
+As frequency increases, inductive reactance increases.
+
+### 4.9 Pure capacitive AC circuit
+
+From Chapter 3,
+
+i_C=C\\frac{dv_C}{dt}
+
+Suppose
+
+v_C(t)=V_m\\cos\\omega t
+
+Differentiating,
+
+i_C(t)=-\\omega CV_m\\sin\\omega t
+
+Therefore,
+
+i_C(t)=\\omega CV_m\\cos(\\omega t+90^\\circ)
+
+Hence,
+
+Current leads voltage by in a pure capacitor.
+
+Capacitive current leads the voltage reference by one-quarter cycle.
+
+### Capacitive reactance
+
+Since
+
+I_m=\\omega CV_m
+
+we obtain
+
+\\boxed{X_C=\\frac1{\\omega C}=\\frac1{2\\pi fC}}
+
+In phasor form,
+
+\\mathbf I_C=j\\omega C\\mathbf V_C
+
+Therefore,
+
+Z_C=\\frac1{j\\omega C}
+
+Since ,
+
+\\boxed{Z_C=-\\frac j{\\omega C}=-jX_C}
+
+In polar form,
+
+\\boxed{Z_C=X_C\\angle-90^\\circ}
+
+Unlike inductive reactance, capacitive reactance decreases as frequency increases.
+
+### Interactive frequency–reactance comparison
+
+Inductive reactance
+
+Capacitive reactance
+
+Inductance
+
+100 mH
+
+Capacitance
+
+100 μF
+
+Frequency
+
+100 Hz
+
+Inductive reactance
+
+### 62.83 Ω
+
+Capacitive reactance
+
+### 15.92 Ω
+
+Reactances exceeding the displayed 200 Ω scale are clipped from the graph.
+
+The intersection of these two curves will become extremely important when we study resonance.
+
+### Fundamental RLC comparison
+
+| Property             | Resistor  | Inductor         | Capacitor       |
+| -------------------- | --------- | ---------------- | --------------- |
+| Impedance            |           |                  |                 |
+| Impedance angle      | 0°        | +90°             | −90°            |
+| Current phase        | In phase  | Lags             | Leads           |
+| Increasing frequency | Unchanged | Higher reactance | Lower reactance |
+| Ideal average power  |           | Zero             | Zero            |
+
+### 4.10 Impedance and admittance
+
+### Impedance
+
+Impedance is the complex generalisation of resistance.
+
+\\boxed{Z=R+jX}
+
+Here, is the resistive component and is the net reactance.
+
+Its magnitude is
+
+\\boxed{|Z|=\\sqrt{R^2+X^2}}
+
+Its phase angle is
+
+\\boxed{\\phi=\\operatorname{atan2}(X,R)}
+
+This is called the impedance triangle.
+
+For a passive circuit with positive resistance:
+
+* : net inductive behaviour.
+
+* : net capacitive behaviour.
+
+* : purely resistive input behaviour.
+
+### Admittance
+
+Admittance is the reciprocal of impedance.
+
+\\boxed{Y=\\frac1Z}
+
+Its unit is the siemens (S).
+
+Writing
+
+Y=G+jB
+
+where is conductance and is susceptance,
+
+Y=\\frac1{R+jX}
+
+Multiply numerator and denominator by the complex conjugate:
+
+Y=\\frac{R-jX}{R^2+X^2}
+
+Therefore,
+
+\\boxed{G=\\frac R{R^2+X^2}}\\boxed{B=-\\frac X{R^2+X^2}}
+
+### Admittances of ideal components
+
+Y_R=\\frac1RY_L=-\\frac j{\\omega L}Y_C=j\\omega C
+
+Impedance is particularly convenient for series networks, whereas admittance is particularly convenient for parallel networks.
+
+### 4.11 Series RL and RC circuits
+
+### A. Series RL circuit
+
+Applying phasor KVL,
+
+\\mathbf V=\\mathbf V_R+\\mathbf V_L\\mathbf V=R\\mathbf I+j\\omega L\\mathbf I
+
+Therefore,
+
+\\boxed{Z=R+j\\omega L}\\boxed{|Z|=\\sqrt{R^2+(\\omega L)^2}}\\boxed{\\phi=\\tan^{-1}\\left(\\frac{\\omega L}{R}\\right)}
+
+Current lags voltage by .
+
+### B. Series RC circuit
+
+Similarly,
+
+\\mathbf V=R\\mathbf I-\\frac j{\\omega C}\\mathbf I
+
+Therefore,
+
+\\boxed{Z=R-\\frac j{\\omega C}}\\boxed{|Z|=\\sqrt{R^2+\\frac1{\\omega^2C^2}}}\\boxed{\\phi=-\\tan^{-1}\\left(\\frac1{\\omega CR}\\right)}
+
+Current leads voltage by .
+
+### Voltage phasor diagrams
+
+Series RL
+
+Positive impedance angle.
+
+Series RC
+
+Negative impedance angle.
+
+### Worked example 2
+
+An ideal series RL circuit has
+
+R=30\\ \\Omega,\\qquad X_L=40\\ \\Omega
+
+and RMS source phasor
+
+\\mathbf V=10\\angle0^\\circ\\ \\mathrm V
+
+Calculate current and individual component voltages.
+
+The impedance is
+
+Z=30+j40
+
+Converting to polar form,
+
+Z=50\\angle53.13^\\circ\\ \\Omega
+
+Hence,
+
+\\mathbf I=\\frac{10\\angle0^\\circ}
+{50\\angle53.13^\\circ}\\boxed{\\mathbf I=0.2\\angle-53.13^\\circ\\ \\mathrm A}
+
+Resistor voltage:
+
+\\mathbf V_R=6\\angle-53.13^\\circ\\ \\mathrm V
+
+Inductor voltage:
+
+\\mathbf V_L=8\\angle36.87^\\circ\\ \\mathrm V
+
+Notice that
+
+6+8=14\\neq10
+
+However,
+
+\\sqrt{6^2+8^2}=10
+
+KVL applies to the phasor sum, not the sum of individual voltage magnitudes.
+
+### 4.12 Series RLC circuit
+
+Applying phasor KVL,
+
+\\mathbf V=\\mathbf V_R+\\mathbf V_L+\\mathbf V_C\\mathbf V=
+\\left(R+j\\omega L+\\frac1{j\\omega C}\\right)\\mathbf I
+
+Therefore,
+
+\\boxed{Z=R+j\\left(\\omega L-\\frac1{\\omega C}\\right)}
+
+or
+
+\\boxed{Z=R+j(X_L-X_C)}
+
+The impedance magnitude is
+
+\\boxed{|Z|=\\sqrt{R^2+(X_L-X_C)^2}}
+
+The phase angle is
+
+\\boxed{\\phi=\\tan^{-1}\\left(\\frac{X_L-X_C}{R}\\right)}
+
+for .
+
+The RMS current magnitude is
+
+\\boxed{I=\\frac V{\\sqrt{R^2+(X_L-X_C)^2}}}
+
+### Interactive RLC circuit analyser
+
+### Series RLC simulator
+
+Fixed theoretical RMS excitation: 5 V
+
+Resistance
+
+20 Ω
+
+Inductance
+
+100 mH
+
+Capacitance
+
+100 μF
+
+Frequency
+
+50.00 Hz
+
+Inductive reactance
+
+### 31.42 Ω
+
+Capacitive reactance
+
+### 31.83 Ω
+
+RMS current
+
+### 249.95 mA
+
+Power factor
+
+### 0.9998
+
+Net capacitive — current leads voltage.
+
+Set frequency to resonance
+
+### Worked example 3
+
+Consider a series RLC network with
+
+R=10\\ \\Omega,\\quad X_L=20\\ \\Omega,\\quad X_C=12\\ \\Omega
+
+and
+
+\\mathbf V=10\\angle0^\\circ\\ \\mathrm V
+
+Then
+
+Z=10+j8|Z|=\\sqrt{100+64}=12.806\\ \\Omega\\phi=\\tan^{-1}(0.8)=38.66^\\circ
+
+Therefore,
+
+\\boxed{\\mathbf I=0.7809\\angle-38.66^\\circ\\ \\mathrm A}
+
+The circuit is inductive because .
+
+### 4.13 Parallel RLC circuits
+
+In a parallel circuit, voltage is common to every branch.
+
+Using KCL,
+
+\\mathbf I=\\mathbf I_R+\\mathbf I_L+\\mathbf I_C
+
+Substituting the branch currents,
+
+\\mathbf I=
+\\frac{\\mathbf V}{R}
++\\frac{\\mathbf V}{j\\omega L}
++j\\omega C\\mathbf V
+
+Therefore,
+
+\\mathbf I=\\mathbf V
+\\left\[
+\\frac1R+j\\left(\\omega C-\\frac1{\\omega L}\\right)
+\\right\]
+
+Hence,
+
+\\boxed{Y=\\frac1R+j\\left(\\omega C-\\frac1{\\omega L}\\right)}
+
+and
+
+\\boxed{Z_{\\rm eq}=\\frac1Y}
+
+### Current phasor diagram
+
+The resistor current lies along the voltage reference. The inductive and capacitive currents lie in opposite directions.
+
+### Worked example 4
+
+A parallel network has
+
+R=20\\ \\Omega,\\quad X_L=10\\ \\Omega,\\quad X_C=5\\ \\Omega
+
+with
+
+\\mathbf V=5\\angle0^\\circ\\ \\mathrm V
+
+The individual currents are
+
+\\mathbf I_R=\\frac5{20}=0.25\\ \\mathrm A\\mathbf I_L=\\frac5{j10}=-j0.5\\ \\mathrm A\\mathbf I_C=\\frac5{-j5}=j1\\ \\mathrm A
+
+Therefore,
+
+\\mathbf I=0.25+j0.5
+
+Converting to polar form,
+
+\\boxed{\\mathbf I=0.559\\angle63.435^\\circ\\ \\mathrm A}
+
+The equivalent impedance is
+
+Z_{\\rm eq}=\\frac5{0.25+j0.5}\\boxed{Z_{\\rm eq}=4-j8\\ \\Omega}
+
+The network is net capacitive.
+
+### 4.14 AC network theorems
+
+The network analysis methods from Chapter 2 are still applicable.
+
+The main difference is that resistances are replaced by complex impedances, and voltages and currents are represented by phasors.
+
+| DC network method | AC equivalent                |
+| ----------------- | ---------------------------- |
+| Ohm's law         |                              |
+| KCL               |                              |
+| KVL               |                              |
+| Nodal analysis    | Complex admittance equations |
+| Mesh analysis     | Complex impedance equations  |
+| Thévenin theorem  |                              |
+| Norton theorem    |                              |
+| Superposition     | Complex linear superposition |
+
+### Nodal analysis example
+
+Consider the following theoretical AC network.
+
+Applying KCL at node ,
+
+\\frac{\\mathbf V_a-10}{4}
++\\frac{\\mathbf V_a}{j8}
++\\frac{\\mathbf V_a}{-j4}=0
+
+Simplify the complex reciprocals:
+
+\\frac{\\mathbf V_a-10}{4}
+-\\frac{j\\mathbf V_a}{8}
++\\frac{j\\mathbf V_a}{4}=0
+
+Therefore,
+
+\\mathbf V_a\\left(\\frac14+\\frac j8\\right)=2.5
+
+Multiplying by eight,
+
+\\mathbf V_a(2+j)=20\\mathbf V_a=\\frac{20}{2+j}
+
+Multiplying by the complex conjugate,
+
+\\mathbf V_a=\\frac{20(2-j)}5\\boxed{\\mathbf V_a=8-j4\\ \\mathrm V}
+
+or
+
+\\boxed{\\mathbf V_a=8.944\\angle-26.565^\\circ\\ \\mathrm V}
+
+### AC superposition
+
+For linear circuits with multiple sinusoidal sources of the same frequency, their phasor contributions can be added directly.
+
+For sources of different frequencies, analyse each frequency separately and add the resulting time-domain responses.
+
+You cannot directly combine phasors corresponding to different angular frequencies.
+
+### Maximum average power transfer theorem
+
+Suppose a linear AC network has Thévenin impedance
+
+Z_{\\rm th}=R_{\\rm th}+jX_{\\rm th}
+
+and load impedance
+
+Z_L=R_L+jX_L
+
+The average load power is
+
+P_L=
+\\frac{|\\mathbf V_{\\rm th}|^2R_L}
+{(R_{\\rm th}+R_L)^2+(X_{\\rm th}+X_L)^2}
+
+For fixed , the denominator is minimised when
+
+X_L=-X_{\\rm th}
+
+Then
+
+P_L=
+\\frac{|\\mathbf V_{\\rm th}|^2R_L}
+{(R_{\\rm th}+R_L)^2}
+
+Differentiating with respect to ,
+
+\\frac{dP_L}{dR_L}
+=
+|\\mathbf V_{\\rm th}|^2
+\\frac{R_{\\rm th}-R_L}
+{(R_{\\rm th}+R_L)^3}
+
+Setting the derivative to zero,
+
+R_L=R_{\\rm th}
+
+Therefore, for and freely adjustable load resistance and reactance,
+
+\\boxed{Z_L=Z_{\\rm th}^{\*}}
+
+This is the complex conjugate matching theorem.
+
+The maximum average power is
+
+\\boxed{P_{\\max}=\\frac{|\\mathbf V_{\\rm th}|^2}{4R_{\\rm th}}}
+
+where the Thévenin voltage is an RMS phasor.
+
+### 4.15 Series resonance
+
+Resonance is one of the most important phenomena in electrical engineering and mechanical dynamics.
+
+For a series RLC circuit,
+
+Z=R+j\\left(\\omega L-\\frac1{\\omega C}\\right)
+
+At a particular frequency, inductive and capacitive reactances cancel.
+
+X_L=X_C
+
+Therefore,
+
+\\omega_0L=\\frac1{\\omega_0C}\\omega_0^2=\\frac1{LC}
+
+Hence,
+
+\\boxed{\\omega_0=\\frac1{\\sqrt{LC}}}\\boxed{f_0=\\frac1{2\\pi\\sqrt{LC}}}
+
+This is the series resonant frequency.
+
+### Conditions at series resonance
+
+For an ideal series RLC circuit with :
+
+Z=RI_{\\max}=\\frac VR\\phi=0\\cos\\phi=1
+
+The impedance is minimum, current is maximum for fixed source amplitude, and the input behaves as a purely resistive network.
+
+### Interactive resonance curve
+
+### Series resonance and selectivity
+
+Quality factor
+
+5
+
+Normalised frequency
+
+1.00
+
+Normalised current
+
+### 1.0000
+
+Normalised bandwidth
+
+### 0.2000
+
+Lower half-power frequency / f₀
+
+### 0.9050
+
+Upper half-power frequency / f₀
+
+### 1.1050
+
+The dashed horizontal line represents 70.71% of maximum current, corresponding to half the maximum resistor power.
+
+Increase the quality factor and observe how the resonance peak becomes narrower.
+
+A high-quality-factor system responds strongly over a smaller range of frequencies.
+
+### 4.16 Quality factor and bandwidth
+
+### Quality factor
+
+For a series RLC circuit,
+
+\\boxed{Q_f=\\frac{\\omega_0L}{R}}
+
+Using ,
+
+\\boxed{Q_f=\\frac1{\\omega_0CR}}
+
+or
+
+\\boxed{Q_f=\\frac1R\\sqrt{\\frac LC}}
+
+The subscript distinguishes quality factor from reactive power, which is also conventionally denoted by .
+
+Physically,
+
+Q_f=2\\pi
+\\frac{\\text{maximum stored energy}}
+{\\text{energy dissipated per cycle}}
+
+for this circuit at resonance.
+
+### Voltage magnification
+
+At resonance,
+
+I=\\frac VR
+
+The inductor voltage magnitude is
+
+V_L=I\\omega_0L
+
+Therefore,
+
+\\boxed{V_L=Q_fV}
+
+Similarly,
+
+\\boxed{V_C=Q_fV}
+
+Although the inductor and capacitor voltages can individually exceed the source voltage in the ideal model, their phasors cancel.
+
+This does not violate KVL.
+
+### Half-power frequencies
+
+Average resistor power is
+
+P=I^2R
+
+At resonance,
+
+P_{\\max}=\\frac{V^2}{R}
+
+At the half-power frequencies,
+
+P=\\frac{P_{\\max}}2
+
+Therefore,
+
+I=\\frac{I_{\\max}}{\\sqrt2}
+
+Using the current equation,
+
+\\frac{V}{\\sqrt{R^2+(X_L-X_C)^2}}
+=\\frac{V}{\\sqrt2R}
+
+Squaring and simplifying,
+
+\\boxed{|X_L-X_C|=R}
+
+The two angular frequencies satisfy
+
+\\omega L-\\frac1{\\omega C}=\\pm R
+
+Solving the resulting quadratic equations,
+
+\\boxed{\\omega_1=
+\\frac{\\sqrt{R^2+4L/C}-R}{2L}}\\boxed{\\omega_2=
+\\frac{\\sqrt{R^2+4L/C}+R}{2L}}
+
+Subtracting,
+
+\\boxed{\\Delta\\omega=\\omega_2-\\omega_1=\\frac RL}
+
+Thus,
+
+\\boxed{\\mathrm{BW}=f_2-f_1=\\frac R{2\\pi L}}
+
+Consequently,
+
+\\boxed{Q_f=\\frac{f_0}{\\mathrm{BW}}}
+
+Another important exact relationship is
+
+\\boxed{f_0=\\sqrt{f_1f_2}}
+
+The resonant frequency is the geometric mean, not generally the arithmetic mean, of the half-power frequencies.
+
+### Worked example 5
+
+For a theoretical series RLC network,
+
+R=10\\ \\Omega,\\quad L=0.1\\ \\mathrm H,\\quad C=100\\,\\mu\\mathrm F
+
+Find resonant frequency, quality factor and bandwidth.
+
+f_0=\\frac1{2\\pi\\sqrt{0.1(100\\times10^{-6})}}\\boxed{f_0=50.329\\ \\mathrm{Hz}}
+
+Quality factor:
+
+Q_f=\\frac{2\\pi(50.329)(0.1)}{10}\\boxed{Q_f=3.162}
+
+Bandwidth:
+
+\\mathrm{BW}=\\frac{10}{2\\pi(0.1)}\\boxed{\\mathrm{BW}=15.915\\ \\mathrm{Hz}}
+
+The half-power frequencies are approximately
+
+\\boxed{f_1=42.997\\ \\mathrm{Hz}}\\boxed{f_2=58.912\\ \\mathrm{Hz}}
+
+### 4.17 Parallel resonance
+
+Consider an ideal parallel RLC circuit with independent resistor, inductor and capacitor branches.
+
+Its admittance is
+
+Y=\\frac1R+j\\left(\\omega C-\\frac1{\\omega L}\\right)
+
+Resonance occurs when the net susceptance is zero.
+
+\\omega_0C=\\frac1{\\omega_0L}
+
+Therefore,
+
+\\boxed{\\omega_0=\\frac1{\\sqrt{LC}}}
+
+At resonance,
+
+Y=\\frac1R
+
+and
+
+\\boxed{Z=R}
+
+Unlike series resonance, the input impedance is maximum and source current is minimum for fixed voltage.
+
+Qualitative parallel-resonance response. Current and impedance use separate relative scales.
+
+### Series versus parallel resonance
+
+| Property                        | Series RLC        | Ideal parallel RLC  |
+| ------------------------------- | ----------------- | ------------------- |
+| Resonance condition             | Net reactance = 0 | Net susceptance = 0 |
+| Input impedance                 | Minimum           | Maximum             |
+| Source current at fixed voltage | Maximum           | Minimum             |
+| Power factor                    | Unity             | Unity               |
+| Magnification                   | Component voltage | Branch current      |
+| Quality factor                  |                   |                     |
+
+For the ideal parallel model,
+
+\\boxed{Q_f=R\\sqrt{\\frac CL}}
+
+The half-power impedance bandwidth, equivalently the bandwidth of resistor power under constant current excitation, is
+
+\\boxed{\\Delta\\omega=\\frac1{RC}}
+
+Practical parallel resonant circuits with winding resistance inside the inductive branch require a modified analysis. The ideal formulas cannot always be applied directly.
+
+### 4.18 Instantaneous and average AC power
+
+Suppose the voltage and current are
+
+v(t)=\\sqrt2V\\cos\\omega ti(t)=\\sqrt2I\\cos(\\omega t-\\phi)
+
+where and are RMS values.
+
+Instantaneous power is
+
+p(t)=v(t)i(t)
+
+Therefore,
+
+p(t)=2VI\\cos\\omega t\\cos(\\omega t-\\phi)
+
+Using
+
+2\\cos A\\cos B=\\cos(A-B)+\\cos(A+B)
+
+we obtain
+
+\\boxed{p(t)=VI\[\\cos\\phi+\\cos(2\\omega t-\\phi)\]}
+
+The instantaneous power consists of a constant term and an oscillatory term at twice the supply frequency.
+
+Averaging over a complete period,
+
+P=\\frac1T\\int_0^T p(t)\\,dt
+
+The oscillatory term averages to zero.
+
+Therefore,
+
+\\boxed{P=VI\\cos\\phi}
+
+This is the fundamental equation of average sinusoidal AC power.
+
+### Interactive instantaneous power explorer
+
+Voltage
+
+Current
+
+Power
+
+Phase difference
+
+45°
+
+Average power / apparent power
+
+### 0.7071
+
+Negative instantaneous power indicates intervals of energy returned to the source.
+
+### Why ideal inductors and capacitors consume no average power
+
+For a pure inductor,
+
+\\phi=90^\\circ
+
+Hence,
+
+P_L=VI\\cos90^\\circ=0
+
+For a pure capacitor,
+
+\\phi=-90^\\circ
+
+Hence,
+
+P_C=VI\\cos(-90^\\circ)=0
+
+This does not mean that current is zero or that instantaneous power is zero.
+
+Instead, energy is periodically stored and returned.
+
+### Alternative energy-based proof
+
+For an ideal inductor,
+
+p_L(t)=Li\\frac{di}{dt}
+=\\frac d{dt}\\left(\\frac12Li^2\\right)
+
+Average power is
+
+P_L=\\frac1T
+\\left\[\\frac12Li^2(t)\\right\]_0^T
+
+Since the steady-state current is periodic,
+
+i(T)=i(0)
+
+Therefore,
+
+\\boxed{P_L=0}
+
+An identical argument using capacitor energy proves that .
+
+### 4.19 Active, reactive and apparent power
+
+AC power has three important associated quantities.
+
+### Active power
+
+Active power represents the average net rate of energy transfer.
+
+\\boxed{P=VI\\cos\\phi}
+
+Unit: watt (W).
+
+### Reactive power
+
+Reactive power characterises the quadrature component associated with periodic energy exchange.
+
+\\boxed{Q=VI\\sin\\phi}
+
+Unit: volt-ampere reactive (var).
+
+For a passive load:
+
+* Inductive load: .
+
+* Capacitive load: .
+
+### Apparent power
+
+\\boxed{S=VI}
+
+Unit: volt-ampere (VA).
+
+The relationship between these quantities is
+
+\\boxed{S^2=P^2+Q^2}
+
+### Interactive power triangle
+
+Apparent power
+
+60 VA
+
+Phase angle
+
+45°
+
+Active power
+
+### 42.43 W
+
+Reactive power
+
+### 42.43 var
+
+Power factor
+
+### 0.707
+
+Load character
+
+### Inductive
+
+### 4.20 Complex power
+
+Complex power combines active and reactive power into one complex quantity.
+
+\\boxed{\\mathbf S=P+jQ}
+
+The fundamental phasor expression is
+
+\\boxed{\\mathbf S=\\mathbf V\\mathbf I^\*}
+
+where is the complex conjugate of the RMS current phasor.
+
+### Why is the complex conjugate necessary?
+
+Suppose
+
+\\mathbf V=V\\angle\\theta_v\\mathbf I=I\\angle\\theta_i
+
+Then
+
+\\mathbf I^\*=I\\angle(-\\theta_i)
+
+Multiplying,
+
+\\mathbf V\\mathbf I^\*
+=VI\\angle(\\theta_v-\\theta_i)
+
+Let
+
+\\phi=\\theta_v-\\theta_i
+
+Therefore,
+
+\\mathbf V\\mathbf I^\*
+=VI(\\cos\\phi+j\\sin\\phi)
+
+Hence,
+
+\\boxed{\\mathbf S=P+jQ}
+
+The conjugate ensures that complex power depends on the phase difference rather than the sum of the absolute phase angles.
+
+### Alternative expressions
+
+Using
+
+\\mathbf V=Z\\mathbf I
+
+we obtain
+
+\\mathbf S=Z\\mathbf I\\mathbf I^\*
+
+Therefore,
+
+\\boxed{\\mathbf S=|\\mathbf I|^2Z}
+
+For ,
+
+\\boxed{P=I^2R}\\boxed{Q=I^2X}
+
+Similarly,
+
+\\boxed{\\mathbf S=\\frac{|\\mathbf V|^2}{Z^\*}}
+
+or, in terms of admittance,
+
+\\boxed{\\mathbf S=|\\mathbf V|^2Y^\*}
+
+### Worked example 6
+
+Given
+
+\\mathbf V=10\\angle20^\\circ\\ \\mathrm V\\mathbf I=2\\angle-10^\\circ\\ \\mathrm A
+
+Calculate complex power.
+
+\\mathbf S=\\mathbf V\\mathbf I^\*\\mathbf S=20\\angle30^\\circ
+
+Converting to rectangular form,
+
+\\mathbf S=20(\\cos30^\\circ+j\\sin30^\\circ)\\boxed{\\mathbf S=17.32+j10\\ \\mathrm{VA}}
+
+Therefore,
+
+P=17.32\\ \\mathrm WQ=10\\ \\mathrm{var}S=20\\ \\mathrm{VA}
+
+The power factor is
+
+\\boxed{\\mathrm{PF}=0.866\\text{ lagging}}
+
+### 4.21 Power factor
+
+Power factor measures the ratio of active power to apparent power.
+
+\\boxed{\\mathrm{PF}=\\frac PS}
+
+For sinusoidal voltage and current,
+
+\\boxed{\\mathrm{PF}=\\cos\\phi}
+
+For a passive series impedance,
+
+\\boxed{\\mathrm{PF}=\\frac R{|Z|}}
+
+### Why low power factor matters
+
+For a fixed active power and RMS voltage,
+
+P=VI\\cos\\phi
+
+Therefore,
+
+\\boxed{I=\\frac P{V\\cos\\phi}}
+
+A lower power factor requires greater RMS current to transfer the same active power.
+
+If the transmission resistance is , resistive loss is
+
+P_{\\rm loss}=I^2R_{\\rm line}
+
+Substituting,
+
+\\boxed{P_{\\rm loss}
+=\\frac{P^2R_{\\rm line}}{V^2\\mathrm{PF}^2}}
+
+For fixed ,
+
+P_{\\rm loss}\\propto\\frac1{\\mathrm{PF}^2}
+
+### Interactive power factor comparison
+
+Normalised comparison for fixed active power and voltage
+
+Power factor
+
+0.70
+
+Relative current
+
+1.43×
+
+Relative resistive loss
+
+2.04×
+
+Relative to unity power factor. The current and loss bars use different scales.
+
+### Power factor correction — theoretical principle
+
+An inductive load absorbs positive reactive power, while an ideal capacitor absorbs negative reactive power.
+
+In a mathematical parallel-compensation model,
+
+Q_{\\rm total}=Q_{\\rm load}+Q_C
+
+The capacitor's reactive contribution is
+
+Q_C=-\\omega CV^2
+
+Consequently, opposite reactive contributions can partially cancel, reducing source current while leaving the ideal load's active power unchanged.
+
+For an original lagging phase angle and target phase angle , the magnitude of the required reactive compensation in the ideal model is
+
+\\boxed{|Q_C|=P(\\tan\\phi_1-\\tan\\phi_2)}
+
+This is a theoretical power-system relationship. Real electrical compensation equipment requires qualified engineering design and supervision.
+
+### Power factor versus efficiency
+
+These concepts are not the same.
+
+\\mathrm{PF}=\\frac{\\text{active power}}{\\text{apparent power}}\\eta=\\frac{\\text{useful output power}}{\\text{active input power}}
+
+A device can have high efficiency and poor power factor, or vice versa.
+
+For nonsinusoidal waveforms, total power factor is not necessarily equal to , because waveform distortion also matters.
+
+### 4.22 Frequency response and computational engineering
+
+Enrichment section — particularly relevant to your ECM background.
+
+Frequency response describes how the amplitude and phase of a system's output depend on the frequency of its input.
+
+### Transfer function
+
+For a linear circuit in sinusoidal steady state,
+
+\\boxed{H(j\\omega)=
+\\frac{\\mathbf V_{\\rm out}}{\\mathbf V_{\\rm in}}}
+
+Its magnitude determines amplitude scaling.
+
+Its argument determines phase shift.
+
+### RC low-pass model
+
+Consider the output across the capacitor of an ideal series RC network.
+
+Using the impedance voltage-divider rule,
+
+H(j\\omega)=\\frac{Z_C}{R+Z_C}
+
+Substitute :
+
+H(j\\omega)=
+\\frac{1/(j\\omega C)}{R+1/(j\\omega C)}
+
+Multiplying numerator and denominator by ,
+
+\\boxed{H(j\\omega)=\\frac1{1+j\\omega RC}}
+
+The magnitude response is
+
+\\boxed{|H|=\\frac1{\\sqrt{1+(\\omega RC)^2}}}
+
+The phase response is
+
+\\boxed{\\angle H=-\\tan^{-1}(\\omega RC)}
+
+### Cutoff frequency
+
+The cutoff occurs when
+
+|H|=\\frac1{\\sqrt2}
+
+Therefore,
+
+\\omega_cRC=1\\boxed{f_c=\\frac1{2\\pi RC}}
+
+Notice the connection to the previous chapter:
+
+\\boxed{\\omega_c=\\frac1\\tau}
+
+A larger time constant produces a smaller bandwidth.
+
+### Interactive Bode plot explorer
+
+Low-passHigh-pass
+
+Resistance
+
+10 kΩ
+
+Capacitance
+
+10 μF
+
+Evaluation frequency
+
+100 Hz
+
+Cutoff frequency
+
+### 1.592 Hz
+
+Magnitude gain
+
+### 0.0159
+
+Gain in decibels
+
+### -35.96 dB
+
+Phase shift
+
+### -89.09°
+
+H(j\\omega)=\\frac1{1+j\\omega RC}
+
+Frequency-domain methods are extensively used in signal processing, sensor data analysis, control systems and audio processing.
+
+### 4.23 Electrical–mechanical resonance analogy
+
+Consider the forced mass–spring–damper system:
+
+m\\ddot x+b\\dot x+kx=F(t)
+
+For a series RLC circuit, let represent capacitor charge.
+
+Since
+
+i=\\frac{dq}{dt}
+
+KVL gives
+
+L\\frac{d^2q}{dt^2}
++R\\frac{dq}{dt}
++\\frac qC=v(t)
+
+Compare the two equations:
+
+Mechanical
+
+m\\ddot x+b\\dot x+kx=F
+
+Electrical
+
+L\\ddot q+R\\dot q+\\frac qC=v
+
+| Mechanical system          | Electrical system      |
+| -------------------------- | ---------------------- |
+| Displacement               | Charge                 |
+| Velocity                   | Current                |
+| Mass                       | Inductance             |
+| Damping                    | Resistance             |
+| Stiffness                  | Reciprocal capacitance |
+| Force                      | Voltage                |
+| Undamped natural frequency |                        |
+
+### Natural response and damping
+
+The source-free electrical equation is
+
+L\\ddot q+R\\dot q+\\frac qC=0
+
+Assuming ,
+
+Ls^2+Rs+\\frac1C=0
+
+Therefore,
+
+\\boxed{s_{1,2}=-\\frac R{2L}
+\\pm\\sqrt{\\left(\\frac R{2L}\\right)^2-\\frac1{LC}}}
+
+Define
+
+\\alpha=\\frac R{2L}\\omega_0=\\frac1{\\sqrt{LC}}
+
+and damping ratio
+
+\\boxed{\\zeta=\\frac{\\alpha}{\\omega_0}
+=\\frac R2\\sqrt{\\frac CL}}
+
+The response is:
+
+* Underdamped when .
+
+* Critically damped when .
+
+* Overdamped when .
+
+### Interactive damping experiment
+
+### Normalised second-order natural response
+
+Initial displacement or charge = 1; initial derivative = 0.
+
+Damping ratio ζ
+
+0.20
+
+### Underdamped
+
+Normalised damped angular frequency: 0.9798
+
+This is a major connection between electrical engineering and applied mechanics: the same second-order differential equation governs completely different physical systems.
+
+Be careful to distinguish the undamped natural frequency, the damped natural frequency and the frequency of a particular forced-response maximum. They need not all coincide.
+
+### Chapter 4 — Conceptual mastery test
+
+0 of 18 answers revealed
+
+Q1. Why is the average value of a sinusoid zero while its RMS value is nonzero?
+
+Reveal answer
+
+Q2. Why is RMS physically important?
+
+Reveal answer
+
+Q3. Why does multiplication by j correspond to a 90° rotation?
+
+Reveal answer
+
+Q4. Why does phasor analysis convert differentiation into multiplication?
+
+Reveal answer
+
+Q5. Can ordinary phasor analysis describe the complete switching transient?
+
+Reveal answer
+
+Q6. Why does inductor current lag voltage?
+
+Reveal answer
+
+Q7. Why does capacitor current lead voltage?
+
+Reveal answer
+
+Q8. Why do ideal inductors and capacitors consume zero average power?
+
+Reveal answer
+
+Q9. Why are component voltage magnitudes not added directly in an RLC circuit?
+
+Reveal answer
+
+Q10. What happens at series resonance?
+
+Reveal answer
+
+Q11. Why does a high quality factor produce a narrow resonance curve?
+
+Reveal answer
+
+Q12. Why is the current conjugated in complex power?
+
+Reveal answer
+
+Q13. Does unity power factor imply 100% efficiency?
+
+Reveal answer
+
+Q14. Can phasors at different frequencies be directly added?
+
+Reveal answer
+
+Q15. Why does parallel resonance minimise source current?
+
+Reveal answer
+
+Q16. What is the relationship between RC time constant and cutoff angular frequency?
+
+Reveal answer
+
+Q17. Why can a capacitor have negative reactive power without generating net energy?
+
+Reveal answer
+
+Q18. What is the AC maximum power transfer condition?
+
+Reveal answer
+
+### Chapter 4 — Examination practice
+
+The following are original, university-level practice problems, including mathematical proofs and multi-concept calculations.
+
+10 original problems
+
+60 marks total
+
+Problem 1 · Foundational
+
+5 marks
+
+Derive the RMS value of a sinusoidal current from its equivalent DC heating effect.
+
+HintSolution
+
+Problem 2 · Intermediate
+
+4 marks
+
+A periodic voltage is +6 V for one-third of its period and −3 V for the remaining two-thirds. Determine its average and RMS values.
+
+HintSolution
+
+Problem 3 · Foundational
+
+5 marks
+
+Prove that differentiation in the sinusoidal phasor domain corresponds to multiplication by jω.
+
+HintSolution
+
+Problem 4 · Intermediate
+
+6 marks
+
+A series network has R=6 Ω, XL=12 Ω and XC=4 Ω. The source is 10∠0° V RMS. Calculate current, active power, reactive power and power factor.
+
+HintSolution
+
+Problem 5 · Intermediate
+
+5 marks
+
+A parallel network contains R=10 Ω, XL=20 Ω and XC=10 Ω. Find its equivalent impedance.
+
+HintSolution
+
+Problem 6 · Advanced
+
+6 marks
+
+Prove that an ideal capacitor absorbs zero average power for any differentiable periodic voltage.
+
+HintSolution
+
+Problem 7 · Advanced
+
+8 marks
+
+Derive the two half-power frequencies of a series RLC circuit and prove that their product equals the square of the resonant frequency.
+
+HintSolution
+
+Problem 8 · Intermediate
+
+6 marks
+
+A series RLC network has R=5 Ω, L=0.2 H and C=50 μF. Calculate resonant frequency, quality factor and bandwidth.
+
+HintSolution
+
+Problem 9 · Advanced
+
+8 marks
+
+Prove the complex conjugate matching condition for maximum average power transfer.
+
+HintSolution
+
+Problem 10 · Advanced
+
+7 marks
+
+Derive the transfer function of the RC high-pass circuit with output across the resistor. Find its magnitude and cutoff frequency.
+
+HintSolution
+
+### Chapter 4 — Searchable formula revision sheet
+
+36 of 36 formulas
+
+Angular frequency\\omega=2\\pi f
+
+Time periodT=1/f
+
+Sinusoidal RMSV_{\\rm rms}=V_m/\\sqrt2
+
+General RMSV_{\\rm rms}=\\sqrt{\\frac1T\\int_0^T v^2dt}
+
+Rectified sinusoidal averageV_{\\rm avg}=2V_m/\\pi
+
+Form factorK_f=\\pi/(2\\sqrt2)
+
+Sinusoidal crest factorK_p=\\sqrt2
+
+Phase displacement\\phi=\\omega\\Delta t
+
+Euler formulae^{j\\theta}=\\cos\\theta+j\\sin\\theta
+
+Phasor differentiationd/dt\\leftrightarrow j\\omega
+
+Inductive reactanceX_L=\\omega L
+
+Capacitive reactanceX_C=1/(\\omega C)
+
+Inductor impedanceZ_L=j\\omega L
+
+Capacitor impedanceZ_C=-j/(\\omega C)
+
+Series RLC impedanceZ=R+j(X_L-X_C)
+
+Impedance magnitude|Z|=\\sqrt{R^2+X^2}
+
+AdmittanceY=1/Z
+
+Parallel RLC admittanceY=1/R+j(\\omega C-1/\\omega L)
+
+AC Ohm's law\\mathbf I=\\mathbf V/Z
+
+Resonant frequencyf_0=1/(2\\pi\\sqrt{LC})
+
+Series quality factorQ_f=\\omega_0L/R
+
+Parallel quality factorQ_f=R/(\\omega_0L)
+
+Series bandwidthBW=R/(2\\pi L)
+
+Half-power currentI=I_{\\max}/\\sqrt2
+
+Geometric mean frequencyf_0=\\sqrt{f_1f_2}
+
+Active powerP=VI\\cos\\phi
+
+Reactive powerQ=VI\\sin\\phi
+
+Apparent powerS=VI
+
+Complex power\\mathbf S=\\mathbf V\\mathbf I^\*=P+jQ
+
+Power triangleS^2=P^2+Q^2
+
+Power factorPF=P/S=\\cos\\phi
+
+Maximum power transferZ_L=Z_{\\rm th}^\*
+
+Maximum average powerP_{\\max}=|\\mathbf V_{\\rm th}|^2/(4R_{\\rm th})
+
+RC low-pass transfer functionH=1/(1+j\\omega RC)
+
+RC cutoff frequencyf_c=1/(2\\pi RC)
+
+Series RLC damping ratio\\zeta=\\frac R2\\sqrt{C/L}
+
+### Important examination traps
+
+| Common mistake                                     | Correct understanding                              |
+| -------------------------------------------------- | -------------------------------------------------- |
+| Using peak voltage in RMS power equations          | Use RMS voltage and current                        |
+| Adding AC voltage magnitudes directly              | Add complex phasors                                |
+| Writing                                            |                                                    |
+| Assuming zero average current means zero power     | Heating depends on mean square current             |
+| Using                                              | Conjugate the current                              |
+| Treating series and parallel resonance identically | Their input impedance behaviour is opposite        |
+| Assuming resonance always means maximum voltage    | It depends on topology and output variable         |
+| Equating power factor with efficiency              | They measure different quantities                  |
+| Using phasors for arbitrary transients             | Ordinary phasors represent sinusoidal steady state |
+
+### Chapter 4 — Mastery checklist
+
+Conceptual readiness
+
+0%
+
+Derive average and RMS values using integration
+
+Convert between rectangular and polar complex numbers
+
+Prove the phasor differentiation rule
+
+Derive R, L and C impedances
+
+Explain leading and lagging phase relationships
+
+Solve series RL, RC and RLC circuits
+
+Solve parallel AC networks using admittance
+
+Apply nodal and mesh analysis to complex impedances
+
+Prove complex conjugate matching theorem
+
+Derive series resonant frequency
+
+Derive quality factor and half-power bandwidth
+
+Explain parallel resonance
+
+Derive average AC power using trigonometry
+
+Calculate active, reactive and apparent power
+
+Explain and calculate power factor
+
+Understand frequency response and cutoff frequency
+
+Connect electrical resonance with mechanical dynamics
+
+### Recommended textbook reading
+
+The chapter follows Module 4 of your uploaded ELL1000 course plan, which assigns Hughes Chapters 9–15 to AC circuit analysis.
+
+| Hughes chapter | Topic                                   | Printed pages |
+| -------------- | --------------------------------------- | ------------- |
+| 9              | Alternating quantities, RMS and phasors | 198–216       |
+| 10             | Series AC circuits                      | 223–236       |
+| 11             | Parallel AC circuits                    | 244–255       |
+| 12             | AC power and power factor               | 260–271       |
+| 13             | Complex notation and complex power      | 274–292       |
+| 14             | Resonance and selectivity               | 299–315       |
+| 15             | AC network analysis                     | 322–343       |
+
+The Bode plot, second-order damping and mechanical analogy sections are additional enrichment topics. Their precise examination relevance has not been confirmed by your instructor. All examples and interactive circuit models are theoretical.
+
+ELL1000 — Learning progress
+
+4/11 chapters
+
+### 36.4%
+
+1. Electrical quantities and circuit elements
+
+2. DC network analysis
+
+3. Capacitors, inductors and transients
+
+4. Sinusoidal AC circuits
+
+5. Electromagnetism and magnetic circuits
+
+6. Three-phase circuits
+
+7. Transformers
+
+8. Electrical machines and motors
+
+9. Operational amplifiers
+
+10. Comparators and signal interfacing
+
+11. Measurement and practical integration
+
+23 teaching sections · 18 conceptual questions · 10 examination problems · 36 searchable formulasProgress represents lessons delivered in chat, not verified mastery or completed GitHub integration. No repository changes were made in this turn.
+
+### Up next: Chapter 5 — Electromagnetism and Magnetic Circuits
+
+We will study magnetic fields, magnetic flux, Ampère's law, Faraday's law, Lenz's law, magnetomotive force, reluctance, magnetic circuit analysis, air gaps, saturation, hysteresis and magnetic energy.
+
+You will also discover a remarkable analogy:
+
+\\underbrace{I=\\frac VR}_{\\text{Electrical circuit}}
+\\qquad\\longleftrightarrow\\qquad
+\\underbrace{\\Phi=\\frac{NI}{\\mathcal R}}_{\\text{Magnetic circuit}}
+
+This will establish the foundation for transformers and electrical machines.
+
+
+
+
+Worked for 14s
+

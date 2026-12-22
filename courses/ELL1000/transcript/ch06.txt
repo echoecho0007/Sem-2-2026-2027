@@ -1,0 +1,1463 @@
+### ELL1000 — Chapter 6
+
+### Three-Phase AC Circuits
+
+In Chapter 4, we studied single-phase sinusoidal AC circuits. In Chapter 5, we understood electromagnetic induction.
+
+We will now combine these concepts to understand three-phase electrical systems, which form the foundation of modern electricity generation, transmission and industrial electrical machines.
+
+The mathematics of this chapter is particularly elegant because it combines complex numbers, vector algebra, trigonometry and circuit analysis.
+
+### Chapter roadmap
+
+* Generation of three-phase EMF
+
+* Phase sequence and phasor representation
+
+* Balanced and unbalanced systems
+
+* Star (Y) connections
+
+* Delta (Δ) connections
+
+* Line and phase quantity derivations
+
+* Balanced three-phase load analysis
+
+* Active, reactive and apparent power
+
+* Proof of constant instantaneous power
+
+* Unbalanced loads and neutral displacement
+
+* Three-phase power measurement
+
+* Examination problems and revision
+
+### 6.1 Why three-phase systems?
+
+A single-phase AC source produces one sinusoidal voltage:
+
+v(t)=V_m\\cos\\omega t
+
+A three-phase source produces three sinusoidal voltages of equal amplitude and frequency, separated by .
+
+\\boxed{
+\\begin{aligned}
+v_R&=V_m\\cos\\omega t\\\\
+v_Y&=V_m\\cos(\\omega t-120^\\circ)\\\\
+v_B&=V_m\\cos(\\omega t+120^\\circ)
+\\end{aligned}}
+
+Here, R, Y and B are conventional phase labels.
+
+### Interactive three-phase waveform
+
+Electrical angle ωt
+
+60°
+
+R phase
+
+### 0.500
+
+Y phase
+
+### 0.500
+
+B phase
+
+### -1.000
+
+Sum of instantaneous voltages
+
+### 0.000
+
+Voltages are normalised by their common peak amplitude.
+
+Notice that although the three voltages continuously change, their instantaneous sum is always zero.
+
+This is not a coincidence. It is a fundamental mathematical property of balanced three-phase systems.
+
+### Advantages over single-phase AC
+
+* Constant total instantaneous power for balanced sinusoidal loads.
+
+* Efficient utilisation of conducting material under comparable transmission conditions.
+
+* Natural production of rotating magnetic fields.
+
+* Smoother electromagnetic torque in ideal three-phase motors.
+
+* Ability to supply both single-phase and three-phase loads.
+
+### 6.2 Generation of three-phase EMF
+
+Recall Faraday's law from Chapter 5:
+
+e=-N\\frac{d\\Phi}{dt}
+
+Consider an ideal alternator containing three identical windings whose magnetic axes are separated by electrical.
+
+A rotating magnetic field links these windings, producing three sinusoidal EMFs.
+
+### Conceptual three-phase alternator
+
+Rotor angle
+
+30°
+
+Conceptual two-pole alternator showing three winding axes and a rotating magnetic field.
+
+Suppose the flux linkages are
+
+\\begin{aligned}
+\\lambda_R&=\\lambda_m\\cos\\omega t\\\\
+\\lambda_Y&=\\lambda_m\\cos(\\omega t-120^\\circ)\\\\
+\\lambda_B&=\\lambda_m\\cos(\\omega t+120^\\circ)
+\\end{aligned}
+
+Differentiating,
+
+\\begin{aligned}
+e_R&=\\omega\\lambda_m\\sin\\omega t\\\\
+e_Y&=\\omega\\lambda_m\\sin(\\omega t-120^\\circ)\\\\
+e_B&=\\omega\\lambda_m\\sin(\\omega t+120^\\circ)
+\\end{aligned}
+
+Therefore, all three EMFs have the same amplitude,
+
+\\boxed{E_m=\\omega\\lambda_m}
+
+and the same frequency, but different phases.
+
+### Electrical angle versus mechanical angle
+
+For a machine having magnetic poles,
+
+\\boxed{\\theta_e=\\frac P2\\theta_m}
+
+Consequently, if the rotor speed is revolutions per minute,
+
+\\boxed{f=\\frac{Pn}{120}}
+
+### Worked example
+
+A four-pole alternator rotates at 1500 rpm.
+
+f=\\frac{4(1500)}{120}\\boxed{f=50\\text{ Hz}}
+
+This relationship will become important again in Chapter 8.
+
+### 6.3 Three-phase phasor representation
+
+Using RMS phasors and taking phase R as the reference,
+
+\\boxed{
+\\begin{aligned}
+\\underline V_R&=V_{\\rm ph}\\angle0^\\circ\\\\
+\\underline V_Y&=V_{\\rm ph}\\angle-120^\\circ\\\\
+\\underline V_B&=V_{\\rm ph}\\angle120^\\circ
+\\end{aligned}}
+
+Three equal-magnitude phasors separated by 120 electrical degrees.
+
+### Proof: sum of balanced three-phase phasors is zero
+
+Using Euler's formula,
+
+e^{j\\theta}=\\cos\\theta+j\\sin\\theta
+
+we obtain
+
+\\underline V_R+\\underline V_Y+\\underline V_B=V_{\\rm ph}(1+e^{-j2\\pi/3}+e^{j2\\pi/3})
+
+Since
+
+e^{j\\theta}+e^{-j\\theta}=2\\cos\\theta
+
+we have
+
+=V_{\\rm ph}\\left(1+2\\cos\\frac{2\\pi}{3}\\right)=V_{\\rm ph}\\left(1+2\\left(-\\frac12\\right)\\right)
+
+Hence,
+
+\\boxed{\\underline V_R+\\underline V_Y+\\underline V_B=0}
+
+The instantaneous voltages consequently satisfy
+
+\\boxed{v_R(t)+v_Y(t)+v_B(t)=0}
+
+for every .
+
+### Connection to roots of unity
+
+Define
+
+a=e^{j2\\pi/3}
+
+Then
+
+a^3=1,\\qquad a\\ne1
+
+Factoring,
+
+a^3-1=(a-1)(a^2+a+1)=0
+
+Therefore,
+
+\\boxed{1+a+a^2=0}
+
+The three-phase phasors are geometrically related to the three cube roots of unity.
+
+This mathematical structure also appears in Fourier transforms and symmetrical-component analysis.
+
+### 6.4 Phase sequence
+
+Phase sequence is the order in which the three phase voltages attain corresponding positive maximum values.
+
+The two possible sequences are:
+
+* Positive sequence: RYB.
+
+* Negative sequence: RBY.
+
+Positive · RYBNegative · RBY
+
+(V_R,V_Y,V_B)=V(1,a^2,a)
+
+Phase sequence matters because it determines the direction of the rotating magnetic field in three-phase machines.
+
+Reversing the sequence reverses that field's direction.
+
+However, for an ideal balanced stationary impedance load, reversing phase sequence does not change the total active power.
+
+### 6.5 Balanced and unbalanced systems
+
+### Balanced voltage source
+
+A three-phase source is balanced when its voltages have equal magnitudes, equal frequencies and successive phase differences of .
+
+### Balanced load
+
+A load is balanced when its three complex phase impedances are identical:
+
+\\boxed{Z_R=Z_Y=Z_B}
+
+This requires equality of both resistance and reactance.
+
+For example,
+
+Z_R=Z_Y=Z_B=8+j6\\ \\Omega
+
+is balanced.
+
+But
+
+Z_R=5,\\quad Z_Y=j5,\\quad Z_B=-j5
+
+is unbalanced, even though all three impedance magnitudes are equal.
+
+### Balanced currents
+
+For a balanced source supplying a balanced load through identical line impedances,
+
+|I_R|=|I_Y|=|I_B|
+
+and
+
+\\boxed{\\underline I_R+\\underline I_Y+\\underline I_B=0}
+
+This explains why balanced three-phase systems can operate without neutral current.
+
+### 6.6 Star and delta connections
+
+Three-phase windings and loads are commonly represented by two circuit configurations.
+
+Star (Y)
+
+Three phases share a common neutral point.
+
+Delta (Δ)
+
+Three phases form a closed triangular circuit.
+
+### Essential terminology
+
+| Quantity      | Definition                                               |
+| ------------- | -------------------------------------------------------- |
+| Phase voltage | Voltage across an individual phase winding or impedance  |
+| Line voltage  | Voltage between two line terminals                       |
+| Phase current | Current through an individual phase winding or impedance |
+| Line current  | Current entering the load through a line                 |
+
+Never assume line quantities and phase quantities are identical. Their relationships depend on the connection.
+
+### 6.7 Star connection — rigorous analysis
+
+Consider a balanced star-connected load.
+
+Each line carries the current through its corresponding phase impedance.
+
+Therefore,
+
+\\boxed{I_L=I_{\\rm ph}}
+
+This current equality follows directly from circuit topology.
+
+The voltage relationship requires phasor subtraction.
+
+### Derivation of line voltage
+
+The voltage between R and Y is
+
+\\underline V_{RY}
+=\\underline V_{RN}-\\underline V_{YN}
+
+Substituting the balanced phase voltages,
+
+\\underline V_{RY}
+=V_{\\rm ph}(1-e^{-j120^\\circ})
+
+Expanding,
+
+=V_{\\rm ph}
+\\left(1+\\frac12+j\\frac{\\sqrt3}{2}\\right)=V_{\\rm ph}
+\\left(\\frac32+j\\frac{\\sqrt3}{2}\\right)
+
+The magnitude is
+
+|V_{RY}|=
+V_{\\rm ph}\\sqrt{\\frac94+\\frac34}=\\sqrt3V_{\\rm ph}
+
+The angle is
+
+\\theta=\\tan^{-1}
+\\left(\\frac{\\sqrt3/2}{3/2}\\right)=30^\\circ
+
+Therefore,
+
+\\boxed{
+\\underline V_{RY}=\\sqrt3V_{\\rm ph}\\angle30^\\circ
+}
+
+Similarly,
+
+\\begin{aligned}
+\\underline V_{YB}&=\\sqrt3V_{\\rm ph}\\angle-90^\\circ\\\\
+\\underline V_{BR}&=\\sqrt3V_{\\rm ph}\\angle150^\\circ
+\\end{aligned}
+
+### Visual proof
+
+The line voltage is the vector difference between two phase voltages.
+
+For a balanced positive-sequence star system,
+
+\\boxed{V_L=\\sqrt3V_{\\rm ph}}\\boxed{I_L=I_{\\rm ph}}
+
+The corresponding line voltage leads the phase voltage by for positive sequence. For negative sequence, the angular relationship reverses.
+
+### Worked example 1
+
+A hypothetical balanced star-connected load has
+
+V_L=400\\text{ V},\\qquad Z_{\\rm ph}=8+j6\\ \\Omega
+
+First,
+
+V_{\\rm ph}=\\frac{400}{\\sqrt3}=230.94\\text{ V}
+
+Convert impedance into polar form:
+
+Z_{\\rm ph}=10\\angle36.87^\\circ\\ \\Omega
+
+Therefore,
+
+\\underline I_R
+=\\frac{230.94\\angle0^\\circ}{10\\angle36.87^\\circ}\\boxed{\\underline I_R=23.094\\angle-36.87^\\circ\\text{ A}}
+
+Since the connection is star,
+
+\\boxed{I_L=23.094\\text{ A}}
+
+The remaining currents are
+
+\\begin{aligned}
+\\underline I_Y&=23.094\\angle-156.87^\\circ\\\\
+\\underline I_B&=23.094\\angle83.13^\\circ
+\\end{aligned}
+
+The power factor is
+
+\\boxed{\\cos\\phi=0.8\\text{ lagging}}
+
+### 6.8 Delta connection — rigorous analysis
+
+In a delta-connected load, each phase impedance lies directly between two line terminals.
+
+Therefore,
+
+\\boxed{V_L=V_{\\rm ph}}
+
+The current relationship is obtained using Kirchhoff's current law.
+
+Line currents enter the vertices; phase currents circulate through the individual impedances.
+
+At terminal R,
+
+\\underline I_R+\\underline I_{BR}
+=\\underline I_{RY}
+
+Therefore,
+
+\\boxed{\\underline I_R=\\underline I_{RY}-\\underline I_{BR}}
+
+Choose the phase current as the angular reference.
+
+For a balanced positive-sequence load,
+
+\\underline I_{RY}=I_{\\rm ph}\\angle0^\\circ\\underline I_{BR}=I_{\\rm ph}\\angle120^\\circ
+
+Hence,
+
+\\underline I_R=I_{\\rm ph}(1-e^{j120^\\circ})=I_{\\rm ph}\\left(\\frac32-j\\frac{\\sqrt3}{2}\\right)
+
+Converting to polar form,
+
+\\boxed{\\underline I_R=\\sqrt3I_{\\rm ph}\\angle-30^\\circ}
+
+Therefore,
+
+\\boxed{I_L=\\sqrt3I_{\\rm ph}}
+
+For positive sequence, the corresponding line current lags the phase current by .
+
+### Star versus delta summary
+
+### Star (Y)
+
+V_L=\\sqrt3V_{ph}I_L=I_{ph}
+
+Phase voltage is smaller than line voltage.
+
+### Delta (Δ)
+
+V_L=V_{ph}I_L=\\sqrt3I_{ph}
+
+Phase current is smaller than line current.
+
+### Worked example 2
+
+Consider the same theoretical load impedance and line voltage as Example 1, but in delta:
+
+V_L=400\\text{ V}Z_{\\rm ph}=8+j6=10\\angle36.87^\\circ
+
+Now,
+
+V_{\\rm ph}=400\\text{ V}I_{\\rm ph}=\\frac{400}{10}=40\\text{ A}
+
+Therefore,
+
+I_L=\\sqrt3(40)\\boxed{I_L=69.282\\text{ A}}
+
+Comparing with the star load,
+
+\\frac{I_{L,\\Delta}}{I_{L,Y}}
+=\\frac{69.282}{23.094}=3
+
+This leads to an important general result.
+
+### 6.9 Comparison of star and delta loads
+
+Suppose the line voltage and individual phase impedances are identical in both mathematical models.
+
+For star,
+
+I_{L,Y}=\\frac{V_L}{\\sqrt3|Z|}
+
+For delta,
+
+I_{L,\\Delta}=\\frac{\\sqrt3V_L}{|Z|}
+
+Dividing,
+
+\\boxed{I_{L,\\Delta}=3I_{L,Y}}
+
+The active power ratio is also
+
+\\boxed{P_\\Delta=3P_Y}
+
+provided the same line voltage and phase impedance are maintained.
+
+### Interactive star–delta comparison
+
+Ideal low-voltage mathematical circuit model
+
+Line voltage
+
+12 V RMS
+
+Phase resistance R
+
+8 Ω
+
+Phase reactance X
+
+6 Ω
+
+| Quantity      | Star     | Delta    |
+| ------------- | -------- | -------- |
+| Phase voltage | 6.93 V   | 12.00 V  |
+| Phase current | 0.693 A  | 1.200 A  |
+| Line current  | 0.693 A  | 2.078 A  |
+| Active power  | 11.520 W | 34.560 W |
+
+Line current comparison
+
+Star
+
+0.69 A
+
+Delta
+
+2.08 A
+
+Power factor: 0.800 lagging
+
+### Important distinction: equivalent star and delta
+
+The previous comparison used identical phase impedances.
+
+For electrically equivalent balanced loads, the impedance values must instead satisfy
+
+\\boxed{Z_\\Delta=3Z_Y}
+
+This follows from the star–delta transformation studied in Chapter 2.
+
+Under this condition, the two loads draw identical line currents and consume identical total complex power at the same terminal voltages.
+
+### 6.10 Three-phase power
+
+Recall the complex power of a single-phase sinusoidal load:
+
+\\underline S=\\underline V\\underline I^\*
+
+where the asterisk denotes complex conjugation.
+
+For one phase,
+
+\\underline S_{\\rm ph}
+=V_{\\rm ph}I_{\\rm ph}(\\cos\\phi+j\\sin\\phi)
+
+For a balanced three-phase load,
+
+\\underline S_{3\\phi}=3\\underline S_{\\rm ph}
+
+Therefore,
+
+\\boxed{P=3V_{\\rm ph}I_{\\rm ph}\\cos\\phi}\\boxed{Q=3V_{\\rm ph}I_{\\rm ph}\\sin\\phi}\\boxed{|S|=3V_{\\rm ph}I_{\\rm ph}}
+
+### Derivation using line quantities
+
+For star,
+
+V_{\\rm ph}=\\frac{V_L}{\\sqrt3},
+\\qquad I_{\\rm ph}=I_L
+
+Thus,
+
+P=3\\frac{V_L}{\\sqrt3}I_L\\cos\\phi
+
+For delta,
+
+V_{\\rm ph}=V_L,\\qquad
+I_{\\rm ph}=\\frac{I_L}{\\sqrt3}
+
+Again,
+
+P=3V_L\\frac{I_L}{\\sqrt3}\\cos\\phi
+
+Both give the same general formula:
+
+\\boxed{P=\\sqrt3V_LI_L\\cos\\phi}
+
+Similarly,
+
+\\boxed{Q=\\sqrt3V_LI_L\\sin\\phi}\\boxed{|S|=\\sqrt3V_LI_L}
+
+These expressions apply to balanced sinusoidal three-phase loads, irrespective of star or delta connection.
+
+### Power triangle
+
+Impedance angle φ
+
+35°
+
+For a fixed apparent power of 10 kVA
+
+Active power
+
+### 8.19 kW
+
+Reactive power
+
+### 5.74 kvar
+
+Power factor
+
+### 0.819 lagging
+
+### Worked example 3
+
+A balanced three-phase load has
+
+V_L=400\\text{ V},\\quad I_L=20\\text{ A}
+
+with power factor 0.8 lagging.
+
+Apparent power:
+
+S=\\sqrt3(400)(20)\\boxed{S=13.856\\text{ kVA}}
+
+Active power:
+
+P=13.856(0.8)\\boxed{P=11.085\\text{ kW}}
+
+Since
+
+\\sin\\phi=\\sqrt{1-0.8^2}=0.6
+
+reactive power is
+
+\\boxed{Q=8.314\\text{ kvar}}
+
+### 6.11 Proof: constant instantaneous three-phase power
+
+This is arguably the most beautiful derivation in the chapter.
+
+Consider one sinusoidal phase:
+
+v_R=\\sqrt2V\\cos\\omega ti_R=\\sqrt2I\\cos(\\omega t-\\phi)
+
+Its instantaneous power is
+
+p_R=v_Ri_R=2VI\\cos\\omega t\\cos(\\omega t-\\phi)
+
+Using the identity
+
+2\\cos A\\cos B=\\cos(A-B)+\\cos(A+B)
+
+we obtain
+
+\\boxed{p_R=VI\[\\cos\\phi+\\cos(2\\omega t-\\phi)\]}
+
+Notice the oscillatory component at twice the supply frequency.
+
+For phase Y,
+
+p_Y=VI\[\\cos\\phi+\\cos(2\\omega t-\\phi-240^\\circ)\]
+
+For phase B,
+
+p_B=VI\[\\cos\\phi+\\cos(2\\omega t-\\phi+240^\\circ)\]
+
+Adding,
+
+p_{\\rm total}=3VI\\cos\\phi+VI\\,T
+
+where, defining ,
+
+T=\\cos x+\\cos(x-240^\\circ)+\\cos(x+240^\\circ)
+
+Using
+
+\\cos(x-\\alpha)+\\cos(x+\\alpha)
+=2\\cos x\\cos\\alpha
+
+gives
+
+T=\\cos x+2\\cos x\\cos240^\\circ
+
+Since ,
+
+T=0
+
+Therefore,
+
+\\boxed{p_{\\rm total}(t)=3VI\\cos\\phi}
+
+Or, using line quantities,
+
+\\boxed{p_{\\rm total}(t)=\\sqrt3V_LI_L\\cos\\phi}
+
+The oscillating power components cancel exactly.
+
+### Interactive instantaneous power visualisation
+
+R power
+
+Y power
+
+B power
+
+Total
+
+Load phase angle
+
+30°
+
+Electrical angle
+
+60°
+
+R phase power / VI
+
+### 0.866
+
+Y phase power / VI
+
+### 0.000
+
+B phase power / VI
+
+### 1.732
+
+Total power / VI
+
+### 2.598
+
+Try setting the phase angle to .
+
+Each phase continues exchanging energy, but the total instantaneous power becomes zero.
+
+For ideal balanced purely reactive loads, energy exchange among the phases results in zero net instantaneous input power.
+
+### 6.12 Unbalanced star loads with neutral
+
+The previous simplified equations assumed equal phase impedances.
+
+Consider instead
+
+Z_R\\ne Z_Y\\ne Z_B
+
+With an ideal neutral connection, each phase voltage remains fixed by the source.
+
+Therefore,
+
+\\begin{aligned}
+\\underline I_R&=\\frac{\\underline V_{RN}}{Z_R}\\\\
+\\underline I_Y&=\\frac{\\underline V_{YN}}{Z_Y}\\\\
+\\underline I_B&=\\frac{\\underline V_{BN}}{Z_B}
+\\end{aligned}
+
+By KCL, defining neutral current toward the source,
+
+\\boxed{\\underline I_N=\\underline I_R+\\underline I_Y+\\underline I_B}
+
+The neutral current is generally nonzero.
+
+### Interactive neutral current explorer
+
+Balanced 12 V RMS phase source with purely resistive, independently variable loads.
+
+R phase resistance
+
+10 Ω
+
+Y phase resistance
+
+10 Ω
+
+B phase resistance
+
+10 Ω
+
+Neutral current magnitude
+
+### 0.0000 A
+
+Restore balanced load
+
+### Worked example 4
+
+Suppose the three current phasors are
+
+\\begin{aligned}
+\\underline I_R&=10\\angle0^\\circ\\\\
+\\underline I_Y&=5\\angle-120^\\circ\\\\
+\\underline I_B&=5\\angle120^\\circ
+\\end{aligned}
+
+Then,
+
+\\underline I_N
+=10+5e^{-j120^\\circ}+5e^{j120^\\circ}=10+10\\cos120^\\circ\\boxed{\\underline I_N=5\\angle0^\\circ\\text{ A}}
+
+Notice that the neutral current is not obtained by simply adding the current magnitudes.
+
+### 6.13 Unbalanced star loads without neutral
+
+Advanced circuit-analysis extension.
+
+If the load's star point is electrically floating, its potential need not equal the source neutral potential.
+
+This is called neutral displacement.
+
+N is the source reference; n is the floating load neutral.
+
+Define the phase admittances:
+
+Y_R=\\frac1{Z_R},\\quad
+Y_Y=\\frac1{Z_Y},\\quad
+Y_B=\\frac1{Z_B}
+
+The phase currents are
+
+\\underline I_R=Y_R(\\underline V_R-\\underline V_n)
+
+and similarly for the other phases.
+
+Applying KCL at the floating neutral,
+
+Y_R(V_R-V_n)+Y_Y(V_Y-V_n)+Y_B(V_B-V_n)=0
+
+Rearranging,
+
+Y_RV_R+Y_YV_Y+Y_BV_B
+=V_n(Y_R+Y_Y+Y_B)
+
+Therefore,
+
+\\boxed{
+\\underline V_n=
+\\frac{Y_R\\underline V_R+Y_Y\\underline V_Y+Y_B\\underline V_B}
+{Y_R+Y_Y+Y_B}
+}
+
+This is essentially nodal analysis from Chapter 2, applied to complex admittances.
+
+### Balanced special case
+
+If
+
+Y_R=Y_Y=Y_B=Y
+
+then
+
+V_n=\\frac{V_R+V_Y+V_B}{3}=0
+
+Hence, a balanced star load has no neutral displacement.
+
+### Worked example 5
+
+Consider a theoretical source with phase voltage magnitude 12 V and load impedances
+
+Z_R=6\\ \\Omega,\\qquad
+Z_Y=Z_B=12\\ \\Omega
+
+The admittances are
+
+Y_R=\\frac16,\\qquad Y_Y=Y_B=\\frac1{12}
+
+Since ,
+
+V_n=
+\\frac{12/6-12/12}{1/6+1/12+1/12}\\boxed{V_n=3\\text{ V}}
+
+The actual R-phase load voltage is
+
+V_{Rn}=12-3=9\\text{ V}
+
+The other phase voltages are
+
+V_{Yn}=-9-j6\\sqrt3V_{Bn}=-9+j6\\sqrt3
+
+Their magnitudes are
+
+\\sqrt{81+108}=\\sqrt{189}\\boxed{|V_{Yn}|=|V_{Bn}|=13.748\\text{ V}}
+
+Thus, a balanced source does not necessarily produce balanced load phase voltages when the load neutral is floating.
+
+### 6.14 Unbalanced delta loads
+
+For an ideal balanced source supplying an unbalanced delta load, the branch voltages remain the corresponding line voltages.
+
+The phase currents are
+
+\\begin{aligned}
+\\underline I_{RY}&=\\frac{\\underline V_{RY}}{Z_{RY}}\\\\
+\\underline I_{YB}&=\\frac{\\underline V_{YB}}{Z_{YB}}\\\\
+\\underline I_{BR}&=\\frac{\\underline V_{BR}}{Z_{BR}}
+\\end{aligned}
+
+Applying KCL,
+
+\\boxed{
+\\begin{aligned}
+\\underline I_R&=\\underline I_{RY}-\\underline I_{BR}\\\\
+\\underline I_Y&=\\underline I_{YB}-\\underline I_{RY}\\\\
+\\underline I_B&=\\underline I_{BR}-\\underline I_{YB}
+\\end{aligned}}
+
+Adding these equations,
+
+\\boxed{\\underline I_R+\\underline I_Y+\\underline I_B=0}
+
+This result holds even when the delta load is unbalanced.
+
+However,
+
+I_L=\\sqrt3I_{\\rm ph}
+
+cannot generally be used for an unbalanced delta load.
+
+### General power expression
+
+For any three-phase load under sinusoidal steady-state conditions,
+
+\\boxed{
+\\underline S_{\\rm total}
+=\\sum_{k=1}^{3}\\underline V_k\\underline I_k^\*
+}
+
+Here, each voltage and current must refer to the same load branch.
+
+The balanced shortcut is not generally valid for unbalanced loads.
+
+### 6.15 Two-wattmeter method
+
+The two-wattmeter method is a mathematical technique for determining total active power in a three-phase, three-wire system.
+
+We will study its measurement theory rather than physical instrument connections.
+
+### General proof
+
+Consider instantaneous line currents satisfying
+
+i_R+i_Y+i_B=0
+
+The total instantaneous power is
+
+p=v_Ri_R+v_Yi_Y+v_Bi_B
+
+Substituting
+
+i_B=-i_R-i_Y
+
+gives
+
+p=v_Ri_R+v_Yi_Y-v_B(i_R+i_Y)
+
+Therefore,
+
+p=(v_R-v_B)i_R+(v_Y-v_B)i_Y
+
+Since
+
+v_{RB}=v_R-v_B
+
+and
+
+v_{YB}=v_Y-v_B
+
+we obtain
+
+\\boxed{p=v_{RB}i_R+v_{YB}i_Y}
+
+Taking time averages,
+
+\\boxed{P=W_1+W_2}
+
+This proof does not require the load to be balanced.
+
+### Balanced-load wattmeter expressions
+
+With positive phase sequence and the measurement labels used above,
+
+\\boxed{W_1=V_LI_L\\cos(30^\\circ-\\phi)}\\boxed{W_2=V_LI_L\\cos(30^\\circ+\\phi)}
+
+Adding,
+
+W_1+W_2
+=2V_LI_L\\cos30^\\circ\\cos\\phi
+
+Therefore,
+
+\\boxed{W_1+W_2=\\sqrt3V_LI_L\\cos\\phi}
+
+Subtracting,
+
+W_1-W_2
+=2V_LI_L\\sin30^\\circ\\sin\\phi=V_LI_L\\sin\\phi
+
+Hence,
+
+\\boxed{Q=\\sqrt3(W_1-W_2)}
+
+and
+
+\\boxed{
+\\tan\\phi=\\sqrt3\\frac{W_1-W_2}{W_1+W_2}
+}
+
+The last two formulas require a balanced sinusoidal load and the stated measurement convention.
+
+### Interactive wattmeter explorer
+
+Normalised readings: each reading divided by VₗIₗ.
+
+Load angle φ
+
+45°
+
+Wattmeter 1
+
+### 0.966
+
+Wattmeter 2
+
+### 0.259
+
+Power factor
+
+### 0.707
+
+Reading sum
+
+### 1.225
+
+Both wattmeter readings are positive.
+
+### Important special cases
+
+| Lagging power factor | Angle     | Wattmeter behaviour         |
+| -------------------- | --------- | --------------------------- |
+| 1                    | 0°        | Equal positive readings     |
+| 0.866                | 30°       | Unequal positive readings   |
+| 0.5                  | 60°       | One reading is zero         |
+| Below 0.5            | Above 60° | One reading is negative     |
+| 0                    | 90°       | Equal and opposite readings |
+
+### Worked example 6
+
+Two wattmeters indicate
+
+W_1=6\\text{ kW},\\qquad W_2=2\\text{ kW}
+
+Total active power:
+
+\\boxed{P=8\\text{ kW}}
+
+Reactive power:
+
+Q=\\sqrt3(6-2)\\boxed{Q=6.928\\text{ kvar}}
+
+For a balanced load,
+
+\\tan\\phi=\\sqrt3\\frac{6-2}{6+2}=0.8660\\phi=40.89^\\circ
+
+Therefore,
+
+\\boxed{\\text{PF}=0.7559\\text{ lagging}}
+
+### 6.16 Computational engineering perspective
+
+### Three-phase systems as complex vector spaces
+
+Define
+
+a=e^{j2\\pi/3}
+
+The three fundamental sequence vectors are
+
+\\mathbf u_0=
+\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}\\mathbf u_+=
+\\begin{bmatrix}1\\\\a^2\\\\a\\end{bmatrix}\\mathbf u_-=
+\\begin{bmatrix}1\\\\a\\\\a^2\\end{bmatrix}
+
+These represent zero, positive and negative sequences respectively.
+
+Using
+
+1+a+a^2=0
+
+we can show that these vectors are mutually orthogonal under the complex inner product.
+
+Consequently, any three-phase voltage vector can be decomposed as
+
+\\boxed{
+\\mathbf V=V_0\\mathbf u_0+V_+\\mathbf u_++V_-\\mathbf u_-
+}
+
+The transformation is
+
+\\begin{bmatrix}
+V_0\\\\V_+\\\\V_-
+\\end{bmatrix}
+=
+\\frac13
+\\begin{bmatrix}
+1&1&1\\\\
+1&a&a^2\\\\
+1&a^2&a
+\\end{bmatrix}
+\\begin{bmatrix}
+V_R\\\\V_Y\\\\V_B
+\\end{bmatrix}
+
+This is closely related to a three-point discrete Fourier transform.
+
+It provides the mathematical foundation of symmetrical-component analysis, which is widely used in power-system modelling.
+
+This section is enrichment, not a confirmed ELL1000 examination requirement.
+
+### Chapter 6 — Searchable formula sheet
+
+28 of 28 formulas
+
+Electrical angle\\theta_e=(P/2)\\theta_m
+
+Alternator frequencyf=Pn/120
+
+Balanced phasor sumV_R+V_Y+V_B=0
+
+Roots of unity1+a+a^2=0
+
+Line voltage difference\\underline V_{RY}=\\underline V_R-\\underline V_Y
+
+Star line voltageV_L=\\sqrt3V_{ph}
+
+Star line currentI_L=I_{ph}
+
+Delta line voltageV_L=V_{ph}
+
+Delta line currentI_L=\\sqrt3I_{ph}
+
+Delta current difference\\underline I_R=\\underline I_{RY}-\\underline I_{BR}
+
+Equivalent star delta impedanceZ_\\Delta=3Z_Y
+
+Identical impedance current ratioI_{L,\\Delta}=3I_{L,Y}
+
+Identical impedance power ratioP_\\Delta=3P_Y
+
+Phase active powerP_{ph}=V_{ph}I_{ph}\\cos\\phi
+
+Three phase active powerP=\\sqrt3V_LI_L\\cos\\phi
+
+Three phase reactive powerQ=\\sqrt3V_LI_L\\sin\\phi
+
+Three phase apparent powerS=\\sqrt3V_LI_L
+
+Complex power\\underline S=P+jQ
+
+Power factorPF=P/|S|
+
+Constant instantaneous powerp(t)=3V_{ph}I_{ph}\\cos\\phi
+
+Neutral current\\underline I_N=\\underline I_R+\\underline I_Y+\\underline I_B
+
+Neutral displacementV_n=\\frac{Y_RV_R+Y_YV_Y+Y_BV_B}{Y_R+Y_Y+Y_B}
+
+General unbalanced complex power\\underline S=\\sum_k\\underline V_k\\underline I_k^\*
+
+Wattmeter oneW_1=V_LI_L\\cos(30^\\circ-\\phi)
+
+Wattmeter twoW_2=V_LI_L\\cos(30^\\circ+\\phi)
+
+Two wattmeter active powerP=W_1+W_2
+
+Two wattmeter reactive powerQ=\\sqrt3(W_1-W_2)
+
+Two wattmeter power factor angle\\tan\\phi=\\sqrt3\\frac{W_1-W_2}{W_1+W_2}
+
+### Chapter 6 — Conceptual mastery test
+
+0 of 14 answers revealed
+
+Q1. Why are the phases separated by 120°?
+
+Reveal answer
+
+Q2. Why is the sum of balanced phase voltages zero?
+
+Reveal answer
+
+Q3. Does equal impedance magnitude guarantee a balanced load?
+
+Reveal answer
+
+Q4. Why is star line voltage √3 times phase voltage?
+
+Reveal answer
+
+Q5. Why is delta line current √3 times phase current?
+
+Reveal answer
+
+Q6. Why does a balanced star load have zero neutral current?
+
+Reveal answer
+
+Q7. Does an unbalanced delta load satisfy line current conservation?
+
+Reveal answer
+
+Q8. When does delta consume three times star power?
+
+Reveal answer
+
+Q9. Why is total instantaneous balanced three-phase power constant?
+
+Reveal answer
+
+Q10. What happens at a floating neutral in an unbalanced star load?
+
+Reveal answer
+
+Q11. When is one wattmeter reading negative?
+
+Reveal answer
+
+Q12. Does the two-wattmeter power sum require a balanced load?
+
+Reveal answer
+
+Q13. Can the balanced two-wattmeter power-factor formula be applied to arbitrary unbalanced loads?
+
+Reveal answer
+
+Q14. What is the physical significance of phase sequence?
+
+Reveal answer
+
+### Chapter 6 — IIT-level examination practice
+
+The following are original practice questions, not official IIT Delhi past-paper questions.
+
+12 problems
+
+73 marks
+
+Problem 1 · Foundational
+
+5 marks
+
+Prove using complex exponentials that the instantaneous sum of three balanced sinusoidal voltages is zero.
+
+HintSolution
+
+Problem 2 · Intermediate
+
+6 marks
+
+Derive both the magnitude and phase relationship between line and phase voltage in a positive-sequence balanced star system.
+
+HintSolution
+
+Problem 3 · Intermediate
+
+6 marks
+
+Using KCL, derive the line-current relationship for a balanced delta load.
+
+HintSolution
+
+Problem 4 · Intermediate
+
+6 marks
+
+A balanced star load has phase impedance 6+j8 Ω and line voltage 400 V. Calculate line current, active power and reactive power.
+
+HintSolution
+
+Problem 5 · Intermediate
+
+5 marks
+
+The load in the previous question is represented instead as a delta with the same individual impedances and line voltage. Determine its total power.
+
+HintSolution
+
+Problem 6 · Advanced
+
+6 marks
+
+Prove that balanced star and delta loads are terminally equivalent when ZΔ=3ZY.
+
+HintSolution
+
+Problem 7 · Advanced
+
+8 marks
+
+Prove that the total instantaneous power of a balanced three-phase sinusoidal load is independent of time.
+
+HintSolution
+
+Problem 8 · Intermediate
+
+4 marks
+
+Three line currents are 12∠0°, 8∠−120° and 8∠120° A. Calculate the neutral return current.
+
+HintSolution
+
+Problem 9 · Advanced
+
+8 marks
+
+Derive the floating-neutral voltage of an arbitrary unbalanced star load in terms of the source voltages and branch admittances.
+
+HintSolution
+
+Problem 10 · Advanced
+
+6 marks
+
+Two wattmeter readings for a balanced load are 8 kW and −2 kW. Determine active power, reactive power and power factor.
+
+HintSolution
+
+Problem 11 · Advanced
+
+8 marks
+
+Prove that the sum of two wattmeter readings gives total active power even for an unbalanced three-wire load.
+
+HintSolution
+
+Problem 12 · Conceptual
+
+5 marks
+
+A balanced purely inductive three-phase load absorbs zero total instantaneous power. Does this imply zero current? Explain.
+
+HintSolution
+
+### Cumulative revision — Chapters 4, 5 and 6
+
+We have now completed the second group of three chapters. These chapters form the theoretical foundation for electrical power engineering.
+
+### Chapter 4: AC circuits
+
+Z_R=R,\\qquad Z_L=j\\omega LZ_C=\\frac1{j\\omega C}\\underline I=\\frac{\\underline V}{Z}\\underline S=\\underline V\\underline I^\*\\omega_0=\\frac1{\\sqrt{LC}}
+
+### Chapter 5: Electromagnetism
+
+\\Phi=BA,\\qquad B=\\mu H\\mathcal R=\\frac l{\\mu A}\\Phi=\\frac{NI}{\\mathcal R}e=-N\\frac{d\\Phi}{dt}L=\\frac{N^2}{\\mathcal R}E_{\\rm rms}=4.44fN\\Phi_m
+
+### Chapter 6: Three-phase circuits
+
+V_{L,Y}=\\sqrt3V_{\\rm ph,Y}I_{L,\\Delta}=\\sqrt3I_{\\rm ph,\\Delta}P=\\sqrt3V_LI_L\\cos\\phiP=W_1+W_2
+
+### Cumulative mastery checklist
+
+Revision readiness
+
+0%
+
+Solve complex AC impedance networks
+
+Calculate active, reactive and apparent power
+
+Derive resonance conditions
+
+Analyse magnetic circuits with air gaps
+
+Explain hysteresis and eddy current losses
+
+Derive Faraday's sinusoidal EMF equation
+
+Derive inductance from magnetic reluctance
+
+Prove the balanced phasor sum identity
+
+Derive star line-voltage relationships
+
+Derive delta line-current relationships
+
+Solve balanced three-phase impedance problems
+
+Prove constant instantaneous three-phase power
+
+Calculate neutral current and displacement
+
+Derive the two-wattmeter power equations
+
+### Recommended textbook reading
+
+According to your uploaded ELL1000 Complete Course Plan, Chapter 33 of Hughes is the primary reference for this module.
+
+| Hughes section | Topic                              | Printed pages |
+| -------------- | ---------------------------------- | ------------- |
+| 33.1–33.2      | Three-phase systems and generation | 660           |
+| 33.3–33.4      | Star and delta connections         | 661–664       |
+| 33.5–33.6      | Line and phase relationships       | 665–668       |
+| 33.7           | Balanced three-phase power         | 669–670       |
+| 33.8–33.9      | Two-wattmeter method               | 670–674       |
+
+Neamen is not required for this chapter. Two-phase systems in Hughes §33.10 can be omitted unless specifically assigned.
+
+Floating-neutral analysis, symmetrical components and the more advanced mathematical proofs have been included as enrichment. Their exact examination relevance has not been confirmed by your instructor. All electrical examples and interactive models above are theoretical, not physical equipment operating instructions.
+
+### Overall ELL1000 progress
+
+Chapters delivered
+
+### 54.5%
+
+6 / 11 chapters
+
+1. Electrical quantities and circuit elements
+
+2. DC network analysis
+
+3. Capacitors, inductors and transients
+
+4. Sinusoidal AC circuits
+
+5. Electromagnetism and magnetic circuits
+
+6. Three-phase circuits
+
+7. Transformers
+
+8. Electrical machines and motors
+
+9. Operational amplifiers
+
+10. Comparators and signal interfacing
+
+11. Measurement and practical integration
+
+### 16
+
+Teaching sections
+
+### 28
+
+Searchable formulas
+
+### 14
+
+Conceptual questions
+
+### 12
+
+Examination problems
+
+Progress reflects content delivered in chat, not verified mastery or repository implementation. No GitHub changes were made in this turn.
+
+### Up next: Chapter 7 — Transformers
+
+\\frac{V_1}{V_2}=\\frac{N_1}{N_2}
+
+Chapter 7 will bring together AC circuits, magnetic circuits and electromagnetic induction. We will derive transformer equations from first principles, study equivalent circuits, phasor diagrams, impedance reflection, voltage regulation, efficiency and the mathematical theory of transformer tests.
+
+
+
+
+Worked for 19s
+
