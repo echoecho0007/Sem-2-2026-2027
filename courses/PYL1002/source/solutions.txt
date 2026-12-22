@@ -1,0 +1,197 @@
+# Original newly worked solutions, ordered by existing question IDs, not recovered original hidden text.
+CH1
+K=3U implies E=4U, hence x²=A²/4 and x=±A/2.
+ω=3. From initial data x=2 cos(3t)−2 sin(3t); A=2√2.
+Write x=A cos θ and v=−ωA sin θ. Then U=E cos²θ and K=E sin²θ, whose averages are both E/2.
+U′=2ax−2b/x³=0 gives x₀=(b/a)^(1/4). U″=2a+6b/x₀⁴=8a; ω=√(8a/m).
+I about the rim=½mR²+mR²=3mR²/2, centre distance R. T=2π√(3R/(2g)).
+E=aA⁴, so T=4√(m/(2a)) ∫₀ᴬ dx/√(A⁴−x⁴). Set x=Au: T=(4/A)√(m/(2a)) ∫₀¹du/√(1−u⁴), proving T∝1/A.
+Resultant squared=A²+4A²+4A²cos120°=3A², so amplitude √3 A.
+Q=Q₀ cos(ωt), ω=1/√(LC); Imax=Q₀/√(LC), first zero at π√(LC)/2.
+CH2
+β=2, ω₀=√13; ωd=√(13−4)=3 rad/s, underdamped. τA=1/β=0.5 s.
+Repeated root −3; x=(C+Dt)e^(−3t). C=2, D−3C=−1 ⇒ D=5.
+e^(−γ·10/2)=1/4, so γ=ln4/5≈0.2773 s⁻¹.
+Differentiate E=½mẋ²+½kx²: Ė=ẋ(mẍ+kx)=−bẋ²≤0.
+Underdamped requires ζ<1. Nonzero peak requires ωr²=ω₀²(1−2ζ²)>0, so 1/√2≤ζ<1 is the requested interval.
+At ω=ω₀=10, A=F₀/(bω)=0.25 m, phase lag π/2.
+At ωr²=ω₀²−γ²/2, denominator squared is (γ²/2)²+γ²(ω₀²−γ²/2)=γ²(ω₀²−γ²/4)=γ²ωd². Hence Amax=F₀/(bωd).
+Half-power means |ω₀²−ω²|=γω. Positive roots are ω±=(√(γ²+4ω₀²)±γ)/2; difference γ, product ω₀².
+Resonant particular solution is (F₀/(2mω₀))t sin(ω₀t). It already obeys zero initial displacement and velocity.
+Slow root r=−β+√(β²−ω₀²)≈−ω₀²/(2β)=−k/b, so τ≈b/k.
+Velocity amplitude squared is proportional to 1/[(ω₀²/ω−ω)²+γ²]; denominator is minimal at ω=ω₀.
+tan δ=γω/(ω₀²−ω²), with correct quadrant. For π/4 and 3π/4, |ω₀²−ω²|=γω: exactly the two half-power frequencies.
+CH3
+ω₁=√(32/2)=4 rad/s, ω₂=√((32+40)/2)=6 rad/s.
+Δω=2 rad/s; beat period 2π/Δω=π s, first envelope zero π/Δω=π/2 s.
+ωr=8 sin(rπ/8), r=1,2,3, giving about 3.061, 5.657, 7.391 rad/s.
+f₅=5c/(2L)=100 Hz; λ₅=2L/5=0.6 m.
+Add both equations: m(ẍ₁+ẍ₂)=−k(x₁+x₂); coupling forces cancel. Thus Xcm obeys Ẍcm+(k/m)Xcm=0.
+Mode vectors proportional to (1,√2,1), (1,0,−1), (1,−√2,1). Projection onto mode 2 vanishes; modes 1 and 3 excited, with opposite coefficients for the stated vectors.
+With qₛ=x₁+x₂ and qₐ=x₁−x₂, E=m(q̇ₛ²+q̇ₐ²)/4+kqₛ²/4+(k+2κ)qₐ²/4. Each term pair is a conserved oscillator energy.
+det(K−ω²M)= (2k−mω²)(2k−2mω²)−k²=0. Let z=mω²/k; 2z²−6z+3=0, so ω²=(k/m)(3±√3)/2.
+For Kaᵣ=ωᵣ²Maᵣ, symmetry of K gives aₛᵀKaᵣ=ωᵣ²aₛᵀMaᵣ=ωₛ²aₛᵀMaᵣ. Distinct eigenvalues imply inner product zero.
+Try Aₙ=sin(nθ). The difference equation gives ω²=(4k/m)sin²(θ/2); fixed endpoints imply θ=rπ/(N+1), r=1,…,N.
+For nonzero vector x, xᵀKx=Σkⱼ(xⱼ₊₁−xⱼ)²>0 because fixed endpoint values are zero and a nonzero vector cannot have every difference zero.
+xₙ₋₁−2xₙ+xₙ₊₁≈a²ψₓₓ; m=μa. Then ψₜₜ=(ka/μ)ψₓₓ. A finite nonzero continuum c requires ka fixed, i.e. k∝1/a.
+Let z=rπ/[2(N+1)]. Relative difference=1−sin z/z≈z²/6=r²π²/[24(N+1)²].
+ω=2√(k/m)sin(qa/2), 0≤qa≤π. vg=a√(k/m)cos(qa/2), zero at qa=π.
+Subtract XₛXᵣ″−XᵣXₛ″=(kₛ²−kᵣ²)XₛXᵣ and integrate; boundary Wronskian vanishes at fixed ends. Distinct modes have zero overlap.
+CH4
+Even function: a₀/2=π²/3; integration twice by parts gives aₙ=4(−1)ⁿ/n². Thus f=π²/3+Σ4(−1)ⁿ cos(nx)/n².
+a₀=1, aₙ=0, bₙ=[1−(−1)ⁿ]/(πn); f=½+Σ over odd n of 2sin(nx)/(πn).
+c₀=2, c±₂=3/2, c₃=2i, c₋₃=−2i; remaining coefficients zero.
+δ(2x−6)=δ(x−3)/2, integral=(27+6)/2=16.5.
+Morin convention C(k)=(1/2π)∫₋₃³2e^(−ikx)dx=2sin(3k)/(πk), with limit 6/π at zero.
+bₙ=(2/L)∫₀ᴸx(L−x)sin(nπx/L)dx=4L²[1−(−1)ⁿ]/(n³π³).
+Parseval gives π⁴/5=π⁴/9+8Σ1/n⁴, so Σ1/n⁴=π⁴/90.
+C(k)=e^(−3ik)·2/[π(4+k²)] under Morin convention.
+For Gaussian G(k)=e^(−k²/(4α))/(2√(πα)), C(k)=iG′(k)=−ikG(k)/(2α).
+δ(x²−9)=[δ(x−3)+δ(x+3)]/6, integral=20/6=10/3.
+Split integral for cₙ over two half periods. f(x+T/2)=−f(x) and exponential factor (−1)ⁿ yield factor 1−(−1)ⁿ, zero for even n.
+F(k)=∫e^(−αx²)e^(−ikx)dx. Differentiate, use x e^(−αx²)=−(e^(−αx²))′/(2α), integrate by parts: F′=−kF/(2α). With F(0)=√(π/α), divide by 2π for Morin convention.
+For triangular pluck, slopes h/a and −h/(L−a); integrate sine twice by parts, yielding bₙ=2hL² sin(nπa/L)/[n²π²a(L−a)].
+Orthogonal projection P minimizes norm: ||f−p||²=||f−P||²+||P−p||² for any polynomial p in the same span.
+Each partial sum is continuous. Uniform limit of continuous functions is continuous, whereas the square wave has a jump; contradiction.
+d’Alembert with zero initial velocity gives y=[e^(−α(x−ct)²)+e^(−α(x+ct)²)]/2.
+Center x and k distributions. Cauchy–Schwarz gives ||xf||·||f′||≥|Re∫xf*f′dx|=||f||²/2. Parseval yields ΔxΔk≥½. Equality when f′=−axf, a>0, hence Gaussian.
+CH5
+μ=0.08/4=0.02 kg/m, c=√(200/0.02)=100 m/s; Z=μc=2 kg/s.
+A=0.015 m, k=8, ω=40: λ=π/4 m, f=20/π Hz, c=5 m/s, vmax=0.6 m/s, amax=24 m/s².
+Z₂=3Z₁, so r=−1/2, τ=1/2, R=1/4 and T=3/4.
+fₙ=nc/(2L)=50n Hz: 50,100,150,200 Hz.
+Fixed-free frequencies=(2n−1)c/(4L): 25,75,125,175 Hz.
+P=½Zω²A²=½·2·(200π)²·(0.002)²≈1.58 W.
+y=A/2[e^(−β(x−ct)²)+e^(−β(x+ct)²)].
+y=(V/(2c))∫ from x−ct to x+ct of e^(−βs²) ds, or V√π/(4c√β) times the difference of erf(√β(x±ct)).
+Matching requires T₁μ₁=T₂μ₂ ⇒ μ₂/μ₁=1/4. c₂/c₁=4.
+r=(1−4)/(1+4)=−3/5, phase reversal π; T=16/25=64%.
+At maximum displacement, all energy is elastic; integrate ½T(Bk cos kx)² over L, obtaining E=¼MB²ω₃².
+Amplitude halves at ln2/0.04≈17.33 m, power halves at ln2/0.08≈8.66 m.
+Set ξ=x−ct, η=x+ct; wave operator gives yξη=0. Integrate twice: F(ξ)+G(η).
+Multiply μyₜₜ=Tyₓₓ by yₜ. Product rule gives ∂ₜ(½μyₜ²+½Tyₓ²)+∂ₓ(−Tyₓyₜ)=0.
+Subtract the two spatial eigen-equations and integrate. Wronskian vanishes at fixed endpoint (X=0) and free endpoint (X′=0), hence distinct modes are orthogonal.
+For opposite pulses F(x−ct)−F(x+ct) at t=0 the displacement and slope cancel, but yₜ=−2cF′(x); kinetic energy 2μc²∫(F′)²dx equals the two incident pulse energies.
+r=(Z−B)/(Z+B), absorbed fraction 1−r²=4ZB/(Z+B)², maximum 1 at B=Z.
+For e^(−iωt), load impedance ZL=−iωM; r=(Z−ZL)/(Z+ZL)=(Z+iωM)/(Z−iωM), unit magnitude.
+k²=(ω²+iγω)/c². With a=ω²/c², b=γω/c², kR=√[(√(a²+b²)+a)/2], α=√[(√(a²+b²)−a)/2]. For γ≪ω, α≈γ/(2c).
+CH6
+p′=−B strain=4.2 Pa; ρ′=−ρ₀ strain=3.6×10⁻⁵ kg/m³.
+c=√(2.2×10⁹/1000)≈1483 m/s.
+c≈331.3√(313.15/273.15)=354.7 m/s.
+uₘ=2π·500·2×10⁻⁶=0.006283 m/s; pₘ=ρ₀cuₘ≈2.59 Pa.
+I=pₘ²/(2Z)=0.16/800=2×10⁻⁴ W/m².
+fₙ=nc/(2L)=200n: 200,400,600 Hz.
+fₙ=(2n−1)c/(4L): 100,300,500 Hz.
+c=6800/20=340 m/s; λ=2π/20≈0.314 m; uₘ=0.0068 m/s; pₘ≈2.774 Pa.
+c=√(γRT/M); ratio √(600/300)=√2, independent of the stated pressure change.
+I=P/(4πr²)=0.01/(100π)=3.18×10⁻⁵ W/m².
+L=10log₁₀(10⁶+10⁷)≈70.414 dB.
+Leff=0.4+0.6×0.015=0.409 m. f₁=343/(4Leff)≈209.7 Hz.
+Adjacent odd harmonics differ by 2f₁=100 Hz; f₁=50 Hz and L=340/(4·50)=1.7 m.
+Mass conservation: (ρ₀+ρ′)(1+ξₓ)=ρ₀. Neglect product ρ′ξₓ (second order), giving ρ′=−ρ₀ξₓ.
+Net force=−S p′ₓ dx; mass=ρ₀Sdx. With p′=−Bξₓ, ρ₀ξₜₜ=Bξₓₓ ⇒ c²=B/ρ₀.
+Adiabatic pVᵞ constant gives dp/dV=−γp/V, hence B=γp and c=√(γp/ρ). Newton assumed isothermal B=p, underestimating c by √γ.
+Each is a constant multiple of a derivative of ξ: u=ξₜ, p′=−Bξₓ, ρ′=−ρ₀ξₓ. Derivatives commute with the constant-coefficient wave operator.
+For ξ=F(x−ct), u=−cF′, p′=−BF′=ρ₀cu. Thus p′²/(2B)=ρ₀u²/2.
+Multiply ρ₀uₜ=−p′ₓ by u and p′ₜ=−Buₓ by p′/B. Add: ∂ₜ(ρ₀u²/2+p′²/(2B))+∂ₓ(p′u)=0.
+ξ=A cos(kx)cos(ωt), p′=BAk sin(kx)cos(ωt), u=−Aωcos(kx)sin(ωt). Pressure spatial zeros are displacement antinodes; average product p′u=0.
+At rigid x=0, u=0 ⇒ P′(0)=0. At open x=L, P(L)=0. Solve P″+k²P=0: P=C cos(kx), k=(2n−1)π/(2L), f=(2n−1)c/(4L).
+Neck mass m=ρ₀SL_eff; cavity spring k=B S²/V. f=(c/(2π))√(S/(VL_eff)). Quadrupling V halves f.
+CH7
+r=(4−12)/(4+12)=−0.5, τ=2·4/16=0.5.
+R=r²=0.25; T=(12/4)τ²=0.75.
+Z₂/Z₁=√9=3, r=−1/2, τ=1/2.
+λ₁=c₁/f=0.4 m; λ₂=0.6 m.
+rp=(4−1)/(4+1)=0.6, ru=−0.6, T=1−0.36=0.64.
+fo=500(340+34)/340=550 Hz.
+fo=500·340/(340−34)=555.56 Hz.
+d=cΔt/2=1500·1.2/2=900 m.
+Z=T/c=μc; equal Z implies T₂/T₁=c₂/c₁=3 and μ₂/μ₁=1/3.
+τ=2/(1+q)=1.5 ⇒ q=1/3. r=τ−1=0.5; R=.25, T=.75.
+|(1−q)/(1+q)|=1/2 ⇒ q=1/3 or 3.
+r=(10−30)/(10+30)=−0.5; absorbed=1−r²=.75.
+fo=800(340−10)/(340−20)=825 Hz.
+fo/fs=(340−40)/(340−40)=1; no shift.
+fo/fs=340/(340−40cos60°)=340/320=1.0625.
+Displacement continuity 1+r=τ; force continuity T₁k₁(1−r)=T₂k₂τ. Since Tk=ωZ, solve r=(Z₁−Z₂)/(Z₁+Z₂), τ=2Z₁/(Z₁+Z₂); R=r², T=(Z₂/Z₁)τ².
+T=4Z₁Z₂/(Z₁+Z₂)² is symmetric; r is antisymmetric.
+With load impedance iX, r=(Z−iX)/(Z+iX); numerator and denominator have equal magnitudes, so R=1.
+Pressure: 1+rp=tp; velocity: (1−rp)/z₁=tp/z₂. Solve rp=(z₂−z₁)/(z₁+z₂), while ru=−rp.
+Fourier components all have the same real τ because impedances are frequency-independent. At boundary, transmitted signal is τ times incident signal at every time; propagation delay preserves temporal profile.
+At quarter-wave thickness input impedance Zin=Zm²/Z₂, obtained by pressure/velocity transfer with cos(kd)=0 and sin(kd)=1. Matching Zin=Z₁ ⇒ Zm=√(Z₁Z₂).
+For u=v/c, source ratio 1/(1−u)=1+u+u²+…, observer ratio 1+u; first-order same, second-order different.
+Travel equation |ro(to)−rs(ts)|=c(to−ts). Differentiation gives n·(vo−vs dts/dto)=c(1−dts/dto), hence fo/fs=dts/dto=(c−n·vo)/(c−n·vs).
+In the air frame both fixed ground objects have identical velocity −w, so factors cancel in vector formula. Ground-relative wave speed and wavelength change, frequency does not.
+CH8
+B₀=E₀/c=2.0×10⁻⁶ T.
+B=(n×E)/c: +y×+z=+x.
+λ=c/f=5×10⁻⁷ m=500 nm.
+I=½ε₀cE₀²≈53.1 W/m².
+Linear polarization, direction arctan(4/3)≈53.13°.
+Equal amplitudes and quadrature phase ⇒ circular.
+Unequal amplitudes in quadrature ⇒ ellipse with axes 3 and 5.
+Malus law I=120cos²60°=30 W/m².
+I=I₀/2=100 W/m².
+r=(1−2)/(1+2)=−1/3, R=1/9≈11.1%.
+θB=arctan√3=60°.
+θc=arcsin(1/2)=30°.
+F=2IA/c=2·900·2/(3×10⁸)=1.2×10⁻⁵ N.
+I=½ε₀c(A²+B²)≈331.8 W/m²; orthogonal components have no dot-product cross term.
+I/I₀=(1/2)cos²30°cos²60°=3/32.
+d=λ₀/(4|Δn|)=600 nm/0.04=15 μm.
+θout=2·20°−50°=−10° modulo 180°.
+Snell law sinθt=sin30°/1.5=1/3 ⇒ θt≈19.47°.
+Approaching ratio √((1+.6)/(1−.6))=2.
+Receding ratio √((1−.6)/(1+.6))=1/2.
+Transverse direction in observer frame: f/f₀=1/γ=√(1−.8²)=0.6.
+Distributed line equations Vₓ=−L′Iₜ, Iₓ=−C′Vₜ. Differentiate and substitute to get Vₓₓ=L′C′Vₜₜ.
+Take curl of Faraday and use ∇×(∇×E)=∇(∇·E)−∇²E with ∇·E=0; use Ampère-Maxwell to get ∇²E=μ₀ε₀Eₜₜ, similarly B.
+E=E₀ cos(kz−ωt) ẑ with ω=ck, B=0 obeys separate wave equations but violates ∇·E=0 and Ampère-Maxwell.
+In Fourier form, k·E=k·B=0 and k×E=ωB, proving all three directions perpendicular.
+Dot Ampère-Maxwell with E/μ₀ and Faraday with B/μ₀; use ∇·(E×B)=B·∇×E−E·∇×B. Obtain ∂ₜu+∇·S=−J·E.
+Add oppositely travelling equal waves: E=2E₀cos(kz)cos(ωt) x̂, B=2E₀sin(kz)sin(ωt) ŷ/c (sign depends on phase convention). Average cosωt sinωt=0 ⇒ average S=0.
+Let x=Eₓ/A=cosφ and y=Eᵧ/B=cos(φ+δ). Then y−x cosδ=−sinφ sinδ. Square and substitute to get x²+y²−2xycosδ=sin²δ.
+Any complex transverse vector has two components in an orthonormal real basis. Each component separately gives linear harmonic oscillation, with relative phase.
+P=uuᵀ for real unit transmission vector u. P²=u(uᵀu)uᵀ=P; eigenvalues 1 along u, 0 perpendicular.
+E continuity 1+r=t; H continuity (1−r)/η₁=t/η₂. Solve r=(η₂−η₁)/(η₁+η₂), t=2η₂/(η₁+η₂).
+R=r²; T=(η₁/η₂)t². Sum numerator (η₂−η₁)²+4η₁η₂=(η₁+η₂)² ⇒ R+T=1.
+Set rp=0 ⇒ n₂cosθi=n₁cosθt, combine with n₁sinθi=n₂sinθt. For unequal indices θi+θt=90° and tanθB=n₂/n₁.
+Tangential k conserved: kx=n₁k₀ sinθi. When kx>n₂k₀, kz=i√(kx²−n₂²k₀²), field decays e^(−κz).
+Observer-frame emission interval γT₀. Source approaches a distance vγT₀ between emissions, arrival interval γT₀(1−β). Thus f/f₀=1/[γ(1−β)]=√((1+β)/(1−β)).
+Invariant phase gives ω′=γ(ω−vkx). Source frame ω′=ω₀; kx=(ω/c)cosθ in observer frame. Therefore ω/ω₀=1/[γ(1−βcosθ)].
+CH9
+Imax=(√4+√9)²=25; Imin=(2−3)²=1.
+I=2I₀(1+cos120°)=I₀.
+Δφ=2πΔr/λ=3π/2.
+V=2√(1·4)/(1+4)=4/5.
+β=λD/d=500×10⁻⁹·2/(0.5×10⁻³)=2 mm.
+Third bright order m=3 gives 6 mm from centre; first dark at β/2=1 mm.
+Central width=2λD/a=12 mm.
+d=1/(500 mm⁻¹)=0.002 mm=2 μm.
+sinθ=λ/d=0.25 ⇒ θ≈14.48°.
+N−1=6 minima and N−2=5 secondary maxima.
+Shift=(n−1)t/λ=(0.5·12 μm)/(0.6 μm)=10 fringe spacings.
+One reflection phase inversion; smallest bright condition 2nt=λ/2 ⇒ t=532/(4·1.33)=100 nm.
+d/a=6; missing nonzero orders m=±6,±12,… .
+Inside central lobe |m|<6: m=−5,…,5, eleven nominal maxima.
+Δλ=λ/(mN)=600/(3·6000) nm≈0.0333 nm.
+θ=1.22λ/D=3.355×10⁻⁶ rad.
+Lc≈λ²/Δλ=(600 nm)²/(0.1 nm)=3.6 mm.
+NF=(a/2)²/(λD)=(0.5×10⁻³)²/(500×10⁻⁹·0.1)=5.
+Square E₁+E₂, average over a period: cross term 2⟨E₁E₂⟩=E₀₁E₀₂cosδ. Hence I=I₁+I₂+2√(I₁I₂)cosδ.
+V=2√(I₁I₂)/(I₁+I₂)≤1 by AM–GM; equality for equal nonzero intensities.
+For slits y=±d/2 and screen point Y, Δr=√(D²+(Y+d/2)²)−√(D²+(Y−d/2)²). Rationalize: numerator 2Yd over sum of distances. Far field gives d sinθ; small angle dY/D.
+Field ∝∫₋ₐ/₂ᵃ/₂e^(iky sinθ)dy=a sinβ/β, β=πa sinθ/λ. Square gives I/I₀=sinc²β.
+Derivative of sinc²β vanishes away from zeros when βcosβ−sinβ=0 ⇒ tanβ=β. Then sin²β/β²=cos²β=1/(1+β²).
+Sum S=Σⱼ₌₀ᴺ⁻¹ e^(2ijα)=e^(i(N−1)α)sin(Nα)/sinα. Intensity normalized to peak is [sin(Nα)/(N sinα)]².
+Between α=mπ and (m+1)π, numerator vanishes at α=mπ+jπ/N, j=1,…,N−1; denominator is nonzero at each.
+Each slit contributes a sinc factor with β=πa sinθ/λ, centres produce geometric factor α=πd sinθ/λ. I/Imax=sinc²β[sin(Nα)/(Nsinα)]².
+a=d ⇒ α=β. Cancel sin²β to get [sin(Nβ)/(Nβ)]², exactly single slit width Na.
+Principal maxima d sinθ=mλ. Separation for Δλ: Δθ=|m|Δλ/(dcosθ); first zero offset λ/(Ndcosθ). Equate for Rayleigh ⇒ λ/Δλ=|m|N.
+Missing when mλ/d=p′λ/a ⇒ m=(d/a)p′=(p/q)p′, with p′ nonzero integer. Therefore m nonzero multiples of p.
+A(y−y₀) transforms to e^(−iqy₀)F(q), whose magnitude square is unchanged.
+A(2y) transforms to F(q/2)/2; normalized intensity is I_norm(q/2), so diffraction pattern doubles its width in transverse wave number.
+r≈D+(Y−y)²/(2D); factor e^(ikD) and e^(ikY²/(2D)) from integral, leaving ∫A(y)e^(iky²/(2D))e^(−ikYy/D)dy. Fraunhofer if aperture half-width b obeys kb²/(2D)≪1.
+Cross term ∝Re(E₁·E₂*); orthogonality makes dot product zero even at fixed relative phase.
+First minima at α=mπ±π/N; angular width≈2λ/(Ndcosθ). Coherent peaks narrow as they grow; integrated intensity over directions is governed by total incident aperture power, not peak height alone.

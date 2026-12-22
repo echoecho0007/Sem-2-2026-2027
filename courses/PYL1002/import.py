@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic, loss-aware projection of the user-supplied conversation copy."""
 import hashlib, json, re
+from reconstruct import apply
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 SOURCE=ROOT/'source/chapters.txt'
@@ -133,8 +134,9 @@ def main():
     for i in range(10):
         a,b=starts[i:i+2];line=raw[:a].count('\n')+1
         c,sections,practice,checks,images,heads,gaps=parse(raw[a:b],line,i+1)
+        repairs=apply(c,sections,practice,checks,heads,gaps,i+1,raw[:b].count('\n')+1)
         dump(ROOT/f'content/ch{i+1:02d}.mjs',dict(chapter=c,sections=sections,practice=practice,checklist=checks,images=images,headings=heads,gaps=gaps),'export default ')
-        manifest.append(dict(chapter=i+1,title=c['title'],sourceStart=line,sourceEnd=raw[:b].count('\n'),sourceSha256=hashlib.sha256(raw[a:b].encode()).hexdigest(),blocks=len(c['blocks']),equations=sum(x['kind']=='math' for x in c['blocks']),sections=len(sections),formulas=len(c['formulas']),practice=len(practice),checklist=len(checks),images=len(images),gaps=len(gaps)))
-    dump(ROOT/'source/manifest.json',dict(source=SOURCE.name,sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),parserVersion=1,chapters=manifest))
+        manifest.append(dict(chapter=i+1,title=c['title'],sourceStart=line,sourceEnd=raw[:b].count('\n'),sourceSha256=hashlib.sha256(raw[a:b].encode()).hexdigest(),blocks=len(c['blocks']),equations=sum(x['kind']=='math' for x in c['blocks']),sections=len(sections),formulas=len(c['formulas']),practice=len(practice),checklist=len(checks),images=len(images),gaps=len(gaps),repairs=repairs,unresolved=sum(g.get('status')=='review-needed' for g in gaps)))
+    dump(ROOT/'source/manifest.json',dict(source=SOURCE.name,sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),parserVersion=2,chapters=manifest))
     print(json.dumps(manifest,indent=2))
 if __name__=='__main__':main()

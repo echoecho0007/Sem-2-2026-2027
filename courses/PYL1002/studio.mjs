@@ -79,19 +79,21 @@ function reconstructImage(old,info,chapter){
  else {for(let j=0;j<4;j++)wave(15,345,35+j*33,12,.05+j*.025,0,palette[j]);label(180,16,'Waves of different wavelengths')}
  el('small','Reconstructed schematic — original image pixels were not present in the supplied transcript.',f).className='pyl-note';
 }
-function table(old,b){const wrap=replace(old,'div','pyl-table'),t=el('table',null,wrap);const lines=b.value.split('\n').filter(x=>!/^\s*\|[\s|:-]+\|\s*$/.test(x));for(const [i,line] of lines.entries()){const row=el('tr',null,t);for(const c of line.trim().replace(/^\||\|$/g,'').split('|')){let cell=el(i?'td':'th',c.trim()||'—',row);if(!c.trim()){cell.title='Not present in the copied transcript';cell.setAttribute('aria-label','Missing in copied transcript')}}}}
+// Render explicit inline math only, with the same KaTeX settings as the host renderer.
+function inlineContent(parent,value){for(const p of value.split(/(\\\([\s\S]*?\\\))/g)){if(p.startsWith('\\(')&&p.endsWith('\\)')){const span=el('span',null,parent);span.className='inline-equation';try{globalThis.katex.render(p.slice(2,-2),span,{displayMode:false,throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'})}catch(e){span.classList.add('math-error');span.textContent='Equation unavailable — rendering error';console.error(e)}}else parent.append(document.createTextNode(p))}}
+function table(old,b){const wrap=replace(old,'div','pyl-table'),t=el('table',null,wrap);const rows=b.cells??b.value.split('\n').filter(x=>!/^\s*\|[\s|:-]+\|\s*$/.test(x)).map(x=>x.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));for(const [i,cells] of rows.entries()){const row=el('tr',null,t);for(const c of cells){let cell=el(i?'td':'th',null,row);inlineContent(cell,c||'—');if(!c){cell.title='Not present in copied transcript';cell.setAttribute('aria-label','Missing in copied transcript')}}}}
 function enhanceReader(stream,d){const c=d.chapter;let progress=null;const key='pyl1002:mastery:'+c.id;let checked;try{checked=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{checked=new Set()}
  const update=()=>{if(progress)progress.textContent=checked.size+'/'+d.checklist.length;try{localStorage.setItem(key,JSON.stringify([...checked]))}catch{}};
- const info=el('details',null);info.className='pyl-audit';el('summary','Transcript preservation and reconstructed artifacts',info);el('p','The original copied lesson is preserved. Some inline equations and table cells, collapsed solutions, and original image pixels did not survive the copy. Offline simulations and schematics are newly implemented; the source text is not rewritten.'+(c.id.endsWith('10')?' The supplied text ends at section 10.64; subsequent content is not available.':''),info);stream.querySelector('.studio-heading')?.append(info);
+ const info=el('details',null);info.className='pyl-audit';el('summary','Transcript preservation and reconstructed artifacts',info);el('p','The original transcript remains preserved. Missing table equations and flagged inline expressions have been reconstructed; practice solutions are newly worked. Offline simulations and schematics are newly implemented, not exact original visual assets.'+(c.id.endsWith('10')?' The copied text ends at 10.64; the continuation, revision and practice are newly authored supplements.':''),info);stream.querySelector('.studio-heading')?.append(info);
  const byImage=new Map(d.images.map(x=>[x.block,x]));const byLab=new Map(labs.filter(x=>x.chapter===Number(c.id.slice(-2))).map(x=>[x.title,x]));let checkIndex=0;
  for(const [i,b] of c.blocks.entries()){let node=document.getElementById(c.id+'-b'+i);if(!node)continue;
  if(b.role==='section-heading'){if(node.parentElement.querySelector('h2')?.textContent===b.value)node.hidden=true}
- else if(b.role==='heading'){node=replace(node,'h3');node.textContent=b.value}
+ else if(b.role==='heading'){node=replace(node,'h3');inlineContent(node,b.value)}
  else if(b.role==='table'){table(node,b)}
  else if(b.role==='image'){reconstructImage(node,byImage.get(i),Number(c.id.slice(-2)))}
  else if(b.role==='check-progress'){node=replace(node,'output');node.setAttribute('aria-label','Mastery checklist progress');progress=node;update()}
  else if(b.role==='check'){const n=checkIndex++;let lab=replace(node,'label','pyl-check'),input=el('input',null,lab);input.type='checkbox';input.checked=checked.has(n);el('span',b.value,lab);input.onchange=()=>{if(input.checked)checked.add(n);else checked.delete(n);update()}}
- else if(b.role==='reveal'){const details=replace(node,'details','pyl-reveal');el('summary',b.value,details);el('p','The original hidden solution was not included in the supplied transcript.',details)}
+ else if(b.role==='reveal'){const details=replace(node,'details','pyl-reveal');el('summary',b.value,details);const q=d.practice.find(q=>q.id===b.questionId);const p=el('p',null,details);inlineContent(p,q?.answer??'The original hidden solution was not included in the supplied transcript.');el('small','Reconstructed worked answer',details)}
  if(byLab.has(b.value)){let mount=el('div',null);node.after(mount);renderLab(byLab.get(b.value),mount)}
  }
 }

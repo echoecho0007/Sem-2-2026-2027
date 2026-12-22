@@ -13,7 +13,7 @@ import {installStudio} from './studio.mjs';
 export const lessons=[ch01,ch02,ch03,ch04,ch05,ch06,ch07,ch08,ch09,ch10];
 const course={
  code:'PYL1002',title:'Waves',theme:{accent:'#c45f9d'},
- contentStatus:'Original transcript import; source gaps remain (see course README)',
+ contentStatus:'Corrected transcript and reconstructed supplementary material; see course README',
  chapters:lessons.map(d=>d.chapter),sections:lessons.map(d=>d.sections),
  exercises:lessons.map(d=>d.practice),shortNotes:lessons.map(d=>d.chapter.shortNotes),
  modules:[{title:'Oscillations and coupled systems',start:0,end:3},{title:'Fourier analysis and mechanical waves',start:3,end:7},{title:'Electromagnetic, optical and dispersive waves',start:7,end:10}],

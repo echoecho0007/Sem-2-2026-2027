@@ -1,7 +1,7 @@
 {
   "source": "chapters.txt",
   "sha256": "03b50c28cab386a4d0ad6308876888c5c1dc6f2620b2a4d42ac17f5b70c95e48",
-  "parserVersion": 1,
+  "parserVersion": 2,
   "chapters": [
     {
       "chapter": 1,
@@ -16,7 +16,14 @@
       "practice": 8,
       "checklist": 12,
       "images": 0,
-      "gaps": 16
+      "gaps": 16,
+      "repairs": {
+        "inline": 13,
+        "cells": 24,
+        "solutions": 8,
+        "supplement": 0
+      },
+      "unresolved": 0
     },
     {
       "chapter": 2,
@@ -31,7 +38,14 @@
       "practice": 12,
       "checklist": 18,
       "images": 3,
-      "gaps": 27
+      "gaps": 27,
+      "repairs": {
+        "inline": 24,
+        "cells": 40,
+        "solutions": 12,
+        "supplement": 0
+      },
+      "unresolved": 0
     },
     {
       "chapter": 3,
@@ -46,7 +60,14 @@
       "practice": 15,
       "checklist": 23,
       "images": 0,
-      "gaps": 30
+      "gaps": 30,
+      "repairs": {
+        "inline": 30,
+        "cells": 40,
+        "solutions": 15,
+        "supplement": 0
+      },
+      "unresolved": 0
     },
     {
       "chapter": 4,
@@ -61,7 +82,14 @@
       "practice": 17,
       "checklist": 25,
       "images": 0,
-      "gaps": 43
+      "gaps": 43,
+      "repairs": {
+        "inline": 36,
+        "cells": 24,
+        "solutions": 17,
+        "supplement": 0
+      },
+      "unresolved": 0
     },
     {
       "chapter": 5,
@@ -76,7 +104,14 @@
       "practice": 19,
       "checklist": 25,
       "images": 0,
-      "gaps": 32
+      "gaps": 32,
+      "repairs": {
+        "inline": 28,
+        "cells": 41,
+        "solutions": 19,
+        "supplement": 0
+      },
+      "unresolved": 0
     },
     {
       "chapter": 6,
@@ -91,7 +126,14 @@
       "practice": 22,
       "checklist": 27,
       "images": 3,
-      "gaps": 29
+      "gaps": 29,
+      "repairs": {
+        "inline": 24,
+        "cells": 37,
+        "solutions": 22,
+        "supplement": 0
+      },
+      "unresolved": 0
     },
     {
       "chapter": 7,
@@ -106,7 +148,14 @@
       "practice": 24,
       "checklist": 30,
       "images": 0,
-      "gaps": 28
+      "gaps": 28,
+      "repairs": {
+        "inline": 24,
+        "cells": 33,
+        "solutions": 24,
+        "supplement": 0
+      },
+      "unresolved": 0
     },
     {
       "chapter": 8,
@@ -121,7 +170,14 @@
       "practice": 36,
       "checklist": 36,
       "images": 0,
-      "gaps": 24
+      "gaps": 24,
+      "repairs": {
+        "inline": 24,
+        "cells": 23,
+        "solutions": 36,
+        "supplement": 0
+      },
+      "unresolved": 0
     },
     {
       "chapter": 9,
@@ -136,7 +192,14 @@
       "practice": 34,
       "checklist": 34,
       "images": 20,
-      "gaps": 29
+      "gaps": 29,
+      "repairs": {
+        "inline": 29,
+        "cells": 15,
+        "solutions": 34,
+        "supplement": 0
+      },
+      "unresolved": 0
     },
     {
       "chapter": 10,
@@ -144,14 +207,21 @@
       "sourceStart": 22902,
       "sourceEnd": 25460,
       "sourceSha256": "acc11576783a8564f0476c7a7293ea628d913e292b04856ff810fe79970bca95",
-      "blocks": 1138,
-      "equations": 353,
-      "sections": 76,
-      "formulas": 47,
-      "practice": 0,
-      "checklist": 0,
+      "blocks": 1205,
+      "equations": 367,
+      "sections": 82,
+      "formulas": 61,
+      "practice": 15,
+      "checklist": 10,
       "images": 15,
-      "gaps": 33
+      "gaps": 33,
+      "repairs": {
+        "inline": 33,
+        "cells": 33,
+        "solutions": 15,
+        "supplement": 52
+      },
+      "unresolved": 0
     }
   ]
 }
