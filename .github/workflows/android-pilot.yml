@@ -46,7 +46,15 @@ jobs:
               node courses/PYL1002/validate-math.cjs
             fi
           fi
-      - run: npx playwright install --with-deps chromium
+      - name: Install Chromium and browser dependencies (retry transient network errors)
+        timeout-minutes: 5
+        run: |
+          for attempt in 1 2; do
+            if timeout 125s npx playwright install --with-deps chromium; then exit 0; fi
+            echo "Chromium setup failed or timed out (attempt $attempt); retrying."
+            sleep 5
+          done
+          exit 1
       - run: |
           mkdir -p browser-stage/courses
           cp -r android-pilot/app/src/main/assets/. browser-stage/
