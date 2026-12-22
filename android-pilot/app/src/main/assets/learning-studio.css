@@ -84,3 +84,9 @@
    its container. Topic content remains reachable; the sticky jump menu does not move horizontally. */
 .studio-stream .studio-topic{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
 .studio-stream .studio-heading,.studio-right,.studio-left{overflow-x:auto;max-width:100%}
+
+/* KaTeX keeps semantic MathML visually hidden but screen-reader accessible.
+   Establish a local containing block and isolate its layout so a long
+   invisible MathML expression cannot enlarge the Android WebView canvas. */
+.katex{position:relative}
+.katex .katex-mathml{top:0;left:0;clip-path:inset(50%);contain:layout paint}
