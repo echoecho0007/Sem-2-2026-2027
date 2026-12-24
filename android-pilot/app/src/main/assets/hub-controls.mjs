@@ -39,9 +39,23 @@ function dateSheet(n,trigger,title){const s=sheet(title,'CALENDAR / SELECT DATE'
  function draw(){grid.replaceChildren();const y=month.getUTCFullYear(),m=month.getUTCMonth();caption.textContent=month.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});for(const day of ['M','T','W','T','F','S','S'])el('span','hub-weekday',grid,day);let offset=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;for(let i=0;i<offset;i++)el('span','',grid);let last=new Date(Date.UTC(y,m+1,0)).getUTCDate();for(let day=1;day<=last;day++){let date=y+'-'+pad(m+1)+'-'+pad(day),b=btn(grid,String(day),'hub-date-cell',()=>{selected=date;draw()});b.setAttribute('aria-label',date);b.setAttribute('aria-pressed',String(date===selected));b.disabled=Boolean(n.min&&date<n.min||n.max&&date>n.max)}}
  const footer=el('div','hub-sheet-actions',s.content);btn(footer,'Cancel','hub-secondary',()=>s.finish(null));btn(footer,'Apply date','hub-primary',()=>{if(n.min&&selected<n.min||n.max&&selected>n.max)return;s.finish(selected);commit(n,selected)});draw();
 }
-function timeSheet(n,trigger,title){const s=sheet(title,'TIMETABLE / 24-HOUR CLOCK',trigger);let [h,m]=(n.value||'09:00').split(':').map(Number);const clocks=el('div','hub-clock-grid',s.content);
- function wheel(label,value,max){let box=el('div','hub-clock-wheel',clocks);el('small','',box,label);let out=el('input','hub-clock-value',box);out.type='number';out.min=0;out.max=max;out.value=pad(value);out.setAttribute('aria-label',label);let controls=el('div','hub-clock-steps',box);btn(controls,'−','',()=>out.value=pad((Number(out.value)+max)%(max+1)));btn(controls,'+','',()=>out.value=pad((Number(out.value)+1)%(max+1)));return out}
- const hours=wheel('Hour',h,23),mins=wheel('Minute',m,59);const f=el('div','hub-sheet-actions',s.content);btn(f,'Cancel','hub-secondary',()=>s.finish(null));btn(f,'Apply time','hub-primary',()=>{if(hours.value===''||mins.value===''||!hours.checkValidity()||!mins.checkValidity())return;let v=pad(Number(hours.value))+':'+pad(Number(mins.value));s.finish(v);commit(n,v)});
+// Scrollable, snapping wheel time picker (24-hour, as used by the timetable data model).
+export function wheelColumn(parent,label,count,selected,format=pad){
+ const ITEM=44;const box=el('div','hub-wheel',parent);el('small','hub-wheel-label',box,label);
+ const view=el('div','hub-wheel-view',box);view.tabIndex=0;view.setAttribute('role','listbox');view.setAttribute('aria-label',label);
+ const items=[];for(let i=0;i<count;i++){const it=el('div','hub-wheel-item',view,format(i));it.setAttribute('role','option');it.dataset.value=String(i);it.onclick=()=>set(i,true);items.push(it)}
+ let value=selected,raf=0,settle=0;
+ function mark(){for(const [i,it] of items.entries()){it.classList.toggle('is-selected',i===value);it.setAttribute('aria-selected',String(i===value));const d=Math.abs(i-value);it.style.opacity=String(d===0?1:d===1?0.55:d===2?0.28:0.14)}}
+ function set(i,smooth){value=Math.max(0,Math.min(count-1,i));view.scrollTo({top:value*ITEM,behavior:smooth?'smooth':'auto'});mark()}
+ view.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.round(view.scrollTop/ITEM);if(i!==value){value=Math.max(0,Math.min(count-1,i));mark()}});clearTimeout(settle);settle=setTimeout(()=>{if(Math.abs(view.scrollTop-value*ITEM)>1)view.scrollTo({top:value*ITEM,behavior:'smooth'})},140)},{passive:true});
+ view.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'){set(value+1,true);ev.preventDefault()}if(ev.key==='ArrowUp'){set(value-1,true);ev.preventDefault()}});
+ requestAnimationFrame(()=>set(value,false));mark();
+ return {get value(){return value},set};
+}
+function timeSheet(n,trigger,title){const s=sheet(title,'TIMETABLE · 24-HOUR CLOCK',trigger);let [h,m]=(n.value||'09:00').split(':').map(Number);if(!Number.isFinite(h))h=9;if(!Number.isFinite(m))m=0;
+ const clocks=el('div','hub-wheel-grid',s.content);const hours=wheelColumn(clocks,'Hour',24,h);el('span','hub-wheel-colon',clocks,':');const mins=wheelColumn(clocks,'Minute',60,m);
+ el('div','hub-wheel-band',clocks).setAttribute('aria-hidden','true');
+ const f=el('div','hub-sheet-actions',s.content);btn(f,'Cancel','hub-secondary',()=>s.finish(null));btn(f,'Apply time','hub-primary',()=>{const v=pad(hours.value)+':'+pad(mins.value);s.finish(v);commit(n,v)});
 }
 function enhance(n){if(n.dataset.hubControl||n.multiple||n.closest('.hub-sheet'))return;const title=titleFor(n);if(!n.hasAttribute('aria-label'))n.setAttribute('aria-label',title);n.dataset.hubControl='true';const wrap=el('span','hub-control',null);wrap.dataset.kind=n.tagName==='SELECT'?'select':n.type;n.before(wrap);wrap.append(n);n.tabIndex=-1;n.setAttribute('aria-hidden','true');
  const trigger=btn(wrap,'','hub-control-trigger',()=>{if(n.disabled)return;if(n.type==='file'){n.click();return}if(n.tagName==='SELECT')selectSheet(n,trigger,title);else if(n.type==='date')dateSheet(n,trigger,title);else timeSheet(n,trigger,title)});trigger.setAttribute('aria-label','Choose '+title);if(n.type!=='file'){trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false')}

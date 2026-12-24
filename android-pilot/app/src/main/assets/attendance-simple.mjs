@@ -1,4 +1,4 @@
-import {hubConfirm as confirm} from './hub-controls.mjs';
+import {hubConfirm as confirm,hubAlert as alert} from './hub-controls.mjs';
 import {schedule,statistics,localDate,dayNames} from './attendance-core.mjs';
 // Minimal attendance: the user picks the weekdays a course meets, then marks each
 // class P (present), A (absent) or E (excused: not held / not taken / not counted).
@@ -30,6 +30,14 @@ export function simpleAttendance(root,{e,button,render,courseCode,courseCodes,ca
    if(on){if(!await confirm('Stop scheduling '+code+' on '+dayNames[d]+'s? Classes you have already marked are kept.'))return;write('slots',slots.filter(s=>s.day!==d))}
    else write('slots',[...slots,{id:'day-'+d+'-'+crypto.randomUUID(),day:d,time:'',end:'',component:'Class',location:''}]);
    render()},pills);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',dayNames[d])}
+ // Class times for each scheduled weekday: edited with the shared scrollable wheel time picker.
+ const timed=[...slots].sort((a,b)=>order.indexOf(a.day)-order.indexOf(b.day)||(a.time||'').localeCompare(b.time||''));
+ if(timed.length){const tt=e('div',undefined,days);tt.className='as-times';
+  for(const sl of timed){const row=e('div',undefined,tt);row.className='as-time-row';e('strong',short[sl.day]+(sl.component&&sl.component!=='Class'?' · '+sl.component:''),row);
+   const mk=(label,key)=>{const l=e('label',undefined,row);e('span',label,l);const inp=e('input',undefined,l);inp.type='time';inp.value=sl[key]||'';inp.setAttribute('aria-label',label+' time, '+dayNames[sl.day]);
+    inp.onchange=()=>{const next={...sl,[key]:inp.value};if(next.time&&next.end&&next.end<=next.time){alert('The end time must be later than the start time.');inp.value=sl[key]||'';return}
+     const cur=read('slots',[]);write('slots',cur.map(x=>x.id===sl.id?{...x,[key]:inp.value}:x));sl[key]=inp.value};return inp};
+   mk('Start','time');mk('End','end')}}
  const past=rows.filter(r=>r.date<=today).reverse(),upcoming=rows.filter(r=>r.date>today);
  if(view===null)view=past.length?'past':'upcoming';
  const list=e('section',undefined,root);list.className='as-classes';
