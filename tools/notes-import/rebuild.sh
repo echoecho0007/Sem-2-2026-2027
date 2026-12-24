@@ -5,5 +5,7 @@ cd "$(dirname "$0")"
 python3 import_notes.py "$@"
 node restore/AML2080-ch04.mjs
 node restore/AML2080-ch14.mjs
+node restore/apply.mjs
+node restore/format.mjs
 (cd ../.. && node tools/notes-import/verify_notes.mjs --strict >/dev/null)
 echo "rebuild complete"

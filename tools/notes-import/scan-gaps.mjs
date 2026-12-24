@@ -3,10 +3,11 @@
 import {readdirSync,writeFileSync,existsSync} from 'node:fs';
 const root=new URL('../../courses/',import.meta.url);
 export const PATTERNS=[
- [/(^|[^\\\w)\]])\s[,.;:](?=\s|$)/,'space-before-punctuation'],
+ [/[\w')\]]\s+[,.;:](?=\s|$)/,'space-before-punctuation'],
  [/\b(the|a|an|of|at|for|to|by|with|from|than|in|on|and|equals|where|is|are|between|into|over|per|denoted|called)\s*[.;)]\s*$/i,'ends-with-dangling-word'],
  [/\b(the|a|an|of|at|point|function|equation|is|are|where|and|with|by|for|to|from|than|equals|gives|becomes|let|if|parameter|coefficient|term|in|on)\s+[,.;:]/i,'word-then-punctuation'],
  [/\(\s*\)|\[\s*\]/,'empty-brackets'],
+ [/([,;:]\s*|\b(Here|where|Thus|so|then|Since|If|and|whether|that)\s+)(is|are)\s/,'missing-subject'],
  [/\s{2,}\S/,'double-space'],
  [/(^|\s)(an?|the)\s+-th\b/i,'missing-index'],
  [/\b(between|from)\s+and\b/i,'missing-range'],
@@ -20,7 +21,7 @@ function walk(v,path,out){if(typeof v==='string'){const f=scanText(v);if(f.lengt
  if(Array.isArray(v))v.forEach((x,i)=>walk(x,path+'['+i+']',out));else if(v&&typeof v==='object')for(const[k,x]of Object.entries(v)){if(['id','kind','sourceLine','sourceLines','format','start','originalValue','src','href','controls'].includes(k))continue;walk(x,path+'.'+k,out)}}
 export async function scanCourse(code){const dir=new URL(code+'/notes/',root);if(!existsSync(dir))return null;const res=[];
  for(const f of readdirSync(dir).filter(f=>/^ch\d+\.mjs$/.test(f)).sort()){const m=(await import(new URL(f,dir))).default;const out=[];
-  (m.blocks||[]).forEach((b,i)=>{if(b.kind==='math')return;const before=out.length;walk(b,'blocks['+i+']',out);
+  (m.blocks||[]).forEach((b,i)=>{if(b.kind==='math'||b.artifact)return;const before=out.length;walk(b,'blocks['+i+']',out);
    // a trailing ':' / ',' that introduces a following display equation is legitimate
    const nx=m.blocks[i+1];for(const x of out.slice(before))x.next=nx?.kind==='math'?'math':nx?.kind;
    if(b.kind==='table'&&b.rows)b.rows.forEach((r,ri)=>r.forEach((c,ci)=>{if(!String(c.value??'').trim())out.push({path:'blocks['+i+'].rows['+ri+']['+ci+']',text:'',flags:['empty-cell']})}));

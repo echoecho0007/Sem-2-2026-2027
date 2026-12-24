@@ -1,0 +1,111 @@
+{
+ "text": {
+  "On an interval where , divide by :": "On an interval where \\(a_2(x)\\neq0\\), divide by \\(a_2(x)\\):",
+  "Interactive tool description: A Cartesian graph displays the cubic solution of as a cyan curve. An orange marker indicates its initial position at , and a dashed green line represents the tangent at that point. Two independent sliders control the initial slope and initial position. Changing either slider produces a different solution of the same differential equation.": "Interactive tool description: A Cartesian graph displays the cubic solution of \\(y''=6x\\) as a cyan curve. An orange marker indicates its initial position at \\(x=0\\), and a dashed green line represents the tangent at that point. Two independent sliders control the initial slope and initial position. Changing either slider produces a different solution of the same differential equation.",
+  "where are real constants and .": "where \\(a,b,c\\) are real constants and \\(a\\neq0\\).",
+  "At ,": "At \\(x=0\\), using \\(y'(0)=0\\),",
+  "Thus , giving": "Thus \\(C_2=2\\), giving",
+  "If and , then": "If \\(y(0)=2\\) and \\(y'(0)=0\\), then",
+  "The first condition gives . But then": "The first condition gives \\(C_1=0\\). But then",
+  "Visual description: A fixed wall and a rectangular mass are connected by two parallel mechanical elements. The upper cyan zigzag represents a spring of stiffness . The lower orange piston-and-cylinder symbol represents a viscous damper of coefficient . Both elements experience the same relative displacement, while their forces depend on displacement and velocity respectively.": "Visual description: A fixed wall and a rectangular mass \\(m\\) are connected by two parallel mechanical elements. The upper cyan zigzag represents a spring of stiffness \\(k\\). The lower orange piston-and-cylinder symbol represents a viscous damper of coefficient \\(c\\). Both elements experience the same relative displacement, while their forces depend on displacement and velocity respectively.",
+  "Divide by :": null,
+  "Substituting for ,": "Substituting \\(T_d=2\\pi/\\omega_d\\) with \\(\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}\\),",
+  "Thus, belongs to the homogeneous solution space.": "Thus, \\(y-y_p\\) belongs to the homogeneous solution space.",
+  "It cannot produce the required forcing .": "It cannot produce the required forcing \\(e^x\\).",
+  "We must multiply the trial by :": "We must multiply the trial by \\(x\\):",
+  "If the exponential or complex frequency associated with the forcing is a characteristic root of multiplicity , multiply the usual trial function by .": "If the exponential or complex frequency associated with the forcing is a characteristic root of multiplicity \\(s\\), multiply the usual trial function by \\(x^s\\).",
+  "Instead of treating as constants, allow them to vary with .": "Instead of treating \\(C_1,C_2\\) as constants, allow them to vary with \\(x\\).",
+  "The integration constants can be omitted because they merely reproduce terms already contained in .": "The integration constants can be omitted because they merely reproduce terms already contained in \\(y_h\\).",
+  "This particular solution satisfies zero initial displacement and derivative at .": "This particular solution satisfies zero initial displacement and derivative at \\(x=x_0\\).",
+  "For ,": "For \\(x>0\\),",
+  "Dividing the source-free equation by ,": "Dividing the source-free equation by \\(L\\),",
+  "For any differentiable functions and constants ,": "For any twice-differentiable functions \\(u,v\\) and constants \\(a,b\\),",
+  "is also a solution for arbitrary constants .": "is also a solution for arbitrary constants \\(C_1,C_2\\).",
+  "Interactive tool description: The graph displays three sinusoidal curves over . Green represents the cosine component, orange represents the sine component, and cyan represents their pointwise sum. Two sliders independently control their coefficients. The resultant amplitude is calculated as . Every resulting cyan curve satisfies .": "Interactive tool description: The graph displays three sinusoidal curves over \\(0\\le x\\le2\\pi\\). Green represents the cosine component \\(C_1\\cos x\\), orange represents the sine component \\(C_2\\sin x\\), and cyan represents their pointwise sum. Two sliders independently control their coefficients. The resultant amplitude is calculated as \\(\\sqrt{C_1^2+C_2^2}\\). Every resulting cyan curve satisfies \\(y''+y=0\\).",
+  "Two functions are linearly dependent on an interval if constants , not both zero, exist such that": "Two functions are linearly dependent on an interval if constants \\(a,b\\), not both zero, exist such that",
+  "Since ,": null,
+  "the characteristic equation has two distinct real roots .": "the characteristic equation has two distinct real roots \\(r_1\\neq r_2\\).",
+  "Since , the Wronskian is nonzero.": "Since \\(r_1\\neq r_2\\), the Wronskian is nonzero.",
+  "Visual description: Three decreasing exponential curves represent the two fundamental components and their sum. The component associated with root −3 decays faster than the component associated with root −2. The total solution begins at 3 and approaches zero. At sufficiently large , the slower-decaying exponential dominates.": "Visual description: Three decreasing exponential curves represent the two fundamental components \\(2e^{-2x}\\) and \\(e^{-3x}\\) and their sum. The component associated with root −3 decays faster than the component associated with root −2. The total solution begins at 3 and approaches zero. At sufficiently large \\(x\\), the slower-decaying exponential dominates.",
+  "Existence and uniqueness theorem: If are continuous on an open interval containing , the IVP has exactly one solution throughout .": "Existence and uniqueness theorem: If \\(P,Q,R\\) are continuous on an open interval \\(I\\) containing \\(x_0\\), the IVP has exactly one solution throughout \\(I\\).",
+  "We first consider .": "We first consider \\(x>0\\).",
+  "This is a constant-coefficient differential equation in the transformed variable .": "This is a constant-coefficient differential equation in the transformed variable \\(t=\\ln x\\).",
+  "Interactive tool description: Two vertically stacked graphs display the same Euler–Cauchy solution in different coordinate systems. The upper cyan graph plots against the original positive coordinate . Oscillations become compressed near zero and more widely spaced as increases. The lower green graph plots against , producing uniformly spaced oscillations. A frequency slider updates both graphs simultaneously.": "Interactive tool description: Two vertically stacked graphs display the same Euler–Cauchy solution in different coordinate systems. The upper cyan graph plots \\(y\\) against the original positive coordinate \\(x\\). Oscillations become compressed near zero and more widely spaced as \\(x\\) increases. The lower green graph plots \\(y\\) against \\(t=\\ln x\\), producing uniformly spaced oscillations. A frequency slider updates both graphs simultaneously.",
+  "The point is a singular point of the Euler–Cauchy equation. Solutions must be considered on appropriate intervals that avoid it.": "The point \\(x=0\\) is a singular point of the Euler–Cauchy equation. Solutions must be considered on appropriate intervals that avoid it.",
+  "Using definite integrals with lower limit ,": "Using definite integrals with lower limit \\(x_0\\),",
+  "Visual description: A pendulum bob is suspended from a fixed pivot by a string of length . A dashed vertical line marks the equilibrium position. The string makes an angle with the vertical. A red downward arrow represents gravity, while a green arrow directed towards the pivot represents string tension. The gravitational tangential component acts to restore the pendulum towards equilibrium.": "Visual description: A pendulum bob of mass \\(m\\) is suspended from a fixed pivot by a string of length \\(\\ell\\). A dashed vertical line marks the equilibrium position. The string makes an angle \\(\\theta\\) with the vertical. A red downward arrow represents gravity \\(mg\\), while a green arrow directed towards the pivot represents string tension. The gravitational tangential component \\(mg\\sin\\theta\\) acts to restore the pendulum towards equilibrium.",
+  "Interactive tool description: A graph compares the exact sine function, shown in cyan, with the linear approximation , shown as an orange dashed line. A slider varies the angle from zero to 90 degrees. Two markers indicate the corresponding exact and approximate values, and a red segment represents their difference. The numerical outputs show both values and the percentage error relative to the exact sine function.": "Interactive tool description: A graph compares the exact sine function, shown in cyan, with the linear approximation \\(\\sin\\theta\\approx\\theta\\), shown as an orange dashed line. A slider varies the angle from zero to 90 degrees. Two markers indicate the corresponding exact and approximate values, and a red segment represents their difference. The numerical outputs show both values and the percentage error relative to the exact sine function.",
+  "where is the spring stiffness and is displacement from equilibrium.": "where \\(k\\) is the spring stiffness and \\(x\\) is displacement from equilibrium.",
+  "Theorem: If and are solutions of the homogeneous linear differential equation": "Theorem: If \\(y_1\\) and \\(y_2\\) are solutions of the homogeneous linear differential equation",
+  "If are continuous on an interval and are two linearly independent solutions of": "If \\(P,Q\\) are continuous on an interval \\(I\\) and \\(y_1,y_2\\) are two linearly independent solutions of",
+  "Problem 5. Determine whether and are linearly independent by calculating their Wronskian.": "Problem 5. Determine whether \\(y_1=e^{2x}\\) and \\(y_2=xe^{2x}\\) are linearly independent by calculating their Wronskian."
+ },
+ "at": {
+  "151": "Since \\(e^{rx}\\neq0\\),",
+  "414": "Divide by \\(m\\):",
+  "465": "Since \\(c\\ge0\\),",
+  "748": "Divide by \\(x^2\\):"
+ },
+ "cells": {
+  "31": {
+   "sig": "Equation|Classification",
+   "set": {
+    "1,0": "y''+4y=0",
+    "2,0": "y''+3y'+2y=e^{x}",
+    "3,0": "x^2y''+xy'-y=0",
+    "4,0": "y''+y^2=0",
+    "5,0": "y''+\\sin y=0"
+   }
+  },
+  "503": {
+   "sig": "Characteristic roots|General solution",
+   "set": {
+    "1,0": {
+     "text": "Distinct real \\(r_1\\neq r_2\\)"
+    },
+    "1,1": "y=C_1e^{r_1x}+C_2e^{r_2x}",
+    "2,0": {
+     "text": "Repeated real \\(r_1=r_2=r\\)"
+    },
+    "2,1": "y=(C_1+C_2x)e^{rx}",
+    "3,0": {
+     "text": "Complex \\(r=\\alpha\\pm i\\beta\\)"
+    },
+    "3,1": "y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)"
+   }
+  },
+  "577": {
+   "sig": "Forcing function|Initial trial for",
+   "set": {
+    "0,1": {
+     "text": "Initial trial for \\(y_p\\)"
+    },
+    "1,1": "A",
+    "2,0": {
+     "text": "\\(\\cos\\omega x\\) or \\(\\sin\\omega x\\)"
+    },
+    "2,1": "A\\cos\\omega x+B\\sin\\omega x"
+   },
+   "append": [
+    [
+     {
+      "text": "Polynomial \\(P_n(x)\\) of degree \\(n\\)"
+     },
+     "A_nx^n+\\cdots+A_1x+A_0"
+    ],
+    [
+     {
+      "text": "\\(e^{ax}\\)"
+     },
+     "Ae^{ax}"
+    ],
+    [
+     {
+      "text": "\\(e^{ax}\\cos\\omega x\\) or \\(e^{ax}\\sin\\omega x\\)"
+     },
+     "e^{ax}(A\\cos\\omega x+B\\sin\\omega x)"
+    ]
+   ]
+  }
+ }
+}

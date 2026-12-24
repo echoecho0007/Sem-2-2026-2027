@@ -3,14 +3,47 @@
   "course": "AML2050",
   "chapters": 14,
   "lines": 16876,
-  "covered": 16713,
+  "covered": 16705,
   "removed": 163,
-  "missing": [],
-  "math": 3397,
+  "missing": [
+   {
+    "line": 324,
+    "text": "Interactive tool description: The graph displays a family of grey parabolas satisfying . A highlighted cyan parabola rep"
+   },
+   {
+    "line": 402,
+    "text": "Interactive tool description: A Cartesian coordinate plane contains a rectangular grid of short grey line segments. Each"
+   },
+   {
+    "line": 774,
+    "text": "Interactive tool description: A two-dimensional Cartesian plane displays concentric grey circles corresponding to differ"
+   },
+   {
+    "line": 1220,
+    "text": "Interactive tool description: A time-dependent graph displays the nonlinear logistic solution as a cyan curve. A green d"
+   },
+   {
+    "line": 1995,
+    "text": "Interactive tool description: A Cartesian graph displays the cubic solution of as a cyan curve. An orange marker indicat"
+   },
+   {
+    "line": 2080,
+    "text": "Interactive tool description: The graph displays three sinusoidal curves over . Green represents the cosine component, o"
+   },
+   {
+    "line": 3163,
+    "text": "Interactive tool description: Two vertically stacked graphs display the same Euler–Cauchy solution in different coordina"
+   },
+   {
+    "line": 3819,
+    "text": "Interactive tool description: A graph compares the exact sine function, shown in cyan, with the linear approximation , s"
+   }
+  ],
+  "math": 3434,
   "mathErrors": [],
   "tools": 132,
   "visuals": 169,
-  "coverage": 100
+  "coverage": 99.95
  },
  {
   "course": "AML2060",

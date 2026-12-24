@@ -1,0 +1,140 @@
+{
+ "text": {
+  "The general form of an -th order ODE is": "The general form of an \\(n\\)-th order ODE is",
+  "The highest-order derivative is .": "The highest-order derivative is \\(y''\\).",
+  "An -th order linear ODE has the form": "An \\(n\\)-th order linear ODE has the form",
+  "An equation can contain nonlinear functions of and still be linear in .": "An equation can contain nonlinear functions of \\(x\\) and still be linear in \\(y\\).",
+  "For an -th order ODE, one typically requires independent initial conditions to determine a unique solution, provided the appropriate existence and uniqueness conditions hold.": "For an \\(n\\)-th order ODE, one typically requires \\(n\\) independent initial conditions to determine a unique solution, provided the appropriate existence and uniqueness conditions hold.",
+  "At any point , the function specifies the slope that a solution curve must have at that point.": "At any point \\((x,y)\\), the function \\(f(x,y)\\) specifies the slope that a solution curve must have at that point.",
+  "In decay mode, every solution approaches zero as increases. In growth mode, nonzero solutions move away from zero. In parabolic mode, the slopes depend only on , so all segments in the same vertical column have identical slopes.": "In decay mode, every solution approaches zero as \\(x\\) increases. In growth mode, nonzero solutions move away from zero. In parabolic mode, the slopes depend only on \\(x\\), so all segments in the same vertical column have identical slopes.",
+  "The right-hand side must be expressible as a product of a function of and a function of .": "The right-hand side must be expressible as a product of a function of \\(x\\) and a function of \\(y\\).",
+  "If , then": "If \\(y(0)=2\\), then",
+  "This solution becomes unbounded as .": "This solution becomes unbounded as \\(x\\to1^-\\).",
+  "Even though the function is smooth everywhere, the solution cannot be extended through as a finite differentiable function.": "Even though the function \\(f(y)=y^2\\) is smooth everywhere, the solution cannot be extended through \\(x=1\\) as a finite differentiable function.",
+  "Visual description: A cyan curve representing passes through the orange point . The curve rises increasingly steeply as it approaches the vertical dashed red asymptote at . The diagram illustrates that a solution can become unbounded at a finite value of the independent variable.": "Visual description: A cyan curve representing \\(y=1/(1-x)\\) passes through the orange point \\((0,1)\\). The curve rises increasingly steeply as it approaches the vertical dashed red asymptote at \\(x=1\\). The diagram illustrates that a solution can become unbounded at a finite value of the independent variable.",
+  "For a continuously differentiable function , consider a small perturbation around an equilibrium :": "For a continuously differentiable function \\(f(y)\\), consider a small perturbation \\(\\eta\\) around an equilibrium \\(y_e\\):",
+  "Differentiating the first with respect to ,": "Differentiating the first with respect to \\(y\\),",
+  "Differentiating the second with respect to ,": "Differentiating the second with respect to \\(x\\),",
+  "Conversely, if have continuous first partial derivatives on an open simply connected region and , the equation is exact on that region.": "Conversely, if \\(M\\) and \\(N\\) have continuous first partial derivatives on an open simply connected region and \\(M_y=N_x\\), the equation is exact on that region.",
+  "Notice that the integration constant is a function of , not an ordinary constant.": "Notice that the integration constant is a function of \\(y\\), not an ordinary constant.",
+  "Compare with :": "Compare with \\(N=x^2+4y\\):",
+  "Interactive tool description: A two-dimensional Cartesian plane displays concentric grey circles corresponding to different constant values of the potential function. A highlighted cyan circle represents the selected value of . An orange marker moves around the circle using an angular-position slider. At the marker, a red radial arrow represents the gradient direction, while a green tangential arrow represents the direction of the solution curve. The two arrows remain perpendicular at every position. A second slider changes the potential value and hence the radius of the circle. Numerical coordinates update in real time.": "Interactive tool description: A two-dimensional Cartesian plane displays concentric grey circles corresponding to different constant values of the potential function \\(\\Phi=x^2+y^2\\). A highlighted cyan circle represents the selected value of \\(C\\). An orange marker moves around the circle using an angular-position slider. At the marker, a red radial arrow represents the gradient direction, while a green tangential arrow represents the direction of the solution curve. The two arrows remain perpendicular at every position. A second slider changes the potential value and hence the radius of the circle. Numerical coordinates update in real time.",
+  "If the right-hand side depends only on , then": "If the right-hand side depends only on \\(x\\), then",
+  "If the right-hand side depends only on ,": "If the right-hand side depends only on \\(y\\),",
+  "This depends only on .": "This depends only on \\(x\\).",
+  "Multiplying the original equation by ,": "Multiplying the original equation by \\(\\mu=x\\),",
+  "If , the equation is homogeneous.": "If \\(Q(x)\\equiv0\\), the equation is homogeneous.",
+  "Multiply by an unknown function :": "Multiply by an unknown function \\(\\mu(x)\\):",
+  "Dividing by ,": "Dividing by \\(e^{2x}\\),",
+  "For or , the equation is already linear.": "For \\(n=0\\) or \\(n=1\\), the equation is already linear.",
+  "For other values of , it is generally nonlinear, but it can be transformed into a linear equation.": "For other values of \\(n\\), it is generally nonlinear, but it can be transformed into a linear equation.",
+  "Divide by , on a suitable interval where the operation is valid:": "Divide by \\(y^n\\), on a suitable interval where the operation is valid:",
+  "Multiplying by ,": "Multiplying by \\(1-n\\),",
+  "This is a first-order linear equation in .": "This is a first-order linear equation in \\(z\\).",
+  "Returning to ,": "Returning to \\(y=1/z\\),",
+  "This is a Bernoulli equation with .": "This is a Bernoulli equation with \\(n=2\\).",
+  "If is continuous in a neighbourhood of , then at least one local solution exists.": "If \\(f(x,y)\\) is continuous in a neighbourhood of \\((x_0,y_0)\\), then at least one local solution exists.",
+  "are continuous in a neighbourhood of .": "are continuous in a neighbourhood of \\((x_0,y_0)\\).",
+  "More generally, the uniqueness theorem requires to be continuous and locally Lipschitz with respect to .": "More generally, the uniqueness theorem requires \\(f\\) to be continuous and locally Lipschitz with respect to \\(y\\).",
+  "is undefined at .": "is undefined at \\(y=0\\).",
+  "Interactive tool description: The graph displays several solution curves that share the same initial point . Each curve remains at zero for a different waiting time before increasing cubically. Grey curves represent alternative solutions, and the cyan curve represents the selected solution. A slider controls the waiting time , and an orange marker indicates the point where the solution leaves the horizontal axis. The piecewise mathematical expression updates dynamically.": "Interactive tool description: The graph displays several solution curves that share the same initial point \\((0,0)\\). Each curve remains at zero for a different waiting time before increasing cubically. Grey curves represent alternative solutions, and the cyan curve represents the selected solution. A slider controls the waiting time \\(a\\), and an orange marker indicates the point \\((a,0)\\) where the solution leaves the horizontal axis. The piecewise mathematical expression updates dynamically.",
+  "For every ,": "For every \\(a\\ge0\\),",
+  "satisfies the same IVP on .": "satisfies the same IVP on \\([0,\\infty)\\).",
+  "Consider a body with uniform temperature placed in surroundings at constant temperature .": "Consider a body with uniform temperature \\(T(t)\\) placed in surroundings at constant temperature \\(T_a\\).",
+  "A body initially at is placed in a room at . After 10 minutes, its temperature is .": "A body initially at \\(100^\\circ\\mathrm{C}\\) is placed in a room at \\(20^\\circ\\mathrm{C}\\). After 10 minutes, its temperature is \\(60^\\circ\\mathrm{C}\\).",
+  "Using the measurement at ,": "Using the measurement at \\(t=10\\) min,",
+  "At ,": "At \\(t=20\\) min,",
+  "Problem 6. Find an integrating factor and solve, for ,": "Problem 6. Find an integrating factor and solve, for \\(x>0,\\ y>0\\),",
+  "Problem 9. A body initially at is placed in an environment at . After five minutes its temperature is . Determine its temperature after 15 minutes.": "Problem 9. A body initially at \\(90^\\circ\\mathrm{C}\\) is placed in an environment at \\(30^\\circ\\mathrm{C}\\). After five minutes its temperature is \\(60^\\circ\\mathrm{C}\\). Determine its temperature after 15 minutes. (Reconstructed data.)",
+  "Problem 10. A mass of 4 kg experiences a constant applied force of 20 N and a resistive force . Starting from rest, determine its velocity as a function of time, terminal velocity and time constant.": "Problem 10. A mass of 4 kg experiences a constant applied force of 20 N and a resistive force \\(2v\\) N (with \\(v\\) in m/s). Starting from rest, determine its velocity as a function of time, terminal velocity and time constant.",
+  "on , and explain why the usual sufficient uniqueness condition fails.": "on \\([0,\\infty)\\), and explain why the usual sufficient uniqueness condition fails.",
+  "Interactive tool description: A Cartesian coordinate plane contains a rectangular grid of short grey line segments. Each segment represents the local slope calculated from the selected differential equation. A cyan analytical solution curve passes through an orange initial-condition marker at . Three selectable modes represent exponential decay, exponential growth and parabolic solutions. Two sliders control the initial value and rate coefficient. Changing the coefficient recalculates the entire direction field, while changing the initial value selects a different solution curve.": "Interactive tool description: A Cartesian coordinate plane contains a rectangular grid of short grey line segments. Each segment represents the local slope calculated from the selected differential equation. A cyan analytical solution curve passes through an orange initial-condition marker at \\((0,y_0)\\). Three selectable modes represent exponential decay, exponential growth and parabolic solutions. Two sliders control the initial value and rate coefficient. Changing the coefficient recalculates the entire direction field, while changing the initial value selects a different solution curve.",
+  "and we want to determine the unknown position .": "and we want to determine the unknown position \\(x(t)\\).",
+  "Consider an object moving through a fluid under an applied constant force .": "Consider an object moving through a fluid under an applied constant force \\(F_0\\).",
+  "Here, is a positive resistance coefficient.": "Here, \\(b\\) is a positive resistance coefficient.",
+  "Visual description: A rectangular object of mass is surrounded by fluid, represented by pale blue streamlines. A green arrow points right and represents the applied force . A red arrow points left and represents the resistive force of magnitude , assuming positive velocity. A cyan arrow above the object indicates its direction of motion.": "Visual description: A rectangular object of mass \\(m\\) is surrounded by fluid, represented by pale blue streamlines. A green arrow points right and represents the applied force \\(F_0\\). A red arrow points left and represents the resistive force of magnitude \\(bv\\), assuming positive velocity. A cyan arrow above the object indicates its direction of motion.",
+  "Interactive tool description: The graph displays a family of grey parabolas satisfying . A highlighted cyan parabola represents the currently selected solution. A slider varies the integration constant between −3 and 3. Moving the slider shifts the highlighted curve vertically without changing its shape or slope at a given . A marker on the vertical axis shows the initial value . The equation and initial value update dynamically.": "Interactive tool description: The graph displays a family of grey parabolas satisfying \\(y=x^2+C\\). A highlighted cyan parabola represents the currently selected solution. A slider varies the integration constant \\(C\\) between −3 and 3. Moving the slider shifts the highlighted curve vertically without changing its shape or slope at a given \\(x\\). A marker on the vertical axis shows the initial value \\(y(0)=C\\). The equation and initial value update dynamically.",
+  "We must separately examine the values satisfying , because dividing by may remove valid constant solutions.": "We must separately examine the values satisfying \\(h(y)=0\\), because dividing by \\(h(y)\\) may remove valid constant solutions.",
+  "The solution , which was excluded during division, is recovered by allowing .": "The solution \\(y=0\\), which was excluded during division, is recovered by allowing \\(A=0\\).",
+  "then , giving": "then \\(A=3\\), giving",
+  "Since ,": "Since \\(f(y_e)=0\\),",
+  "Similarly, assuming ,": "Similarly, assuming \\(\\mu=\\mu(y)\\),",
+  "Applying ,": null,
+  "so .": "so \\(C=-2\\).",
+  "Interactive tool description: The graph plots the analytical response of a first-order linear system against time. A cyan curve represents the total response, a green dashed horizontal line represents the steady-state value , and an orange marker represents the initial value. An orange dashed vertical line marks one time constant . Three sliders independently control , and the initial value. The graph, steady-state value, time constant and solution formula update immediately.": "Interactive tool description: The graph plots the analytical response of a first-order linear system \\(y'+Py=Q\\) against time. A cyan curve represents the total response, a green dashed horizontal line represents the steady-state value \\(Q/P\\), and an orange marker represents the initial value. An orange dashed vertical line marks one time constant \\(\\tau=1/P\\). Three sliders independently control \\(P\\), \\(Q\\) and the initial value. The graph, steady-state value, time constant and solution formula update immediately.",
+  "Interactive tool description: A time-dependent graph displays the nonlinear logistic solution as a cyan curve. A green dashed line indicates the carrying capacity , and a grey dashed line marks half the carrying capacity. An orange marker indicates the initial population. Sliders adjust the carrying capacity, growth coefficient and initial population. The curve is recalculated using the exact analytical solution. Numerical outputs show the maximum possible growth rate and population at time 10.": "Interactive tool description: A time-dependent graph displays the nonlinear logistic solution as a cyan curve. A green dashed line indicates the carrying capacity \\(K\\), and a grey dashed line marks half the carrying capacity. An orange marker indicates the initial population. Sliders adjust the carrying capacity, growth coefficient and initial population. The curve is recalculated using the exact analytical solution. Numerical outputs show the maximum possible growth rate \\(rK/4\\) and population at time 10.",
+  "Initially, when ,": "Initially, when \\(N\\ll K\\),",
+  "As ,": "As \\(t\\to\\infty\\),",
+  "suppose is one particular solution and is any homogeneous solution.": "suppose \\(y_p\\) is one particular solution and \\(y_h\\) is any homogeneous solution.",
+  "Additionally, is a valid solution of the original equation and must be included separately.": "Additionally, \\(y=0\\) is a valid solution of the original equation and must be included separately.",
+  "Here, is a growth coefficient and is the carrying capacity.": "Here, \\(r\\) is a growth coefficient and \\(K\\) is the carrying capacity."
+ },
+ "at": {
+  "158": "For \\(h(y)\\neq0\\),",
+  "415": "Applying \\(y(0)=1\\),",
+  "510": "Since \\(N=1/z\\) and \\(N(0)=N_0\\) gives \\(C=1/N_0-1/K\\),",
+  "595": "Applying \\(T(0)=T_0\\),"
+ },
+ "cells": {
+  "53": {
+   "sig": "Equation|Order",
+   "set": {
+    "1,0": "y'=x^2+y",
+    "2,0": "y''+3y'+2y=0",
+    "3,0": "y'''-y=\\sin x",
+    "4,0": "x^2y''+xy'+y=0"
+   }
+  },
+  "71": {
+   "sig": "Equation|Classification",
+   "set": {
+    "1,0": "y''+xy'+y=\\cos x",
+    "2,0": "x^2y''+y=e^x",
+    "3,0": "yy'=1",
+    "4,0": "y''+\\sin y=0",
+    "5,0": "(y')^2+y=x",
+    "6,0": "y'=y^2"
+   }
+  },
+  "145": {
+   "sig": "Value of|Slope|Behaviour",
+   "set": {
+    "0,0": {
+     "text": "Value of \\(y\\)"
+    }
+   }
+  },
+  "236": {
+   "sig": "Region|Sign of|Motion",
+   "set": {
+    "0,1": {
+     "text": "Sign of \\(y'\\)"
+    },
+    "1,0": "y<0",
+    "2,0": "0<y<1",
+    "3,0": "y>1"
+   }
+  },
+  "586": {
+   "sig": "Symbol|Physical meaning",
+   "set": {
+    "1,0": "m",
+    "2,0": "c_p",
+    "3,0": "h",
+    "4,0": "A",
+    "5,0": "T_a"
+   }
+  },
+  "681": {
+   "sig": "System|Governing equation|Time constant",
+   "set": {
+    "1,1": "mc_p\\dfrac{dT}{dt}=-hA(T-T_a)",
+    "1,2": "\\tau=\\dfrac{mc_p}{hA}",
+    "2,1": "m\\dfrac{dv}{dt}=F-bv",
+    "2,2": "\\tau=\\dfrac mb",
+    "3,1": "RC\\dfrac{dV_C}{dt}+V_C=V_s",
+    "3,2": "\\tau=RC"
+   }
+  }
+ }
+}

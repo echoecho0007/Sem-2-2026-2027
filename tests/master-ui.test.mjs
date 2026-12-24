@@ -10,7 +10,7 @@ const stage=resolve(process.argv[2]||'browser-stage'),out=resolve('qa-screenshot
 const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.json':'application/json'};
 const server=createServer(async(q,r)=>{try{let p=decodeURIComponent(new URL(q.url,'http://x').pathname);if(p==='/')p='/index.html';const f=resolve(stage+p);if(!f.startsWith(stage+sep))throw 0;r.writeHead(200,{'content-type':types[extname(f)]||'application/octet-stream'});r.end(await readFile(f))}catch{r.writeHead(404);r.end()}}).listen(0);
 const url='http://127.0.0.1:'+server.address().port+'/';
-const browser=await chromium.launch();const ctx=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+const browser=await chromium.launch();const ctx=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true,colorScheme:"dark"});
 const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&!/favicon/.test(m.text()))errors.push(m.text())});
 const shot=async n=>page.screenshot({path:out+'/'+n+'.png'});
 const back=()=>page.evaluate(()=>window.academicBack());
