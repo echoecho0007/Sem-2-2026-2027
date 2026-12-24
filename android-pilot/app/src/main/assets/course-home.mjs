@@ -26,7 +26,7 @@ export function attendanceSummary(code,readCourse,calendarDefaults){
 export function courseHome(root,ctx){
  const {course,title,e,button,navigate,readCourse,calendarDefaults,continueReading}=ctx;
  root.classList.add('course-home');
- const head=e('header',undefined,root);head.className='ch-head';e('small',course.code,head);e('h1',title,head);
+ const head=e('div',undefined,root);head.className='ch-head';e('small',course.code,head);e('h1',title,head);
  // Attendance — first and most prominent, ~15 % of the usable height.
  const a=attendanceSummary(course.code,readCourse,calendarDefaults);
  const att=button(undefined,()=>navigate('Attendance'),root);att.className='ch-attendance';att.setAttribute('aria-label','Attendance '+(a.st.percent===null?'no classes marked':a.st.percent.toFixed(1)+' percent')+'. Open attendance');

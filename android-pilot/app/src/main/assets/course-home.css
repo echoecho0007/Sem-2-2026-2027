@@ -1,9 +1,9 @@
 /* Course Home (Royal Black) */
 .course-home{display:grid;gap:12px;padding:8px 0 24px}
-.ch-head{padding:10px 2px 2px;display:grid;gap:2px}
+.ch-head{padding:0 16px;display:grid;gap:0;border:0}
 .ch-head small{display:block}
 .ch-head small{color:var(--gold);letter-spacing:.2em;font-weight:700;font-size:.72rem}
-.ch-head h1{font-size:clamp(1.45rem,5vw,2rem);margin:4px 0 0;font-weight:650;line-height:1.2}
+.ch-head h1{font-size:clamp(1.2rem,4.4vw,1.6rem);margin:2px 0 0;padding:0;border:0;font-weight:650;line-height:1.2}
 /* Attendance ≈ 15 % of the usable viewport height */
 .ch-attendance{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;margin:0;min-height:clamp(96px,15svh,150px);height:auto;padding:14px 16px;text-align:left;
  background:linear-gradient(135deg,#d4af6116,transparent 62%),var(--surface);border:1px solid #d4af6138!important;border-radius:20px!important;color:var(--ink)}
