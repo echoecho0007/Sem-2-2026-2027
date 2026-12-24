@@ -1,0 +1,40 @@
+/* Course Home (Royal Black) */
+.course-home{display:grid;gap:12px;padding:8px 0 24px}
+.ch-head{padding:10px 2px 2px;display:grid;gap:2px}
+.ch-head small{display:block}
+.ch-head small{color:var(--gold);letter-spacing:.2em;font-weight:700;font-size:.72rem}
+.ch-head h1{font-size:clamp(1.45rem,5vw,2rem);margin:4px 0 0;font-weight:650;line-height:1.2}
+/* Attendance ≈ 15 % of the usable viewport height */
+.ch-attendance{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;margin:0;min-height:clamp(96px,15svh,150px);height:auto;padding:14px 16px;text-align:left;
+ background:linear-gradient(135deg,#d4af6116,transparent 62%),var(--surface);border:1px solid #d4af6138!important;border-radius:20px!important;color:var(--ink)}
+.ch-att-main{display:grid;gap:1px}
+.ch-att-main small{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.ch-att-main strong{font-size:clamp(1.8rem,8vw,2.5rem);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.ch-att-main strong[data-state=good]{color:var(--ok)}.ch-att-main strong[data-state=warn]{color:var(--bad)}
+.ch-att-main span{font-size:.78rem;color:var(--quiet)}
+.ch-att-side{display:grid;gap:7px;min-width:0}
+.ch-att-bar{position:relative;height:6px;border-radius:999px;background:#ffffff12;overflow:visible}
+.ch-att-bar i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.ch-att-bar b{position:absolute;top:-4px;width:2px;height:14px;background:var(--ink);opacity:.7}
+.ch-att-breakdown{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;color:var(--quiet)}
+.ch-att-next{font-size:.74rem;color:var(--ink);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-att-go,.ch-go{color:var(--gold);font-size:1.4rem;line-height:1}
+.ch-notes{display:grid;gap:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden}
+.ch-notes-open{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;margin:0;padding:16px;min-height:76px;text-align:left;background:transparent!important;border:0!important;border-radius:0!important}
+.ch-notes-open strong{display:block;font-size:1.12rem;font-weight:650}
+.ch-notes-open small{color:var(--quiet);font-size:.78rem}
+.ch-continue{display:grid;gap:1px;width:100%;margin:0;padding:10px 16px 12px;text-align:left;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:#d4af610a!important}
+.ch-continue small{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.ch-continue span{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch-tile{display:grid;align-content:space-between;justify-items:start;gap:14px;margin:0;min-height:96px;padding:14px;text-align:left;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--surface)!important;font-weight:600;font-size:.95rem}
+.ch-icon{width:26px;height:26px;color:var(--gold)}
+.ch-notes-open .ch-icon{width:30px;height:30px}
+.ch-secondary{margin-top:14px}
+.tutorials-page .tutorial-item{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--surface)}
+/* Sidebar groups */
+#hub-drawer .drawer-group{display:grid;gap:2px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+#hub-drawer .drawer-group:last-child{border-bottom:0}
+#hub-drawer .drawer-group-title{display:block;padding:8px 12px 4px;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hub-drawer .drawer-course-group .drawer-group-title{color:var(--gold)}
+#hub-drawer .drawer-more button{font-size:.88rem;opacity:.9}

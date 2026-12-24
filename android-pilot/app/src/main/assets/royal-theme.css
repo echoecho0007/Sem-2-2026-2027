@@ -59,7 +59,7 @@ html:not([data-theme=light]) .home-course-open:after,html:not([data-theme=light]
 .ci-group h2{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--quiet);font-weight:700;margin:26px 4px 6px}
 .ci-list{list-style:none;margin:0;padding:0}
 .ci-list li{border-bottom:1px solid var(--line)}
-.ci-row{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:16px 4px;background:transparent!important;border:0!important;border-radius:0;text-align:left;min-height:58px}
+.ci-row{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:11px 4px;background:transparent!important;border:0!important;border-radius:0;text-align:left;min-height:58px}
 .ci-row:hover .ci-title{color:var(--gold-2)}
 .ci-num{font-variant-numeric:tabular-nums;color:var(--gold);font-size:.82rem;font-weight:600;width:24px;flex:none;opacity:.9}
 .ci-title{flex:1;font-size:1rem;line-height:1.4;color:var(--ink);transition:color .15s}
@@ -170,3 +170,12 @@ html[data-theme=light] .chat-user p{background:#ece9e1}
 .as-back{margin:6px 0 10px;border-radius:999px;font-size:.8rem;background:transparent}
 @media(max-width:380px){.as-pae button{width:38px;min-width:38px;height:38px;min-height:38px}.as-summary{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Chapter index: description + principal concepts inside the existing row footprint */
+.ci-body{flex:1;min-width:0;display:grid;gap:3px}
+.ci-body .ci-title{flex:none;line-height:1.32;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ci-desc{font-size:.76rem;line-height:1.42;color:var(--quiet);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ci-concepts{color:#c9b27a}
+.ci-body~*{align-self:center}
+.ci-row:has(.ci-body){padding-top:9px;padding-bottom:9px}
+.ci-row[data-done=true] .ci-desc{opacity:.75}
