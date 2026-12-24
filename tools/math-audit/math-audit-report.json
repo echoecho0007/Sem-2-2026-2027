@@ -1,0 +1,61 @@
+{
+ "generated": "2026-12-24T16:10:43.734Z",
+ "courses": {
+  "AML2050": {
+   "expressions": 3880,
+   "issues": 0,
+   "details": [],
+   "rawTexInText": 0,
+   "rawTexDetails": []
+  },
+  "AML2060": {
+   "expressions": 710,
+   "issues": 0,
+   "details": [],
+   "rawTexInText": 0,
+   "rawTexDetails": []
+  },
+  "AML2070": {
+   "expressions": 1814,
+   "issues": 0,
+   "details": [],
+   "rawTexInText": 0,
+   "rawTexDetails": []
+  },
+  "AML2080": {
+   "expressions": 773,
+   "issues": 0,
+   "details": [],
+   "rawTexInText": 1,
+   "rawTexDetails": [
+    {
+     "course": "AML2080",
+     "location": "Notes chapter 14 (View Factors, Diffuse-Grey Radiation Networks and Gas Radiation) › blocks.172.value",
+     "text": "\\dot Q_3= \\frac{1,451.6-13,372.6}{0.66667} \\approx-17,881.4\\ WEnergy balance verified34,265.7-16,384.3-17,881.4\\approx0",
+     "renders": true
+    }
+   ]
+  },
+  "AMP2090": {
+   "expressions": 0,
+   "issues": 0,
+   "details": [],
+   "rawTexInText": 0,
+   "rawTexDetails": []
+  },
+  "ELL1000": {
+   "expressions": 3198,
+   "issues": 0,
+   "details": [],
+   "rawTexInText": 0,
+   "rawTexDetails": []
+  },
+  "PYL1002": {
+   "expressions": 4449,
+   "issues": 0,
+   "details": [],
+   "rawTexInText": 0,
+   "rawTexDetails": []
+  }
+ }
+}

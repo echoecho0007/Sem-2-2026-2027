@@ -6,3 +6,16 @@ export function equation(tex,parent,display=true){
  return el;
 }
 export function prose(value,parent){const el=document.createElement('p');parent.append(el);const pieces=value.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g);for(const part of pieces){if(part.startsWith('\\(')||part.startsWith('\\['))equation(part.slice(2,-2),el,false);else el.append(document.createTextNode(part));}return el;}
+
+// --- Display-level recovery for mathematics that lost its delimiters in the source text.
+// These helpers never alter stored content; they only decide how an existing string is shown.
+const tryTex=(tex,display)=>{try{if(!globalThis.katex)return false;globalThis.katex.renderToString(tex,{displayMode:display,throwOnError:true,strict:'ignore',trust:false});return true}catch{return false}};
+const plainWords=s=>s.replace(/\\(?:text|mathrm|operatorname|mathbf|rm)\s*\{[^}]*\}/g,' ').replace(/\\[a-zA-Z]+/g,' ').match(/(?:^|\s)[A-Za-z]{4,}(?=[\s.,;:!?]|$)/g)?.length??0;
+export const normTex=s=>String(s??'').replace(/\\\\(?=[a-zA-Z])/g,'\\');
+export function isBareTex(s){s=normTex(s).trim();if(!s||s.length>600||/\\\(|\\\[/.test(s))return false;if(!/\\[a-zA-Z]+|[_^]\{?/.test(s))return false;if(plainWords(s)>0)return false;return tryTex(s,true)}
+// "\sigma=E\varepsilonDeformation is visually exaggerated" -> ["\sigma=E\varepsilon","Deformation is ..."]
+export function splitTexCaption(s){s=String(s??'');if(/\\\(|\\\[/.test(s))return null;const m=s.match(/^(.*?(?:[}\d)a-z]|\\[a-zA-Z]+))([A-Z][a-z]+(?:[ ,][a-z][\s\S]*|[ ,][\s\S]*)?)$/);if(!m)return null;const tex=m[1].trim();if(!/\\[a-zA-Z]|[_^]/.test(tex)||plainWords(tex)>0||!/\s[a-z]{3,}/.test(m[2]))return null;return tryTex(tex,true)?[tex,m[2]]:null}
+// Converts parenthesised bare TeX such as "(\alpha)" or "(l_{MT})" into inline mathematics.
+export function delimitInline(s){return String(s??'').split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g).map((seg,i)=>i%2?seg:delimitPlain(seg)).join('')}
+function delimitPlain(s){return s.replace(/\(((?:[^()\s]|\s(?=[\\\d=+\-]))*?(?:\\[a-zA-Z]+|[A-Za-z]_\{?|\^)(?:[^()]|\([^()]*\))*?)\)/g,(all,inner)=>{if(/\\\(|\\\)/.test(inner)||plainWords(inner)>0)return all;return tryTex(inner,false)?'\\('+inner+'\\)':all})}
+export function smartProse(value,parent){const v=String(value??'');if(isBareTex(v)){const w=document.createElement('div');w.className='recovered-math';parent.append(w);equation(normTex(v).trim(),w,true);return w}const sp=splitTexCaption(v);if(sp){const w=document.createElement('div');w.className='recovered-math';parent.append(w);equation(sp[0],w,true);prose(delimitInline(sp[1]),w);return w}return prose(delimitInline(v),parent)}
