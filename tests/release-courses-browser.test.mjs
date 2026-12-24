@@ -17,7 +17,7 @@ try{
  await context.route('**/*',route=>{if(route.request().url().startsWith(origin+'/')||route.request().url().startsWith('blob:'))return route.continue();external.push(route.request().url());return route.abort()});
  const page=await context.newPage();page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));await mkdir('qa-screenshots',{recursive:true});
  await page.goto(origin+'/index.html');await page.waitForFunction(()=>!!window.katex);await page.getByRole('heading',{name:'AML2050',exact:true}).waitFor();
- const NAVMAP={Formulas:'Formula sheet',Practice:'Practice sheets',Revision:'Short notes',Materials:'Course files',Visuals:'Interactive models',Analysis:'Heat transfer analysis'};
+ const NAVMAP={Formulas:'Formula sheets',Practice:'Practice problems & mock exams',Revision:'Short notes',Materials:'Course files',Visuals:'Interactive models',Analysis:'Heat transfer analysis'};
  const nav=async name=>{name=NAVMAP[name]??name;if(!await page.locator('#hub-drawer').evaluate(d=>d.open))await page.getByRole('button',{name:'Open navigation',exact:true}).click();await page.locator('#nav').getByRole('button',{name,exact:true}).click();await page.locator('#hub-drawer').waitFor({state:'hidden'})};
  for(const [code,count] of [['AML2080',14],['ELL1000',11]]){
   const course=courses.find(c=>c.code===code);assert.equal(course.chapters.length,count);
@@ -43,7 +43,7 @@ try{
    console.log('PASS browser',code,i+1,c.title);
    await page.getByRole('button',{name:'Back to chapters',exact:true}).click();
   }
-  await nav('Formulas');assert.equal(await page.locator('main .equation').count(),course.chapters.reduce((n,c)=>n+c.formulas.length,0));assert.equal(await page.locator('.math-error').count(),0);
+  await nav('Formulas');assert.equal(await page.locator('main .lib-empty').count(),1);assert.equal(await page.locator('main .lib-item').count(),0);assert.equal(await page.locator('main .equation').count(),0);
   await nav('Practice');await page.getByText(/matching questions/).first().waitFor();assert.equal(await page.locator('.math-error').count(),0);
   if(code==='AML2080'){
    const scope=page.locator('main select').nth(4);

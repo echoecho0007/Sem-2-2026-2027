@@ -91,7 +91,9 @@ export function chatReader(root,ctx){
    case 'diagram':{mountDiagram(b.diagram,p,e,b.value);return}
    case 'figure-title':{e('p',b.value,p).className='notes-figure-title';return}
    case 'visual':{const f=e('figure',undefined,p);f.className='notes-visual';const cap=e('figcaption',undefined,f);inlineMath(b.value,cap,equation);return}
-   case 'image-ref':{const f=e('p',undefined,p);f.className='notes-image-ref';f.textContent='Illustration: '+b.value;return}
+   // 'image-ref' blocks are titles of web image-search results the chat showed (e.g. "CellMech Package | Bruker");
+   // the images were never part of the transcript, so the bare titles are import artefacts and are not rendered.
+   case 'image-ref':return;
    case 'tool':{mountTool(b,p,e,(t,parent)=>para(t,parent));return}
   }
  }

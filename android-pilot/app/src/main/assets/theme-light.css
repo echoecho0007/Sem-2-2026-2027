@@ -6,11 +6,17 @@ html[data-theme=light],html[data-theme=light][data-course]{
  --accent:#8A6514;--accent-soft:#8A651414;--teal:#8A6514;--card-accent:#8A6514;--gold:#8A6514;--gold-2:#6E500F;
  --ok:#23733A;--bad:#B42323;--exc:#4E5878;--shadow:0 1px 0 #0000000a,0 10px 26px #0000001a;color-scheme:light}
 html[data-theme=light] body{background:var(--bg);color:var(--ink)}
-html[data-theme=light] header,html[data-theme=light] #hub-drawer,html[data-theme=light] dialog{background:var(--bg);color:var(--ink)}
-html[data-theme=light] button,html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
-html[data-theme=light] article,html[data-theme=light] .equation{background:var(--surface);color:var(--ink)}
-html[data-theme=light] small{color:var(--quiet)}
 html[data-theme=light] pre{color:#0B6B60}
+html[data-theme=light] #hub-drawer{background:#FFFFFF;box-shadow:18px 0 50px #0002}
+html[data-theme=light] #hub-drawer::backdrop,html[data-theme=light] .hub-sheet::backdrop{background:#0004}
+html[data-theme=light] .hub-sheet{box-shadow:0 -12px 40px #0002}
+html[data-theme=light] .hub-option-thumb{background:#EEECE6}
+html[data-theme=light] .chat-user p{background:#EFEDE7}
+/* Text on filled accent controls turns white for contrast on the darker light-mode accent. */
+html[data-theme=light] .chat-author span:first-child,html[data-theme=light] .chat-end .chat-complete,html[data-theme=light] .as-courses button[aria-pressed=true],
+html[data-theme=light] .as-pae button[aria-pressed=true],html[data-theme=light] .att-tabs [aria-selected=true],html[data-theme=light] .att-actions button[aria-pressed=true]{color:#FFFFFF!important}
+html[data-theme=light] .att-panel,html[data-theme=light] .att-ring>div{--panel:#FFFFFF}
+html[data-theme=light] .pdf-library .lib-upload{color:#FFFFFF}
 /* Course cards keep their artwork and white-on-art copy. */
 html[data-theme=light] .home-course-open,html[data-theme=light] .home-course-grid .home-course-card .home-course-copy h2,html[data-theme=light] .home-course-grid .home-course-card .home-course-copy p{color:#fff!important}
 
@@ -19,7 +25,14 @@ html[data-theme=light] .notes-themed{background:#FFFFFF;color:#111114;box-shadow
 html[data-theme=light] .notes-themed .chat-thread,html[data-theme=light] .notes-themed .chat-reply,html[data-theme=light] .notes-themed .chat-reply p,
 html[data-theme=light] .notes-themed .chat-reply li,html[data-theme=light] .notes-themed .chat-reply td,html[data-theme=light] .notes-themed .chat-reply th,html[data-theme=light] .notes-themed .katex{color:#111114}
 html[data-theme=light] .notes-themed .chat-bar{background:rgba(255,255,255,.9)}
-html[data-theme=light] .notes-themed .chat-reply,html[data-theme=light] .notes-themed .chat-reply p{text-shadow:0 0 2px #fff,0 0 8px #fff,0 0 14px rgba(255,255,255,.9)}
+html[data-theme=light] .notes-themed .chat-reply,html[data-theme=light] .notes-themed .chat-reply p{text-shadow:none}
+/* Adaptive light surfaces: text lines carry their own soft white backing, so it stays crisp over
+   dark artwork while being invisible on the white canvas. Artwork itself is not dimmed. */
+html[data-theme=light] .notes-themed .chat-reply :is(p,li,h2,h3,h4,figcaption,.notes-label){background:rgba(255,255,255,.80);-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:6px;box-shadow:0 0 0 3px rgba(255,255,255,.80)}
+/* Procedural colour-field gradients (AML2050/2060/2070) become their light counterparts: luminance is
+   inverted and hue restored, so a violet glow on black becomes a pale violet wash on white. Generated
+   artwork (kind=art/fracture) is never filtered. */
+html[data-theme=light] .notes-themed[data-notes-kind=gradient] .notes-bg-piece{filter:invert(1) hue-rotate(180deg) saturate(1.4)}
 /* Artwork keeps its own colours; its black surround dissolves into white through a softer mask. */
 html[data-theme=light] .notes-themed .notes-bg-piece{-webkit-mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 96%);mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 96%)}
 html[data-theme=light] .notes-themed .notes-bg-piece::after{display:none}
