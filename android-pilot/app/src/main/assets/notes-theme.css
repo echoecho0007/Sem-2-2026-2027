@@ -1,0 +1,53 @@
+/* Course-specific Notes themes. Every rule is scoped to .notes-themed, which is
+   applied only to the chapter-reading root by notes-theme.mjs. */
+.notes-themed{position:relative;isolation:isolate;background:#000;color:#FFFFFF;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax);--ink:#FFFFFF}
+.notes-themed .notes-bg{position:absolute;left:calc(-1*clamp(14px,4vw,28px));right:calc(-1*clamp(14px,4vw,28px));top:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.notes-themed .notes-bg-piece{position:absolute;background-size:cover;background-position:center;background-repeat:no-repeat;will-change:auto;
+ -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.notes-themed[data-notes-kind=art] .notes-bg-piece::after,.notes-themed[data-notes-kind=fracture] .notes-bg-piece::after{content:'';position:absolute;inset:0;
+ background:radial-gradient(ellipse 34% 60% at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,.18) 70%,transparent)}
+.notes-themed[data-notes-kind=art] .chat-reply,.notes-themed[data-notes-kind=fracture] .chat-reply,.notes-themed[data-notes-kind=art] .chat-reply p,.notes-themed[data-notes-kind=fracture] .chat-reply p{text-shadow:0 0 2px #000,0 0 8px #000,0 0 16px rgba(0,0,0,.85)}
+.notes-themed .chat-bar{background:rgba(0,0,0,.82)}
+.notes-themed .chat-thread,.notes-themed .chat-reply,.notes-themed .chat-reply p,.notes-themed .chat-reply li,.notes-themed .chat-reply td,.notes-themed .katex{color:#FFFFFF}
+.notes-themed .chat-reply .studio-heading h1,.notes-themed .chat-bar-title small{color:var(--nt-primary)}
+.notes-themed .chat-reply .studio-topic>h2{color:var(--nt-primary)}
+.notes-themed .chat-reply .studio-topic h3{color:var(--nt-secondary)}
+.notes-themed .chat-reply .studio-topic h4,.notes-themed .notes-figure-title{color:var(--nt-secondary)}
+.notes-themed .notes-label,.notes-themed .chat-reply .studio-component>h3,.notes-themed .chat-reply .studio-component>summary{color:var(--nt-primary)}
+.notes-themed .chat-reply .studio-component[data-type="Theorem"],.notes-themed .chat-reply .studio-component[data-type="Definition"]{border-left-color:var(--nt-primary);background:transparent}
+.notes-themed .chat-author span:first-child{background:var(--nt-primary);color:#000}
+.notes-themed .chat-user p{background:rgba(32,32,38,.92)}
+/* Educational visuals keep their own multicoloured AMOLED palettes (not the theme accent). */
+.notes-themed .notes-tool,.notes-themed .book-lab,.notes-themed .book-figure,.notes-themed .visualization{background:rgba(5,7,12,.93)!important;text-shadow:none}
+
+/* ---- chat-v2 imported content ---- */
+.notes-v2 .studio-topic{content-visibility:visible}
+.notes-v2 .notes-loading{color:var(--quiet);text-align:center;padding:40px 0}
+.notes-v2 .chat-list{margin:0 0 .9em;padding-left:1.3em}
+.notes-v2 .chat-list li{margin:0 0 .4em;line-height:1.7}
+.notes-v2 .notes-math{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:6px 0 12px;padding:4px 0;-webkit-overflow-scrolling:touch}
+.notes-v2 .notes-math .katex-display{margin:.4em 0}
+.notes-v2 .notes-math .katex-display>.katex{white-space:nowrap}
+.notes-v2 .notes-table{overflow-x:auto;max-width:100%;margin:12px 0}
+.notes-v2 .notes-table table{margin:0;min-width:60%}
+.notes-v2 blockquote{margin:12px 0;padding:4px 0 4px 14px;border-left:2px solid var(--nt-primary,var(--gold));font-style:normal}
+.notes-v2 .notes-label{font-weight:700}
+.notes-v2 .notes-figure-title{font-weight:650;font-size:.92rem;margin:18px 0 4px}
+.notes-v2 .notes-visual{margin:8px 0 16px;padding:10px 14px;border-left:2px solid #64748B;background:rgba(10,14,22,.78)}
+.notes-v2 .notes-visual figcaption{font-size:.9rem;line-height:1.65;color:#E2E8F0}
+.notes-v2 .notes-image-ref{font-size:.82rem;color:#94A3B8;font-style:italic;margin:8px 0}
+.notes-tool{margin:16px 0 18px;padding:12px;border:1px solid #1E293B;border-radius:14px;background:#05070c}
+.notes-tool figcaption{display:grid;gap:2px;margin:0 0 8px}
+.notes-tool figcaption small{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#22D3EE;font-weight:700}
+.notes-tool figcaption strong{font-size:.98rem;color:#FFFFFF}
+.notes-tool .tool-controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px;margin:4px 0 8px}
+.notes-tool .tool-controls label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;font-size:.78rem;color:#CBD5E1}
+.notes-tool .tool-controls input[type=range]{grid-column:1/-1;width:100%;min-height:28px;margin:0;accent-color:#22D3EE}
+.notes-tool .tool-controls select{grid-column:1/-1;margin:2px 0;min-height:36px;font-size:.82rem}
+.notes-tool .tool-controls output{font-variant-numeric:tabular-nums;color:#FBBF24;font-size:.78rem}
+.notes-tool .tool-plot{display:block;width:100%;height:auto;max-height:340px;margin:4px 0}
+.notes-tool .tool-outputs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 4px;font-size:.82rem}
+.notes-tool .tool-outputs dt{color:#94A3B8}.notes-tool .tool-outputs dd{margin:0;color:#4ADE80;font-variant-numeric:tabular-nums}
+.notes-tool .tool-model{display:block;color:#64748B;font-size:.68rem;margin-top:4px}
+.notes-tool .tool-description{font-size:.86rem;color:#E2E8F0;margin:8px 0 0!important}
+.notes-tool .tool-missing{color:#FCA5A5;font-size:.85rem}
