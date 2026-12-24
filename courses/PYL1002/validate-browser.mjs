@@ -13,7 +13,8 @@ const server=createServer(async(req,res)=>{try{let p=resolve(root,'.'+(req.url==
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
 let browser;try{
  browser=await chromium.launch({headless:true, executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:412,height:880}});page.setDefaultTimeout(25000);const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&m.text().includes('Mathematics rendering failed'))errors.push(m.text())});await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():(external.push(r.request().url()),r.abort()));await page.addInitScript(()=>localStorage.setItem('academic:activeCourse','PYL1002'));await page.goto(origin);await page.locator('html[data-course=PYL1002]').waitFor();
- const nav=async name=>{await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('#nav').getByRole('button',{name,exact:true}).click()};
+ const NAVMAP={Formulas:'Formula sheet',Practice:'Practice sheets',Revision:'Short notes',Materials:'Course files',Visuals:'Interactive models'};
+ const nav=async name=>{name=NAVMAP[name]??name;await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('#nav').getByRole('button',{name,exact:true}).click()};
  await nav('Notes');await page.locator('.chapter-index h1').waitFor();
  for(const [i,d] of lessons.entries()){
   await page.locator('main').getByRole('button',{name:new RegExp('^'+(i+1)+'\\. ')}).first().click();

@@ -34,6 +34,9 @@ jobs:
           for f in android-pilot/app/src/main/assets/*.mjs; do node --check "$f"; done
           node courses/AML2050/test.mjs
           node android-pilot/app/src/main/assets/runtime.test.mjs
+          node tests/notes-tools.test.mjs
+          if [ -d source_txt ]; then node tools/notes-import/verify_notes.mjs --strict; fi
+          node tools/math-audit/validate-math.mjs --strict --json math-audit-report.json
           if [ "$GITHUB_REF_NAME" != 'integration/shared-runtime' ]; then
             node courses/AML2060/analysis.test.mjs
             node tests/aml2060.test.mjs
@@ -61,6 +64,7 @@ jobs:
           cp -r shared-vendor/. browser-stage/
           cp -r courses/. browser-stage/courses/
           node tests/runtime-browser.test.mjs
+          node tests/master-ui.test.mjs
           if [ -f courses/ELL1000/studio/test-renderer.mjs ]; then node courses/ELL1000/studio/test-renderer.mjs browser-stage; fi
           if [ -f tests/release-courses-browser.test.mjs ]; then node tests/release-courses-browser.test.mjs; fi
           if [ -f courses/PYL1002/validate-browser.mjs ]; then ACADEMIC_HUB_ASSETS=browser-stage node courses/PYL1002/validate-browser.mjs; fi
