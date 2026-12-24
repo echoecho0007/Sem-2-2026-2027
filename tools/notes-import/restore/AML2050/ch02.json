@@ -38,7 +38,8 @@
   "where is the spring stiffness and is displacement from equilibrium.": "where \\(k\\) is the spring stiffness and \\(x\\) is displacement from equilibrium.",
   "Theorem: If and are solutions of the homogeneous linear differential equation": "Theorem: If \\(y_1\\) and \\(y_2\\) are solutions of the homogeneous linear differential equation",
   "If are continuous on an interval and are two linearly independent solutions of": "If \\(P,Q\\) are continuous on an interval \\(I\\) and \\(y_1,y_2\\) are two linearly independent solutions of",
-  "Problem 5. Determine whether and are linearly independent by calculating their Wronskian.": "Problem 5. Determine whether \\(y_1=e^{2x}\\) and \\(y_2=xe^{2x}\\) are linearly independent by calculating their Wronskian."
+  "Problem 5. Determine whether and are linearly independent by calculating their Wronskian.": "Problem 5. Determine whether \\(y_1=e^{2x}\\) and \\(y_2=xe^{2x}\\) are linearly independent by calculating their Wronskian.",
+  "Problem 11. Given that is a solution of": "Problem 11. Given that \\(y_1=x^2\\) is a solution of"
  },
  "at": {
   "151": "Since \\(e^{rx}\\neq0\\),",

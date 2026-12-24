@@ -1,0 +1,69 @@
+{
+ "text": {
+  "Visual description: A rectangular mass is connected to a fixed wall through a cyan spring and an orange viscous damper arranged in parallel. A green horizontal arrow acting on the right side of the mass represents the external force . A displacement axis beneath the mass defines the positive direction of motion. The spring produces a displacement-dependent restoring force, while the damper produces a velocity-dependent resisting force.": "Visual description: A rectangular mass \\(m\\) is connected to a fixed wall through a cyan spring \\(k\\) and an orange viscous damper \\(c\\) arranged in parallel. A green horizontal arrow acting on the right side of the mass represents the external force \\(F(t)\\). A displacement axis \\(x\\) beneath the mass defines the positive direction of motion. The spring produces a displacement-dependent restoring force, while the damper produces a velocity-dependent resisting force.",
+  "Notice that the excitation frequency need not equal the natural frequency .": "Notice that the excitation frequency \\(\\omega\\) need not equal the natural frequency \\(\\omega_n=\\sqrt{k/m}\\).",
+  "Here is the response amplitude and is the phase lag.": "Here \\(X\\) is the response amplitude and \\(\\phi\\) is the phase lag.",
+  "Dividing by ,": "Dividing by \\(m\\),",
+  "As , this is an indeterminate form .": "As \\(\\omega\\to\\omega_n\\), this is an indeterminate form \\(0/0\\).",
+  "Using L'Hôpital's rule with respect to ,": "Using L'Hôpital's rule with respect to \\(\\omega\\),",
+  "Assume .": "Assume \\(c>0\\).",
+  "Substituting the expressions for and ,": "Substituting the expressions for \\(A\\) and \\(B\\),",
+  "For a damped oscillator, the maximum displacement amplitude does not generally occur at exactly .": "For a damped oscillator, the maximum displacement amplitude does not generally occur at exactly \\(\\omega=\\omega_n\\).",
+  "This expression applies when .": "This expression applies when \\(\\zeta<1/\\sqrt2\\).",
+  "For damping ratios between zero and ,": "For damping ratios between zero and \\(1/\\sqrt2\\),",
+  "Visual description: Three phase-response curves plot phase lag from zero to 180 degrees against frequency ratio. The lightly damped cyan curve changes sharply near , while the more heavily damped curves transition gradually. All three curves intersect at .": "Visual description: Three phase-response curves (\\(\\zeta=0.05,\\ 0.20,\\ 0.70\\)) plot phase lag from zero to 180 degrees against frequency ratio \\(r=\\omega/\\omega_n\\). The lightly damped cyan curve changes sharply near \\(r=1\\), while the more heavily damped curves transition gradually. All three curves intersect at \\((r,\\phi)=(1,90^\\circ)\\).",
+  "Visual description: A central cyan box represents stored mechanical energy, consisting of kinetic and elastic potential energy. A green arrow enters the box from the left, representing external power . An orange arrow leaves the box on the right, representing viscous energy dissipation . The net difference determines the rate of change of stored mechanical energy.": "Visual description: A central cyan box represents stored mechanical energy, consisting of kinetic and elastic potential energy. A green arrow enters the box from the left, representing external power \\(F\\dot x\\). An orange arrow leaves the box on the right, representing viscous energy dissipation \\(c\\dot x^2\\). The net difference determines the rate of change of stored mechanical energy.",
+  "Since the average of a squared sinusoid is ,": "Since the average of a squared sinusoid is \\(\\tfrac12\\),",
+  "An -th order linear ODE has the form": "An \\(n\\)-th order linear ODE has the form",
+  "This is a polynomial characteristic equation of degree .": "This is a polynomial characteristic equation of degree \\(n\\).",
+  "For a real root of multiplicity , the corresponding independent solutions are": "For a real root \\(r\\) of multiplicity \\(m\\), the corresponding independent solutions are",
+  "of multiplicity , the corresponding real solutions are": "of multiplicity \\(m\\), the corresponding real solutions are",
+  "The total number of independent solutions is .": "The total number of independent solutions is \\(n\\).",
+  "For a characteristic root of multiplicity , consider": "For a characteristic root \\(r\\) of multiplicity \\(m\\), consider",
+  "3.10.2 General conversion of an -th order ODE": "3.10.2 General conversion of an \\(n\\)-th order ODE",
+  "where is a constant square matrix.": "where \\(A\\) is a constant square matrix.",
+  "Notice the appearance of .": "Notice the appearance of the secular term \\(te^{2t}\\).",
+  "the phase plane is the plane whose coordinates are the state variables .": "the phase plane is the plane whose coordinates are the state variables \\((x,y)\\).",
+  "Interactive tool description: A two-dimensional classification map has trace on the horizontal axis and determinant on the vertical axis. A cyan parabola represents the repeated-eigenvalue boundary . The lower region corresponds to saddle points. Above the horizontal axis, the parabola separates real-root nodes from complex-root spirals. A movable marker is controlled by trace and determinant sliders. The eigenvalues and equilibrium classification update dynamically. At zero determinant, additional information about the matrix is needed to determine the complete stability behaviour.": "Interactive tool description: A two-dimensional classification map has trace \\(\\tau\\) on the horizontal axis and determinant \\(\\Delta\\) on the vertical axis. A cyan parabola represents the repeated-eigenvalue boundary \\(\\tau^2=4\\Delta\\). The lower region \\(\\Delta<0\\) corresponds to saddle points. Above the horizontal axis, the parabola separates real-root nodes from complex-root spirals. A movable marker is controlled by trace and determinant sliders. The eigenvalues and equilibrium classification update dynamically. At zero determinant, additional information about the matrix is needed to determine the complete stability behaviour.",
+  "Consider two identical masses connected by three identical springs of stiffness .": "Consider two identical masses \\(m\\) connected by three identical springs of stiffness \\(k\\).",
+  "Visual description: Two rectangular masses are arranged horizontally between two fixed walls. A spring connects the left wall to the first mass, another connects the two masses, and a third connects the second mass to the right wall. The first mass is green and the second orange. Their independent displacements are denoted and . All springs have identical stiffness.": "Visual description: Two rectangular masses are arranged horizontally between two fixed walls. A spring connects the left wall to the first mass, another connects the two masses, and a third connects the second mass to the right wall. The first mass is green and the second orange. Their independent displacements are denoted \\(x_1\\) and \\(x_2\\). All springs have identical stiffness \\(k\\).",
+  "Assume and are symmetric.": "Assume \\(K\\) and \\(M\\) are symmetric.",
+  "Premultiplying the first equation by ,": "Premultiplying the first equation by \\(\\mathbf u_j^T\\),",
+  "Integrating across ,": "Integrating across \\(t=0\\),",
+  "For the original dimensional equation with force on the right-hand side, the corresponding force-to-displacement impulse response contains an additional factor .": "For the original dimensional equation with force \\(F(t)\\) on the right-hand side, the corresponding force-to-displacement impulse response contains an additional factor \\(1/m\\).",
+  "multiply by :": "multiply by \\(e^{-At}\\):",
+  "Integrating from zero to ,": "Integrating from zero to \\(t\\),",
+  "Multiplying by ,": "Multiplying by \\(e^{At}\\),",
+  "Valid for .": "Valid for \\(\\zeta<1/\\sqrt2\\).",
+  "Find the natural frequency, damping ratio and steady-state amplitude at rad/s.": "Find the natural frequency, damping ratio and steady-state amplitude at \\(\\omega=2\\) rad/s. (Reconstructed excitation frequency.)",
+  "Problem 7. For a damping ratio of 0.2, determine the dynamic magnification at resonance ratio .": "Problem 7. For a damping ratio of 0.2, determine the dynamic magnification at resonance ratio \\(r=1\\).",
+  "Problem 8. For , determine the frequency ratio corresponding to maximum displacement amplitude.": "Problem 8. For \\(\\zeta=0.3\\), determine the frequency ratio corresponding to maximum displacement amplitude.",
+  "is the force amplitude.": "\\(F_0\\) is the force amplitude.",
+  "is the excitation angular frequency.": "\\(\\omega\\) is the excitation angular frequency.",
+  "is time.": "\\(t\\) is time."
+ },
+ "at": {
+  "478": "For \\(\\lambda_1=4\\),",
+  "482": "For \\(\\lambda_2=2\\),"
+ },
+ "cells": {
+  "22": {
+   "sig": "Excitation|Mathematical representation|Application",
+   "set": {
+    "1,1": "F(t)=F_0",
+    "2,1": "F(t)=F_0\\cos\\omega t",
+    "3,1": "F(t)=F_0\\,u(t)",
+    "4,1": "F(t)=I\\,\\delta(t)",
+    "6,1": "F(t)\\ \\text{(general)}"
+   }
+  },
+  "284": {
+   "sig": "Frequency|Expression",
+   "set": {
+    "1,1": "\\omega_n=\\sqrt{k/m}",
+    "2,1": "\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}",
+    "3,1": "\\omega_{\\mathrm{peak}}=\\omega_n\\sqrt{1-2\\zeta^2}"
+   }
+  }
+ }
+}

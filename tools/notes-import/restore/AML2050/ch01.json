@@ -67,7 +67,8 @@
   "As ,": "As \\(t\\to\\infty\\),",
   "suppose is one particular solution and is any homogeneous solution.": "suppose \\(y_p\\) is one particular solution and \\(y_h\\) is any homogeneous solution.",
   "Additionally, is a valid solution of the original equation and must be included separately.": "Additionally, \\(y=0\\) is a valid solution of the original equation and must be included separately.",
-  "Here, is a growth coefficient and is the carrying capacity.": "Here, \\(r\\) is a growth coefficient and \\(K\\) is the carrying capacity."
+  "Here, is a growth coefficient and is the carrying capacity.": "Here, \\(r\\) is a growth coefficient and \\(K\\) is the carrying capacity.",
+  "As increases, the factor": "As \\(N\\) increases, the factor"
  },
  "at": {
   "158": "For \\(h(y)\\neq0\\),",
@@ -136,5 +137,9 @@
     "3,2": "\\tau=RC"
    }
   }
- }
+ },
+ "ok": [
+  "Visual description: A five-stage vertical flowchart begins with a physical system, proceeds through a governing physical law and differential equation, and ends with a mathematical solution and physical interpretation. Each stage has a distinct accent colour and is connected by a downward arrow.",
+  "The solution \\(y=0\\), which was excluded during division, is recovered by allowing \\(A=0\\)."
+ ]
 }

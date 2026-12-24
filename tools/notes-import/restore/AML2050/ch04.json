@@ -1,0 +1,115 @@
+{
+ "text": {
+  "If and are known exactly, the displacement is uniquely determined.": "If \\(g\\) and \\(t\\) are known exactly, the displacement is uniquely determined.",
+  "Notice that and are different outcomes because the order matters.": "Notice that \\(HT\\) and \\(TH\\) are different outcomes because the order matters.",
+  "Interactive tool description: A rectangular sample space contains two overlapping circles representing events and . The four distinct regions contain the corresponding die outcomes. Selecting a set operation highlights exactly those regions belonging to the resulting event. The mathematical notation and probability update dynamically.": "Interactive tool description: A rectangular sample space contains two overlapping circles representing events \\(A=\\{2,4,6\\}\\) and \\(B=\\{4,5,6\\}\\). The four distinct regions contain the corresponding die outcomes. Selecting a set operation highlights exactly those regions belonging to the resulting event. The mathematical notation and probability update dynamically.",
+  "Then does not belong to .": "Then \\(\\omega\\) does not belong to \\(A\\cup B\\).",
+  "Therefore, it belongs to neither nor .": "Therefore, it belongs to neither \\(A\\) nor \\(B\\).",
+  "For a positive integer ,": "For a positive integer \\(n\\),",
+  "Suppose we choose and arrange distinct objects from distinct objects.": "Suppose we choose and arrange \\(r\\) distinct objects from \\(n\\) distinct objects.",
+  "There are choices for the first position, for the second, and so on.": "There are \\(n\\) choices for the first position, \\(n-1\\) for the second, and so on.",
+  "Interactive tool description: Two sliders control the number of available objects and the number selected. A dropdown switches between ordered and unordered counting, with or without repetition. Lettered tiles illustrate the available objects, with a representative selection highlighted in cyan. The appropriate mathematical formula and numerical result update automatically. For simplicity, this tool restricts , even though repetition-based formulas also permit larger values of .": "Interactive tool description: Two sliders control the number of available objects \\(n\\) and the number selected \\(r\\). A dropdown switches between ordered and unordered counting, with or without repetition. Lettered tiles illustrate the available objects, with a representative selection highlighted in cyan. The appropriate mathematical formula and numerical result update automatically. For simplicity, this tool restricts \\(r\\le n\\), even though repetition-based formulas also permit larger values of \\(r\\).",
+  "Visual description: Seven cyan stars are separated into three groups by two orange vertical bars. The groups contain two, three and two stars respectively, representing the solution . Every possible arrangement of seven stars and two bars corresponds uniquely to a nonnegative integer solution.": "Visual description: Seven cyan stars are separated into three groups by two orange vertical bars. The groups contain two, three and two stars respectively, representing the solution \\((x_1,x_2,x_3)=(2,3,2)\\). Every possible arrangement of seven stars and two bars corresponds uniquely to a nonnegative integer solution.",
+  "Therefore, for ,": "Therefore, for \\(n\\ge k\\),",
+  "Consider selecting objects from objects.": "Consider selecting \\(r\\) objects from \\(n\\) objects.",
+  "The distinguished object is selected, leaving objects to be selected from .": "The distinguished object is selected, leaving \\(r-1\\) objects to be selected from the remaining \\(n-1\\): \\(\\binom{n-1}{r-1}\\) ways.",
+  "The distinguished object is not selected, leaving objects to be selected from .": "The distinguished object is not selected, leaving \\(r\\) objects to be selected from the remaining \\(n-1\\): \\(\\binom{n-1}{r}\\) ways.",
+  "is the sample space.": "\\(\\Omega\\) is the sample space.",
+  "is the collection of measurable events.": "\\(\\mathcal F\\) is the collection of measurable events.",
+  "is a probability measure.": "\\(P\\) is a probability measure.",
+  "For advanced probability theory, is required to be a sigma-algebra.": "For advanced probability theory, \\(\\mathcal F\\) is required to be a sigma-algebra.",
+  "the power set of .": "the power set of \\(\\Omega\\).",
+  "For every event ,": "For every event \\(A\\in\\mathcal F\\),",
+  "For pairwise disjoint events ,": "For pairwise disjoint events \\(A_1,A_2,\\ldots\\),",
+  "Subtracting ,": "Subtracting \\(P(\\Omega)\\),",
+  "The events and are disjoint and exhaustive.": "The events \\(A\\) and \\(A^c\\) are disjoint and exhaustive.",
+  "Theorem: If , then": "Theorem: If \\(A\\subseteq B\\), then",
+  "For ,": "For \\(P(B)>0\\),",
+  "The numerator represents the part of that restricted space satisfying A.": "The numerator represents the part of that restricted space satisfying A. For a fair die with \\(A=\\{2,4,6\\}\\) (even) and \\(B=\\{4,5,6\\}\\) (greater than 3):",
+  "For a fixed event with , define": "For a fixed event \\(B\\) with \\(P(B)>0\\), define",
+  "If , this is equivalent to": "If \\(P(B)>0\\), this is equivalent to",
+  "Similarly, if ,": "Similarly, if \\(P(A)>0\\),",
+  "Theorem: If A and B are independent, then A and are independent.": "Theorem: If A and B are independent, then A and \\(B^c\\) are independent.",
+  "Each event has probability .": "Each event has probability \\(\\tfrac12\\).",
+  "All pairwise intersections contain only .": "All pairwise intersections contain only \\(HH\\).",
+  "be a partition of the sample space, with .": "be a partition of the sample space, with \\(P(B_i)>0\\) for every \\(i\\).",
+  "Let form a partition of the sample space, with positive prior probabilities.": "Let \\(H_1,\\ldots,H_n\\) form a partition of the sample space, with positive prior probabilities.",
+  "For evidence with ,": "For evidence \\(E\\) with \\(P(E)>0\\),",
+  "After observing ,": "After observing \\(E_1\\),",
+  "becomes the updated prior for processing .": "becomes the updated prior for processing \\(E_2\\).",
+  "If observations are conditionally independent given H and also given , the posterior odds become": "If observations are conditionally independent given H and also given \\(H^c\\), the posterior odds become",
+  "For , the probability that all birthdays are different is": "For \\(n\\) people, the probability that all birthdays are different is",
+  "If all components have identical reliability ,": "If all components have identical reliability \\(R\\),",
+  "Suppose an experiment is repeated times independently.": "Suppose an experiment is repeated \\(N\\) times independently.",
+  "Let denote the number of occurrences of event A.": "Let \\(N_A\\) denote the number of occurrences of event A.",
+  "as .": "as \\(N\\to\\infty\\).",
+  "Interactive tool description: A square coordinate region contains a shaded quarter-circle. Randomly generated points are plotted within the square. Cyan points satisfy , while orange points fall outside the quarter-circle. Buttons generate additional independent pseudorandom samples. The tool counts points inside the region and estimates π using the ratio of inside points to total points. The absolute error is calculated against the mathematical value of π.": "Interactive tool description: A unit square region contains a shaded quarter-circle. Randomly generated points are plotted within the square. Cyan points satisfy \\(x^2+y^2\\le1\\), while orange points fall outside the quarter-circle. Buttons generate additional independent pseudorandom samples. The tool counts points inside the region and estimates π as \\(4\\times\\) (inside points / total points). The absolute error is calculated against the mathematical value of π.",
+  "Let be uniformly distributed over .": "Let \\(U\\) be uniformly distributed over \\([a,b]\\).",
+  "Using independent uniform samples ,": "Using independent uniform samples \\(U_1,\\ldots,U_N\\),",
+  "where is a possible class and is an observed feature vector.": "where \\(C_k\\) is a possible class and \\(\\mathbf x\\) is an observed feature vector.",
+  "For nonnegative integer solutions of .": "For nonnegative integer solutions of \\(x_1+\\cdots+x_k=n\\).",
+  "Problem 13. Prove that if A and B are independent, then and are independent.": "Problem 13. Prove that if A and B are independent, then \\(A^c\\) and \\(B^c\\) are independent.",
+  "find .": "find \\(P(B)\\).",
+  "If denotes the operating lifetime of a component,": "If \\(T\\) denotes the operating lifetime of a component,"
+ },
+ "at": {
+  "633": "For \\(n=23\\),"
+ },
+ "cells": {
+  "429": {
+   "sig": "Property|Independent events|Mutually exclusive events",
+   "set": {
+    "1,1": "P(A\\cap B)=P(A)P(B)",
+    "4,1": "P(A\\cap B)=P(A)P(B)",
+    "4,2": "A\\cap B=\\varnothing"
+   }
+  },
+  "476": {
+   "sig": "Outcome|A|B|C",
+   "set": {
+    "1,1": {
+     "text": "✓"
+    },
+    "1,2": {
+     "text": "✓"
+    },
+    "1,3": {
+     "text": "✓"
+    },
+    "2,1": {
+     "text": "✓"
+    },
+    "2,2": {
+     "text": "✗"
+    },
+    "2,3": {
+     "text": "✗"
+    },
+    "3,1": {
+     "text": "✗"
+    },
+    "3,2": {
+     "text": "✓"
+    },
+    "3,3": {
+     "text": "✗"
+    },
+    "4,1": {
+     "text": "✗"
+    },
+    "4,2": {
+     "text": "✗"
+    },
+    "4,3": {
+     "text": "✓"
+    }
+   }
+  }
+ },
+ "ok": [
+  "There are \\(n\\) choices for the first position, \\(n-1\\) for the second, and so on.",
+  "Let \\(N_A\\) denote the number of occurrences of event A.",
+  "Problem 14. Construct an example of three events that are pairwise independent but not mutually independent.",
+  "Problem 21. Four independent components, each with reliability 0.95, are connected in series. Find the system reliability."
+ ]
+}

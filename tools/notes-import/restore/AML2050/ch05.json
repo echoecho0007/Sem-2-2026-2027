@@ -1,0 +1,112 @@
+{
+ "text": {
+  "For each experimental outcome , the function assigns a real number .": "For each experimental outcome \\(\\omega\\in\\Omega\\), the function assigns a real number \\(X(\\omega)\\).",
+  "For a discrete random variable , its probability mass function is defined by": "For a discrete random variable \\(X\\), its probability mass function is defined by",
+  "where denotes the support of .": "where \\(S_X\\) denotes the support of \\(X\\).",
+  "For any set ,": "For any set \\(A\\subseteq\\mathbb R\\),",
+  "Let be the number of heads obtained.": "Let \\(X\\) be the number of heads obtained in three tosses of a fair coin.",
+  "Interactive tool description: Build a responsive PMF simulator with two sliders: number of independent coin tosses , from 1 to 12, and probability of heads , from 0 to 1. Compute each bar using . Display violet probability bars, integer horizontal-axis labels and a probability axis from 0 to 1. Show total probability, mean , and variance beneath the graph. Recalculate everything immediately when either slider changes. Include a reset button.": "Interactive tool description: A PMF simulator with two sliders: number of independent coin tosses \\(n\\), from 1 to 12, and probability of heads \\(p\\), from 0 to 1. Each bar is computed using \\(P(X=k)=\\binom nk p^k(1-p)^{n-k}\\). Violet probability bars, integer horizontal-axis labels and a probability axis from 0 to 1 are shown. Total probability, mean \\(np\\), and variance \\(np(1-p)\\) appear beneath the graph and update immediately when either slider changes. A reset button restores the defaults.",
+  "Observe how the distribution becomes symmetric when , and asymmetric when .": "Observe how the distribution becomes symmetric when \\(p=0.5\\), and asymmetric when \\(p\\neq0.5\\).",
+  "Find and .": null,
+  "Therefore, does not represent the probability that .": "Therefore, \\(f_X(x)\\) does not represent the probability that \\(X=x\\).",
+  "It represents probability density per unit of .": "It represents probability density per unit of \\(x\\).",
+  "Interactive tool recreation description: Plot the density on the interval as a cyan straight line rising from to . Provide two sliders controlling the integration limits and , ensuring . Shade the region beneath the curve between the limits in translucent emerald. Dynamically calculate , displaying both its decimal value and percentage. Moving the limits together should reduce the shaded area and probability to zero.": "Interactive tool description: The density \\(f_X(x)=2x\\) on the interval \\([0,1]\\) is plotted as a cyan straight line rising from \\((0,0)\\) to \\((1,2)\\). Two sliders control the integration limits \\(a\\) and \\(b\\), ensuring \\(a\\le b\\). The region beneath the curve between the limits is shaded in translucent emerald. The probability \\(P(a\\le X\\le b)=b^2-a^2\\) is calculated dynamically and displayed as a decimal and a percentage. Moving the limits together reduces the shaded area and probability to zero.",
+  "For ,": null,
+  "Suppose .": "Suppose \\(x_1<x_2\\).",
+  "Interactive tool description: Draw a horizontal beam carrying three rectangular weights at positions . Provide independent sliders for their relative masses. Normalize these masses to probabilities by dividing each by their total. Draw an amber triangular fulcrum at the calculated expected value. The fulcrum must move horizontally whenever the weights change. Display the normalized probabilities above each weight and the expectation formula below the beam.": "Interactive tool description: A horizontal beam carries three rectangular weights at positions \\(x_1,x_2,x_3\\). Independent sliders set their relative masses, which are normalized to probabilities \\(p_i\\) by dividing each by their total. An amber triangular fulcrum sits at the expected value \\(E[X]=\\sum_ix_ip_i\\) and moves horizontally whenever the weights change. The normalized probabilities are displayed above each weight and the expectation formula below the beam.",
+  "These formulas allow us to compute the expectation directly from the distribution of .": "These formulas allow us to compute the expectation of \\(g(X)\\) directly from the distribution of \\(X\\).",
+  "For a fair die, find .": "For a fair die, find \\(E[X^2]\\).",
+  "For constants ,": "For constants \\(a,b\\),",
+  "Using the joint probability distribution of discrete ,": "Using the joint probability distribution of discrete \\(X,Y\\),",
+  "For an event , define": "For an event \\(A\\), define",
+  "Since ,": null,
+  "If is measured in metres, variance is measured in square metres, whereas standard deviation is measured in metres.": "If \\(X\\) is measured in metres, variance is measured in square metres, whereas standard deviation is measured in metres.",
+  "For on ,": "For \\(f_X(x)=2x\\) on \\([0,1]\\),",
+  "For a constant ,": "For a constant \\(c\\),",
+  "Interactive tool recreation description: Display the standard normal density in cyan and the transformed normal density in violet. Provide sliders for positive scaling and translation . Recalculate the transformed curve using . Changing shifts the curve horizontally, while changing alters its width and height while preserving unit area. Display the updated mean and variance . The graph uses a finite viewing window, so extreme tails may extend beyond it.": "Interactive tool description: The standard normal density of \\(Z\\) is shown in cyan and the density of \\(Y=aZ+b\\) in violet. Sliders set the positive scaling \\(a\\) and translation \\(b\\). The transformed curve is recalculated using \\(f_Y(y)=\\frac1a\\varphi\\!\\left(\\frac{y-b}{a}\\right)\\). Changing \\(b\\) shifts the curve horizontally, while changing \\(a\\) alters its width and height while preserving unit area. The updated mean \\(b\\) and variance \\(a^2\\) are displayed. The graph uses a finite viewing window, so extreme tails may extend beyond it.",
+  "If and are independent, their covariance is zero.": "If \\(X\\) and \\(Y\\) are independent, their covariance is zero.",
+  "The -th raw moment is": "The \\(r\\)-th raw moment is",
+  "The -th central moment is": "The \\(r\\)-th central moment is",
+  "Substitute :": "Substitute \\(Y=g(X)\\):",
+  "Rewrite the event in terms of , evaluate its probability and differentiate if a density is required.": "Rewrite the event in terms of \\(X\\), evaluate its probability and differentiate if a density is required.",
+  "If is strictly monotonic, differentiable and has a suitable differentiable inverse, then": "If \\(g\\) is strictly monotonic, differentiable and has a suitable differentiable inverse, then",
+  "Suppose , but can be both positive and negative.": "Suppose \\(Y=X^2\\), but \\(X\\) can be both positive and negative.",
+  "For , two values of may correspond to the same :": "For \\(y>0\\), two values of \\(x\\) may correspond to the same \\(y\\):",
+  "If almost surely and , then": "If \\(X\\ge0\\) almost surely and \\(a>0\\), then",
+  "Dividing by ,": "Dividing by \\(a\\),",
+  "If has finite mean and finite variance , then for ,": "If \\(X\\) has finite mean \\(\\mu\\) and finite variance \\(\\sigma^2\\), then for \\(a>0\\),",
+  "Setting , for ,": "Setting \\(a=k\\sigma\\), for \\(k>0\\),",
+  "Since , Markov's inequality gives": "Since \\(Y\\ge0\\), Markov's inequality gives",
+  "Interactive tool recreation description: Draw a representative violet bell-shaped curve with the mean at its centre. Provide a slider controlling from 1 to 4. Draw amber dashed lines at and , shading the central region in emerald. Display the guaranteed minimum central probability and maximum outside probability . Include a horizontal segmented bar representing these bounds. Clearly distinguish the theoretical bounds from the actual area under the illustrative bell curve.": "Interactive tool description: A representative violet bell-shaped curve has the mean \\(\\mu\\) at its centre. A slider controls \\(k\\) from 1 to 4. Amber dashed lines at \\(\\mu-k\\sigma\\) and \\(\\mu+k\\sigma\\) bound the central region shaded in emerald. The guaranteed minimum central probability \\(1-1/k^2\\) and maximum outside probability \\(1/k^2\\) are displayed, with a horizontal segmented bar representing these bounds. The theoretical bounds are clearly distinguished from the actual area under the illustrative bell curve.",
+  "For a body of mass with random velocity ,": "For a body of mass \\(m\\) with random velocity \\(V\\),",
+  "For a resistor with constant resistance carrying a random current ,": "For a resistor with constant resistance \\(R\\) carrying a random current \\(I\\),",
+  "Interactive tool description: Create two vertically stacked synchronized graphs with a discrete/continuous toggle. In continuous mode, the upper graph displays , and the lower graph displays over . In discrete mode, display masses at , and their corresponding right-continuous staircase CDF. Use open and filled circles at staircase discontinuities. A common slider controls . Highlight accumulated probability in cyan and mark the corresponding CDF value with an amber point and dashed guides.": "Interactive tool description: Two vertically stacked synchronized graphs with a discrete/continuous toggle. In continuous mode, the upper graph displays the density \\(f_X(x)=2x\\), and the lower graph displays the CDF \\(F_X(x)=x^2\\) over \\([0,1]\\). In discrete mode, masses of \\(\\tfrac18,\\tfrac38,\\tfrac38,\\tfrac18\\) are displayed at \\(x=0,1,2,3\\), with their corresponding right-continuous staircase CDF. Open and filled circles mark the staircase discontinuities. A common slider controls \\(x\\). Accumulated probability is highlighted in cyan and the corresponding CDF value is marked with an amber point and dashed guides.",
+  "Interactive tool description: Create a simulator for , where is uniform on . The upper graph shows the transformation in cyan, with a dashed identity line for comparison. The lower graph shows the resulting density in violet. Provide an exponent slider from 0.5 to 4. Display the transformed mean . For densities that diverge near zero, clip the displayed vertical axis and indicate that clipping explicitly.": "Interactive tool description: A simulator for \\(Y=X^n\\), where \\(X\\) is uniform on \\((0,1)\\). The upper graph shows the transformation \\(y=x^n\\) in cyan, with a dashed identity line for comparison. The lower graph shows the resulting density \\(f_Y(y)=\\frac1n y^{1/n-1}\\) in violet. An exponent slider ranges from 0.5 to 4, and the transformed mean \\(E[Y]=1/(n+1)\\) is displayed. For densities that diverge near zero, the displayed vertical axis is clipped and the clipping is indicated explicitly.",
+  "where represents random measurement error.": "where \\(\\varepsilon\\) represents random measurement error."
+ },
+ "at": {
+  "60": "Find \\(k\\) and \\(P(X\\ge3)\\).",
+  "93": "Find \\(c\\) and \\(P(1\\le X\\le2)\\).",
+  "108": "For \\(a<b\\),",
+  "175": "Let \\(Y=g(X)\\).",
+  "248": "Since \\(E[X]=\\mu\\),",
+  "272": "Let \\(Y=aX+b\\).",
+  "347": "For \\(0\\le y\\le1\\),",
+  "349": "Since \\(X\\ge0\\),"
+ },
+ "cells": {
+  "52": {
+   "sig": "|Outcomes|",
+   "set": {
+    "0,0": "x",
+    "0,2": "p_X(x)"
+   }
+  },
+  "416": {
+   "sig": "Interval|Guaranteed minimum probability inside",
+   "set": {
+    "1,0": "\\mu\\pm\\sigma",
+    "2,0": "\\mu\\pm2\\sigma",
+    "3,0": "\\mu\\pm3\\sigma",
+    "4,0": "\\mu\\pm4\\sigma",
+    "5,0": "\\mu\\pm5\\sigma"
+   }
+  },
+  "465": {
+   "sig": "Concept|Formula",
+   "set": {
+    "1,1": "p_X(x)=P(X=x)",
+    "2,1": "\\sum_x p_X(x)=1",
+    "3,1": "\\int_{-\\infty}^{\\infty}f_X(x)\\,dx=1",
+    "4,1": "P(a\\le X\\le b)=\\int_a^bf_X(x)\\,dx",
+    "5,1": "F_X(x)=P(X\\le x)",
+    "6,1": "f_X(x)=F_X'(x)\\ \\text{a.e.}",
+    "7,1": "E[X]=\\sum_x x\\,p_X(x)",
+    "8,1": "E[X]=\\int x f_X(x)\\,dx",
+    "9,1": "E[g(X)]=\\int g(x)f_X(x)\\,dx",
+    "10,1": "E[aX+bY]=aE[X]+bE[Y]",
+    "11,1": "\\operatorname{Var}(X)=E[X^2]-(E[X])^2",
+    "12,1": "\\sigma_X=\\sqrt{\\operatorname{Var}(X)}",
+    "13,1": "\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)",
+    "14,1": "m_r'=E[X^r]",
+    "15,1": "\\mu_r=E[(X-\\mu)^r]",
+    "16,1": "P(X\\ge a)\\le E[X]/a",
+    "17,1": "P(|X-\\mu|\\ge k\\sigma)\\le1/k^2"
+   }
+  },
+  "467": {
+   "sig": "Incorrect assumption|Correct concept",
+   "set": {
+    "2,0": {
+     "text": "\\(f_X(x)\\) equals \\(P(X=x)\\)"
+    },
+    "4,0": {
+     "text": "\\(E[g(X)]=g(E[X])\\)"
+    }
+   }
+  }
+ },
+ "math": {
+  "\\int_0^2cx^2\\,dx=1.c\\left[\\frac{x^3}{3}\\right]_0^2=1.": "\\int_0^2cx^2\\,dx=1\\quad\\Longrightarrow\\quad c\\left[\\frac{x^3}{3}\\right]_0^2=\\frac{8c}{3}=1."
+ }
+}
