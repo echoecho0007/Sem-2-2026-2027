@@ -1,0 +1,192 @@
+[
+{
+"line": 25,
+"reason": "chapter banner",
+"text": "### Chapter 1 — Introduction to Experimental Measurements"
+},
+{
+"line": 159,
+"reason": "tool control label",
+"text": "Classify each measurement"
+},
+{
+"line": 161,
+"reason": "conversational/ui",
+"text": "0/4"
+},
+{
+"line": 187,
+"reason": "conversational/ui",
+"text": "Check answers"
+},
+{
+"line": 281,
+"reason": "tool control label",
+"text": "Bourdon pressure gauge"
+},
+{
+"line": 283,
+"reason": "tool control label",
+"text": "Thermocouple"
+},
+{
+"line": 285,
+"reason": "tool control label",
+"text": "Strain gauge"
+},
+{
+"line": 287,
+"reason": "tool control label",
+"text": "Bourdon pressure gauge"
+},
+{
+"line": 289,
+"reason": "tool control label",
+"text": "INPUT"
+},
+{
+"line": 291,
+"reason": "tool control label",
+"text": "Applied pressure"
+},
+{
+"line": 293,
+"reason": "tool control label",
+"text": "TRANSDUCER"
+},
+{
+"line": 295,
+"reason": "tool control label",
+"text": "Curved Bourdon tube deforms under pressure."
+},
+{
+"line": 297,
+"reason": "tool control label",
+"text": "SIGNAL CONDITIONING"
+},
+{
+"line": 426,
+"reason": "tool control label",
+"text": "Reference value = 100 mm"
+},
+{
+"line": 428,
+"reason": "tool control label",
+"text": "A — Accurate and precise"
+},
+{
+"line": 430,
+"reason": "tool control label",
+"text": "B — Precise but inaccurate"
+},
+{
+"line": 432,
+"reason": "tool control label",
+"text": "C — Accurate on average, imprecise"
+},
+{
+"line": 434,
+"reason": "tool control label",
+"text": "D — Neither accurate nor precise"
+},
+{
+"line": 518,
+"reason": "tool control label",
+"text": "Pressure gauge calibration"
+},
+{
+"line": 520,
+"reason": "tool control label",
+"text": "Reference pressure"
+},
+{
+"line": 522,
+"reason": "tool control label",
+"text": "100 kPa"
+},
+{
+"line": 524,
+"reason": "tool control label",
+"text": "Gauge indication"
+},
+{
+"line": 526,
+"reason": "tool control label",
+"text": "104 kPa"
+},
+{
+"line": 528,
+"reason": "tool control label",
+"text": "Deviation"
+},
+{
+"line": 530,
+"reason": "tool readout",
+"text": "+4"
+},
+{
+"line": 532,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 534,
+"reason": "tool control label",
+"text": "Correction"
+},
+{
+"line": 536,
+"reason": "tool readout",
+"text": "-4"
+},
+{
+"line": 538,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 540,
+"reason": "tool control label",
+"text": "Gauge reads higher"
+},
+{
+"line": 544,
+"reason": "conversational/ui",
+"text": "Reset simulator"
+},
+{
+"line": 706,
+"reason": "conversational/ui",
+"text": "Check answers"
+},
+{
+"line": 821,
+"reason": "conversational/ui",
+"text": "I've aligned the reading with the three uploaded books rather than asking you to read entire chapters unnecessarily."
+},
+{
+"line": 883,
+"reason": "conversational/ui",
+"text": "Chapter 1 learning progress"
+},
+{
+"line": 885,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 887,
+"reason": "conversational/ui",
+"text": "0 of 10 completed"
+},
+{
+"line": 911,
+"reason": "conversational/ui",
+"text": "Chapter 2 of 11"
+},
+{
+"line": 935,
+"reason": "conversational/ui",
+"text": "Chapter 1 is now complete."
+}
+]

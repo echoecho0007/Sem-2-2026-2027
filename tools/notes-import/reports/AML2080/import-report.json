@@ -1,0 +1,193 @@
+{
+ "course": "AML2080",
+ "source": "source_txt/AML2080.txt",
+ "sourceSha256": "bf800e6801e1f372716c4acbeea25dadd47c990ebe4aaab5cd6a8edb873839ba",
+ "sourceLines": 10601,
+ "chapters": [
+  {
+   "webImages": 4,
+   "visuals": 0,
+   "tools": 2,
+   "number": 1,
+   "title": "Introduction to Heat Transfer",
+   "lines": [
+    5,
+    849
+   ],
+   "blocks": 387,
+   "sections": 15,
+   "removed": 5
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 2,
+   "number": 2,
+   "title": "Fundamentals of Conduction",
+   "lines": [
+    854,
+    1928
+   ],
+   "blocks": 454,
+   "sections": 11,
+   "removed": 23
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 1,
+   "number": 3,
+   "title": "One-Dimensional Steady-State Conduction",
+   "lines": [
+    1933,
+    3039
+   ],
+   "blocks": 452,
+   "sections": 7,
+   "removed": 32
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 1,
+   "number": 5,
+   "title": "Transient Conduction",
+   "lines": [
+    3042,
+    3885
+   ],
+   "blocks": 365,
+   "sections": 23,
+   "removed": 10
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 1,
+   "number": 6,
+   "title": "Transient Conduction II — Spatial Effects and Semi-Infinite Solids",
+   "lines": [
+    3886,
+    4769
+   ],
+   "blocks": 353,
+   "sections": 16,
+   "removed": 8
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 1,
+   "number": 7,
+   "title": "Convection Fundamentals and Scaling",
+   "lines": [
+    4770,
+    5951
+   ],
+   "blocks": 488,
+   "sections": 21,
+   "removed": 30
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 1,
+   "number": 8,
+   "title": "External Forced Convection",
+   "lines": [
+    5954,
+    6485
+   ],
+   "blocks": 219,
+   "sections": 14,
+   "removed": 22
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 1,
+   "number": 9,
+   "title": "Internal Forced Convection",
+   "lines": [
+    6488,
+    7101
+   ],
+   "blocks": 270,
+   "sections": 16,
+   "removed": 12
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 1,
+   "number": 10,
+   "title": "Free (Natural) Convection",
+   "lines": [
+    7104,
+    7730
+   ],
+   "blocks": 273,
+   "sections": 19,
+   "removed": 7
+  },
+  {
+   "webImages": 4,
+   "visuals": 0,
+   "tools": 1,
+   "number": 11,
+   "title": "Heat Exchangers",
+   "lines": [
+    7733,
+    8327
+   ],
+   "blocks": 253,
+   "sections": 14,
+   "removed": 17
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 1,
+   "number": 12,
+   "title": "Heat Exchangers II — Effectiveness–NTU",
+   "lines": [
+    8330,
+    8926
+   ],
+   "blocks": 249,
+   "sections": 17,
+   "removed": 20
+  },
+  {
+   "webImages": 3,
+   "visuals": 0,
+   "tools": 1,
+   "number": 13,
+   "title": "Radiation Properties and Laws",
+   "lines": [
+    8927,
+    9532
+   ],
+   "blocks": 258,
+   "sections": 17,
+   "removed": 18
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 2,
+   "number": 14,
+   "title": "View Factors, Diffuse-Grey Radiation Networks and Gas Radiation",
+   "lines": [
+    9535,
+    10601
+   ],
+   "blocks": 445,
+   "sections": 14,
+   "removed": 29
+  }
+ ],
+ "webImages": 11,
+ "visuals": 0,
+ "tools": 16
+}

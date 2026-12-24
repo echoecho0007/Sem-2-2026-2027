@@ -1,0 +1,552 @@
+[
+{
+"line": 3751,
+"reason": "chapter banner",
+"text": "### Chapter 3: Mechanics of Epithelial Tissues"
+},
+{
+"line": 3913,
+"reason": "tool control label",
+"text": "Effective junction stiffness20 nN/μm"
+},
+{
+"line": 3915,
+"reason": "tool control label",
+"text": "Relative displacement1.0 μm"
+},
+{
+"line": 3917,
+"reason": "tool control label",
+"text": "Transmitted force"
+},
+{
+"line": 3919,
+"reason": "tool readout",
+"text": "20.00 nN"
+},
+{
+"line": 3921,
+"reason": "tool control label",
+"text": "Stored energy"
+},
+{
+"line": 3923,
+"reason": "tool readout",
+"text": "10.00 fJ"
+},
+{
+"line": 3925,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 4062,
+"reason": "tool control label",
+"text": "Parallel rows4"
+},
+{
+"line": 4064,
+"reason": "tool control label",
+"text": "Cells per row6"
+},
+{
+"line": 4066,
+"reason": "tool control label",
+"text": "Individual cell stiffness30 nN/μm"
+},
+{
+"line": 4068,
+"reason": "tool control label",
+"text": "Applied force60 nN"
+},
+{
+"line": 4070,
+"reason": "tool control label",
+"text": "Sheet stiffness"
+},
+{
+"line": 4072,
+"reason": "tool readout",
+"text": "20.00 nN/μm"
+},
+{
+"line": 4074,
+"reason": "tool control label",
+"text": "Total extension"
+},
+{
+"line": 4076,
+"reason": "tool readout",
+"text": "3.00 μm"
+},
+{
+"line": 4078,
+"reason": "tool control label",
+"text": "Force per row"
+},
+{
+"line": 4080,
+"reason": "tool readout",
+"text": "15.00 nN"
+},
+{
+"line": 4082,
+"reason": "tool control label",
+"text": "Total cells"
+},
+{
+"line": 4084,
+"reason": "tool readout",
+"text": "24"
+},
+{
+"line": 4086,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 4293,
+"reason": "tool control label",
+"text": "Horizontal strain εxx10.0%"
+},
+{
+"line": 4295,
+"reason": "tool control label",
+"text": "Vertical strain εyy-3.0%"
+},
+{
+"line": 4297,
+"reason": "tool control label",
+"text": "Engineering shear strain8.0%"
+},
+{
+"line": 4299,
+"reason": "tool control label",
+"text": "Young's modulus10 kPa"
+},
+{
+"line": 4301,
+"reason": "tool control label",
+"text": "Poisson's ratio0.30"
+},
+{
+"line": 4303,
+"reason": "tool control label",
+"text": "σxx"
+},
+{
+"line": 4305,
+"reason": "tool readout",
+"text": "1.000"
+},
+{
+"line": 4307,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 4309,
+"reason": "tool control label",
+"text": "σyy"
+},
+{
+"line": 4311,
+"reason": "tool readout",
+"text": "0.000"
+},
+{
+"line": 4313,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 4315,
+"reason": "tool control label",
+"text": "τxy"
+},
+{
+"line": 4317,
+"reason": "tool readout",
+"text": "0.308"
+},
+{
+"line": 4319,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 4321,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 4374,
+"reason": "tool control label",
+"text": "Nonlinear response"
+},
+{
+"line": 4376,
+"reason": "tool control label",
+"text": "Linear reference"
+},
+{
+"line": 4378,
+"reason": "tool control label",
+"text": "Initial modulus5 kPa"
+},
+{
+"line": 4380,
+"reason": "tool control label",
+"text": "Nonlinearity coefficient β80 kPa"
+},
+{
+"line": 4382,
+"reason": "tool control label",
+"text": "Selected strain30%"
+},
+{
+"line": 4384,
+"reason": "tool control label",
+"text": "Stress"
+},
+{
+"line": 4386,
+"reason": "tool readout",
+"text": "3.66 kPa"
+},
+{
+"line": 4388,
+"reason": "tool control label",
+"text": "Tangent modulus"
+},
+{
+"line": 4390,
+"reason": "tool readout",
+"text": "26.60 kPa"
+},
+{
+"line": 4392,
+"reason": "tool control label",
+"text": "Secant modulus"
+},
+{
+"line": 4394,
+"reason": "tool readout",
+"text": "12.20 kPa"
+},
+{
+"line": 4396,
+"reason": "tool control label",
+"text": "Energy density"
+},
+{
+"line": 4587,
+"reason": "tool control label",
+"text": "Number of vertices6"
+},
+{
+"line": 4589,
+"reason": "tool control label",
+"text": "Circumradius5.0 μm"
+},
+{
+"line": 4591,
+"reason": "tool control label",
+"text": "Preferred area65 μm²"
+},
+{
+"line": 4593,
+"reason": "tool control label",
+"text": "Preferred perimeter30 μm"
+},
+{
+"line": 4595,
+"reason": "tool control label",
+"text": "Area penalty KA0.05 fJ/μm⁴"
+},
+{
+"line": 4597,
+"reason": "tool control label",
+"text": "Perimeter penalty KP1.0 fJ/μm²"
+},
+{
+"line": 4599,
+"reason": "tool control label",
+"text": "Actual area"
+},
+{
+"line": 4684,
+"reason": "tool control label",
+"text": "Polygon sides6"
+},
+{
+"line": 4686,
+"reason": "tool control label",
+"text": "Horizontal stretch ratio1.00"
+},
+{
+"line": 4688,
+"reason": "tool control label",
+"text": "Measured geometric shape index"
+},
+{
+"line": 4690,
+"reason": "tool readout",
+"text": "3.7224"
+},
+{
+"line": 4692,
+"reason": "tool control label",
+"text": "Independent target shape index p₀3.75"
+},
+{
+"line": 4694,
+"reason": "tool control label",
+"text": "Below the illustrative rigidity threshold"
+},
+{
+"line": 4696,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 4779,
+"reason": "tool control label",
+"text": "Equilibrium modulus2 kPa"
+},
+{
+"line": 4781,
+"reason": "tool control label",
+"text": "Fast branch modulus5 kPa"
+},
+{
+"line": 4783,
+"reason": "tool control label",
+"text": "Slow branch modulus3 kPa"
+},
+{
+"line": 4785,
+"reason": "tool control label",
+"text": "Fast relaxation time1.0 s"
+},
+{
+"line": 4787,
+"reason": "tool control label",
+"text": "Slow relaxation time12 s"
+},
+{
+"line": 4789,
+"reason": "tool control label",
+"text": "Observation time5.0 s"
+},
+{
+"line": 4791,
+"reason": "tool control label",
+"text": "Current relaxation modulus"
+},
+{
+"line": 4793,
+"reason": "tool readout",
+"text": "4.01 kPa"
+},
+{
+"line": 4795,
+"reason": "tool control label",
+"text": "Stress at 10% step strain"
+},
+{
+"line": 4797,
+"reason": "tool readout",
+"text": "0.401 kPa"
+},
+{
+"line": 4799,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 4897,
+"reason": "tool control label",
+"text": "Exact solution"
+},
+{
+"line": 4899,
+"reason": "tool control label",
+"text": "Euler approximation"
+},
+{
+"line": 4901,
+"reason": "tool control label",
+"text": "Stiffness k4 nN/μm"
+},
+{
+"line": 4903,
+"reason": "tool control label",
+"text": "Drag coefficient ξ4 nN·s/μm"
+},
+{
+"line": 4905,
+"reason": "tool control label",
+"text": "Numerical timestep0.5 s"
+},
+{
+"line": 4907,
+"reason": "tool control label",
+"text": "Critical timestep"
+},
+{
+"line": 4909,
+"reason": "tool readout",
+"text": "2.00 s"
+},
+{
+"line": 4911,
+"reason": "tool control label",
+"text": "Amplification factor"
+},
+{
+"line": 4913,
+"reason": "tool readout",
+"text": "0.50"
+},
+{
+"line": 4915,
+"reason": "tool control label",
+"text": "Asymptotically stable numerical solution"
+},
+{
+"line": 4917,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 5000,
+"reason": "tool control label",
+"text": "Surface viscosity ηs400 nN·h/μm"
+},
+{
+"line": 5002,
+"reason": "tool control label",
+"text": "Substrate friction ξs0.040 nN·h/μm³"
+},
+{
+"line": 5004,
+"reason": "tool control label",
+"text": "Edge velocity20 μm/h"
+},
+{
+"line": 5006,
+"reason": "tool control label",
+"text": "Screening length"
+},
+{
+"line": 5008,
+"reason": "tool readout",
+"text": "100.0 μm"
+},
+{
+"line": 5010,
+"reason": "tool control label",
+"text": "Velocity at 100 μm"
+},
+{
+"line": 5012,
+"reason": "tool readout",
+"text": "7.36 μm/h"
+},
+{
+"line": 5014,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 5115,
+"reason": "tool control label",
+"text": "Tissue elastic modulus10 kPa"
+},
+{
+"line": 5117,
+"reason": "tool control label",
+"text": "Tissue thickness10 μm"
+},
+{
+"line": 5119,
+"reason": "tool control label",
+"text": "Foundation stiffness10 MN/m³"
+},
+{
+"line": 5121,
+"reason": "tool control label",
+"text": "Compressive membrane force2.0 mN/m"
+},
+{
+"line": 5123,
+"reason": "tool control label",
+"text": "Critical wavelength"
+},
+{
+"line": 5125,
+"reason": "tool readout",
+"text": "113.0 μm"
+},
+{
+"line": 5127,
+"reason": "tool control label",
+"text": "Critical compression"
+},
+{
+"line": 5129,
+"reason": "tool readout",
+"text": "0.006 mN/m"
+},
+{
+"line": 5131,
+"reason": "tool control label",
+"text": "Poisson's ratio fixed at 0.45.Reset experiment"
+},
+{
+"line": 5188,
+"reason": "tool control label",
+"text": "Apical surface"
+},
+{
+"line": 5190,
+"reason": "tool control label",
+"text": "Basal surface"
+},
+{
+"line": 5192,
+"reason": "tool control label",
+"text": "Apical strain-15%"
+},
+{
+"line": 5194,
+"reason": "tool control label",
+"text": "Basal strain5%"
+},
+{
+"line": 5196,
+"reason": "tool control label",
+"text": "Tissue thickness20 μm"
+},
+{
+"line": 5198,
+"reason": "tool control label",
+"text": "Signed curvature"
+},
+{
+"line": 5512,
+"reason": "conversational/ui",
+"text": "0/12"
+},
+{
+"line": 5692,
+"reason": "conversational/ui",
+"text": "### Chapter 3 completed"
+},
+{
+"line": 5738,
+"reason": "conversational/ui",
+"text": "Chapter 4 will focus on finite deformation theory, deformation gradients, strain tensors, stress measures, hyperelasticity, incompressibility, Neo-Hookean and M"
+}
+]

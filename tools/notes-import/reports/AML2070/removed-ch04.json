@@ -1,0 +1,697 @@
+[
+{
+"line": 5746,
+"reason": "chapter banner",
+"text": "### Chapter 4 — Nonlinear Mechanics of Soft Tissues"
+},
+{
+"line": 5748,
+"reason": "course banner",
+"text": "### AML2070 · Biomechanics | Module 4 of 9"
+},
+{
+"line": 5754,
+"reason": "conversational/ui",
+"text": "Course completion"
+},
+{
+"line": 5756,
+"reason": "conversational/ui",
+"text": "### 44.4%"
+},
+{
+"line": 5758,
+"reason": "conversational/ui",
+"text": "Chapter 4 / 9"
+},
+{
+"line": 5760,
+"reason": "conversational/ui",
+"text": "✓ Foundations"
+},
+{
+"line": 5762,
+"reason": "conversational/ui",
+"text": "✓ Cell mechanics"
+},
+{
+"line": 5764,
+"reason": "conversational/ui",
+"text": "✓ Epithelial tissues"
+},
+{
+"line": 5879,
+"reason": "tool control label",
+"text": "● Stress curve● Secant● Tangent"
+},
+{
+"line": 5881,
+"reason": "tool control label",
+"text": "Stress parameter A"
+},
+{
+"line": 5883,
+"reason": "tool control label",
+"text": "5 kPa"
+},
+{
+"line": 5885,
+"reason": "tool control label",
+"text": "Nonlinearity B"
+},
+{
+"line": 5887,
+"reason": "tool control label",
+"text": "8"
+},
+{
+"line": 5889,
+"reason": "tool control label",
+"text": "Applied strain"
+},
+{
+"line": 5891,
+"reason": "tool control label",
+"text": "15"
+},
+{
+"line": 5893,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 5895,
+"reason": "tool control label",
+"text": "Stress"
+},
+{
+"line": 5897,
+"reason": "tool readout",
+"text": "11.60"
+},
+{
+"line": 5899,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 5901,
+"reason": "tool control label",
+"text": "Tangent modulus"
+},
+{
+"line": 5903,
+"reason": "tool readout",
+"text": "132.80"
+},
+{
+"line": 5905,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 5907,
+"reason": "tool control label",
+"text": "Secant modulus"
+},
+{
+"line": 5909,
+"reason": "tool readout",
+"text": "77.34"
+},
+{
+"line": 5911,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 5913,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 5945,
+"reason": "tool control label",
+"text": "Stretch ratio λ"
+},
+{
+"line": 5947,
+"reason": "tool readout",
+"text": "1.50"
+},
+{
+"line": 5949,
+"reason": "tool control label",
+"text": "Engineering"
+},
+{
+"line": 5951,
+"reason": "tool control label",
+"text": "0.5000"
+},
+{
+"line": 5953,
+"reason": "tool control label",
+"text": "Green–Lagrange"
+},
+{
+"line": 5955,
+"reason": "tool control label",
+"text": "0.6250"
+},
+{
+"line": 5957,
+"reason": "tool control label",
+"text": "Logarithmic"
+},
+{
+"line": 5959,
+"reason": "tool control label",
+"text": "0.4055"
+},
+{
+"line": 6047,
+"reason": "tool control label",
+"text": "Longitudinal stretch"
+},
+{
+"line": 6049,
+"reason": "tool control label",
+"text": "1.60"
+},
+{
+"line": 6051,
+"reason": "tool control label",
+"text": "Lateral stretch"
+},
+{
+"line": 6053,
+"reason": "tool readout",
+"text": "0.791"
+},
+{
+"line": 6055,
+"reason": "tool control label",
+"text": "Area ratio"
+},
+{
+"line": 6057,
+"reason": "tool readout",
+"text": "0.625"
+},
+{
+"line": 6059,
+"reason": "tool control label",
+"text": "Volume ratio"
+},
+{
+"line": 6061,
+"reason": "tool readout",
+"text": "1.000"
+},
+{
+"line": 6242,
+"reason": "tool control label",
+"text": "● Neo-Hookean● Mooney–Rivlin● Ogden"
+},
+{
+"line": 6244,
+"reason": "tool control label",
+"text": "Initial shear modulus"
+},
+{
+"line": 6246,
+"reason": "tool control label",
+"text": "5 kPa"
+},
+{
+"line": 6248,
+"reason": "tool control label",
+"text": "Ogden exponent"
+},
+{
+"line": 6250,
+"reason": "tool control label",
+"text": "6.0"
+},
+{
+"line": 6252,
+"reason": "tool control label",
+"text": "Mooney–Rivlin parameter fraction"
+},
+{
+"line": 6254,
+"reason": "tool control label",
+"text": "0.35"
+},
+{
+"line": 6347,
+"reason": "tool control label",
+"text": "Initial fibre angle"
+},
+{
+"line": 6349,
+"reason": "tool control label",
+"text": "30°"
+},
+{
+"line": 6351,
+"reason": "tool control label",
+"text": "Applied longitudinal stretch"
+},
+{
+"line": 6353,
+"reason": "tool control label",
+"text": "1.30"
+},
+{
+"line": 6355,
+"reason": "tool control label",
+"text": "Fibre stretch"
+},
+{
+"line": 6357,
+"reason": "tool readout",
+"text": "1.2082"
+},
+{
+"line": 6359,
+"reason": "tool control label",
+"text": "Fibre invariant I₄"
+},
+{
+"line": 6361,
+"reason": "tool readout",
+"text": "1.4598"
+},
+{
+"line": 6438,
+"reason": "tool control label",
+"text": "Equilibrium modulus"
+},
+{
+"line": 6440,
+"reason": "tool control label",
+"text": "3.0"
+},
+{
+"line": 6442,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 6444,
+"reason": "tool control label",
+"text": "Fast branch modulus"
+},
+{
+"line": 6446,
+"reason": "tool control label",
+"text": "7.0"
+},
+{
+"line": 6448,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 6450,
+"reason": "tool control label",
+"text": "Slow branch modulus"
+},
+{
+"line": 6452,
+"reason": "tool control label",
+"text": "5.0"
+},
+{
+"line": 6454,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 6456,
+"reason": "tool control label",
+"text": "Fast relaxation time"
+},
+{
+"line": 6458,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 6460,
+"reason": "tool control label",
+"text": "s"
+},
+{
+"line": 6462,
+"reason": "tool control label",
+"text": "Slow relaxation time"
+},
+{
+"line": 6464,
+"reason": "tool control label",
+"text": "8.0"
+},
+{
+"line": 6466,
+"reason": "tool control label",
+"text": "s"
+},
+{
+"line": 6468,
+"reason": "tool control label",
+"text": "Observation time"
+},
+{
+"line": 6470,
+"reason": "tool control label",
+"text": "5.0"
+},
+{
+"line": 6472,
+"reason": "tool control label",
+"text": "s"
+},
+{
+"line": 6474,
+"reason": "tool control label",
+"text": "Current modulus"
+},
+{
+"line": 6476,
+"reason": "tool readout",
+"text": "5.72 kPa"
+},
+{
+"line": 6478,
+"reason": "conversational/ui",
+"text": "Stress remaining"
+},
+{
+"line": 6480,
+"reason": "conversational/ui",
+"text": "### 38.2%"
+},
+{
+"line": 6565,
+"reason": "tool control label",
+"text": "● Normalized strain● Normalized stress"
+},
+{
+"line": 6567,
+"reason": "tool control label",
+"text": "Loading frequency"
+},
+{
+"line": 6569,
+"reason": "tool readout",
+"text": "1.0 Hz"
+},
+{
+"line": 6571,
+"reason": "tool control label",
+"text": "Relaxation time"
+},
+{
+"line": 6573,
+"reason": "tool control label",
+"text": "0.5 s"
+},
+{
+"line": 6575,
+"reason": "tool control label",
+"text": "Storage modulus"
+},
+{
+"line": 6577,
+"reason": "tool readout",
+"text": "9.36"
+},
+{
+"line": 6579,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 6581,
+"reason": "tool control label",
+"text": "Loss modulus"
+},
+{
+"line": 6583,
+"reason": "tool readout",
+"text": "2.02"
+},
+{
+"line": 6585,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 6587,
+"reason": "tool control label",
+"text": "Phase angle"
+},
+{
+"line": 6589,
+"reason": "tool readout",
+"text": "12.2°"
+},
+{
+"line": 6628,
+"reason": "tool control label",
+"text": "Storage modulus"
+},
+{
+"line": 6630,
+"reason": "tool control label",
+"text": "10 kPa"
+},
+{
+"line": 6632,
+"reason": "tool control label",
+"text": "Loss modulus"
+},
+{
+"line": 6634,
+"reason": "tool control label",
+"text": "4 kPa"
+},
+{
+"line": 6636,
+"reason": "tool control label",
+"text": "Strain amplitude"
+},
+{
+"line": 6638,
+"reason": "tool control label",
+"text": "10"
+},
+{
+"line": 6640,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 6642,
+"reason": "tool control label",
+"text": "Energy dissipated per unit volume per cycle"
+},
+{
+"line": 6721,
+"reason": "tool control label",
+"text": "● Passive● Active● Total"
+},
+{
+"line": 6723,
+"reason": "tool control label",
+"text": "Activation level"
+},
+{
+"line": 6725,
+"reason": "tool control label",
+"text": "60"
+},
+{
+"line": 6727,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 6729,
+"reason": "tool control label",
+"text": "Fibre stretch"
+},
+{
+"line": 6731,
+"reason": "tool control label",
+"text": "1.15"
+},
+{
+"line": 6733,
+"reason": "tool control label",
+"text": "Passive"
+},
+{
+"line": 6735,
+"reason": "tool readout",
+"text": "4.6"
+},
+{
+"line": 6737,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 6739,
+"reason": "tool control label",
+"text": "ActivekPa"
+},
+{
+"line": 6741,
+"reason": "tool control label",
+"text": "TotalkPa"
+},
+{
+"line": 6802,
+"reason": "tool control label",
+"text": "Internal pressure"
+},
+{
+"line": 6804,
+"reason": "tool control label",
+"text": "12 kPa"
+},
+{
+"line": 6806,
+"reason": "tool control label",
+"text": "Chamber radius"
+},
+{
+"line": 6808,
+"reason": "tool control label",
+"text": "30 mm"
+},
+{
+"line": 6810,
+"reason": "tool control label",
+"text": "Wall thickness"
+},
+{
+"line": 6812,
+"reason": "tool control label",
+"text": "6 mm"
+},
+{
+"line": 6814,
+"reason": "tool control label",
+"text": "Estimated wall stress"
+},
+{
+"line": 6816,
+"reason": "tool readout",
+"text": "30.00 kPa"
+},
+{
+"line": 6933,
+"reason": "tool control label",
+"text": "Engineering shear strain"
+},
+{
+"line": 6935,
+"reason": "tool control label",
+"text": "0.50"
+},
+{
+"line": 6937,
+"reason": "tool control label",
+"text": "Shear modulus"
+},
+{
+"line": 6939,
+"reason": "tool control label",
+"text": "2.0 kPa"
+},
+{
+"line": 6941,
+"reason": "tool control label",
+"text": "Shear stress"
+},
+{
+"line": 6943,
+"reason": "tool readout",
+"text": "1.00"
+},
+{
+"line": 6945,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 6947,
+"reason": "tool control label",
+"text": "Energy density"
+},
+{
+"line": 6949,
+"reason": "tool readout",
+"text": "250.0"
+},
+{
+"line": 6951,
+"reason": "tool control label",
+"text": "J/m³"
+},
+{
+"line": 6953,
+"reason": "tool control label",
+"text": "Volume ratio"
+},
+{
+"line": 6955,
+"reason": "tool readout",
+"text": "1.00"
+},
+{
+"line": 7006,
+"reason": "tool control label",
+"text": "Drainage length"
+},
+{
+"line": 7008,
+"reason": "tool control label",
+"text": "2.0 mm"
+},
+{
+"line": 7010,
+"reason": "tool control label",
+"text": "Effective diffusivity"
+},
+{
+"line": 7012,
+"reason": "tool control label",
+"text": "0.20 mm²/s"
+},
+{
+"line": 7014,
+"reason": "tool control label",
+"text": "Characteristic redistribution time"
+},
+{
+"line": 7016,
+"reason": "tool readout",
+"text": "20.00 s"
+},
+{
+"line": 7460,
+"reason": "conversational/ui",
+"text": "### Chapter 4 completed"
+},
+{
+"line": 7482,
+"reason": "conversational/ui",
+"text": "Chapter 5 will explore skeletal muscle contraction, sarcomeres, force–length and force–velocity relationships, Hill-type muscle models, tendon mechanics, bone m"
+}
+]

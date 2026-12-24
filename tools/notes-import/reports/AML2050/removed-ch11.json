@@ -1,0 +1,72 @@
+[
+{
+"line": 20490,
+"reason": "chapter banner",
+"text": "### Chapter 11 — Separation of Variables and Fourier Series Methods"
+},
+{
+"line": 21031,
+"reason": "tool control label",
+"text": "Odd extensionEven extension"
+},
+{
+"line": 21033,
+"reason": "tool readout",
+"text": "F(x)=x"
+},
+{
+"line": 21035,
+"reason": "tool control label",
+"text": "Only sine coefficients are required."
+},
+{
+"line": 21478,
+"reason": "conversational/ui",
+"text": "90.48%"
+},
+{
+"line": 21482,
+"reason": "conversational/ui",
+"text": "67.03%"
+},
+{
+"line": 21486,
+"reason": "conversational/ui",
+"text": "40.66%"
+},
+{
+"line": 21490,
+"reason": "conversational/ui",
+"text": "20.19%"
+},
+{
+"line": 21494,
+"reason": "conversational/ui",
+"text": "8.21%"
+},
+{
+"line": 21498,
+"reason": "conversational/ui",
+"text": "2.73%"
+},
+{
+"line": 22414,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 22466,
+"reason": "conversational/ui",
+"text": "Interactive tool recreation description: Create a chapter mastery checklist containing 24 independently selectable learning objectives. Display a circular cyan "
+},
+{
+"line": 22516,
+"reason": "conversational/ui",
+"text": "### Chapter 11 completed"
+},
+{
+"line": 22534,
+"reason": "conversational/ui",
+"text": "All visual and interactive components include recreation descriptions for Academic Hub integration."
+}
+]

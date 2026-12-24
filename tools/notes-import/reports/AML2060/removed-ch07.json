@@ -1,0 +1,102 @@
+[
+{
+"line": 5537,
+"reason": "chapter banner",
+"text": "### AML2060 — Chapter 7: Motion and Vibration Measurements"
+},
+{
+"line": 5621,
+"reason": "tool control label",
+"text": "Displacement amplitude 2.0 mm"
+},
+{
+"line": 5623,
+"reason": "tool control label",
+"text": "Vibration frequency 10 Hz"
+},
+{
+"line": 5625,
+"reason": "tool control label",
+"text": "Angular frequency"
+},
+{
+"line": 5627,
+"reason": "tool readout",
+"text": "62.83"
+},
+{
+"line": 5629,
+"reason": "tool control label",
+"text": "rad/s"
+},
+{
+"line": 5631,
+"reason": "tool control label",
+"text": "Velocity amplitude"
+},
+{
+"line": 5633,
+"reason": "tool readout",
+"text": "125.66"
+},
+{
+"line": 5635,
+"reason": "tool control label",
+"text": "mm/s"
+},
+{
+"line": 5637,
+"reason": "tool control label",
+"text": "Acceleration amplitude"
+},
+{
+"line": 6015,
+"reason": "tool control label",
+"text": "Damping ratio, ζ 0.70"
+},
+{
+"line": 6017,
+"reason": "tool control label",
+"text": "Frequency ratio, r 2.00"
+},
+{
+"line": 6019,
+"reason": "tool control label",
+"text": "Relative displacement amplitude ratio"
+},
+{
+"line": 6021,
+"reason": "tool readout",
+"text": "0.975"
+},
+{
+"line": 6023,
+"reason": "tool readout",
+"text": "\\\\frac{Z_0}{X_0}=0.975Transition region"
+},
+{
+"line": 6458,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 6488,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 6512,
+"reason": "conversational/ui",
+"text": "Chapter 7 complete"
+},
+{
+"line": 6514,
+"reason": "conversational/ui",
+"text": "### Next: Chapter 8 — Dimensional Measurement"
+},
+{
+"line": 6516,
+"reason": "next-chapter preview",
+"text": "The next chapter in Nakra and Chaudhry is Chapter 8: Dimensional Measurement, covering linear dimensional gauging, mechanical and electromechanical devices, pne"
+}
+]

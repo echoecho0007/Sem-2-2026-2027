@@ -1,0 +1,232 @@
+[
+{
+"line": 1744,
+"reason": "chapter banner",
+"text": "### AML2060 — Chapter 3: Dynamic Characteristics and Response of Instruments"
+},
+{
+"line": 2035,
+"reason": "tool control label",
+"text": "Time constant"
+},
+{
+"line": 2037,
+"reason": "tool readout",
+"text": "5.0 s"
+},
+{
+"line": 2039,
+"reason": "tool control label",
+"text": "Elapsed time"
+},
+{
+"line": 2041,
+"reason": "tool readout",
+"text": "5.0 s"
+},
+{
+"line": 2043,
+"reason": "tool control label",
+"text": "Response achieved"
+},
+{
+"line": 2045,
+"reason": "conversational/ui",
+"text": "### 63.2%"
+},
+{
+"line": 2047,
+"reason": "tool control label",
+"text": "Final temperature change = 80°C (from 20°C to 100°C)"
+},
+{
+"line": 2049,
+"reason": "tool readout",
+"text": "70.6 °C"
+},
+{
+"line": 2051,
+"reason": "tool control label",
+"text": "Current thermometer indication"
+},
+{
+"line": 2053,
+"reason": "tool control label",
+"text": "One time constant90% rise timeFive time constants"
+},
+{
+"line": 2118,
+"reason": "tool control label",
+"text": "Input frequency"
+},
+{
+"line": 2120,
+"reason": "tool readout",
+"text": "0.10 Hz"
+},
+{
+"line": 2122,
+"reason": "tool control label",
+"text": "Time constant"
+},
+{
+"line": 2124,
+"reason": "tool readout",
+"text": "1.0 s"
+},
+{
+"line": 2126,
+"reason": "tool control label",
+"text": "Amplitude ratio"
+},
+{
+"line": 2128,
+"reason": "tool readout",
+"text": "0.847"
+},
+{
+"line": 2130,
+"reason": "tool control label",
+"text": "Phase lag"
+},
+{
+"line": 2132,
+"reason": "tool readout",
+"text": "32.1°"
+},
+{
+"line": 2134,
+"reason": "tool control label",
+"text": "Angular frequency"
+},
+{
+"line": 2136,
+"reason": "tool control label",
+"text": "0.628 rad/s"
+},
+{
+"line": 2138,
+"reason": "tool control label",
+"text": "Time delay"
+},
+{
+"line": 2140,
+"reason": "tool control label",
+"text": "0.893 s"
+},
+{
+"line": 2142,
+"reason": "tool control label",
+"text": "Relative output amplitude"
+},
+{
+"line": 2301,
+"reason": "tool control label",
+"text": "Damping ratio, ζ"
+},
+{
+"line": 2303,
+"reason": "tool readout",
+"text": "0.50"
+},
+{
+"line": 2305,
+"reason": "tool control label",
+"text": "Underdamped"
+},
+{
+"line": 2307,
+"reason": "tool control label",
+"text": "Critical value = 1.00"
+},
+{
+"line": 2377,
+"reason": "tool control label",
+"text": "Frequency ratio, r"
+},
+{
+"line": 2379,
+"reason": "tool readout",
+"text": "0.50"
+},
+{
+"line": 2381,
+"reason": "tool control label",
+"text": "Damping ratio, ζ"
+},
+{
+"line": 2383,
+"reason": "tool readout",
+"text": "0.20"
+},
+{
+"line": 2385,
+"reason": "tool control label",
+"text": "Amplitude ratio"
+},
+{
+"line": 2387,
+"reason": "tool readout",
+"text": "1.288"
+},
+{
+"line": 2389,
+"reason": "tool control label",
+"text": "Phase lag"
+},
+{
+"line": 2391,
+"reason": "tool readout",
+"text": "14.9°"
+},
+{
+"line": 2443,
+"reason": "tool control label",
+"text": "Damping ratio"
+},
+{
+"line": 2445,
+"reason": "tool readout",
+"text": "0.50"
+},
+{
+"line": 2447,
+"reason": "tool control label",
+"text": "Percentage overshoot"
+},
+{
+"line": 2449,
+"reason": "conversational/ui",
+"text": "### 16.30%"
+},
+{
+"line": 2451,
+"reason": "tool control label",
+"text": "For an underdamped second-order step response."
+},
+{
+"line": 2668,
+"reason": "conversational/ui",
+"text": "50%"
+},
+{
+"line": 2670,
+"reason": "conversational/ui",
+"text": "63.2%"
+},
+{
+"line": 2672,
+"reason": "conversational/ui",
+"text": "90%"
+},
+{
+"line": 2674,
+"reason": "conversational/ui",
+"text": "99.3%"
+},
+{
+"line": 2830,
+"reason": "conversational/ui",
+"text": "Next: Chapter 4 — We will follow the next module of the AML2060 course plan, maintaining the same chapter-wise textbook mapping, vector engineering illustration"
+}
+]

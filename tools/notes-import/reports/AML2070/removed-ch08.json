@@ -1,0 +1,797 @@
+[
+{
+"line": 14386,
+"reason": "chapter banner",
+"text": "### Chapter 8: Hemodynamics 🌊"
+},
+{
+"line": 14459,
+"reason": "tool control label",
+"text": "Model hematocrit"
+},
+{
+"line": 14461,
+"reason": "tool control label",
+"text": "45"
+},
+{
+"line": 14463,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 14465,
+"reason": "tool control label",
+"text": "Red cell volume per litre"
+},
+{
+"line": 14467,
+"reason": "tool readout",
+"text": "450 mL"
+},
+{
+"line": 14469,
+"reason": "tool control label",
+"text": "Remaining volume per litre"
+},
+{
+"line": 14471,
+"reason": "tool readout",
+"text": "550 mL"
+},
+{
+"line": 14585,
+"reason": "tool control label",
+"text": "Power-law index n"
+},
+{
+"line": 14587,
+"reason": "tool control label",
+"text": "0.60"
+},
+{
+"line": 14589,
+"reason": "tool control label",
+"text": "Consistency K"
+},
+{
+"line": 14693,
+"reason": "tool control label",
+"text": "Low-shear viscosity"
+},
+{
+"line": 14695,
+"reason": "tool control label",
+"text": "56 mPa·s"
+},
+{
+"line": 14697,
+"reason": "tool control label",
+"text": "High-shear viscosity"
+},
+{
+"line": 14699,
+"reason": "tool control label",
+"text": "3.5 mPa·s"
+},
+{
+"line": 14701,
+"reason": "tool control label",
+"text": "Characteristic time"
+},
+{
+"line": 14703,
+"reason": "tool control label",
+"text": "3.3 s"
+},
+{
+"line": 14705,
+"reason": "tool control label",
+"text": "Flow index"
+},
+{
+"line": 14707,
+"reason": "tool control label",
+"text": "0.36"
+},
+{
+"line": 14709,
+"reason": "tool control label",
+"text": "Selected shear rate"
+},
+{
+"line": 14711,
+"reason": "tool control label",
+"text": "10.00 s⁻¹"
+},
+{
+"line": 14713,
+"reason": "tool control label",
+"text": "Predicted effective viscosity"
+},
+{
+"line": 14715,
+"reason": "tool readout",
+"text": "9.100 mPa·s"
+},
+{
+"line": 14785,
+"reason": "tool control label",
+"text": "Inlet diameter"
+},
+{
+"line": 14787,
+"reason": "tool control label",
+"text": "8 mm"
+},
+{
+"line": 14789,
+"reason": "tool control label",
+"text": "Outlet diameter"
+},
+{
+"line": 14791,
+"reason": "tool control label",
+"text": "5 mm"
+},
+{
+"line": 14793,
+"reason": "tool control label",
+"text": "Inlet mean velocity"
+},
+{
+"line": 14795,
+"reason": "tool control label",
+"text": "0.20 m/s"
+},
+{
+"line": 14797,
+"reason": "tool control label",
+"text": "Outlet mean velocity"
+},
+{
+"line": 14799,
+"reason": "tool readout",
+"text": "0.512 m/s"
+},
+{
+"line": 14801,
+"reason": "tool control label",
+"text": "Conserved flow rate"
+},
+{
+"line": 14803,
+"reason": "tool readout",
+"text": "10.05 mL/s"
+},
+{
+"line": 15045,
+"reason": "tool control label",
+"text": "Vessel radius"
+},
+{
+"line": 15047,
+"reason": "tool control label",
+"text": "2.00 mm"
+},
+{
+"line": 15049,
+"reason": "tool control label",
+"text": "Vessel length"
+},
+{
+"line": 15051,
+"reason": "tool control label",
+"text": "10 cm"
+},
+{
+"line": 15053,
+"reason": "tool control label",
+"text": "Dynamic viscosity"
+},
+{
+"line": 15055,
+"reason": "tool control label",
+"text": "3.5 mPa·s"
+},
+{
+"line": 15057,
+"reason": "tool control label",
+"text": "Pressure difference"
+},
+{
+"line": 15059,
+"reason": "tool control label",
+"text": "5 mmHg"
+},
+{
+"line": 15061,
+"reason": "tool control label",
+"text": "Flow rate"
+},
+{
+"line": 15063,
+"reason": "tool readout",
+"text": "11.967"
+},
+{
+"line": 15065,
+"reason": "tool control label",
+"text": "mL/s"
+},
+{
+"line": 15067,
+"reason": "tool control label",
+"text": "Mean velocity"
+},
+{
+"line": 15069,
+"reason": "tool readout",
+"text": "0.952"
+},
+{
+"line": 15071,
+"reason": "tool control label",
+"text": "m/s"
+},
+{
+"line": 15073,
+"reason": "tool control label",
+"text": "Maximum velocity"
+},
+{
+"line": 15075,
+"reason": "tool readout",
+"text": "1.905"
+},
+{
+"line": 15077,
+"reason": "tool control label",
+"text": "m/s"
+},
+{
+"line": 15079,
+"reason": "tool control label",
+"text": "Hydraulic resistance"
+},
+{
+"line": 15081,
+"reason": "tool readout",
+"text": "5.57e+7"
+},
+{
+"line": 15083,
+"reason": "tool control label",
+"text": "Pa·s/m³"
+},
+{
+"line": 15085,
+"reason": "tool control label",
+"text": "Wall shear stress"
+},
+{
+"line": 15087,
+"reason": "tool readout",
+"text": "6.666 Pa"
+},
+{
+"line": 15089,
+"reason": "tool control label",
+"text": "Reynolds number"
+},
+{
+"line": 15091,
+"reason": "tool readout",
+"text": "1154"
+},
+{
+"line": 15115,
+"reason": "tool control label",
+"text": "Relative radius"
+},
+{
+"line": 15117,
+"reason": "tool control label",
+"text": "70"
+},
+{
+"line": 15119,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 15121,
+"reason": "tool control label",
+"text": "Remaining flow"
+},
+{
+"line": 15123,
+"reason": "conversational/ui",
+"text": "### 24.01%"
+},
+{
+"line": 15125,
+"reason": "tool control label",
+"text": "Resistance multiplier"
+},
+{
+"line": 15188,
+"reason": "tool control label",
+"text": "Power-law index"
+},
+{
+"line": 15190,
+"reason": "tool control label",
+"text": "0.40"
+},
+{
+"line": 15192,
+"reason": "tool control label",
+"text": "Maximum velocity / mean velocity"
+},
+{
+"line": 15194,
+"reason": "tool readout",
+"text": "1.571"
+},
+{
+"line": 15196,
+"reason": "tool control label",
+"text": "Newtonian"
+},
+{
+"line": 15198,
+"reason": "tool control label",
+"text": "Power-law"
+},
+{
+"line": 15333,
+"reason": "tool control label",
+"text": "Relative plug radius ξ"
+},
+{
+"line": 15335,
+"reason": "tool control label",
+"text": "0.20"
+},
+{
+"line": 15337,
+"reason": "tool control label",
+"text": "Plug area fraction"
+},
+{
+"line": 15339,
+"reason": "conversational/ui",
+"text": "### 4.0%"
+},
+{
+"line": 15341,
+"reason": "tool control label",
+"text": "Relative flow rate"
+},
+{
+"line": 15343,
+"reason": "conversational/ui",
+"text": "### 24.44%"
+},
+{
+"line": 15345,
+"reason": "tool control label",
+"text": "Newtonian"
+},
+{
+"line": 15347,
+"reason": "tool control label",
+"text": "Casson fluid"
+},
+{
+"line": 15351,
+"reason": "tool readout",
+"text": "22. Reynolds number"
+},
+{
+"line": 15401,
+"reason": "tool control label",
+"text": "Tube diameter"
+},
+{
+"line": 15403,
+"reason": "tool control label",
+"text": "6.0 mm"
+},
+{
+"line": 15405,
+"reason": "tool control label",
+"text": "Mean velocity"
+},
+{
+"line": 15407,
+"reason": "tool control label",
+"text": "0.30 m/s"
+},
+{
+"line": 15409,
+"reason": "tool control label",
+"text": "Viscosity"
+},
+{
+"line": 15411,
+"reason": "tool control label",
+"text": "3.5 mPa·s"
+},
+{
+"line": 15413,
+"reason": "tool control label",
+"text": "Reynolds number (density = 1060 kg/m³)"
+},
+{
+"line": 15415,
+"reason": "tool readout",
+"text": "545.1"
+},
+{
+"line": 15419,
+"reason": "tool readout",
+"text": "24. Entrance length"
+},
+{
+"line": 15583,
+"reason": "tool control label",
+"text": "Vessel radius"
+},
+{
+"line": 15585,
+"reason": "tool control label",
+"text": "4.0 mm"
+},
+{
+"line": 15587,
+"reason": "tool control label",
+"text": "Oscillation frequency"
+},
+{
+"line": 15589,
+"reason": "tool readout",
+"text": "1.20 Hz"
+},
+{
+"line": 15591,
+"reason": "tool control label",
+"text": "Dynamic viscosity"
+},
+{
+"line": 15593,
+"reason": "tool control label",
+"text": "3.5 mPa·s"
+},
+{
+"line": 15595,
+"reason": "tool control label",
+"text": "Womersley number"
+},
+{
+"line": 15597,
+"reason": "tool readout",
+"text": "6.044"
+},
+{
+"line": 15599,
+"reason": "tool control label",
+"text": "Stokes-layer thickness"
+},
+{
+"line": 15601,
+"reason": "tool readout",
+"text": "0.936 mm"
+},
+{
+"line": 15603,
+"reason": "tool control label",
+"text": "Strong oscillatory inertia"
+},
+{
+"line": 15758,
+"reason": "tool control label",
+"text": "Planar Womersley parameter"
+},
+{
+"line": 15760,
+"reason": "tool control label",
+"text": "5.0"
+},
+{
+"line": 15762,
+"reason": "tool control label",
+"text": "Oscillation phase"
+},
+{
+"line": 15764,
+"reason": "tool control label",
+"text": "45°"
+},
+{
+"line": 15766,
+"reason": "tool control label",
+"text": "Normalized pressure gradient"
+},
+{
+"line": 15768,
+"reason": "tool readout",
+"text": "0.707"
+},
+{
+"line": 15770,
+"reason": "tool control label",
+"text": "Normalized centre velocity"
+},
+{
+"line": 15772,
+"reason": "tool readout",
+"text": "0.729"
+},
+{
+"line": 15883,
+"reason": "tool control label",
+"text": "Number of harmonics"
+},
+{
+"line": 15885,
+"reason": "tool control label",
+"text": "3"
+},
+{
+"line": 15978,
+"reason": "tool control label",
+"text": "Fixed flow rateFixed pressure gradient"
+},
+{
+"line": 15980,
+"reason": "tool control label",
+"text": "Relative radius"
+},
+{
+"line": 15982,
+"reason": "tool control label",
+"text": "0.80"
+},
+{
+"line": 15984,
+"reason": "tool control label",
+"text": "Wall shear stress relative to reference"
+},
+{
+"line": 16052,
+"reason": "tool control label",
+"text": "Mean shear stress"
+},
+{
+"line": 16054,
+"reason": "tool readout",
+"text": "0.8 Pa"
+},
+{
+"line": 16056,
+"reason": "tool control label",
+"text": "Oscillatory amplitude"
+},
+{
+"line": 16058,
+"reason": "tool readout",
+"text": "2.0 Pa"
+},
+{
+"line": 16060,
+"reason": "tool control label",
+"text": "TAWSS"
+},
+{
+"line": 16062,
+"reason": "tool readout",
+"text": "1.377 Pa"
+},
+{
+"line": 16064,
+"reason": "tool control label",
+"text": "OSI"
+},
+{
+"line": 16066,
+"reason": "tool readout",
+"text": "0.209"
+},
+{
+"line": 16139,
+"reason": "tool control label",
+"text": "Discharge hematocrit"
+},
+{
+"line": 16141,
+"reason": "tool control label",
+"text": "45"
+},
+{
+"line": 16143,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 16145,
+"reason": "tool control label",
+"text": "Cell velocity / bulk velocity"
+},
+{
+"line": 16147,
+"reason": "tool control label",
+"text": "1.30"
+},
+{
+"line": 16149,
+"reason": "tool control label",
+"text": "Discharge hematocrit"
+},
+{
+"line": 16151,
+"reason": "conversational/ui",
+"text": "### 45.0%"
+},
+{
+"line": 16153,
+"reason": "tool control label",
+"text": "Tube hematocrit"
+},
+{
+"line": 16155,
+"reason": "conversational/ui",
+"text": "### 34.6%"
+},
+{
+"line": 16206,
+"reason": "tool control label",
+"text": "Vessel diameter"
+},
+{
+"line": 16208,
+"reason": "tool control label",
+"text": "31.62 μm"
+},
+{
+"line": 16210,
+"reason": "tool control label",
+"text": "Illustrative relative apparent viscosity"
+},
+{
+"line": 16212,
+"reason": "tool readout",
+"text": "1.905"
+},
+{
+"line": 16301,
+"reason": "tool control label",
+"text": "Relative core radius"
+},
+{
+"line": 16303,
+"reason": "tool control label",
+"text": "0.85"
+},
+{
+"line": 16305,
+"reason": "tool control label",
+"text": "Core viscosity"
+},
+{
+"line": 16307,
+"reason": "tool control label",
+"text": "5.0 mPa·s"
+},
+{
+"line": 16309,
+"reason": "tool control label",
+"text": "Plasma viscosity"
+},
+{
+"line": 16311,
+"reason": "tool control label",
+"text": "1.2 mPa·s"
+},
+{
+"line": 16313,
+"reason": "tool control label",
+"text": "Apparent viscosity"
+},
+{
+"line": 16315,
+"reason": "tool readout",
+"text": "1.989 mPa·s"
+},
+{
+"line": 16317,
+"reason": "tool control label",
+"text": "Plasma-layer thickness / R"
+},
+{
+"line": 16319,
+"reason": "conversational/ui",
+"text": "### 15.0%"
+},
+{
+"line": 16383,
+"reason": "tool control label",
+"text": "Branch 1 radius"
+},
+{
+"line": 16385,
+"reason": "tool control label",
+"text": "1.00 mm"
+},
+{
+"line": 16387,
+"reason": "tool control label",
+"text": "Branch 2 radius"
+},
+{
+"line": 16389,
+"reason": "tool control label",
+"text": "1.30 mm"
+},
+{
+"line": 16619,
+"reason": "tool control label",
+"text": "Axial mesh divisions"
+},
+{
+"line": 16621,
+"reason": "tool control label",
+"text": "20"
+},
+{
+"line": 16623,
+"reason": "tool control label",
+"text": "First orderSecond order"
+},
+{
+"line": 16625,
+"reason": "tool control label",
+"text": "Illustrative element count"
+},
+{
+"line": 16627,
+"reason": "tool readout",
+"text": "140"
+},
+{
+"line": 16629,
+"reason": "tool control label",
+"text": "Model discretization error"
+},
+{
+"line": 16631,
+"reason": "conversational/ui",
+"text": "### 0.625%"
+},
+{
+"line": 16959,
+"reason": "conversational/ui",
+"text": "0/20"
+},
+{
+"line": 17226,
+"reason": "conversational/ui",
+"text": "### CHAPTER 8 COMPLETED"
+},
+{
+"line": 17250,
+"reason": "conversational/ui",
+"text": "Chapter 8 regenerated · All nine chapters covered"
+},
+{
+"line": 17252,
+"reason": "conversational/ui",
+"text": "Reference and modelling note: The regenerated chapter follows the uploaded course plan and inspected portions of Ethier & Simmons Chapter 3. The extended cylind"
+},
+{
+"line": 17254,
+"reason": "conversational/ui",
+"text": "Chapter 8 is now fully regenerated, including the derivations, visuals, interactive tools and their descriptions. All nine chapters of AML2070 are covered! 🔥🔥"
+}
+]

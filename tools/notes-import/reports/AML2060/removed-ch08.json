@@ -1,0 +1,82 @@
+[
+{
+"line": 6526,
+"reason": "chapter banner",
+"text": "### Chapter 8 — Dimensional Metrology"
+},
+{
+"line": 7636,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 7703,
+"reason": "conversational/ui",
+"text": "Chapter 8 progress"
+},
+{
+"line": 7705,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 7727,
+"reason": "conversational/ui",
+"text": "I have completed the chapter assessment."
+},
+{
+"line": 7731,
+"reason": "conversational/ui",
+"text": "Chapter 8 completed"
+},
+{
+"line": 7733,
+"reason": "conversational/ui",
+"text": "### Next: Chapter 9 — Force Measurement"
+},
+{
+"line": 7735,
+"reason": "next-chapter preview",
+"text": "The next chapter in Nakra and Chaudhry is Force Measurement. Its contents include:"
+},
+{
+"line": 7737,
+"reason": "next-chapter preview",
+"text": "* Balance Principle of Force Measurement"
+},
+{
+"line": 7739,
+"reason": "next-chapter preview",
+"text": "* Hydraulic Load Cell"
+},
+{
+"line": 7741,
+"reason": "next-chapter preview",
+"text": "* Pneumatic Load Cell"
+},
+{
+"line": 7743,
+"reason": "next-chapter preview",
+"text": "* Elastic Force Devices"
+},
+{
+"line": 7745,
+"reason": "next-chapter preview",
+"text": "* Electromechanical Methods"
+},
+{
+"line": 7747,
+"reason": "next-chapter preview",
+"text": "* Separation of Force Components"
+},
+{
+"line": 7749,
+"reason": "next-chapter preview",
+"text": "* Calibration of Force Transducers"
+},
+{
+"line": 7751,
+"reason": "next-chapter preview",
+"text": "We will follow the textbook's actual Chapter 9 structure in the next lesson."
+}
+]

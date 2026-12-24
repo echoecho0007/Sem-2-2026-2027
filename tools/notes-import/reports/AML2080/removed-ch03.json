@@ -1,0 +1,162 @@
+[
+{
+"line": 1933,
+"reason": "chapter banner",
+"text": "### Chapter 3: One-Dimensional Steady-State Conduction"
+},
+{
+"line": 1935,
+"reason": "conversational/ui",
+"text": "Module 3 of 14Chapter 3Steady conduction"
+},
+{
+"line": 2746,
+"reason": "tool control label",
+"text": "Select geometry"
+},
+{
+"line": 2748,
+"reason": "tool control label",
+"text": "Plane wallCylinderSphere"
+},
+{
+"line": 2750,
+"reason": "tool control label",
+"text": "Thermal conductivity, k"
+},
+{
+"line": 2752,
+"reason": "tool readout",
+"text": "1.00 W/(m·K)"
+},
+{
+"line": 2754,
+"reason": "tool control label",
+"text": "Area, A"
+},
+{
+"line": 2756,
+"reason": "tool control label",
+"text": "2.00 m²"
+},
+{
+"line": 2758,
+"reason": "tool control label",
+"text": "Thickness, L"
+},
+{
+"line": 2760,
+"reason": "tool control label",
+"text": "0.10 m"
+},
+{
+"line": 2762,
+"reason": "tool control label",
+"text": "Temperature difference, ΔT"
+},
+{
+"line": 2764,
+"reason": "tool control label",
+"text": "80 K"
+},
+{
+"line": 2766,
+"reason": "tool control label",
+"text": "Calculated thermal resistance"
+},
+{
+"line": 2768,
+"reason": "tool readout",
+"text": "0.05000 K/W"
+},
+{
+"line": 2770,
+"reason": "tool control label",
+"text": "Heat-transfer rate"
+},
+{
+"line": 2772,
+"reason": "tool readout",
+"text": "1,600 W"
+},
+{
+"line": 2774,
+"reason": "tool control label",
+"text": "Equation: R = L/(kA)"
+},
+{
+"line": 2776,
+"reason": "tool control label",
+"text": "Reset calculator"
+},
+{
+"line": 2962,
+"reason": "conversational/ui",
+"text": "Chapter 3 progress"
+},
+{
+"line": 2964,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 2986,
+"reason": "conversational/ui",
+"text": "0 of 10 objectives completed."
+},
+{
+"line": 3008,
+"reason": "conversational/ui",
+"text": "### Next: Chapter 4 — Fins and Extended Surfaces"
+},
+{
+"line": 3010,
+"reason": "next-chapter preview",
+"text": "We will study how engineers increase heat transfer by extending a surface into a surrounding fluid."
+},
+{
+"line": 3012,
+"reason": "next-chapter preview",
+"text": "Topics include:"
+},
+{
+"line": 3014,
+"reason": "next-chapter preview",
+"text": "* Why fins are needed."
+},
+{
+"line": 3016,
+"reason": "next-chapter preview",
+"text": "* Fin temperature distribution."
+},
+{
+"line": 3018,
+"reason": "next-chapter preview",
+"text": "* Fin equation and its derivation."
+},
+{
+"line": 3020,
+"reason": "next-chapter preview",
+"text": "* Four common fin-tip conditions."
+},
+{
+"line": 3022,
+"reason": "next-chapter preview",
+"text": "* Fin efficiency and effectiveness."
+},
+{
+"line": 3024,
+"reason": "next-chapter preview",
+"text": "* Heat transfer from straight fins."
+},
+{
+"line": 3026,
+"reason": "next-chapter preview",
+"text": "* Practical applications in radiators, heat sinks and cooling equipment."
+},
+{
+"line": 3028,
+"reason": "next-chapter preview",
+"text": "The key transition: Chapter 3 taught us how heat moves through solid walls. Chapter 4 teaches us how to increase heat loss from a surface using fins."
+}
+]

@@ -1,0 +1,82 @@
+[
+{
+"line": 14420,
+"reason": "chapter banner",
+"text": "### Chapter 8 — Conservation Laws and Mathematical Modelling in Mechanics"
+},
+{
+"line": 14422,
+"reason": "conversational/ui",
+"text": "Chapter 8 of 14 · Engineering Mathematics and Continuum Mechanics"
+},
+{
+"line": 14821,
+"reason": "tool control label",
+"text": "Angle to surface normal"
+},
+{
+"line": 14823,
+"reason": "tool control label",
+"text": "30°"
+},
+{
+"line": 14825,
+"reason": "tool control label",
+"text": "Fluid speed"
+},
+{
+"line": 14827,
+"reason": "tool control label",
+"text": "3.0 m/s"
+},
+{
+"line": 14829,
+"reason": "tool control label",
+"text": "Surface area"
+},
+{
+"line": 14831,
+"reason": "tool control label",
+"text": "2.0 m²"
+},
+{
+"line": 14833,
+"reason": "tool control label",
+"text": "Normal velocity"
+},
+{
+"line": 14835,
+"reason": "tool readout",
+"text": "2.598 m/s"
+},
+{
+"line": 14837,
+"reason": "tool control label",
+"text": "Volumetric flux"
+},
+{
+"line": 16754,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 16822,
+"reason": "conversational/ui",
+"text": "0 of 33 objectives completed"
+},
+{
+"line": 16824,
+"reason": "conversational/ui",
+"text": "Interactive tool recreation description: Create a persistent chapter mastery tracker containing all 33 objectives. Each objective should have an independent che"
+},
+{
+"line": 16826,
+"reason": "conversational/ui",
+"text": "CHAPTER 8 COMPLETE"
+},
+{
+"line": 16858,
+"reason": "course banner",
+"text": "### AML2050 — Applied Mathematics for Engineers"
+}
+]

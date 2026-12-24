@@ -1,0 +1,267 @@
+[
+{
+"line": 7,
+"reason": "chapter banner",
+"text": "### Chapter 1: First-Order Ordinary Differential Equations"
+},
+{
+"line": 13,
+"reason": "conversational/ui",
+"text": "I'll also include detailed descriptions immediately below every visualization and interactive tool, so that they can be recreated inside your Academic Hub appli"
+},
+{
+"line": 196,
+"reason": "tool control label",
+"text": "Equation 1"
+},
+{
+"line": 198,
+"reason": "tool readout",
+"text": "y'+3y=x"
+},
+{
+"line": 200,
+"reason": "tool control label",
+"text": "Order"
+},
+{
+"line": 202,
+"reason": "tool readout",
+"text": "1"
+},
+{
+"line": 204,
+"reason": "tool control label",
+"text": "Degree"
+},
+{
+"line": 206,
+"reason": "tool readout",
+"text": "1"
+},
+{
+"line": 208,
+"reason": "tool control label",
+"text": "Linearity"
+},
+{
+"line": 210,
+"reason": "tool control label",
+"text": "Linear"
+},
+{
+"line": 212,
+"reason": "tool control label",
+"text": "Both y and y′ occur to the first power."
+},
+{
+"line": 316,
+"reason": "tool readout",
+"text": "y=x^2+1.0"
+},
+{
+"line": 318,
+"reason": "tool control label",
+"text": "Integration constant C"
+},
+{
+"line": 320,
+"reason": "tool readout",
+"text": "1.0"
+},
+{
+"line": 322,
+"reason": "tool control label",
+"text": "y(0)=1.0Reset"
+},
+{
+"line": 386,
+"reason": "tool control label",
+"text": "DecayGrowthParabolic"
+},
+{
+"line": 388,
+"reason": "tool readout",
+"text": "y'=-1.0y"
+},
+{
+"line": 390,
+"reason": "tool control label",
+"text": "Initial value y(0)"
+},
+{
+"line": 392,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 394,
+"reason": "tool control label",
+"text": "Rate coefficient k"
+},
+{
+"line": 396,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 398,
+"reason": "tool readout",
+"text": "y=2.0e^{-1.0x}"
+},
+{
+"line": 400,
+"reason": "tool control label",
+"text": "Local slopesSolution curveInitial condition"
+},
+{
+"line": 754,
+"reason": "tool readout",
+"text": "\\\\Phi(x,y)=x^2+y^2=4.0"
+},
+{
+"line": 756,
+"reason": "tool control label",
+"text": "Level curveGradientTangent"
+},
+{
+"line": 758,
+"reason": "tool control label",
+"text": "Potential value C"
+},
+{
+"line": 760,
+"reason": "tool control label",
+"text": "4.0"
+},
+{
+"line": 762,
+"reason": "tool control label",
+"text": "Position angle"
+},
+{
+"line": 764,
+"reason": "tool control label",
+"text": "40°"
+},
+{
+"line": 766,
+"reason": "tool control label",
+"text": "Point coordinates"
+},
+{
+"line": 768,
+"reason": "tool control label",
+"text": "(1.53, 1.29)"
+},
+{
+"line": 770,
+"reason": "tool control label",
+"text": "Gradient · tangent"
+},
+{
+"line": 772,
+"reason": "tool readout",
+"text": "0"
+},
+{
+"line": 1198,
+"reason": "tool readout",
+"text": "N'=0.6N\\\\left(1-\\\\frac{N}{100}\\\\right)"
+},
+{
+"line": 1200,
+"reason": "tool control label",
+"text": "Carrying capacity K"
+},
+{
+"line": 1202,
+"reason": "tool control label",
+"text": "100"
+},
+{
+"line": 1204,
+"reason": "tool control label",
+"text": "Growth coefficient r"
+},
+{
+"line": 1206,
+"reason": "tool control label",
+"text": "0.6"
+},
+{
+"line": 1208,
+"reason": "tool control label",
+"text": "Initial population N₀"
+},
+{
+"line": 1210,
+"reason": "tool control label",
+"text": "10"
+},
+{
+"line": 1212,
+"reason": "tool control label",
+"text": "Maximum growth rate rK/4"
+},
+{
+"line": 1214,
+"reason": "tool readout",
+"text": "15.00"
+},
+{
+"line": 1216,
+"reason": "tool control label",
+"text": "Population at t = 10"
+},
+{
+"line": 1218,
+"reason": "tool readout",
+"text": "97.82"
+},
+{
+"line": 1602,
+"reason": "conversational/ui",
+"text": "63.2%"
+},
+{
+"line": 1606,
+"reason": "conversational/ui",
+"text": "86.5%"
+},
+{
+"line": 1610,
+"reason": "conversational/ui",
+"text": "95.0%"
+},
+{
+"line": 1614,
+"reason": "conversational/ui",
+"text": "98.2%"
+},
+{
+"line": 1618,
+"reason": "conversational/ui",
+"text": "99.3%"
+},
+{
+"line": 1788,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 1816,
+"reason": "conversational/ui",
+"text": "Interactive tool description: A chapter mastery checklist contains twelve learning objectives. Each objective can be marked as completed independently. A green "
+},
+{
+"line": 1829,
+"reason": "conversational/ui",
+"text": "### Chapter 1 complete"
+},
+{
+"line": 1852,
+"reason": "course banner",
+"text": "### AML2050 — Applied Mathematics for Engineers"
+}
+]

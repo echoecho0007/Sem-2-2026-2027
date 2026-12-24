@@ -1,0 +1,607 @@
+[
+{
+"line": 9793,
+"reason": "chapter banner",
+"text": "### Chapter 6 — Standard Probability Distributions"
+},
+{
+"line": 9795,
+"reason": "conversational/ui",
+"text": "Chapter 6 of 14 · Reference: Sheldon Ross, A First Course in Probability"
+},
+{
+"line": 9817,
+"reason": "conversational/ui",
+"text": "Visual recreation description: Create a hierarchical tree diagram with probability distributions as the root. Divide it into two branches: discrete distribution"
+},
+{
+"line": 9862,
+"reason": "tool control label",
+"text": "Success probability p"
+},
+{
+"line": 9864,
+"reason": "tool control label",
+"text": "0.65"
+},
+{
+"line": 9866,
+"reason": "tool control label",
+"text": "Expectation"
+},
+{
+"line": 9868,
+"reason": "tool readout",
+"text": "0.650"
+},
+{
+"line": 9870,
+"reason": "tool control label",
+"text": "Variance"
+},
+{
+"line": 9872,
+"reason": "tool readout",
+"text": "0.227"
+},
+{
+"line": 10010,
+"reason": "tool control label",
+"text": "Number of trials n"
+},
+{
+"line": 10012,
+"reason": "tool control label",
+"text": "15"
+},
+{
+"line": 10014,
+"reason": "tool control label",
+"text": "Success probability p"
+},
+{
+"line": 10016,
+"reason": "tool control label",
+"text": "0.40"
+},
+{
+"line": 10018,
+"reason": "tool control label",
+"text": "Lower limit"
+},
+{
+"line": 10020,
+"reason": "tool control label",
+"text": "4"
+},
+{
+"line": 10022,
+"reason": "tool control label",
+"text": "Upper limit"
+},
+{
+"line": 10024,
+"reason": "tool control label",
+"text": "8"
+},
+{
+"line": 10026,
+"reason": "tool control label",
+"text": "Selected interval probability"
+},
+{
+"line": 10028,
+"reason": "conversational/ui",
+"text": "### 81.445%"
+},
+{
+"line": 10030,
+"reason": "tool control label",
+"text": "Mean"
+},
+{
+"line": 10032,
+"reason": "tool readout",
+"text": "6.00"
+},
+{
+"line": 10034,
+"reason": "tool control label",
+"text": "Variance"
+},
+{
+"line": 10036,
+"reason": "tool readout",
+"text": "3.60"
+},
+{
+"line": 10038,
+"reason": "tool control label",
+"text": "Std. deviation"
+},
+{
+"line": 10040,
+"reason": "tool readout",
+"text": "1.90"
+},
+{
+"line": 10042,
+"reason": "tool control label",
+"text": "Reset laboratory"
+},
+{
+"line": 10375,
+"reason": "tool control label",
+"text": "Binomial"
+},
+{
+"line": 10377,
+"reason": "tool control label",
+"text": "Poisson"
+},
+{
+"line": 10379,
+"reason": "tool control label",
+"text": "Number of binomial trials n"
+},
+{
+"line": 10381,
+"reason": "tool control label",
+"text": "20"
+},
+{
+"line": 10383,
+"reason": "tool control label",
+"text": "Fixed mean λ"
+},
+{
+"line": 10385,
+"reason": "tool control label",
+"text": "4.0"
+},
+{
+"line": 10387,
+"reason": "tool control label",
+"text": "p=\\\\frac{\\\\lambda}{n}=\\\\frac{4}{20}=0.2000Maximum PMF difference over displayed values"
+},
+{
+"line": 10389,
+"reason": "tool readout",
+"text": "0.022833"
+},
+{
+"line": 10447,
+"reason": "tool control label",
+"text": "Expected event count λ"
+},
+{
+"line": 10449,
+"reason": "tool control label",
+"text": "5.0"
+},
+{
+"line": 10451,
+"reason": "tool control label",
+"text": "Selected event count k"
+},
+{
+"line": 10453,
+"reason": "tool control label",
+"text": "3"
+},
+{
+"line": 10455,
+"reason": "tool readout",
+"text": "P(X = 3)"
+},
+{
+"line": 10457,
+"reason": "tool readout",
+"text": "0.14037"
+},
+{
+"line": 10459,
+"reason": "tool control label",
+"text": "P(X ≤ 3)"
+},
+{
+"line": 10461,
+"reason": "tool readout",
+"text": "0.26503"
+},
+{
+"line": 10463,
+"reason": "tool control label",
+"text": "Mean"
+},
+{
+"line": 10465,
+"reason": "tool readout",
+"text": "5.00"
+},
+{
+"line": 10467,
+"reason": "tool control label",
+"text": "Variance"
+},
+{
+"line": 10469,
+"reason": "tool readout",
+"text": "5.00"
+},
+{
+"line": 10471,
+"reason": "tool control label",
+"text": "Probability beyond displayed range: 0.0000%"
+},
+{
+"line": 10475,
+"reason": "tool readout",
+"text": "6.6.9 Addition property"
+},
+{
+"line": 10613,
+"reason": "tool control label",
+"text": "Lower endpoint a"
+},
+{
+"line": 10615,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 10617,
+"reason": "tool control label",
+"text": "Upper endpoint b"
+},
+{
+"line": 10619,
+"reason": "tool control label",
+"text": "8.0"
+},
+{
+"line": 10621,
+"reason": "tool control label",
+"text": "Evaluation point x"
+},
+{
+"line": 10623,
+"reason": "tool control label",
+"text": "5.0"
+},
+{
+"line": 10625,
+"reason": "tool control label",
+"text": "CDF"
+},
+{
+"line": 10627,
+"reason": "tool readout",
+"text": "0.500"
+},
+{
+"line": 10629,
+"reason": "tool control label",
+"text": "Mean"
+},
+{
+"line": 10631,
+"reason": "tool readout",
+"text": "5.00"
+},
+{
+"line": 10633,
+"reason": "tool control label",
+"text": "Variance"
+},
+{
+"line": 10635,
+"reason": "tool readout",
+"text": "3.00"
+},
+{
+"line": 10747,
+"reason": "tool control label",
+"text": "PDFCDFSurvival"
+},
+{
+"line": 10749,
+"reason": "tool control label",
+"text": "Event rate λ"
+},
+{
+"line": 10751,
+"reason": "tool control label",
+"text": "0.70"
+},
+{
+"line": 10753,
+"reason": "tool control label",
+"text": "Time t"
+},
+{
+"line": 10755,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 10757,
+"reason": "tool control label",
+"text": "P(T ≤ t)"
+},
+{
+"line": 10759,
+"reason": "conversational/ui",
+"text": "### 75.34%"
+},
+{
+"line": 10761,
+"reason": "tool readout",
+"text": "P(T > t)"
+},
+{
+"line": 10763,
+"reason": "conversational/ui",
+"text": "### 24.66%"
+},
+{
+"line": 10765,
+"reason": "tool control label",
+"text": "Mean waiting time"
+},
+{
+"line": 10767,
+"reason": "tool readout",
+"text": "1.429"
+},
+{
+"line": 10769,
+"reason": "tool control label",
+"text": "Variance"
+},
+{
+"line": 10771,
+"reason": "tool readout",
+"text": "2.041"
+},
+{
+"line": 10814,
+"reason": "tool control label",
+"text": "Elapsed time s"
+},
+{
+"line": 10816,
+"reason": "tool control label",
+"text": "3.0"
+},
+{
+"line": 10818,
+"reason": "tool control label",
+"text": "Additional time t"
+},
+{
+"line": 10820,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 10822,
+"reason": "tool control label",
+"text": "Rate λ"
+},
+{
+"line": 10824,
+"reason": "tool control label",
+"text": "0.40"
+},
+{
+"line": 10826,
+"reason": "tool control label",
+"text": "Conditional survival"
+},
+{
+"line": 10828,
+"reason": "tool readout",
+"text": "0.4493"
+},
+{
+"line": 10830,
+"reason": "tool control label",
+"text": "Fresh waiting time survival"
+},
+{
+"line": 10832,
+"reason": "tool readout",
+"text": "0.4493"
+},
+{
+"line": 10834,
+"reason": "tool readout",
+"text": "\\\\frac{e^{-\\\\lambda(s+t)}}{e^{-\\\\lambda s}}=e^{-\\\\lambda t}"
+},
+{
+"line": 10838,
+"reason": "tool readout",
+"text": "6.9 Gamma distribution"
+},
+{
+"line": 11192,
+"reason": "tool control label",
+"text": "Mean μ"
+},
+{
+"line": 11194,
+"reason": "tool control label",
+"text": "0.0"
+},
+{
+"line": 11196,
+"reason": "tool control label",
+"text": "Standard deviation σ"
+},
+{
+"line": 11198,
+"reason": "tool control label",
+"text": "1.5"
+},
+{
+"line": 11200,
+"reason": "tool control label",
+"text": "Lower integration limit a"
+},
+{
+"line": 11202,
+"reason": "tool control label",
+"text": "-1.0"
+},
+{
+"line": 11204,
+"reason": "tool control label",
+"text": "Upper integration limit b"
+},
+{
+"line": 11206,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 11208,
+"reason": "tool control label",
+"text": "Probability within the shaded region"
+},
+{
+"line": 11210,
+"reason": "conversational/ui",
+"text": "### 65.6296%"
+},
+{
+"line": 11212,
+"reason": "tool control label",
+"text": "Lower z-score"
+},
+{
+"line": 11214,
+"reason": "tool readout",
+"text": "-0.667"
+},
+{
+"line": 11216,
+"reason": "tool control label",
+"text": "Upper z-score"
+},
+{
+"line": 11218,
+"reason": "tool readout",
+"text": "1.333"
+},
+{
+"line": 11232,
+"reason": "conversational/ui",
+"text": "68.27%"
+},
+{
+"line": 11236,
+"reason": "conversational/ui",
+"text": "95.45%"
+},
+{
+"line": 11240,
+"reason": "conversational/ui",
+"text": "99.73%"
+},
+{
+"line": 11384,
+"reason": "conversational/ui",
+"text": "### 57.847%"
+},
+{
+"line": 11388,
+"reason": "conversational/ui",
+"text": "### 57.391%"
+},
+{
+"line": 11447,
+"reason": "tool control label",
+"text": "SurvivalHazard rate"
+},
+{
+"line": 11449,
+"reason": "tool control label",
+"text": "Shape k"
+},
+{
+"line": 11451,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 11453,
+"reason": "tool control label",
+"text": "Scale η"
+},
+{
+"line": 11455,
+"reason": "tool control label",
+"text": "3.0"
+},
+{
+"line": 11457,
+"reason": "tool control label",
+"text": "Evaluation time"
+},
+{
+"line": 11459,
+"reason": "tool control label",
+"text": "4.0"
+},
+{
+"line": 11461,
+"reason": "tool control label",
+"text": "Survival probability"
+},
+{
+"line": 11463,
+"reason": "conversational/ui",
+"text": "### 16.901%"
+},
+{
+"line": 11465,
+"reason": "tool control label",
+"text": "Hazard rate"
+},
+{
+"line": 11467,
+"reason": "tool readout",
+"text": "0.8889"
+},
+{
+"line": 11469,
+"reason": "tool control label",
+"text": "Increasing hazard rate"
+},
+{
+"line": 11748,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 11790,
+"reason": "conversational/ui",
+"text": "0 of 20 objectives completed"
+},
+{
+"line": 11792,
+"reason": "conversational/ui",
+"text": "Interactive tool recreation description: Create a mastery tracker with 20 independently selectable learning objectives. Display a live completion percentage, em"
+},
+{
+"line": 11794,
+"reason": "conversational/ui",
+"text": "CHAPTER 6 COMPLETE · 6 OF 14"
+},
+{
+"line": 11820,
+"reason": "course banner",
+"text": "### AML2050 — Applied Mathematics for Engineers"
+}
+]

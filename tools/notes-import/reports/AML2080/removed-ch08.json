@@ -1,0 +1,112 @@
+[
+{
+"line": 5954,
+"reason": "chapter banner",
+"text": "### AML2080 — Chapter 8: External Forced Convection"
+},
+{
+"line": 6303,
+"reason": "tool control label",
+"text": "Free-stream velocity"
+},
+{
+"line": 6305,
+"reason": "tool readout",
+"text": "5.0 m/s"
+},
+{
+"line": 6307,
+"reason": "tool control label",
+"text": "Plate length"
+},
+{
+"line": 6309,
+"reason": "tool readout",
+"text": "0.50 m"
+},
+{
+"line": 6311,
+"reason": "tool control label",
+"text": "Temperature difference"
+},
+{
+"line": 6313,
+"reason": "tool readout",
+"text": "40 K"
+},
+{
+"line": 6315,
+"reason": "tool control label",
+"text": "Plate width"
+},
+{
+"line": 6317,
+"reason": "tool readout",
+"text": "1.0 m"
+},
+{
+"line": 6319,
+"reason": "tool control label",
+"text": "Reynolds number"
+},
+{
+"line": 6321,
+"reason": "tool readout",
+"text": "157332"
+},
+{
+"line": 6323,
+"reason": "tool control label",
+"text": "Average Nusselt number"
+},
+{
+"line": 6325,
+"reason": "tool readout",
+"text": "234.6"
+},
+{
+"line": 6327,
+"reason": "tool control label",
+"text": "Average h"
+},
+{
+"line": 6329,
+"reason": "tool readout",
+"text": "12.34"
+},
+{
+"line": 6331,
+"reason": "tool control label",
+"text": "W/(m²·K)"
+},
+{
+"line": 6333,
+"reason": "tool control label",
+"text": "Heat-transfer rate"
+},
+{
+"line": 6335,
+"reason": "tool readout",
+"text": "246.8 W"
+},
+{
+"line": 6337,
+"reason": "tool control label",
+"text": "Below approximate transition Reynolds number"
+},
+{
+"line": 6430,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 6450,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 6480,
+"reason": "conversational/ui",
+"text": "Next: Chapter 9 — Internal Forced Convection, covering flow inside pipes and ducts, hydrodynamic and thermal development, fully developed laminar flow and turbu"
+}
+]

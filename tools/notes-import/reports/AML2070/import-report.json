@@ -1,0 +1,137 @@
+{
+ "course": "AML2070",
+ "source": "source_txt/AML2070.txt",
+ "sourceSha256": "2222b24a01a9804b9703f4dd62e9ecdb9d94f3cef9b535d48a924af88ad79efb",
+ "sourceLines": 20062,
+ "chapters": [
+  {
+   "webImages": 26,
+   "visuals": 23,
+   "tools": 6,
+   "number": 1,
+   "title": "Biomechanics foundations and mechanical language",
+   "lines": [
+    23,
+    1365
+   ],
+   "blocks": 557,
+   "sections": 25,
+   "removed": 67
+  },
+  {
+   "webImages": 58,
+   "visuals": 38,
+   "tools": 12,
+   "number": 2,
+   "title": "Mechanics of Cells and Cellular Constituents",
+   "lines": [
+    1372,
+    3746
+   ],
+   "blocks": 935,
+   "sections": 42,
+   "removed": 110
+  },
+  {
+   "webImages": 29,
+   "visuals": 15,
+   "tools": 11,
+   "number": 3,
+   "title": "Mechanics of Epithelial Tissues",
+   "lines": [
+    3751,
+    5743
+   ],
+   "blocks": 733,
+   "sections": 33,
+   "removed": 110
+  },
+  {
+   "webImages": 13,
+   "visuals": 14,
+   "tools": 12,
+   "number": 4,
+   "title": "Nonlinear Mechanics of Soft Tissues",
+   "lines": [
+    5746,
+    7490
+   ],
+   "blocks": 634,
+   "sections": 41,
+   "removed": 139
+  },
+  {
+   "webImages": 0,
+   "visuals": 20,
+   "tools": 14,
+   "number": 5,
+   "title": "Musculoskeletal Mechanics",
+   "lines": [
+    7493,
+    9766
+   ],
+   "blocks": 570,
+   "sections": 40,
+   "removed": 248
+  },
+  {
+   "webImages": 24,
+   "visuals": 27,
+   "tools": 13,
+   "number": 6,
+   "title": "Mechanics of Human Movement",
+   "lines": [
+    9769,
+    11908
+   ],
+   "blocks": 768,
+   "sections": 53,
+   "removed": 165
+  },
+  {
+   "webImages": 20,
+   "visuals": 27,
+   "tools": 16,
+   "number": 7,
+   "title": "Biomechanics of the Circulatory System",
+   "lines": [
+    11911,
+    14381
+   ],
+   "blocks": 888,
+   "sections": 66,
+   "removed": 208
+  },
+  {
+   "webImages": 50,
+   "visuals": 21,
+   "tools": 19,
+   "number": 8,
+   "title": "Hemodynamics",
+   "lines": [
+    14386,
+    17262
+   ],
+   "blocks": 1098,
+   "sections": 62,
+   "removed": 159
+  },
+  {
+   "webImages": 33,
+   "visuals": 12,
+   "tools": 17,
+   "number": 9,
+   "title": "Biomechanics Data Analysis",
+   "lines": [
+    17267,
+    20062
+   ],
+   "blocks": 1007,
+   "sections": 49,
+   "removed": 191
+  }
+ ],
+ "webImages": 253,
+ "visuals": 197,
+ "tools": 120
+}

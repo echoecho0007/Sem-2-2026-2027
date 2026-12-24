@@ -1,0 +1,427 @@
+[
+{
+"line": 17355,
+"reason": "chapter banner",
+"text": "### Chapter 10 — Fundamental PDEs: Heat, Wave and Laplace Equations"
+},
+{
+"line": 17357,
+"reason": "conversational/ui",
+"text": "Chapter 10 of 14 · Analytical and Physical Foundations"
+},
+{
+"line": 17473,
+"reason": "tool control label",
+"text": "Wave speed c"
+},
+{
+"line": 17475,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 17477,
+"reason": "tool control label",
+"text": "Time t"
+},
+{
+"line": 17479,
+"reason": "tool control label",
+"text": "1.50"
+},
+{
+"line": 17481,
+"reason": "tool readout",
+"text": "x_{\\\\mathrm{right}}=1.50,\\\\quad x_{\\\\mathrm{left}}=-1.50Reset time"
+},
+{
+"line": 17672,
+"reason": "tool control label",
+"text": "Observation position"
+},
+{
+"line": 17674,
+"reason": "tool control label",
+"text": "0.0"
+},
+{
+"line": 17676,
+"reason": "tool control label",
+"text": "Observation time"
+},
+{
+"line": 17678,
+"reason": "tool control label",
+"text": "1.50"
+},
+{
+"line": 17680,
+"reason": "tool control label",
+"text": "Propagation speed"
+},
+{
+"line": 17682,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 17684,
+"reason": "tool control label",
+"text": "Initial-data domain of dependence\\[-1.50,\\\\;1.50\\]"
+},
+{
+"line": 17995,
+"reason": "tool control label",
+"text": "Mode number n"
+},
+{
+"line": 17997,
+"reason": "tool control label",
+"text": "2"
+},
+{
+"line": 17999,
+"reason": "tool control label",
+"text": "Dimensionless time ct/L"
+},
+{
+"line": 18001,
+"reason": "tool control label",
+"text": "0.15"
+},
+{
+"line": 18003,
+"reason": "tool control label",
+"text": "Nodes"
+},
+{
+"line": 18005,
+"reason": "tool readout",
+"text": "3"
+},
+{
+"line": 18007,
+"reason": "tool control label",
+"text": "Antinodes"
+},
+{
+"line": 18009,
+"reason": "tool readout",
+"text": "2"
+},
+{
+"line": 18011,
+"reason": "tool control label",
+"text": "Frequency ratio"
+},
+{
+"line": 18095,
+"reason": "conversational/ui",
+"text": "90.5%"
+},
+{
+"line": 18099,
+"reason": "conversational/ui",
+"text": "9.5%"
+},
+{
+"line": 18103,
+"reason": "conversational/ui",
+"text": "100.0%"
+},
+{
+"line": 18342,
+"reason": "tool readout",
+"text": "G(x,t)=\\\\frac{e^{-x^2/(4\\\\alpha t)}}{\\\\sqrt{4\\\\pi\\\\alpha t}}"
+},
+{
+"line": 18344,
+"reason": "tool control label",
+"text": "Thermal diffusivity α"
+},
+{
+"line": 18346,
+"reason": "tool control label",
+"text": "0.50"
+},
+{
+"line": 18348,
+"reason": "tool control label",
+"text": "Elapsed time t"
+},
+{
+"line": 18350,
+"reason": "tool control label",
+"text": "0.50"
+},
+{
+"line": 18352,
+"reason": "tool control label",
+"text": "Peak value"
+},
+{
+"line": 18354,
+"reason": "tool readout",
+"text": "0.564"
+},
+{
+"line": 18356,
+"reason": "tool control label",
+"text": "Standard deviation"
+},
+{
+"line": 18358,
+"reason": "tool readout",
+"text": "0.707"
+},
+{
+"line": 18360,
+"reason": "tool control label",
+"text": "Variance"
+},
+{
+"line": 18362,
+"reason": "tool readout",
+"text": "0.500"
+},
+{
+"line": 18364,
+"reason": "tool control label",
+"text": "Total integral over ℝ"
+},
+{
+"line": 18366,
+"reason": "tool readout",
+"text": "1"
+},
+{
+"line": 18482,
+"reason": "tool control label",
+"text": "Initial profile"
+},
+{
+"line": 18484,
+"reason": "tool control label",
+"text": "Current profile"
+},
+{
+"line": 18486,
+"reason": "tool control label",
+"text": "Initial width σ₀"
+},
+{
+"line": 18488,
+"reason": "tool control label",
+"text": "0.60"
+},
+{
+"line": 18490,
+"reason": "tool control label",
+"text": "Diffusivity α"
+},
+{
+"line": 18492,
+"reason": "tool control label",
+"text": "0.50"
+},
+{
+"line": 18494,
+"reason": "tool control label",
+"text": "Elapsed time"
+},
+{
+"line": 18496,
+"reason": "tool control label",
+"text": "1.00"
+},
+{
+"line": 18498,
+"reason": "tool control label",
+"text": "Current width"
+},
+{
+"line": 18500,
+"reason": "tool readout",
+"text": "1.166"
+},
+{
+"line": 18502,
+"reason": "tool control label",
+"text": "Current peak"
+},
+{
+"line": 18504,
+"reason": "tool readout",
+"text": "0.514"
+},
+{
+"line": 18506,
+"reason": "tool control label",
+"text": "Restore initial temperature"
+},
+{
+"line": 19328,
+"reason": "tool control label",
+"text": "Boundary mode n"
+},
+{
+"line": 19330,
+"reason": "tool control label",
+"text": "1"
+},
+{
+"line": 19332,
+"reason": "tool control label",
+"text": "Aspect ratio b/a"
+},
+{
+"line": 19334,
+"reason": "tool control label",
+"text": "1.00"
+},
+{
+"line": 19336,
+"reason": "tool control label",
+"text": "u=\\\\sin(n\\\\pi x/a)\\\\frac{\\\\sinh(n\\\\pi y/a)}{\\\\sinh(n\\\\pi b/a)}Vertical attenuation factor halfway into the plate"
+},
+{
+"line": 19338,
+"reason": "tool readout",
+"text": "0.19927"
+},
+{
+"line": 19391,
+"reason": "tool control label",
+"text": "Angular mode n"
+},
+{
+"line": 19393,
+"reason": "tool control label",
+"text": "1"
+},
+{
+"line": 19395,
+"reason": "tool control label",
+"text": "Radial position r/R"
+},
+{
+"line": 19397,
+"reason": "tool control label",
+"text": "0.50"
+},
+{
+"line": 19399,
+"reason": "tool control label",
+"text": "Angular position θ"
+},
+{
+"line": 19401,
+"reason": "tool control label",
+"text": "0°"
+},
+{
+"line": 19403,
+"reason": "tool control label",
+"text": "Local field value"
+},
+{
+"line": 19405,
+"reason": "tool readout",
+"text": "0.5000"
+},
+{
+"line": 19407,
+"reason": "tool control label",
+"text": "Radial amplitude"
+},
+{
+"line": 19409,
+"reason": "tool readout",
+"text": "0.5000"
+},
+{
+"line": 19609,
+"reason": "tool readout",
+"text": "-G_{xx}=\\\\delta(x-\\\\xi),\\\\quad G(0)=G(1)=0"
+},
+{
+"line": 19611,
+"reason": "tool control label",
+"text": "Source position ξ"
+},
+{
+"line": 19613,
+"reason": "tool control label",
+"text": "0.40"
+},
+{
+"line": 19615,
+"reason": "tool control label",
+"text": "Left slope"
+},
+{
+"line": 19617,
+"reason": "tool readout",
+"text": "0.600"
+},
+{
+"line": 19619,
+"reason": "tool control label",
+"text": "Right slope"
+},
+{
+"line": 19621,
+"reason": "tool readout",
+"text": "-0.400"
+},
+{
+"line": 19623,
+"reason": "tool control label",
+"text": "Peak response"
+},
+{
+"line": 19625,
+"reason": "tool readout",
+"text": "0.2400"
+},
+{
+"line": 19627,
+"reason": "tool control label",
+"text": "Derivative jump"
+},
+{
+"line": 19629,
+"reason": "tool readout",
+"text": "−1"
+},
+{
+"line": 20351,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 20445,
+"reason": "conversational/ui",
+"text": "Interactive tool recreation description: Create a mastery tracker containing all 45 learning objectives. Each objective must have an independent checkbox. Calcu"
+},
+{
+"line": 20447,
+"reason": "conversational/ui",
+"text": "### Chapter 10 completed"
+},
+{
+"line": 20475,
+"reason": "conversational/ui",
+"text": "CHAPTER 11 · 11/14"
+},
+{
+"line": 20481,
+"reason": "conversational/ui",
+"text": "Chapter 11 will develop separation of variables systematically, including eigenvalue problems, orthogonality proofs, Sturm–Liouville operators, Fourier coeffici"
+},
+{
+"line": 20488,
+"reason": "conversational/ui",
+"text": "You're right — Chapter 10 is completed. Sorry for the unnecessary clarification. Continuing directly with AML2050, Chapter 11, in the same detailed, interactive"
+}
+]

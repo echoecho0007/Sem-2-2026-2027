@@ -1,0 +1,152 @@
+[
+{
+"line": 4770,
+"reason": "chapter banner",
+"text": "### Chapter 7: Convection Fundamentals and Scaling"
+},
+{
+"line": 5669,
+"reason": "tool control label",
+"text": "Velocity, u"
+},
+{
+"line": 5671,
+"reason": "tool control label",
+"text": "5.0 m/s"
+},
+{
+"line": 5673,
+"reason": "tool control label",
+"text": "Characteristic length, L"
+},
+{
+"line": 5675,
+"reason": "tool control label",
+"text": "0.50 m"
+},
+{
+"line": 5677,
+"reason": "tool control label",
+"text": "Density, ρ"
+},
+{
+"line": 5679,
+"reason": "tool control label",
+"text": "1.2 kg/m³"
+},
+{
+"line": 5681,
+"reason": "tool control label",
+"text": "Dynamic viscosity, μ"
+},
+{
+"line": 5683,
+"reason": "tool control label",
+"text": "1.8 × 10⁻⁵ Pa·s"
+},
+{
+"line": 5685,
+"reason": "tool control label",
+"text": "Specific heat, cₚ"
+},
+{
+"line": 5687,
+"reason": "tool control label",
+"text": "1005 J/kg·K"
+},
+{
+"line": 5689,
+"reason": "tool control label",
+"text": "Fluid thermal conductivity, k₍f₎"
+},
+{
+"line": 5691,
+"reason": "tool readout",
+"text": "0.026 W/m·K"
+},
+{
+"line": 5693,
+"reason": "tool control label",
+"text": "Assumed Nusselt number"
+},
+{
+"line": 5695,
+"reason": "tool control label",
+"text": "120"
+},
+{
+"line": 5697,
+"reason": "tool control label",
+"text": "Reynolds number"
+},
+{
+"line": 5699,
+"reason": "tool readout",
+"text": "166667"
+},
+{
+"line": 5701,
+"reason": "tool control label",
+"text": "Prandtl number"
+},
+{
+"line": 5703,
+"reason": "tool readout",
+"text": "0.70"
+},
+{
+"line": 5705,
+"reason": "tool control label",
+"text": "Peclet number"
+},
+{
+"line": 5707,
+"reason": "tool readout",
+"text": "1.16e+5"
+},
+{
+"line": 5709,
+"reason": "tool control label",
+"text": "Convection coefficient"
+},
+{
+"line": 5711,
+"reason": "tool readout",
+"text": "6.24"
+},
+{
+"line": 5713,
+"reason": "tool control label",
+"text": "W/m²·K"
+},
+{
+"line": 5715,
+"reason": "tool control label",
+"text": "Calculated thermal diffusivity: 2.156e-5 m²/s"
+},
+{
+"line": 5717,
+"reason": "tool control label",
+"text": "Reset values"
+},
+{
+"line": 5894,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 5939,
+"reason": "conversational/ui",
+"text": "### Chapter 7 completed"
+},
+{
+"line": 5943,
+"reason": "conversational/ui",
+"text": "Next: Chapter 8 — External Forced Convection."
+},
+{
+"line": 5945,
+"reason": "next-chapter preview",
+"text": "We'll study heat transfer over flat plates, cylinders and spheres, including laminar and turbulent correlations and how to select the correct correlation in num"
+}
+]

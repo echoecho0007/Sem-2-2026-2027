@@ -1,0 +1,102 @@
+[
+{
+"line": 8330,
+"reason": "chapter banner",
+"text": "### AML2080 — Chapter 12: Heat Exchangers II — Effectiveness–NTU"
+},
+{
+"line": 8334,
+"reason": "conversational/ui",
+"text": "Let's continue! 🔥 This module builds directly on Chapter 11, but solves a different kind of heat-exchanger problem."
+},
+{
+"line": 8706,
+"reason": "tool control label",
+"text": "CounterflowParallel flow"
+},
+{
+"line": 8708,
+"reason": "tool control label",
+"text": "NTU"
+},
+{
+"line": 8710,
+"reason": "tool readout",
+"text": "1.50"
+},
+{
+"line": 8712,
+"reason": "tool control label",
+"text": "Heat-exchanger transfer capacity relative to Cmin"
+},
+{
+"line": 8714,
+"reason": "tool control label",
+"text": "Capacity-rate ratio, Cr"
+},
+{
+"line": 8716,
+"reason": "tool readout",
+"text": "0.50"
+},
+{
+"line": 8718,
+"reason": "tool control label",
+"text": "Maximum heat transfer"
+},
+{
+"line": 8720,
+"reason": "tool readout",
+"text": "500 kW"
+},
+{
+"line": 8722,
+"reason": "tool control label",
+"text": "Effectiveness"
+},
+{
+"line": 8724,
+"reason": "tool readout",
+"text": "0.691"
+},
+{
+"line": 8726,
+"reason": "tool control label",
+"text": "Actual heat transfer"
+},
+{
+"line": 8728,
+"reason": "tool readout",
+"text": "345.4"
+},
+{
+"line": 8730,
+"reason": "tool control label",
+"text": "kW"
+},
+{
+"line": 8868,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 8888,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 8916,
+"reason": "conversational/ui",
+"text": "Chapter 12 complete"
+},
+{
+"line": 8918,
+"reason": "conversational/ui",
+"text": "Next: Chapter 13 — Radiation I: Properties and Laws ☀️"
+},
+{
+"line": 8920,
+"reason": "next-chapter preview",
+"text": "We'll move from heat transfer requiring material contact or fluid motion to thermal energy transfer by electromagnetic radiation."
+}
+]

@@ -1,0 +1,402 @@
+[
+{
+"line": 1856,
+"reason": "chapter banner",
+"text": "### Chapter 2: Second-Order Linear Ordinary Differential Equations"
+},
+{
+"line": 1864,
+"reason": "conversational/ui",
+"text": "In this chapter, we will develop the mathematical theory from first principles, understand the derivations, solve worked examples and explore physical behaviour"
+},
+{
+"line": 1977,
+"reason": "tool readout",
+"text": "y=x^3+(1.0)x+(0.0)"
+},
+{
+"line": 1979,
+"reason": "tool control label",
+"text": "Initial slope C₁"
+},
+{
+"line": 1981,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 1983,
+"reason": "tool control label",
+"text": "Initial position C₂"
+},
+{
+"line": 1985,
+"reason": "tool control label",
+"text": "0.0"
+},
+{
+"line": 1987,
+"reason": "tool control label",
+"text": "y(0)"
+},
+{
+"line": 1989,
+"reason": "tool readout",
+"text": "0.0"
+},
+{
+"line": 1991,
+"reason": "tool control label",
+"text": "y′(0)"
+},
+{
+"line": 1993,
+"reason": "tool readout",
+"text": "1.0"
+},
+{
+"line": 2064,
+"reason": "tool readout",
+"text": "y=(1.0)\\\\cos x+(1.0)\\\\sin x"
+},
+{
+"line": 2066,
+"reason": "tool control label",
+"text": "C₁ cos xC₂ sin xCombined solution"
+},
+{
+"line": 2068,
+"reason": "tool control label",
+"text": "C₁"
+},
+{
+"line": 2070,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 2072,
+"reason": "tool control label",
+"text": "C₂"
+},
+{
+"line": 2074,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 2076,
+"reason": "tool control label",
+"text": "Resultant amplitude"
+},
+{
+"line": 2078,
+"reason": "tool readout",
+"text": "1.414"
+},
+{
+"line": 2769,
+"reason": "tool control label",
+"text": "x=\\\\cos t,\\\\qquad v=-\\\\sin tPhase-space trajectory for m = k = 1"
+},
+{
+"line": 2771,
+"reason": "tool control label",
+"text": "Oscillation phase"
+},
+{
+"line": 2773,
+"reason": "tool control label",
+"text": "0.80 rad"
+},
+{
+"line": 2775,
+"reason": "tool control label",
+"text": "Potential energy"
+},
+{
+"line": 2777,
+"reason": "tool readout",
+"text": "0.243 J"
+},
+{
+"line": 2779,
+"reason": "tool control label",
+"text": "Kinetic energy"
+},
+{
+"line": 2781,
+"reason": "tool readout",
+"text": "0.257 J"
+},
+{
+"line": 2783,
+"reason": "tool control label",
+"text": "Total energy"
+},
+{
+"line": 2785,
+"reason": "tool readout",
+"text": "0.500 J"
+},
+{
+"line": 2906,
+"reason": "tool readout",
+"text": "\\\\ddot{x}+1.00\\\\dot{x}+4.00x=0"
+},
+{
+"line": 2908,
+"reason": "tool control label",
+"text": "Damping ratio ζ"
+},
+{
+"line": 2910,
+"reason": "tool readout",
+"text": "0.25"
+},
+{
+"line": 2912,
+"reason": "tool control label",
+"text": "Natural frequency ωₙ"
+},
+{
+"line": 2914,
+"reason": "tool control label",
+"text": "2.0 rad/s"
+},
+{
+"line": 2916,
+"reason": "tool control label",
+"text": "Undamped"
+},
+{
+"line": 2918,
+"reason": "tool control label",
+"text": "Underdamped"
+},
+{
+"line": 2920,
+"reason": "tool control label",
+"text": "Critical"
+},
+{
+"line": 2922,
+"reason": "tool control label",
+"text": "Overdamped"
+},
+{
+"line": 2924,
+"reason": "tool control label",
+"text": "Current regime"
+},
+{
+"line": 2988,
+"reason": "tool control label",
+"text": "First peak amplitude (mm)"
+},
+{
+"line": 2990,
+"reason": "tool control label",
+"text": "10.0"
+},
+{
+"line": 2992,
+"reason": "tool control label",
+"text": "Successive peak ratio A₂/A₁"
+},
+{
+"line": 2994,
+"reason": "tool control label",
+"text": "0.60"
+},
+{
+"line": 2996,
+"reason": "tool control label",
+"text": "Second amplitude"
+},
+{
+"line": 2998,
+"reason": "tool readout",
+"text": "6.00 mm"
+},
+{
+"line": 3000,
+"reason": "tool control label",
+"text": "Logarithmic decrement"
+},
+{
+"line": 3002,
+"reason": "tool readout",
+"text": "0.5108"
+},
+{
+"line": 3004,
+"reason": "tool control label",
+"text": "Estimated damping ratio"
+},
+{
+"line": 3006,
+"reason": "tool readout",
+"text": "0.0810"
+},
+{
+"line": 3157,
+"reason": "tool control label",
+"text": "y=\\\\cos(2.0\\\\ln x)Original coordinate xTransformed coordinate t = ln x"
+},
+{
+"line": 3159,
+"reason": "tool control label",
+"text": "Frequency parameter β"
+},
+{
+"line": 3161,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 3693,
+"reason": "conversational/ui",
+"text": "Visual description: The two illustrations compare a mechanical oscillator containing a mass, spring and damper with an electrical oscillator containing an induc"
+},
+{
+"line": 3717,
+"reason": "tool readout",
+"text": "1.00q''+1.0q'+4.00q=0"
+},
+{
+"line": 3719,
+"reason": "tool control label",
+"text": "Inductance L (H)"
+},
+{
+"line": 3721,
+"reason": "tool control label",
+"text": "1.00"
+},
+{
+"line": 3723,
+"reason": "tool control label",
+"text": "Capacitance C (F)"
+},
+{
+"line": 3725,
+"reason": "tool control label",
+"text": "0.25"
+},
+{
+"line": 3727,
+"reason": "tool control label",
+"text": "Resistance R (Ω)"
+},
+{
+"line": 3729,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 3731,
+"reason": "tool control label",
+"text": "Natural frequency"
+},
+{
+"line": 3733,
+"reason": "tool readout",
+"text": "2.000 rad/s"
+},
+{
+"line": 3735,
+"reason": "tool control label",
+"text": "Damping ratio"
+},
+{
+"line": 3737,
+"reason": "tool readout",
+"text": "0.250"
+},
+{
+"line": 3739,
+"reason": "tool control label",
+"text": "Critical resistance"
+},
+{
+"line": 3741,
+"reason": "tool readout",
+"text": "4.000 Ω"
+},
+{
+"line": 3743,
+"reason": "tool control label",
+"text": "Regime"
+},
+{
+"line": 3745,
+"reason": "tool control label",
+"text": "Underdamped"
+},
+{
+"line": 3747,
+"reason": "tool control label",
+"text": "Set critical resistance"
+},
+{
+"line": 3801,
+"reason": "tool control label",
+"text": "Exact sin θApproximation θ"
+},
+{
+"line": 3803,
+"reason": "tool control label",
+"text": "Angle θ"
+},
+{
+"line": 3805,
+"reason": "tool readout",
+"text": "15°"
+},
+{
+"line": 3807,
+"reason": "tool control label",
+"text": "Exact sin θ"
+},
+{
+"line": 3809,
+"reason": "tool readout",
+"text": "0.25882"
+},
+{
+"line": 3811,
+"reason": "tool control label",
+"text": "Linear approximation"
+},
+{
+"line": 3813,
+"reason": "tool readout",
+"text": "0.26180"
+},
+{
+"line": 3815,
+"reason": "tool control label",
+"text": "Relative approximation error"
+},
+{
+"line": 3817,
+"reason": "conversational/ui",
+"text": "### 1.152%"
+},
+{
+"line": 4046,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 4086,
+"reason": "conversational/ui",
+"text": "Interactive tool description: An eighteen-item checklist tracks conceptual understanding, analytical methods, mathematical proofs and engineering applications. "
+},
+{
+"line": 4099,
+"reason": "conversational/ui",
+"text": "### Chapter 2 complete"
+}
+]

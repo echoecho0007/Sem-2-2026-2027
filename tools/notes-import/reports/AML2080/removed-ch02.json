@@ -1,0 +1,117 @@
+[
+{
+"line": 854,
+"reason": "chapter banner",
+"text": "### Chapter 2: Fundamentals of Conduction"
+},
+{
+"line": 856,
+"reason": "conversational/ui",
+"text": "Module 2 of 14Chapter 2Conduction fundamentals"
+},
+{
+"line": 1001,
+"reason": "tool control label",
+"text": "Thermal conductivity, k"
+},
+{
+"line": 1003,
+"reason": "tool control label",
+"text": "50 W/(m·K)"
+},
+{
+"line": 1005,
+"reason": "tool control label",
+"text": "Area, A"
+},
+{
+"line": 1007,
+"reason": "tool control label",
+"text": "2.0 m²"
+},
+{
+"line": 1009,
+"reason": "tool control label",
+"text": "Temperature difference, ΔT"
+},
+{
+"line": 1011,
+"reason": "tool control label",
+"text": "80 K"
+},
+{
+"line": 1013,
+"reason": "tool control label",
+"text": "Wall thickness, L"
+},
+{
+"line": 1015,
+"reason": "tool control label",
+"text": "0.10 m"
+},
+{
+"line": 1017,
+"reason": "tool control label",
+"text": "Heat-transfer rate"
+},
+{
+"line": 1019,
+"reason": "tool readout",
+"text": "80,000 W"
+},
+{
+"line": 1021,
+"reason": "tool control label",
+"text": "Using"
+},
+{
+"line": 1023,
+"reason": "tool control label",
+"text": "Reset values"
+},
+{
+"line": 1408,
+"reason": "tool control label",
+"text": "1\\. Is the process steady or transient?"
+},
+{
+"line": 1410,
+"reason": "tool control label",
+"text": "Steady state"
+},
+{
+"line": 1412,
+"reason": "tool control label",
+"text": "Transient"
+},
+{
+"line": 1414,
+"reason": "tool control label",
+"text": "2\\. Is there internal heat generation?"
+},
+{
+"line": 1416,
+"reason": "tool control label",
+"text": "No generation"
+},
+{
+"line": 1418,
+"reason": "tool control label",
+"text": "Generation present"
+},
+{
+"line": 1848,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 1854,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 1876,
+"reason": "conversational/ui",
+"text": "0 of 10 objectives completed."
+}
+]

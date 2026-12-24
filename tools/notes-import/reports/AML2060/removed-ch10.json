@@ -1,0 +1,62 @@
+[
+{
+"line": 9033,
+"reason": "chapter banner",
+"text": "### Chapter 10 — Torque and Power Measurement (Dynamometers)"
+},
+{
+"line": 9105,
+"reason": "tool control label",
+"text": "Torque, T (N·m)"
+},
+{
+"line": 9107,
+"reason": "tool control label",
+"text": "Rotational speed, N (rpm)"
+},
+{
+"line": 9109,
+"reason": "tool control label",
+"text": "Angular velocity"
+},
+{
+"line": 9111,
+"reason": "tool readout",
+"text": "157.08"
+},
+{
+"line": 9113,
+"reason": "tool control label",
+"text": "rad/s"
+},
+{
+"line": 9115,
+"reason": "tool control label",
+"text": "Mechanical power"
+},
+{
+"line": 9117,
+"reason": "tool readout",
+"text": "7.854"
+},
+{
+"line": 9119,
+"reason": "tool control label",
+"text": "kW"
+},
+{
+"line": 9851,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 9857,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 9921,
+"reason": "conversational/ui",
+"text": "Chapter 10 complete. 🎯"
+}
+]

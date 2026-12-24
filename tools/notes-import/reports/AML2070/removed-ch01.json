@@ -1,0 +1,337 @@
+[
+{
+"line": 23,
+"reason": "chapter banner",
+"text": "### Chapter 1 — Biomechanics foundations and mechanical language"
+},
+{
+"line": 212,
+"reason": "tool control label",
+"text": "Applied force100 N"
+},
+{
+"line": 214,
+"reason": "tool control label",
+"text": "Distance from pivot20 cm"
+},
+{
+"line": 216,
+"reason": "tool control label",
+"text": "Force angle60°"
+},
+{
+"line": 218,
+"reason": "tool control label",
+"text": "Moment arm"
+},
+{
+"line": 220,
+"reason": "tool readout",
+"text": "17.32 cm"
+},
+{
+"line": 222,
+"reason": "tool control label",
+"text": "Moment magnitude"
+},
+{
+"line": 224,
+"reason": "tool readout",
+"text": "17.32 N·m"
+},
+{
+"line": 226,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 327,
+"reason": "tool control label",
+"text": "Tensile force50 N"
+},
+{
+"line": 329,
+"reason": "tool control label",
+"text": "Original cross-sectional area10 mm²"
+},
+{
+"line": 331,
+"reason": "tool control label",
+"text": "Initial length40 mm"
+},
+{
+"line": 333,
+"reason": "tool control label",
+"text": "Measured elongation4 mm"
+},
+{
+"line": 335,
+"reason": "tool control label",
+"text": "Engineering stress"
+},
+{
+"line": 337,
+"reason": "tool readout",
+"text": "5.00 MPa"
+},
+{
+"line": 339,
+"reason": "tool control label",
+"text": "Engineering strain"
+},
+{
+"line": 341,
+"reason": "conversational/ui",
+"text": "### 10.0%"
+},
+{
+"line": 343,
+"reason": "tool control label",
+"text": "Stretch ratio"
+},
+{
+"line": 345,
+"reason": "tool readout",
+"text": "1.100"
+},
+{
+"line": 347,
+"reason": "tool control label",
+"text": "Final length"
+},
+{
+"line": 349,
+"reason": "tool readout",
+"text": "44 mm"
+},
+{
+"line": 351,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 484,
+"reason": "tool control label",
+"text": "Young's modulus100 MPa"
+},
+{
+"line": 486,
+"reason": "tool control label",
+"text": "Cross-sectional area20 mm²"
+},
+{
+"line": 488,
+"reason": "tool control label",
+"text": "Original length50 mm"
+},
+{
+"line": 490,
+"reason": "tool control label",
+"text": "Stiffness"
+},
+{
+"line": 492,
+"reason": "tool readout",
+"text": "40.00 N/mm"
+},
+{
+"line": 494,
+"reason": "tool control label",
+"text": "Elongation under 10 N"
+},
+{
+"line": 496,
+"reason": "tool readout",
+"text": "0.250 mm"
+},
+{
+"line": 498,
+"reason": "tool control label",
+"text": "Compliance"
+},
+{
+"line": 500,
+"reason": "tool readout",
+"text": "0.0250 mm/N"
+},
+{
+"line": 502,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 613,
+"reason": "tool control label",
+"text": "Linear"
+},
+{
+"line": 615,
+"reason": "tool control label",
+"text": "Nonlinear"
+},
+{
+"line": 617,
+"reason": "tool control label",
+"text": "Linear coefficient a10 kPa"
+},
+{
+"line": 619,
+"reason": "tool control label",
+"text": "Nonlinear coefficient b150 kPa"
+},
+{
+"line": 621,
+"reason": "tool control label",
+"text": "Selected strain20%"
+},
+{
+"line": 623,
+"reason": "tool control label",
+"text": "Linear stress"
+},
+{
+"line": 625,
+"reason": "tool readout",
+"text": "2.00 kPa"
+},
+{
+"line": 627,
+"reason": "tool control label",
+"text": "Nonlinear stress"
+},
+{
+"line": 629,
+"reason": "tool readout",
+"text": "3.20 kPa"
+},
+{
+"line": 631,
+"reason": "tool control label",
+"text": "Nonlinear tangent modulus"
+},
+{
+"line": 633,
+"reason": "tool readout",
+"text": "28.00 kPa"
+},
+{
+"line": 635,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 663,
+"reason": "tool control label",
+"text": "CreepStress relaxation"
+},
+{
+"line": 665,
+"reason": "tool control label",
+"text": "Kelvin–Voigt model under constant stress of 5 kPa"
+},
+{
+"line": 667,
+"reason": "tool control label",
+"text": "Elastic modulus10 kPa"
+},
+{
+"line": 669,
+"reason": "tool control label",
+"text": "Viscosity coefficient20 kPa·s"
+},
+{
+"line": 671,
+"reason": "tool control label",
+"text": "Observation time4.0 s"
+},
+{
+"line": 673,
+"reason": "tool control label",
+"text": "Characteristic time"
+},
+{
+"line": 675,
+"reason": "tool readout",
+"text": "2.00 s"
+},
+{
+"line": 677,
+"reason": "tool control label",
+"text": "Current strain"
+},
+{
+"line": 679,
+"reason": "conversational/ui",
+"text": "### 43.23%"
+},
+{
+"line": 681,
+"reason": "tool readout",
+"text": "\\\\varepsilon(t)=\\\\frac{\\\\sigma_0}{E}(1-e^{-t/\\\\tau})Reset experiment"
+},
+{
+"line": 793,
+"reason": "tool control label",
+"text": "Animate Reset time"
+},
+{
+"line": 795,
+"reason": "tool control label",
+"text": "Angular amplitude40°"
+},
+{
+"line": 797,
+"reason": "tool control label",
+"text": "Frequency0.5 Hz"
+},
+{
+"line": 799,
+"reason": "tool control label",
+"text": "Time0.00 s"
+},
+{
+"line": 801,
+"reason": "tool control label",
+"text": "Angle"
+},
+{
+"line": 803,
+"reason": "tool readout",
+"text": "60.0°"
+},
+{
+"line": 805,
+"reason": "tool control label",
+"text": "Velocity"
+},
+{
+"line": 807,
+"reason": "tool readout",
+"text": "125.7"
+},
+{
+"line": 809,
+"reason": "tool control label",
+"text": "deg/s"
+},
+{
+"line": 811,
+"reason": "tool control label",
+"text": "Accelerationdeg/s²"
+},
+{
+"line": 1317,
+"reason": "conversational/ui",
+"text": "Check answers"
+},
+{
+"line": 1337,
+"reason": "conversational/ui",
+"text": "### Chapter 1 completed"
+},
+{
+"line": 1357,
+"reason": "conversational/ui",
+"text": "Chapter 2 will cover eukaryotic cell architecture, the cytoskeleton, actin filaments, microtubules, intermediate filaments, cell–matrix interactions, atomic for"
+}
+]

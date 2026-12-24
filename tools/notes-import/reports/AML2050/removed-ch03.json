@@ -1,0 +1,292 @@
+[
+{
+"line": 4117,
+"reason": "chapter banner",
+"text": "### Chapter 3 — Advanced ODE Methods and Forced Oscillations"
+},
+{
+"line": 4125,
+"reason": "course banner",
+"text": "### AML2050 — Applied Mathematics for Engineers"
+},
+{
+"line": 4129,
+"reason": "chapter banner",
+"text": "### Chapter 3: Advanced ODE Methods and Forced Oscillations"
+},
+{
+"line": 4259,
+"reason": "tool readout",
+"text": "x(t)=x_h(t)+x_p(t)"
+},
+{
+"line": 4261,
+"reason": "tool control label",
+"text": "TransientSteady-stateTotal"
+},
+{
+"line": 4263,
+"reason": "tool control label",
+"text": "Transient decay rate"
+},
+{
+"line": 4265,
+"reason": "tool control label",
+"text": "0.25"
+},
+{
+"line": 4267,
+"reason": "tool control label",
+"text": "Initial transient amplitude"
+},
+{
+"line": 4269,
+"reason": "tool control label",
+"text": "1.5"
+},
+{
+"line": 4271,
+"reason": "tool control label",
+"text": "Show individual components"
+},
+{
+"line": 4940,
+"reason": "tool control label",
+"text": "Input powerDissipated powerCommon average"
+},
+{
+"line": 4942,
+"reason": "tool control label",
+"text": "Frequency ratio"
+},
+{
+"line": 4944,
+"reason": "tool control label",
+"text": "1.00"
+},
+{
+"line": 4946,
+"reason": "tool control label",
+"text": "Damping ratio"
+},
+{
+"line": 4948,
+"reason": "tool control label",
+"text": "0.20"
+},
+{
+"line": 4950,
+"reason": "tool control label",
+"text": "Average input power"
+},
+{
+"line": 4952,
+"reason": "tool readout",
+"text": "1.250 W"
+},
+{
+"line": 4954,
+"reason": "tool control label",
+"text": "Average dissipated power"
+},
+{
+"line": 4956,
+"reason": "tool readout",
+"text": "1.250 W"
+},
+{
+"line": 5108,
+"reason": "tool control label",
+"text": "Three distinct real roots(r-1)(r+2)(r+3)=0General solutiony=C_1e^x+C_2e^{-2x}+C_3e^{-3x}Number of independent solutions"
+},
+{
+"line": 5110,
+"reason": "tool readout",
+"text": "3"
+},
+{
+"line": 5498,
+"reason": "tool control label",
+"text": "Trace τ"
+},
+{
+"line": 5500,
+"reason": "tool control label",
+"text": "-1.5"
+},
+{
+"line": 5502,
+"reason": "tool control label",
+"text": "Determinant Δ"
+},
+{
+"line": 5504,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 5506,
+"reason": "tool control label",
+"text": "Equilibrium classification"
+},
+{
+"line": 5549,
+"reason": "tool control label",
+"text": "Damping ratio"
+},
+{
+"line": 5551,
+"reason": "tool control label",
+"text": "0.15"
+},
+{
+"line": 5553,
+"reason": "tool control label",
+"text": "Initial displacement"
+},
+{
+"line": 5555,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 5557,
+"reason": "tool control label",
+"text": "Initial velocity"
+},
+{
+"line": 5559,
+"reason": "tool control label",
+"text": "0.5"
+},
+{
+"line": 5561,
+"reason": "tool control label",
+"text": "Phase portrait type"
+},
+{
+"line": 5692,
+"reason": "tool control label",
+"text": "Mass m (kg)"
+},
+{
+"line": 5694,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 5696,
+"reason": "tool control label",
+"text": "Spring stiffness k (N/m)"
+},
+{
+"line": 5698,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 5700,
+"reason": "tool control label",
+"text": "Mode 1 amplitude"
+},
+{
+"line": 5702,
+"reason": "tool control label",
+"text": "0.6"
+},
+{
+"line": 5704,
+"reason": "tool control label",
+"text": "Mode 2 amplitude"
+},
+{
+"line": 5706,
+"reason": "tool control label",
+"text": "0.4"
+},
+{
+"line": 5708,
+"reason": "tool control label",
+"text": "Time"
+},
+{
+"line": 5710,
+"reason": "tool control label",
+"text": "0.00 s"
+},
+{
+"line": 5712,
+"reason": "tool control label",
+"text": "Pure mode 1"
+},
+{
+"line": 5714,
+"reason": "tool control label",
+"text": "Pure mode 2"
+},
+{
+"line": 5716,
+"reason": "tool control label",
+"text": "First natural frequency"
+},
+{
+"line": 5718,
+"reason": "tool readout",
+"text": "1.414 rad/s"
+},
+{
+"line": 5720,
+"reason": "tool control label",
+"text": "Second natural frequency"
+},
+{
+"line": 5722,
+"reason": "tool readout",
+"text": "2.449 rad/s"
+},
+{
+"line": 5823,
+"reason": "tool control label",
+"text": "Observation time t"
+},
+{
+"line": 5825,
+"reason": "tool control label",
+"text": "4.00 s"
+},
+{
+"line": 5827,
+"reason": "tool control label",
+"text": "Input pulse duration"
+},
+{
+"line": 5829,
+"reason": "tool control label",
+"text": "2.0 s"
+},
+{
+"line": 5831,
+"reason": "tool control label",
+"text": "Numerically integrated response x(t)"
+},
+{
+"line": 5833,
+"reason": "tool readout",
+"text": "0.2689"
+},
+{
+"line": 5889,
+"reason": "conversational/ui",
+"text": "Visual descriptions for Academic Hub recreation:"
+},
+{
+"line": 6130,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 6174,
+"reason": "conversational/ui",
+"text": "Interactive tool description: A twenty-item checklist tracks theoretical, analytical and application-based learning objectives. Checking an objective increases "
+}
+]

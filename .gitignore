@@ -8,3 +8,4 @@ user-data/
 shared-vendor/
 browser-stage/
 qa-screenshots/
+__pycache__/

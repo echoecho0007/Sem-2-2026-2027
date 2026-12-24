@@ -1,0 +1,552 @@
+[
+{
+"line": 1372,
+"reason": "chapter banner",
+"text": "### Chapter 2 — Mechanics of Cells and Cellular Constituents"
+},
+{
+"line": 1581,
+"reason": "tool control label",
+"text": "Cell radius8 μm"
+},
+{
+"line": 1583,
+"reason": "tool control label",
+"text": "Surface tension0.50 mN/m"
+},
+{
+"line": 1585,
+"reason": "tool control label",
+"text": "Pressure difference"
+},
+{
+"line": 1587,
+"reason": "tool readout",
+"text": "125.00 Pa"
+},
+{
+"line": 1589,
+"reason": "tool readout",
+"text": "\\\\Delta P=\\\\frac{2T}{R}Reset experiment"
+},
+{
+"line": 1833,
+"reason": "tool control label",
+"text": "Microtubule length5 μm"
+},
+{
+"line": 1835,
+"reason": "tool control label",
+"text": "Bending rigidity EI20 pN·μm²"
+},
+{
+"line": 1837,
+"reason": "tool control label",
+"text": "Compressive force5 pN"
+},
+{
+"line": 1839,
+"reason": "tool control label",
+"text": "Critical buckling force"
+},
+{
+"line": 1841,
+"reason": "tool readout",
+"text": "7.90 pN"
+},
+{
+"line": 1843,
+"reason": "tool control label",
+"text": "Applied / critical force"
+},
+{
+"line": 1845,
+"reason": "tool readout",
+"text": "0.63"
+},
+{
+"line": 1847,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 1960,
+"reason": "tool control label",
+"text": "Cell stiffness10 pN/μm"
+},
+{
+"line": 1962,
+"reason": "tool control label",
+"text": "Matrix stiffness20 pN/μm"
+},
+{
+"line": 1964,
+"reason": "tool control label",
+"text": "Total displacement2.0 μm"
+},
+{
+"line": 1966,
+"reason": "tool control label",
+"text": "Transmitted force"
+},
+{
+"line": 1968,
+"reason": "tool readout",
+"text": "13.33 pN"
+},
+{
+"line": 1970,
+"reason": "tool control label",
+"text": "Effective stiffness"
+},
+{
+"line": 1972,
+"reason": "tool readout",
+"text": "6.67 pN/μm"
+},
+{
+"line": 1974,
+"reason": "tool control label",
+"text": "Cell deformation"
+},
+{
+"line": 1976,
+"reason": "tool readout",
+"text": "1.333 μm"
+},
+{
+"line": 1978,
+"reason": "tool control label",
+"text": "Matrix deformation"
+},
+{
+"line": 1980,
+"reason": "tool readout",
+"text": "0.667 μm"
+},
+{
+"line": 1982,
+"reason": "tool control label",
+"text": "Cell deformationMatrix deformation"
+},
+{
+"line": 1984,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 2089,
+"reason": "tool control label",
+"text": "Cell elastic modulus5 kPa"
+},
+{
+"line": 2091,
+"reason": "tool control label",
+"text": "Spherical tip radius2.0 μm"
+},
+{
+"line": 2093,
+"reason": "tool control label",
+"text": "Indentation depth0.30 μm"
+},
+{
+"line": 2095,
+"reason": "tool control label",
+"text": "Predicted indentation force"
+},
+{
+"line": 2097,
+"reason": "tool readout",
+"text": "2.039 nN"
+},
+{
+"line": 2099,
+"reason": "tool control label",
+"text": "Poisson's ratio fixed at 0.49.Reset experiment"
+},
+{
+"line": 2153,
+"reason": "tool control label",
+"text": "Trap stiffness0.08 pN/nm"
+},
+{
+"line": 2155,
+"reason": "tool control label",
+"text": "Bead displacement60 nm"
+},
+{
+"line": 2157,
+"reason": "tool control label",
+"text": "Restoring force magnitude"
+},
+{
+"line": 2159,
+"reason": "tool readout",
+"text": "4.80 pN"
+},
+{
+"line": 2161,
+"reason": "tool control label",
+"text": "Trap potential energy"
+},
+{
+"line": 2163,
+"reason": "tool readout",
+"text": "144.0 pN·nm"
+},
+{
+"line": 2165,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 2268,
+"reason": "tool control label",
+"text": "Pipette radius2.0 μm"
+},
+{
+"line": 2270,
+"reason": "tool control label",
+"text": "Suction pressure500 Pa"
+},
+{
+"line": 2272,
+"reason": "tool control label",
+"text": "Apparent elastic modulus1.0 kPa"
+},
+{
+"line": 2274,
+"reason": "tool control label",
+"text": "Predicted aspiration length"
+},
+{
+"line": 2276,
+"reason": "tool readout",
+"text": "1.003 μm"
+},
+{
+"line": 2278,
+"reason": "tool control label",
+"text": "Pressure force estimate"
+},
+{
+"line": 2280,
+"reason": "tool readout",
+"text": "6.283 nN"
+},
+{
+"line": 2282,
+"reason": "tool control label",
+"text": "Illustrative wall correction factor Φ = 2.1.Reset experiment"
+},
+{
+"line": 2628,
+"reason": "tool control label",
+"text": "CreepRelaxation"
+},
+{
+"line": 2630,
+"reason": "tool control label",
+"text": "Maxwell"
+},
+{
+"line": 2632,
+"reason": "conversational/ui",
+"text": "30.00 %"
+},
+{
+"line": 2634,
+"reason": "tool control label",
+"text": "Kelvin–Voigt"
+},
+{
+"line": 2636,
+"reason": "conversational/ui",
+"text": "8.65 %"
+},
+{
+"line": 2638,
+"reason": "tool control label",
+"text": "Standard linear solid"
+},
+{
+"line": 2640,
+"reason": "conversational/ui",
+"text": "13.93 %"
+},
+{
+"line": 2642,
+"reason": "tool control label",
+"text": "Burgers"
+},
+{
+"line": 2644,
+"reason": "conversational/ui",
+"text": "26.64 %"
+},
+{
+"line": 2646,
+"reason": "tool control label",
+"text": "Reference elastic modulus10 kPa"
+},
+{
+"line": 2648,
+"reason": "tool control label",
+"text": "Reference viscosity20 kPa·s"
+},
+{
+"line": 2650,
+"reason": "tool control label",
+"text": "Observation time4.0 s"
+},
+{
+"line": 2652,
+"reason": "tool control label",
+"text": "Selected model: Standard linear solid"
+},
+{
+"line": 2654,
+"reason": "conversational/ui",
+"text": "### 13.935 %"
+},
+{
+"line": 2656,
+"reason": "tool control label",
+"text": "Applied step stress: 1 kPaReset experiment"
+},
+{
+"line": 2745,
+"reason": "tool control label",
+"text": "Normalized strain"
+},
+{
+"line": 2747,
+"reason": "tool control label",
+"text": "Normalized stress"
+},
+{
+"line": 2749,
+"reason": "tool control label",
+"text": "Loading frequency1.0 Hz"
+},
+{
+"line": 2751,
+"reason": "tool control label",
+"text": "Relaxation time0.5 s"
+},
+{
+"line": 2753,
+"reason": "tool control label",
+"text": "Elastic modulus10 kPa"
+},
+{
+"line": 2755,
+"reason": "tool control label",
+"text": "Storage modulus E′"
+},
+{
+"line": 2757,
+"reason": "tool readout",
+"text": "9.08 kPa"
+},
+{
+"line": 2759,
+"reason": "tool control label",
+"text": "Loss modulus E″"
+},
+{
+"line": 2761,
+"reason": "tool readout",
+"text": "2.89 kPa"
+},
+{
+"line": 2763,
+"reason": "tool control label",
+"text": "Phase angle"
+},
+{
+"line": 2765,
+"reason": "tool readout",
+"text": "17.66°"
+},
+{
+"line": 2767,
+"reason": "tool control label",
+"text": "Loss tangent"
+},
+{
+"line": 2769,
+"reason": "tool readout",
+"text": "0.318"
+},
+{
+"line": 2771,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 2837,
+"reason": "tool control label",
+"text": "Initial tension20 pN"
+},
+{
+"line": 2839,
+"reason": "tool control label",
+"text": "Cable length10 μm"
+},
+{
+"line": 2841,
+"reason": "tool control label",
+"text": "Transverse displacement0.5 μm"
+},
+{
+"line": 2843,
+"reason": "tool control label",
+"text": "Small-displacement stiffness"
+},
+{
+"line": 2845,
+"reason": "tool readout",
+"text": "8.00 pN/μm"
+},
+{
+"line": 2847,
+"reason": "tool control label",
+"text": "Restoring force"
+},
+{
+"line": 2849,
+"reason": "tool readout",
+"text": "3.98 pN"
+},
+{
+"line": 2851,
+"reason": "tool control label",
+"text": "Reset experiment"
+},
+{
+"line": 2927,
+"reason": "tool control label",
+"text": "Relative solid density1.0%"
+},
+{
+"line": 2929,
+"reason": "tool control label",
+"text": "Filament elastic modulus1.0 GPa"
+},
+{
+"line": 2931,
+"reason": "tool control label",
+"text": "Predicted effective network modulus"
+},
+{
+"line": 2933,
+"reason": "tool readout",
+"text": "100.00 kPa"
+},
+{
+"line": 2935,
+"reason": "tool control label",
+"text": "Illustrative bending-dominated network, C = 1.Reset experiment"
+},
+{
+"line": 3103,
+"reason": "tool control label",
+"text": "Membrane tension2.0 mN/m"
+},
+{
+"line": 3105,
+"reason": "tool control label",
+"text": "Channel area change10 nm²"
+},
+{
+"line": 3107,
+"reason": "tool control label",
+"text": "Zero-tension energy difference5 kBT"
+},
+{
+"line": 3109,
+"reason": "tool control label",
+"text": "Predicted channel-opening probability"
+},
+{
+"line": 3111,
+"reason": "conversational/ui",
+"text": "### 41.89%"
+},
+{
+"line": 3113,
+"reason": "tool control label",
+"text": "Illustrative equilibrium two-state model at approximately 310 K.Reset experiment"
+},
+{
+"line": 3226,
+"reason": "tool control label",
+"text": "Volumetric flow rate2.0 mL/min"
+},
+{
+"line": 3228,
+"reason": "tool control label",
+"text": "Channel height0.5 mm"
+},
+{
+"line": 3230,
+"reason": "tool control label",
+"text": "Channel width10 mm"
+},
+{
+"line": 3232,
+"reason": "tool control label",
+"text": "Fluid viscosity1.0 mPa·s"
+},
+{
+"line": 3234,
+"reason": "tool control label",
+"text": "Wall shear stress"
+},
+{
+"line": 3236,
+"reason": "tool readout",
+"text": "0.080 Pa"
+},
+{
+"line": 3238,
+"reason": "tool control label",
+"text": "Wall shear stress"
+},
+{
+"line": 3541,
+"reason": "conversational/ui",
+"text": "0/12"
+},
+{
+"line": 3605,
+"reason": "conversational/ui",
+"text": "36.8%"
+},
+{
+"line": 3607,
+"reason": "conversational/ui",
+"text": "50%"
+},
+{
+"line": 3609,
+"reason": "conversational/ui",
+"text": "63.2%"
+},
+{
+"line": 3611,
+"reason": "conversational/ui",
+"text": "100%"
+},
+{
+"line": 3699,
+"reason": "conversational/ui",
+"text": "### Chapter 2 completed"
+},
+{
+"line": 3739,
+"reason": "conversational/ui",
+"text": "Chapter 3 will cover epithelial architecture, cell–cell junctions, epithelial sheet mechanics, collective cellular behaviour, tissue tension, static and dynamic"
+}
+]

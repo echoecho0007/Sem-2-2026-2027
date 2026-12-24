@@ -1,0 +1,165 @@
+{
+ "course": "AML2060",
+ "source": "source_txt/AML2060.txt",
+ "sourceSha256": "114862f0a01a9c43758a1e2a48412478182b1b918ab92249f349ea0f275f2130",
+ "sourceLines": 11798,
+ "chapters": [
+  {
+   "webImages": 0,
+   "visuals": 1,
+   "tools": 4,
+   "number": 1,
+   "title": "Introduction to Experimental Measurements",
+   "lines": [
+    25,
+    947
+   ],
+   "blocks": 385,
+   "sections": 16,
+   "removed": 38
+  },
+  {
+   "webImages": 2,
+   "visuals": 0,
+   "tools": 4,
+   "number": 2,
+   "title": "Errors, Uncertainties and Static Performance Characteristics",
+   "lines": [
+    950,
+    1741
+   ],
+   "blocks": 340,
+   "sections": 13,
+   "removed": 22
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 5,
+   "number": 3,
+   "title": "Dynamic Characteristics and Response of Instruments",
+   "lines": [
+    1744,
+    2838
+   ],
+   "blocks": 453,
+   "sections": 18,
+   "removed": 46
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 4,
+   "number": 4,
+   "title": "Transducer Elements",
+   "lines": [
+    2841,
+    3627
+   ],
+   "blocks": 349,
+   "sections": 20,
+   "removed": 19
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 8,
+   "number": 5,
+   "title": "Intermediate Elements",
+   "lines": [
+    3630,
+    4698
+   ],
+   "blocks": 457,
+   "sections": 16,
+   "removed": 45
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 4,
+   "number": 6,
+   "title": "Indicating, Recording and Display Elements",
+   "lines": [
+    4701,
+    5534
+   ],
+   "blocks": 354,
+   "sections": 15,
+   "removed": 38
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 2,
+   "number": 7,
+   "title": "Motion and Vibration Measurements",
+   "lines": [
+    5537,
+    6523
+   ],
+   "blocks": 441,
+   "sections": 13,
+   "removed": 20
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 6,
+   "number": 8,
+   "title": "Dimensional Metrology",
+   "lines": [
+    6526,
+    7759
+   ],
+   "blocks": 569,
+   "sections": 16,
+   "removed": 16
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 4,
+   "number": 9,
+   "title": "Force Measurement",
+   "lines": [
+    7762,
+    9030
+   ],
+   "blocks": 573,
+   "sections": 14,
+   "removed": 27
+  },
+  {
+   "webImages": 1,
+   "visuals": 0,
+   "tools": 2,
+   "number": 10,
+   "title": "Torque and Power Measurement (Dynamometers)",
+   "lines": [
+    9033,
+    9928
+   ],
+   "blocks": 415,
+   "sections": 13,
+   "removed": 12
+  },
+  {
+   "webImages": 0,
+   "visuals": 0,
+   "tools": 6,
+   "number": 11,
+   "title": "Pressure Measurement",
+   "lines": [
+    9931,
+    11798
+   ],
+   "blocks": 851,
+   "sections": 16,
+   "removed": 34
+  }
+ ],
+ "webImages": 3,
+ "visuals": 1,
+ "tools": 49
+}

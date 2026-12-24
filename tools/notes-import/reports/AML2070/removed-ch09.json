@@ -1,0 +1,957 @@
+[
+{
+"line": 17267,
+"reason": "chapter banner",
+"text": "### Chapter 9: Biomechanics Data Analysis 🔥"
+},
+{
+"line": 17269,
+"reason": "conversational/ui",
+"text": "Final chapter · Chapter 9 of 9Previous chapter: Hemodynamics"
+},
+{
+"line": 17507,
+"reason": "tool control label",
+"text": "Rotation angle"
+},
+{
+"line": 17509,
+"reason": "tool control label",
+"text": "35°"
+},
+{
+"line": 17511,
+"reason": "tool control label",
+"text": "X translation"
+},
+{
+"line": 17513,
+"reason": "tool control label",
+"text": "1.0"
+},
+{
+"line": 17515,
+"reason": "tool control label",
+"text": "Y translation"
+},
+{
+"line": 17517,
+"reason": "tool control label",
+"text": "0.5"
+},
+{
+"line": 17519,
+"reason": "tool control label",
+"text": "Transformed global coordinates"
+},
+{
+"line": 17521,
+"reason": "tool readout",
+"text": "(2.065, 2.466)"
+},
+{
+"line": 17523,
+"reason": "tool readout",
+"text": "\\\\mathbf R=\\\\begin{bmatrix}0.819&-0.574\\\\\\\\0.574&0.819\\\\end{bmatrix}"
+},
+{
+"line": 17654,
+"reason": "tool control label",
+"text": "Thigh orientation"
+},
+{
+"line": 17656,
+"reason": "tool control label",
+"text": "20°"
+},
+{
+"line": 17658,
+"reason": "tool control label",
+"text": "Knee flexion"
+},
+{
+"line": 17660,
+"reason": "tool control label",
+"text": "45°"
+},
+{
+"line": 17662,
+"reason": "tool control label",
+"text": "Thigh orientation"
+},
+{
+"line": 17664,
+"reason": "tool readout",
+"text": "20°"
+},
+{
+"line": 17666,
+"reason": "tool control label",
+"text": "Shank orientation"
+},
+{
+"line": 17668,
+"reason": "tool readout",
+"text": "-25°"
+},
+{
+"line": 17670,
+"reason": "tool control label",
+"text": "Relative flexion angle"
+},
+{
+"line": 17672,
+"reason": "tool readout",
+"text": "45°"
+},
+{
+"line": 17674,
+"reason": "tool control label",
+"text": "Internal joint angle"
+},
+{
+"line": 17676,
+"reason": "tool readout",
+"text": "135°"
+},
+{
+"line": 17749,
+"reason": "tool control label",
+"text": "Target X"
+},
+{
+"line": 17751,
+"reason": "tool control label",
+"text": "0.40 m"
+},
+{
+"line": 17753,
+"reason": "tool control label",
+"text": "Target Y"
+},
+{
+"line": 17755,
+"reason": "tool control label",
+"text": "0.25 m"
+},
+{
+"line": 17757,
+"reason": "tool control label",
+"text": "Positive branchNegative branch"
+},
+{
+"line": 17759,
+"reason": "tool control label",
+"text": "Joint angle q₁"
+},
+{
+"line": 17761,
+"reason": "tool readout",
+"text": "-14.4°"
+},
+{
+"line": 17763,
+"reason": "tool control label",
+"text": "Joint angle q₂"
+},
+{
+"line": 17765,
+"reason": "tool readout",
+"text": "102.4°"
+},
+{
+"line": 17899,
+"reason": "tool control label",
+"text": "Original signal"
+},
+{
+"line": 17901,
+"reason": "tool control label",
+"text": "Aliased signal"
+},
+{
+"line": 17903,
+"reason": "tool control label",
+"text": "Signal frequency"
+},
+{
+"line": 17905,
+"reason": "tool control label",
+"text": "7 Hz"
+},
+{
+"line": 17907,
+"reason": "tool control label",
+"text": "Sampling frequency"
+},
+{
+"line": 17909,
+"reason": "tool control label",
+"text": "10 Hz"
+},
+{
+"line": 17911,
+"reason": "tool control label",
+"text": "Nyquist frequency"
+},
+{
+"line": 17913,
+"reason": "tool readout",
+"text": "5 Hz"
+},
+{
+"line": 17915,
+"reason": "tool control label",
+"text": "Aliased frequency"
+},
+{
+"line": 17917,
+"reason": "tool readout",
+"text": "3 Hz"
+},
+{
+"line": 18016,
+"reason": "tool control label",
+"text": "PositionVelocityAcceleration"
+},
+{
+"line": 18018,
+"reason": "tool control label",
+"text": "True signal"
+},
+{
+"line": 18020,
+"reason": "tool control label",
+"text": "Noisy signal"
+},
+{
+"line": 18022,
+"reason": "tool control label",
+"text": "Position noise amplitude"
+},
+{
+"line": 18024,
+"reason": "tool control label",
+"text": "1.5"
+},
+{
+"line": 18026,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 18028,
+"reason": "tool control label",
+"text": "Noise frequency"
+},
+{
+"line": 18030,
+"reason": "tool control label",
+"text": "15 Hz"
+},
+{
+"line": 18032,
+"reason": "tool control label",
+"text": "Noise amplitude relative to true signal amplitude"
+},
+{
+"line": 18034,
+"reason": "conversational/ui",
+"text": "### 337.5%"
+},
+{
+"line": 18038,
+"reason": "tool readout",
+"text": "15. Digital filtering"
+},
+{
+"line": 18078,
+"reason": "tool control label",
+"text": "Cutoff frequency"
+},
+{
+"line": 18080,
+"reason": "tool readout",
+"text": "6.0 Hz"
+},
+{
+"line": 18082,
+"reason": "tool control label",
+"text": "Filter order"
+},
+{
+"line": 18084,
+"reason": "tool control label",
+"text": "2"
+},
+{
+"line": 18086,
+"reason": "tool control label",
+"text": "2 Hz signal retained"
+},
+{
+"line": 18088,
+"reason": "conversational/ui",
+"text": "### 99.4%"
+},
+{
+"line": 18090,
+"reason": "tool control label",
+"text": "20 Hz signal retained"
+},
+{
+"line": 18092,
+"reason": "conversational/ui",
+"text": "### 8.96%"
+},
+{
+"line": 18205,
+"reason": "tool control label",
+"text": "Heel force"
+},
+{
+"line": 18207,
+"reason": "tool control label",
+"text": "300 N"
+},
+{
+"line": 18209,
+"reason": "tool control label",
+"text": "Forefoot force"
+},
+{
+"line": 18211,
+"reason": "tool control label",
+"text": "400 N"
+},
+{
+"line": 18213,
+"reason": "tool control label",
+"text": "Total vertical force"
+},
+{
+"line": 18215,
+"reason": "tool readout",
+"text": "700 N"
+},
+{
+"line": 18217,
+"reason": "tool control label",
+"text": "COP from heel"
+},
+{
+"line": 18219,
+"reason": "tool readout",
+"text": "13.71 cm"
+},
+{
+"line": 18304,
+"reason": "tool control label",
+"text": "Segment mass"
+},
+{
+"line": 18306,
+"reason": "tool control label",
+"text": "3.0 kg"
+},
+{
+"line": 18308,
+"reason": "tool control label",
+"text": "Segment length"
+},
+{
+"line": 18310,
+"reason": "tool control label",
+"text": "0.40 m"
+},
+{
+"line": 18312,
+"reason": "tool control label",
+"text": "Axis position along segment"
+},
+{
+"line": 18314,
+"reason": "tool control label",
+"text": "10"
+},
+{
+"line": 18316,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 18318,
+"reason": "tool control label",
+"text": "Inertia about COM"
+},
+{
+"line": 18320,
+"reason": "tool readout",
+"text": "0.0400"
+},
+{
+"line": 18322,
+"reason": "tool control label",
+"text": "kg·m²"
+},
+{
+"line": 18324,
+"reason": "tool control label",
+"text": "Inertia about selected axis"
+},
+{
+"line": 18326,
+"reason": "tool readout",
+"text": "0.1168"
+},
+{
+"line": 18328,
+"reason": "tool control label",
+"text": "kg·m²"
+},
+{
+"line": 18445,
+"reason": "tool control label",
+"text": "Link mass"
+},
+{
+"line": 18447,
+"reason": "tool control label",
+"text": "3.0 kg"
+},
+{
+"line": 18449,
+"reason": "tool control label",
+"text": "Link length"
+},
+{
+"line": 18451,
+"reason": "tool control label",
+"text": "0.40 m"
+},
+{
+"line": 18453,
+"reason": "tool control label",
+"text": "Orientation"
+},
+{
+"line": 18455,
+"reason": "tool control label",
+"text": "30°"
+},
+{
+"line": 18457,
+"reason": "tool control label",
+"text": "Angular acceleration"
+},
+{
+"line": 18459,
+"reason": "tool control label",
+"text": "4.0 rad/s²"
+},
+{
+"line": 18461,
+"reason": "tool control label",
+"text": "Upward external force"
+},
+{
+"line": 18463,
+"reason": "tool control label",
+"text": "20 N"
+},
+{
+"line": 18680,
+"reason": "tool control label",
+"text": "Required joint moment"
+},
+{
+"line": 18682,
+"reason": "tool control label",
+"text": "30 N·m"
+},
+{
+"line": 18684,
+"reason": "tool control label",
+"text": "Muscle 1 moment arm"
+},
+{
+"line": 18686,
+"reason": "tool control label",
+"text": "4.0 cm"
+},
+{
+"line": 18688,
+"reason": "tool control label",
+"text": "Muscle 2 moment arm"
+},
+{
+"line": 18690,
+"reason": "tool control label",
+"text": "3.0 cm"
+},
+{
+"line": 18692,
+"reason": "tool control label",
+"text": "Muscle 1 force capacity"
+},
+{
+"line": 18694,
+"reason": "tool control label",
+"text": "1000 N"
+},
+{
+"line": 18696,
+"reason": "tool control label",
+"text": "Muscle 2 force capacity"
+},
+{
+"line": 18698,
+"reason": "tool control label",
+"text": "700 N"
+},
+{
+"line": 18700,
+"reason": "tool control label",
+"text": "Muscle 1"
+},
+{
+"line": 18702,
+"reason": "tool readout",
+"text": "587.9 N"
+},
+{
+"line": 18704,
+"reason": "tool control label",
+"text": "Normalized force: 58.8%"
+},
+{
+"line": 18706,
+"reason": "tool control label",
+"text": "Muscle 2"
+},
+{
+"line": 18708,
+"reason": "tool readout",
+"text": "216.1 N"
+},
+{
+"line": 18710,
+"reason": "tool control label",
+"text": "Normalized force: 30.9%"
+},
+{
+"line": 18712,
+"reason": "tool control label",
+"text": "Generated moment"
+},
+{
+"line": 18714,
+"reason": "tool readout",
+"text": "30.00 N·m"
+},
+{
+"line": 18716,
+"reason": "tool control label",
+"text": "Quadratic cost"
+},
+{
+"line": 18718,
+"reason": "tool readout",
+"text": "0.441"
+},
+{
+"line": 18744,
+"reason": "tool control label",
+"text": "Agonist force"
+},
+{
+"line": 18746,
+"reason": "tool readout",
+"text": "700 N"
+},
+{
+"line": 18748,
+"reason": "tool control label",
+"text": "Antagonist force"
+},
+{
+"line": 18750,
+"reason": "tool readout",
+"text": "200 N"
+},
+{
+"line": 18752,
+"reason": "tool control label",
+"text": "Additional co-contraction force"
+},
+{
+"line": 18754,
+"reason": "tool control label",
+"text": "200 N"
+},
+{
+"line": 18756,
+"reason": "tool control label",
+"text": "Net moment (4 cm moment arms)"
+},
+{
+"line": 18758,
+"reason": "tool readout",
+"text": "20 N·m"
+},
+{
+"line": 18760,
+"reason": "tool control label",
+"text": "Sum of muscle forces"
+},
+{
+"line": 18762,
+"reason": "tool readout",
+"text": "900 N"
+},
+{
+"line": 18788,
+"reason": "tool control label",
+"text": "RawRectifiedEnvelope"
+},
+{
+"line": 18912,
+"reason": "tool control label",
+"text": "Consider a simplified undamped rotational oscillator:"
+},
+{
+"line": 18914,
+"reason": "tool readout",
+"text": "I\\\\ddot q+kq=0"
+},
+{
+"line": 18916,
+"reason": "tool control label",
+"text": "Its analytical solution for zero initial angular velocity is"
+},
+{
+"line": 18918,
+"reason": "tool readout",
+"text": "q(t)=q_0\\\\cos(\\\\sqrt{k/I}\\\\,t)"
+},
+{
+"line": 18920,
+"reason": "tool control label",
+"text": "EulerSemi-implicitRK4"
+},
+{
+"line": 18922,
+"reason": "tool control label",
+"text": "Exact solution"
+},
+{
+"line": 18924,
+"reason": "tool control label",
+"text": "Numerical solution"
+},
+{
+"line": 18926,
+"reason": "tool control label",
+"text": "Time step"
+},
+{
+"line": 18928,
+"reason": "tool control label",
+"text": "0.08 s"
+},
+{
+"line": 18930,
+"reason": "tool control label",
+"text": "Rotational stiffness (I = 1 kg·m²)"
+},
+{
+"line": 18932,
+"reason": "tool readout",
+"text": "4.0 N·m/rad"
+},
+{
+"line": 18934,
+"reason": "tool control label",
+"text": "Numerical RMSE"
+},
+{
+"line": 18936,
+"reason": "tool readout",
+"text": "0.53249 rad"
+},
+{
+"line": 18938,
+"reason": "tool control label",
+"text": "Natural frequency"
+},
+{
+"line": 18940,
+"reason": "tool readout",
+"text": "2.00 rad/s"
+},
+{
+"line": 19059,
+"reason": "tool control label",
+"text": "Measurements"
+},
+{
+"line": 19061,
+"reason": "tool control label",
+"text": "Fitted model"
+},
+{
+"line": 19063,
+"reason": "tool control label",
+"text": "True elastic modulus"
+},
+{
+"line": 19065,
+"reason": "tool readout",
+"text": "5.0 MPa"
+},
+{
+"line": 19067,
+"reason": "tool control label",
+"text": "Measurement disturbance"
+},
+{
+"line": 19069,
+"reason": "tool readout",
+"text": "0.040 MPa"
+},
+{
+"line": 19071,
+"reason": "tool control label",
+"text": "Estimated modulus"
+},
+{
+"line": 19073,
+"reason": "tool readout",
+"text": "5.056 MPa"
+},
+{
+"line": 19075,
+"reason": "tool control label",
+"text": "Fitting RMSE"
+},
+{
+"line": 19077,
+"reason": "tool readout",
+"text": "0.0272 MPa"
+},
+{
+"line": 19209,
+"reason": "tool control label",
+"text": "Radius uncertainty"
+},
+{
+"line": 19211,
+"reason": "tool control label",
+"text": "3.0"
+},
+{
+"line": 19213,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 19215,
+"reason": "tool control label",
+"text": "Length uncertainty"
+},
+{
+"line": 19217,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 19219,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 19221,
+"reason": "tool control label",
+"text": "Viscosity uncertainty"
+},
+{
+"line": 19223,
+"reason": "tool control label",
+"text": "5.0"
+},
+{
+"line": 19225,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 19227,
+"reason": "tool control label",
+"text": "Estimated relative resistance uncertainty"
+},
+{
+"line": 19229,
+"reason": "conversational/ui",
+"text": "### 13.15%"
+},
+{
+"line": 19231,
+"reason": "tool control label",
+"text": "Radius contribution"
+},
+{
+"line": 19233,
+"reason": "tool control label",
+"text": "83.2"
+},
+{
+"line": 19235,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 19237,
+"reason": "tool control label",
+"text": "Length contribution"
+},
+{
+"line": 19239,
+"reason": "tool control label",
+"text": "2.3"
+},
+{
+"line": 19241,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 19243,
+"reason": "tool control label",
+"text": "Viscosity contribution"
+},
+{
+"line": 19245,
+"reason": "tool control label",
+"text": "14.5"
+},
+{
+"line": 19247,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 19310,
+"reason": "tool control label",
+"text": "Reference data"
+},
+{
+"line": 19312,
+"reason": "tool control label",
+"text": "Model prediction"
+},
+{
+"line": 19314,
+"reason": "tool control label",
+"text": "Systematic bias"
+},
+{
+"line": 19316,
+"reason": "tool control label",
+"text": "3.0°"
+},
+{
+"line": 19318,
+"reason": "tool control label",
+"text": "Phase shift"
+},
+{
+"line": 19320,
+"reason": "tool control label",
+"text": "3"
+},
+{
+"line": 19322,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 19324,
+"reason": "tool control label",
+"text": "Amplitude multiplier"
+},
+{
+"line": 19326,
+"reason": "tool control label",
+"text": "1.00"
+},
+{
+"line": 19328,
+"reason": "tool control label",
+"text": "RMSE"
+},
+{
+"line": 19330,
+"reason": "tool readout",
+"text": "4.48°"
+},
+{
+"line": 19332,
+"reason": "tool control label",
+"text": "MAE"
+},
+{
+"line": 19334,
+"reason": "tool readout",
+"text": "3.63°"
+},
+{
+"line": 19336,
+"reason": "tool control label",
+"text": "Mean signed error"
+},
+{
+"line": 19338,
+"reason": "tool readout",
+"text": "3.00°"
+},
+{
+"line": 19340,
+"reason": "tool control label",
+"text": "R²"
+},
+{
+"line": 19342,
+"reason": "tool readout",
+"text": "0.936"
+},
+{
+"line": 19435,
+"reason": "tool control label",
+"text": "Model correlation coefficient"
+},
+{
+"line": 19437,
+"reason": "tool control label",
+"text": "0.85"
+},
+{
+"line": 19439,
+"reason": "tool control label",
+"text": "Theoretical variance explained for standardized variables"
+},
+{
+"line": 19441,
+"reason": "tool control label",
+"text": "PC1: 92.5%"
+},
+{
+"line": 19443,
+"reason": "tool control label",
+"text": "PC2: 7.5%"
+},
+{
+"line": 19779,
+"reason": "conversational/ui",
+"text": "0/15"
+}
+]

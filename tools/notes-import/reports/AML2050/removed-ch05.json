@@ -1,0 +1,197 @@
+[
+{
+"line": 8507,
+"reason": "chapter banner",
+"text": "### Chapter 5 — Random Variables and Mathematical Expectation"
+},
+{
+"line": 8509,
+"reason": "conversational/ui",
+"text": "5 / 14"
+},
+{
+"line": 8642,
+"reason": "tool control label",
+"text": "Live simulation"
+},
+{
+"line": 8644,
+"reason": "tool control label",
+"text": "Number of coins"
+},
+{
+"line": 8646,
+"reason": "tool control label",
+"text": "5"
+},
+{
+"line": 8648,
+"reason": "tool control label",
+"text": "Probability of heads"
+},
+{
+"line": 8650,
+"reason": "tool control label",
+"text": "0.50"
+},
+{
+"line": 8652,
+"reason": "tool control label",
+"text": "Total probability"
+},
+{
+"line": 8654,
+"reason": "tool readout",
+"text": "1.000"
+},
+{
+"line": 8656,
+"reason": "tool control label",
+"text": "Mean"
+},
+{
+"line": 8658,
+"reason": "tool readout",
+"text": "2.50"
+},
+{
+"line": 8660,
+"reason": "tool control label",
+"text": "Variance"
+},
+{
+"line": 8662,
+"reason": "tool readout",
+"text": "1.25"
+},
+{
+"line": 8664,
+"reason": "tool control label",
+"text": "Reset simulation"
+},
+{
+"line": 8733,
+"reason": "conversational/ui",
+"text": "### 60.00%"
+},
+{
+"line": 8829,
+"reason": "tool control label",
+"text": "ContinuousDiscrete"
+},
+{
+"line": 8831,
+"reason": "tool control label",
+"text": "Probability density functionCumulative distribution function"
+},
+{
+"line": 8833,
+"reason": "tool control label",
+"text": "Evaluation point x"
+},
+{
+"line": 8835,
+"reason": "tool control label",
+"text": "0.60"
+},
+{
+"line": 8837,
+"reason": "tool readout",
+"text": "F(0.60) = 0.3600"
+},
+{
+"line": 8895,
+"reason": "tool control label",
+"text": "Relative mass at x = -3"
+},
+{
+"line": 8897,
+"reason": "tool control label",
+"text": "2"
+},
+{
+"line": 8899,
+"reason": "tool control label",
+"text": "Relative mass at x = 1"
+},
+{
+"line": 8901,
+"reason": "tool control label",
+"text": "5"
+},
+{
+"line": 8903,
+"reason": "tool control label",
+"text": "Relative mass at x = 4"
+},
+{
+"line": 8905,
+"reason": "tool control label",
+"text": "3"
+},
+{
+"line": 8907,
+"reason": "tool readout",
+"text": "E\\[X\\]=\\\\frac{(-3)(2)+(1)(5)+(4)(3)}{10}"
+},
+{
+"line": 8909,
+"reason": "tool readout",
+"text": "1.1000"
+},
+{
+"line": 9371,
+"reason": "tool control label",
+"text": "X\\\\sim U(0,1),\\\\qquad Y=X^{2.0}Transformation functionResulting probability density (vertical axis clipped at 5)"
+},
+{
+"line": 9373,
+"reason": "tool control label",
+"text": "Exponent r"
+},
+{
+"line": 9375,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 9377,
+"reason": "tool control label",
+"text": "f_Y(y)=\\\\frac{1}{2.0}y^{-0.500}Mean of transformed variable"
+},
+{
+"line": 9379,
+"reason": "tool readout",
+"text": "0.3333"
+},
+{
+"line": 9489,
+"reason": "conversational/ui",
+"text": "### 75.00%"
+},
+{
+"line": 9493,
+"reason": "conversational/ui",
+"text": "### 25.00%"
+},
+{
+"line": 9742,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 9776,
+"reason": "conversational/ui",
+"text": "Interactive tool recreation description: Create a chapter-specific mastery checklist with 15 selectable learning objectives. Each selection updates an emerald p"
+},
+{
+"line": 9778,
+"reason": "conversational/ui",
+"text": "CHAPTER 5 COMPLETE · 5 OF 14"
+},
+{
+"line": 9789,
+"reason": "course banner",
+"text": "### AML2050 — Applied Mathematics for Engineers"
+}
+]

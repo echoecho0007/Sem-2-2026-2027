@@ -1,0 +1,172 @@
+[
+{
+"line": 9931,
+"reason": "chapter banner",
+"text": "### Chapter 11 — Pressure Measurement"
+},
+{
+"line": 9935,
+"reason": "conversational/ui",
+"text": "This is our final chapter. We have progressed from the fundamentals of measurement systems through transducers, signal conditioning, motion, dimensions, force a"
+},
+{
+"line": 10037,
+"reason": "tool control label",
+"text": "What pressure do you know?"
+},
+{
+"line": 10039,
+"reason": "tool control label",
+"text": "Gauge pressure"
+},
+{
+"line": 10041,
+"reason": "tool control label",
+"text": "Absolute pressure"
+},
+{
+"line": 10043,
+"reason": "tool control label",
+"text": "Vacuum pressure"
+},
+{
+"line": 10045,
+"reason": "tool control label",
+"text": "Pressure value (kPa)"
+},
+{
+"line": 10047,
+"reason": "tool control label",
+"text": "Atmospheric pressure (kPa)"
+},
+{
+"line": 10049,
+"reason": "tool control label",
+"text": "Absolute pressure"
+},
+{
+"line": 10051,
+"reason": "tool readout",
+"text": "351.325"
+},
+{
+"line": 10053,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 10055,
+"reason": "tool control label",
+"text": "Gauge pressure"
+},
+{
+"line": 10057,
+"reason": "tool readout",
+"text": "250.000"
+},
+{
+"line": 10059,
+"reason": "tool control label",
+"text": "kPa"
+},
+{
+"line": 10061,
+"reason": "tool control label",
+"text": "Vacuum pressure: 0.000 kPa"
+},
+{
+"line": 10222,
+"reason": "tool control label",
+"text": "Manometer type"
+},
+{
+"line": 10224,
+"reason": "tool control label",
+"text": "U-tube / well-type (vertical height)"
+},
+{
+"line": 10226,
+"reason": "tool control label",
+"text": "Inclined tube"
+},
+{
+"line": 10228,
+"reason": "tool control label",
+"text": "Liquid density (kg/m³)"
+},
+{
+"line": 10230,
+"reason": "tool control label",
+"text": "Vertical height difference (mm)"
+},
+{
+"line": 10232,
+"reason": "tool control label",
+"text": "Vertical liquid height"
+},
+{
+"line": 10234,
+"reason": "tool readout",
+"text": "150.00 mm"
+},
+{
+"line": 10236,
+"reason": "tool control label",
+"text": "Pressure difference"
+},
+{
+"line": 10238,
+"reason": "tool readout",
+"text": "1471.50 Pa"
+},
+{
+"line": 10240,
+"reason": "tool control label",
+"text": "1.4715 kPa"
+},
+{
+"line": 10440,
+"reason": "tool control label",
+"text": "Pressure (Pa)"
+},
+{
+"line": 10442,
+"reason": "tool control label",
+"text": "Radius (m)"
+},
+{
+"line": 10444,
+"reason": "tool control label",
+"text": "Thickness (m)"
+},
+{
+"line": 10446,
+"reason": "tool control label",
+"text": "Young's modulus (GPa)"
+},
+{
+"line": 10448,
+"reason": "tool control label",
+"text": "Poisson's ratio, ν"
+},
+{
+"line": 10450,
+"reason": "tool readout",
+"text": "0.30"
+},
+{
+"line": 10452,
+"reason": "tool readout",
+"text": "0.2184 mm"
+},
+{
+"line": 10454,
+"reason": "tool control label",
+"text": "Maximum central deflection"
+},
+{
+"line": 11674,
+"reason": "conversational/ui",
+"text": "### 0%"
+}
+]

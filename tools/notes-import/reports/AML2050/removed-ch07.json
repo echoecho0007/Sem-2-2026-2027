@@ -1,0 +1,122 @@
+[
+{
+"line": 11824,
+"reason": "chapter banner",
+"text": "### Chapter 7 — Joint Distributions, Covariance and Limit Theorems"
+},
+{
+"line": 11826,
+"reason": "conversational/ui",
+"text": "Chapter 7 of 14 · Reference: Sheldon Ross, A First Course in Probability"
+},
+{
+"line": 12567,
+"reason": "tool control label",
+"text": "Correlation coefficient ρ"
+},
+{
+"line": 12569,
+"reason": "tool readout",
+"text": "0.70"
+},
+{
+"line": 12571,
+"reason": "tool control label",
+"text": "Negative"
+},
+{
+"line": 12573,
+"reason": "tool control label",
+"text": "Zero"
+},
+{
+"line": 12575,
+"reason": "tool control label",
+"text": "Positive"
+},
+{
+"line": 12577,
+"reason": "tool control label",
+"text": "Positive linear association."
+},
+{
+"line": 13223,
+"reason": "tool control label",
+"text": "Bernoulli probability p"
+},
+{
+"line": 13225,
+"reason": "tool control label",
+"text": "0.40"
+},
+{
+"line": 13227,
+"reason": "tool control label",
+"text": "Evaluation point t"
+},
+{
+"line": 13229,
+"reason": "tool control label",
+"text": "1.00"
+},
+{
+"line": 13231,
+"reason": "tool control label",
+"text": "M(t)"
+},
+{
+"line": 13233,
+"reason": "tool readout",
+"text": "1.687"
+},
+{
+"line": 13235,
+"reason": "tool control label",
+"text": "M′(0)"
+},
+{
+"line": 13237,
+"reason": "tool readout",
+"text": "0.400"
+},
+{
+"line": 13239,
+"reason": "tool control label",
+"text": "Variance"
+},
+{
+"line": 13241,
+"reason": "tool readout",
+"text": "0.240"
+},
+{
+"line": 13485,
+"reason": "conversational/ui",
+"text": "### 75.00%"
+},
+{
+"line": 14307,
+"reason": "conversational/ui",
+"text": "Interactive tool recreation description: Create 30 expandable practice cards using the complete question and solution text above. Each card must independently r"
+},
+{
+"line": 14313,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 14375,
+"reason": "conversational/ui",
+"text": "0 of 30 objectives completed"
+},
+{
+"line": 14389,
+"reason": "chapter banner",
+"text": "Chapter 7 — Joint Distributions, Covariance and Limit Theorems"
+},
+{
+"line": 14416,
+"reason": "course banner",
+"text": "### AML2050 — Applied Mathematics for Engineers"
+}
+]

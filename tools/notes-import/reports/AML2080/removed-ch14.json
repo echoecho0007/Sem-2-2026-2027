@@ -1,0 +1,147 @@
+[
+{
+"line": 9535,
+"reason": "chapter banner",
+"text": "### 🔥 AML2080 — Chapter 14: View Factors, Diffuse-Grey Radiation Networks and Gas Radiation"
+},
+{
+"line": 9537,
+"reason": "conversational/ui",
+"text": "We've reached the final chapter! 🔥 This one brings together the radiation concepts from Chapter 13 and takes them further: instead of treating a surface as if i"
+},
+{
+"line": 9539,
+"reason": "conversational/ui",
+"text": "I checked the uploaded AML2080 course plan. Module 14 specifies:"
+},
+{
+"line": 10081,
+"reason": "tool control label",
+"text": "Calculate the reverse view factor"
+},
+{
+"line": 10083,
+"reason": "tool control label",
+"text": "Area"
+},
+{
+"line": 10085,
+"reason": "tool control label",
+"text": "2.0 m²"
+},
+{
+"line": 10087,
+"reason": "tool control label",
+"text": "Area"
+},
+{
+"line": 10089,
+"reason": "tool control label",
+"text": "4.0 m²"
+},
+{
+"line": 10091,
+"reason": "tool control label",
+"text": "View factor"
+},
+{
+"line": 10093,
+"reason": "tool control label",
+"text": "0.60"
+},
+{
+"line": 10095,
+"reason": "tool control label",
+"text": "Calculated using"
+},
+{
+"line": 10097,
+"reason": "tool readout",
+"text": "0.3000"
+},
+{
+"line": 10103,
+"reason": "tool control label",
+"text": "Simplified gas-radiation model"
+},
+{
+"line": 10105,
+"reason": "tool control label",
+"text": "Gas temperature"
+},
+{
+"line": 10107,
+"reason": "tool control label",
+"text": "1200 K"
+},
+{
+"line": 10109,
+"reason": "tool control label",
+"text": "Surface temperature"
+},
+{
+"line": 10111,
+"reason": "tool control label",
+"text": "600 K"
+},
+{
+"line": 10113,
+"reason": "tool control label",
+"text": "Effective gas emissivity"
+},
+{
+"line": 10115,
+"reason": "tool control label",
+"text": "0.25"
+},
+{
+"line": 10117,
+"reason": "tool control label",
+"text": "Reference area"
+},
+{
+"line": 10119,
+"reason": "tool control label",
+"text": "2.0 m²"
+},
+{
+"line": 10121,
+"reason": "tool control label",
+"text": "Net radiation rate, using the simplified grey-gas equation"
+},
+{
+"line": 10123,
+"reason": "tool readout",
+"text": "55.12 kW"
+},
+{
+"line": 10125,
+"reason": "tool control label",
+"text": "Gas → surrounding surface"
+},
+{
+"line": 10304,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 10308,
+"reason": "conversational/ui",
+"text": "You've now covered all 14 modules. Here's the full-course revision map, organised around what each chapter taught and the key equations or ideas you should reme"
+},
+{
+"line": 10314,
+"reason": "conversational/ui",
+"text": "Completed"
+},
+{
+"line": 10533,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 10597,
+"reason": "conversational/ui",
+"text": "And that's AML2080's complete 14-module teaching journey. WE DID IT! 🔥🔥🔥"
+}
+]

@@ -1,0 +1,827 @@
+[
+{
+"line": 9769,
+"reason": "chapter banner",
+"text": "### Chapter 6 — Mechanics of Human Movement"
+},
+{
+"line": 9771,
+"reason": "course banner",
+"text": "### AML2070 · Biomechanics | Module 6 of 9"
+},
+{
+"line": 9781,
+"reason": "conversational/ui",
+"text": "AML2070 · Learning progress"
+},
+{
+"line": 9785,
+"reason": "conversational/ui",
+"text": "✓ Foundations"
+},
+{
+"line": 9787,
+"reason": "conversational/ui",
+"text": "✓ Cell mechanics"
+},
+{
+"line": 9789,
+"reason": "conversational/ui",
+"text": "✓ Epithelial tissues"
+},
+{
+"line": 9791,
+"reason": "conversational/ui",
+"text": "✓ Soft tissues"
+},
+{
+"line": 9793,
+"reason": "conversational/ui",
+"text": "✓ Musculoskeletal"
+},
+{
+"line": 9936,
+"reason": "tool control label",
+"text": "● Segment COM● System COM"
+},
+{
+"line": 9938,
+"reason": "tool control label",
+"text": "Upper segment inclination"
+},
+{
+"line": 9940,
+"reason": "tool control label",
+"text": "30°"
+},
+{
+"line": 9942,
+"reason": "tool control label",
+"text": "Upper segment model mass"
+},
+{
+"line": 9944,
+"reason": "tool control label",
+"text": "30 kg"
+},
+{
+"line": 9946,
+"reason": "tool control label",
+"text": "Horizontal COM displacement in the schematic model"
+},
+{
+"line": 9948,
+"reason": "tool readout",
+"text": "0.107 m"
+},
+{
+"line": 9950,
+"reason": "tool control label",
+"text": "Reset model"
+},
+{
+"line": 9954,
+"reason": "tool readout",
+"text": "6.4 Centre of pressure"
+},
+{
+"line": 10021,
+"reason": "conversational/ui",
+"text": "### 60%"
+},
+{
+"line": 10025,
+"reason": "conversational/ui",
+"text": "### 40%"
+},
+{
+"line": 10048,
+"reason": "tool control label",
+"text": "Gait-cycle position"
+},
+{
+"line": 10050,
+"reason": "conversational/ui",
+"text": "### 25%"
+},
+{
+"line": 10052,
+"reason": "tool control label",
+"text": "Current phase"
+},
+{
+"line": 10092,
+"reason": "tool control label",
+"text": "Model cadence"
+},
+{
+"line": 10094,
+"reason": "tool control label",
+"text": "110 steps/min"
+},
+{
+"line": 10096,
+"reason": "tool control label",
+"text": "Average step length"
+},
+{
+"line": 10098,
+"reason": "tool control label",
+"text": "0.65 m"
+},
+{
+"line": 10100,
+"reason": "tool control label",
+"text": "Stance fraction"
+},
+{
+"line": 10102,
+"reason": "tool control label",
+"text": "60"
+},
+{
+"line": 10104,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 10106,
+"reason": "tool control label",
+"text": "Walking velocity"
+},
+{
+"line": 10108,
+"reason": "tool readout",
+"text": "1.19 m/s"
+},
+{
+"line": 10110,
+"reason": "tool control label",
+"text": "Stride length"
+},
+{
+"line": 10112,
+"reason": "tool readout",
+"text": "1.30 m"
+},
+{
+"line": 10114,
+"reason": "tool control label",
+"text": "Stride period"
+},
+{
+"line": 10116,
+"reason": "tool readout",
+"text": "1.091 s"
+},
+{
+"line": 10118,
+"reason": "tool control label",
+"text": "Stance duration"
+},
+{
+"line": 10120,
+"reason": "tool readout",
+"text": "0.655 s"
+},
+{
+"line": 10122,
+"reason": "tool control label",
+"text": "Swing duration"
+},
+{
+"line": 10124,
+"reason": "tool readout",
+"text": "0.436 s"
+},
+{
+"line": 10126,
+"reason": "tool control label",
+"text": "Total double-support duration"
+},
+{
+"line": 10128,
+"reason": "tool readout",
+"text": "0.218 s"
+},
+{
+"line": 10130,
+"reason": "tool control label",
+"text": "Stance 60%"
+},
+{
+"line": 10132,
+"reason": "tool control label",
+"text": "Swing"
+},
+{
+"line": 10158,
+"reason": "tool control label",
+"text": "AllHipKneeAnkle"
+},
+{
+"line": 10160,
+"reason": "tool control label",
+"text": "Gait-cycle position"
+},
+{
+"line": 10162,
+"reason": "tool control label",
+"text": "40"
+},
+{
+"line": 10164,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 10166,
+"reason": "tool control label",
+"text": "Hip flexion"
+},
+{
+"line": 10168,
+"reason": "tool readout",
+"text": "-10.2°"
+},
+{
+"line": 10170,
+"reason": "tool control label",
+"text": "Knee flexion"
+},
+{
+"line": 10172,
+"reason": "tool readout",
+"text": "5.1°"
+},
+{
+"line": 10174,
+"reason": "tool control label",
+"text": "Ankle dorsiflexion"
+},
+{
+"line": 10176,
+"reason": "tool readout",
+"text": "9.6°"
+},
+{
+"line": 10279,
+"reason": "tool control label",
+"text": "WalkingRunning"
+},
+{
+"line": 10281,
+"reason": "tool control label",
+"text": "● Right foot● Left foot● Combined"
+},
+{
+"line": 10283,
+"reason": "tool control label",
+"text": "Stride period"
+},
+{
+"line": 10285,
+"reason": "tool control label",
+"text": "1.00 s"
+},
+{
+"line": 10287,
+"reason": "tool control label",
+"text": "Observation time"
+},
+{
+"line": 10289,
+"reason": "tool control label",
+"text": "25"
+},
+{
+"line": 10291,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 10293,
+"reason": "tool control label",
+"text": "Total vertical GRF"
+},
+{
+"line": 10295,
+"reason": "tool readout",
+"text": "0.84 BW"
+},
+{
+"line": 10297,
+"reason": "tool control label",
+"text": "Vertical COM acceleration"
+},
+{
+"line": 10405,
+"reason": "tool control label",
+"text": "Model leg length"
+},
+{
+"line": 10407,
+"reason": "tool control label",
+"text": "1.00 m"
+},
+{
+"line": 10409,
+"reason": "tool control label",
+"text": "Initial angular displacement"
+},
+{
+"line": 10411,
+"reason": "tool control label",
+"text": "5°"
+},
+{
+"line": 10413,
+"reason": "tool control label",
+"text": "Elapsed time"
+},
+{
+"line": 10415,
+"reason": "tool control label",
+"text": "0.40 s"
+},
+{
+"line": 10417,
+"reason": "tool control label",
+"text": "Angular displacement"
+},
+{
+"line": 10419,
+"reason": "tool readout",
+"text": "9.46°"
+},
+{
+"line": 10421,
+"reason": "tool control label",
+"text": "Characteristic time"
+},
+{
+"line": 10423,
+"reason": "tool readout",
+"text": "0.319 s"
+},
+{
+"line": 10529,
+"reason": "tool control label",
+"text": "Effective pendulum length"
+},
+{
+"line": 10531,
+"reason": "tool control label",
+"text": "0.90 m"
+},
+{
+"line": 10533,
+"reason": "tool control label",
+"text": "Initial amplitude"
+},
+{
+"line": 10535,
+"reason": "tool control label",
+"text": "25°"
+},
+{
+"line": 10537,
+"reason": "tool control label",
+"text": "Elapsed time"
+},
+{
+"line": 10539,
+"reason": "tool control label",
+"text": "0.50 s"
+},
+{
+"line": 10541,
+"reason": "tool control label",
+"text": "Natural frequency"
+},
+{
+"line": 10543,
+"reason": "tool readout",
+"text": "0.525 Hz"
+},
+{
+"line": 10545,
+"reason": "tool control label",
+"text": "Natural period"
+},
+{
+"line": 10547,
+"reason": "tool readout",
+"text": "1.903 s"
+},
+{
+"line": 10609,
+"reason": "tool control label",
+"text": "Walking modelRunning model"
+},
+{
+"line": 10611,
+"reason": "tool control label",
+"text": "● Kinetic● Potential● Total"
+},
+{
+"line": 10613,
+"reason": "tool control label",
+"text": "Energy phase difference"
+},
+{
+"line": 10615,
+"reason": "tool control label",
+"text": "180°"
+},
+{
+"line": 10617,
+"reason": "tool control label",
+"text": "Kinetic energy amplitude"
+},
+{
+"line": 10619,
+"reason": "tool control label",
+"text": "35 J"
+},
+{
+"line": 10621,
+"reason": "tool control label",
+"text": "Potential energy amplitude"
+},
+{
+"line": 10623,
+"reason": "tool control label",
+"text": "30 J"
+},
+{
+"line": 10625,
+"reason": "tool control label",
+"text": "Mechanical energy recovery"
+},
+{
+"line": 10627,
+"reason": "conversational/ui",
+"text": "### 92.3%"
+},
+{
+"line": 10629,
+"reason": "tool control label",
+"text": "Total energy fluctuation"
+},
+{
+"line": 10631,
+"reason": "tool readout",
+"text": "10.0 J"
+},
+{
+"line": 10899,
+"reason": "tool control label",
+"text": "Model mass"
+},
+{
+"line": 10901,
+"reason": "tool control label",
+"text": "60 kg"
+},
+{
+"line": 10903,
+"reason": "tool control label",
+"text": "Spring stiffness"
+},
+{
+"line": 10905,
+"reason": "tool control label",
+"text": "18.0 kN/m"
+},
+{
+"line": 10907,
+"reason": "tool control label",
+"text": "Initial oscillation amplitude"
+},
+{
+"line": 10909,
+"reason": "tool control label",
+"text": "0.08 m"
+},
+{
+"line": 10911,
+"reason": "tool control label",
+"text": "Elapsed time"
+},
+{
+"line": 10913,
+"reason": "tool control label",
+"text": "0.30 s"
+},
+{
+"line": 10915,
+"reason": "tool control label",
+"text": "Natural frequency"
+},
+{
+"line": 10917,
+"reason": "tool readout",
+"text": "2.76 Hz"
+},
+{
+"line": 10919,
+"reason": "tool control label",
+"text": "Natural period"
+},
+{
+"line": 10921,
+"reason": "tool readout",
+"text": "0.363 s"
+},
+{
+"line": 10923,
+"reason": "tool control label",
+"text": "Equilibrium compression"
+},
+{
+"line": 10925,
+"reason": "tool readout",
+"text": "3.27 cm"
+},
+{
+"line": 10927,
+"reason": "tool control label",
+"text": "Current spring displacement"
+},
+{
+"line": 10929,
+"reason": "tool readout",
+"text": "6.99 cm"
+},
+{
+"line": 10992,
+"reason": "tool control label",
+"text": "Duty factor"
+},
+{
+"line": 10994,
+"reason": "tool control label",
+"text": "0.40"
+},
+{
+"line": 10996,
+"reason": "tool control label",
+"text": "Stride period"
+},
+{
+"line": 10998,
+"reason": "tool control label",
+"text": "0.90 s"
+},
+{
+"line": 11000,
+"reason": "tool control label",
+"text": "Contact time per foot"
+},
+{
+"line": 11002,
+"reason": "tool readout",
+"text": "0.360 s"
+},
+{
+"line": 11004,
+"reason": "tool control label",
+"text": "Flight time per step"
+},
+{
+"line": 11006,
+"reason": "tool readout",
+"text": "0.090 s"
+},
+{
+"line": 11008,
+"reason": "tool control label",
+"text": "Double support per stride"
+},
+{
+"line": 11010,
+"reason": "tool readout",
+"text": "0.000 s"
+},
+{
+"line": 11012,
+"reason": "tool control label",
+"text": "Contact pattern"
+},
+{
+"line": 11115,
+"reason": "tool control label",
+"text": "EarthMoonMars"
+},
+{
+"line": 11117,
+"reason": "tool control label",
+"text": "Gravitational acceleration"
+},
+{
+"line": 11119,
+"reason": "tool control label",
+"text": "9.81 m/s²"
+},
+{
+"line": 11121,
+"reason": "tool control label",
+"text": "Characteristic leg length"
+},
+{
+"line": 11123,
+"reason": "tool control label",
+"text": "0.90 m"
+},
+{
+"line": 11125,
+"reason": "tool control label",
+"text": "Model translation speed"
+},
+{
+"line": 11127,
+"reason": "tool control label",
+"text": "1.50 m/s"
+},
+{
+"line": 11129,
+"reason": "tool control label",
+"text": "Froude number"
+},
+{
+"line": 11131,
+"reason": "tool readout",
+"text": "0.255"
+},
+{
+"line": 11133,
+"reason": "tool control label",
+"text": "Rigid-leg limiting speed"
+},
+{
+"line": 11135,
+"reason": "tool readout",
+"text": "2.97 m/s"
+},
+{
+"line": 11137,
+"reason": "tool control label",
+"text": "Speed corresponding to Fr = 0.5"
+},
+{
+"line": 11139,
+"reason": "tool readout",
+"text": "2.10 m/s"
+},
+{
+"line": 11141,
+"reason": "tool control label",
+"text": "Characteristic timescale"
+},
+{
+"line": 11143,
+"reason": "tool readout",
+"text": "0.303 s"
+},
+{
+"line": 11227,
+"reason": "tool control label",
+"text": "Gravity in theoretical environment"
+},
+{
+"line": 11229,
+"reason": "tool control label",
+"text": "9.81 m/s²"
+},
+{
+"line": 11231,
+"reason": "tool control label",
+"text": "Normalized elapsed time"
+},
+{
+"line": 11233,
+"reason": "tool control label",
+"text": "25"
+},
+{
+"line": 11235,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 11237,
+"reason": "tool control label",
+"text": "Current elevation"
+},
+{
+"line": 11239,
+"reason": "tool readout",
+"text": "0.153 m"
+},
+{
+"line": 11241,
+"reason": "tool control label",
+"text": "Vertical velocity"
+},
+{
+"line": 11243,
+"reason": "tool readout",
+"text": "1.00 m/s"
+},
+{
+"line": 11245,
+"reason": "tool control label",
+"text": "Vertical acceleration"
+},
+{
+"line": 11318,
+"reason": "tool control label",
+"text": "Net joint moment"
+},
+{
+"line": 11320,
+"reason": "tool control label",
+"text": "40 N·m"
+},
+{
+"line": 11322,
+"reason": "tool control label",
+"text": "Angular velocity"
+},
+{
+"line": 11324,
+"reason": "tool control label",
+"text": "-1.5 rad/s"
+},
+{
+"line": 11326,
+"reason": "tool control label",
+"text": "Net joint power"
+},
+{
+"line": 11328,
+"reason": "tool readout",
+"text": "-60.0 W"
+},
+{
+"line": 11330,
+"reason": "tool control label",
+"text": "Mechanical power absorption"
+},
+{
+"line": 11639,
+"reason": "conversational/ui",
+"text": "0/15"
+},
+{
+"line": 11803,
+"reason": "conversational/ui",
+"text": "0/14"
+},
+{
+"line": 11855,
+"reason": "conversational/ui",
+"text": "### Chapter 6 completed"
+},
+{
+"line": 11877,
+"reason": "conversational/ui",
+"text": "66.67%"
+},
+{
+"line": 11879,
+"reason": "conversational/ui",
+"text": "✓ Foundations"
+},
+{
+"line": 11881,
+"reason": "conversational/ui",
+"text": "✓ Cell mechanics"
+},
+{
+"line": 11883,
+"reason": "conversational/ui",
+"text": "✓ Epithelial tissues"
+},
+{
+"line": 11885,
+"reason": "conversational/ui",
+"text": "✓ Soft tissues"
+},
+{
+"line": 11887,
+"reason": "conversational/ui",
+"text": "✓ Musculoskeletal"
+},
+{
+"line": 11889,
+"reason": "conversational/ui",
+"text": "✓ Human movement"
+},
+{
+"line": 11899,
+"reason": "conversational/ui",
+"text": "Chapter 7 will take us from solid mechanics into cardiovascular biomechanics, covering heart anatomy, cardiac pumping, pressure–volume relationships, arterial w"
+}
+]

@@ -1,0 +1,1042 @@
+[
+{
+"line": 11911,
+"reason": "chapter banner",
+"text": "### Chapter 7 — Biomechanics of the Circulatory System 🫀"
+},
+{
+"line": 11913,
+"reason": "course banner",
+"text": "### AML2070 · Biomechanics | Module 7 of 9"
+},
+{
+"line": 11921,
+"reason": "conversational/ui",
+"text": "7 / 9"
+},
+{
+"line": 11923,
+"reason": "conversational/ui",
+"text": "✓ Foundations"
+},
+{
+"line": 11925,
+"reason": "conversational/ui",
+"text": "✓ Cell mechanics"
+},
+{
+"line": 11927,
+"reason": "conversational/ui",
+"text": "✓ Epithelial tissues"
+},
+{
+"line": 11929,
+"reason": "conversational/ui",
+"text": "✓ Soft tissues"
+},
+{
+"line": 11931,
+"reason": "conversational/ui",
+"text": "✓ Musculoskeletal"
+},
+{
+"line": 11933,
+"reason": "conversational/ui",
+"text": "✓ Human movement"
+},
+{
+"line": 12061,
+"reason": "tool control label",
+"text": "Upstream pressure"
+},
+{
+"line": 12063,
+"reason": "tool control label",
+"text": "110 mmHg"
+},
+{
+"line": 12065,
+"reason": "tool control label",
+"text": "Downstream pressure"
+},
+{
+"line": 12067,
+"reason": "tool control label",
+"text": "80 mmHg"
+},
+{
+"line": 12069,
+"reason": "tool control label",
+"text": "Valve resistance"
+},
+{
+"line": 12071,
+"reason": "tool control label",
+"text": "0.10 mmHg·s/mL"
+},
+{
+"line": 12073,
+"reason": "tool control label",
+"text": "Valve state"
+},
+{
+"line": 12202,
+"reason": "tool control label",
+"text": "End-diastolic volume"
+},
+{
+"line": 12204,
+"reason": "tool control label",
+"text": "120 mL"
+},
+{
+"line": 12206,
+"reason": "tool control label",
+"text": "End-systolic volume"
+},
+{
+"line": 12208,
+"reason": "tool control label",
+"text": "50 mL"
+},
+{
+"line": 12210,
+"reason": "tool control label",
+"text": "Model pumping frequency"
+},
+{
+"line": 12212,
+"reason": "tool control label",
+"text": "75 cycles/min"
+},
+{
+"line": 12214,
+"reason": "tool control label",
+"text": "Stroke volume"
+},
+{
+"line": 12216,
+"reason": "tool readout",
+"text": "70 mL"
+},
+{
+"line": 12218,
+"reason": "tool control label",
+"text": "Ejection fraction"
+},
+{
+"line": 12220,
+"reason": "conversational/ui",
+"text": "### 58.3%"
+},
+{
+"line": 12222,
+"reason": "tool control label",
+"text": "Cardiac output"
+},
+{
+"line": 12224,
+"reason": "tool readout",
+"text": "5.25 L/min"
+},
+{
+"line": 12226,
+"reason": "tool control label",
+"text": "Cycle duration"
+},
+{
+"line": 12228,
+"reason": "tool readout",
+"text": "0.800 s"
+},
+{
+"line": 12388,
+"reason": "tool control label",
+"text": "Cardiac-cycle position"
+},
+{
+"line": 12390,
+"reason": "tool control label",
+"text": "25"
+},
+{
+"line": 12392,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 12394,
+"reason": "tool control label",
+"text": "Maximum elastance"
+},
+{
+"line": 12396,
+"reason": "tool control label",
+"text": "2.00 mmHg/mL"
+},
+{
+"line": 12398,
+"reason": "tool control label",
+"text": "Fixed chamber volume"
+},
+{
+"line": 12400,
+"reason": "tool control label",
+"text": "100 mL"
+},
+{
+"line": 12402,
+"reason": "tool control label",
+"text": "Instantaneous elastance"
+},
+{
+"line": 12404,
+"reason": "tool readout",
+"text": "1.942 mmHg/mL"
+},
+{
+"line": 12406,
+"reason": "tool control label",
+"text": "Model chamber pressure"
+},
+{
+"line": 12408,
+"reason": "tool readout",
+"text": "174.7 mmHg"
+},
+{
+"line": 12442,
+"reason": "tool control label",
+"text": "● ESPVR● Arterial load line● Schematic PV loop"
+},
+{
+"line": 12444,
+"reason": "tool control label",
+"text": "Ventricular elastance"
+},
+{
+"line": 12446,
+"reason": "tool control label",
+"text": "2.0 mmHg/mL"
+},
+{
+"line": 12448,
+"reason": "tool control label",
+"text": "Effective arterial elastance"
+},
+{
+"line": 12450,
+"reason": "tool control label",
+"text": "1.5 mmHg/mL"
+},
+{
+"line": 12452,
+"reason": "tool control label",
+"text": "End-diastolic volume"
+},
+{
+"line": 12454,
+"reason": "tool control label",
+"text": "130 mL"
+},
+{
+"line": 12456,
+"reason": "tool control label",
+"text": "End-systolic volume"
+},
+{
+"line": 12458,
+"reason": "tool readout",
+"text": "61.4 mL"
+},
+{
+"line": 12460,
+"reason": "tool control label",
+"text": "Stroke volume"
+},
+{
+"line": 12462,
+"reason": "tool readout",
+"text": "68.6 mL"
+},
+{
+"line": 12464,
+"reason": "tool control label",
+"text": "End-systolic pressure"
+},
+{
+"line": 12466,
+"reason": "tool readout",
+"text": "102.9 mmHg"
+},
+{
+"line": 12468,
+"reason": "tool control label",
+"text": "Elastance ratio Eₐ/Eₑₛ"
+},
+{
+"line": 12470,
+"reason": "tool readout",
+"text": "0.75"
+},
+{
+"line": 12527,
+"reason": "tool control label",
+"text": "Radius relative to baseline"
+},
+{
+"line": 12529,
+"reason": "tool control label",
+"text": "1.00 r₀"
+},
+{
+"line": 12531,
+"reason": "tool control label",
+"text": "Relative resistance R/R₀"
+},
+{
+"line": 12533,
+"reason": "tool readout",
+"text": "1.000"
+},
+{
+"line": 12535,
+"reason": "tool control label",
+"text": "Relative flow Q/Q₀"
+},
+{
+"line": 12537,
+"reason": "tool readout",
+"text": "1.000"
+},
+{
+"line": 12589,
+"reason": "tool control label",
+"text": "SeriesParallel"
+},
+{
+"line": 12591,
+"reason": "tool control label",
+"text": "Resistance R₁"
+},
+{
+"line": 12593,
+"reason": "tool control label",
+"text": "2.0"
+},
+{
+"line": 12595,
+"reason": "tool control label",
+"text": "Resistance R₂"
+},
+{
+"line": 12597,
+"reason": "tool control label",
+"text": "4.0"
+},
+{
+"line": 12599,
+"reason": "tool control label",
+"text": "Pressure difference"
+},
+{
+"line": 12601,
+"reason": "tool control label",
+"text": "80 mmHg"
+},
+{
+"line": 12603,
+"reason": "tool control label",
+"text": "Resistance units: mmHg·s/mL"
+},
+{
+"line": 12605,
+"reason": "tool control label",
+"text": "Equivalent resistance"
+},
+{
+"line": 12607,
+"reason": "tool readout",
+"text": "1.333"
+},
+{
+"line": 12609,
+"reason": "tool control label",
+"text": "Total flow"
+},
+{
+"line": 12611,
+"reason": "tool readout",
+"text": "60.00 mL/s"
+},
+{
+"line": 12613,
+"reason": "tool control label",
+"text": "Flow through R₁"
+},
+{
+"line": 12615,
+"reason": "tool readout",
+"text": "40.00 mL/s"
+},
+{
+"line": 12617,
+"reason": "tool control label",
+"text": "Flow through R₂"
+},
+{
+"line": 12619,
+"reason": "tool readout",
+"text": "20.00 mL/s"
+},
+{
+"line": 12722,
+"reason": "tool control label",
+"text": "CylinderSphere"
+},
+{
+"line": 12724,
+"reason": "tool control label",
+"text": "Transmural pressure"
+},
+{
+"line": 12726,
+"reason": "tool control label",
+"text": "100 mmHg"
+},
+{
+"line": 12728,
+"reason": "tool control label",
+"text": "Internal radius"
+},
+{
+"line": 12730,
+"reason": "tool control label",
+"text": "5.0 mm"
+},
+{
+"line": 12732,
+"reason": "tool control label",
+"text": "Wall thickness"
+},
+{
+"line": 12734,
+"reason": "tool control label",
+"text": "0.50 mm"
+},
+{
+"line": 12736,
+"reason": "tool control label",
+"text": "Membrane wall stress"
+},
+{
+"line": 12738,
+"reason": "tool readout",
+"text": "133.32 kPa"
+},
+{
+"line": 12740,
+"reason": "tool control label",
+"text": "Thickness ratio h/r"
+},
+{
+"line": 12742,
+"reason": "tool readout",
+"text": "0.100"
+},
+{
+"line": 12774,
+"reason": "tool control label",
+"text": "● Circumferential stress● Radial stress"
+},
+{
+"line": 12776,
+"reason": "tool control label",
+"text": "Outer-to-inner radius ratio b/a"
+},
+{
+"line": 12778,
+"reason": "tool control label",
+"text": "1.50"
+},
+{
+"line": 12780,
+"reason": "tool control label",
+"text": "Internal pressure"
+},
+{
+"line": 12782,
+"reason": "tool control label",
+"text": "15 kPa"
+},
+{
+"line": 12784,
+"reason": "tool control label",
+"text": "Inner hoop stress"
+},
+{
+"line": 12786,
+"reason": "tool readout",
+"text": "39.00 kPa"
+},
+{
+"line": 12788,
+"reason": "tool control label",
+"text": "Outer hoop stress"
+},
+{
+"line": 12790,
+"reason": "tool readout",
+"text": "24.00 kPa"
+},
+{
+"line": 13041,
+"reason": "tool control label",
+"text": "Peripheral resistance"
+},
+{
+"line": 13043,
+"reason": "tool control label",
+"text": "1.0 mmHg·s/mL"
+},
+{
+"line": 13045,
+"reason": "tool control label",
+"text": "Arterial compliance"
+},
+{
+"line": 13047,
+"reason": "tool control label",
+"text": "1.5 mL/mmHg"
+},
+{
+"line": 13049,
+"reason": "tool control label",
+"text": "Elapsed time"
+},
+{
+"line": 13051,
+"reason": "tool control label",
+"text": "0.70 s"
+},
+{
+"line": 13053,
+"reason": "tool control label",
+"text": "Time constant RC"
+},
+{
+"line": 13055,
+"reason": "tool readout",
+"text": "1.50 s"
+},
+{
+"line": 13057,
+"reason": "tool control label",
+"text": "Current pressure"
+},
+{
+"line": 13059,
+"reason": "tool readout",
+"text": "77.1 mmHg"
+},
+{
+"line": 13061,
+"reason": "tool control label",
+"text": "Peripheral outflow"
+},
+{
+"line": 13063,
+"reason": "tool readout",
+"text": "72.1 mL/s"
+},
+{
+"line": 13065,
+"reason": "tool control label",
+"text": "Remaining excess pressure"
+},
+{
+"line": 13067,
+"reason": "conversational/ui",
+"text": "### 62.7%"
+},
+{
+"line": 13143,
+"reason": "tool control label",
+"text": "● Inflow fluctuation● Outflow fluctuation"
+},
+{
+"line": 13145,
+"reason": "tool control label",
+"text": "Input frequency"
+},
+{
+"line": 13147,
+"reason": "tool readout",
+"text": "1.0 Hz"
+},
+{
+"line": 13149,
+"reason": "tool control label",
+"text": "Time constant"
+},
+{
+"line": 13151,
+"reason": "tool control label",
+"text": "1.0 s"
+},
+{
+"line": 13153,
+"reason": "tool control label",
+"text": "Amplitude transmission"
+},
+{
+"line": 13155,
+"reason": "conversational/ui",
+"text": "### 15.7%"
+},
+{
+"line": 13157,
+"reason": "tool control label",
+"text": "Phase lag"
+},
+{
+"line": 13159,
+"reason": "tool readout",
+"text": "81.0°"
+},
+{
+"line": 13161,
+"reason": "tool control label",
+"text": "Cutoff frequency"
+},
+{
+"line": 13163,
+"reason": "tool readout",
+"text": "0.159 Hz"
+},
+{
+"line": 13165,
+"reason": "tool control label",
+"text": "Pulsation attenuation"
+},
+{
+"line": 13167,
+"reason": "conversational/ui",
+"text": "### 84.3%"
+},
+{
+"line": 13337,
+"reason": "tool control label",
+"text": "Wall elastic modulus"
+},
+{
+"line": 13339,
+"reason": "tool readout",
+"text": "0.50 MPa"
+},
+{
+"line": 13341,
+"reason": "tool control label",
+"text": "Wall thickness"
+},
+{
+"line": 13343,
+"reason": "tool control label",
+"text": "1.0 mm"
+},
+{
+"line": 13345,
+"reason": "tool control label",
+"text": "Vessel radius"
+},
+{
+"line": 13347,
+"reason": "tool control label",
+"text": "10 mm"
+},
+{
+"line": 13349,
+"reason": "tool control label",
+"text": "Elapsed time"
+},
+{
+"line": 13351,
+"reason": "tool control label",
+"text": "0.10 s"
+},
+{
+"line": 13353,
+"reason": "tool control label",
+"text": "Pulse-wave speed"
+},
+{
+"line": 13355,
+"reason": "tool readout",
+"text": "4.86 m/s"
+},
+{
+"line": 13357,
+"reason": "tool control label",
+"text": "Distance travelled"
+},
+{
+"line": 13359,
+"reason": "tool readout",
+"text": "0.49 m"
+},
+{
+"line": 13361,
+"reason": "tool control label",
+"text": "Travel time over 1 m"
+},
+{
+"line": 13363,
+"reason": "tool readout",
+"text": "205.9 ms"
+},
+{
+"line": 13365,
+"reason": "tool control label",
+"text": "Blood density"
+},
+{
+"line": 13423,
+"reason": "tool control label",
+"text": "Impedance ratio Z₂/Z₁"
+},
+{
+"line": 13425,
+"reason": "tool control label",
+"text": "2.00"
+},
+{
+"line": 13427,
+"reason": "tool control label",
+"text": "Reflection coefficient"
+},
+{
+"line": 13429,
+"reason": "tool readout",
+"text": "0.333"
+},
+{
+"line": 13431,
+"reason": "tool control label",
+"text": "Pressure transmission"
+},
+{
+"line": 13433,
+"reason": "tool readout",
+"text": "1.333"
+},
+{
+"line": 13435,
+"reason": "tool control label",
+"text": "Reflected energy fraction"
+},
+{
+"line": 13437,
+"reason": "conversational/ui",
+"text": "### 11.1%"
+},
+{
+"line": 13439,
+"reason": "tool control label",
+"text": "Transmitted energy fraction"
+},
+{
+"line": 13441,
+"reason": "conversational/ui",
+"text": "### 88.9%"
+},
+{
+"line": 13443,
+"reason": "tool control label",
+"text": "Match impedances"
+},
+{
+"line": 13531,
+"reason": "tool control label",
+"text": "Capillary hydrostatic pressure"
+},
+{
+"line": 13533,
+"reason": "tool control label",
+"text": "30 mmHg"
+},
+{
+"line": 13535,
+"reason": "tool control label",
+"text": "Interstitial hydrostatic pressure"
+},
+{
+"line": 13537,
+"reason": "tool control label",
+"text": "0 mmHg"
+},
+{
+"line": 13539,
+"reason": "tool control label",
+"text": "Plasma oncotic pressure"
+},
+{
+"line": 13541,
+"reason": "tool control label",
+"text": "25 mmHg"
+},
+{
+"line": 13543,
+"reason": "tool control label",
+"text": "Interstitial oncotic pressure"
+},
+{
+"line": 13545,
+"reason": "tool control label",
+"text": "5 mmHg"
+},
+{
+"line": 13547,
+"reason": "tool control label",
+"text": "Reflection coefficient"
+},
+{
+"line": 13549,
+"reason": "tool control label",
+"text": "0.90"
+},
+{
+"line": 13551,
+"reason": "tool control label",
+"text": "Filtration coefficient"
+},
+{
+"line": 13553,
+"reason": "tool control label",
+"text": "0.10"
+},
+{
+"line": 13555,
+"reason": "tool control label",
+"text": "Kf units: mL/(min·mmHg)"
+},
+{
+"line": 13557,
+"reason": "tool control label",
+"text": "Net driving pressure"
+},
+{
+"line": 13559,
+"reason": "tool readout",
+"text": "12.00 mmHg"
+},
+{
+"line": 13561,
+"reason": "tool control label",
+"text": "Net fluid transfer"
+},
+{
+"line": 13563,
+"reason": "tool readout",
+"text": "1.200 mL/min"
+},
+{
+"line": 13565,
+"reason": "tool control label",
+"text": "Net outward filtration"
+},
+{
+"line": 13649,
+"reason": "tool control label",
+"text": "Relative lumen area A/A₀"
+},
+{
+"line": 13651,
+"reason": "tool control label",
+"text": "0.70"
+},
+{
+"line": 13653,
+"reason": "tool control label",
+"text": "Tube-law stiffness parameter"
+},
+{
+"line": 13655,
+"reason": "tool control label",
+"text": "3 mmHg"
+},
+{
+"line": 13657,
+"reason": "tool control label",
+"text": "Transmural pressure"
+},
+{
+"line": 13659,
+"reason": "tool readout",
+"text": "-3.65 mmHg"
+},
+{
+"line": 13661,
+"reason": "tool control label",
+"text": "Configuration"
+},
+{
+"line": 13695,
+"reason": "tool control label",
+"text": "Model column height"
+},
+{
+"line": 13697,
+"reason": "tool control label",
+"text": "0.50 m"
+},
+{
+"line": 13699,
+"reason": "tool control label",
+"text": "Fluid density"
+},
+{
+"line": 13701,
+"reason": "tool control label",
+"text": "1060 kg/m³"
+},
+{
+"line": 13703,
+"reason": "tool control label",
+"text": "Hydrostatic pressure difference"
+},
+{
+"line": 13705,
+"reason": "tool readout",
+"text": "5.20 kPa"
+},
+{
+"line": 13707,
+"reason": "tool control label",
+"text": "Equivalent pressure"
+},
+{
+"line": 13709,
+"reason": "tool readout",
+"text": "39.00 mmHg"
+},
+{
+"line": 13713,
+"reason": "tool readout",
+"text": "7.58 Venous return model"
+},
+{
+"line": 13806,
+"reason": "tool control label",
+"text": "Number of equal daughter vessels"
+},
+{
+"line": 13808,
+"reason": "tool control label",
+"text": "2"
+},
+{
+"line": 13810,
+"reason": "tool control label",
+"text": "Parent radius"
+},
+{
+"line": 13812,
+"reason": "tool control label",
+"text": "3.0 mm"
+},
+{
+"line": 13814,
+"reason": "tool control label",
+"text": "Daughter radius"
+},
+{
+"line": 13816,
+"reason": "tool readout",
+"text": "2.381 mm"
+},
+{
+"line": 13818,
+"reason": "tool control label",
+"text": "Total area ratio"
+},
+{
+"line": 13820,
+"reason": "tool readout",
+"text": "1.260"
+},
+{
+"line": 13822,
+"reason": "tool control label",
+"text": "Mean daughter velocity ratio"
+},
+{
+"line": 13824,
+"reason": "tool readout",
+"text": "0.794"
+},
+{
+"line": 13826,
+"reason": "tool control label",
+"text": "Flow fraction per daughter"
+},
+{
+"line": 13828,
+"reason": "conversational/ui",
+"text": "### 50.0%"
+},
+{
+"line": 14270,
+"reason": "conversational/ui",
+"text": "0/18"
+},
+{
+"line": 14329,
+"reason": "conversational/ui",
+"text": "### Chapter 7 completed"
+},
+{
+"line": 14351,
+"reason": "conversational/ui",
+"text": "77.78%"
+},
+{
+"line": 14353,
+"reason": "conversational/ui",
+"text": "✓ Foundations"
+},
+{
+"line": 14355,
+"reason": "conversational/ui",
+"text": "✓ Cell mechanics"
+},
+{
+"line": 14357,
+"reason": "conversational/ui",
+"text": "✓ Epithelial tissues"
+},
+{
+"line": 14359,
+"reason": "conversational/ui",
+"text": "✓ Soft tissues"
+},
+{
+"line": 14361,
+"reason": "conversational/ui",
+"text": "✓ Musculoskeletal"
+},
+{
+"line": 14363,
+"reason": "conversational/ui",
+"text": "✓ Human movement"
+},
+{
+"line": 14365,
+"reason": "conversational/ui",
+"text": "✓ Circulatory system"
+},
+{
+"line": 14373,
+"reason": "conversational/ui",
+"text": "Chapter 8 will focus extensively on fluid mechanics:"
+}
+]

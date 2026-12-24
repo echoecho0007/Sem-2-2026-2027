@@ -1,0 +1,54 @@
+[
+ {
+  "course": "AML2050",
+  "chapters": 14,
+  "lines": 16876,
+  "covered": 16713,
+  "removed": 163,
+  "missing": [],
+  "math": 3397,
+  "mathErrors": [],
+  "tools": 132,
+  "visuals": 169,
+  "coverage": 100
+ },
+ {
+  "course": "AML2060",
+  "chapters": 11,
+  "lines": 6138,
+  "covered": 6033,
+  "removed": 105,
+  "missing": [],
+  "math": 440,
+  "mathErrors": [],
+  "tools": 49,
+  "visuals": 1,
+  "coverage": 100
+ },
+ {
+  "course": "AML2070",
+  "chapters": 9,
+  "lines": 11194,
+  "covered": 10838,
+  "removed": 356,
+  "missing": [],
+  "math": 1590,
+  "mathErrors": [],
+  "tools": 120,
+  "visuals": 197,
+  "coverage": 100
+ },
+ {
+  "course": "AML2080",
+  "chapters": 13,
+  "lines": 5770,
+  "covered": 5673,
+  "removed": 97,
+  "missing": [],
+  "math": 600,
+  "mathErrors": [],
+  "tools": 16,
+  "visuals": 0,
+  "coverage": 100
+ }
+]

@@ -1,0 +1,192 @@
+[
+{
+"line": 4701,
+"reason": "chapter banner",
+"text": "### AML2060 — Chapter 6: Indicating, Recording and Display Elements"
+},
+{
+"line": 4835,
+"reason": "tool control label",
+"text": "Vertical divisions"
+},
+{
+"line": 4837,
+"reason": "tool readout",
+"text": "3"
+},
+{
+"line": 4839,
+"reason": "tool control label",
+"text": "1 div"
+},
+{
+"line": 4841,
+"reason": "tool control label",
+"text": "5 div"
+},
+{
+"line": 4843,
+"reason": "tool control label",
+"text": "Volts per division 2 V/div"
+},
+{
+"line": 4845,
+"reason": "tool control label",
+"text": "Horizontal divisions per cycle 4"
+},
+{
+"line": 4847,
+"reason": "tool control label",
+"text": "Time per division 0.5 ms/div"
+},
+{
+"line": 4849,
+"reason": "tool control label",
+"text": "Peak voltage"
+},
+{
+"line": 4851,
+"reason": "tool readout",
+"text": "6.00 V"
+},
+{
+"line": 4853,
+"reason": "tool control label",
+"text": "Peak-to-peak voltage"
+},
+{
+"line": 4855,
+"reason": "tool readout",
+"text": "12.00 V"
+},
+{
+"line": 4857,
+"reason": "tool control label",
+"text": "Time period"
+},
+{
+"line": 4859,
+"reason": "tool readout",
+"text": "2.00 ms"
+},
+{
+"line": 4861,
+"reason": "tool control label",
+"text": "Frequency"
+},
+{
+"line": 4863,
+"reason": "tool readout",
+"text": "500.00 Hz"
+},
+{
+"line": 5247,
+"reason": "tool control label",
+"text": "Choose a numeral"
+},
+{
+"line": 5249,
+"reason": "tool control label",
+"text": "0"
+},
+{
+"line": 5251,
+"reason": "tool control label",
+"text": "1"
+},
+{
+"line": 5253,
+"reason": "tool control label",
+"text": "2"
+},
+{
+"line": 5255,
+"reason": "tool control label",
+"text": "3"
+},
+{
+"line": 5257,
+"reason": "tool control label",
+"text": "4"
+},
+{
+"line": 5259,
+"reason": "tool control label",
+"text": "5"
+},
+{
+"line": 5261,
+"reason": "tool control label",
+"text": "6"
+},
+{
+"line": 5263,
+"reason": "tool control label",
+"text": "7"
+},
+{
+"line": 5265,
+"reason": "tool control label",
+"text": "8"
+},
+{
+"line": 5267,
+"reason": "tool control label",
+"text": "9"
+},
+{
+"line": 5269,
+"reason": "tool control label",
+"text": "Segments activated: A, B, C, D, E, F, G"
+},
+{
+"line": 5313,
+"reason": "tool control label",
+"text": "Selected range 10 V"
+},
+{
+"line": 5315,
+"reason": "tool control label",
+"text": "1 V10 V100 V"
+},
+{
+"line": 5317,
+"reason": "tool control label",
+"text": "Number of full digits abcdefbcabdegabcdgbcfgacdfgacdefgabcabcdefgabcdfg"
+},
+{
+"line": 5319,
+"reason": "tool control label",
+"text": "3 digits4 digits5 digits"
+},
+{
+"line": 5321,
+"reason": "tool control label",
+"text": "Calculated resolution"
+},
+{
+"line": 5456,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 5500,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 5524,
+"reason": "conversational/ui",
+"text": "Chapter 6 complete"
+},
+{
+"line": 5526,
+"reason": "conversational/ui",
+"text": "### Next: Chapter 7 — Motion and Vibration Measurements"
+},
+{
+"line": 5528,
+"reason": "conversational/ui",
+"text": "Chapter 6 completed the general treatment of measurement-system elements in Part 1. Chapter 7 begins the application-oriented part of the Nakra and Chaudhry tex"
+}
+]

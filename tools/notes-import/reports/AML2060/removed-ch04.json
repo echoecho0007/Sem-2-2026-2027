@@ -1,0 +1,97 @@
+[
+{
+"line": 2841,
+"reason": "chapter banner",
+"text": "### AML2060 — Chapter 4: Transducer Elements"
+},
+{
+"line": 3298,
+"reason": "tool control label",
+"text": "Initial resistance"
+},
+{
+"line": 3300,
+"reason": "tool readout",
+"text": "120 Ω"
+},
+{
+"line": 3302,
+"reason": "tool control label",
+"text": "Gauge factor"
+},
+{
+"line": 3304,
+"reason": "tool readout",
+"text": "2.0"
+},
+{
+"line": 3306,
+"reason": "tool control label",
+"text": "Strain"
+},
+{
+"line": 3444,
+"reason": "tool control label",
+"text": "Pulses per revolution"
+},
+{
+"line": 3446,
+"reason": "tool readout",
+"text": "360"
+},
+{
+"line": 3448,
+"reason": "tool control label",
+"text": "Counted pulses"
+},
+{
+"line": 3450,
+"reason": "tool readout",
+"text": "90"
+},
+{
+"line": 3452,
+"reason": "tool control label",
+"text": "Pulse frequency"
+},
+{
+"line": 3454,
+"reason": "tool readout",
+"text": "180 Hz"
+},
+{
+"line": 3456,
+"reason": "tool control label",
+"text": "Angular displacement"
+},
+{
+"line": 3458,
+"reason": "tool readout",
+"text": "90.00°"
+},
+{
+"line": 3460,
+"reason": "tool control label",
+"text": "Rotational speed"
+},
+{
+"line": 3462,
+"reason": "tool readout",
+"text": "30.00 RPM"
+},
+{
+"line": 3579,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 3596,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 3620,
+"reason": "conversational/ui",
+"text": "Next: Chapter 5 — Intermediate Elements, following the next chapter in Nakra & Chaudhry's book structure. This will cover the intermediate stages that modify, p"
+}
+]

@@ -1,0 +1,207 @@
+{
+ "course": "AML2050",
+ "source": "source_txt/AML2050.txt",
+ "sourceSha256": "9c8da1db82ebadb03c41c94bca16f370bf52d117f18334b23e8bde694908cb24",
+ "sourceLines": 30154,
+ "chapters": [
+  {
+   "webImages": 2,
+   "visuals": 9,
+   "tools": 9,
+   "number": 1,
+   "title": "First-Order Ordinary Differential Equations",
+   "lines": [
+    7,
+    1855
+   ],
+   "blocks": 803,
+   "sections": 24,
+   "removed": 53
+  },
+  {
+   "webImages": 2,
+   "visuals": 8,
+   "tools": 11,
+   "number": 2,
+   "title": "Second-Order Linear Ordinary Differential Equations",
+   "lines": [
+    1856,
+    4116
+   ],
+   "blocks": 957,
+   "sections": 27,
+   "removed": 80
+  },
+  {
+   "webImages": 3,
+   "visuals": 7,
+   "tools": 11,
+   "number": 3,
+   "title": "Advanced ODE Methods and Forced Oscillations",
+   "lines": [
+    4117,
+    6204
+   ],
+   "blocks": 863,
+   "sections": 26,
+   "removed": 58
+  },
+  {
+   "webImages": 14,
+   "visuals": 16,
+   "tools": 16,
+   "number": 4,
+   "title": "Foundations of Probability",
+   "lines": [
+    6205,
+    8506
+   ],
+   "blocks": 937,
+   "sections": 23,
+   "removed": 110
+  },
+  {
+   "webImages": 0,
+   "visuals": 4,
+   "tools": 7,
+   "number": 5,
+   "title": "Random Variables and Mathematical Expectation",
+   "lines": [
+    8507,
+    9792
+   ],
+   "blocks": 538,
+   "sections": 20,
+   "removed": 39
+  },
+  {
+   "webImages": 0,
+   "visuals": 9,
+   "tools": 12,
+   "number": 6,
+   "title": "Standard Probability Distributions",
+   "lines": [
+    9793,
+    11823
+   ],
+   "blocks": 787,
+   "sections": 20,
+   "removed": 121
+  },
+  {
+   "webImages": 0,
+   "visuals": 14,
+   "tools": 9,
+   "number": 7,
+   "title": "Joint Distributions, Covariance and Limit Theorems",
+   "lines": [
+    11824,
+    14419
+   ],
+   "blocks": 1039,
+   "sections": 30,
+   "removed": 24
+  },
+  {
+   "webImages": 0,
+   "visuals": 16,
+   "tools": 11,
+   "number": 8,
+   "title": "Conservation Laws and Mathematical Modelling in Mechanics",
+   "lines": [
+    14420,
+    16861
+   ],
+   "blocks": 1020,
+   "sections": 37,
+   "removed": 16
+  },
+  {
+   "webImages": 0,
+   "visuals": 3,
+   "tools": 2,
+   "number": 9,
+   "title": "Partial Differential Equations: Fundamentals, Classification and Canonical Forms",
+   "lines": [
+    16862,
+    17354
+   ],
+   "blocks": 226,
+   "sections": 9,
+   "removed": 3
+  },
+  {
+   "webImages": 0,
+   "visuals": 13,
+   "tools": 9,
+   "number": 10,
+   "title": "Fundamental PDEs: Heat, Wave and Laplace Equations",
+   "lines": [
+    17355,
+    20489
+   ],
+   "blocks": 1272,
+   "sections": 40,
+   "removed": 85
+  },
+  {
+   "webImages": 3,
+   "visuals": 12,
+   "tools": 9,
+   "number": 11,
+   "title": "Separation of Variables and Fourier Series Methods",
+   "lines": [
+    20490,
+    22547
+   ],
+   "blocks": 883,
+   "sections": 29,
+   "removed": 14
+  },
+  {
+   "webImages": 3,
+   "visuals": 17,
+   "tools": 9,
+   "number": 12,
+   "title": "Advanced Analytical Methods for PDEs",
+   "lines": [
+    22548,
+    25232
+   ],
+   "blocks": 1154,
+   "sections": 43,
+   "removed": 7
+  },
+  {
+   "webImages": 4,
+   "visuals": 21,
+   "tools": 9,
+   "number": 13,
+   "title": "Fourier Transforms",
+   "lines": [
+    25233,
+    27628
+   ],
+   "blocks": 981,
+   "sections": 39,
+   "removed": 11
+  },
+  {
+   "webImages": 0,
+   "visuals": 20,
+   "tools": 8,
+   "number": 14,
+   "title": "Laplace Transforms",
+   "lines": [
+    27629,
+    30154
+   ],
+   "blocks": 1033,
+   "sections": 44,
+   "removed": 8
+  }
+ ],
+ "webImages": 31,
+ "visuals": 169,
+ "tools": 132
+}

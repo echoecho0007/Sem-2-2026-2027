@@ -1,0 +1,1242 @@
+[
+{
+"line": 7493,
+"reason": "chapter banner",
+"text": "Chapter 5 — Musculoskeletal Mechanics"
+},
+{
+"line": 7495,
+"reason": "course banner",
+"text": "AML2070 · Biomechanics | Module 5 of 9"
+},
+{
+"line": 7503,
+"reason": "conversational/ui",
+"text": "Chapter 5 / 9"
+},
+{
+"line": 7552,
+"reason": "tool control label",
+"text": "Sarcomere length"
+},
+{
+"line": 7554,
+"reason": "tool control label",
+"text": "μm"
+},
+{
+"line": 7556,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 7558,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 7560,
+"reason": "conversational/ui",
+"text": "Range: 1.6 to 3.2"
+},
+{
+"line": 7562,
+"reason": "conversational/ui",
+"text": "Step: 0.05"
+},
+{
+"line": 7566,
+"reason": "tool control label",
+"text": "● Actin ● Myosin ● Z-discs"
+},
+{
+"line": 7568,
+"reason": "conversational/ui",
+"text": "[Reset sarcomere]"
+},
+{
+"line": 7572,
+"reason": "tool readout",
+"text": "5.4 Cross-bridge cycle"
+},
+{
+"line": 7681,
+"reason": "tool control label",
+"text": "● Active ● Passive ● Total"
+},
+{
+"line": 7683,
+"reason": "tool control label",
+"text": "Normalized muscle length"
+},
+{
+"line": 7685,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 7687,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 7689,
+"reason": "conversational/ui",
+"text": "Range: 0.5 to 1.7"
+},
+{
+"line": 7691,
+"reason": "conversational/ui",
+"text": "Step: 0.01"
+},
+{
+"line": 7695,
+"reason": "tool control label",
+"text": "Activation"
+},
+{
+"line": 7697,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 7699,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 7701,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 7703,
+"reason": "conversational/ui",
+"text": "Range: 0 to 1"
+},
+{
+"line": 7705,
+"reason": "conversational/ui",
+"text": "Step: 0.05"
+},
+{
+"line": 7709,
+"reason": "tool control label",
+"text": "Active curve width"
+},
+{
+"line": 7711,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 7713,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 7715,
+"reason": "conversational/ui",
+"text": "Range: 0.2 to 0.5"
+},
+{
+"line": 7717,
+"reason": "conversational/ui",
+"text": "Step: 0.05"
+},
+{
+"line": 7721,
+"reason": "tool control label",
+"text": "Active force"
+},
+{
+"line": 7723,
+"reason": "tool control label",
+"text": "Passive force"
+},
+{
+"line": 7725,
+"reason": "tool control label",
+"text": "Total force"
+},
+{
+"line": 7803,
+"reason": "tool control label",
+"text": "Normalized velocity"
+},
+{
+"line": 7805,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 7807,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 7809,
+"reason": "conversational/ui",
+"text": "Range: -1 to 1"
+},
+{
+"line": 7811,
+"reason": "conversational/ui",
+"text": "Step: 0.02"
+},
+{
+"line": 7815,
+"reason": "tool control label",
+"text": "Hill curvature parameter"
+},
+{
+"line": 7817,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 7819,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 7821,
+"reason": "conversational/ui",
+"text": "Range: 0.1 to 0.6"
+},
+{
+"line": 7823,
+"reason": "conversational/ui",
+"text": "Step: 0.05"
+},
+{
+"line": 7827,
+"reason": "tool control label",
+"text": "Normalized force"
+},
+{
+"line": 7829,
+"reason": "tool control label",
+"text": "Contraction mode"
+},
+{
+"line": 7899,
+"reason": "tool control label",
+"text": "● Force / maximum force ● Power / peak power"
+},
+{
+"line": 7901,
+"reason": "tool control label",
+"text": "Current power"
+},
+{
+"line": 7903,
+"reason": "tool control label",
+"text": "W"
+},
+{
+"line": 7905,
+"reason": "tool control label",
+"text": "Maximum power"
+},
+{
+"line": 7907,
+"reason": "tool control label",
+"text": "W"
+},
+{
+"line": 7909,
+"reason": "conversational/ui",
+"text": "[Select optimal velocity]"
+},
+{
+"line": 7964,
+"reason": "tool control label",
+"text": "● Excitation ● Activation"
+},
+{
+"line": 7966,
+"reason": "tool control label",
+"text": "Activation time constant"
+},
+{
+"line": 7968,
+"reason": "tool control label",
+"text": "ms"
+},
+{
+"line": 7970,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 7972,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 7974,
+"reason": "conversational/ui",
+"text": "Range: 10 to 100"
+},
+{
+"line": 7976,
+"reason": "conversational/ui",
+"text": "Step: 5"
+},
+{
+"line": 7980,
+"reason": "tool control label",
+"text": "Deactivation time constant"
+},
+{
+"line": 7982,
+"reason": "tool control label",
+"text": "ms"
+},
+{
+"line": 7984,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 7986,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 7988,
+"reason": "conversational/ui",
+"text": "Range: 20 to 150"
+},
+{
+"line": 7990,
+"reason": "conversational/ui",
+"text": "Step: 5"
+},
+{
+"line": 7994,
+"reason": "tool control label",
+"text": "Excitation duration"
+},
+{
+"line": 7996,
+"reason": "tool control label",
+"text": "ms"
+},
+{
+"line": 7998,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8000,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8002,
+"reason": "conversational/ui",
+"text": "Range: 50 to 400"
+},
+{
+"line": 8004,
+"reason": "conversational/ui",
+"text": "Step: 10"
+},
+{
+"line": 8008,
+"reason": "tool control label",
+"text": "Peak activation"
+},
+{
+"line": 8010,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 8107,
+"reason": "tool control label",
+"text": "Physiological area"
+},
+{
+"line": 8109,
+"reason": "tool control label",
+"text": "cm²"
+},
+{
+"line": 8111,
+"reason": "tool control label",
+"text": "Transmitted force"
+},
+{
+"line": 8113,
+"reason": "tool control label",
+"text": "N"
+},
+{
+"line": 8252,
+"reason": "tool control label",
+"text": "Total unit length"
+},
+{
+"line": 8254,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8256,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8258,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8260,
+"reason": "conversational/ui",
+"text": "Range: 28 to 35"
+},
+{
+"line": 8262,
+"reason": "conversational/ui",
+"text": "Step: 0.1"
+},
+{
+"line": 8266,
+"reason": "tool control label",
+"text": "Muscle activation"
+},
+{
+"line": 8268,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 8270,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8272,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8274,
+"reason": "conversational/ui",
+"text": "Range: 0 to 1"
+},
+{
+"line": 8276,
+"reason": "conversational/ui",
+"text": "Step: 0.05"
+},
+{
+"line": 8280,
+"reason": "tool control label",
+"text": "Tendon stiffness"
+},
+{
+"line": 8282,
+"reason": "tool control label",
+"text": "N/cm"
+},
+{
+"line": 8284,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8286,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8288,
+"reason": "conversational/ui",
+"text": "Range: 200 to 1500"
+},
+{
+"line": 8290,
+"reason": "conversational/ui",
+"text": "Step: 50"
+},
+{
+"line": 8294,
+"reason": "tool control label",
+"text": "Muscle length"
+},
+{
+"line": 8296,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8298,
+"reason": "tool control label",
+"text": "Tendon length"
+},
+{
+"line": 8300,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8302,
+"reason": "tool control label",
+"text": "Equilibrium force"
+},
+{
+"line": 8304,
+"reason": "tool control label",
+"text": "N"
+},
+{
+"line": 8306,
+"reason": "tool control label",
+"text": "Tendon energy"
+},
+{
+"line": 8308,
+"reason": "tool control label",
+"text": "J"
+},
+{
+"line": 8367,
+"reason": "tool control label",
+"text": "Attachment distance"
+},
+{
+"line": 8369,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8371,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8373,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8375,
+"reason": "conversational/ui",
+"text": "Range: 2 to 8"
+},
+{
+"line": 8377,
+"reason": "conversational/ui",
+"text": "Step: 0.5"
+},
+{
+"line": 8381,
+"reason": "tool control label",
+"text": "Force angle"
+},
+{
+"line": 8383,
+"reason": "tool control label",
+"text": "°"
+},
+{
+"line": 8385,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8387,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8389,
+"reason": "conversational/ui",
+"text": "Range: 15 to 165"
+},
+{
+"line": 8391,
+"reason": "conversational/ui",
+"text": "Step: 5"
+},
+{
+"line": 8395,
+"reason": "tool control label",
+"text": "Muscle force"
+},
+{
+"line": 8397,
+"reason": "tool control label",
+"text": "N"
+},
+{
+"line": 8399,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8401,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8403,
+"reason": "conversational/ui",
+"text": "Range: 50 to 800"
+},
+{
+"line": 8405,
+"reason": "conversational/ui",
+"text": "Step: 25"
+},
+{
+"line": 8409,
+"reason": "tool control label",
+"text": "Moment arm"
+},
+{
+"line": 8411,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8413,
+"reason": "tool control label",
+"text": "Joint torque"
+},
+{
+"line": 8415,
+"reason": "tool control label",
+"text": "N·m"
+},
+{
+"line": 8503,
+"reason": "tool control label",
+"text": "Joint angle"
+},
+{
+"line": 8505,
+"reason": "tool control label",
+"text": "°"
+},
+{
+"line": 8507,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8509,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8511,
+"reason": "conversational/ui",
+"text": "Range: 15 to 165"
+},
+{
+"line": 8513,
+"reason": "conversational/ui",
+"text": "Step: 1"
+},
+{
+"line": 8517,
+"reason": "tool control label",
+"text": "Attachment distance a"
+},
+{
+"line": 8519,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8521,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8523,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8525,
+"reason": "conversational/ui",
+"text": "Range: 5 to 15"
+},
+{
+"line": 8527,
+"reason": "conversational/ui",
+"text": "Step: 1"
+},
+{
+"line": 8531,
+"reason": "tool control label",
+"text": "Attachment distance b"
+},
+{
+"line": 8533,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8535,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8537,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8539,
+"reason": "conversational/ui",
+"text": "Range: 3 to 10"
+},
+{
+"line": 8541,
+"reason": "conversational/ui",
+"text": "Step: 1"
+},
+{
+"line": 8545,
+"reason": "tool control label",
+"text": "Muscle length"
+},
+{
+"line": 8547,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8549,
+"reason": "tool control label",
+"text": "Moment arm magnitude"
+},
+{
+"line": 8551,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8610,
+"reason": "tool control label",
+"text": "Muscle force"
+},
+{
+"line": 8612,
+"reason": "tool control label",
+"text": "N"
+},
+{
+"line": 8614,
+"reason": "tool control label",
+"text": "Vertical joint reaction"
+},
+{
+"line": 8616,
+"reason": "tool control label",
+"text": "N"
+},
+{
+"line": 8741,
+"reason": "tool control label",
+"text": "Required joint moment"
+},
+{
+"line": 8743,
+"reason": "tool control label",
+"text": "N·m"
+},
+{
+"line": 8745,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8747,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8749,
+"reason": "conversational/ui",
+"text": "Range: 5 to 40"
+},
+{
+"line": 8751,
+"reason": "conversational/ui",
+"text": "Step: 1"
+},
+{
+"line": 8755,
+"reason": "tool control label",
+"text": "Moment contributed by muscle 1"
+},
+{
+"line": 8757,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 8759,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8761,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8763,
+"reason": "conversational/ui",
+"text": "Range: 0 to 1"
+},
+{
+"line": 8765,
+"reason": "conversational/ui",
+"text": "Step: 0.01"
+},
+{
+"line": 8769,
+"reason": "tool control label",
+"text": "Muscle 1 moment arm"
+},
+{
+"line": 8771,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8773,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8775,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8777,
+"reason": "conversational/ui",
+"text": "Range: 2 to 6"
+},
+{
+"line": 8779,
+"reason": "conversational/ui",
+"text": "Step: 0.5"
+},
+{
+"line": 8783,
+"reason": "tool control label",
+"text": "Muscle 2 moment arm"
+},
+{
+"line": 8785,
+"reason": "tool control label",
+"text": "cm"
+},
+{
+"line": 8787,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8789,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8791,
+"reason": "conversational/ui",
+"text": "Range: 2 to 6"
+},
+{
+"line": 8793,
+"reason": "conversational/ui",
+"text": "Step: 0.5"
+},
+{
+"line": 8797,
+"reason": "tool control label",
+"text": "Muscle 1 force"
+},
+{
+"line": 8799,
+"reason": "tool control label",
+"text": "N"
+},
+{
+"line": 8801,
+"reason": "tool control label",
+"text": "Muscle 2 force"
+},
+{
+"line": 8803,
+"reason": "tool control label",
+"text": "N"
+},
+{
+"line": 8950,
+"reason": "tool control label",
+"text": "Relative apparent density"
+},
+{
+"line": 8952,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8954,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8956,
+"reason": "conversational/ui",
+"text": "Range: 0.1 to 0.8"
+},
+{
+"line": 8958,
+"reason": "conversational/ui",
+"text": "Step: 0.05"
+},
+{
+"line": 8962,
+"reason": "tool control label",
+"text": "Scaling exponent"
+},
+{
+"line": 8964,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8966,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8968,
+"reason": "conversational/ui",
+"text": "Range: 1 to 3"
+},
+{
+"line": 8970,
+"reason": "conversational/ui",
+"text": "Step: 0.1"
+},
+{
+"line": 8974,
+"reason": "tool control label",
+"text": "Solid tissue modulus"
+},
+{
+"line": 8976,
+"reason": "tool control label",
+"text": "GPa"
+},
+{
+"line": 8978,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 8980,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 8982,
+"reason": "conversational/ui",
+"text": "Range: 10 to 25"
+},
+{
+"line": 8984,
+"reason": "conversational/ui",
+"text": "Step: 1"
+},
+{
+"line": 8988,
+"reason": "tool control label",
+"text": "Illustrative apparent modulus, assuming C = 1"
+},
+{
+"line": 8990,
+"reason": "tool control label",
+"text": "GPa"
+},
+{
+"line": 9054,
+"reason": "tool control label",
+"text": "Outer radius"
+},
+{
+"line": 9056,
+"reason": "tool control label",
+"text": "mm"
+},
+{
+"line": 9058,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 9060,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 9062,
+"reason": "conversational/ui",
+"text": "Range: 10 to 20"
+},
+{
+"line": 9064,
+"reason": "conversational/ui",
+"text": "Step: 1"
+},
+{
+"line": 9068,
+"reason": "tool control label",
+"text": "Inner radius"
+},
+{
+"line": 9070,
+"reason": "tool control label",
+"text": "mm"
+},
+{
+"line": 9072,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 9074,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 9076,
+"reason": "tool control label",
+"text": "Minimum: 0"
+},
+{
+"line": 9078,
+"reason": "conversational/ui",
+"text": "Step: 1"
+},
+{
+"line": 9082,
+"reason": "tool control label",
+"text": "Applied bending moment"
+},
+{
+"line": 9084,
+"reason": "tool control label",
+"text": "N·m"
+},
+{
+"line": 9086,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 9088,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 9090,
+"reason": "conversational/ui",
+"text": "Range: 5 to 50"
+},
+{
+"line": 9092,
+"reason": "conversational/ui",
+"text": "Step: 5"
+},
+{
+"line": 9096,
+"reason": "tool control label",
+"text": "Cross-sectional area"
+},
+{
+"line": 9098,
+"reason": "tool control label",
+"text": "mm²"
+},
+{
+"line": 9100,
+"reason": "tool control label",
+"text": "Second moment of area"
+},
+{
+"line": 9102,
+"reason": "tool control label",
+"text": "mm⁴"
+},
+{
+"line": 9104,
+"reason": "tool control label",
+"text": "Maximum bending stress"
+},
+{
+"line": 9106,
+"reason": "tool control label",
+"text": "MPa"
+},
+{
+"line": 9108,
+"reason": "tool control label",
+"text": "Radius of gyration"
+},
+{
+"line": 9110,
+"reason": "tool control label",
+"text": "mm"
+},
+{
+"line": 9114,
+"reason": "tool readout",
+"text": "5.34 Bone under torsion"
+},
+{
+"line": 9218,
+"reason": "tool control label",
+"text": "Equilibrium strain"
+},
+{
+"line": 9220,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 9222,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 9224,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 9226,
+"reason": "conversational/ui",
+"text": "Range: 0.05 to 0.3"
+},
+{
+"line": 9228,
+"reason": "conversational/ui",
+"text": "Step: 0.01"
+},
+{
+"line": 9232,
+"reason": "tool control label",
+"text": "Redistribution time constant"
+},
+{
+"line": 9234,
+"reason": "tool control label",
+"text": "s"
+},
+{
+"line": 9236,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 9238,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 9240,
+"reason": "conversational/ui",
+"text": "Range: 5 to 60"
+},
+{
+"line": 9242,
+"reason": "conversational/ui",
+"text": "Step: 5"
+},
+{
+"line": 9246,
+"reason": "tool control label",
+"text": "Observation time"
+},
+{
+"line": 9248,
+"reason": "tool control label",
+"text": "s"
+},
+{
+"line": 9250,
+"reason": "conversational/ui",
+"text": "> Slider"
+},
+{
+"line": 9252,
+"reason": "conversational/ui",
+"text": "Current value unavailable."
+},
+{
+"line": 9254,
+"reason": "conversational/ui",
+"text": "Range: 0 to 120"
+},
+{
+"line": 9256,
+"reason": "conversational/ui",
+"text": "Step: 1"
+},
+{
+"line": 9260,
+"reason": "tool control label",
+"text": "Current compressive strain"
+},
+{
+"line": 9262,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 9264,
+"reason": "tool control label",
+"text": "Fraction of equilibrium deformation"
+},
+{
+"line": 9266,
+"reason": "tool control label",
+"text": "%"
+},
+{
+"line": 9689,
+"reason": "conversational/ui",
+"text": "[Reset assessment]"
+},
+{
+"line": 9725,
+"reason": "conversational/ui",
+"text": "Chapter 5 completed"
+},
+{
+"line": 9753,
+"reason": "conversational/ui",
+"text": "55.56%"
+},
+{
+"line": 9757,
+"reason": "conversational/ui",
+"text": "Chapter 6 will combine everything we have learned about muscles, bones and joints to understand walking, running, gait cycles, ground reaction forces, centre of"
+}
+]

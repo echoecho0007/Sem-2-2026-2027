@@ -1,0 +1,227 @@
+[
+{
+"line": 3630,
+"reason": "chapter banner",
+"text": "### AML2060 — Chapter 5: Intermediate Elements"
+},
+{
+"line": 3935,
+"reason": "tool control label",
+"text": "InvertingNon-inverting"
+},
+{
+"line": 3937,
+"reason": "tool control label",
+"text": "Feedback resistance"
+},
+{
+"line": 3939,
+"reason": "tool readout",
+"text": "100 kΩ"
+},
+{
+"line": 3941,
+"reason": "tool control label",
+"text": "Input / lower resistance"
+},
+{
+"line": 3943,
+"reason": "tool readout",
+"text": "10 kΩ"
+},
+{
+"line": 3945,
+"reason": "tool control label",
+"text": "Input voltage"
+},
+{
+"line": 3947,
+"reason": "tool readout",
+"text": "0.20 V"
+},
+{
+"line": 3949,
+"reason": "tool control label",
+"text": "Voltage gain"
+},
+{
+"line": 3951,
+"reason": "tool readout",
+"text": "-10.00"
+},
+{
+"line": 3953,
+"reason": "tool control label",
+"text": "Ideal output voltage"
+},
+{
+"line": 3955,
+"reason": "tool readout",
+"text": "-2.000 V"
+},
+{
+"line": 4025,
+"reason": "tool control label",
+"text": "Choose input signal"
+},
+{
+"line": 4027,
+"reason": "tool control label",
+"text": "Constant"
+},
+{
+"line": 4029,
+"reason": "tool control label",
+"text": "Ramp"
+},
+{
+"line": 4031,
+"reason": "tool control label",
+"text": "Sinusoidal"
+},
+{
+"line": 4033,
+"reason": "tool control label",
+"text": "Square wave"
+},
+{
+"line": 4035,
+"reason": "tool control label",
+"text": "Choose operation"
+},
+{
+"line": 4037,
+"reason": "tool control label",
+"text": "DifferentiateIntegrate"
+},
+{
+"line": 4039,
+"reason": "tool control label",
+"text": "Expected result for ramp input"
+},
+{
+"line": 4097,
+"reason": "tool control label",
+"text": "Resistance"
+},
+{
+"line": 4099,
+"reason": "tool readout",
+"text": "10 kΩ"
+},
+{
+"line": 4101,
+"reason": "tool control label",
+"text": "Capacitance"
+},
+{
+"line": 4103,
+"reason": "tool readout",
+"text": "1.0 μF"
+},
+{
+"line": 4105,
+"reason": "tool control label",
+"text": "Cutoff frequency"
+},
+{
+"line": 4107,
+"reason": "tool readout",
+"text": "15.92 Hz"
+},
+{
+"line": 4109,
+"reason": "tool readout",
+"text": "f_c=\\\\frac{1}{2\\\\pi RC}"
+},
+{
+"line": 4203,
+"reason": "tool control label",
+"text": "Resolution"
+},
+{
+"line": 4205,
+"reason": "tool readout",
+"text": "8 bits"
+},
+{
+"line": 4207,
+"reason": "tool control label",
+"text": "Full-scale input"
+},
+{
+"line": 4209,
+"reason": "tool readout",
+"text": "5.0 V"
+},
+{
+"line": 4211,
+"reason": "tool control label",
+"text": "Analog input"
+},
+{
+"line": 4213,
+"reason": "tool readout",
+"text": "2.50 V"
+},
+{
+"line": 4215,
+"reason": "tool control label",
+"text": "Digital levels"
+},
+{
+"line": 4217,
+"reason": "tool readout",
+"text": "256"
+},
+{
+"line": 4219,
+"reason": "tool control label",
+"text": "LSB size"
+},
+{
+"line": 4221,
+"reason": "tool readout",
+"text": "19.531 mV"
+},
+{
+"line": 4223,
+"reason": "tool control label",
+"text": "Digital code (decimal)"
+},
+{
+"line": 4225,
+"reason": "tool readout",
+"text": "128"
+},
+{
+"line": 4227,
+"reason": "tool control label",
+"text": "Binary representation"
+},
+{
+"line": 4229,
+"reason": "tool readout",
+"text": "10000000"
+},
+{
+"line": 4231,
+"reason": "tool control label",
+"text": "Quantised voltage level: 2.5000 V"
+},
+{
+"line": 4235,
+"reason": "tool readout",
+"text": "6.5 Types of ADC"
+},
+{
+"line": 4647,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 4662,
+"reason": "conversational/ui",
+"text": "### 0%"
+}
+]

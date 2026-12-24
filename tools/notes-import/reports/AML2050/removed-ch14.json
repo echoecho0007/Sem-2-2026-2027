@@ -1,0 +1,42 @@
+[
+{
+"line": 27629,
+"reason": "chapter banner",
+"text": "### Chapter 14 — Laplace Transforms"
+},
+{
+"line": 27633,
+"reason": "conversational/ui",
+"text": "14 / 14"
+},
+{
+"line": 28421,
+"reason": "tool control label",
+"text": "Period P 2.0 s"
+},
+{
+"line": 28423,
+"reason": "tool readout",
+"text": "F(s)=\\\\frac1{s(1+e^{-1.0s})}Duty cycle: 50%"
+},
+{
+"line": 29336,
+"reason": "conversational/ui",
+"text": "### 25.4%"
+},
+{
+"line": 29994,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 29996,
+"reason": "conversational/ui",
+"text": "0 of 20 objectives"
+},
+{
+"line": 30149,
+"reason": "conversational/ui",
+"text": "All visuals and interactive tools have accompanying recreation descriptions for Claude to implement in Academic Hub. The actual Android implementations still re"
+}
+]

@@ -1,0 +1,112 @@
+[
+{
+"line": 950,
+"reason": "chapter banner",
+"text": "### AML2060 — Chapter 2: Errors, Uncertainties and Static Performance Characteristics"
+},
+{
+"line": 1090,
+"reason": "tool control label",
+"text": "Random error"
+},
+{
+"line": 1092,
+"reason": "tool control label",
+"text": "Systematic error"
+},
+{
+"line": 1094,
+"reason": "tool control label",
+"text": "Gross error"
+},
+{
+"line": 1122,
+"reason": "conversational/ui",
+"text": "Reset"
+},
+{
+"line": 1286,
+"reason": "tool control label",
+"text": "Voltage uncertainty"
+},
+{
+"line": 1304,
+"reason": "conversational/ui",
+"text": "### 2.83%"
+},
+{
+"line": 1366,
+"reason": "tool control label",
+"text": "Choose a target pattern"
+},
+{
+"line": 1368,
+"reason": "tool control label",
+"text": "A — High precision, poor accuracy"
+},
+{
+"line": 1370,
+"reason": "tool control label",
+"text": "B — Good average accuracy, poor precision"
+},
+{
+"line": 1372,
+"reason": "tool control label",
+"text": "C — High accuracy, high precision"
+},
+{
+"line": 1374,
+"reason": "tool control label",
+"text": "D — Poor accuracy, poor precision"
+},
+{
+"line": 1418,
+"reason": "tool control label",
+"text": "Input change, Δqᵢ"
+},
+{
+"line": 1420,
+"reason": "tool readout",
+"text": "4.0 mm"
+},
+{
+"line": 1422,
+"reason": "tool control label",
+"text": "Output change, Δqₒ"
+},
+{
+"line": 1424,
+"reason": "tool readout",
+"text": "2.0 V"
+},
+{
+"line": 1426,
+"reason": "tool control label",
+"text": "Calculated sensitivity"
+},
+{
+"line": 1428,
+"reason": "tool readout",
+"text": "0.500 V/mm"
+},
+{
+"line": 1430,
+"reason": "tool readout",
+"text": "K=\\\\frac{2.0}{4.0}=0.500\\\\ \\\\mathrm{V/mm}"
+},
+{
+"line": 1434,
+"reason": "tool readout",
+"text": "5.4 Linearity"
+},
+{
+"line": 1452,
+"reason": "conversational/ui",
+"text": "Range: The minimum and maximum values of the input that an instrument can measure."
+},
+{
+"line": 1646,
+"reason": "conversational/ui",
+"text": "Submit answers"
+}
+]

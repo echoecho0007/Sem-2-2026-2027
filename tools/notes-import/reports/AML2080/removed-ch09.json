@@ -1,0 +1,62 @@
+[
+{
+"line": 6488,
+"reason": "chapter banner",
+"text": "### AML2080 — Chapter 9: Internal Forced Convection"
+},
+{
+"line": 6899,
+"reason": "tool control label",
+"text": "Select the correlation"
+},
+{
+"line": 6901,
+"reason": "tool control label",
+"text": "Laminar — constant wall temperature"
+},
+{
+"line": 6903,
+"reason": "tool control label",
+"text": "Laminar — constant wall heat flux"
+},
+{
+"line": 6905,
+"reason": "tool control label",
+"text": "Turbulent — Dittus–Boelter"
+},
+{
+"line": 6907,
+"reason": "tool control label",
+"text": "Pipe diameter"
+},
+{
+"line": 6909,
+"reason": "tool readout",
+"text": "25 mm"
+},
+{
+"line": 6911,
+"reason": "tool control label",
+"text": "Mean fluid velocity"
+},
+{
+"line": 6913,
+"reason": "tool readout",
+"text": "1.0 m/s"
+},
+{
+"line": 6915,
+"reason": "tool control label",
+"text": "Kinematic viscosity"
+},
+{
+"line": 7065,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 7097,
+"reason": "conversational/ui",
+"text": "Next: Chapter 10 — Free (Natural) Convection, where fluid motion is driven by buoyancy caused by temperature-dependent density differences rather than an extern"
+}
+]

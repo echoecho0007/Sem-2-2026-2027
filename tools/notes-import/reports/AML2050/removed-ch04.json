@@ -1,0 +1,552 @@
+[
+{
+"line": 6205,
+"reason": "chapter banner",
+"text": "### Chapter 4 — Foundations of Probability"
+},
+{
+"line": 6213,
+"reason": "course banner",
+"text": "### AML2050 — Applied Mathematics for Engineers"
+},
+{
+"line": 6217,
+"reason": "chapter banner",
+"text": "### Chapter 4: Foundations of Probability"
+},
+{
+"line": 6371,
+"reason": "tool control label",
+"text": "Sum equals k"
+},
+{
+"line": 6373,
+"reason": "tool control label",
+"text": "Target sum k7"
+},
+{
+"line": 6375,
+"reason": "tool control label",
+"text": "Total outcomes"
+},
+{
+"line": 6377,
+"reason": "tool readout",
+"text": "36"
+},
+{
+"line": 6379,
+"reason": "tool control label",
+"text": "Favourable"
+},
+{
+"line": 6381,
+"reason": "tool readout",
+"text": "6"
+},
+{
+"line": 6383,
+"reason": "tool control label",
+"text": "Probability"
+},
+{
+"line": 6385,
+"reason": "conversational/ui",
+"text": "### 16.67%"
+},
+{
+"line": 6387,
+"reason": "tool readout",
+"text": "P(A)=\\\\frac{6}{36}=0.1667"
+},
+{
+"line": 6455,
+"reason": "tool readout",
+"text": "Union A ∪ BA\\\\cup B"
+},
+{
+"line": 6457,
+"reason": "tool control label",
+"text": "Probability for a fair die"
+},
+{
+"line": 6459,
+"reason": "conversational/ui",
+"text": "### 66.67%"
+},
+{
+"line": 6611,
+"reason": "tool control label",
+"text": "Combination — unordered, no repetition"
+},
+{
+"line": 6613,
+"reason": "tool control label",
+"text": "Number of available objects n6"
+},
+{
+"line": 6615,
+"reason": "tool control label",
+"text": "Number selected r3"
+},
+{
+"line": 6617,
+"reason": "tool control label",
+"text": "A"
+},
+{
+"line": 6619,
+"reason": "tool control label",
+"text": "B"
+},
+{
+"line": 6621,
+"reason": "tool control label",
+"text": "C"
+},
+{
+"line": 6623,
+"reason": "tool control label",
+"text": "D"
+},
+{
+"line": 6625,
+"reason": "tool control label",
+"text": "E"
+},
+{
+"line": 6627,
+"reason": "tool control label",
+"text": "F"
+},
+{
+"line": 6629,
+"reason": "tool control label",
+"text": "\\\\binom{6}{3}=\\\\frac{6!}{3!3!}Total possible selections or arrangements"
+},
+{
+"line": 6631,
+"reason": "tool readout",
+"text": "20"
+},
+{
+"line": 6733,
+"reason": "tool control label",
+"text": "Row n7"
+},
+{
+"line": 6735,
+"reason": "tool control label",
+"text": "Position r3"
+},
+{
+"line": 6737,
+"reason": "tool control label",
+"text": "\\\\binom{7}{3}=35Sum of selected row: 128 = 2^7"
+},
+{
+"line": 6925,
+"reason": "tool control label",
+"text": "P(A)0.55"
+},
+{
+"line": 6927,
+"reason": "tool control label",
+"text": "P(B)0.45"
+},
+{
+"line": 6929,
+"reason": "tool control label",
+"text": "P(A ∩ B)0.20"
+},
+{
+"line": 6931,
+"reason": "tool control label",
+"text": "Show incorrect result without subtracting intersection"
+},
+{
+"line": 6933,
+"reason": "tool readout",
+"text": "P(A\\\\cup B)=0.55+0.45-0.20"
+},
+{
+"line": 6935,
+"reason": "tool readout",
+"text": "0.80"
+},
+{
+"line": 7102,
+"reason": "tool control label",
+"text": "A: divisible by4"
+},
+{
+"line": 7104,
+"reason": "tool control label",
+"text": "B: divisible by6"
+},
+{
+"line": 7106,
+"reason": "tool control label",
+"text": "A and BB onlyExcluded"
+},
+{
+"line": 7108,
+"reason": "tool control label",
+"text": "Unconditional P(A)"
+},
+{
+"line": 7110,
+"reason": "conversational/ui",
+"text": "### 25.00%"
+},
+{
+"line": 7112,
+"reason": "tool control label",
+"text": "Conditional P(A | B)"
+},
+{
+"line": 7114,
+"reason": "conversational/ui",
+"text": "### 50.00%"
+},
+{
+"line": 7116,
+"reason": "tool readout",
+"text": "P(A\\\\mid B)=\\\\frac{2}{4}"
+},
+{
+"line": 7220,
+"reason": "tool control label",
+"text": "Acceptable components5"
+},
+{
+"line": 7222,
+"reason": "tool control label",
+"text": "Defective components3"
+},
+{
+"line": 7224,
+"reason": "tool control label",
+"text": "Sampling with replacement"
+},
+{
+"line": 7226,
+"reason": "tool control label",
+"text": "Both defective"
+},
+{
+"line": 7228,
+"reason": "conversational/ui",
+"text": "### 10.71%"
+},
+{
+"line": 7230,
+"reason": "tool control label",
+"text": "At least one defective"
+},
+{
+"line": 7232,
+"reason": "conversational/ui",
+"text": "### 64.29%"
+},
+{
+"line": 7317,
+"reason": "tool control label",
+"text": "P(A)0.50"
+},
+{
+"line": 7319,
+"reason": "tool control label",
+"text": "P(B)0.50"
+},
+{
+"line": 7321,
+"reason": "tool control label",
+"text": "P(A ∩ B)0.2500"
+},
+{
+"line": 7323,
+"reason": "tool control label",
+"text": "Set exact independence"
+},
+{
+"line": 7325,
+"reason": "tool control label",
+"text": "P(B | A)"
+},
+{
+"line": 7327,
+"reason": "tool readout",
+"text": "0.500"
+},
+{
+"line": 7329,
+"reason": "tool control label",
+"text": "P(B | Aᶜ)"
+},
+{
+"line": 7331,
+"reason": "tool readout",
+"text": "0.500"
+},
+{
+"line": 7333,
+"reason": "tool control label",
+"text": "Independent events"
+},
+{
+"line": 7472,
+"reason": "tool control label",
+"text": "Production share A50%"
+},
+{
+"line": 7474,
+"reason": "tool control label",
+"text": "Production share B30%"
+},
+{
+"line": 7476,
+"reason": "tool control label",
+"text": "Production share C: 20%"
+},
+{
+"line": 7478,
+"reason": "tool control label",
+"text": "Defect rate — Line A2%"
+},
+{
+"line": 7480,
+"reason": "tool control label",
+"text": "Defect rate — Line B4%"
+},
+{
+"line": 7482,
+"reason": "tool control label",
+"text": "Defect rate — Line C5%"
+},
+{
+"line": 7484,
+"reason": "tool control label",
+"text": "Contribution from line A"
+},
+{
+"line": 7486,
+"reason": "conversational/ui",
+"text": "1.00%"
+},
+{
+"line": 7488,
+"reason": "tool control label",
+"text": "Contribution from line B"
+},
+{
+"line": 7490,
+"reason": "conversational/ui",
+"text": "1.20%"
+},
+{
+"line": 7492,
+"reason": "tool control label",
+"text": "Contribution from line C"
+},
+{
+"line": 7494,
+"reason": "conversational/ui",
+"text": "1.00%"
+},
+{
+"line": 7628,
+"reason": "conversational/ui",
+"text": "### 16.67%"
+},
+{
+"line": 7703,
+"reason": "conversational/ui",
+"text": "### 90.000%"
+},
+{
+"line": 7756,
+"reason": "tool control label",
+"text": "Success probability p0.30"
+},
+{
+"line": 7758,
+"reason": "tool control label",
+"text": "Number of trials n10"
+},
+{
+"line": 7760,
+"reason": "tool control label",
+"text": "Selected successes k3"
+},
+{
+"line": 7762,
+"reason": "tool readout",
+"text": "P(X=3)=\\\\binom{10}{3}(0.30)^{3}(0.70)^{7}"
+},
+{
+"line": 7764,
+"reason": "tool control label",
+"text": "Exactly 3 successes"
+},
+{
+"line": 7766,
+"reason": "conversational/ui",
+"text": "### 26.683%"
+},
+{
+"line": 7768,
+"reason": "tool control label",
+"text": "At least one success"
+},
+{
+"line": 7770,
+"reason": "conversational/ui",
+"text": "### 97.175%"
+},
+{
+"line": 7774,
+"reason": "tool readout",
+"text": "4.13.4 Birthday problem"
+},
+{
+"line": 7803,
+"reason": "tool control label",
+"text": "Group size23"
+},
+{
+"line": 7805,
+"reason": "tool control label",
+"text": "Possible pairs"
+},
+{
+"line": 7807,
+"reason": "tool readout",
+"text": "253"
+},
+{
+"line": 7809,
+"reason": "tool control label",
+"text": "Shared birthday probability"
+},
+{
+"line": 7811,
+"reason": "conversational/ui",
+"text": "### 50.73%"
+},
+{
+"line": 7860,
+"reason": "tool control label",
+"text": "SeriesParallel"
+},
+{
+"line": 7862,
+"reason": "tool control label",
+"text": "Number of components3"
+},
+{
+"line": 7864,
+"reason": "tool control label",
+"text": "Individual reliability90%"
+},
+{
+"line": 7866,
+"reason": "tool control label",
+"text": "Series reliability"
+},
+{
+"line": 7868,
+"reason": "conversational/ui",
+"text": "72.900%"
+},
+{
+"line": 7870,
+"reason": "tool control label",
+"text": "Parallel reliability"
+},
+{
+"line": 7872,
+"reason": "conversational/ui",
+"text": "99.900%"
+},
+{
+"line": 7874,
+"reason": "tool readout",
+"text": "R_p=1-(1-0.90)^{3}"
+},
+{
+"line": 7951,
+"reason": "tool control label",
+"text": "Empirical probabilityTrue probability"
+},
+{
+"line": 7953,
+"reason": "tool control label",
+"text": "True success probability0.50"
+},
+{
+"line": 7955,
+"reason": "tool control label",
+"text": "+1"
+},
+{
+"line": 7957,
+"reason": "tool control label",
+"text": "+100"
+},
+{
+"line": 7959,
+"reason": "tool control label",
+"text": "+1000"
+},
+{
+"line": 7961,
+"reason": "tool control label",
+"text": "Total trials"
+},
+{
+"line": 7963,
+"reason": "tool readout",
+"text": "0"
+},
+{
+"line": 7965,
+"reason": "tool control label",
+"text": "Successes"
+},
+{
+"line": 7967,
+"reason": "tool readout",
+"text": "0"
+},
+{
+"line": 7969,
+"reason": "tool control label",
+"text": "Estimated probability"
+},
+{
+"line": 8410,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 8462,
+"reason": "conversational/ui",
+"text": "Interactive tool description: A checklist contains 24 learning objectives covering mathematical definitions, proofs, analytical techniques and engineering appli"
+},
+{
+"line": 8476,
+"reason": "conversational/ui",
+"text": "### Chapter 4 complete"
+},
+{
+"line": 8501,
+"reason": "conversational/ui",
+"text": "Sorry about that — I lost track of the chapter progression. We're continuing AML2050 — Applied Mathematics for Engineers, and I'll maintain the same detailed, i"
+},
+{
+"line": 8503,
+"reason": "course banner",
+"text": "### AML2050 — Applied Mathematics for Engineers"
+}
+]

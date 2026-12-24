@@ -1,0 +1,52 @@
+[
+{
+"line": 3042,
+"reason": "chapter banner",
+"text": "### Chapter 5: Transient Conduction"
+},
+{
+"line": 3046,
+"reason": "conversational/ui",
+"text": "Welcome back! 🔥 In Chapter 3, we studied steady-state conduction, where temperatures at every location remain constant with time. In Chapter 4, we saw how fins "
+},
+{
+"line": 3516,
+"reason": "tool control label",
+"text": "The calculator will determine:"
+},
+{
+"line": 3578,
+"reason": "conversational/ui",
+"text": "Initial temperature difference remaining"
+},
+{
+"line": 3580,
+"reason": "conversational/ui",
+"text": "54.0%"
+},
+{
+"line": 3806,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 3826,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 3872,
+"reason": "conversational/ui",
+"text": "### Chapter 5 completed"
+},
+{
+"line": 3876,
+"reason": "conversational/ui",
+"text": "Next: Chapter 6 — Convection Fundamentals and Boundary Layers."
+},
+{
+"line": 3878,
+"reason": "next-chapter preview",
+"text": "We'll move from heat travelling inside solids to heat transfer between a surface and a moving or stationary fluid."
+}
+]

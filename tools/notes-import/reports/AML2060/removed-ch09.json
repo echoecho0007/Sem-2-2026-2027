@@ -1,0 +1,137 @@
+[
+{
+"line": 7762,
+"reason": "chapter banner",
+"text": "### Chapter 9 — Force Measurement"
+},
+{
+"line": 7782,
+"reason": "chapter banner",
+"text": "### Chapter 9 — Official textbook structure"
+},
+{
+"line": 8141,
+"reason": "tool control label",
+"text": "Pressure 2.50 MPa"
+},
+{
+"line": 8143,
+"reason": "tool control label",
+"text": "Effective area 0.0020 m²"
+},
+{
+"line": 8145,
+"reason": "tool readout",
+"text": "F=PA"
+},
+{
+"line": 8147,
+"reason": "tool readout",
+"text": "5000.0 N"
+},
+{
+"line": 8149,
+"reason": "tool control label",
+"text": "5.000 kN"
+},
+{
+"line": 8153,
+"reason": "tool readout",
+"text": "5. Elastic Force Devices"
+},
+{
+"line": 8155,
+"reason": "tool readout",
+"text": "5.1 Basic principle"
+},
+{
+"line": 8237,
+"reason": "tool control label",
+"text": "Spring stiffness, k 2000 N/m"
+},
+{
+"line": 8239,
+"reason": "tool control label",
+"text": "Displacement, x 15 mm"
+},
+{
+"line": 8241,
+"reason": "tool readout",
+"text": "F=kx"
+},
+{
+"line": 8243,
+"reason": "tool readout",
+"text": "30.00 N"
+},
+{
+"line": 8922,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 8976,
+"reason": "conversational/ui",
+"text": "Chapter 9 progress"
+},
+{
+"line": 8978,
+"reason": "conversational/ui",
+"text": "### 0%"
+},
+{
+"line": 9002,
+"reason": "conversational/ui",
+"text": "0 of 11 objectives completed."
+},
+{
+"line": 9004,
+"reason": "conversational/ui",
+"text": "Chapter 9 completed"
+},
+{
+"line": 9006,
+"reason": "conversational/ui",
+"text": "### Next: Chapter 10 — Torque and Power Measurement"
+},
+{
+"line": 9008,
+"reason": "next-chapter preview",
+"text": "The next chapter in Nakra and Chaudhry is Torque and Power Measurement, titled Dynamometers."
+},
+{
+"line": 9010,
+"reason": "next-chapter preview",
+"text": "Its verified section structure is:"
+},
+{
+"line": 9012,
+"reason": "next-chapter preview",
+"text": "* Transmission Dynamometers"
+},
+{
+"line": 9014,
+"reason": "next-chapter preview",
+"text": "* Torsion Dynamometers"
+},
+{
+"line": 9016,
+"reason": "next-chapter preview",
+"text": "* Driving Type Dynamometer"
+},
+{
+"line": 9018,
+"reason": "next-chapter preview",
+"text": "* Absorption Dynamometers"
+},
+{
+"line": 9020,
+"reason": "next-chapter preview",
+"text": "* Calibration of Dynamometer"
+},
+{
+"line": 9022,
+"reason": "next-chapter preview",
+"text": "We will study how rotating machines transmit torque, how dynamometers measure it, and how torque and rotational speed are used to calculate mechanical power."
+}
+]
