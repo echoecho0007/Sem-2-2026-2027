@@ -14,7 +14,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.
 let browser;try{
  browser=await chromium.launch({headless:true, executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:412,height:880}});page.setDefaultTimeout(25000);const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&m.text().includes('Mathematics rendering failed'))errors.push(m.text())});await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():(external.push(r.request().url()),r.abort()));await page.addInitScript(()=>localStorage.setItem('academic:activeCourse','PYL1002'));await page.goto(origin);await page.locator('html[data-course=PYL1002]').waitFor();
  const nav=async name=>{await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('#nav').getByRole('button',{name,exact:true}).click()};
- await nav('Notes');await page.getByRole('heading',{name:'Learning Studio',exact:true}).waitFor();
+ await nav('Notes');await page.locator('.chapter-index h1').waitFor();
  for(const [i,d] of lessons.entries()){
   await page.locator('main').getByRole('button',{name:new RegExp('^'+(i+1)+'\\. ')}).first().click();
   await page.locator('.pyl-audit').waitFor();assert.equal(await page.locator('.studio-topic').count(),d.sections.length);
@@ -24,7 +24,7 @@ let browser;try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile overflow chapter '+(i+1));
   if(i===0){const check=page.locator('.pyl-check input').first();await check.check();assert(await check.isChecked());await page.locator('.studio-topic-actions button').first().click();await page.locator('.pyl-audit').waitFor();assert(await page.locator('.pyl-check input').first().isChecked());assert((await page.locator('.studio-topic-actions button').first().textContent()).includes('incomplete'));await page.locator('.pyl-reveal summary').first().click();assert(await page.locator('.pyl-reveal[open]').count());}
   console.log('PASS chapter',i+1,d.chapter.title);
-  await page.getByRole('button',{name:'← Chapter index',exact:true}).click();
+  await page.getByRole('button',{name:'Back to chapters',exact:true}).click();
  }
  await nav('Visuals');const choose=page.locator('select[aria-label="Choose offline simulation"]');await choose.waitFor({state:'attached'});assert.equal(await choose.locator('option').count(),labs.length);
  for(let i=0;i<labs.length;i++){await choose.selectOption(String(i));const lab=page.locator('.pyl-lab');assert.equal(await lab.getAttribute('data-lab'),labs[i].title);assert(await lab.locator('svg').count());for(const c of labs[i].controls){const input=lab.getByLabel(c.label,{exact:true});if(c.options)await input.selectOption(c.options.at(-1));else {await input.press('Home');const lo=Number(await input.inputValue());assert(Math.abs(lo-c.min)<=Number(c.step)+1e-8);await input.press('End');const hi=Number(await input.inputValue());assert(Math.abs(hi-c.max)<=Number(c.step)+1e-8)}assert.equal(await lab.locator('.pyl-metrics').count(),1)}await lab.getByRole('button',{name:'Reset',exact:true}).click()}

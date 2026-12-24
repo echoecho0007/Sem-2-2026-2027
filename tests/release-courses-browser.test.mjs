@@ -20,7 +20,7 @@ try{
  const nav=async name=>{if(!await page.locator('#hub-drawer').evaluate(d=>d.open))await page.getByRole('button',{name:'Open navigation',exact:true}).click();await page.locator('#nav').getByRole('button',{name,exact:true}).click();await page.locator('#hub-drawer').waitFor({state:'hidden'})};
  for(const [code,count] of [['AML2080',14],['ELL1000',11]]){
   const course=courses.find(c=>c.code===code);assert.equal(course.chapters.length,count);
-  await nav('Home');await page.getByRole('button',{name:'Open '+code,exact:true}).click();await page.getByRole('heading',{name:'Learning Studio',exact:true}).waitFor();
+  await nav('Home');await page.getByRole('button',{name:'Open '+code,exact:true}).click();await page.locator('.chapter-index h1').waitFor();
   for(const [i,c] of course.chapters.entries()){
    await page.locator('main').getByRole('button',{name:new RegExp('^'+(i+1)+'\\. ')}).first().click();
    const topics=page.locator('.studio-topic');
@@ -39,7 +39,7 @@ try{
     if(await slider.count()){await slider.scrollIntoViewIfNeeded();await page.screenshot({path:'qa-screenshots/'+code+'-lab-'+(i+1)+'.png'});}
    }
    console.log('PASS browser',code,i+1,c.title);
-   await page.getByRole('button',{name:'← Chapter index',exact:true}).click();
+   await page.getByRole('button',{name:'Back to chapters',exact:true}).click();
   }
   await nav('Formulas');assert.equal(await page.locator('main .equation').count(),course.chapters.reduce((n,c)=>n+c.formulas.length,0));assert.equal(await page.locator('.math-error').count(),0);
   await nav('Practice');await page.getByText(/matching questions/).first().waitFor();assert.equal(await page.locator('.math-error').count(),0);
@@ -56,7 +56,7 @@ try{
   await nav('Revision');assert.equal(await page.locator('main article h2').count(),Math.ceil(count/3));assert.equal(await page.locator('.math-error').count(),0);
  }
  // PYL is also covered by the detailed dedicated test; capture its real rendered UI here.
- await nav('Home');await page.getByRole('button',{name:'Open PYL1002',exact:true}).click();await page.getByRole('heading',{name:'Learning Studio',exact:true}).waitFor();
+ await nav('Home');await page.getByRole('button',{name:'Open PYL1002',exact:true}).click();await page.locator('.chapter-index h1').waitFor();
  await page.locator('main').getByRole('button',{name:/^1\. /}).first().click();await page.locator('.pyl-audit').waitFor();await page.screenshot({path:'qa-screenshots/PYL1002-chapter-1.png'});
  const lab=page.locator('.pyl-lab').first();await lab.scrollIntoViewIfNeeded();await page.screenshot({path:'qa-screenshots/PYL1002-lab-1.png'});
  await page.setViewportSize({width:1440,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.screenshot({path:'qa-screenshots/PYL1002-desktop.png'});
