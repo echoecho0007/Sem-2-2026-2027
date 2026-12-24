@@ -5,41 +5,50 @@ import {specs} from './courses/AML2050/visualizations.mjs';
 const firstLabSection=[1,1,4,1,2,3,3,4,3,2,2,2,3,4];
 const wordCount=items=>items.reduce((a,b)=>a+(b.kind==='text'?b.value.split(/\s+/).length:b.kind==='component'?wordCount(b.blocks):0),0);
 export function library(root,ctx){
- const {course,modules,sections,get,e,button,openChapter,done,marks}=ctx;root.classList.add('studio-library');
- const hero=e('div',undefined,root);hero.className='studio-hero';
- e('small',course.code+' · '+(course.title??course.code),hero);
- e('h1','Learning Studio',hero);
- const progressRow=e('div',undefined,hero);progressRow.className='studio-progress';
- e('span',done.length+' / '+course.chapters.length+' chapters completed',progressRow);
- let pr=e('progress',undefined,progressRow);pr.max=course.chapters.length;pr.value=done.length;
- const last=get('reading:chapter',null);button(last===null?'Start learning':'Resume learning',()=>openChapter(last??0,get('reading:section',0)),hero).className='studio-primary';
- let search=e('input',undefined,root);search.placeholder='Search chapters, concepts and sections';search.setAttribute('aria-label','Search learning content');const results=e('div',undefined,root);const label=e('h2','Chapters',root);root.insertBefore(label,results);
- function draw(){results.replaceChildren();let q=search.value.toLowerCase().trim();for(const [i,m] of modules.entries()){let list=course.chapters.slice(m.start,m.end).map((c,j)=>({c,idx:m.start+j})).filter(({c,idx})=>!q||JSON.stringify([c.title,sections(c,idx)]).toLowerCase().includes(q));if(!list.length)continue;let part=e('section',undefined,results);part.className='studio-group';e('h2',m.title,part);for(const {c,idx} of list){let entry=e('div',undefined,part);entry.className='studio-chapter';let row=e('div',undefined,entry);row.className='studio-open-row';button((idx+1)+'. '+c.title,()=>openChapter(idx,0),row);const ss=sections(c,idx);e('small',done.includes(c.id)?'Completed':Math.max(1,Math.ceil(wordCount(ss.flatMap(s=>s.items))/140))+' min',row);let d=e('details',undefined,entry);d.open=!!q;e('summary',ss.length+' topics · View outline',d);for(const [j,s] of ss.entries())if(!q||c.title.toLowerCase().includes(q)||JSON.stringify(s).toLowerCase().includes(q))button((idx+1)+'.'+(j+1)+' '+s.title,()=>openChapter(idx,j),d);}}if(!results.children.length)e('p','No matching chapters or sections.',results);}search.oninput=draw;draw();
- const saved=e('section',undefined,root);saved.className='studio-group';e('h2','Saved topics & references',saved);let count=0;for(const [i,c] of course.chapters.entries())for(const [j,s] of sections(c,i).entries())if(marks.includes(s.id)){button(c.title+' · '+s.title,()=>openChapter(i,j),saved);count++}if(!count)e('p','Bookmarked sections will appear here.',saved);
- const indexes=e('details',undefined,saved);e('summary','Theorem, definition and figure index',indexes);for(const [i,c] of course.chapters.entries()){let chapter=e('details',undefined,indexes);e('summary',(i+1)+'. '+c.title,chapter);for(const [j,s] of sections(c,i).entries()){for(const b of s.items.filter(b=>b.type==='Theorem'||b.type==='Definition'||b.type==='Proof'))button(b.title||b.type+' · '+s.title,()=>openChapter(i,j,b.id),chapter)}for(const [j,f] of (course.code==='AML2050'?figures[i]:(course.figures?.[i]??[])).entries())button('Figure '+(i+1)+'.'+(j+1)+' · '+f.title,()=>openChapter(i,f.section,'figure-'+(i+1)+'-'+(j+1)),chapter)}
+ const {course,modules,sections,get,e,button,openChapter,done,marks}=ctx;root.classList.add('studio-library','chapter-index');
+ const head=e('div',undefined,root);head.className='ci-head';
+ e('small',course.code,head);e('h1',ctx.title??course.title??course.code,head);
+ const total=course.chapters.length;e('p',done.length+' of '+total+' chapters completed',head).className='ci-meta';
+ let bar=e('progress',undefined,head);bar.max=total;bar.value=done.length;bar.className='ci-progress';bar.setAttribute('aria-label','Course progress');
+ const last=get('reading:chapter',null);
+ if(last!==null&&course.chapters[last]){let r=button(undefined,()=>openChapter(last,get('reading:section',0)),root);r.className='ci-resume';r.setAttribute('aria-label','Continue reading chapter '+(last+1));e('small','Continue reading',r);e('span',(last+1)+'. '+course.chapters[last].title,r)}
+ let search=e('input',undefined,root);search.type='search';search.className='ci-search';search.placeholder='Search chapters and topics';search.setAttribute('aria-label','Search learning content');
+ const results=e('div',undefined,root);results.className='ci-results';
+ function draw(){results.replaceChildren();const q=search.value.toLowerCase().trim();
+  for(const m of modules){const list=course.chapters.slice(m.start,m.end).map((c,j)=>({c,idx:m.start+j})).filter(({c,idx})=>!q||JSON.stringify([c.title,sections(c,idx).map(s=>s.title)]).toLowerCase().includes(q));if(!list.length)continue;
+   const group=e('section',undefined,results);group.className='ci-group';if(modules.length>1)e('h2',m.title,group);
+   const ol=e('ol',undefined,group);ol.className='ci-list';
+   for(const {c,idx} of list){const li=e('li',undefined,ol);const row=button(undefined,()=>openChapter(idx,0),li);row.className='ci-row';row.setAttribute('aria-label',(idx+1)+'. '+c.title);
+    e('span',String(idx+1).padStart(2,'0'),row).className='ci-num';e('span',c.title,row).className='ci-title';const state=e('span',done.includes(c.id)?'✓':'›',row);state.className='ci-state';state.setAttribute('aria-hidden','true');if(done.includes(c.id))row.dataset.done='true';
+    if(q){const ss=sections(c,idx);for(const [j,s] of ss.entries())if(s.title.toLowerCase().includes(q)){let b=button((idx+1)+'.'+(j+1)+' '+s.title,()=>openChapter(idx,j),li);b.className='ci-topic'}}}}
+  if(!results.children.length)e('p','No matching chapters or topics.',results).className='ci-empty';}
+ search.oninput=draw;draw();
+ const more=e('details',undefined,root);more.className='ci-more';e('summary','Bookmarks & reference index',more);
+ let count=0;for(const [i,c] of course.chapters.entries())for(const [j,s] of sections(c,i).entries())if(marks.includes(s.id)){button(c.title+' · '+s.title,()=>openChapter(i,j),more);count++}if(!count)e('p','Bookmarked topics will appear here.',more);
+ const indexes=e('details',undefined,more);e('summary','Theorems, definitions and figures',indexes);for(const [i,c] of course.chapters.entries()){let chapter=e('details',undefined,indexes);e('summary',(i+1)+'. '+c.title,chapter);for(const [j,s] of sections(c,i).entries()){for(const b of s.items.filter(b=>b.type==='Theorem'||b.type==='Definition'||b.type==='Proof'))button(b.title||b.type+' · '+s.title,()=>openChapter(i,j,b.id),chapter)}for(const [j,f] of (course.code==='AML2050'?figures[i]:(course.figures?.[i]??[])).entries())button('Figure '+(i+1)+'.'+(j+1)+' · '+f.title,()=>openChapter(i,f.section,'figure-'+(i+1)+'-'+(j+1)),chapter)}
 }
+// Chapter reader styled as a single-column conversation: the chapter title is the
+// prompt bubble and the content flows as one uninterrupted reply.
 export function reader(root,ctx){
- const {course,modules,sections,get,put,e,button,prose,equation,componentType,openChapter,goIndex,selected,section,sectionDone,done,marks,onMark,onComplete,onChapterComplete,render,anchor}=ctx;
- const c=course.chapters[selected],ss=sections(c,selected),m=modules.find(x=>selected>=x.start&&selected<x.end),s=ss[section];if(!s)return goIndex();
- root.classList.add('studio-workspace');
- let toolbar=e('div',undefined,root);toolbar.className='studio-toolbar';
- button('← Chapter index',goIndex,toolbar);
- let focus=button('Focus mode',()=>{root.classList.toggle('studio-focus');focus.textContent=root.classList.contains('studio-focus')?'Exit focus':'Focus mode'},toolbar);
- let grid=e('div',undefined,root);grid.className='studio-grid';
- let left=e('aside',undefined,grid);left.className='studio-left';
- let toc=e('details',undefined,left);toc.open=innerWidth>=1100;e('summary','Course chapters',toc);
- for(const mod of modules){let d=e('details',undefined,toc);d.open=mod===m;e('summary',mod.title,d);for(let j=mod.start;j<mod.end;j++){let b=button((j+1)+'. '+course.chapters[j].title,()=>openChapter(j,0),d);if(j===selected)b.setAttribute('aria-current','page')}}
- let page=e('div',undefined,grid);page.className='studio-stream';let head=e('div',undefined,page);head.className='studio-heading';
- e('small',course.code+' / Chapter '+(selected+1)+' of '+course.chapters.length,head);e('h1',c.title,head);
- if(c.source)e('p',c.source,head).className='studio-source';
- let progress=e('progress',undefined,head);progress.max=ss.length;progress.value=ss.filter(x=>sectionDone.includes(x.id)).length;
- e('small',progress.value+' / '+ss.length+' topics completed',head);
- const navigation=e('div',undefined,page);navigation.className='studio-navigation';
- let label=e('label','Jump to topic',navigation),nav=e('select',undefined,label);nav.setAttribute('aria-label','Current section');
+ const {course,sections,get,put,e,button,prose,equation,componentType,openChapter,goIndex,selected,section,sectionDone,done,marks,onMark,onComplete,onChapterComplete,anchor}=ctx;
+ const c=course.chapters[selected],ss=sections(c,selected),s=ss[section];if(!s)return goIndex();
+ root.classList.add('studio-workspace','chat-reader');
+ const toolbar=e('div',undefined,root);toolbar.className='studio-toolbar chat-bar';
+ const back=button('‹',goIndex,toolbar);back.className='chat-back';back.setAttribute('aria-label','Back to chapters');
+ const titleBox=e('div',undefined,toolbar);titleBox.className='chat-bar-title';e('small','Chapter '+(selected+1)+' of '+course.chapters.length,titleBox);e('strong',c.title,titleBox);
+ const navigation=e('div',undefined,toolbar);navigation.className='studio-navigation';
+ const nav=e('select',undefined,navigation);nav.setAttribute('aria-label','Current section');
  for(const [i,x] of ss.entries()){let o=e('option',x.title,nav);o.value=String(i)}
  nav.value=String(section);
+ const progress=e('progress',undefined,root);progress.className='chat-progress';progress.max=ss.length;progress.value=ss.filter(x=>sectionDone.includes(x.id)).length;progress.setAttribute('aria-label',progress.value+' of '+ss.length+' topics completed');
  function jump(i,id=ss[i].id){nav.value=String(i);ctx.onSection?.(i);const target=document.getElementById(id);if(target){for(let el=target;el&&el!==root;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;target.scrollIntoView({block:'start'})}}
  nav.onchange=()=>jump(Number(nav.value));
+ const page=e('div',undefined,root);page.className='studio-stream chat-thread';
+ const ask=e('div',undefined,page);ask.className='chat-user';e('p','Chapter '+(selected+1)+' · '+c.title,ask);
+ const reply=e('div',undefined,page);reply.className='chat-reply';
+ const who=e('div',undefined,reply);who.className='chat-author';e('span','✦',who).setAttribute('aria-hidden','true');e('span',course.code,who);
+ const lead=e('div',undefined,reply);lead.className='studio-heading';e('h1',c.title,lead);
+ if(c.source)e('p',c.source,lead).className='studio-source';
  let nums={equation:0,definition:0,theorem:0,proof:0,example:0,other:0};
  function numberFor(kind){return ++nums[kind]}
  function typeKey(type){return type==='Definition'?'definition':type==='Theorem'||type==='Lemma'?'theorem':type==='Proof'?'proof':type==='Worked example'?'example':'other'}
@@ -60,24 +69,26 @@ export function reader(root,ctx){
  if(b.kind==='component')for(const [i,x] of b.blocks.entries()){if(x.kind==='math')math(x.value,wrap,b.id+'-eq-'+i);else if(x.kind==='text')prose(x.value,wrap);else if(x.kind==='subheading')e('h4',x.value,wrap);else if(x.kind==='diagram')block(x,wrap)}
  else prose(b.value,wrap);
  }
- function drawSection(x,j){const part=e('section',undefined,page);part.className='studio-topic';part.id=x.id;e('h2',x.title,part);
- const bookFigures=(course.code==='AML2050'?figures[selected]:(course.figures?.[selected]??[])).map((f,i)=>({...f,number:(selected+1)+'.'+(i+1)})).filter(f=>f.section===j);
- const primary=course.code==='AML2050'?specs[selected]:course.visualizations?.[selected];const first=course.code==='AML2050'?firstLabSection[selected]:course.firstLabSection?.[selected];const extras=course.code==='AML2050'?additionalLabs[selected]:(course.additionalLabs?.[selected]??[]);const labs=[...(primary?[{section:first,spec:primary}]:[]),...extras].filter(l=>l.section===j);
- // Interleave figures after the first and subsequent explanatory blocks, rather than a separate gallery.
- let visible=0,placed=0;for(const b of x.items){block(b,part);if(b.kind==='text'||b.kind==='component')visible++;if(visible>=2+placed*3&&placed<bookFigures.length){const f=bookFigures[placed++];staticFigure(f,part,f.number)}}while(placed<bookFigures.length){const f=bookFigures[placed++];staticFigure(f,part,f.number)}
- for(const [i,lab] of labs.entries()){let f=e('div',undefined,part);f.className='book-lab';e('small','Interactive exploration',f);visualization(lab.spec,f)}
- const actions=e('div',undefined,part);actions.className='studio-topic-actions';
- button(sectionDone.includes(x.id)?'Mark topic incomplete':'Mark topic complete',()=>{ctx.onSection?.(j);onComplete(x.id)},actions);
- button(marks.includes(x.id)?'Remove bookmark':'Bookmark topic',()=>{ctx.onSection?.(j);onMark(x.id)},actions);
- let note=e('details',undefined,part);note.className='studio-note';e('summary','My notes',note);let area=e('textarea',undefined,note);area.placeholder='Notes on this topic';area.value=get('reading:annotation:'+x.id,'');area.setAttribute('aria-label','Notes on '+x.title);let save=button('Save annotation',()=>{put('reading:annotation:'+x.id,area.value);save.textContent='Saved'},note);area.oninput=()=>save.textContent='Save annotation';
+
+ const bulletless=(b,p)=>{const m=/^\s*[*•-]\s+/.exec(b.value);if(b.kind!=='text'||!m||(b.type&&b.type!=='Concept'))return false;const el=prose(b.value.slice(m[0].length),p);if(el){el.id=b.id;el.classList.add('chat-bullet')}return true};
+ function drawSection(x,j){const part=e('section',undefined,reply);part.className='studio-topic';part.id=x.id;e('h2',x.title,part);
+  const bookFigures=(course.code==='AML2050'?figures[selected]:(course.figures?.[selected]??[])).map((f,i)=>({...f,number:(selected+1)+'.'+(i+1)})).filter(f=>f.section===j);
+  const primary=course.code==='AML2050'?specs[selected]:course.visualizations?.[selected];const first=course.code==='AML2050'?firstLabSection[selected]:course.firstLabSection?.[selected];const extras=course.code==='AML2050'?additionalLabs[selected]:(course.additionalLabs?.[selected]??[]);const labs=[...(primary?[{section:first,spec:primary}]:[]),...extras].filter(l=>l.section===j);
+  // Interleave figures after explanatory blocks, as in a written reply.
+  let visible=0,placed=0;for(const b of x.items){if(!bulletless(b,part))block(b,part);if(b.kind==='text'||b.kind==='component')visible++;if(visible>=2+placed*3&&placed<bookFigures.length){const f=bookFigures[placed++];staticFigure(f,part,f.number)}}while(placed<bookFigures.length){const f=bookFigures[placed++];staticFigure(f,part,f.number)}
+  for(const lab of labs){let f=e('div',undefined,part);f.className='book-lab';e('small','Interactive exploration',f);visualization(lab.spec,f)}
+  const actions=e('div',undefined,part);actions.className='studio-topic-actions';
+  const doneBtn=button(sectionDone.includes(x.id)?'Mark topic incomplete':'Mark topic complete',()=>{ctx.onSection?.(j);onComplete(x.id)},actions);doneBtn.dataset.icon='done';if(sectionDone.includes(x.id))doneBtn.setAttribute('aria-pressed','true');
+  const markBtn=button(marks.includes(x.id)?'Remove bookmark':'Bookmark topic',()=>{ctx.onSection?.(j);onMark(x.id)},actions);markBtn.dataset.icon='mark';if(marks.includes(x.id))markBtn.setAttribute('aria-pressed','true');
+  let note=e('details',undefined,part);note.className='studio-note';e('summary','My notes',note);let area=e('textarea',undefined,note);area.placeholder='Notes on this topic';area.value=get('reading:annotation:'+x.id,'');area.setAttribute('aria-label','Notes on '+x.title);let save=button('Save annotation',()=>{put('reading:annotation:'+x.id,area.value);save.textContent='Saved'},note);area.oninput=()=>save.textContent='Save annotation';
  }
  ss.forEach(drawSection);
- let actions=e('div',undefined,page);actions.className='studio-end';button(done.includes(c.id)?'Mark chapter incomplete':'Mark chapter complete',onChapterComplete,actions);
- if(selected>0)button('← Previous chapter',()=>openChapter(selected-1,0),actions);
- if(selected<course.chapters.length-1)button('Next chapter →',()=>openChapter(selected+1,0),actions);
- let right=e('aside',undefined,grid);right.className='studio-right';let outline=e('details',undefined,right);outline.open=innerWidth>=1100;e('summary','Chapter outline',outline);
- for(const [j,x] of ss.entries())button(x.title+(sectionDone.includes(x.id)?' ✓':''),()=>jump(j),outline);
- let search=e('input',undefined,right);search.placeholder='Find in chapter';search.setAttribute('aria-label','Find in chapter');let found=e('div',undefined,right);search.oninput=()=>{found.replaceChildren();if(!search.value.trim())return;for(const [j,x] of ss.entries())if(JSON.stringify(x).toLowerCase().includes(search.value.toLowerCase()))button(x.title,()=>jump(j),found)};
- let formula=e('details',undefined,right);e('summary','Chapter formulas',formula);for(const f of c.formulas){equation(f.tex,formula);prose(f.conditions,formula)}
+ const tools=e('details',undefined,page);tools.className='chat-tools';e('summary','Find in chapter · formulas',tools);
+ let search=e('input',undefined,tools);search.type='search';search.placeholder='Find in chapter';search.setAttribute('aria-label','Find in chapter');let found=e('div',undefined,tools);search.oninput=()=>{found.replaceChildren();if(!search.value.trim())return;for(const [j,x] of ss.entries())if(JSON.stringify(x).toLowerCase().includes(search.value.toLowerCase()))button(x.title,()=>jump(j),found)};
+ if(c.formulas?.length){let formula=e('details',undefined,tools);e('summary','Chapter formulas ('+c.formulas.length+')',formula);for(const f of c.formulas){equation(f.tex,formula);prose(f.conditions??'',formula)}}
+ const end=e('div',undefined,page);end.className='studio-end chat-end';
+ if(selected>0)button('‹ Previous',()=>openChapter(selected-1,0),end).className='chat-nav';
+ const complete=button(done.includes(c.id)?'Mark chapter incomplete':'Mark chapter complete',onChapterComplete,end);complete.className='chat-complete';
+ if(selected<course.chapters.length-1)button('Next ›',()=>openChapter(selected+1,0),end).className='chat-nav';
  requestAnimationFrame(()=>{if(anchor)jump(section,anchor);else if(section>0)jump(section);else window.scrollTo(0,0)});
 }
