@@ -88,8 +88,9 @@
   "prompt": "hyperrealistic plasma globe with branching multicoloured energy filaments, magenta cyan violet tendrils, glass sphere reflections, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric atmospheric depth, sophisticated asymmetric composition, subject floating in pure absolute black void, all edges fade naturally into pure #000000 black, no frame, no border, no text, no letters, no watermark"
  },
  "ELL1000/circuit-archives": {
-  "status": "failed: NSFW false-positive filter (HTTP 400)",
-  "prompt": "elaborate layered printed circuit board architecture, precision microprocessor with gold contacts and glowing cyan copper traces, schematic-inspired technical structure, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric atmospheric depth, sophisticated asymmetric composition, subject floating in pure absolute black void, all edges fade naturally into pure #000000 black, no frame, no border, no text, no letters, no watermark"
+  "status": "ok",
+  "prompt": "top-down macro photograph of an intricate multilayer printed circuit board, dense gold-plated copper traces, tiny surface-mount resistors and capacitors, a central processor chip, traces glowing cyan with flowing current, precise engineering layout, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric depth, pure black surroundings fading naturally to #000000 at every edge, no frame, no text, no watermark",
+  "revision": 2
  },
  "PYL1002/cosmic-rupture--jagged-diagonal": {
   "status": "ok",
@@ -101,11 +102,13 @@
  },
  "PYL1002/prismatic-shatter--organic": {
   "status": "ok",
-  "prompt": "a pure black obsidian glass wall physically shattered by organic \u2014 an organic curving dimensional tear, realistic chipped thick glass edges with reflections, shadows, secondary cracks, floating debris, light escaping through the opening revealing intricate iridescent crystals with spectral rainbow refraction, luminous crystalline dimension behind it, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric atmospheric depth, sophisticated asymmetric composition, subject floating in pure absolute black void, all edges fade naturally into pure #000000 black, no frame, no border, no text, no letters, no watermark"
+  "prompt": "an organic curved dimensional tear peeling open a black obsidian surface like torn fabric, curling layered edges with thickness and shadows, behind it a luminous dimension of iridescent rainbow crystals and prismatic light beams dispersing into spectra, floating crystal debris, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric depth, pure black surroundings fading naturally to #000000 at every edge, no frame, no text, no watermark",
+  "revision": 2
  },
  "PYL1002/prismatic-shatter--branching": {
   "status": "ok",
-  "prompt": "a pure black obsidian glass wall physically shattered by branching \u2014 branching fissures, realistic chipped thick glass edges with reflections, shadows, secondary cracks, floating debris, light escaping through the opening revealing intricate iridescent crystals with spectral rainbow refraction, luminous crystalline dimension behind it, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric atmospheric depth, sophisticated asymmetric composition, subject floating in pure absolute black void, all edges fade naturally into pure #000000 black, no frame, no border, no text, no letters, no watermark"
+  "prompt": "a black glass surface split by a branching network of lightning-shaped fissures, each fissure glowing with rainbow spectral light, through the widest cracks intricate iridescent crystal formations refracting prisms of red, green, blue and violet light, sharp reflective glass fragments, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric depth, pure black surroundings fading naturally to #000000 at every edge, no frame, no text, no watermark",
+  "revision": 2
  },
  "PYL1002/oceanic-rift--edge-collapse": {
   "status": "ok",
@@ -141,11 +144,13 @@
  },
  "PYL1002/quantum-fracture--jagged-diagonal": {
   "status": "ok",
-  "prompt": "a pure black obsidian glass wall physically shattered by jagged diagonal \u2014 a jagged diagonal rupture, realistic chipped thick glass edges with reflections, shadows, secondary cracks, floating debris, light escaping through the opening revealing abstract quantum energy filaments, glowing particles and layered spectral dimensions behind it, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric atmospheric depth, sophisticated asymmetric composition, subject floating in pure absolute black void, all edges fade naturally into pure #000000 black, no frame, no border, no text, no letters, no watermark"
+  "prompt": "a long jagged diagonal rupture slicing from upper left to lower right through a black obsidian wall, thick broken edges with visible layered glass thickness, secondary hairline cracks, inside the rift bright magenta, cyan and gold quantum energy strands, glowing particles and probability waves streaming out, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric depth, pure black surroundings fading naturally to #000000 at every edge, no frame, no text, no watermark",
+  "revision": 2
  },
  "PYL1002/quantum-fracture--impact": {
   "status": "ok",
-  "prompt": "a pure black obsidian glass wall physically shattered by impact \u2014 a shattered impact crater with radiating cracks, realistic chipped thick glass edges with reflections, shadows, secondary cracks, floating debris, light escaping through the opening revealing abstract quantum energy filaments, glowing particles and layered spectral dimensions behind it, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric atmospheric depth, sophisticated asymmetric composition, subject floating in pure absolute black void, all edges fade naturally into pure #000000 black, no frame, no border, no text, no letters, no watermark"
+  "prompt": "a thick black obsidian glass pane shattered by a single central impact, radial cracks and concentric fracture rings, glass shards with sharp chipped edges and reflections flying toward the viewer, through the hole a vivid dimension of glowing violet and cyan quantum energy filaments, luminous particle trails and interference waves, bright light spilling out, hyperrealistic cinematic premium 3D concept art, intricate textures, volumetric depth, pure black surroundings fading naturally to #000000 at every edge, no frame, no text, no watermark",
+  "revision": 2
  },
  "PYL1002/infinite-mirror--organic": {
   "status": "ok",

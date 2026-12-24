@@ -1,0 +1,28 @@
+// Generic, auditable content restorations for imported chat-v2 Notes.
+// Data: tools/notes-import/restore/<COURSE>/chNN.json
+//   text:  { "<exact imported string>": "<restored string, inline math as \\( ... \\)>" }
+//          applied to every string field of every block (text, list items, tool descriptions...)
+//   cells: { "<blockIndex>": { "sig": "<header cells joined by |>", "set": { "row,col": "<TeX>" | {"text":"..."} } } }
+//   insert:{ "<blockIndex>": [ {kind:'math'|'text', value} ] }   inserted AFTER that block (indices refer to the imported file)
+// Every changed block keeps originalValue and restored:true. Idempotent: re-running is a no-op.
+// Usage: node tools/notes-import/restore/apply.mjs [COURSE ...]
+import {readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs';
+const here=new URL('./',import.meta.url),courses=new URL('../../../courses/',import.meta.url);
+const list=process.argv.slice(2).length?process.argv.slice(2):readdirSync(here,{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name);
+let total=0;const problems=[];
+for(const code of list){const dir=new URL(code+'/',here);if(!existsSync(dir))continue;
+ for(const f of readdirSync(dir).filter(f=>/^ch\d+\.json$/.test(f)).sort()){
+  const fix=JSON.parse(readFileSync(new URL(f,dir),'utf8'));const file=new URL(code+'/notes/'+f.replace('.json','.mjs'),courses);
+  const src=readFileSync(file,'utf8');const at=src.indexOf('export default ');const header=src.slice(0,at);const data=JSON.parse(src.slice(at+15).trim().replace(/;$/,''));
+  let n=0;const used=new Set();
+  const fixStr=v=>{if(typeof v!=='string')return v;const t=v.trim();if(fix.text&&Object.hasOwn(fix.text,t)){used.add(t);return fix.text[t]}return v};
+  const deep=v=>Array.isArray(v)?v.map(deep):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,['kind','originalValue','sourceLine','id'].includes(k)?x:deep(x)])):fixStr(v);
+  data.blocks.forEach((b,i)=>{if(b.kind==='math')return;const before=JSON.stringify(b);const nb=deep(b);if(JSON.stringify(nb)!==before){if(nb.originalValue===undefined&&typeof b.value==='string')nb.originalValue=b.value;nb.restored=true;data.blocks[i]=nb;n++}});
+  for(const [bi,spec] of Object.entries(fix.cells??{})){const t=data.blocks[bi];const sig=t?.rows?.[0]?.map(c=>c.value).join('|');if(!t||t.kind!=='table'||(spec.sig&&sig!==spec.sig)){problems.push(code+'/'+f+' table '+bi+' signature mismatch: '+sig);continue}
+   for(const [rc,val] of Object.entries(spec.set)){const [r,c]=rc.split(',').map(Number);const cell=t.rows[r]?.[c];if(!cell){problems.push(code+'/'+f+' cell '+bi+' '+rc+' missing');continue}
+    if(cell.restored)continue;const nc=typeof val==='string'?{kind:'math',value:val}:{kind:'text',value:val.text};t.rows[r][c]={...nc,originalValue:cell.value,restored:true};n++}t.restored=true}
+  const ins=Object.entries(fix.insert??{}).map(([k,v])=>[Number(k),v]).sort((a,b)=>b[0]-a[0]);
+  for(const [bi,blocks] of ins){if(data.blocks[bi+1]?.inserted)continue;data.blocks.splice(bi+1,0,...blocks.map(x=>({...x,inserted:true,restored:true,sourceLine:data.blocks[bi].sourceLine})));for(const s of data.sections??[])if(s.start>bi)s.start+=blocks.length;n+=blocks.length}
+  for(const k of Object.keys(fix.text??{}))if(!used.has(k)&&!JSON.stringify(data).includes(JSON.stringify(fix.text[k]).slice(1,-1)))problems.push(code+'/'+f+' unused text key: '+k.slice(0,80));
+  if(n)writeFileSync(file,header+'export default '+JSON.stringify(data)+';\n');total+=n}}
+console.log('restorations applied',total);if(problems.length){console.log(problems.join('\n'));process.exitCode=1}

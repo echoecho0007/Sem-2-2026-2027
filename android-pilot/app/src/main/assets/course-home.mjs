@@ -45,7 +45,7 @@ export function courseHome(root,ctx){
  if(continueReading){const cr=button(undefined,continueReading.open,notes);cr.className='ch-continue';e('small','Continue reading',cr);e('span',continueReading.label,cr)}
  // Remaining four sections in a compact grid.
  const grid=e('div',undefined,root);grid.className='ch-grid';
- for(const [route,label,icon] of [['Tutorials','Tutorials','Tutorials'],['Practice','Practice Sheets','Practice'],['Formulas','Formula Sheet','Formulas'],['Revision','Short Notes','Revision']]){
+ for(const [route,label,icon] of [['Tutorials','Tutorials','Tutorials'],['Practice','Practice Sheets','Practice'],['Formulas','Formula Sheets','Formulas'],['Revision','Short Notes','Revision']]){
   const b=button(undefined,()=>navigate(route),grid);b.className='ch-tile';b.dataset.route=route;svgIcon(icon,b);e('span',label,b)}
 }
 

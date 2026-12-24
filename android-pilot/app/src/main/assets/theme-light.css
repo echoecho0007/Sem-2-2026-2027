@@ -12,8 +12,7 @@ html[data-theme=light] article,html[data-theme=light] .equation{background:var(-
 html[data-theme=light] small{color:var(--quiet)}
 html[data-theme=light] pre{color:#0B6B60}
 /* Course cards keep their artwork and white-on-art copy. */
-html[data-theme=light] .home-course-open{color:#fff}
-html[data-theme=light] .home-course-copy h2{color:#fff}
+html[data-theme=light] .home-course-open,html[data-theme=light] .home-course-grid .home-course-card .home-course-copy h2,html[data-theme=light] .home-course-grid .home-course-card .home-course-copy p{color:#fff!important}
 
 /* ---- Notes reader (light) ---- */
 html[data-theme=light] .notes-themed{background:#FFFFFF;color:#111114;box-shadow:0 0 0 100vmax #FFFFFF;--ink:#111114}
@@ -25,13 +24,13 @@ html[data-theme=light] .notes-themed .chat-reply,html[data-theme=light] .notes-t
 html[data-theme=light] .notes-themed .notes-bg-piece{-webkit-mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 96%);mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 96%)}
 html[data-theme=light] .notes-themed .notes-bg-piece::after{display:none}
 /* Theme accents are darkened per course for contrast on white (identity preserved). */
-html[data-theme=light] .notes-themed[data-notes-theme=AML2050]{--nt-primary:#6A3FC8;--nt-secondary:#8A6514}
-html[data-theme=light] .notes-themed[data-notes-theme=AML2060]{--nt-primary:#3F5468;--nt-secondary:#1F6C94}
-html[data-theme=light] .notes-themed[data-notes-theme=AML2070]{--nt-primary:#0E7A55}
-html[data-theme=light] .notes-themed[data-notes-theme=AML2080]{--nt-primary:#C4201A}
-html[data-theme=light] .notes-themed[data-notes-theme=AMP2090]{--nt-primary:#4A5868;--nt-secondary:#A3542A}
-html[data-theme=light] .notes-themed[data-notes-theme=ELL1000]{--nt-primary:#00718A;--nt-secondary:#8F6A00}
-html[data-theme=light] .notes-themed[data-notes-theme=PYL1002]{--nt-primary:#0B6E86}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2050]{--nt-primary:#6A3FC8 !important;--nt-secondary:#8A6514 !important}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2060]{--nt-primary:#3F5468 !important;--nt-secondary:#1F6C94 !important}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2070]{--nt-primary:#0E7A55 !important;--nt-secondary:#111114 !important}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2080]{--nt-primary:#C4201A !important;--nt-secondary:#111114 !important}
+html[data-theme=light] .notes-themed[data-notes-theme=AMP2090]{--nt-primary:#4A5868 !important;--nt-secondary:#A3542A !important}
+html[data-theme=light] .notes-themed[data-notes-theme=ELL1000]{--nt-primary:#00718A !important;--nt-secondary:#8F6A00 !important}
+html[data-theme=light] .notes-themed[data-notes-theme=PYL1002]{--nt-primary:#0B6E86 !important;--nt-secondary:#111114 !important}
 html[data-theme=light] .notes-themed .chat-user p{background:#EFEDE7}
 html[data-theme=light] .notes-themed .chat-author span:first-child{color:#fff}
 /* Scientific visuals and tools stay on their dark AMOLED panels in both themes (exact colours). */
@@ -60,3 +59,9 @@ html[data-theme=light] .notes-themed .notes-table table{background:rgba(255,255,
 .pdf-library .lib-actions button:disabled{opacity:.35}.pdf-library .lib-danger{color:var(--bad)}
 .pdf-library .lib-viewer:not(:empty){margin-top:10px;max-height:75vh;overflow:auto;border-radius:10px}
 .pdf-library .lib-secondary{margin-top:22px;background:transparent;border:1px solid var(--line);color:var(--quiet)}
+
+/* Headings inside the reader fall back to dark ink in light mode; accent rules below still apply. */
+html[data-theme=light] .notes-themed h1,html[data-theme=light] .notes-themed h2,html[data-theme=light] .notes-themed h3,html[data-theme=light] .notes-themed h4,html[data-theme=light] .notes-themed strong{color:#111114}
+html[data-theme=light] .notes-themed .chat-reply .studio-topic>h2,html[data-theme=light] .notes-themed .chat-reply .studio-heading h1,html[data-theme=light] .notes-themed .notes-label,html[data-theme=light] .notes-themed .chat-bar-title small{color:var(--nt-primary)}
+html[data-theme=light] .notes-themed .chat-reply .studio-topic h3,html[data-theme=light] .notes-themed .chat-reply .studio-topic h4,html[data-theme=light] .notes-themed .notes-figure-title{color:var(--nt-secondary)}
+html[data-theme=light] .notes-themed .notes-tool figcaption strong,html[data-theme=light] .notes-themed .notes-diagram strong{color:#fff}
