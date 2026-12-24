@@ -65,6 +65,8 @@ jobs:
           cp -r courses/. browser-stage/courses/
           node tests/runtime-browser.test.mjs
           node tests/master-ui.test.mjs
+          node tests/pdf-library-theme.test.mjs
+          node tools/notes-import/scan-gaps.mjs > /dev/null
           if [ -f courses/ELL1000/studio/test-renderer.mjs ]; then node courses/ELL1000/studio/test-renderer.mjs browser-stage; fi
           if [ -f tests/release-courses-browser.test.mjs ]; then node tests/release-courses-browser.test.mjs; fi
           if [ -f courses/PYL1002/validate-browser.mjs ]; then ACADEMIC_HUB_ASSETS=browser-stage node courses/PYL1002/validate-browser.mjs; fi

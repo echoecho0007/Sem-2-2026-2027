@@ -3,7 +3,7 @@
   "course": "AML2050",
   "chapters": 14,
   "lines": 16876,
-  "covered": 16705,
+  "covered": 16686,
   "removed": 163,
   "missing": [
    {
@@ -37,13 +37,89 @@
    {
     "line": 3819,
     "text": "Interactive tool description: A graph compares the exact sine function, shown in cyan, with the linear approximation , s"
+   },
+   {
+    "line": 6461,
+    "text": "Interactive tool description: A rectangular sample space contains two overlapping circles representing events and . The "
+   },
+   {
+    "line": 6633,
+    "text": "Interactive tool description: Two sliders control the number of available objects and the number selected. A dropdown sw"
+   },
+   {
+    "line": 8666,
+    "text": "Interactive tool recreation description: Build a responsive PMF simulator with two sliders: number of independent coin t"
+   },
+   {
+    "line": 8839,
+    "text": "Interactive tool recreation description: Create two vertically stacked synchronized graphs with a discrete/continuous to"
+   },
+   {
+    "line": 8911,
+    "text": "Interactive tool recreation description: Draw a horizontal beam carrying three rectangular weights at positions . Provid"
+   },
+   {
+    "line": 9381,
+    "text": "Interactive tool recreation description: Create a simulator for , where is uniform on . The upper graph shows the transf"
+   },
+   {
+    "line": 9874,
+    "text": "Interactive tool recreation description: Create a two-bar PMF chart with failure at in violet and success at in cyan. Pr"
+   },
+   {
+    "line": 10044,
+    "text": "Interactive tool recreation description: Build a responsive binomial distribution simulator with four sliders controllin"
+   },
+   {
+    "line": 10391,
+    "text": "Interactive tool recreation description: Build a grouped-bar comparison chart for binomial and Poisson distributions. Us"
+   },
+   {
+    "line": 10473,
+    "text": "Interactive tool recreation description: Plot the Poisson PMF for integer values from 0 to 30. Provide sliders for and s"
+   },
+   {
+    "line": 10773,
+    "text": "Interactive tool recreation description: Build an exponential distribution simulator with PDF, CDF and survival-function"
+   },
+   {
+    "line": 10836,
+    "text": "Interactive tool recreation description: Display a time axis divided into a grey elapsed interval and cyan additional in"
+   },
+   {
+    "line": 12579,
+    "text": "Interactive tool recreation description: Generate two independent standard Gaussian sequences , using a fixed random see"
+   },
+   {
+    "line": 17483,
+    "text": "Interactive tool recreation description: Create two vertically stacked spatial plots displaying and . Use cyan for the r"
+   },
+   {
+    "line": 17686,
+    "text": "Interactive tool recreation description: Draw a space-time plane with horizontal and vertical. Display a movable observa"
+   },
+   {
+    "line": 18508,
+    "text": "Interactive tool recreation description: Create a synchronized temperature-profile graph and one-dimensional thermal col"
+   },
+   {
+    "line": 19340,
+    "text": "Interactive tool recreation description: Render a two-dimensional heatmap of the exact harmonic solution in a rectangula"
+   },
+   {
+    "line": 19411,
+    "text": "Interactive tool recreation description: Render a circular heatmap of . Provide angular-mode, normalized-radius and angu"
+   },
+   {
+    "line": 19631,
+    "text": "Interactive tool recreation description: Plot the piecewise-linear Green's function on the unit interval. Provide a mova"
    }
   ],
-  "math": 3434,
+  "math": 3534,
   "mathErrors": [],
   "tools": 132,
   "visuals": 169,
-  "coverage": 99.95
+  "coverage": 99.84
  },
  {
   "course": "AML2060",
