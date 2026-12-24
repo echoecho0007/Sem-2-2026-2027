@@ -84,7 +84,7 @@ export function reader(root,ctx){
   const actions=e('div',undefined,part);actions.className='studio-topic-actions';
   const doneBtn=button(sectionDone.includes(x.id)?'Mark topic incomplete':'Mark topic complete',()=>{ctx.onSection?.(j);onComplete(x.id)},actions);doneBtn.dataset.icon='done';if(sectionDone.includes(x.id))doneBtn.setAttribute('aria-pressed','true');
   const markBtn=button(marks.includes(x.id)?'Remove bookmark':'Bookmark topic',()=>{ctx.onSection?.(j);onMark(x.id)},actions);markBtn.dataset.icon='mark';if(marks.includes(x.id))markBtn.setAttribute('aria-pressed','true');
-  let note=e('details',undefined,part);note.className='studio-note';e('summary','My notes',note);let area=e('textarea',undefined,note);area.placeholder='Notes on this topic';area.value=get('reading:annotation:'+x.id,'');area.setAttribute('aria-label','Notes on '+x.title);let save=button('Save annotation',()=>{put('reading:annotation:'+x.id,area.value);save.textContent='Saved'},note);area.oninput=()=>save.textContent='Save annotation';
+  // "My notes" annotation UI removed by request; stored annotations are preserved.
  }
  ss.forEach(drawSection);
  const tools=e('details',undefined,page);tools.className='chat-tools';e('summary','Find in chapter · formulas',tools);

@@ -77,8 +77,7 @@ export function chatReader(root,ctx){
   const row=e('div',undefined,part);row.className='studio-topic-actions';
   const d=button(sectionDone.includes(s.id)?'Mark topic incomplete':'Mark topic complete',()=>{onSection?.(j);onComplete(s.id)},row);d.dataset.icon='done';if(sectionDone.includes(s.id))d.setAttribute('aria-pressed','true');
   const b=button(marks.includes(s.id)?'Remove bookmark':'Bookmark topic',()=>{onSection?.(j);onMark(s.id)},row);b.dataset.icon='mark';if(marks.includes(s.id))b.setAttribute('aria-pressed','true');
-  const note=e('details',undefined,part);note.className='studio-note';e('summary','My notes',note);const area=e('textarea',undefined,note);area.placeholder='Notes on this topic';area.value=get('reading:annotation:'+s.id,'');area.setAttribute('aria-label','Notes on '+s.title);
-  const save=button('Save annotation',()=>{put('reading:annotation:'+s.id,area.value);save.textContent='Saved'},note);area.oninput=()=>save.textContent='Save annotation';
+  // "My notes" annotation UI removed by request; previously saved 'reading:annotation:*' data is left untouched in storage.
  }
  function para(text,p,cls){text=String(text??'');if(!cls&&isBareTex(text)){const w=e('div',undefined,p);w.className='notes-math recovered-math';equation(normTex(text).trim(),w,true);return w}const sp=!cls&&splitTexCaption(text);if(sp){const w=e('div',undefined,p);w.className='notes-math recovered-math';equation(sp[0],w,true);text=sp[1]}text=delimitInline(text);const el=e('p',undefined,p);if(cls)el.className=cls;const lm=/^([A-Z][A-Za-z ]{1,40}?(?:\s[\d.]+)?\s*[:.—])\s/.exec(text);if(lm&&lm[1].length<44){const strong=e('strong',lm[1],el);strong.className='notes-label';inlineMath(text.slice(lm[1].length),el,equation)}else inlineMath(text,el,equation);return el}
  function block(b,p,listFor){

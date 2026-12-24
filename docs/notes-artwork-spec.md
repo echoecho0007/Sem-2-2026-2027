@@ -5,10 +5,11 @@ The Notes / Learning Studio backgrounds are loaded **only** inside the chapter r
 name, so commissioned or licensed artwork can replace the current procedural placeholders
 **without any code change**: overwrite the file with the same name.
 
-Current status: the bundled files are procedurally rendered (numpy/scipy, `tools/artwork/render_art.py`).
-They are **placeholders**. They are *not* the hyperrealistic, cinematic concept art the directive
-requires; that quality could not be produced in the build environment (no image-generation model
-or licensed asset library was available).
+Current status (premium artwork pass): 39 of the 40 AML2080 / AMP2090 / ELL1000 / PYL1002 files are AI-generated
+with Cloudflare Workers AI FLUX.1 Schnell (1024² native, Lanczos-upscaled to 1280², organic radial fade to #000000, WebP).
+Prompts and per-asset status: `tools/artwork/generation-manifest.json`.
+**Still a procedural placeholder:** `ELL1000/circuit-archives.webp`. Cloudflare's content filter rejected both prompt
+wordings as NSFW, which is a false positive (HTTP 400). The AML2050/2060/2070 `g*` gradient files are unchanged.
 
 ## File format (all families)
 | Property | Requirement |
