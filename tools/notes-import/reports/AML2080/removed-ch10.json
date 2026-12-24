@@ -1,36 +1,36 @@
 [
 {
-"line": 7104,
+"line": 8196,
 "reason": "chapter banner",
 "text": "### AML2080 — Chapter 10: Free (Natural) Convection"
 },
 {
-"line": 7499,
+"line": 8591,
 "reason": "tool control label",
 "text": "Select geometry"
 },
 {
-"line": 7501,
+"line": 8593,
 "reason": "tool control label",
 "text": "Vertical isothermal plate"
 },
 {
-"line": 7503,
+"line": 8595,
 "reason": "tool control label",
 "text": "Horizontal isothermal cylinder"
 },
 {
-"line": 7668,
+"line": 8760,
 "reason": "conversational/ui",
 "text": "Submit answers"
 },
 {
-"line": 7688,
+"line": 8780,
 "reason": "conversational/ui",
 "text": "### 0%"
 },
 {
-"line": 7720,
+"line": 8812,
 "reason": "conversational/ui",
 "text": "Next: Chapter 11 — Heat Exchangers, where we'll study how two fluids exchange thermal energy, parallel-flow and counter-flow arrangements, log-mean temperature "
 }

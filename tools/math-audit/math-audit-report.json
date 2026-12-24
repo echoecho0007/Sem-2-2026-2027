@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T16:10:43.734Z",
+ "generated": "2026-12-24T16:43:09.225Z",
  "courses": {
   "AML2050": {
    "expressions": 3880,
@@ -23,18 +23,11 @@
    "rawTexDetails": []
   },
   "AML2080": {
-   "expressions": 773,
+   "expressions": 942,
    "issues": 0,
    "details": [],
-   "rawTexInText": 1,
-   "rawTexDetails": [
-    {
-     "course": "AML2080",
-     "location": "Notes chapter 14 (View Factors, Diffuse-Grey Radiation Networks and Gas Radiation) › blocks.172.value",
-     "text": "\\dot Q_3= \\frac{1,451.6-13,372.6}{0.66667} \\approx-17,881.4\\ WEnergy balance verified34,265.7-16,384.3-17,881.4\\approx0",
-     "renders": true
-    }
-   ]
+   "rawTexInText": 0,
+   "rawTexDetails": []
   },
   "AMP2090": {
    "expressions": 0,

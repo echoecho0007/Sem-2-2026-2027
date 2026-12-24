@@ -3039,6 +3039,1098 @@ The key transition: Chapter 3 taught us how heat moves through solid walls. Chap
 
 Worked for 1m 46s
 
+### 🔥 AML2080 — Chapter 4: Heat Generation and Extended Surfaces (Fins)
+
+The course plan specifically expects you to solve:
+
+* One plane-wall heat-generation problem.
+
+* One radial heat-generation problem.
+
+* Two fin problems.
+
+So this chapter has two major halves:
+
+* Part A — Conduction with internal heat generation
+
+* Part B — Extended surfaces (fins)
+
+By the end, you'll understand the physics, derive the equations, solve numerical problems and know which formula to select in an exam.
+
+### PART A — CONDUCTION WITH INTERNAL HEAT GENERATION
+
+### 1. What is internal heat generation?
+
+In the previous chapters, heat entered a solid through its surface and conducted through the material.
+
+But imagine an electrical wire carrying current.
+
+The wire heats up throughout its volume because electrical resistance converts electrical energy into thermal energy.
+
+That is internal heat generation.
+
+Other examples:
+
+* Nuclear fuel generating heat through nuclear reactions.
+
+* Chemical reactions releasing heat inside a material.
+
+* Electrical heating elements.
+
+* Exothermic processes in reactors.
+
+* Heat generated within electronic components.
+
+The key distinction:
+
+* Surface heating: heat enters through the boundary.
+
+* Internal heat generation: heat is produced throughout the material's volume.
+
+### 1.1 Volumetric heat-generation rate
+
+The symbol is:
+
+\boxed{\dot q'''}
+
+Its SI unit is:
+
+W/m^3
+
+It represents the rate of thermal energy generation per unit volume.
+
+For a material of volume , if generation is uniform:
+
+\boxed{\dot Q_{\mathrm{gen}}=\dot q'''V}
+
+For example, if a material generates heat at:
+
+\dot q'''=50,000\ W/m^3
+
+and its volume is:
+
+V=0.002\ m^3
+
+then:
+
+\dot Q_{\mathrm{gen}}=50,000(0.002)\boxed{\dot Q_{\mathrm{gen}}=100\ W}
+
+The material produces 100 W of thermal energy.
+
+### 2. The governing heat equation with generation
+
+Recall the one-dimensional conduction equation from Chapter 2:
+
+\frac{\partial}{\partial x}
+\left(k\frac{\partial T}{\partial x}\right)
++\dot q'''
+=
+\rho c_p\frac{\partial T}{\partial t}
+
+For constant thermal conductivity:
+
+\boxed{
+\frac{\partial^2T}{\partial x^2}
++\frac{\dot q'''}{k}
+=
+\frac{1}{\alpha}\frac{\partial T}{\partial t}
+}
+
+For one-dimensional, steady-state conduction:
+
+\frac{\partial T}{\partial t}=0
+
+Therefore:
+
+\boxed{
+\frac{d^2T}{dx^2}=-\frac{\dot q'''}{k}
+}
+
+This is the fundamental equation for steady one-dimensional conduction with uniform internal heat generation.
+
+Physical interpretation: The temperature profile is curved rather than linear because heat is continuously being produced inside the material.
+
+### 3. Heat generation in a plane wall
+
+Consider a plane wall that generates heat uniformly throughout its volume.
+
+Both wall surfaces are maintained at the same temperature .
+
+Because the arrangement is symmetric, the centre of the wall reaches the maximum temperature.
+
+Vector diagram — plane wall with uniform heat generation
+
+Heat is generated throughout the wall and flows outward toward both surfaces. The centre is the hottest location for this symmetric case.
+
+Let:
+
+* Total wall thickness = .
+
+* Centre plane = .
+
+* Wall surfaces = .
+
+* Uniform generation = .
+
+* Thermal conductivity = .
+
+* Surface temperature = .
+
+The governing equation is:
+
+\frac{d^2T}{dx^2}=-\frac{\dot q'''}{k}
+
+### 3.1 Derivation of the temperature distribution
+
+Integrate once:
+
+\frac{dT}{dx}
+=-\frac{\dot q'''}{k}x+C_1
+
+At the centre, symmetry requires:
+
+\left.\frac{dT}{dx}\right|_{x=0}=0
+
+Therefore:
+
+C_1=0
+
+Integrate again:
+
+T(x)=-\frac{\dot q'''}{2k}x^2+C_2
+
+At the wall surface :
+
+T(L)=T_s
+
+Hence:
+
+T_s=-\frac{\dot q'''}{2k}L^2+C_2C_2=T_s+\frac{\dot q'''L^2}{2k}
+
+The final temperature distribution is:
+
+\boxed{
+T(x)=T_s+
+\frac{\dot q'''}{2k}(L^2-x^2)
+}
+
+### 3.2 Maximum temperature
+
+The maximum occurs at the centre, where .
+
+T_{\max}=T(0)
+
+Therefore:
+
+\boxed{
+T_{\max}=T_s+\frac{\dot q'''L^2}{2k}
+}
+
+The maximum temperature rise above the surface is:
+
+\boxed{
+T_{\max}-T_s=\frac{\dot q'''L^2}{2k}
+}
+
+### 3.3 Temperature-profile visualisation
+
+Temperature distribution through the wall
+
+The curve is parabolic and symmetric. Both surfaces have the same temperature, while the centre reaches the maximum temperature.
+
+### 4. Worked numerical problem — plane-wall heat generation
+
+A plane wall of total thickness generates heat uniformly at:
+
+\dot q'''=40,000\ W/m^3
+
+Its thermal conductivity is:
+
+k=20\ W/(mK)
+
+Both surfaces are maintained at:
+
+T_s=100^\circ C
+
+Find:
+
+* The temperature distribution.
+
+* The maximum temperature.
+
+* The heat flux leaving each surface.
+
+Step 1 — Identify the geometry
+
+Total thickness:
+
+2L=0.10
+
+Therefore:
+
+L=0.05\,m
+
+Step 2 — Write the temperature distribution
+
+T(x)=T_s+\frac{\dot q'''}{2k}(L^2-x^2)
+
+Substitute:
+
+T(x)=100+\frac{40,000}{2(20)}
+(0.05^2-x^2)\boxed{T(x)=100+1000(0.0025-x^2)}
+
+where is measured in metres from the centre.
+
+Step 3 — Calculate maximum temperature
+
+T_{\max}=T_s+\frac{\dot q'''L^2}{2k}=100+\frac{40,000(0.05)^2}{40}\boxed{T_{\max}=102.5^\circ C}
+
+Step 4 — Calculate heat flux leaving each surface
+
+The total generation per unit wall area is:
+
+\dot q'''(2L)
+
+By symmetry, half leaves through each surface:
+
+q_s''=\frac{\dot q'''(2L)}2q_s''=\dot q'''L\boxed{q_s''=2,000\ W/m^2}Final answers
+
+* Maximum temperature = .
+
+* Heat flux leaving each surface = .
+
+### 5. Heat generation in a solid cylinder
+
+Now consider a long solid cylinder generating heat uniformly throughout its volume.
+
+Examples include:
+
+* A cylindrical nuclear fuel rod.
+
+* A current-carrying cylindrical conductor.
+
+* A cylindrical heating element.
+
+Assume:
+
+* Cylinder radius = .
+
+* Uniform generation = .
+
+* Constant conductivity = .
+
+* Steady-state, one-dimensional radial conduction.
+
+* Surface temperature = .
+
+Vector diagram — radial heat generation in a cylinder
+
+Heat is generated throughout the cylindrical volume and conducts radially outward. The centre reaches the highest temperature in this symmetric case.
+
+### 5.1 Cylindrical heat diffusion equation
+
+For steady, one-dimensional radial conduction in a cylinder with constant :
+
+\frac{1}{r}\frac{d}{dr}
+\left(r\frac{dT}{dr}\right)
++\frac{\dot q'''}{k}=0
+
+Expand:
+
+\frac{d^2T}{dr^2}
++\frac1r\frac{dT}{dr}
+=-\frac{\dot q'''}{k}
+
+This is the governing equation for radial heat generation in a solid cylinder.
+
+### 5.2 Derivation of the temperature distribution
+
+Start with:
+
+\frac{d}{dr}\left(r\frac{dT}{dr}\right)
+=-\frac{\dot q'''}{k}r
+
+Integrating:
+
+r\frac{dT}{dr}
+=-\frac{\dot q'''}{2k}r^2+C_1
+
+At the centre, the temperature gradient must remain finite. Therefore:
+
+C_1=0
+
+So:
+
+\frac{dT}{dr}=-\frac{\dot q'''}{2k}r
+
+Integrating again:
+
+T(r)=-\frac{\dot q'''}{4k}r^2+C_2
+
+Apply the surface boundary condition:
+
+T(R)=T_s
+
+The final result is:
+
+\boxed{
+T(r)=T_s+\frac{\dot q'''}{4k}(R^2-r^2)
+}
+
+### 5.3 Maximum temperature
+
+At the centre, :
+
+\boxed{
+T_{\max}=T_s+\frac{\dot q'''R^2}{4k}
+}
+
+Notice the difference from the plane wall:
+
+| Geometry                   | Maximum temperature rise |
+| -------------------------- | ------------------------ |
+| Plane wall, half-thickness |                          |
+| Solid cylinder, radius     |                          |
+
+The geometric form of the conduction equation changes the result.
+
+### 5.4 Heat generated versus heat leaving the cylinder
+
+For a cylinder of length :
+
+\dot Q_{\mathrm{gen}}=\dot q'''\pi R^2L_c
+
+At steady state, all generated heat leaves through the curved outer surface:
+
+\dot Q_{\mathrm{out}}=q_s''(2\pi RL_c)
+
+Equating:
+
+q_s''(2\pi RL_c)=\dot q'''\pi R^2L_c
+
+Therefore:
+
+\boxed{q_s''=\frac{\dot q'''R}{2}}
+
+### 5.5 Worked numerical problem — cylindrical generation
+
+A long solid cylinder has:
+
+R=0.04\,m\dot q'''=100,000\,W/m^3k=10\,W/(mK)
+
+Its surface temperature is .
+
+Find the centre temperature and surface heat flux.
+
+Step 1 — Centre temperature
+
+T_{\max}=T_s+\frac{\dot q'''R^2}{4k}=80+\frac{100,000(0.04)^2}{4(10)}=80+\frac{160}{40}\boxed{T_{\max}=84^\circ C}
+
+Step 2 — Surface heat flux
+
+q_s''=\frac{\dot q'''R}{2}=\frac{100,000(0.04)}2\boxed{q_s''=2,000\,W/m^2}
+
+### PART B — EXTENDED SURFACES (FINS)
+
+### 6. Why do we need fins?
+
+Imagine a hot electronic component that needs to reject heat to the surrounding air.
+
+The heat transfer from its surface is:
+
+\dot Q=hA(T_s-T_\infty)
+
+What happens if the surface area is small?
+
+The heat-transfer rate will also be small.
+
+One solution is to attach thin metal extensions to the surface. These extensions increase the exposed area available for convection.
+
+These are called fins or extended surfaces.
+
+Common applications:
+
+* Automobile radiators.
+
+* Air-cooled engines.
+
+* Heat sinks in computers.
+
+* Refrigeration equipment.
+
+* Electrical transformers.
+
+Vector diagram — flat plate with fins
+
+Fins extend away from the hot base. Their extra surface area allows more heat to be transferred to the surrounding fluid by convection.
+
+Important: A fin is useful when its material conducts heat sufficiently well. Heat must first travel from the base into the fin before the fin can reject it to the surrounding fluid.
+
+### 7. How does a fin actually work?
+
+A fin has a temperature distribution along its length.
+
+* The base is connected to the hot surface.
+
+* Heat enters the fin at the base by conduction.
+
+* Heat travels along the fin.
+
+* Heat leaves the fin surface by convection.
+
+* The temperature generally decreases from the base toward the tip.
+
+Vector diagram — heat flow and fin temperature
+
+Heat conducts along the fin from its base. At each exposed portion, some heat is lost to the surrounding fluid, so the fin becomes cooler as we move toward its tip.
+
+The key idea is that the entire fin is not at the base temperature. This is why we need a fin temperature-distribution model.
+
+### 8. Derivation of the fin equation
+
+Consider a straight fin of uniform cross-sectional area.
+
+Let:
+
+* = distance from the base.
+
+* = cross-sectional area.
+
+* = perimeter exposed to convection.
+
+* = thermal conductivity.
+
+* = convection heat-transfer coefficient.
+
+* = surrounding fluid temperature.
+
+Consider a tiny fin element of length .
+
+Differential fin element
+
+Heat enters the small element at its left face, leaves by conduction at its right face, and is also lost from its exposed surface by convection.
+
+### 8.1 Energy balance
+
+At steady state, with no heat generation inside the fin:
+
+\text{Heat in}-\text{Heat out}
+-\text{Convection loss}=0\dot Q_x-\dot Q_{x+dx}
+-hPdx(T-T_\infty)=0
+
+Fourier's law gives:
+
+\dot Q_x=-kA_c\frac{dT}{dx}
+
+After substituting and taking the differential limit:
+
+kA_c\frac{d^2T}{dx^2}
+-hP(T-T_\infty)=0
+
+Rearranging:
+
+\frac{d^2T}{dx^2}
+-\frac{hP}{kA_c}(T-T_\infty)=0
+
+Define excess temperature:
+
+\theta=T-T_\infty
+
+and:
+
+\boxed{m=\sqrt{\frac{hP}{kA_c}}}
+
+The governing fin equation becomes:
+
+\boxed{\frac{d^2\theta}{dx^2}-m^2\theta=0}
+
+This is the fundamental equation for a straight fin of uniform cross-section under the assumptions used in its derivation.
+
+### 8.2 General solution
+
+The general solution is:
+
+\boxed{\theta(x)=C_1e^{mx}+C_2e^{-mx}}
+
+Or equivalently:
+
+\theta(x)=C_3\cosh(mx)+C_4\sinh(mx)
+
+The constants depend on the boundary conditions at the fin base and tip.
+
+### 9. Different fin-tip boundary conditions
+
+The fin-tip condition changes the solution. There are several common models.
+
+### 9.1 Infinite fin
+
+An infinitely long fin is an idealisation where the fin temperature approaches the surrounding temperature far from the base:
+
+T\rightarrow T_\infty
+\quad\text{as}\quad x\rightarrow\infty
+
+The solution is:
+
+\boxed{
+\frac{\theta(x)}{\theta_b}=e^{-mx}
+}
+
+where:
+
+\theta_b=T_b-T_\infty
+
+The heat transfer from the infinite fin is:
+
+\boxed{
+\dot Q_f=\sqrt{hPkA_c}(T_b-T_\infty)
+}
+
+### 9.2 Fin with an insulated tip
+
+This is one of the most commonly used fin models.
+
+The tip has no heat transfer:
+
+\left.\frac{dT}{dx}\right|_{x=L}=0
+
+The temperature distribution is:
+
+\boxed{
+\frac{\theta(x)}{\theta_b}
+=
+\frac{\cosh[m(L-x)]}{\cosh(mL)}
+}
+
+The total heat transferred by the fin is:
+
+\boxed{
+\dot Q_f=
+\sqrt{hPkA_c}(T_b-T_\infty)\tanh(mL)
+}
+
+This is an important exam equation.
+
+### 9.3 Fin with a convective tip
+
+For a real fin, the tip is also exposed to the surrounding fluid.
+
+The tip boundary condition is:
+
+-kA_c\left.\frac{dT}{dx}\right|_{x=L}
+=
+hA_t[T(L)-T_\infty]
+
+where is the fin-tip area.
+
+For this condition, the exact solution is more involved. A commonly used approximation is to replace the actual fin length with a corrected length:
+
+\boxed{L_c=L+\frac{A_c}{P}}
+
+For a straight fin with a uniform cross-section and a small tip area relative to its lateral area, the insulated-tip formula can then be used with instead of .
+
+### 9.4 Fin with a prescribed tip temperature
+
+If the tip temperature is specified, the boundary condition is:
+
+T(L)=T_L
+
+The temperature distribution can be written:
+
+\boxed{
+\theta(x)=
+\theta_b\frac{\sinh[m(L-x)]}{\sinh(mL)}
++
+\theta_L\frac{\sinh(mx)}{\sinh(mL)}
+}
+
+where:
+
+\theta_L=T_L-T_\infty
+
+Exam tip: First identify the fin-tip condition. Do not automatically use the insulated-tip formula for every fin problem.
+
+### 10. Fin efficiency and fin effectiveness
+
+These are two concepts that sound similar but mean different things. They are very important in fin problems.
+
+### 10.1 Fin efficiency
+
+A fin is not at a uniform temperature. Its base is hot, while its tip is cooler.
+
+Therefore, the entire fin does not transfer heat at the maximum possible rate.
+
+Fin efficiency compares the actual heat transfer with the heat transfer that would occur if the entire fin were at the base temperature.
+
+\boxed{
+\eta_f=
+\frac{\dot Q_f}
+{hA_f(T_b-T_\infty)}
+}
+
+Where:
+
+* = actual heat transfer from the fin.
+
+* = total fin surface area, including the tip if applicable.
+
+* = base temperature.
+
+For a straight fin with an insulated tip:
+
+\boxed{\eta_f=\frac{\tanh(mL)}{mL}}
+
+This expression uses the lateral fin area, since the insulated tip transfers no heat.
+
+Interpretation:
+
+* : ideal fin, all its surface is at base temperature.
+
+* : the fin transfers 80% of the heat it would transfer if the whole fin were at base temperature.
+
+* Lower efficiency means a greater temperature drop along the fin.
+
+### 10.2 Fin effectiveness
+
+Fin effectiveness compares the heat transferred by the fin with the heat that would be transferred from the base area if the fin were absent.
+
+\boxed{
+\varepsilon_f=
+\frac{\dot Q_f}
+{hA_b(T_b-T_\infty)}
+}
+
+Where is the base area occupied by the fin.
+
+A fin is useful when:
+
+\varepsilon_f>1
+
+A commonly used engineering guideline is that a fin is particularly worthwhile when its effectiveness is comfortably greater than 1; values around 2 or more are often used as a practical rule of thumb.
+
+### 10.3 Efficiency versus effectiveness
+
+| Fin efficiency                                                 | Fin effectiveness                                         |
+| -------------------------------------------------------------- | --------------------------------------------------------- |
+| Actual fin heat transfer compared with ideal fin heat transfer | Fin heat transfer compared with no-fin base heat transfer |
+| Uses total fin area                                            | Uses base area                                            |
+| Measures how well the fin surface is utilised                  | Measures whether adding the fin is worthwhile             |
+
+Remember: Efficiency asks, "How well is the fin performing?" Effectiveness asks, "Is the fin worth adding?"
+
+### 11. Factors affecting fin performance
+
+Let's understand how fin design affects heat transfer.
+
+| Increasing this quantity | General effect                                                       |
+| ------------------------ | -------------------------------------------------------------------- |
+| Thermal conductivity     | Improves heat conduction along the fin                               |
+| Convection coefficient   | Increases convection, but also causes a steeper fin temperature drop |
+| Fin perimeter            | Increases exposed convective area per unit length                    |
+| Cross-sectional area     | Helps conduct heat toward the tip                                    |
+| Fin length               | Adds area, but the benefit becomes progressively smaller             |
+
+The parameter:
+
+m=\sqrt{\frac{hP}{kA_c}}
+
+helps capture the competition between convection from the fin and conduction along it.
+
+A large generally means the fin temperature falls substantially before reaching its tip.
+
+### 12. Fin arrays and overall surface efficiency
+
+A heat sink or radiator often has many fins attached to one base.
+
+The total heat transfer includes:
+
+* Heat transferred from the fin surfaces.
+
+* Heat transferred from the exposed base surface between fins.
+
+For identical fins:
+
+\dot Q_{\mathrm{total}}
+=
+N\dot Q_f+hA_b(T_b-T_\infty)
+
+Here, represents the exposed base area, not the area covered by the fin bases.
+
+The overall surface efficiency is:
+
+\boxed{
+\eta_o=
+1-\frac{NA_f}{A_t}(1-\eta_f)
+}
+
+where:
+
+A_t=NA_f+A_b
+
+The total heat transfer can then be written:
+
+\boxed{
+\dot Q_{\mathrm{total}}
+=
+\eta_o hA_t(T_b-T_\infty)
+}
+
+This equation is useful for finned heat sinks and compact heat exchangers.
+
+### 13. Worked fin problem 1 — straight fin with insulated tip
+
+A straight rectangular fin is attached to a hot surface.
+
+Given:
+
+* Fin length
+
+* Width
+
+* Thickness
+
+* Base temperature
+
+* Surrounding temperature
+
+Assume an insulated tip.
+
+Find:
+
+* The fin parameter .
+
+* The heat transfer rate.
+
+* Fin efficiency.
+
+### Step 1 — Cross-sectional area
+
+A_c=wtA_c=(0.02)(0.002)A_c=4\times10^{-5}\,m^2
+
+### Step 2 — Perimeter
+
+P=2(w+t)P=2(0.02+0.002)P=0.044\,m
+
+### Step 3 — Calculate
+
+m=\sqrt{\frac{hP}{kA_c}}m=\sqrt{\frac{50(0.044)}{200(4\times10^{-5})}}\boxed{m=16.58\,m^{-1}}
+
+### Step 4 — Calculate
+
+mL=16.58(0.05)mL=0.829
+
+### Step 5 — Calculate heat transfer
+
+\dot Q_f=
+\sqrt{hPkA_c}(T_b-T_\infty)\tanh(mL)
+
+Substituting:
+
+\dot Q_f=
+\sqrt{50(0.044)(200)(4\times10^{-5})}
+(75)\tanh(0.829)\boxed{\dot Q_f\approx3.57\,W}
+
+### Step 6 — Calculate fin efficiency
+
+For an insulated tip:
+
+\eta_f=\frac{\tanh(mL)}{mL}\eta_f=\frac{\tanh(0.829)}{0.829}\boxed{\eta_f\approx0.80=80\%}Problem solved
+
+The fin transfers approximately 3.57 W, and its efficiency is about 80%.
+
+### 14. Worked fin problem 2 — fin effectiveness
+
+For the same fin, calculate its effectiveness.
+
+The fin base area is:
+
+A_b=A_c=4\times10^{-5}\,m^2
+
+The effectiveness is:
+
+\varepsilon_f=
+\frac{\dot Q_f}{hA_b(T_b-T_\infty)}
+
+Substitute:
+
+\varepsilon_f=
+\frac{3.57}{50(4\times10^{-5})(75)}\boxed{\varepsilon_f\approx23.8}
+
+Interpretation: The fin transfers approximately 23.8 times the heat that would be transferred from the same base area without a fin.
+
+This is a highly effective fin in this example.
+
+### 15. Interactive fin simulator
+
+Now you can change the fin dimensions and properties and see how the heat-transfer rate changes.
+
+Adjust the fin parameters
+
+Thermal conductivity 200 W/mK
+
+Convection coefficient 50 W/m²K
+
+Fin length 5.0 cm
+
+Width 2.0 cm
+
+Thickness 2.0 mm
+
+Base temperature100 °C
+
+Fluid temperature25 °C
+
+Heat transfer
+
+### 6.77 W
+
+Fin efficiency
+
+### 82.0%
+
+Fin effectiveness
+
+### 45.11
+
+Fin parameter
+
+### 16.58
+
+m⁻¹
+
+Model: straight uniform rectangular fin with insulated tip. Fin efficiency is based on lateral area.
+
+What to experiment with:
+
+* Increase : observe how better conductivity helps the fin transfer heat.
+
+* Increase : heat transfer increases, but the extra length gives diminishing returns.
+
+* Increase : convection becomes stronger, although the temperature drop along the fin can also become steeper.
+
+* Increase thickness: observe the effect of greater conduction area.
+
+### 16. Chapter 4 — Complete formula sheet
+
+This is the compact revision sheet for both parts of the chapter.
+
+### A. Heat generation
+
+| Quantity                              | Formula |
+| ------------------------------------- | ------- |
+| Total heat generation                 |         |
+| Governing equation, steady plane wall |         |
+| Plane-wall temperature profile        |         |
+| Plane-wall maximum temperature        |         |
+| Plane-wall surface heat flux          |         |
+| Governing equation, solid cylinder    |         |
+| Cylinder temperature profile          |         |
+| Cylinder maximum temperature          |         |
+| Cylinder surface heat flux            |         |
+
+### B. Extended surfaces (fins)
+
+| Quantity                           | Formula |
+| ---------------------------------- | ------- |
+| Fin parameter                      |         |
+| Fin equation                       |         |
+| Infinite-fin temperature           |         |
+| Infinite-fin heat transfer         |         |
+| Insulated-tip temperature          |         |
+| Insulated-tip heat transfer        |         |
+| Fin efficiency                     |         |
+| Insulated-tip fin efficiency       |         |
+| Fin effectiveness                  |         |
+| Corrected length                   |         |
+| Overall surface efficiency         |         |
+| Total finned-surface heat transfer |         |
+
+### 17. Chapter 4 MCQ quiz
+
+Test your understanding before moving on.
+
+Chapter 4 assessment
+
+0/10 answered
+
+1. What is the SI unit of volumetric heat generation?
+
+W
+
+W/m
+
+W/m²
+
+W/m³
+
+2. For a symmetric plane wall with uniform generation, where is the maximum temperature?
+
+At either surface
+
+At the centre
+
+At one-quarter thickness
+
+It is uniform
+
+3. The steady plane-wall equation with uniform generation is:
+
+d²T/dx²=0
+
+d²T/dx²=q'''/k
+
+d²T/dx²=−q'''/k
+
+dT/dx=0 everywhere
+
+4. For a solid cylinder with uniform generation, the maximum temperature is:
+
+Ts+q'''R²/(2k)
+
+Ts+q'''R²/(4k)
+
+Ts+q'''R/(2k)
+
+Ts+q'''R²/k
+
+5. Why are fins used?
+
+To reduce surface area
+
+To increase surface area for convection
+
+To eliminate conduction
+
+To reduce thermal conductivity
+
+6. What is the unit of fin parameter m?
+
+m
+
+m⁻¹
+
+W/m²K
+
+Dimensionless
+
+7. For an insulated fin tip, which boundary condition applies?
+
+T(L)=0
+
+dT/dx at L = 0
+
+T(L)=Tb
+
+q''(L)=infinity
+
+8. Fin efficiency compares actual heat transfer with:
+
+Heat transfer from the base alone
+
+Heat transfer if the entire fin were at base temperature
+
+Heat generated inside the fin
+
+Heat transfer from an infinite fin
+
+9. Fin effectiveness compares the fin with:
+
+An un-finned base area
+
+A blackbody
+
+An infinite fin
+
+A cylinder
+
+10. For a fin, increasing thermal conductivity generally:
+
+Makes heat conduction along the fin easier
+
+Makes the fin a perfect insulator
+
+Always decreases heat transfer
+
+Has no effect
+
+Submit answers
+
+### 18. Chapter 4 numerical practice
+
+Try these independently. They are designed around the exact four problem types specified in your course plan.
+
+Problem 1 — Plane-wall generation
+
+A plane wall of total thickness has:
+
+\dot q'''=60,000\,W/m^3,\quad k=15\,W/(mK)
+
+Both surfaces are at .
+
+Find the maximum temperature and heat flux leaving each surface.
+
+Problem 2 — Cylindrical generation
+
+A solid cylinder has radius , conductivity , and uniform heat generation . The surface temperature is .
+
+Find the centre temperature.
+
+Problem 3 — Insulated-tip fin
+
+A fin has:
+
+h=40,\quad P=0.05,\quad k=180,\quad A_c=0.0001
+
+with SI units, and . The base is , and the surrounding fluid is .
+
+Calculate and the fin heat-transfer rate.
+
+Problem 4 — Fin efficiency
+
+For Problem 3, calculate the insulated-tip fin efficiency.
+
+### 19. Final Chapter 4 checklist
+
+Chapter 4 mastery
+
+### 0%
+
+I understand volumetric heat generation and its units.
+
+I can derive the steady plane-wall generation equation.
+
+I can calculate maximum temperature in a plane wall.
+
+I can solve radial heat generation in a solid cylinder.
+
+I can calculate the heat flux leaving a generating solid.
+
+I understand how fins increase convective heat transfer.
+
+I can derive the governing fin equation.
+
+I can distinguish infinite, insulated, prescribed-temperature and convective fin tips.
+
+I can calculate fin heat transfer.
+
+I can calculate fin efficiency and effectiveness.
+
+I understand fin arrays and overall surface efficiency.
+
+I can solve two complete fin numerical problems.
+
+### 🎯 What you must remember for the exam
+
+There are four especially important numerical patterns in this chapter:
+
+* Plane-wall generation: use the parabolic temperature distribution and calculate the centre temperature.
+
+* Radial generation: use the cylindrical equation and calculate the centre temperature.
+
+* Fin heat transfer: identify the fin geometry and tip condition before choosing the equation.
+
+* Fin performance: distinguish efficiency from effectiveness.
+
+
 ### Chapter 5: Transient Conduction
 
 AML2080 · Module 5 of 14 · Unsteady-state heat conduction

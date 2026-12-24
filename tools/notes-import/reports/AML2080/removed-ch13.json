@@ -1,91 +1,91 @@
 [
 {
-"line": 8927,
+"line": 10019,
 "reason": "chapter banner",
 "text": "### AML2080 — Chapter 13: Radiation Properties and Laws ☀️"
 },
 {
-"line": 9177,
+"line": 10269,
 "reason": "tool control label",
 "text": "Surface temperature"
 },
 {
-"line": 9179,
+"line": 10271,
 "reason": "tool readout",
 "text": "500 K"
 },
 {
-"line": 9181,
+"line": 10273,
 "reason": "tool control label",
 "text": "Approximately 227 °C"
 },
 {
-"line": 9183,
+"line": 10275,
 "reason": "tool control label",
 "text": "Emissivity"
 },
 {
-"line": 9185,
+"line": 10277,
 "reason": "tool readout",
 "text": "0.80"
 },
 {
-"line": 9187,
+"line": 10279,
 "reason": "tool control label",
 "text": "Blackbody emission"
 },
 {
-"line": 9189,
+"line": 10281,
 "reason": "tool readout",
 "text": "3544"
 },
 {
-"line": 9191,
+"line": 10283,
 "reason": "tool control label",
 "text": "W/m²"
 },
 {
-"line": 9193,
+"line": 10285,
 "reason": "tool control label",
 "text": "Real surface emission"
 },
 {
-"line": 9195,
+"line": 10287,
 "reason": "tool readout",
 "text": "2835"
 },
 {
-"line": 9197,
+"line": 10289,
 "reason": "tool control label",
 "text": "W/m²"
 },
 {
-"line": 9201,
+"line": 10293,
 "reason": "conversational/ui",
 "text": "Reset"
 },
 {
-"line": 9474,
+"line": 10566,
 "reason": "conversational/ui",
 "text": "Submit answers"
 },
 {
-"line": 9494,
+"line": 10586,
 "reason": "conversational/ui",
 "text": "### 0%"
 },
 {
-"line": 9518,
+"line": 10610,
 "reason": "conversational/ui",
 "text": "Chapter 13 complete"
 },
 {
-"line": 9522,
+"line": 10614,
 "reason": "conversational/ui",
 "text": "Next: Chapter 14 — View Factors, Three-Surface Diffuse-Grey Networks and Gas Radiation, followed by cumulative revision."
 },
 {
-"line": 9524,
+"line": 10616,
 "reason": "next-chapter preview",
 "text": "We'll cover the final module's view-factor and radiation-network problems, gas radiation, and a mixed review of the full 14-module course."
 }

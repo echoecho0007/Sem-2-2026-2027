@@ -1,0 +1,102 @@
+[
+{
+"line": 3042,
+"reason": "chapter banner",
+"text": "### 🔥 AML2080 — Chapter 4: Heat Generation and Extended Surfaces (Fins)"
+},
+{
+"line": 3866,
+"reason": "tool control label",
+"text": "Adjust the fin parameters"
+},
+{
+"line": 3868,
+"reason": "tool control label",
+"text": "Thermal conductivity 200 W/mK"
+},
+{
+"line": 3870,
+"reason": "tool control label",
+"text": "Convection coefficient 50 W/m²K"
+},
+{
+"line": 3872,
+"reason": "tool control label",
+"text": "Fin length 5.0 cm"
+},
+{
+"line": 3874,
+"reason": "tool control label",
+"text": "Width 2.0 cm"
+},
+{
+"line": 3876,
+"reason": "tool control label",
+"text": "Thickness 2.0 mm"
+},
+{
+"line": 3878,
+"reason": "tool control label",
+"text": "Base temperature100 °C"
+},
+{
+"line": 3880,
+"reason": "tool control label",
+"text": "Fluid temperature25 °C"
+},
+{
+"line": 3882,
+"reason": "tool control label",
+"text": "Heat transfer"
+},
+{
+"line": 3884,
+"reason": "tool readout",
+"text": "6.77 W"
+},
+{
+"line": 3886,
+"reason": "tool control label",
+"text": "Fin efficiency"
+},
+{
+"line": 3888,
+"reason": "conversational/ui",
+"text": "### 82.0%"
+},
+{
+"line": 3890,
+"reason": "tool control label",
+"text": "Fin effectiveness"
+},
+{
+"line": 3892,
+"reason": "tool readout",
+"text": "45.11"
+},
+{
+"line": 3894,
+"reason": "tool control label",
+"text": "Fin parameter"
+},
+{
+"line": 3896,
+"reason": "tool readout",
+"text": "16.58"
+},
+{
+"line": 3898,
+"reason": "tool control label",
+"text": "m⁻¹"
+},
+{
+"line": 4055,
+"reason": "conversational/ui",
+"text": "Submit answers"
+},
+{
+"line": 4095,
+"reason": "conversational/ui",
+"text": "### 0%"
+}
+]

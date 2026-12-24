@@ -1,86 +1,86 @@
 [
 {
-"line": 7733,
+"line": 8825,
 "reason": "chapter banner",
 "text": "### AML2080 — Chapter 11: Heat Exchangers"
 },
 {
-"line": 8049,
+"line": 9141,
 "reason": "tool control label",
 "text": "Parallel flowCounterflow"
 },
 {
-"line": 8051,
+"line": 9143,
 "reason": "tool control label",
 "text": "Hot inlet: 120 °C"
 },
 {
-"line": 8053,
+"line": 9145,
 "reason": "tool control label",
 "text": "Hot outlet: 70 °C"
 },
 {
-"line": 8055,
+"line": 9147,
 "reason": "tool control label",
 "text": "Cold inlet: 30 °C"
 },
 {
-"line": 8057,
+"line": 9149,
 "reason": "tool control label",
 "text": "Cold outlet: 60 °C"
 },
 {
-"line": 8059,
+"line": 9151,
 "reason": "tool control label",
 "text": "End difference 1"
 },
 {
-"line": 8061,
+"line": 9153,
 "reason": "tool readout",
 "text": "60.0 K"
 },
 {
-"line": 8063,
+"line": 9155,
 "reason": "tool control label",
 "text": "End difference 2"
 },
 {
-"line": 8065,
+"line": 9157,
 "reason": "tool readout",
 "text": "40.0 K"
 },
 {
-"line": 8067,
+"line": 9159,
 "reason": "tool control label",
 "text": "LMTD"
 },
 {
-"line": 8069,
+"line": 9161,
 "reason": "tool readout",
 "text": "49.33 K"
 },
 {
-"line": 8071,
+"line": 9163,
 "reason": "tool control label",
 "text": "For the selected arrangement and temperatures."
 },
 {
-"line": 8073,
+"line": 9165,
 "reason": "tool control label",
 "text": "Reset example"
 },
 {
-"line": 8268,
+"line": 9360,
 "reason": "conversational/ui",
 "text": "Submit answers"
 },
 {
-"line": 8286,
+"line": 9378,
 "reason": "conversational/ui",
 "text": "### 0%"
 },
 {
-"line": 8316,
+"line": 9408,
 "reason": "conversational/ui",
 "text": "Chapter 11 complete. 🎯"
 }

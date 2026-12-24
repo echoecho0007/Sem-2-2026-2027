@@ -1,101 +1,101 @@
 [
 {
-"line": 8330,
+"line": 9422,
 "reason": "chapter banner",
 "text": "### AML2080 — Chapter 12: Heat Exchangers II — Effectiveness–NTU"
 },
 {
-"line": 8334,
+"line": 9426,
 "reason": "conversational/ui",
 "text": "Let's continue! 🔥 This module builds directly on Chapter 11, but solves a different kind of heat-exchanger problem."
 },
 {
-"line": 8706,
+"line": 9798,
 "reason": "tool control label",
 "text": "CounterflowParallel flow"
 },
 {
-"line": 8708,
+"line": 9800,
 "reason": "tool control label",
 "text": "NTU"
 },
 {
-"line": 8710,
+"line": 9802,
 "reason": "tool readout",
 "text": "1.50"
 },
 {
-"line": 8712,
+"line": 9804,
 "reason": "tool control label",
 "text": "Heat-exchanger transfer capacity relative to Cmin"
 },
 {
-"line": 8714,
+"line": 9806,
 "reason": "tool control label",
 "text": "Capacity-rate ratio, Cr"
 },
 {
-"line": 8716,
+"line": 9808,
 "reason": "tool readout",
 "text": "0.50"
 },
 {
-"line": 8718,
+"line": 9810,
 "reason": "tool control label",
 "text": "Maximum heat transfer"
 },
 {
-"line": 8720,
+"line": 9812,
 "reason": "tool readout",
 "text": "500 kW"
 },
 {
-"line": 8722,
+"line": 9814,
 "reason": "tool control label",
 "text": "Effectiveness"
 },
 {
-"line": 8724,
+"line": 9816,
 "reason": "tool readout",
 "text": "0.691"
 },
 {
-"line": 8726,
+"line": 9818,
 "reason": "tool control label",
 "text": "Actual heat transfer"
 },
 {
-"line": 8728,
+"line": 9820,
 "reason": "tool readout",
 "text": "345.4"
 },
 {
-"line": 8730,
+"line": 9822,
 "reason": "tool control label",
 "text": "kW"
 },
 {
-"line": 8868,
+"line": 9960,
 "reason": "conversational/ui",
 "text": "Submit answers"
 },
 {
-"line": 8888,
+"line": 9980,
 "reason": "conversational/ui",
 "text": "### 0%"
 },
 {
-"line": 8916,
+"line": 10008,
 "reason": "conversational/ui",
 "text": "Chapter 12 complete"
 },
 {
-"line": 8918,
+"line": 10010,
 "reason": "conversational/ui",
 "text": "Next: Chapter 13 — Radiation I: Properties and Laws ☀️"
 },
 {
-"line": 8920,
+"line": 10012,
 "reason": "next-chapter preview",
 "text": "We'll move from heat transfer requiring material contact or fluid motion to thermal energy transfer by electromagnetic radiation."
 }

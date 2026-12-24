@@ -19,7 +19,7 @@ for(const code of codes){
   const ch=(await import(path.resolve(`courses/${code}/notes/${m.file}`))).default;
   const removed=JSON.parse(fs.readFileSync(`tools/notes-import/reports/${code}/removed-${m.file.replace('.mjs','.json')}`,'utf8'));
   const removedLines=new Set(removed.map(r=>r.line));
-  const blob=norm(JSON.stringify(ch.blocks.map(b=>[b.value,b.title,b.subtitle,b.intro,b.description,b.controls,b.rows?.map(r=>r.map(c=>c.value))])));
+  const blob=norm(JSON.stringify(ch.blocks.map(b=>[b.value,b.originalValue,b.title,b.subtitle,b.intro,b.description,b.controls,b.rows?.map(r=>r.map(c=>c.value))])));
   const [a,b]=ch.sourceLines;
   for(let i=a-1;i<b;i++){const t=lines[i].trim();if(!t||/^Worked for/.test(t))continue;rep.lines++;const n=norm(t.replace(/^!\[(.*?)\]\(.*\)$/,'$1').replace(/^(###|\*|-|>)\s+/,''));
    if(!n||blob.includes(n)){rep.covered++;continue}

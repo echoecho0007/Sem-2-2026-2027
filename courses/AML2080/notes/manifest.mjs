@@ -206,6 +206,106 @@ export default {
    }
   },
   {
+   "id": "aml2080-notes-ch04",
+   "number": 4,
+   "file": "ch04.mjs",
+   "title": "Heat Generation and Extended Surfaces (Fins)",
+   "description": "Internal heat generation in plane walls and solid cylinders, then fins: the fin equation, tip conditions, efficiency, effectiveness and fin arrays.",
+   "concepts": [
+    "What is internal heat generation?",
+    "The governing heat equation with generation",
+    "Heat generation in a plane wall",
+    "Worked numerical problem — plane-wall heat generation",
+    "Heat generation in a solid cylinder",
+    "Why do we need fins?"
+   ],
+   "sections": [
+    {
+     "id": "aml2080-notes-ch04-s01",
+     "title": "Introduction"
+    },
+    {
+     "id": "aml2080-notes-ch04-s02",
+     "title": "1. What is internal heat generation?"
+    },
+    {
+     "id": "aml2080-notes-ch04-s03",
+     "title": "2. The governing heat equation with generation"
+    },
+    {
+     "id": "aml2080-notes-ch04-s04",
+     "title": "3. Heat generation in a plane wall"
+    },
+    {
+     "id": "aml2080-notes-ch04-s05",
+     "title": "4. Worked numerical problem — plane-wall heat generation"
+    },
+    {
+     "id": "aml2080-notes-ch04-s06",
+     "title": "5. Heat generation in a solid cylinder"
+    },
+    {
+     "id": "aml2080-notes-ch04-s07",
+     "title": "6. Why do we need fins?"
+    },
+    {
+     "id": "aml2080-notes-ch04-s08",
+     "title": "7. How does a fin actually work?"
+    },
+    {
+     "id": "aml2080-notes-ch04-s09",
+     "title": "8. Derivation of the fin equation"
+    },
+    {
+     "id": "aml2080-notes-ch04-s10",
+     "title": "9. Different fin-tip boundary conditions"
+    },
+    {
+     "id": "aml2080-notes-ch04-s11",
+     "title": "10. Fin efficiency and fin effectiveness"
+    },
+    {
+     "id": "aml2080-notes-ch04-s12",
+     "title": "11. Factors affecting fin performance"
+    },
+    {
+     "id": "aml2080-notes-ch04-s13",
+     "title": "12. Fin arrays and overall surface efficiency"
+    },
+    {
+     "id": "aml2080-notes-ch04-s14",
+     "title": "13. Worked fin problem 1 — straight fin with insulated tip"
+    },
+    {
+     "id": "aml2080-notes-ch04-s15",
+     "title": "14. Worked fin problem 2 — fin effectiveness"
+    },
+    {
+     "id": "aml2080-notes-ch04-s16",
+     "title": "16. Chapter 4 — Complete formula sheet"
+    },
+    {
+     "id": "aml2080-notes-ch04-s17",
+     "title": "17. Chapter 4 MCQ quiz"
+    },
+    {
+     "id": "aml2080-notes-ch04-s18",
+     "title": "18. Chapter 4 numerical practice"
+    },
+    {
+     "id": "aml2080-notes-ch04-s19",
+     "title": "19. Final Chapter 4 checklist"
+    }
+   ],
+   "stats": {
+    "blocks": 469,
+    "math": 90,
+    "tools": 1,
+    "visuals": 0,
+    "words": 2294
+   }
+  },
+  {
    "id": "aml2080-notes-ch05",
    "number": 5,
    "file": "ch05.mjs",

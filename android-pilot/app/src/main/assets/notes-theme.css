@@ -51,3 +51,7 @@
 .notes-tool .tool-model{display:block;color:#64748B;font-size:.68rem;margin-top:4px}
 .notes-tool .tool-description{font-size:.86rem;color:#E2E8F0;margin:8px 0 0!important}
 .notes-tool .tool-missing{color:#FCA5A5;font-size:.85rem}
+.notes-v2 .notes-diagram{margin:12px 0 6px;padding:12px;border:1px solid rgba(148,163,184,.25);border-radius:12px;background:rgba(6,8,12,.86)}
+.notes-v2 .notes-diagram figcaption{margin-top:6px;font-size:.82rem;letter-spacing:.04em;color:#FBBF24;text-transform:uppercase}
+.notes-v2 .notes-diagram-svg svg{display:block;margin:0 auto}
+.notes-v2 .restored-note{font-size:.78rem;color:#94A3B8;font-style:italic}

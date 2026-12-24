@@ -160,6 +160,10 @@ export const specs={
   m:p=>Math.sqrt(4*p.h/(p.k*p.D)),
   out:p=>{const m=specs.fin.m(p),M=Math.sqrt(p.h*Math.PI*p.D*p.k*Math.PI*p.D*p.D/4)*(p.Tb-p.Tinf),mL=m*p.L,hk=p.h/(m*p.k);const q=p.tip==='Infinite fin'?M:p.tip==='Adiabatic tip'?M*Math.tanh(mL):M*(Math.sinh(mL)+hk*Math.cosh(mL))/(Math.cosh(mL)+hk*Math.sinh(mL));const qmax=p.h*Math.PI*p.D*p.L*(p.Tb-p.Tinf);return[['m',f3(m,2)+' 1/m'],['mL',f3(mL,3)],['Fin heat rate',f3(q,3)+' W'],['Efficiency η',f3(q/qmax,3)],['Effectiveness ε',f3(q/(p.h*Math.PI*p.D*p.D/4*(p.Tb-p.Tinf)),2)]]},
   plot:p=>{const m=specs.fin.m(p),L=p.L,hk=p.h/(m*p.k),th=x=>p.tip==='Infinite fin'?Math.exp(-m*x):p.tip==='Adiabatic tip'?Math.cosh(m*(L-x))/Math.cosh(m*L):(Math.cosh(m*(L-x))+hk*Math.sinh(m*(L-x)))/(Math.cosh(m*L)+hk*Math.sinh(m*L));return{x:'x (m)',y:'T (°C)',series:[fn(x=>p.Tinf+(p.Tb-p.Tinf)*th(x),0,L,'T(x)',C[5],150),fn(()=>p.Tinf,0,L,'T∞',C[0],2)]}}},
+ rectFin:{title:'Straight rectangular fin with insulated tip',params:[P('k','Thermal conductivity k',10,400,1,200,'W/m·K'),P('h','Convection coefficient h',5,500,1,50,'W/m²K'),P('Lcm','Fin length L',0.5,20,0.1,5,'cm'),P('wcm','Width w',0.5,10,0.1,2,'cm'),P('tmm','Thickness t',0.5,10,0.1,2,'mm'),P('Tb','Base temperature',30,300,1,100,'°C'),P('Tinf','Fluid temperature',0,100,1,25,'°C')],
+  g:p=>{const L=p.Lcm/100,w=p.wcm/100,t=p.tmm/1000,Ac=w*t,Pm=2*(w+t),m=Math.sqrt(p.h*Pm/(p.k*Ac)),M=Math.sqrt(p.h*Pm*p.k*Ac)*(p.Tb-p.Tinf);return{L,Ac,Pm,m,M}},
+  out:p=>{const {L,Ac,Pm,m,M}=specs.rectFin.g(p),q=M*Math.tanh(m*L),eta=Math.tanh(m*L)/(m*L),eps=q/(p.h*Ac*(p.Tb-p.Tinf));return[['Heat transfer',f3(q,2)+' W'],['Fin efficiency',f3(eta*100,1)+' %'],['Fin effectiveness',f3(eps,2)],['Fin parameter m',f3(m,2)+' m⁻¹'],['mL',f3(m*L,3)]]},
+  plot:p=>{const {L,m}=specs.rectFin.g(p);return{x:'x (m)',y:'T (°C)',series:[fn(x=>p.Tinf+(p.Tb-p.Tinf)*Math.cosh(m*(L-x))/Math.cosh(m*L),0,L,'T(x), insulated tip',C[1],150),fn(()=>p.Tinf,0,L,'T∞',C[0],2)]}}},
  lumped:{title:'Lumped capacitance cooling',params:[P('h','h',2,1000,1,50,'W/m²K'),P('k','k',0.5,400,0.5,50,'W/m·K'),P('rho','ρ',500,9000,10,7800,'kg/m³'),P('c','c',100,4500,10,450,'J/kg·K'),P('Lc','L_c = V/A',0.0005,0.05,0.0005,0.005,'m'),P('Ti','Initial T',30,1000,1,300,'°C'),P('Tinf','Fluid T',0,100,1,25,'°C'),P('t','Time',0,3600,5,300,'s')],
   out:p=>{const Bi=p.h*p.Lc/p.k,tau=p.rho*p.c*p.Lc/p.h;return[['Biot number',f3(Bi,4)+(Bi<0.1?' (lumped valid)':' (lumped NOT valid)')],['Time constant ρcL_c/h',f3(tau,1)+' s'],['T(t)',f3(p.Tinf+(p.Ti-p.Tinf)*Math.exp(-p.t/tau),2)+' °C'],['Fourier number',f3(p.k/(p.rho*p.c)*p.t/p.Lc**2,3)]]},
   plot:p=>{const tau=p.rho*p.c*p.Lc/p.h;return{x:'t (s)',y:'T (°C)',series:[fn(t=>p.Tinf+(p.Ti-p.Tinf)*Math.exp(-t/tau),0,Math.max(5*tau,p.t),'T(t)',C[5]),{name:'t',color:C[1],dots:true,points:[[p.t,p.Tinf+(p.Ti-p.Tinf)*Math.exp(-p.t/tau)]]}]}}},
@@ -457,7 +461,7 @@ function drawPlot(svg,spec,width=360,height=220){
 
 // Render one imported tool block.  Returns the root element.
 export function mountTool(block,parent,e,prose){
- const id=matchTool(block.title,(block.description||[]).join(' '));
+ const id=block.toolId&&specs[block.toolId]?block.toolId:matchTool(block.title,(block.description||[]).join(' '));
  const wrap=e('figure',undefined,parent);wrap.className='notes-tool';wrap.dataset.tool=id??'unmatched';
  const head=e('figcaption',undefined,wrap);e('small','Interactive tool',head);e('strong',block.title.replace(/^\d+(\.\d+)*\.?\s*/,''),head);
  for(const t of block.intro??[])prose(t,wrap);

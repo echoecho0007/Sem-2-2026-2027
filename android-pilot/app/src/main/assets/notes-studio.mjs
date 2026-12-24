@@ -2,6 +2,7 @@
 // Chapters are loaded lazily per chapter and sections are rendered lazily as they
 // approach the viewport, so long chapters with thousands of equations stay smooth.
 import {mountTool} from './notes-tools.mjs';
+import {mountDiagram} from './notes-diagrams.mjs';
 import {isBareTex,splitTexCaption,delimitInline,normTex} from './math.mjs';
 import {applyNotesTheme} from './notes-theme.mjs';
 
@@ -88,6 +89,7 @@ export function chatReader(root,ctx){
    case 'quote':{const q=e('blockquote',undefined,p);inlineMath(b.value,q,equation);return}
    case 'math':{const w=e('div',undefined,p);w.className='notes-math';equation(b.value,w,true);return}
    case 'table':{const holder=e('div',undefined,p);holder.className='notes-table';const t=e('table',undefined,holder);for(const [i,row] of b.rows.entries()){const tr=e('tr',undefined,t);for(const cell of row){const td=e(i?'td':'th',undefined,tr);if(cell.kind==='math')equation(cell.value,td,false);else inlineMath(cell.value,td,equation)}}return}
+   case 'diagram':{mountDiagram(b.diagram,p,e,b.value);return}
    case 'figure-title':{e('p',b.value,p).className='notes-figure-title';return}
    case 'visual':{const f=e('figure',undefined,p);f.className='notes-visual';const cap=e('figcaption',undefined,f);inlineMath(b.value,cap,equation);return}
    case 'image-ref':{const f=e('p',undefined,p);f.className='notes-image-ref';f.textContent='Illustration: '+b.value;return}

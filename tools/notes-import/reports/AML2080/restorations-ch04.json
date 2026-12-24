@@ -1,0 +1,332 @@
+[
+ [
+  "inline",
+  3102,
+  "For a material of volume , if generation is uniform:"
+ ],
+ [
+  "inline",
+  3157,
+  "Both wall surfaces are maintained at the same temperature ."
+ ],
+ [
+  "diagram",
+  3161,
+  "Vector diagram — plane wall with uniform heat generation"
+ ],
+ [
+  "inline",
+  3167,
+  "Total wall thickness = ."
+ ],
+ [
+  "inline",
+  3169,
+  "Centre plane = ."
+ ],
+ [
+  "inline",
+  3171,
+  "Wall surfaces = ."
+ ],
+ [
+  "inline",
+  3173,
+  "Uniform generation = ."
+ ],
+ [
+  "inline",
+  3175,
+  "Thermal conductivity = ."
+ ],
+ [
+  "inline",
+  3177,
+  "Surface temperature = ."
+ ],
+ [
+  "inline",
+  3202,
+  "At the wall surface :"
+ ],
+ [
+  "inline",
+  3219,
+  "The maximum occurs at the centre, where ."
+ ],
+ [
+  "diagram",
+  3237,
+  "Temperature distribution through the wall"
+ ],
+ [
+  "inline",
+  3243,
+  "A plane wall of total thickness generates heat uniformly at:"
+ ],
+ [
+  "inline",
+  3282,
+  "where is measured in metres from the centre."
+ ],
+ [
+  "inline",
+  3298,
+  "Maximum temperature = ."
+ ],
+ [
+  "inline",
+  3300,
+  "Heat flux leaving each surface = ."
+ ],
+ [
+  "inline",
+  3316,
+  "Cylinder radius = ."
+ ],
+ [
+  "inline",
+  3318,
+  "Uniform generation = ."
+ ],
+ [
+  "inline",
+  3320,
+  "Constant conductivity = ."
+ ],
+ [
+  "inline",
+  3324,
+  "Surface temperature = ."
+ ],
+ [
+  "diagram",
+  3326,
+  "Vector diagram — radial heat generation in a cylinder"
+ ],
+ [
+  "inline",
+  3332,
+  "For steady, one-dimensional radial conduction in a cylinder with constant :"
+ ],
+ [
+  "inline",
+  3382,
+  "At the centre, :"
+ ],
+ [
+  "table",
+  3390,
+  "2 cells"
+ ],
+ [
+  "inline",
+  3399,
+  "For a cylinder of length :"
+ ],
+ [
+  "inline",
+  3421,
+  "Its surface temperature is ."
+ ],
+ [
+  "diagram",
+  3463,
+  "Vector diagram — flat plate with fins"
+ ],
+ [
+  "diagram",
+  3483,
+  "Vector diagram — heat flow and fin temperature"
+ ],
+ [
+  "inline",
+  3495,
+  "= distance from the base."
+ ],
+ [
+  "inline",
+  3497,
+  "= cross-sectional area."
+ ],
+ [
+  "inline",
+  3499,
+  "= perimeter exposed to convection."
+ ],
+ [
+  "inline",
+  3501,
+  "= thermal conductivity."
+ ],
+ [
+  "inline",
+  3503,
+  "= convection heat-transfer coefficient."
+ ],
+ [
+  "inline",
+  3505,
+  "= surrounding fluid temperature."
+ ],
+ [
+  "inline",
+  3507,
+  "Consider a tiny fin element of length ."
+ ],
+ [
+  "diagram",
+  3509,
+  "Differential fin element"
+ ],
+ [
+  "inline",
+  3623,
+  "where is the fin-tip area."
+ ],
+ [
+  "inline",
+  3629,
+  "For a straight fin with a uniform cross-section and a small tip area relative to its lateral area, the insulated-tip formula can then be used with instead of ."
+ ],
+ [
+  "inline",
+  3672,
+  "= actual heat transfer from the fin."
+ ],
+ [
+  "inline",
+  3674,
+  "= total fin surface area, including the tip if applicable."
+ ],
+ [
+  "inline",
+  3676,
+  "= base temperature."
+ ],
+ [
+  "inline",
+  3686,
+  ": ideal fin, all its surface is at base temperature."
+ ],
+ [
+  "inline",
+  3688,
+  ": the fin transfers 80% of the heat it would transfer if the whole fin were at base temperature."
+ ],
+ [
+  "inline",
+  3702,
+  "Where is the base area occupied by the fin."
+ ],
+ [
+  "inline",
+  3738,
+  "A large generally means the fin temperature falls substantially before reaching its tip."
+ ],
+ [
+  "inline",
+  3750,
+  "For identical fins:"
+ ],
+ [
+  "inline",
+  3756,
+  "Here, represents the exposed base area, not the area covered by the fin bases."
+ ],
+ [
+  "inline",
+  3785,
+  "Fin length"
+ ],
+ [
+  "inline",
+  3787,
+  "Width"
+ ],
+ [
+  "inline",
+  3789,
+  "Thickness"
+ ],
+ [
+  "inline",
+  3791,
+  "Base temperature"
+ ],
+ [
+  "inline",
+  3793,
+  "Surrounding temperature"
+ ],
+ [
+  "inline",
+  3799,
+  "The fin parameter ."
+ ],
+ [
+  "heading",
+  3813,
+  "Step 3 — Calculate"
+ ],
+ [
+  "heading",
+  3817,
+  "Step 4 — Calculate"
+ ],
+ [
+  "arithmetic",
+  3828,
+  "\\dot Q_f= \\sqrt{50(0.044)(200)(4\\times10^{-5})} (75)\\tanh(0.829)\\boxed{\\dot Q_f\\approx3.57\\,W}"
+ ],
+ [
+  "arithmetic",
+  3836,
+  "\\eta_f=\\frac{\\tanh(mL)}{mL}\\eta_f=\\frac{\\tanh(0.829)}{0.829}\\boxed{\\eta_f\\approx0.80=80\\%}Problem solved"
+ ],
+ [
+  "arithmetic",
+  3838,
+  "The fin transfers approximately 3.57 W, and its efficiency is about 80%."
+ ],
+ [
+  "arithmetic",
+  3855,
+  "\\varepsilon_f= \\frac{3.57}{50(4\\times10^{-5})(75)}\\boxed{\\varepsilon_f\\approx23.8}"
+ ],
+ [
+  "arithmetic",
+  3858,
+  "Interpretation: The fin transfers approximately 23.8 times the heat that would be transferred from the same base area without a fin."
+ ],
+ [
+  "tool",
+  3862,
+  "15. Interactive fin simulator"
+ ],
+ [
+  "inline",
+  3904,
+  "Increase : observe how better conductivity helps the fin transfer heat."
+ ],
+ [
+  "inline",
+  3906,
+  "Increase : heat transfer increases, but the extra length gives diminishing returns."
+ ],
+ [
+  "inline",
+  3908,
+  "Increase : convection becomes stronger, although the temperature drop along the fin can also become steeper."
+ ],
+ [
+  "table",
+  3918,
+  "9 cells"
+ ],
+ [
+  "table",
+  3932,
+  "12 cells"
+ ]
+]

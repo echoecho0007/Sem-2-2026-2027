@@ -40,14 +40,14 @@
  },
  {
   "course": "AML2080",
-  "chapters": 13,
-  "lines": 5770,
-  "covered": 5673,
-  "removed": 97,
+  "chapters": 14,
+  "lines": 6371,
+  "covered": 6270,
+  "removed": 101,
   "missing": [],
-  "math": 600,
+  "math": 713,
   "mathErrors": [],
-  "tools": 16,
+  "tools": 17,
   "visuals": 0,
   "coverage": 100
  }

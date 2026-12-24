@@ -1,111 +1,111 @@
 [
 {
-"line": 5954,
+"line": 7046,
 "reason": "chapter banner",
 "text": "### AML2080 — Chapter 8: External Forced Convection"
 },
 {
-"line": 6303,
+"line": 7395,
 "reason": "tool control label",
 "text": "Free-stream velocity"
 },
 {
-"line": 6305,
+"line": 7397,
 "reason": "tool readout",
 "text": "5.0 m/s"
 },
 {
-"line": 6307,
+"line": 7399,
 "reason": "tool control label",
 "text": "Plate length"
 },
 {
-"line": 6309,
+"line": 7401,
 "reason": "tool readout",
 "text": "0.50 m"
 },
 {
-"line": 6311,
+"line": 7403,
 "reason": "tool control label",
 "text": "Temperature difference"
 },
 {
-"line": 6313,
+"line": 7405,
 "reason": "tool readout",
 "text": "40 K"
 },
 {
-"line": 6315,
+"line": 7407,
 "reason": "tool control label",
 "text": "Plate width"
 },
 {
-"line": 6317,
+"line": 7409,
 "reason": "tool readout",
 "text": "1.0 m"
 },
 {
-"line": 6319,
+"line": 7411,
 "reason": "tool control label",
 "text": "Reynolds number"
 },
 {
-"line": 6321,
+"line": 7413,
 "reason": "tool readout",
 "text": "157332"
 },
 {
-"line": 6323,
+"line": 7415,
 "reason": "tool control label",
 "text": "Average Nusselt number"
 },
 {
-"line": 6325,
+"line": 7417,
 "reason": "tool readout",
 "text": "234.6"
 },
 {
-"line": 6327,
+"line": 7419,
 "reason": "tool control label",
 "text": "Average h"
 },
 {
-"line": 6329,
+"line": 7421,
 "reason": "tool readout",
 "text": "12.34"
 },
 {
-"line": 6331,
+"line": 7423,
 "reason": "tool control label",
 "text": "W/(m²·K)"
 },
 {
-"line": 6333,
+"line": 7425,
 "reason": "tool control label",
 "text": "Heat-transfer rate"
 },
 {
-"line": 6335,
+"line": 7427,
 "reason": "tool readout",
 "text": "246.8 W"
 },
 {
-"line": 6337,
+"line": 7429,
 "reason": "tool control label",
 "text": "Below approximate transition Reynolds number"
 },
 {
-"line": 6430,
+"line": 7522,
 "reason": "conversational/ui",
 "text": "Submit answers"
 },
 {
-"line": 6450,
+"line": 7542,
 "reason": "conversational/ui",
 "text": "### 0%"
 },
 {
-"line": 6480,
+"line": 7572,
 "reason": "conversational/ui",
 "text": "Next: Chapter 9 — Internal Forced Convection, covering flow inside pipes and ducts, hydrodynamic and thermal development, fully developed laminar flow and turbu"
 }

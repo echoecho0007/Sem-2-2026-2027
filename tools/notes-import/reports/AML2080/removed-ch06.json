@@ -1,41 +1,41 @@
 [
 {
-"line": 3886,
+"line": 4978,
 "reason": "chapter banner",
 "text": "### Chapter 6: Transient Conduction II — Spatial Effects and Semi-Infinite Solids"
 },
 {
-"line": 3890,
+"line": 4982,
 "reason": "conversational/ui",
 "text": "Let's continue! 🔥"
 },
 {
-"line": 4559,
+"line": 5651,
 "reason": "tool control label",
 "text": "Semi-infinite solid — temperature explorer"
 },
 {
-"line": 4695,
+"line": 5787,
 "reason": "conversational/ui",
 "text": "Submit answers"
 },
 {
-"line": 4717,
+"line": 5809,
 "reason": "conversational/ui",
 "text": "### 0%"
 },
 {
-"line": 4757,
+"line": 5849,
 "reason": "conversational/ui",
 "text": "### Chapter 6 completed"
 },
 {
-"line": 4761,
+"line": 5853,
 "reason": "conversational/ui",
 "text": "Next: Chapter 7 — Convection Fundamentals and Boundary Layers."
 },
 {
-"line": 4763,
+"line": 5855,
 "reason": "next-chapter preview",
 "text": "This begins the convection portion of AML2080: fluid motion, velocity and thermal boundary layers, conservation equations, scaling analysis and dimensionless gr"
 }
