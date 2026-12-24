@@ -1,0 +1,99 @@
+{
+ "text": {
+  "where is the tension and is the mass per unit length.": "where \\(T\\) is the tension and \\(\\mu\\) is the mass per unit length.",
+  "where is Young's modulus and is material density.": "where \\(E\\) is Young's modulus and \\(\\rho\\) is material density.",
+  "Interactive tool description: Create two vertically stacked spatial plots displaying and . Use cyan for the right-travelling pulse and emerald for the left-travelling pulse. Provide independent wave-speed and time sliders, display the instantaneous pulse centres and , and include a reset button. The pulses must translate without changing their width or amplitude.": "Interactive tool description: Two vertically stacked spatial plots display \\(F(x-ct)\\) and \\(G(x+ct)\\): cyan for the right-travelling pulse and emerald for the left-travelling pulse. Independent wave-speed and time sliders, the instantaneous pulse centres \\(x_0+ct\\) and \\(x_0-ct\\), and a reset button are provided. The pulses translate without changing their width or amplitude.",
+  "At ,": null,
+  "Integrating from an arbitrary reference point ,": "Integrating from an arbitrary reference point \\(a\\),",
+  "where .": "where \\(k>0\\).",
+  "Interactive tool recreation description: Create two selectable initial-data experiments. In displacement mode, use and . In velocity mode, use and . Plot the initial data above the resulting displacement. Evaluate the velocity integral analytically using the piecewise antiderivative of the triangular pulse, or through accurate numerical quadrature. Provide time and wave-speed sliders. Clearly distinguish initial velocity from initial displacement.": "Interactive tool description: Two selectable initial-data experiments. Displacement mode uses \\(\\phi(x)=e^{-x^2}\\) and \\(\\psi(x)=0\\); velocity mode uses \\(\\phi(x)=0\\) and a triangular pulse \\(\\psi(x)=\\max(0,1-|x|)\\). The initial data are plotted above the resulting displacement from d'Alembert's formula, with the velocity integral evaluated from the piecewise antiderivative of the triangular pulse. Time and wave-speed sliders are provided, and initial velocity is clearly distinguished from initial displacement.",
+  "At a point ,": "At a point \\((x_0,t_0)\\),",
+  "Interactive tool description: Draw a space-time plane with horizontal and vertical. Display a movable observation point in amber. Draw backward characteristics of slopes corresponding to . Shade the triangular region enclosed by these characteristics and the initial-time axis. Highlight the initial-data interval in emerald. Provide position, time and speed controls and update the interval endpoints exactly.": "Interactive tool description: A space-time plane with \\(x\\) horizontal and \\(t\\) vertical shows a movable observation point \\((x_0,t_0)\\) in amber. Backward characteristics \\(x=x_0\\pm c(t_0-t)\\) bound a shaded triangular region with the initial-time axis, and the initial-data interval \\([x_0-ct_0,\\,x_0+ct_0]\\) is highlighted in emerald. Position, time and speed controls update the interval endpoints exactly.",
+  "If , then": "If \\(x>b+ct\\), then",
+  "Therefore, both arguments lie outside the support of .": "Therefore, both arguments \\(x\\pm ct\\) lie outside the support \\([a,b]\\) of \\(\\phi\\).",
+  "Also, the integration interval lies entirely to the right of , where .": "Also, the integration interval \\([x-ct,x+ct]\\) lies entirely to the right of \\(b\\), where \\(\\psi=0\\).",
+  "where is the homogeneous solution with the given initial data and satisfies the forced equation with zero initial conditions.": "where \\(u_h\\) is the homogeneous solution with the given initial data and \\(u_F\\) satisfies the forced equation with zero initial conditions.",
+  "For a forcing contribution applied at time , define by": "For a forcing contribution applied at time \\(s\\), define \\(v(x,t;s)\\) by",
+  "Visual description: Draw the backward characteristic cone of an observation point . Fill its interior with translucent cyan. Add horizontal emerald integration slices corresponding to different forcing times . Label the left and right boundaries and . The diagram should show that only forces acting within the backward cone can influence the observation point.": "Visual description: The backward characteristic cone of an observation point \\((x_0,t_0)\\), filled with translucent cyan, with horizontal emerald integration slices at different forcing times \\(s\\). The left and right boundaries \\(\\xi=x_0-c(t_0-s)\\) and \\(\\xi=x_0+c(t_0-s)\\) are labelled. Only forces acting within the backward cone can influence the observation point.",
+  "Interactive tool recreation description: Draw a string between two fixed supports. Plot the exact standing-wave solution . Provide a mode-number selector from one to six and a dimensionless-time slider. Draw dashed violet amplitude envelopes and mark all nodes with amber circles. Display the number of nodes, antinodes, wavelength and frequency relative to the fundamental mode.": "Interactive tool description: A string between two fixed supports shows the exact standing-wave solution \\(u_n(x,t)=\\sin\\frac{n\\pi x}{L}\\cos\\frac{n\\pi ct}{L}\\). A mode-number selector (one to six) and a dimensionless-time slider are provided, with dashed violet amplitude envelopes and all nodes marked by amber circles. The number of nodes, antinodes, wavelength \\(2L/n\\) and frequency \\(f_n/f_1=n\\) are displayed.",
+  "Interactive tool recreation description: Synchronize a standing-wave displacement plot with three energy bars and an energy-versus-time graph. Use normalized kinetic energy , potential energy and total energy equal to one. Use cyan, amber and emerald respectively. A phase slider must update the string displacement, energy bars and vertical graph cursor simultaneously.": "Interactive tool description: A standing-wave displacement plot is synchronized with three energy bars and an energy-versus-time graph: normalized kinetic energy \\(\\sin^2\\omega t\\) (cyan), potential energy \\(\\cos^2\\omega t\\) (amber) and total energy equal to one (emerald). A phase slider updates the string displacement, energy bars and graph cursor simultaneously.",
+  "Thus, is constant in space and time.": "Thus, \\(w\\) is constant in space and time.",
+  "Visual description: Plot a smooth spatial temperature curve with one maximum and one minimum. At the maximum, draw a downward amber arrow representing negative temporal change. At the minimum, draw an upward emerald arrow representing positive temporal change. Annotate the curvature conditions and .": "Visual description: A smooth spatial temperature curve with one maximum and one minimum. At the maximum, a downward amber arrow represents negative temporal change; at the minimum, an upward emerald arrow represents positive temporal change. The curvature conditions \\(u_{xx}<0\\Rightarrow u_t<0\\) and \\(u_{xx}>0\\Rightarrow u_t>0\\) are annotated.",
+  "The fundamental solution describes the response to an ideal unit point impulse at .": "The fundamental solution describes the response to an ideal unit point impulse at \\(x=0\\), \\(t=0\\).",
+  "Using ,": "Using \\(\\eta=x/\\sqrt{\\alpha t}\\), so that \\(dx=\\sqrt{\\alpha t}\\,d\\eta\\),",
+  "for .": null,
+  "As , the heat kernel becomes increasingly concentrated around the origin.": "As \\(t\\to0^+\\), the heat kernel becomes increasingly concentrated around the origin.",
+  "Interactive tool description: Create a synchronized temperature-profile graph and one-dimensional thermal colour strip. Plot the initial Gaussian as a dashed violet curve and the current exact solution as an amber curve. Provide initial-width, diffusivity and time sliders. Update the width, peak temperature and colour strip using the analytical solution. Fix the initial peak at one. Include a reset button restoring . The model must conserve the integral over the infinite line.": "Interactive tool description: A temperature-profile graph synchronized with a one-dimensional thermal colour strip. The initial Gaussian (peak one, width \\(\\sigma_0\\)) is a dashed violet curve and the current exact solution, with width \\(\\sqrt{\\sigma_0^2+2\\alpha t}\\) and peak \\(\\sigma_0/\\sqrt{\\sigma_0^2+2\\alpha t}\\), an amber curve. Initial-width, diffusivity and time sliders update the width, peak temperature and colour strip; a reset button restores \\(t=0\\). The integral over the infinite line is conserved.",
+  "for every finite and every .": "for every finite \\(x\\) and every \\(t>0\\).",
+  "at every spatial position for , assuming the initial data has positive integral.": "at every spatial position for \\(t>0\\), assuming the initial data has positive integral.",
+  "Visual description: Plot characteristic diffusion time against distance for . Use distance in centimetres and time in seconds. The graph must follow . Highlight the quadratic growth and optionally mark the points at one, two and ten centimetres.": "Visual description: Characteristic diffusion time against distance for \\(\\alpha=10^{-5}\\ \\mathrm{m^2/s}\\), with distance in centimetres and time in seconds, following \\(t_d=L^2/\\alpha\\). The quadratic growth is highlighted and the points at one, two and ten centimetres are marked.",
+  "Interactive tool recreation description: Plot a sine-shaped initial thermal mode as a dashed violet curve and its decaying counterpart as an amber curve. Provide a spatial mode selector and Fourier-number slider. Calculate the remaining amplitude using . Keep the spatial shape unchanged. Higher modes should visibly disappear much faster than the fundamental mode.": "Interactive tool description: A sine-shaped initial thermal mode \\(\\sin(n\\pi x/L)\\) is a dashed violet curve and its decaying counterpart an amber curve. A spatial mode selector and Fourier-number slider set \\(n\\) and \\(\\mathrm{Fo}=\\alpha t/L^2\\); the remaining amplitude is \\(e^{-n^2\\pi^2\\mathrm{Fo}}\\) while the spatial shape is unchanged. Higher modes visibly disappear much faster than the fundamental mode.",
+  "If an image is represented by an intensity field , evolving it under": "If an image is represented by an intensity field \\(I(x,y)\\), evolving it under",
+  "on .": "on \\(0<x<L\\) with \\(u(0,t)=u(L,t)=0\\).",
+  "Interactive tool recreation description: Plot normalized energy against dimensionless time for an ideal conservative wave system and a fundamental heat-equation mode. The wave energy is a horizontal cyan line at one. The thermal squared-norm energy is an amber exponential . Add a movable observation-time cursor and display both energy ratios. Explain that these are the appropriate mathematical energy functionals for the respective equations.": "Interactive tool description: Normalized energy against dimensionless time for an ideal conservative wave system and a fundamental heat-equation mode. The wave energy is a horizontal cyan line at one; the thermal squared-norm energy is an amber exponential \\(e^{-2\\pi^2\\mathrm{Fo}}\\). A movable observation-time cursor displays both energy ratios; these are the appropriate mathematical energy functionals for the respective equations.",
+  "Since the average of the squared cosine is ,": "Since the average of the squared cosine is \\(\\tfrac12\\),",
+  "Applying it to ,": "Applying it to \\(-w\\),",
+  "We can use the infinite-line heat kernel to construct solutions satisfying a boundary condition at .": "We can use the infinite-line heat kernel to construct solutions satisfying a boundary condition at \\(x=0\\).",
+  "Visual description: Draw two reflected Gaussian-pulse diagrams about the boundary . For Dirichlet conditions, place a positive pulse on the physical right-hand domain and an equal negative mirror pulse on the left. Their combined value vanishes at the origin. For Neumann conditions, use equal positive pulses on both sides, producing zero slope at the origin. Label the left half as the mathematical image domain rather than a physical rod.": "Visual description: Two reflected Gaussian-pulse diagrams about the boundary \\(x=0\\). For Dirichlet conditions, a positive pulse on the physical right-hand domain and an equal negative mirror pulse on the left combine to vanish at the origin. For Neumann conditions, equal positive pulses on both sides produce zero slope at the origin. The left half is the mathematical image domain rather than a physical rod.",
+  "Using polar angle and azimuthal angle ,": "Using polar angle \\(\\theta\\) and azimuthal angle \\(\\varphi\\),",
+  "Multiplying by ,": "Multiplying by \\(r\\),",
+  "This solution is valid away from .": "This solution is valid away from \\(r=0\\).",
+  "Suppose an annulus has inner radius and outer radius , with": "Suppose an annulus has inner radius \\(a\\) and outer radius \\(b\\), with",
+  "Visual description: Draw a cross-sectional annulus with a warm inner boundary and cool outer boundary. Beside it, compare normalized steady temperature profiles for planar, cylindrical and spherical geometries using , , , and . Plot the linear, logarithmic and inverse-radius solutions in violet, amber and cyan. The annulus is a schematic thermal illustration; the plotted curves provide the exact profiles.": "Visual description: A cross-sectional annulus with a warm inner boundary and cool outer boundary. Beside it, normalized steady temperature profiles for planar, cylindrical and spherical geometries are compared using \\(a=1\\), \\(b=2\\), \\(T_a=1\\) and \\(T_b=0\\): the linear, logarithmic and inverse-radius solutions in violet, amber and cyan. The annulus is schematic; the plotted curves are the exact profiles.",
+  "Interactive tool description: Render a two-dimensional heatmap of the exact harmonic solution in a rectangular domain. Provide sliders for the boundary mode number and geometric aspect ratio . Keep three boundaries at zero and prescribe a sinusoidal top boundary. Use a diverging colour scale to distinguish positive and negative potential values. The display may use normalized coordinates, but the analytical calculation must incorporate the physical aspect ratio. Show how high-frequency boundary patterns decay rapidly into the interior.": "Interactive tool description: A two-dimensional heatmap of the exact harmonic solution \\(u=U_0\\sin(kx)\\sinh(ky)/\\sinh(kb)\\), \\(k=n\\pi/a\\), in a rectangle. Sliders set the boundary mode number \\(n\\) and the aspect ratio \\(b/a\\). Three boundaries are held at zero with a sinusoidal top boundary, and a diverging colour scale distinguishes positive and negative values. High-frequency boundary patterns decay rapidly into the interior.",
+  "Consider a disk of radius .": "Consider a disk of radius \\(R\\).",
+  "Interactive tool description: Render a circular heatmap of . Provide angular-mode, normalized-radius and angular-position sliders. Draw a dashed sampling circle and a movable point at the selected polar coordinates. Calculate the exact local field value and radial amplitude. Increasing the angular mode must create additional alternating boundary lobes while suppressing the field more strongly near the centre.": "Interactive tool description: A circular heatmap of \\(u=(r/R)^n\\cos n\\theta\\). Angular-mode, normalized-radius and angular-position sliders set \\(n\\), \\(r/R\\) and \\(\\theta\\); a dashed sampling circle and movable point mark the selected polar coordinates. The exact local field value and radial amplitude \\((r/R)^n\\) are calculated. Increasing \\(n\\) creates additional alternating boundary lobes while suppressing the field more strongly near the centre.",
+  "For ,": null,
+  "Each angular Fourier mode is attenuated by a factor .": "Each angular Fourier mode is attenuated by a factor \\(q^n=(r/R)^n\\).",
+  "Interactive tool recreation description: Plot the Poisson kernel over . Provide a normalized-radius slider from zero to 0.9. At zero, the graph is a constant one. As the radius increases, the kernel develops a sharper peak around zero while retaining normalized angular integral. Display the exact maximum kernel weight.": "Interactive tool description: The Poisson kernel \\(\\frac{1-q^2}{1-2q\\cos\\theta+q^2}\\) is plotted over \\(-\\pi\\le\\theta\\le\\pi\\). A normalized-radius slider sets \\(q\\) from zero to 0.9. At zero, the graph is a constant one; as \\(q\\) increases, the kernel develops a sharper peak around zero while retaining its normalized angular integral. The exact maximum kernel weight \\((1+q)/(1-q)\\) is displayed.",
+  "Since the left derivative is and the right derivative is ,": "Since the left derivative is \\(A\\) and the right derivative is \\(-B\\),",
+  "Interactive tool description: Plot the piecewise-linear Green's function on the unit interval. Provide a movable source-position slider. The curve must vanish at both endpoints and attain its peak at . Display the left slope , right slope , peak value , and derivative jump equal to minus one. Use a cyan response curve and amber source marker. This illustrates how a delta source produces a derivative discontinuity while preserving continuity of the solution.": "Interactive tool description: The piecewise-linear Green's function on the unit interval (\\(L=1\\)) with a movable source-position slider \\(\\xi\\). The cyan curve vanishes at both endpoints and peaks at \\(x=\\xi\\), marked in amber. The left slope \\(1-\\xi\\), right slope \\(-\\xi\\), peak value \\(\\xi(1-\\xi)\\) and derivative jump of minus one are displayed: a delta source produces a derivative discontinuity while the solution stays continuous.",
+  "Split the integral at :": "Split the integral at \\(\\xi=x\\):",
+  "Requiring decay at infinity gives .": "Requiring decay at infinity gives \\(B=0\\).",
+  "Integrate the equation over a ball of radius :": "Integrate the equation over a ball of radius \\(\\varepsilon\\):",
+  "Suppose the boundary values of are prescribed.": "Suppose the boundary values of \\(u\\) are prescribed.",
+  "We seek the function that minimizes .": "We seek the function \\(u\\) that minimizes \\(E[u]=\\tfrac12\\int|\\nabla u|^2\\,dV\\).",
+  "Visual description: Plot a straight-line harmonic solution between two prescribed endpoints. Overlay several curved profiles sharing the same endpoints. Use emerald for the minimum-energy solution and dashed violet for the alternatives. Explain that unnecessary spatial gradients increase the integral of . The straight-line solution minimizes this integral in one dimension.": "Visual description: A straight-line harmonic solution between two prescribed endpoints (emerald), overlaid with several curved profiles sharing the same endpoints (dashed violet). Unnecessary spatial gradients increase the integral of \\((u')^2\\); the straight-line solution minimizes this integral in one dimension.",
+  "For , the jump is −1": "For the Green's function of \\(-u''=\\delta(x-\\xi)\\), the jump in \\(G_x\\) at \\(x=\\xi\\) is −1"
+ },
+ "at": {
+  "66": "At \\(t=0\\),",
+  "400": "for \\(t>0\\).",
+  "497": "For a thickness of \\(2\\) cm,",
+  "499": "For a thickness of \\(10\\) cm,",
+  "793": "Differentiating twice with respect to \\(x\\),",
+  "795": "Differentiating twice with respect to \\(y\\),",
+  "844": "For \\(0\\le q<1\\),",
+  "874": "For \\(x\\neq\\xi\\),",
+  "881": "At \\(x=\\xi\\),"
+ },
+ "cells": {
+  "14": {
+   "sig": "Symbol|Physical meaning",
+   "set": {
+    "1,0": "u",
+    "2,0": "x",
+    "3,0": "t",
+    "4,0": "c",
+    "5,0": "u_{tt}",
+    "6,0": "u_{xx}"
+   }
+  },
+  "488": {
+   "sig": "Fourier number|Interpretation",
+   "set": {
+    "1,0": "\\mathrm{Fo}\\ll1",
+    "2,0": "\\mathrm{Fo}\\sim1",
+    "3,0": "\\mathrm{Fo}\\gg1"
+   }
+  },
+  "951": {
+   "sig": "Property|Wave|Heat|Laplace",
+   "set": {
+    "2,1": "u_{tt}=c^2u_{xx}",
+    "2,2": "u_t=\\alpha u_{xx}",
+    "2,3": "\\nabla^2u=0"
+   }
+  }
+ }
+}

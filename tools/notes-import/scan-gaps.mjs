@@ -8,7 +8,7 @@ export const PATTERNS=[
  [/\b(the|a|an|of|at|point|function|equation|is|are|where|and|with|by|for|to|from|than|equals|gives|becomes|let|if|parameter|coefficient|term|in|on)\s+[,.;:]/i,'word-then-punctuation'],
  [/\(\s*\)|\[\s*\]/,'empty-brackets'],
  [/\b(As|When|If|Since|Because|Let|Suppose|where|whether|until|unless|while)\s+(increases|decreases|approaches|tends|becomes|grows|changes|varies|equals|exceeds|satisfies|denotes|represents)\b/,'missing-subject-verb'],
- [/([,;:]\s*|\b(Here|where|Thus|so|then|Since|If|and|whether|that)\s+)(is|are)\s/,'missing-subject'],
+ [/((^|[^X])[,;:]\s*|\b(Here|where|Thus|so|then|Since|If|and|whether|that)\s+)(is|are)\s/,'missing-subject'],
  [/\s{2,}\S/,'double-space'],
  [/(^|\s)(an?|the)\s+-th\b/i,'missing-index'],
  [/\b(between|from)\s+and\b/i,'missing-range'],

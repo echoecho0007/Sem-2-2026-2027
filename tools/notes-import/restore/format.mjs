@@ -16,8 +16,8 @@ for(const code of list){const dir=new URL(code+'/notes/',courses);if(!existsSync
  for(const f of readdirSync(dir).filter(f=>/^ch\d+\.mjs$/.test(f))){const file=new URL(f,dir);const src=readFileSync(file,'utf8');const at=src.indexOf('export default ');const header=src.slice(0,at);const data=JSON.parse(src.slice(at+15).trim().replace(/;$/,''));const B=data.blocks;let n=0;
   const mark=(b,why)=>{if(!b.artifact){b.artifact=why;n++}};
   B.forEach((b,i)=>{
-   if(b.kind==='tool'){let j=i+1;const run=[];while(j<B.length&&j<i+40&&short(B[j])){run.push(B[j]);j++}
-    if(run.length&&B[j]?.kind==='text'&&/^Interactive tool description:/.test(B[j].value))run.forEach(x=>mark(x,'widget-snapshot'))}
+   if(b.kind==='tool'){let j=i+1;const run=[];const snap=x=>short(x)||((x.kind==='text'||x.kind==='heading')&&String(x.value).length<=120&&!/^\d+(\.\d+)+\s/.test(x.value)&&!/^Interactive tool/.test(x.value));while(j<B.length&&j<i+40&&snap(B[j])){run.push(B[j]);j++}
+    if(run.length&&B[j]?.kind==='text'&&/^Interactive tool (recreation )?description:/.test(B[j].value))run.forEach(x=>mark(x,'widget-snapshot'))}
    if(b.kind==='visual'||(b.kind==='text'&&/^Visual description:/.test(b.value??''))){let j=i-1;while(j>0&&j>i-12&&B[j].kind==='text'&&short(B[j])&&!B[j].restored){mark(B[j],'figure-labels');j--}}
    if(b.kind==='text'&&typeof b.value==='string'){if(META[2].test(b.value.trim()))mark(b,'chat-meta');else if(META[1].test(b.value)&&b.value.length<260)mark(b,'chat-meta')}});
   if(n)writeFileSync(file,header+'export default '+JSON.stringify(data)+';\n');total+=n}}

@@ -1,0 +1,53 @@
+{
+ "text": {
+  "Visual description: Create two adjacent mathematical plots. The first displays a cyan parabolic curve representing a function of one independent variable. The second displays a three-dimensional Gaussian-shaped surface , constructed using cyan and emerald mesh lines. Use perspective projection to emphasize the difference between a curve and a surface.": "Visual description: Two adjacent mathematical plots. The first displays a cyan parabolic curve \\(y=f(x)\\), a function of one independent variable. The second displays a three-dimensional Gaussian-shaped surface \\(u=e^{-(x^2+y^2)}\\), drawn with cyan and emerald mesh lines in perspective to emphasize the difference between a curve and a surface.",
+  "may depend on , but not on or its derivatives.": "may depend on \\(x\\) and \\(y\\), but not on \\(u\\) or its derivatives.",
+  "The coefficient of depends on .": "The coefficient of \\(u_{xx}\\) depends on \\(u\\).",
+  "where is a linear differential operator.": "where \\(L\\) is a linear differential operator.",
+  "If is one particular solution and satisfies": "If \\(u_p\\) is one particular solution and \\(u_h\\) satisfies",
+  "The classification is determined by the sign of .": "The classification is determined by the sign of \\(\\Delta\\).",
+  "Interactive tool recreation description: Build a live PDE classifier with three sliders controlling between −3 and 3. Display the equation with dynamically updated coefficients and calculate . Show a horizontal discriminant indicator with elliptic on the negative side, parabolic at zero and hyperbolic on the positive side. Include preset buttons for the principal parts of Laplace, heat and wave equations. Handle the case separately because the equation then has no second-order principal part.": "Interactive tool description: A live PDE classifier for \\(Au_{xx}+2Bu_{xy}+Cu_{yy}+\\cdots=0\\) with three sliders controlling \\(A,B,C\\) between −3 and 3. The equation is displayed with dynamically updated coefficients and \\(\\Delta=B^2-AC\\) is calculated. A horizontal discriminant indicator shows elliptic on the negative side, parabolic at zero and hyperbolic on the positive side. Preset buttons load the principal parts of the Laplace, heat and wave equations. The case \\(A=B=C=0\\) is handled separately because the equation then has no second-order principal part."
+ },
+ "cells": {
+  "24": {
+   "sig": "Derivative|Compact notation",
+   "set": {
+    "1,1": "\\nabla^2u=u_{xx}+u_{yy}"
+   },
+   "append": [
+    [
+     {
+      "text": "\\(\\partial u/\\partial x\\)"
+     },
+     "u_x"
+    ],
+    [
+     {
+      "text": "\\(\\partial^2u/\\partial x^2\\)"
+     },
+     "u_{xx}"
+    ],
+    [
+     {
+      "text": "\\(\\partial^2u/\\partial x\\partial y\\)"
+     },
+     "u_{xy}"
+    ],
+    [
+     {
+      "text": "\\(\\partial u/\\partial t\\)"
+     },
+     "u_t"
+    ]
+   ]
+  },
+  "139": {
+   "sig": "Discriminant|Classification|Prototype",
+   "set": {
+    "1,0": "\\Delta<0",
+    "2,0": "\\Delta=0",
+    "3,0": "\\Delta>0"
+   }
+  }
+ }
+}
