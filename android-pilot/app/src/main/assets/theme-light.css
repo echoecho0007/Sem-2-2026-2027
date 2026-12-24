@@ -1,0 +1,62 @@
+/* Academic Hub • centralised light appearance (system-driven, see theme.mjs).
+   Dark mode is the untouched Royal Black design; this file only redefines tokens and the few
+   surfaces that use hard-coded dark colours. Artwork, diagrams and PDFs are never colour-inverted. */
+html[data-theme=light],html[data-theme=light][data-course]{
+ --bg:#FFFFFF;--surface:#F6F5F1;--surface2:#EEECE6;--ink:#111114;--quiet:#55525C;--muted:#55525C;--line:#DEDBD3;--rule:#DEDBD3;
+ --accent:#8A6514;--accent-soft:#8A651414;--teal:#8A6514;--card-accent:#8A6514;--gold:#8A6514;--gold-2:#6E500F;
+ --ok:#23733A;--bad:#B42323;--exc:#4E5878;--shadow:0 1px 0 #0000000a,0 10px 26px #0000001a;color-scheme:light}
+html[data-theme=light] body{background:var(--bg);color:var(--ink)}
+html[data-theme=light] header,html[data-theme=light] #hub-drawer,html[data-theme=light] dialog{background:var(--bg);color:var(--ink)}
+html[data-theme=light] button,html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme=light] article,html[data-theme=light] .equation{background:var(--surface);color:var(--ink)}
+html[data-theme=light] small{color:var(--quiet)}
+html[data-theme=light] pre{color:#0B6B60}
+/* Course cards keep their artwork and white-on-art copy. */
+html[data-theme=light] .home-course-open{color:#fff}
+html[data-theme=light] .home-course-copy h2{color:#fff}
+
+/* ---- Notes reader (light) ---- */
+html[data-theme=light] .notes-themed{background:#FFFFFF;color:#111114;box-shadow:0 0 0 100vmax #FFFFFF;--ink:#111114}
+html[data-theme=light] .notes-themed .chat-thread,html[data-theme=light] .notes-themed .chat-reply,html[data-theme=light] .notes-themed .chat-reply p,
+html[data-theme=light] .notes-themed .chat-reply li,html[data-theme=light] .notes-themed .chat-reply td,html[data-theme=light] .notes-themed .chat-reply th,html[data-theme=light] .notes-themed .katex{color:#111114}
+html[data-theme=light] .notes-themed .chat-bar{background:rgba(255,255,255,.9)}
+html[data-theme=light] .notes-themed .chat-reply,html[data-theme=light] .notes-themed .chat-reply p{text-shadow:0 0 2px #fff,0 0 8px #fff,0 0 14px rgba(255,255,255,.9)}
+/* Artwork keeps its own colours; its black surround dissolves into white through a softer mask. */
+html[data-theme=light] .notes-themed .notes-bg-piece{-webkit-mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 96%);mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 96%)}
+html[data-theme=light] .notes-themed .notes-bg-piece::after{display:none}
+/* Theme accents are darkened per course for contrast on white (identity preserved). */
+html[data-theme=light] .notes-themed[data-notes-theme=AML2050]{--nt-primary:#6A3FC8;--nt-secondary:#8A6514}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2060]{--nt-primary:#3F5468;--nt-secondary:#1F6C94}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2070]{--nt-primary:#0E7A55}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2080]{--nt-primary:#C4201A}
+html[data-theme=light] .notes-themed[data-notes-theme=AMP2090]{--nt-primary:#4A5868;--nt-secondary:#A3542A}
+html[data-theme=light] .notes-themed[data-notes-theme=ELL1000]{--nt-primary:#00718A;--nt-secondary:#8F6A00}
+html[data-theme=light] .notes-themed[data-notes-theme=PYL1002]{--nt-primary:#0B6E86}
+html[data-theme=light] .notes-themed .chat-user p{background:#EFEDE7}
+html[data-theme=light] .notes-themed .chat-author span:first-child{color:#fff}
+/* Scientific visuals and tools stay on their dark AMOLED panels in both themes (exact colours). */
+html[data-theme=light] .notes-themed .notes-tool,html[data-theme=light] .notes-themed .book-lab,html[data-theme=light] .notes-themed .book-figure,
+html[data-theme=light] .notes-themed .visualization,html[data-theme=light] .notes-v2 .notes-diagram,html[data-theme=light] .notes-v2 .notes-visual{text-shadow:none;color:#E2E8F0}
+html[data-theme=light] .notes-v2 .notes-visual figcaption,html[data-theme=light] .notes-v2 .notes-diagram figcaption{text-shadow:none}
+
+/* ---- Localised readability protection over artwork (both themes, no global dimming) ---- */
+.notes-themed .chat-reply button{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:none}
+html[data-theme=light] .notes-themed .chat-reply button{background:rgba(255,255,255,.86);color:#111114}
+.notes-themed .notes-math{background:radial-gradient(ellipse at center,rgba(0,0,0,.6),rgba(0,0,0,.35) 70%,transparent);border-radius:10px}
+html[data-theme=light] .notes-themed .notes-math{background:radial-gradient(ellipse at center,rgba(255,255,255,.82),rgba(255,255,255,.55) 70%,transparent)}
+.notes-themed .notes-table table{background:rgba(0,0,0,.62)}
+html[data-theme=light] .notes-themed .notes-table table{background:rgba(255,255,255,.85)}
+
+/* ---- Personal PDF libraries ---- */
+.pdf-library .lib-head{display:grid;gap:2px;margin:6px 0 16px}.pdf-library .lib-head h1{margin:0}
+.pdf-library .lib-upload{display:block;width:100%;min-height:56px;margin:0 0 14px;font-weight:700;font-size:1.02rem;background:var(--accent);color:var(--bg);border:0;border-radius:16px}
+.pdf-library .lib-status{min-height:1.2em;margin:0 0 8px;color:var(--quiet);font-size:.85rem}
+.pdf-library .lib-empty{text-align:center;padding:48px 16px;border:1px dashed var(--line);border-radius:18px;color:var(--quiet)}
+.pdf-library .lib-empty p{margin:0 0 4px;font-weight:650;color:var(--ink)}
+.pdf-library .lib-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pdf-library .lib-item{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--surface)}
+.pdf-library .lib-info h3{margin:0;font-size:1rem;overflow-wrap:anywhere}.pdf-library .lib-info small{color:var(--quiet)}
+.pdf-library .lib-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pdf-library .lib-actions button{margin:0;min-height:40px;padding:6px 12px}
+.pdf-library .lib-actions button:disabled{opacity:.35}.pdf-library .lib-danger{color:var(--bad)}
+.pdf-library .lib-viewer:not(:empty){margin-top:10px;max-height:75vh;overflow:auto;border-radius:10px}
+.pdf-library .lib-secondary{margin-top:22px;background:transparent;border:1px solid var(--line);color:var(--quiet)}

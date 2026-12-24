@@ -1,6 +1,9 @@
 // Course-specific Notes (chapter-reading) themes.  Scope: ONLY the chapter reader
 // root receives the theme class and background layer; no global tokens change.
 const fam=(...names)=>names;
+// Recurrence: distance between consecutive background pieces relative to the original baseline
+// (0.75 = 25 % closer, requested after on-device review). Theme 'spacing' still scales per course.
+export const RECURRENCE=0.75;
 export const NOTES_THEMES={
  AML2050:{name:'Royal Violet & Gold',primary:'#B388FF',secondary:'#FFD166',kind:'gradient',images:['g1','g2','g3','g4','g5','g6'],scale:1.25,spacing:1,intensity:1},
  AML2060:{name:'Atlantic Steel',primary:'#A7B5C5',secondary:'#5D9CBF',kind:'gradient',geometry:'crossflow',images:['g1','g2','g3','g4','g5','g6'],scale:1.3,spacing:1,intensity:1},
@@ -35,7 +38,7 @@ export function applyNotesTheme(root,code){
    const centre=vw()/2+side*vw()*(big?0.05:0.18+rand()*0.22);side=-side;if(rand()<0.25)side=-side;
    el.style.cssText=`top:${Math.round(cursor-h*0.25)}px;left:${Math.round(centre-w/2)}px;width:${Math.round(w)}px;height:${Math.round(h)}px;transform:rotate(${Math.round((rand()-0.5)*(t.kind==='gradient'?160:50))}deg) scale(${rand()<0.5?-1:1},1);opacity:${t.intensity}`;
    layer.append(el);io.observe(el);pieces.push(el);
-   cursor+=unit*(1.5+rand()*1.0)*t.spacing;}
+   cursor+=unit*(1.5+rand()*1.0)*t.spacing*RECURRENCE;}
   layer.style.height=H+'px'}
  extend();
  const ro=new ResizeObserver(()=>extend());ro.observe(root);
