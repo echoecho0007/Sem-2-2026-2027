@@ -5,3 +5,6 @@ dist/
 backups/
 user-data/
 .env*
+shared-vendor/
+browser-stage/
+qa-screenshots/

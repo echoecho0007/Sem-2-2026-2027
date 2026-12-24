@@ -1,7 +1,7 @@
 name: Android integration validation
 on:
   push:
-    branches: ['integration/shared-runtime', 'integration/aml2060-android', 'integration/ui-refurbish']
+    branches: ['integration/shared-runtime', 'integration/aml2060-android', 'integration/ui-refurbish', 'ui/**']
   workflow_dispatch:
 jobs:
   build:
