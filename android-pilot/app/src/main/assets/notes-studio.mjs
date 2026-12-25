@@ -6,12 +6,15 @@ import {mountDiagram} from './notes-diagrams.mjs';
 import {renderFigure} from './notes-figures.mjs';
 import {isBareTex,splitTexCaption,delimitInline,normTex} from './math.mjs';
 import {applyNotesTheme} from './notes-theme.mjs';
+import {purifyChat} from './courses/purify.mjs';
 
 const cache=new Map();
 export async function loadChapter(course,i){
  const m=course.notes.manifest.chapters[i];const key=course.code+':'+m.id;
  if(cache.has(key))return cache.get(key);
- const ch=m.legacyIndex!==undefined?legacyToChat(course,m):(await course.notes.load(m.file)).default;
+ const ch=m.legacyIndex!==undefined?purifyChat(legacyToChat(course,m),course.code):(await course.notes.load(m.file)).default;
+ // The purified chapter defines the real section list (navigation, progress, search).
+ m.sections=ch.sections.map(s=>({id:s.id,title:s.title}));
  cache.set(key,ch);if(cache.size>4)cache.delete(cache.keys().next().value);return ch;
 }
 // Convert a retained legacy chapter (structured blocks) into chat-v2 blocks.
@@ -45,6 +48,7 @@ export function chatReader(root,ctx){
 
  function render(ch){
   const theme=applyNotesTheme(root,course.code);
+  {const cur=nav.value;nav.replaceChildren();for(const [i,x] of m.sections.entries()){const o=e('option',x.title,nav);o.value=String(i)}nav.value=m.sections[+cur]?cur:'0';progress.max=m.sections.length;progress.value=m.sections.filter(x=>sectionDone.includes(x.id)).length}
   const ask=e('div',undefined,page);ask.className='chat-user';e('p','Chapter '+m.number+' · '+m.title,ask);
   const reply=e('div',undefined,page);reply.className='chat-reply';
   const who=e('div',undefined,reply);who.className='chat-author';e('span','✦',who).setAttribute('aria-hidden','true');e('span',course.code,who);

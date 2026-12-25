@@ -1,0 +1,3 @@
+import {courses} from '../../courses/registry.mjs';
+const [code,num,from,to]=process.argv.slice(2);const c=courses.find(x=>x.code===code);const ch=c.notes.manifest.chapters.find(x=>x.number==num);
+const d=(await c.notes.load(ch.file)).default;for(let i=+from;i<Math.min(+to,d.blocks.length);i++){const b=d.blocks[i];console.log(i,b.kind,JSON.stringify(b.value??b.items??b.rows??b.title??'').slice(0,240))}
