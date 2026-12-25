@@ -186,7 +186,7 @@ main.back-release{transition:transform var(--t-expand) var(--ease-out),border-ra
 ::view-transition-group(search){animation-duration:var(--t-shared);animation-timing-function:var(--ease-spring)}
 
 /* ---------------- Diagram viewer ---------------- */
-.dv{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.96);touch-action:none;display:grid;place-items:center;overflow:hidden;animation:fade-in var(--t-expand) var(--ease-out)}
+.dv{position:fixed;inset:0;z-index:70;background:#000;touch-action:none;display:grid;place-items:center;overflow:hidden;animation:fade-in var(--t-expand) var(--ease-out)}
 .dv.is-closing{animation:vt-fade-out 180ms var(--ease-exit) forwards}
 .dv-stage{max-width:100vw;max-height:100vh;transform-origin:0 0;will-change:transform}
 .dv-stage>*{display:block;width:min(100vw,1000px)!important;max-width:none!important;height:auto!important;background:#05070c}
