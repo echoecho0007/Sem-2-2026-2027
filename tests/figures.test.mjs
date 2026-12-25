@@ -1,13 +1,14 @@
 // Reconstructed academic visuals: every spec'd visual block renders an SVG figure (with its image, if any) in its chapter.
 import {launch} from './qa-helpers.mjs';
-import {mkdirSync} from 'node:fs';
+import {mkdirSync,existsSync} from 'node:fs';
 const shots=process.env.FIG_SHOTS;if(shots)mkdirSync(shots,{recursive:true});
 let fail=0;const ok=(c,m)=>{if(!c){fail++;console.error('FAIL',m)}};
 for(const scheme of ['dark','light']){
  const q=await launch({colorScheme:scheme});const {page}=q;
- for(const code of ['AML2050','AML2060','AML2070']){
-  const specs=(await import('../tools/notes-import/figures/'+code+'.mjs')).default;
-  const per={};for(const k of Object.keys(specs)){const ch=+k.split(':')[0];per[ch]=(per[ch]||0)+1}
+ for(const code of ['AML2050','AML2060','AML2070','AML2080']){
+  const per={};
+  for(const name of [code+'.mjs',code+'-captions.mjs']){const p=new URL('../tools/notes-import/figures/'+name,import.meta.url);if(!existsSync(p))continue;
+   const specs=(await import(p)).default;for(const k of Object.keys(specs)){const ch=+k.split(':')[0];per[ch]=(per[ch]||0)+1}}
   await q.open(code);
   for(const [ch,n] of Object.entries(per)){
    if(scheme==='light'&&!['1','5','13'].includes(ch))continue;

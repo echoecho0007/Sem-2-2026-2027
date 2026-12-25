@@ -1,0 +1,37 @@
+{
+ "at": {
+  "22": "At balance, \\(e_i=e_r\\).",
+  "29": "where \\(f_p\\) is the generated pulse frequency.",
+  "69": "where \\(y_1\\) and \\(y_2\\) are the distances defined by the ellipse geometry.",
+  "99": "Since the feedback voltage is proportional to output displacement \\(x_o\\),"
+ },
+ "hide": [
+  267,
+  268,
+  269
+ ],
+ "math": {
+  "R=\\frac{10}{10^4}\\boxed{R=0.001\\text{ V}}": "R=\\frac{10}{10^4}\\quad\\Longrightarrow\\quad\\boxed{R=0.001\\text{ V}}"
+ },
+ "cells": {
+  "284": {
+   "sig": "Topic|Formula / relationship",
+   "set": {
+    "1,1": "e_i=e_r",
+    "2,1": "V_m=(\\text{vertical divisions})\\times(\\text{volts/division})",
+    "3,1": {
+     "text": "\\(V_{pp}=2V_m\\), for a symmetrical sinusoid"
+    },
+    "4,1": "T=(\\text{horizontal divisions})\\times(\\text{seconds/division})",
+    "5,1": "f=\\dfrac1T",
+    "6,1": {
+     "text": "\\(\\sin\\phi=y_2/y_1\\), for the stated equal-frequency geometry"
+    },
+    "7,1": "e_e=e_i-e_r=0",
+    "8,1": "x_o\\propto e_i",
+    "9,1": "f_p\\propto e_i",
+    "10,1": "R=\\dfrac{\\text{Range}}{10^n}"
+   }
+  }
+ }
+}

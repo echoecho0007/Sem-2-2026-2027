@@ -39,10 +39,6 @@ export default {
      "title": "1.4 The thermal resistance concept"
     },
     {
-     "id": "aml2080-notes-ch01-s06",
-     "title": "0.50 W/(m·K)"
-    },
-    {
      "id": "aml2080-notes-ch01-s07",
      "title": "1.5 Relationship to thermodynamics"
     },
@@ -108,10 +104,6 @@ export default {
     {
      "id": "aml2080-notes-ch02-s03",
      "title": "2.2 Thermal properties of matter"
-    },
-    {
-     "id": "aml2080-notes-ch02-s04",
-     "title": "0.03 W/(m·K)"
     },
     {
      "id": "aml2080-notes-ch02-s05",

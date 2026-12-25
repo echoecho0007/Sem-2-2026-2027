@@ -1,0 +1,51 @@
+{
+ "at": {
+  "39": "\\(L\\) = total length of resistive track",
+  "40": "\\(x\\) = displacement of wiper from the zero end",
+  "41": "\\(E_i\\) = excitation voltage across the track",
+  "42": "\\(E_o\\) = output voltage",
+  "80": "\\(L\\) = inductance",
+  "81": "\\(N\\) = number of coil turns",
+  "82": "\\(\\mathcal{R}\\) = magnetic reluctance",
+  "100": "At null position: \\(E_1=E_2\\), so \\(E_o=0\\).",
+  "120": "\\(C\\) = capacitance",
+  "121": "\\(\\varepsilon\\) = permittivity of the dielectric",
+  "122": "\\(A\\) = overlapping plate area",
+  "123": "\\(d\\) = separation between plates",
+  "130": "Explanation: When the movable plate moves closer to the fixed plate, the separation decreases. Since capacitance is inversely proportional to \\(d\\), capacitance increases.",
+  "167": "\\(Q\\) = generated charge",
+  "168": "\\(d_p\\) = piezoelectric charge coefficient",
+  "169": "\\(F\\) = applied force",
+  "170": "If the sensing element is represented by an effective capacitance \\(C_p\\), the open-circuit voltage is approximately:",
+  "199": "\\(GF\\) = gauge factor",
+  "200": "\\(\\Delta R\\) = change in resistance",
+  "201": "\\(R\\) = original resistance",
+  "202": "\\(\\varepsilon\\) = mechanical strain",
+  "284": "\\(n\\) = counted pulses",
+  "285": "\\(N\\) = pulses per revolution",
+  "286": "\\(\\theta\\) = angular displacement",
+  "287": "The rotational speed in revolutions per minute, if \\(f\\) is the pulse frequency in pulses per second, is:"
+ },
+ "math": {
+  "E_o=E_i\\frac{x}{L}=10.0\\times\\frac{40}{100}": "E_o=E_i\\frac{x}{L}=10.0\\times\\frac{40}{100}=4.0\\ \\mathrm{V}",
+  "\\Delta R=120\\times2\\times500\\times10^{-6}\\boxed{\\Delta R=0.12\\ \\Omega}": "\\Delta R=120\\times2\\times500\\times10^{-6}\\quad\\Longrightarrow\\quad\\boxed{\\Delta R=0.12\\ \\Omega}"
+ },
+ "cells": {
+  "298": {
+   "sig": "Topic|Formula",
+   "set": {
+    "1,1": "E_o=E_i\\dfrac{x}{L}",
+    "2,1": "S=\\dfrac{E_i}{L}",
+    "3,1": "L=\\dfrac{N^2}{\\mathcal R}",
+    "4,1": "C=\\dfrac{\\varepsilon_0\\varepsilon_rA}{d}",
+    "5,1": "Q=d_pF",
+    "6,1": "V=\\dfrac{d_pF}{C_p}",
+    "7,1": "GF=\\dfrac{\\Delta R/R}{\\varepsilon}",
+    "8,1": "\\varepsilon=\\dfrac{\\Delta L}{L}",
+    "9,1": "\\Delta R=R\\,GF\\,\\varepsilon",
+    "10,1": "\\theta=\\dfrac{n}{N}\\times360^\\circ",
+    "11,1": "\\text{RPM}=\\dfrac{60f}{N}"
+   }
+  }
+ }
+}

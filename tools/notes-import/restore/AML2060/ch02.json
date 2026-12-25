@@ -1,0 +1,51 @@
+{
+ "at": {
+  "8": "You insert a thermometer and obtain a reading of \\(180^\\circ\\mathrm{C}\\). Is the actual gas temperature exactly \\(180^\\circ\\mathrm{C}\\)?",
+  "21": "\\(e\\) = measurement error",
+  "22": "\\(X_m\\) = measured value",
+  "23": "\\(X_{\\mathrm{ref}}\\) = reference value",
+  "27": "This means the result is reported with an estimated uncertainty of \\(\\pm2^\\circ\\mathrm{C}\\).",
+  "55": "Recording \\(25\\ \\mathrm{mm}\\) instead of \\(250\\ \\mathrm{mm}\\).",
+  "84": "Nominal pressure = \\(100\\ \\mathrm{kPa}\\)",
+  "85": "Estimated uncertainty = \\(\\pm1\\ \\mathrm{kPa}\\)",
+  "86": "Reported interval = \\(99\\ \\mathrm{kPa}\\) to \\(101\\ \\mathrm{kPa}\\)",
+  "104": "If the uncertainties in the variables are \\(w_1,w_2,\\ldots,w_n\\), the uncertainty in the result is:",
+  "108": "\\(\\partial R/\\partial x_i\\) measures how sensitive the final result is to variable \\(x_i\\).",
+  "109": "\\(w_i\\) is the uncertainty in that variable.",
+  "162": "For example, if the reference temperature is \\(100^\\circ\\mathrm{C}\\) and the instrument reads \\(99.5^\\circ\\mathrm{C}\\), the absolute error is:",
+  "171": "The readings are close to one another, even though they are not centred on the reference value of \\(100\\ \\mathrm{V}\\).",
+  "190": "\\(K\\) = static sensitivity",
+  "191": "\\(\\Delta q_o\\) = change in output",
+  "192": "\\(\\Delta q_i\\) = change in input",
+  "194": "A displacement sensor produces an output voltage of \\(2\\ \\mathrm{V}\\) for an input displacement of \\(4\\ \\mathrm{mm}\\).",
+  "196": "If the displacement changes by another \\(2\\ \\mathrm{mm}\\), a linear sensor with this sensitivity produces an output change of:",
+  "206": "where \\(a\\) is the intercept and \\(b\\) is the slope.",
+  "213": "Example: A pressure gauge has a range of \\(0\\) to \\(200\\ \\mathrm{kPa}\\).",
+  "215": "If an instrument has a range from \\(-50^\\circ\\mathrm{C}\\) to \\(150^\\circ\\mathrm{C}\\), its span is:"
+ },
+ "text": {
+  "External estimate, : An uncertainty estimate based on external information, such as instrument specifications, calibration or other available evidence.": "External estimate, \\(U_E\\): An uncertainty estimate based on external information, such as instrument specifications, calibration or other available evidence.",
+  "Internal estimate, : An estimate based on the scatter or statistical variation of the measurements within the experiment.": "Internal estimate, \\(U_I\\): An estimate based on the scatter or statistical variation of the measurements within the experiment.",
+  "Holman's example gives approximately using this method.": "Holman's example gives approximately \\(\\pm28.3\\ \\mathrm{W}\\) (about \\(2.83\\%\\)) using this method."
+ },
+ "math": {
+  "V=100\\pm2\\ \\mathrm{V}I=10\\pm0.2\\ \\mathrm{A}": "V=100\\pm2\\ \\mathrm{V},\\qquad I=10\\pm0.2\\ \\mathrm{A}",
+  "\\frac{\\partial P}{\\partial V}=I=10\\frac{\\partial P}{\\partial I}=V=100": "\\frac{\\partial P}{\\partial V}=I=10,\\qquad \\frac{\\partial P}{\\partial I}=V=100",
+  "w_P=\\sqrt{(10\\times2)^2+(100\\times0.2)^2}w_P=\\sqrt{400+400}w_P=28.28\\ \\mathrm{W}": "\\begin{aligned}w_P&=\\sqrt{(10\\times2)^2+(100\\times0.2)^2}\\\\&=\\sqrt{400+400}\\\\&=28.28\\ \\mathrm{W}\\end{aligned}"
+ },
+ "cells": {
+  "250": {
+   "sig": "Topic|Formula",
+   "set": {
+    "1,1": "e=X_m-X_{\\mathrm{ref}}",
+    "2,1": "\\%\\ \\text{error}=\\dfrac{|X_m-X_{\\mathrm{ref}}|}{|X_{\\mathrm{ref}}|}\\times100",
+    "3,1": "K=\\dfrac{\\Delta q_o}{\\Delta q_i}",
+    "4,1": "\\text{Span}=X_{\\max}-X_{\\min}",
+    "5,1": "w_R=\\sqrt{\\sum_i\\left(\\dfrac{\\partial R}{\\partial x_i}w_i\\right)^2}",
+    "6,1": "U_{R,\\max}=\\sum_i\\left|\\dfrac{\\partial R}{\\partial x_i}\\right|U_i",
+    "7,1": "\\dfrac{w_R}{R}=\\sqrt{\\sum_i\\left(a_i\\dfrac{w_i}{x_i}\\right)^2}",
+    "8,1": "w_R=\\sqrt{\\sum_i(a_iw_i)^2}"
+   }
+  }
+ }
+}

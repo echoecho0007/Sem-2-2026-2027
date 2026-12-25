@@ -3,6 +3,7 @@
 import {readdirSync,writeFileSync,existsSync,readFileSync} from 'node:fs';
 const root=new URL('../../courses/',import.meta.url);
 export const PATTERNS=[
+ [/^\s*[=≈]\s*\S/,'leading-equals'],
  [/[\w')\]]\s+[,.;:](?=\s|$)/,'space-before-punctuation'],
  [/\b(the|a|an|of|at|for|to|by|with|from|than|in|on|and|equals|where|is|are|between|into|over|per|denoted|called)\s*[.;)]\s*$/i,'ends-with-dangling-word'],
  [/\b(the|a|an|of|at|point|function|equation|is|are|where|and|with|by|for|to|from|than|equals|gives|becomes|let|if|parameter|coefficient|term|in|on)\s+[,.;:]/i,'word-then-punctuation'],
@@ -19,7 +20,7 @@ export const PATTERNS=[
 const ok=s=>/\\\(|\$/.test(s);
 export function scanText(s){if(typeof s!=='string'||!s.trim())return[];const stripped=s.replace(/\\\(.*?\\\)|\$[^$]*\$/g,'X');return PATTERNS.filter(([re])=>re.test(stripped)).map(([,n])=>n)}
 function walk(v,path,out){if(typeof v==='string'){const f=scanText(v);if(f.length)out.push({path,text:v,flags:f});return}
- if(Array.isArray(v))v.forEach((x,i)=>walk(x,path+'['+i+']',out));else if(v&&typeof v==='object')for(const[k,x]of Object.entries(v)){if(['id','kind','sourceLine','sourceLines','format','start','originalValue','src','href','controls'].includes(k))continue;walk(x,path+'.'+k,out)}}
+ if(Array.isArray(v))v.forEach((x,i)=>walk(x,path+'['+i+']',out));else if(v&&typeof v==='object')for(const[k,x]of Object.entries(v)){if(['id','kind','sourceLine','sourceLines','format','start','originalValue','src','href','controls','fig','originalKind'].includes(k))continue;walk(x,path+'.'+k,out)}}
 export async function scanCourse(code){const dir=new URL(code+'/notes/',root);if(!existsSync(dir))return null;const res=[];
  for(const f of readdirSync(dir).filter(f=>/^ch\d+\.mjs$/.test(f)).sort()){const m=(await import(new URL(f,dir))).default;const out=[];
   // strings reviewed by hand and confirmed complete (false positives) live in restore/<COURSE>/chNN.json "ok"

@@ -1,0 +1,67 @@
+{
+ "at": {
+  "21": "Suppose a pressure transducer produces an output of only \\(0.05\\ \\mathrm{V}\\) (\\(50\\ \\mathrm{mV}\\)). This voltage may be too small for the next stage to process reliably.",
+  "22": "An amplifier can increase it to \\(2\\ \\mathrm{V}\\).",
+  "28": "\\(A_v\\) = voltage gain",
+  "29": "\\(V_o\\) = output voltage",
+  "30": "\\(V_i\\) = input voltage",
+  "53": "where \\(l_o\\) and \\(l_i\\) are the output and input arm lengths respectively.",
+  "82": "If the forward gain is \\(G\\), then:",
+  "88": "where \\(H\\) is the feedback factor.",
+  "100": "Explanation: The op-amp has two inputs: an inverting input marked \\(-\\) and a non-inverting input marked \\(+\\). It amplifies the difference between these input voltages.",
+  "103": "where \\(A\\) is the open-loop voltage gain.",
+  "120": "If \\(R_f=100\\) and \\(R_1=10\\) (both in the same resistance unit, for example kΩ):",
+  "122": "For an input of \\(V_i=0.2\\ \\mathrm{V}\\):",
+  "140": "\\(A_d\\) = differential gain",
+  "141": "\\(A_c\\) = common-mode gain",
+  "204": "At the cutoff frequency, the output magnitude is approximately \\(1/\\sqrt2\\approx0.707\\) of its low-frequency value, corresponding to \\(-3\\ \\mathrm{dB}\\).",
+  "231": "For a band-limited signal with maximum frequency \\(f_{\\max}\\), the sampling frequency should satisfy:",
+  "240": "where \\(n\\) is the number of bits and \\(N\\) is the number of available digital codes.",
+  "241": "For an ideal unipolar ADC with full-scale range \\(V_{\\text{FS}}\\), the nominal code step is:",
+  "248": "So each digital code corresponds to a voltage interval of approximately \\(19.5\\ \\mathrm{mV}\\).",
+  "268": "\\(V_{\\text{ref}}\\) = reference voltage",
+  "269": "\\(D\\) = unsigned decimal digital input",
+  "270": "\\(n\\) = number of bits",
+  "271": "For a 4-bit DAC with \\(V_{\\text{ref}}=5\\ \\mathrm{V}\\) and \\(D=10\\):",
+  "348": "Suppose a pressure transmitter measures pressure from \\(0\\) to \\(100\\ \\mathrm{kPa}\\).",
+  "349": "It maps this range to a current from \\(4\\ \\mathrm{mA}\\) to \\(20\\ \\mathrm{mA}\\).",
+  "352": "where \\(P\\) is in kPa and \\(I\\) is in mA.",
+  "353": "For \\(P=50\\ \\mathrm{kPa}\\):"
+ },
+ "math": {
+  "V_o=40(0.05)\\boxed{V_o=2\\ \\text{V}}": "V_o=40(0.05)\\quad\\Longrightarrow\\quad\\boxed{V_o=2\\ \\text{V}}",
+  "V_o=A_vV_i=40\\times0.050": "V_o=A_vV_i=40\\times0.050=2.0\\ \\text{V}",
+  "I_+=I_-\\approx0V_+\\approx V_-": "I_+=I_-\\approx0,\\qquad V_+\\approx V_-",
+  "\\Delta V=\\frac{5}{256}\\boxed{\\Delta V\\approx0.01953\\ \\text{V}}": "\\Delta V=\\frac{5}{256}\\quad\\Longrightarrow\\quad\\boxed{\\Delta V\\approx0.01953\\ \\text{V}}",
+  "V_o=5\\frac{10}{16}\\boxed{V_o=3.125\\ \\text{V}}": "V_o=5\\times\\frac{10}{16}\\quad\\Longrightarrow\\quad\\boxed{V_o=3.125\\ \\text{V}}",
+  "(1011)_2=1(2^3)+0(2^2)+1(2^1)+1(2^0)=8+0+2+1\\boxed{(1011)_2=(11)_{10}}": "(1011)_2=1(2^3)+0(2^2)+1(2^1)+1(2^0)=8+0+2+1\\quad\\Longrightarrow\\quad\\boxed{(1011)_2=(11)_{10}}",
+  "I=4+16\\left(\\frac{50}{100}\\right)\\boxed{I=12\\ \\text{mA}}": "I=4+16\\left(\\frac{50}{100}\\right)\\quad\\Longrightarrow\\quad\\boxed{I=12\\ \\text{mA}}"
+ },
+ "cells": {
+  "394": {
+   "sig": "Topic|Formula",
+   "set": {
+    "1,1": "A_v=\\dfrac{V_o}{V_i}",
+    "2,1": "V_o=A_vV_i",
+    "3,1": "\\dfrac{x_o}{x_i}=\\dfrac{l_o}{l_i}",
+    "4,1": "F_2=F_1\\dfrac{A_2}{A_1}",
+    "5,1": "\\dfrac{V_o}{V_i}=\\dfrac{G}{1+GH}",
+    "6,1": "A_v=-\\dfrac{R_f}{R_1}",
+    "7,1": "A_v=1+\\dfrac{R_f}{R_1}",
+    "8,1": "V_o=\\dfrac{R_2}{R_1}(V_2-V_1)",
+    "9,1": "CMRR=\\dfrac{A_d}{A_c}",
+    "10,1": "CMRR_{\\text{dB}}=20\\log_{10}(CMRR)",
+    "11,1": "V_o=-RC\\dfrac{dV_i}{dt}",
+    "12,1": "V_o=-\\dfrac{1}{RC}\\int V_i\\,dt",
+    "13,1": "f_c=\\dfrac{1}{2\\pi RC}",
+    "14,1": "N=2^n",
+    "15,1": "\\Delta V=\\dfrac{V_{\\text{FS}}}{2^n}",
+    "16,1": "f_s>2f_{\\max}",
+    "17,1": "V_o=V_{\\text{ref}}\\dfrac{D}{2^n}",
+    "18,1": "G_{\\text{dB}}=20\\log_{10}\\left|\\dfrac{V_o}{V_i}\\right|",
+    "19,1": "G_{\\text{dB}}=10\\log_{10}\\dfrac{P_o}{P_i}",
+    "20,1": "I=4+16\\,\\dfrac{P-P_{\\min}}{P_{\\max}-P_{\\min}}\\ \\ (\\mathrm{mA})"
+   }
+  }
+ }
+}
