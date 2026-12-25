@@ -57,3 +57,21 @@ Then GitHub → Actions → android-pilot → Run workflow on that branch (after
 - **Import guard:** courses/AML20{50,60,70,80}/notes/RESTORED.lock makes import_notes.py (and therefore rebuild.sh) exit 3 unless `--force-overwrite-restored` or ACADEMIC_HUB_FORCE_OVERWRITE_RESTORED=1. Future import scripts must call tools/notes-import/restore_guard.check(notes_dir).
 - New tests: tests/signing-config.test.mjs, tests/import-guard.test.mjs, tests/offline-sweep.mjs (all 7 courses, external network blocked), plus tests/modules.test.mjs now in run-validation.sh.
 - Known: AMP2090 has no Notes chapters (pre-existing placeholder). courses/PYL1002/import.py is not lock-guarded (PYL1002 was not restored).
+
+## UI/UX overhaul — branch ui/ultimate-overhaul (based on fix/comprehensive-notes-quality)
+Academic content, notes data, figures, artwork files, signing config and package id are untouched (diff is UI/runtime only).
+
+| System | Files | Notes |
+|---|---|---|
+| Royal Black tokens + Diamond Micro-Edge | assets/prism.css | Gold #FFF1A0/#FFD700/#E6BB16 on #000. DME = metallic gradient fill + 0.2px white stroke (0.15px on small caps) + 0.65px/30% white drop-shadow. Static, dark theme only; body text untouched. |
+| The Prism branding | res/drawable/prism_foreground.xml, prism_monochrome.xml, mipmap-anydpi-v26/ic_launcher(_round).xml, values(-night)-v31/styles.xml, assets/prism.svg, shared/branding/prism.svg | 180-unit master geometry scaled ×0.5714 into 108dp (content radius ≈32dp, inside the 33dp safe zone). Themed-icon monochrome layer. Android 12+ splash uses the Prism icon on black; in-app 0.5s reveal overlay never blocks input. |
+| Fluid Experience System | assets/fluid.mjs | View Transitions with depth-derived direction (forward/back/lateral), shared course-card → Course Home morph, interruptible (skipTransition), per-destination scroll memory, number/width interpolation, collapsing header (+ sticky chapter bar follows via --hdr-h), predictive back preview (Android 14 OnBackAnimationCallback → __academicBackGesture), diagram viewer (pinch/pan/double-tap/drag-dismiss), contextual Notes actions, haptics via AcademicHaptics (performHapticFeedback honours system setting). Reduced motion disables all of it. |
+| Editorial Command | assets/hub-controls.mjs + prism.css | Numbered hairline rows, gold indicator + check, spring reveal, exit animation (closing sheet is inert), drag-to-dismiss from grip/header. |
+| Magnetic Carousel | assets/magnetic-carousel.mjs | Only for <select> inside .notes-themed (not the "Current section" navigator, not multi-select, ≤40 options). Native select stays the source of truth. Scroll-snap momentum, emphasis interpolation, prev/next buttons, keyboard, listbox/activedescendant, dots ≤12. |
+| Universal search | assets/search.mjs | Chapters, topics, formulas (KaTeX), tutorials, practice, bookmarks across 7 courses; scope + kind filters; icon → panel shared transition; visualViewport keyboard handling. Uploaded materials (IndexedDB) are NOT indexed yet. |
+| Course Home | assets/course-home.mjs | Attendance (animated %, bar) → Notes (progress, bookmarks, continue reading) → numbered index of every available section (same rules as the sidebar). |
+| Native | MainActivity.java, AndroidManifest.xml | enableOnBackInvokedCallback; JS reports back-ability (AcademicNav.setBackEnabled) so Home exits with the system animation; edge-to-edge from API 30 with cutout short-edges; black system bars. |
+
+Tests: tests/fluid-ui.test.mjs (VT forced on, 31 checks) + all existing suites (tools/run-ci-tests.sh mirrors CI).
+Automation note: page View Transitions are skipped when navigator.webdriver is true (like Espresso animator scale 0) unless window.__forceVT is set; fluid-ui.test sets it.
+Screenshots: OUT=dir node tests/ux-shots.mjs ; qa-screenshots/fluid/*.png.
