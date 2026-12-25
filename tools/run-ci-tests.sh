@@ -8,6 +8,7 @@ run node android-pilot/app/src/main/assets/runtime.test.mjs
 run node tests/notes-tools.test.mjs
 [ -d source_txt ] && run node tools/notes-import/verify_notes.mjs --strict
 run node tools/math-audit/validate-math.mjs --strict --json /tmp/math-audit-report.json
+run node tools/notes-purify/audit.mjs --strict
 run node courses/AML2060/analysis.test.mjs
 run node tests/aml2060.test.mjs
 [ -f courses/AML2060/tutoring/course.test.mjs ] && run node courses/AML2060/tutoring/course.test.mjs --math
