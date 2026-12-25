@@ -173,30 +173,18 @@
   "course": "AML2080",
   "chapters": 14,
   "lines": 6371,
-  "covered": 6267,
+  "covered": 6270,
   "removed": 100,
   "missing": [
    {
-    "line": 104,
-    "text": "For one-dimensional heat conduction in the -direction:"
-   },
-   {
     "line": 672,
     "text": "\\\\mathrm{W/(m^2\\\\cdot K^4)}1\\\\ \\\\mathrm W=1\\\\ \\\\mathrm{J/s}"
-   },
-   {
-    "line": 898,
-    "text": "For one-dimensional conduction in the -direction:"
-   },
-   {
-    "line": 944,
-    "text": "The heat flux is positive in the -direction because Fourier's law contains a negative sign:"
    }
   ],
   "math": 917,
   "mathErrors": [],
   "tools": 17,
   "visuals": 0,
-  "coverage": 99.94
+  "coverage": 99.98
  }
 ]
