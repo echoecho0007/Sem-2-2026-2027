@@ -67,6 +67,57 @@
   "If , then for sufficiently large time,": "If \\(b_1\\neq0\\), then for sufficiently large time,",
   "all .": "all \\(B_n=0\\).",
   "Dividing by ,": "Dividing by \\(XY\\),",
-  "A string of length is initially displaced according to": "A string of length \\(L\\) is initially displaced according to"
+  "A string of length is initially displaced according to": "A string of length \\(L\\) is initially displaced according to",
+  "Interactive tool description: Plot the original function on the positive half-domain using a solid cyan line. Add a segmented control switching between odd and even extensions. Draw the negative half-domain extension using a dashed amber line. In odd mode, extend as ; in even mode, extend as . Dynamically update the formula and the type of Fourier coefficients required.": "The original function is drawn on the positive half-domain (solid line). A switch selects the odd or even extension, drawn on the negative half-domain (dashed line): the odd extension \\(f(-x)=-f(x)\\) needs only sine coefficients, and the even extension \\(f(-x)=f(x)\\) needs only cosine coefficients."
+ },
+ "cells": {
+  "499": {
+   "sig": "Boundary conditions|Eigenfunctions|Eigenvalues",
+   "set": {
+    "1,1": "\\sin\\dfrac{n\\pi x}{L}",
+    "1,2": "\\lambda_n=\\left(\\dfrac{n\\pi}{L}\\right)^2,\\ n=1,2,\\dots",
+    "2,1": "\\cos\\dfrac{n\\pi x}{L}",
+    "2,2": "\\lambda_n=\\left(\\dfrac{n\\pi}{L}\\right)^2,\\ n=0,1,2,\\dots",
+    "3,1": "\\sin\\dfrac{(n+\\frac12)\\pi x}{L}",
+    "3,2": "\\lambda_n=\\left(\\dfrac{(n+\\frac12)\\pi}{L}\\right)^2,\\ n=0,1,\\dots",
+    "4,1": "\\cos\\dfrac{(n+\\frac12)\\pi x}{L}",
+    "4,2": "\\lambda_n=\\left(\\dfrac{(n+\\frac12)\\pi}{L}\\right)^2,\\ n=0,1,\\dots"
+   }
+  },
+  "599": {
+   "sig": "Property|Heat equation|Wave equation",
+   "set": {
+    "4,1": "\\tau_n=\\dfrac{L^2}{\\alpha n^2\\pi^2}",
+    "4,2": "\\omega_n=\\dfrac{cn\\pi}{L}"
+   }
+  },
+  "690": {
+   "sig": "Quantity|Interpretation",
+   "set": {
+    "1,0": "p(x)",
+    "2,0": "q(x)",
+    "3,0": "w(x)",
+    "4,0": "\\lambda",
+    "5,0": "y(x)"
+   }
+  },
+  "749": {
+   "sig": "Concept|Formula",
+   "set": {
+    "1,1": "\\lambda_n=\\left(\\dfrac{n\\pi}{L}\\right)^2",
+    "2,1": "X_n=\\sin\\dfrac{n\\pi x}{L}",
+    "3,1": "X_n=\\cos\\dfrac{n\\pi x}{L},\\ n=0,1,2,\\dots",
+    "4,1": "\\lambda_n=\\left(\\dfrac{(n+\\frac12)\\pi}{L}\\right)^2",
+    "5,1": "\\int_0^L\\sin\\dfrac{m\\pi x}{L}\\sin\\dfrac{n\\pi x}{L}\\,dx=\\dfrac L2\\delta_{mn}",
+    "6,1": "b_n=\\dfrac2L\\int_0^Lf(x)\\sin\\dfrac{n\\pi x}{L}\\,dx",
+    "7,1": "T_n=e^{-\\alpha\\lambda_nt}",
+    "8,1": "\\tau_n=\\dfrac{L^2}{\\alpha n^2\\pi^2}",
+    "9,1": "\\omega_n=\\dfrac{cn\\pi}{L}",
+    "10,1": "T_n=A_n\\cos\\omega_nt+B_n\\sin\\omega_nt",
+    "11,1": "Y_n=A_n\\cosh\\dfrac{n\\pi y}{L}+B_n\\sinh\\dfrac{n\\pi y}{L}",
+    "12,1": "\\dfrac{f(x^-)+f(x^+)}{2}",
+    "13,1": "\\int_a^bw\\,y_my_n\\,dx=0\\ (m\\ne n)"
+   }
+  }
  }
 }
