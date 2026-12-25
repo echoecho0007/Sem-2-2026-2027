@@ -1,0 +1,3120 @@
+ACADEMIC HUB — AML2050 CONSOLIDATED AUDIT (ROUNDS 1 AND 2)
+Baseline: v0.13, commit 11ff08092fdb0d4ac30401cbcf133427a7710c45.
+Purpose: targeted implementation brief for Claude Code. This consolidates prior audit findings and the original machine-readable screening data below. It is not a completed visual audit. Verify locations against the current checkout before editing.
+
+PRIORITY 1 — REPRODUCE MISSING EQUATIONS
+Chapter 2, section 2.1.4, Why two initial conditions are required. User screenshot shows blank spaces after 'Consider the simple equation' and 'Integrating once'. Prior source scan reports block 35/sourceLine 1955: y''=6x; block 37/sourceLine 1959: y'=3x^2+C_1; block 39/sourceLine 1963: boxed y=x^3+C_1x+C_2 (visible). All three reportedly survive purification. Reproduce and fix rendering, not by duplicating source content. Check lazy rendering, observer lifecycle, math cache, CSS and Android WebView. Root cause not established.
+
+PRIORITY 2 — INCOMPLETE SOURCE CONTENT
+Three table defects reported: chapter 1 sourceLine 1668, wrong Bernoulli substitution, correction only 'Use' (candidate v=y^(1-n)); chapter 2 sourceLine 3883, Euler–Cauchy trial solution missing (candidate y=x^m rather than exponential); same table, mechanical energy with damping correction only 'Use' (candidate dE/dt=-c*(dx/dt)^2). These are candidate reconstructions, not verified original text. Recover original if available; otherwise verify context and label reconstruction in change report.
+Sixteen incomplete prose locations reported (see full screening data below for context):
+Ch1: 158 — The fourth power of is irrelevant...
+Ch2: 2960 — Let be consecutive positive peak amplitudes; 3179 — Let be any particular solution satisfying; 3183 — Let be the general homogeneous solution satisfying; 3195 — Conversely, if is any solution.
+Ch3: 5242 — If has independent eigenvectors.
+Ch5: 8915 — Let be the result of rolling a fair six-sided die.
+Ch7: 11882 — Let and be discrete random variables; 13810 — The MGF of has the expansion.
+Ch8: 15474 — Let be an extensive property and its specific value.
+Ch9: 17078 — If and solve the same homogeneous linear PDE.
+Ch10: 19827 — Let be harmonic with the prescribed boundary values.
+Ch11: 20590 — For every and in their respective domains; 21021 — We can extend it to in two different ways.
+Ch12: 23167 — Let be a smooth compactly supported test function.
+Ch14: 27719 — If constants and exist such that.
+
+ROUND 1 INVENTORY (chapter: retained display math / hidden widget snapshots)
+1:214/5; 2:302/1; 3:243/3; 4:229/1; 5:134/3; 6:207/2; 7:274/7; 8:220/6; 9:55/1; 10:363/1; 11:229/8; 12:310/2; 13:261/4; 14:313/7. Total 3354/51. Prior scan reported no empty retained display-math source blocks, no display math classified as conversational metadata, no retained visual descriptions without associated figures. These are source-level findings only. All 51 hidden blocks are widget-snapshot flags: review each against actual working widget output; do not blindly unhide duplicates.
+
+SHARED ENGINE FINDINGS / TARGETED VERIFICATION
+notes-studio.mjs: estimated empty section minHeight Math.min(40000,(s.end-s.start)*46) can create large blanks if hydration fails. Reproduce before changing; preserve performance and reading position. notes-theme.css: .notes-v2 .studio-topic content-visibility:visible and main .studio-topic content-visibility:auto with contain-intrinsic-size:auto 900px; inspect actual cascade and WebView interaction, not assumed cause. Notes toolbar rgba(0,0,0,.82), main header reportedly 92% opaque: make opaque black to prevent text ghosting. Bookmark and completion reportedly trigger full rendering: verify and replace with targeted state updates where appropriate. Shared fixes must not regress other courses.
+
+IMPLEMENTATION AND ACCEPTANCE
+Use exact sourceLine metadata and section headings, not assumed physical file line numbers. Review all candidates below; not all are defects. Preserve original protected source files and use supported correction mechanisms. Preserve theory, worked examples, proofs, equations, diagrams, interactive tools, course themes, existing independent Practice Problems and user data. Do not restore or relocate removed standalone practice collections or AI filler. Do not regenerate chapters. Test all 14 chapters with actual math dependencies: scroll through every section, backscroll, reopen, compare expected retained equations to visible rendered equations, detect unhydrated/empty containers, validate diagrams and tool controls. Report exact defects fixed, unresolved candidates, test evidence and Android limitations. Existing nonzero KaTeX-count tests are insufficient. No claims of physical-device validation unless actually performed. This report contains 19 reported incomplete content locations, 2 reported invisible equations, and screening candidates; complete visual verification remains pending. Avoid unrelated work or release changes until requested.
+
+APPENDIX — ORIGINAL ROUND 2 MACHINE-READABLE DATA (unaltered)
+[
+  {
+    "chapter": 1,
+    "title": "First-Order Ordinary Differential Equations",
+    "hidden": [
+      {
+        "line": 1017,
+        "value": "y'+2.0y=6.0",
+        "artifact": "widget-snapshot",
+        "section": "1.9 First-order linear differential equations"
+      },
+      {
+        "line": 1039,
+        "value": "y(t)=3.00-2.00e^{-2.0t}",
+        "artifact": "widget-snapshot",
+        "section": "1.9 First-order linear differential equations"
+      },
+      {
+        "line": 1332,
+        "value": "y'=3y^{2/3},\\qquad y(0)=0",
+        "artifact": "widget-snapshot",
+        "section": "1.11 Existence and uniqueness of solutions"
+      },
+      {
+        "line": 1338,
+        "value": "y(x)=\\begin{cases}0,&0\\le x\\le 1.0\\\\(x-1.0)^3,&x>1.0\\end{cases}",
+        "artifact": "widget-snapshot",
+        "section": "1.11 Existence and uniqueness of solutions"
+      },
+      {
+        "line": 1495,
+        "value": "2.0\\frac{dv}{dt}=10-1.0v",
+        "artifact": "widget-snapshot",
+        "section": "1.12 Engineering applications"
+      }
+    ],
+    "rows": [
+      {
+        "index": 63,
+        "line": 158,
+        "section": "1.1 Fundamentals of differential equations",
+        "type": "suspect-prose",
+        "value": "The fourth power of is irrelevant to the degree because is not the highest-order derivative."
+      },
+      {
+        "index": 76,
+        "line": 192,
+        "section": "1.1 Fundamentals of differential equations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 125,
+        "line": 312,
+        "section": "1.3 General and particular solutions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 149,
+        "line": 382,
+        "section": "1.4 Direction fields and solution curves",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 315,
+        "line": 750,
+        "section": "Step 2: Test exactness",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 424,
+        "line": 1013,
+        "section": "1.9 First-order linear differential equations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 512,
+        "line": 1194,
+        "section": "1.10 Bernoulli differential equations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 546,
+        "line": 1288,
+        "section": "1.11 Existence and uniqueness of solutions",
+        "type": "suspect-prose",
+        "value": "More generally, the uniqueness theorem requires \\(f\\) to be continuous and locally Lipschitz with respect to \\(y\\)."
+      },
+      {
+        "index": 566,
+        "line": 1328,
+        "section": "1.11 Existence and uniqueness of solutions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 597,
+        "line": 1400,
+        "section": "1.12 Engineering applications",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 641,
+        "line": 1491,
+        "section": "1.12 Engineering applications",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 721,
+        "line": 1668,
+        "section": "1.13 Method selection and chapter revision",
+        "type": "suspect-table-cell",
+        "row": 7,
+        "column": 1,
+        "value": "Use",
+        "table": [
+          [
+            {
+              "kind": "text",
+              "value": "Mistake"
+            },
+            {
+              "kind": "text",
+              "value": "Correct approach"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Dividing by without checking"
+            },
+            {
+              "kind": "text",
+              "value": "Examine separately"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Confusing order with degree"
+            },
+            {
+              "kind": "text",
+              "value": "Identify the highest derivative first"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Treating as linear"
+            },
+            {
+              "kind": "text",
+              "value": "Check linearity in the dependent variable"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Forgetting absolute values"
+            },
+            {
+              "kind": "text",
+              "value": "Use when integrating"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Incorrect exactness condition"
+            },
+            {
+              "kind": "text",
+              "value": "Compare with"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Using a constant when integrating"
+            },
+            {
+              "kind": "text",
+              "value": "Introduce an unknown function"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Wrong Bernoulli substitution"
+            },
+            {
+              "kind": "text",
+              "value": "Use"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Ignoring the solution interval"
+            },
+            {
+              "kind": "text",
+              "value": "Check singularities and domains"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Assuming existence implies uniqueness"
+            },
+            {
+              "kind": "text",
+              "value": "Check the appropriate theorem conditions"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "title": "Second-Order Linear Ordinary Differential Equations",
+    "hidden": [
+      {
+        "line": 2928,
+        "value": "r=-0.50\\pm 1.94i",
+        "artifact": "widget-snapshot",
+        "section": "2.10 Damped mechanical vibrations"
+      }
+    ],
+    "rows": [
+      {
+        "index": 44,
+        "line": 1973,
+        "section": "2.1 Fundamentals of second-order differential equations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 75,
+        "line": 2060,
+        "section": "2.2 Linear differential operators and superposition",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 272,
+        "line": 2500,
+        "section": "2.7 Complex characteristic roots",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 364,
+        "line": 2691,
+        "section": "2.9 Free mechanical vibrations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 400,
+        "line": 2765,
+        "section": "2.9 Free mechanical vibrations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 452,
+        "line": 2902,
+        "section": "2.10 Damped mechanical vibrations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 470,
+        "line": 2960,
+        "section": "2.10 Damped mechanical vibrations",
+        "type": "suspect-prose",
+        "value": "Let be consecutive positive peak amplitudes."
+      },
+      {
+        "index": 482,
+        "line": 2984,
+        "section": "2.10 Damped mechanical vibrations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 552,
+        "line": 3153,
+        "section": "2.11 Euler–Cauchy differential equations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 560,
+        "line": 3179,
+        "section": "2.12 Nonhomogeneous differential equations",
+        "type": "suspect-prose",
+        "value": "Let be any particular solution satisfying"
+      },
+      {
+        "index": 562,
+        "line": 3183,
+        "section": "2.12 Nonhomogeneous differential equations",
+        "type": "suspect-prose",
+        "value": "Let be the general homogeneous solution satisfying"
+      },
+      {
+        "index": 568,
+        "line": 3195,
+        "section": "2.12 Nonhomogeneous differential equations",
+        "type": "suspect-prose",
+        "value": "Conversely, if is any solution of the nonhomogeneous equation,"
+      },
+      {
+        "index": 642,
+        "line": 3357,
+        "section": "2.13 Method of undetermined coefficients",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 645,
+        "line": 3363,
+        "section": "2.13 Method of undetermined coefficients",
+        "type": "suspect-prose",
+        "value": "A dropdown presents five nonhomogeneous differential equations covering polynomial, exponential and trigonometric forcing. The initial trial function is displayed below the equation. A reveal button displays the correctly modified trial and explains whether multiplication by or is necessary. Changing the selected equation resets the revealed answer."
+      },
+      {
+        "index": 796,
+        "line": 3713,
+        "section": "2.16 Engineering applications",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 819,
+        "line": 3797,
+        "section": "2.16 Engineering applications",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 850,
+        "line": 3883,
+        "section": "2.17 Chapter revision and formula sheet",
+        "type": "suspect-table-cell",
+        "row": 5,
+        "column": 1,
+        "value": "Use",
+        "table": [
+          [
+            {
+              "kind": "text",
+              "value": "Mistake"
+            },
+            {
+              "kind": "text",
+              "value": "Correct approach"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Using two identical exponential solutions"
+            },
+            {
+              "kind": "text",
+              "value": "Multiply the second by for a repeated root"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Ignoring linear independence"
+            },
+            {
+              "kind": "text",
+              "value": "Calculate the Wronskian"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Incorrect complex-root solution"
+            },
+            {
+              "kind": "text",
+              "value": "Include the exponential envelope"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Confusing natural and damped frequency"
+            },
+            {
+              "kind": "text",
+              "value": "Distinguish from"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Using for Euler–Cauchy equations"
+            },
+            {
+              "kind": "text",
+              "value": "Use"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Guessing a particular solution already in"
+            },
+            {
+              "kind": "text",
+              "value": "Apply the multiplicity modification rule"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Applying variation of parameters before normalization"
+            },
+            {
+              "kind": "text",
+              "value": "Divide by the coefficient of first"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Assuming all BVPs have unique solutions"
+            },
+            {
+              "kind": "text",
+              "value": "Examine the boundary conditions"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Using degrees in Taylor expansions"
+            },
+            {
+              "kind": "text",
+              "value": "Convert angles to radians"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Treating mechanical energy as conserved with damping"
+            },
+            {
+              "kind": "text",
+              "value": "Use"
+            }
+          ]
+        ]
+      },
+      {
+        "index": 850,
+        "line": 3883,
+        "section": "2.17 Chapter revision and formula sheet",
+        "type": "suspect-table-cell",
+        "row": 10,
+        "column": 1,
+        "value": "Use",
+        "table": [
+          [
+            {
+              "kind": "text",
+              "value": "Mistake"
+            },
+            {
+              "kind": "text",
+              "value": "Correct approach"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Using two identical exponential solutions"
+            },
+            {
+              "kind": "text",
+              "value": "Multiply the second by for a repeated root"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Ignoring linear independence"
+            },
+            {
+              "kind": "text",
+              "value": "Calculate the Wronskian"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Incorrect complex-root solution"
+            },
+            {
+              "kind": "text",
+              "value": "Include the exponential envelope"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Confusing natural and damped frequency"
+            },
+            {
+              "kind": "text",
+              "value": "Distinguish from"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Using for Euler–Cauchy equations"
+            },
+            {
+              "kind": "text",
+              "value": "Use"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Guessing a particular solution already in"
+            },
+            {
+              "kind": "text",
+              "value": "Apply the multiplicity modification rule"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Applying variation of parameters before normalization"
+            },
+            {
+              "kind": "text",
+              "value": "Divide by the coefficient of first"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Assuming all BVPs have unique solutions"
+            },
+            {
+              "kind": "text",
+              "value": "Examine the boundary conditions"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Using degrees in Taylor expansions"
+            },
+            {
+              "kind": "text",
+              "value": "Convert angles to radians"
+            }
+          ],
+          [
+            {
+              "kind": "text",
+              "value": "Treating mechanical energy as conserved with damping"
+            },
+            {
+              "kind": "text",
+              "value": "Use"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "title": "Advanced ODE Methods and Forced Oscillations",
+    "hidden": [
+      {
+        "line": 4482,
+        "value": "\\ddot{x}+x=1.0\\cos(1.00t)",
+        "artifact": "widget-snapshot",
+        "section": "3.4 Resonance"
+      },
+      {
+        "line": 4706,
+        "value": "M=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}",
+        "artifact": "widget-snapshot",
+        "section": "3.6 Frequency response and dynamic amplification"
+      },
+      {
+        "line": 5510,
+        "value": "\\lambda=-0.750\\pm 1.199i",
+        "artifact": "widget-snapshot",
+        "section": "3.12 Phase-plane analysis and stability"
+      }
+    ],
+    "rows": [
+      {
+        "index": 37,
+        "line": 4226,
+        "section": "3.2 Transient and steady-state responses",
+        "type": "suspect-prose",
+        "value": "For a stable damped oscillator under harmonic forcing, the forced component can be chosen to be the steady-state periodic response."
+      },
+      {
+        "index": 51,
+        "line": 4255,
+        "section": "3.2 Transient and steady-state responses",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 95,
+        "line": 4374,
+        "section": "3.3 Undamped forced oscillations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 144,
+        "line": 4478,
+        "section": "3.4 Resonance",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 244,
+        "line": 4702,
+        "section": "3.6 Frequency response and dynamic amplification",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 305,
+        "line": 4835,
+        "section": "3.7 Phase lag",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 349,
+        "line": 4936,
+        "section": "3.8 Energy and power in forced oscillations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 416,
+        "line": 5104,
+        "section": "3.9 Higher-order linear ordinary differential equations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 465,
+        "line": 5242,
+        "section": "3.11 Eigenvalue and eigenvector methods",
+        "type": "suspect-prose",
+        "value": "If has independent eigenvectors, the general solution is"
+      },
+      {
+        "index": 555,
+        "line": 5459,
+        "section": "3.12 Phase-plane analysis and stability",
+        "type": "suspect-prose",
+        "value": "For a constant linear system, the equilibrium is asymptotically stable if and only if"
+      },
+      {
+        "index": 572,
+        "line": 5494,
+        "section": "3.12 Phase-plane analysis and stability",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 590,
+        "line": 5545,
+        "section": "3.12 Phase-plane analysis and stability",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 636,
+        "line": 5657,
+        "section": "3.13 Coupled oscillators and normal modes",
+        "type": "suspect-prose",
+        "value": "Both masses move together. This is the symmetric or in-phase mode."
+      },
+      {
+        "index": 649,
+        "line": 5688,
+        "section": "3.13 Coupled oscillators and normal modes",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 668,
+        "line": 5765,
+        "section": "3.13 Coupled oscillators and normal modes",
+        "type": "suspect-prose",
+        "value": "These properties allow coupled equations to be transformed into independent modal equations."
+      },
+      {
+        "index": 692,
+        "line": 5819,
+        "section": "3.14 Impulse response and convolution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "title": "Foundations of Probability",
+    "hidden": [
+      {
+        "line": 7630,
+        "value": "P(D\\mid +)=\\frac{0.9900}{5.9400}",
+        "artifact": "widget-snapshot",
+        "section": "4.12 Bayes' theorem"
+      }
+    ],
+    "rows": [
+      {
+        "index": 62,
+        "line": 6367,
+        "section": "4.2 Random experiments and sample spaces",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 74,
+        "line": 6413,
+        "section": "4.3 Events and set operations",
+        "type": "suspect-prose",
+        "value": "The union contains outcomes belonging to at least one of the events."
+      },
+      {
+        "index": 93,
+        "line": 6451,
+        "section": "4.3 Events and set operations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 166,
+        "line": 6607,
+        "section": "4.5 Permutations and combinations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 211,
+        "line": 6723,
+        "section": "4.5 Permutations and combinations",
+        "type": "suspect-prose",
+        "value": "The distinguished object is selected, leaving \\(r-1\\) objects to be selected from the remaining \\(n-1\\): \\(\\binom{n-1}{r-1}\\) ways."
+      },
+      {
+        "index": 212,
+        "line": 6725,
+        "section": "4.5 Permutations and combinations",
+        "type": "suspect-prose",
+        "value": "The distinguished object is not selected, leaving \\(r\\) objects to be selected from the remaining \\(n-1\\): \\(\\binom{n-1}{r}\\) ways."
+      },
+      {
+        "index": 214,
+        "line": 6729,
+        "section": "4.5 Permutations and combinations",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 223,
+        "line": 6757,
+        "section": "4.6 Axioms of probability",
+        "type": "suspect-prose",
+        "value": "For advanced probability theory, \\(\\mathcal F\\) is required to be a sigma-algebra."
+      },
+      {
+        "index": 303,
+        "line": 6921,
+        "section": "4.7 Fundamental probability theorems",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 319,
+        "line": 6982,
+        "section": "4.7 Fundamental probability theorems",
+        "type": "suspect-prose",
+        "value": "The probability of at least one failure is at most 6%."
+      },
+      {
+        "index": 371,
+        "line": 7096,
+        "section": "4.8 Conditional probability",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 416,
+        "line": 7216,
+        "section": "4.9 Multiplication rule and probability trees",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 452,
+        "line": 7311,
+        "section": "4.10 Statistical independence",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 512,
+        "line": 7468,
+        "section": "4.11 Law of total probability",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 544,
+        "line": 7564,
+        "section": "4.12 Bayes' theorem",
+        "type": "suspect-prose",
+        "value": "Suppose a randomly selected component is found to be defective."
+      },
+      {
+        "index": 566,
+        "line": 7610,
+        "section": "4.12 Bayes' theorem",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 600,
+        "line": 7691,
+        "section": "4.12 Bayes' theorem",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 627,
+        "line": 7752,
+        "section": "4.13 Repeated independent experiments",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 637,
+        "line": 7799,
+        "section": "4.13 Repeated independent experiments",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 651,
+        "line": 7841,
+        "section": "4.14 Reliability of engineering systems",
+        "type": "suspect-prose",
+        "value": "A parallel system operates if at least one component operates."
+      },
+      {
+        "index": 657,
+        "line": 7856,
+        "section": "4.14 Reliability of engineering systems",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 691,
+        "line": 7947,
+        "section": "4.15 Monte Carlo simulation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 709,
+        "line": 8007,
+        "section": "4.15 Monte Carlo simulation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "title": "Random Variables and Mathematical Expectation",
+    "hidden": [
+      {
+        "line": 8721,
+        "value": "f_X(x)=2x,\\quad 0\\leq x\\leq1",
+        "artifact": "widget-snapshot",
+        "section": "5.4 Probability density function (PDF)"
+      },
+      {
+        "line": 8735,
+        "value": "P(0.20\\leq X\\leq0.80)=0.80^2-0.20^2=0.6000",
+        "artifact": "widget-snapshot",
+        "section": "5.4 Probability density function (PDF)"
+      },
+      {
+        "line": 9190,
+        "value": "X\\sim N(0,1),\\qquad Y=aX+b",
+        "artifact": "widget-snapshot",
+        "section": "5.10 Properties of variance"
+      }
+    ],
+    "rows": [
+      {
+        "index": 55,
+        "line": 8638,
+        "section": "5.3 Probability mass function (PMF)",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 80,
+        "line": 8717,
+        "section": "5.4 Probability density function (PDF)",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 131,
+        "line": 8827,
+        "section": "5.5 Cumulative distribution function (CDF)",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 152,
+        "line": 8891,
+        "section": "5.6 Mathematical expectation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 154,
+        "line": 8915,
+        "section": "5.6 Mathematical expectation",
+        "type": "suspect-prose",
+        "value": "Let be the result of rolling a fair six-sided die."
+      },
+      {
+        "index": 157,
+        "line": 8922,
+        "section": "5.6 Mathematical expectation",
+        "type": "suspect-prose",
+        "value": "Expectation does not need to be a value that the random variable can actually take."
+      },
+      {
+        "index": 280,
+        "line": 9186,
+        "section": "5.10 Properties of variance",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 356,
+        "line": 9353,
+        "section": "5.12 Transformation of random variables",
+        "type": "suspect-prose",
+        "value": "If \\(g\\) is strictly monotonic, differentiable and has a suitable differentiable inverse, then"
+      },
+      {
+        "index": 361,
+        "line": 9367,
+        "section": "5.12 Transformation of random variables",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 407,
+        "line": 9479,
+        "section": "5.14 Chebyshev's inequality",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "title": "Standard Probability Distributions",
+    "hidden": [
+      {
+        "line": 10171,
+        "value": "P(X = 5)",
+        "artifact": "widget-snapshot",
+        "section": "6.4 Geometric distribution"
+      },
+      {
+        "line": 10179,
+        "value": "P(X > 5)",
+        "artifact": "widget-snapshot",
+        "section": "6.4 Geometric distribution"
+      }
+    ],
+    "rows": [
+      {
+        "index": 27,
+        "line": 9858,
+        "section": "6.2 Bernoulli distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 91,
+        "line": 10006,
+        "section": "6.3 Binomial distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 147,
+        "line": 10159,
+        "section": "6.4 Geometric distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 244,
+        "line": 10371,
+        "section": "6.6 Poisson distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 265,
+        "line": 10443,
+        "section": "6.6 Poisson distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 320,
+        "line": 10609,
+        "section": "6.7 Continuous uniform distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 371,
+        "line": 10743,
+        "section": "6.8 Exponential distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 389,
+        "line": 10810,
+        "section": "6.8 Exponential distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 433,
+        "line": 10942,
+        "section": "6.8 Exponential distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 542,
+        "line": 11188,
+        "section": "6.10 Normal or Gaussian distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 607,
+        "line": 11364,
+        "section": "6.12 Normal approximation to the binomial distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 639,
+        "line": 11443,
+        "section": "6.13 Weibull distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "title": "Joint Distributions, Covariance and Limit Theorems",
+    "hidden": [
+      {
+        "line": 11958,
+        "value": "P(X = Y)",
+        "artifact": "widget-snapshot",
+        "section": "7.2 Joint probability mass functions"
+      },
+      {
+        "line": 12802,
+        "value": "Y\\mid X=1.5\\sim N(0.975,0.577)",
+        "artifact": "widget-snapshot",
+        "section": "7.12 Bivariate Gaussian distribution"
+      },
+      {
+        "line": 13770,
+        "value": "n = 1",
+        "artifact": "widget-snapshot",
+        "section": "7.23 Central Limit Theorem"
+      },
+      {
+        "line": 13772,
+        "value": "n = 10",
+        "artifact": "widget-snapshot",
+        "section": "7.23 Central Limit Theorem"
+      },
+      {
+        "line": 13774,
+        "value": "n = 50",
+        "artifact": "widget-snapshot",
+        "section": "7.23 Central Limit Theorem"
+      },
+      {
+        "line": 13954,
+        "value": "Q=X+Y",
+        "artifact": "widget-snapshot",
+        "section": "7.25 Engineering applications"
+      },
+      {
+        "line": 13988,
+        "value": "\\sigma_Q^2=\\sigma_X^2+\\sigma_Y^2+2\\rho\\sigma_X\\sigma_Y",
+        "artifact": "widget-snapshot",
+        "section": "7.25 Engineering applications"
+      }
+    ],
+    "rows": [
+      {
+        "index": 26,
+        "line": 11882,
+        "section": "7.2 Joint probability mass functions",
+        "type": "suspect-prose",
+        "value": "Let and be discrete random variables."
+      },
+      {
+        "index": 47,
+        "line": 11934,
+        "section": "7.2 Joint probability mass functions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 292,
+        "line": 12563,
+        "section": "7.10 Pearson correlation coefficient",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 362,
+        "line": 12782,
+        "section": "7.12 Bivariate Gaussian distribution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 496,
+        "line": 13124,
+        "section": "7.16 Convolution of probability distributions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 538,
+        "line": 13219,
+        "section": "7.17 Moment-generating functions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 631,
+        "line": 13475,
+        "section": "7.20 Chebyshev's inequality",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 703,
+        "line": 13650,
+        "section": "7.22 Law of Large Numbers",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 751,
+        "line": 13754,
+        "section": "7.23 Central Limit Theorem",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 779,
+        "line": 13810,
+        "section": "7.23 Central Limit Theorem",
+        "type": "suspect-prose",
+        "value": "The MGF of has the expansion"
+      },
+      {
+        "index": 829,
+        "line": 13950,
+        "section": "7.25 Engineering applications",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "title": "Conservation Laws and Mathematical Modelling in Mechanics",
+    "hidden": [
+      {
+        "line": 14841,
+        "value": "Q=Av\\cos\\theta",
+        "artifact": "widget-snapshot",
+        "section": "8.7 Flux of a physical quantity"
+      },
+      {
+        "line": 15015,
+        "value": "\\mathbf v(x,y)=(ax,by)",
+        "artifact": "widget-snapshot",
+        "section": "8.9 Divergence theorem"
+      },
+      {
+        "line": 15282,
+        "value": "u(x,t)=e^{-(x-ct)^2/2}",
+        "artifact": "widget-snapshot",
+        "section": "8.13 Advection equation"
+      },
+      {
+        "line": 15743,
+        "value": "A_1v_1=A_2v_2=Q",
+        "artifact": "widget-snapshot",
+        "section": "8.18 Conservation of mass — Continuity equation"
+      },
+      {
+        "line": 15971,
+        "value": "q_x=k\\frac{T_h-T_c}{L}",
+        "artifact": "widget-snapshot",
+        "section": "8.21 Conservation of energy and heat conduction"
+      },
+      {
+        "line": 16359,
+        "value": "C=\\frac{c\\Delta t}{\\Delta x}",
+        "artifact": "widget-snapshot",
+        "section": "8.25 Introduction to the finite volume method"
+      }
+    ],
+    "rows": [
+      {
+        "index": 87,
+        "line": 14642,
+        "section": "8.4 Lumped-parameter mathematical models",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 162,
+        "line": 14817,
+        "section": "8.7 Flux of a physical quantity",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 230,
+        "line": 15011,
+        "section": "8.9 Divergence theorem",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 337,
+        "line": 15262,
+        "section": "8.13 Advection equation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 385,
+        "line": 15368,
+        "section": "8.14 Diffusion equation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 431,
+        "line": 15474,
+        "section": "8.16 Reynolds transport theorem",
+        "type": "suspect-prose",
+        "value": "Let be an extensive property and its specific value."
+      },
+      {
+        "index": 523,
+        "line": 15723,
+        "section": "8.18 Conservation of mass — Continuity equation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 617,
+        "line": 15951,
+        "section": "8.21 Conservation of energy and heat conduction",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 658,
+        "line": 16039,
+        "section": "8.22 Mathematical modelling in solid mechanics",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 680,
+        "line": 16086,
+        "section": "8.23 Source and sink terms",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 740,
+        "line": 16213,
+        "section": "8.24 Nonlinear conservation laws",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 789,
+        "line": 16339,
+        "section": "8.25 Introduction to the finite volume method",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "title": "Partial Differential Equations: Fundamentals, Classification and Canonical Forms",
+    "hidden": [
+      {
+        "line": 17237,
+        "value": "1u_{xx}+(0)u_{xy}+(-1)u_{yy}=0",
+        "artifact": "widget-snapshot",
+        "section": "9.6 Classification of second-order PDEs"
+      }
+    ],
+    "rows": [
+      {
+        "index": 99,
+        "line": 17078,
+        "section": "9.4 Linear differential operators and superposition",
+        "type": "suspect-prose",
+        "value": "If and solve the same homogeneous linear PDE, then"
+      },
+      {
+        "index": 171,
+        "line": 17233,
+        "section": "9.6 Classification of second-order PDEs",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 221,
+        "line": 17341,
+        "section": "9.8 Physical behaviour of the three PDE classes",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "title": "Fundamental PDEs: Heat, Wave and Laplace Equations",
+    "hidden": [
+      {
+        "line": 18015,
+        "value": "\\lambda_n=1.000L",
+        "artifact": "widget-snapshot",
+        "section": "10.7 Standing waves and normal modes"
+      }
+    ],
+    "rows": [
+      {
+        "index": 50,
+        "line": 17471,
+        "section": "10.2 Travelling-wave solutions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 113,
+        "line": 17630,
+        "section": "10.3 D'Alembert's solution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 132,
+        "line": 17670,
+        "section": "10.4 Domain of dependence and finite propagation speed",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 262,
+        "line": 17993,
+        "section": "10.7 Standing waves and normal modes",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 409,
+        "line": 18340,
+        "section": "10.11 Derivation of the heat kernel",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 452,
+        "line": 18480,
+        "section": "10.13 Diffusion of a Gaussian initial profile",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 623,
+        "line": 18905,
+        "section": "10.20 Maximum principle for the heat equation",
+        "type": "suspect-prose",
+        "value": "using the appropriate one-sided time derivative if the point is at the terminal time."
+      },
+      {
+        "index": 801,
+        "line": 19326,
+        "section": "10.27 Laplace's equation in a rectangular domain",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 821,
+        "line": 19389,
+        "section": "10.28 Laplace's equation inside a circular disk",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 898,
+        "line": 19607,
+        "section": "10.30 Green's functions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 978,
+        "line": 19827,
+        "section": "10.34 Variational interpretation of Laplace's equation",
+        "type": "suspect-prose",
+        "value": "Let be harmonic with the prescribed boundary values."
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "title": "Separation of Variables and Fourier Series Methods",
+    "hidden": [
+      {
+        "line": 20749,
+        "value": "X_{1}(x)=\\sin\\left(\\frac{1\\pi x}{2}\\right)",
+        "artifact": "widget-snapshot",
+        "section": "4. Boundary conditions and eigenvalue problems"
+      },
+      {
+        "line": 21476,
+        "value": "n=1",
+        "artifact": "widget-snapshot",
+        "section": "15. Analytical solution of the heat equation"
+      },
+      {
+        "line": 21480,
+        "value": "n=2",
+        "artifact": "widget-snapshot",
+        "section": "15. Analytical solution of the heat equation"
+      },
+      {
+        "line": 21484,
+        "value": "n=3",
+        "artifact": "widget-snapshot",
+        "section": "15. Analytical solution of the heat equation"
+      },
+      {
+        "line": 21488,
+        "value": "n=4",
+        "artifact": "widget-snapshot",
+        "section": "15. Analytical solution of the heat equation"
+      },
+      {
+        "line": 21492,
+        "value": "n=5",
+        "artifact": "widget-snapshot",
+        "section": "15. Analytical solution of the heat equation"
+      },
+      {
+        "line": 21496,
+        "value": "n=6",
+        "artifact": "widget-snapshot",
+        "section": "15. Analytical solution of the heat equation"
+      },
+      {
+        "line": 21502,
+        "value": "A_n(s)=A_n(0)e^{-n^2s}",
+        "artifact": "widget-snapshot",
+        "section": "15. Analytical solution of the heat equation"
+      }
+    ],
+    "rows": [
+      {
+        "index": 48,
+        "line": 20590,
+        "section": "3. Why the separation constant must be constant",
+        "type": "suspect-prose",
+        "value": "for every and in their respective domains."
+      },
+      {
+        "index": 112,
+        "line": 20721,
+        "section": "4. Boundary conditions and eigenvalue problems",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 159,
+        "line": 20831,
+        "section": "6. Orthogonality of eigenfunctions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 239,
+        "line": 21021,
+        "section": "10. Half-range Fourier expansions",
+        "type": "suspect-prose",
+        "value": "We can extend it to in two different ways."
+      },
+      {
+        "index": 243,
+        "line": 21029,
+        "section": "10. Half-range Fourier expansions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "restored"
+        ]
+      },
+      {
+        "index": 290,
+        "line": 21166,
+        "section": "11. Worked Fourier series examples",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 397,
+        "line": 21420,
+        "section": "15. Analytical solution of the heat equation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 421,
+        "line": 21470,
+        "section": "15. Analytical solution of the heat equation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 474,
+        "line": 21600,
+        "section": "18. Heat equation with insulated boundaries",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 584,
+        "line": 21859,
+        "section": "21. Separation of variables for the wave equation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 669,
+        "line": 22055,
+        "section": "24. Separation of variables for Laplace's equation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "title": "Advanced Analytical Methods for PDEs",
+    "hidden": [
+      {
+        "line": 22994,
+        "value": "a(t)=\\int_0^t e^{-\\beta(t-s)}F(s)\\,ds",
+        "artifact": "widget-snapshot",
+        "section": "8. Convolution and system memory"
+      },
+      {
+        "line": 24201,
+        "value": "u(r,\\theta)=r^{2}\\cos(2\\theta)",
+        "artifact": "widget-snapshot",
+        "section": "27. Dirichlet problem on a circular disk"
+      }
+    ],
+    "rows": [
+      {
+        "index": 129,
+        "line": 22859,
+        "section": "5. Worked example: rod with uniform internal heating",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 185,
+        "line": 22978,
+        "section": "8. Convolution and system memory",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 221,
+        "line": 23067,
+        "section": "9. Forced wave equation",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 265,
+        "line": 23167,
+        "section": "10. The Dirac delta distribution",
+        "type": "suspect-prose",
+        "value": "To prove this, let be a smooth compactly supported test function."
+      },
+      {
+        "index": 327,
+        "line": 23316,
+        "section": "12. Constructing a Green's function for a second-order problem",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 463,
+        "line": 23633,
+        "section": "17. Fundamental solution on the infinite line",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 563,
+        "line": 23863,
+        "section": "21. Multidimensional separation of variables",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 582,
+        "line": 23901,
+        "section": "21. Multidimensional separation of variables",
+        "type": "suspect-prose",
+        "value": "The modes remain independent and can be chosen to be orthogonal."
+      },
+      {
+        "index": 701,
+        "line": 24195,
+        "section": "27. Dirichlet problem on a circular disk",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 814,
+        "line": 24469,
+        "section": "31. Bessel functions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 888,
+        "line": 24641,
+        "section": "34. Radial heat equation in a cylinder",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "title": "Fourier Transforms",
+    "hidden": [
+      {
+        "line": 25351,
+        "value": "e^{i(3.0x+0.00)}",
+        "artifact": "widget-snapshot",
+        "section": "2. Revision of complex exponentials"
+      },
+      {
+        "line": 25863,
+        "value": "\\phi(k)=-1.00k",
+        "artifact": "widget-snapshot",
+        "section": "11. Fundamental properties of Fourier transforms"
+      },
+      {
+        "line": 25892,
+        "value": "f(1.00x)\\longleftrightarrow 1.000F(k/1.00)",
+        "artifact": "widget-snapshot",
+        "section": "11. Fundamental properties of Fourier transforms"
+      },
+      {
+        "line": 26687,
+        "value": "u(x,0)=\\sin x+0.4\\sin(5x)+0.2\\sin(10x)",
+        "artifact": "widget-snapshot",
+        "section": "22. Diffusion as a natural low-pass filter"
+      }
+    ],
+    "rows": [
+      {
+        "index": 45,
+        "line": 25343,
+        "section": "2. Revision of complex exponentials",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 74,
+        "line": 25414,
+        "section": "3. From Fourier series to Fourier transforms",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 109,
+        "line": 25503,
+        "section": "5. Conditions for existence and inversion",
+        "type": "suspect-prose",
+        "value": "If both \\(f\\) and \\(\\widehat f\\) are absolutely integrable, Fourier inversion recovers \\(f\\) almost everywhere and at its continuity points."
+      },
+      {
+        "index": 144,
+        "line": 25593,
+        "section": "7. Fourier transform of a rectangular pulse",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 204,
+        "line": 25735,
+        "section": "9. Fourier transform of a Gaussian",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 255,
+        "line": 25857,
+        "section": "11. Fundamental properties of Fourier transforms",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 268,
+        "line": 25886,
+        "section": "11. Fundamental properties of Fourier transforms",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 390,
+        "line": 26202,
+        "section": "15. Convolution",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 509,
+        "line": 26502,
+        "section": "19. Frequency-domain filtering",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 585,
+        "line": 26683,
+        "section": "22. Diffusion as a natural low-pass filter",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "title": "Laplace Transforms",
+    "hidden": [
+      {
+        "line": 27764,
+        "value": "f(t)=e^{at},\\qquad e^{-st}f(t)=e^{(a-s)t}",
+        "artifact": "widget-snapshot",
+        "section": "3. Existence and convergence"
+      },
+      {
+        "line": 28035,
+        "value": "s=-1.0\\pm 3.0i",
+        "artifact": "widget-snapshot",
+        "section": "7. First shifting theorem"
+      },
+      {
+        "line": 28262,
+        "value": "F(s)=\\frac{e^{-2.0s}}{s+1}",
+        "artifact": "widget-snapshot",
+        "section": "11. Second shifting theorem"
+      },
+      {
+        "line": 28710,
+        "value": "f(t)=1,\\qquad g(t)=e^{-t}",
+        "artifact": "widget-snapshot",
+        "section": "17. Convolution theorem"
+      },
+      {
+        "line": 28714,
+        "value": "(f*g)(t)=1-e^{-t}=0.8647",
+        "artifact": "widget-snapshot",
+        "section": "17. Convolution theorem"
+      },
+      {
+        "line": 29239,
+        "value": "G(s)=\\frac1{1.00s+1}",
+        "artifact": "widget-snapshot",
+        "section": "25. First-order systems and time constants"
+      },
+      {
+        "line": 29575,
+        "value": "\\frac{u(x,t)}{T_0}=\\operatorname{erfc}\\left(\\frac{x}{2\\sqrt{\\alpha t}}\\right)",
+        "artifact": "widget-snapshot",
+        "section": "30. Heat equation on a semi-infinite rod"
+      }
+    ],
+    "rows": [
+      {
+        "index": 41,
+        "line": 27719,
+        "section": "3. Existence and convergence",
+        "type": "suspect-prose",
+        "value": "A function is of exponential order if constants and exist such that"
+      },
+      {
+        "index": 44,
+        "line": 27726,
+        "section": "3. Existence and convergence",
+        "type": "suspect-prose",
+        "value": "If \\(f\\) is piecewise continuous on every finite interval and is of exponential order \\(a\\), then its Laplace transform converges absolutely for"
+      },
+      {
+        "index": 60,
+        "line": 27760,
+        "section": "3. Existence and convergence",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 162,
+        "line": 28027,
+        "section": "7. First shifting theorem",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 252,
+        "line": 28256,
+        "section": "11. Second shifting theorem",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 311,
+        "line": 28419,
+        "section": "13. Periodic functions",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine",
+          "originalDescription"
+        ]
+      },
+      {
+        "index": 426,
+        "line": 28706,
+        "section": "17. Convolution theorem",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 433,
+        "line": 28720,
+        "section": "18. Initial and final value theorems",
+        "type": "suspect-prose",
+        "value": "These theorems allow certain limiting values to be determined without explicitly calculating the inverse transform."
+      },
+      {
+        "index": 435,
+        "line": 28724,
+        "section": "18. Initial and final value theorems",
+        "type": "suspect-prose",
+        "value": "Under appropriate regularity conditions and in the absence of an impulse at the origin,"
+      },
+      {
+        "index": 651,
+        "line": 29225,
+        "section": "25. First-order systems and time constants",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 692,
+        "line": 29326,
+        "section": "26. Second-order systems and damping",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      },
+      {
+        "index": 788,
+        "line": 29563,
+        "section": "30. Heat equation on a semi-infinite rod",
+        "type": "tool-schema-review",
+        "keys": [
+          "kind",
+          "title",
+          "subtitle",
+          "intro",
+          "description",
+          "controls",
+          "sourceLine"
+        ]
+      }
+    ]
+  }
+]
