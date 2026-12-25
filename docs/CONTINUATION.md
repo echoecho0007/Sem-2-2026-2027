@@ -29,3 +29,8 @@ Base of bundle: ui/premium-notes-artwork (12a84bd)
 
 ## Verification done
 - All workflow tests pass locally (18 steps incl. figures + pdf-library-theme). Browser (Chromium, 393x852 mobile) only; Android/Java not compiled locally (no SDK).
+
+## Checkpoint: fix/comprehensive-notes-quality
+- Done: heading hierarchy fix (tools/notes-import/fix-hierarchy.mjs), transparent equations, 201 caption figures (AML2060/AML2080), natural AML2050 captions, fused-equation splitter, hidden tool instructions/UI labels, AML2060 ch1-11 and AML2050 ch11-14 maths restoration.
+- Remaining: AML2070 (~534) and AML2080 (~556) flagged gaps from tools/notes-import/scan-gaps.mjs; garbled images AML2070 5:6, 6:25, 9:61.
+- Signing: create keystore with keytool, add repo secrets ACADEMIC_HUB_KEYSTORE_B64 (base64 of .jks), ACADEMIC_HUB_KEYSTORE_PASSWORD, ACADEMIC_HUB_KEY_ALIAS, ACADEMIC_HUB_KEY_PASSWORD. One-time migration: back up each course in Settings, uninstall old APK, install new, restore.
