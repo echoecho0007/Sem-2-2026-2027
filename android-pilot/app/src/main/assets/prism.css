@@ -224,3 +224,6 @@ html{scroll-behavior:auto}
 body:has(>header.is-collapsed) .chat-bar{transform:translateY(calc(-1*var(--hdr-h,61px)))}
 .ch-att-main strong:not([data-state]){color:#5a5a5a}
 .ch-sections .ed-row:hover{background:transparent!important}
+/* Editorial Command consistency: numbers carry the index; artwork thumbnails were uneven across courses */
+.hub-option .hub-option-thumb{display:none!important}
+.hub-sheet-close{background:transparent!important;border:0!important;border-radius:50%!important;width:40px!important;min-height:40px!important;font-size:1.3rem!important}
