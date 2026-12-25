@@ -16,7 +16,9 @@ let running=null;
 export async function pageTransition(dir,fn,{shared=null}={}){
  const root=document.documentElement,main=document.querySelector('main');
  if(running){try{running.skipTransition()}catch{}running=null}
- if(reducedMotion()||dir==='none'){await fn();return}
+ // Automated functional suites run with page transitions off (like Espresso's animator scale 0) so DOM
+ // assertions are deterministic; the motion suite opts back in with window.__forceVT.
+ if(reducedMotion()||dir==='none'||(navigator.webdriver&&!globalThis.__forceVT)){await fn();return}
  if(!document.startViewTransition){await fn();if(main&&dir!=='lateral'){main.classList.remove('enter-forward','enter-back');void main.offsetWidth;main.classList.add(dir==='back'?'enter-back':'enter-forward');setTimeout(()=>main.classList.remove('enter-forward','enter-back'),400)}return}
  root.dataset.nav=shared?'shared':dir;
  if(shared)shared.style.viewTransitionName='course-hero';
@@ -78,7 +80,7 @@ function installPredictiveBack(){
 
 // ---- Exit animations for dialogs (drawer + sheets): close after the exit animation, interruptible ----
 export function animatedClose(d,cls='is-closing',ms=210){if(!d?.open)return;if(reducedMotion()){d.close();return}
- if(d.classList.contains(cls))return;d.classList.add(cls);setTimeout(()=>{d.classList.remove(cls);if(d.open)d.close()},ms)}
+ if(d.classList.contains(cls))return;d.inert=true;d.classList.add(cls);setTimeout(()=>{d.classList.remove(cls);d.inert=false;if(d.open)d.close()},ms)}
 
 // ---- Diagram viewer: shared expansion, pinch-zoom, pan, double-tap, dismiss; reading position preserved ----
 const FIG='.notes-figure-svg, .notes-diagram-svg, .notes-visual img, .book-figure svg, .book-figure img';

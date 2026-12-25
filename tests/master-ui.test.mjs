@@ -19,8 +19,8 @@ const results=[];const ok=(name,cond)=>{results.push((cond?'PASS ':'FAIL ')+name
 for(const code of ['AML2050','AML2060','AML2070','AML2080','AMP2090','ELL1000','PYL1002']){
  await page.evaluate(()=>window.scrollTo(0,0));
  await page.click(`.home-course-card[data-code=${code}] .home-course-open`);await page.waitForSelector('.course-home');
- const tiles=await page.$$eval('.course-home .ch-attendance,.course-home .ch-notes-open,.course-home .ch-tile',n=>n.map(x=>x.className.split(' ')[0]+':'+(x.dataset.route||'')));
- ok(code+' Course Home has exactly six primary sections',tiles.length===6);
+ const tiles=await page.$$eval('.course-home .ch-attendance,.course-home .ch-notes-open,.course-home .ed-row',n=>n.map(x=>x.className.split(' ')[0]+':'+(x.dataset.route||'')));const navRoutes=await page.$$eval('#nav button[data-route]',n=>n.map(x=>x.dataset.route));
+ ok(code+' Course Home: attendance, Notes, then every available section (dynamic, no placeholders)',tiles[0]==='ch-attendance:'&&tiles[1]==='ch-notes-open:'&&tiles.length>=6&&tiles.slice(2).every(t=>navRoutes.includes(t.split(':')[1])));
  const attH=await page.$eval('.ch-attendance',n=>n.getBoundingClientRect().height/innerHeight);ok(code+' attendance ≈15% of viewport ('+(attH*100).toFixed(1)+'%)',attH>0.09&&attH<0.2);
  ok(code+' no Notes theme on Course Home',await page.$eval('#main',m=>!m.classList.contains('notes-themed')&&!m.querySelector('.notes-bg')));
  if(code==='AML2050'||code==='PYL1002')await shot(code+'-course-home');

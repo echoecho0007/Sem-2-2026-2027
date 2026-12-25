@@ -14,7 +14,7 @@ function sheet(title,kicker='ACADEMIC HUB',trigger=null){
  const head=el('div','hub-sheet-head',content),copy=el('div','hub-sheet-heading',head);
  el('small','hub-sheet-kicker',copy,kicker);el('h2','',copy,title);
  let resolve;const promise=new Promise(r=>resolve=r);
- const state={d,content,promise,finish(value){if(current!==state)return;current=null;if(reducedMotion()){d.close();d.remove()}else{d.classList.add('is-closing');setTimeout(()=>{d.close();d.remove()},190)}if(trigger?.isConnected){trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true})}resolve(value)}};
+ const state={d,content,promise,finish(value){if(current!==state)return;current=null;if(reducedMotion()){d.close();d.remove()}else{d.removeAttribute('aria-label');d.inert=true;d.setAttribute('aria-hidden','true');d.classList.add('is-closing');setTimeout(()=>{d.close();d.remove()},190)}if(trigger?.isConnected){trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true})}resolve(value)}};
  btn(head,'×','hub-sheet-close',()=>state.finish(null)).setAttribute('aria-label','Close dialog');
  d.addEventListener('cancel',e=>{e.preventDefault();state.finish(null)});
  d.addEventListener('click',e=>{if(e.target!==d)return;let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)state.finish(null)});
