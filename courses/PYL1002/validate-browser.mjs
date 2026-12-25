@@ -29,8 +29,8 @@ let browser;try{
  }
  await nav('Visuals');const choose=page.locator('select[aria-label="Choose offline simulation"]');await choose.waitFor({state:'attached'});assert.equal(await choose.locator('option').count(),labs.length);
  for(let i=0;i<labs.length;i++){await choose.selectOption(String(i));const lab=page.locator('.pyl-lab');assert.equal(await lab.getAttribute('data-lab'),labs[i].title);assert(await lab.locator('svg').count());for(const c of labs[i].controls){const input=lab.getByLabel(c.label,{exact:true});if(c.options)await input.selectOption(c.options.at(-1));else {await input.press('Home');const lo=Number(await input.inputValue());assert(Math.abs(lo-c.min)<=Number(c.step)+1e-8);await input.press('End');const hi=Number(await input.inputValue());assert(Math.abs(hi-c.max)<=Number(c.step)+1e-8)}assert.equal(await lab.locator('.pyl-metrics').count(),1)}await lab.getByRole('button',{name:'Reset',exact:true}).click()}
- await nav('Practice');await page.getByText('202 matching questions',{exact:true}).waitFor();
- await nav('Formulas');assert.equal(await page.locator('.math-error').count(),0);
+ await nav('Practice problems & mock exams');await page.getByText('202 matching questions',{exact:true}).waitFor();
+ await nav('Formula sheets');await page.locator('main input[type=file]').first().waitFor({state:'attached'});assert.equal(await page.locator('main .lib-item').count(),0);assert.equal(await page.locator('.math-error').count(),0);
  await nav('Attendance');assert.equal(await page.locator('html').getAttribute('data-course'),'PYL1002');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS all 10 chapters, all 41 labs and controls, practice, formula rendering, persisted checklist and topic state, mobile layout; no JS errors or external requests');
 }finally{await browser?.close();server.close()}
