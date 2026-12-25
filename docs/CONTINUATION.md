@@ -36,7 +36,6 @@ Base of bundle: ui/premium-notes-artwork (12a84bd)
 ## Checkpoint: fix/comprehensive-notes-quality
 - Done: heading hierarchy, transparent equations, caption figures, fused-equation splitting, maths restoration for all four AML courses, filler/label removal, garbled-figure replacement. Regression: tests/regression-directive.test.mjs. Screenshots: tests/shots.mjs, tests/shots-fig.mjs.
 - Remaining: APK must be built in CI (no local Android SDK); ELL1000/PYL1002 not audited.
-- Signing: create keystore with keytool, add repo secrets ACADEMIC_HUB_KEYSTORE_B64 (base64 of .jks), ACADEMIC_HUB_KEYSTORE_PASSWORD, ACADEMIC_HUB_KEY_ALIAS, ACADEMIC_HUB_KEY_PASSWORD. One-time migration: back up each course in Settings, uninstall old APK, install new, restore.
 
 ## Termux delivery (bundle)
 ```
@@ -45,3 +44,16 @@ cd Sem-2-2026-2027 && git fetch /sdcard/Download/academic-hub-fix.bundle fix/com
 git push origin fix/comprehensive-notes-quality
 ```
 Then GitHub → Actions → android-pilot → Run workflow on that branch (after adding the 4 signing secrets). Do not merge to main until the APK is verified.
+
+## Final hardening (this session)
+- **Signing is mandatory for distributable builds.** build.gradle throws if CI=true, ACADEMIC_HUB_REQUIRE_SIGNING=true, or any *release* task runs without the persistent key + all three passwords/alias. The workflow stops if ACADEMIC_HUB_KEYSTORE_B64 is missing, checks the keystore opens with the password/alias, rejects "CN=Android Debug" certs and requires the APK SHA-256 cert digest to equal the keystore's. Local non-CI debug builds without a key still work (not distributable).
+- Required repository secrets (exact names):
+  - ACADEMIC_HUB_KEYSTORE_B64 — base64 of the .jks (`base64 -w0 academic-hub.jks`)
+  - ACADEMIC_HUB_KEYSTORE_PASSWORD — store password
+  - ACADEMIC_HUB_KEY_ALIAS — key alias (e.g. academichub)
+  - ACADEMIC_HUB_KEY_PASSWORD — key password
+  - Create once: `keytool -genkeypair -v -keystore academic-hub.jks -alias academichub -keyalg RSA -keysize 4096 -validity 36500`. Back up the .jks; losing it means users must reinstall. Never commit it (*.jks git-ignored).
+- One-time migration: back up each course in Settings, uninstall old APK, install new, restore.
+- **Import guard:** courses/AML20{50,60,70,80}/notes/RESTORED.lock makes import_notes.py (and therefore rebuild.sh) exit 3 unless `--force-overwrite-restored` or ACADEMIC_HUB_FORCE_OVERWRITE_RESTORED=1. Future import scripts must call tools/notes-import/restore_guard.check(notes_dir).
+- New tests: tests/signing-config.test.mjs, tests/import-guard.test.mjs, tests/offline-sweep.mjs (all 7 courses, external network blocked), plus tests/modules.test.mjs now in run-validation.sh.
+- Known: AMP2090 has no Notes chapters (pre-existing placeholder). courses/PYL1002/import.py is not lock-guarded (PYL1002 was not restored).

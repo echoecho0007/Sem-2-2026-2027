@@ -70,6 +70,7 @@ jobs:
           node tests/regression-directive.test.mjs
           node tests/signing-config.test.mjs
           node tests/import-guard.test.mjs
+          node tests/offline-sweep.mjs
           node tools/notes-import/scan-gaps.mjs > /dev/null
           if [ -f courses/ELL1000/studio/test-renderer.mjs ]; then node courses/ELL1000/studio/test-renderer.mjs browser-stage; fi
           if [ -f tests/release-courses-browser.test.mjs ]; then node tests/release-courses-browser.test.mjs; fi
