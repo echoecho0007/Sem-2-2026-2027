@@ -81,3 +81,4 @@ html[data-theme=light] .notes-themed .notes-tool figcaption strong,html[data-the
 
 html[data-theme=light] .notes-v2 .notes-visual.has-figure{background:rgba(255,255,255,.94)}
 html[data-theme=light] .notes-v2 .notes-figure-svg{color:#0F172A;--fig-c:#0891b2;--fig-g:#059669;--fig-a:#b45309;--fig-r:#e11d48;--fig-v:#7c3aed;--fig-b:#2563eb;--fig-p:#db2777;--fig-o:#c2410c;--fig-m:#64748b}
+html[data-theme=light] .notes-v2 .notes-visual.has-figure figcaption{color:#334155;text-shadow:none}
