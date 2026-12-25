@@ -5,7 +5,7 @@ const lhsRe=/(\\?[A-Za-z]+(?:_\{[^{}]*\}|_[A-Za-z0-9])?(?:\([^()=]*\))?)\s*=/g;
 function splitLine(line){const ms=[...line.matchAll(lhsRe)];const seen=new Map();
  for(const m of ms){const l=m[1];if(l.length>1&&seen.has(l)){let at=m.index;const pre=line.slice(0,at);const pre2=pre.replace(/\\boxed\{\s*$/,'');if(pre2!==pre)at=pre2.length;
   const head=line.slice(0,at).replace(/\s+$/,'');if(/(,|\\qquad|\\quad|\\Longrightarrow|\\text\{or\}|\\implies|\\iff|&|\\le|\\ge|<|>|\\\\)$/.test(head)||!head)return null;
-  const prevCh=line.slice(0,m.index).replace(/\\boxed\{\s*$/,'').slice(-1);if(prevCh&&!/[.})\s]/.test(prevCh)){seen.set(l,1);continue}
+  const prevCh=line.slice(0,m.index).replace(/\\boxed\{\s*$/,'').slice(-1);if(prevCh&&!/[.})\]|\s]/.test(prevCh)){seen.set(l,1);continue}
   const seg=head.split(/,|\\qquad|\\quad/).pop();if(!seg.includes('='))return null;
   if(/\\(left|frac|sqrt)\b[^}]*$/.test(head.slice(-12)))return null;
   return [head.replace(/\.$/,''),line.slice(at)]}seen.set(l,1)}return null}
