@@ -1,6 +1,6 @@
 // Course Home: Academic Hub Home → Course Home → section.
 // Exactly six primary sections; attendance uses the saved records and timetable.
-import {schedule,statistics,localDate,dayNames} from './attendance-core.mjs';
+import {schedule,statistics,localDate,dayNames} from './attendance-core.mjs';import {animateNumber,animateWidth} from './fluid.mjs';
 
 const ICONS={
  Notes:'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM8 20a3 3 0 0 1 0-6h10M9 8h6M9 11h4',
@@ -8,6 +8,9 @@ const ICONS={
  Practice:'M9 11l2 2 4-4M5 4h14v16H5zM8 17h8',
  Formulas:'M17 5H8l5 7-5 7h9',
  Revision:'M6 5h12M6 9h12M6 13h8M6 17h5',
+ Materials:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+ Visuals:'M3 17c3-8 5-8 7-2s4 6 7-2 3-4 4-3',
+ Analysis:'M4 20V10M10 20V4M16 20v-7M22 20H2',
 };
 const svgIcon=(name,parent)=>{const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('class','ch-icon');const p=document.createElementNS(NS,'path');p.setAttribute('d',ICONS[name]);p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.6');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.append(p);parent.append(s);return s};
 
@@ -31,22 +34,27 @@ export function courseHome(root,ctx){
  const a=attendanceSummary(course.code,readCourse,calendarDefaults);
  const att=button(undefined,()=>navigate('Attendance'),root);att.className='ch-attendance';att.setAttribute('aria-label','Attendance '+(a.st.percent===null?'no classes marked':a.st.percent.toFixed(1)+' percent')+'. Open attendance');
  const left=e('div',undefined,att);left.className='ch-att-main';
- e('small','Attendance',left);const pct=e('strong',a.st.percent===null?'—':a.st.percent.toFixed(1)+'%',left);if(a.target!==null&&a.st.percent!==null)pct.dataset.state=a.st.percent>=a.target?'good':'warn';
+ e('small','Attendance',left);const pct=e('strong',a.st.percent===null?'—':a.st.percent.toFixed(1)+'%',left);if(a.st.percent!==null)animateNumber(pct,a.st.percent,{decimals:1,suffix:'%',key:'att:'+course.code});if(a.target!==null&&a.st.percent!==null)pct.dataset.state=a.st.percent>=a.target?'good':'warn';
  e('span',a.st.n?a.st.p+' / '+a.st.n+' classes attended':(a.hasSchedule?'No classes marked yet':'Set class days in attendance'),left);
  const right=e('div',undefined,att);right.className='ch-att-side';
- const bar=e('div',undefined,right);bar.className='ch-att-bar';const fill=e('i',undefined,bar);fill.style.width=(a.st.percent??0)+'%';if(a.target!==null){const t=e('b',undefined,bar);t.style.left=a.target+'%'}
+ const bar=e('div',undefined,right);bar.className='ch-att-bar';const fill=e('i',undefined,bar);animateWidth(fill,a.st.percent??0,'att:'+course.code);if(a.target!==null){const t=e('b',undefined,bar);t.style.left=a.target+'%'}
  if(a.breakdown.length>1||(a.breakdown.length===1&&a.breakdown[0].kind!=='Lecture')){const bd=e('div',undefined,right);bd.className='ch-att-breakdown';for(const b of a.breakdown)e('span',b.kind+' '+(b.n?b.p+'/'+b.n:'—'),bd)}
  if(a.next){const d=new Date(a.next.date+'T00:00:00Z');e('span','Next: '+dayNames[d.getUTCDay()].slice(0,3)+' '+d.getUTCDate()+(a.next.time?' · '+a.next.time:'')+(a.next.component&&a.next.component!=='Class'?' · '+a.next.component:''),right).className='ch-att-next'}
  e('span','›',att).className='ch-att-go';
  // Notes — prominent card with Continue reading.
  const notes=e('div',undefined,root);notes.className='ch-notes';
  const nb=button(undefined,()=>navigate('Notes',{index:true}),notes);nb.className='ch-notes-open';svgIcon('Notes',nb);const nc=e('div',undefined,nb);e('strong','Notes',nc);
- const count=course.notes?course.notes.manifest.chapters.length:course.chapters.length;e('small',count?count+' chapters':'Content planned',nc);e('span','›',nb).className='ch-go';
+ const count=course.notes?course.notes.manifest.chapters.length:course.chapters.length;const pr=ctx.progress;e('small',count?(pr&&pr.done?pr.done+' of '+count+' chapters complete':count+' chapters')+(pr&&pr.bookmarks?' · '+pr.bookmarks+' bookmark'+(pr.bookmarks>1?'s':''):''):'Content planned',nc);if(count&&pr){const bar=e('div',undefined,nc);bar.className='ch-progress';bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuenow',String(Math.round(100*pr.done/count)));bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-label','Chapters complete');animateWidth(e('i',undefined,bar),100*Math.min(pr.done,count)/count,'notes:'+course.code)};e('span','›',nb).className='ch-go';
  if(continueReading){const cr=button(undefined,continueReading.open,notes);cr.className='ch-continue';e('small','Continue reading',cr);e('span',continueReading.label,cr)}
- // Remaining four sections in a compact grid.
- const grid=e('div',undefined,root);grid.className='ch-grid';
- for(const [route,label,icon] of [['Tutorials','Tutorials','Tutorials'],['Practice','Practice Sheets','Practice'],['Formulas','Formula Sheets','Formulas'],['Revision','Short Notes','Revision']]){
-  const b=button(undefined,()=>navigate(route),grid);b.className='ch-tile';b.dataset.route=route;svgIcon(icon,b);e('span',label,b)}
+ // Every other available section: Editorial Command index (compact, numbered, hairline rows).
+ const list=e('div',undefined,root);list.className='ch-sections';list.setAttribute('role','navigation');list.setAttribute('aria-label','Course sections');
+ e('h2','Sections',list);
+ const iconFor={Tutorials:'Tutorials',Practice:'Practice',PracticeProblems:'Practice',Formulas:'Formulas',Revision:'Revision',Materials:'Materials',Visuals:'Visuals',Analysis:'Analysis'};
+ const labelFor={Practice:'Practice Sheets',Formulas:'Formula Sheets',Revision:'Short Notes',PracticeProblems:'Practice Problems & Mock Exams',Materials:'Study Materials'};
+ for(const [n,[route,label]] of (ctx.sections??[['Tutorials'],['Practice'],['Formulas'],['Revision']]).entries()){
+  const b=button(undefined,()=>navigate(route),list);b.className='ed-row';b.dataset.route=route;
+  e('span',String(n+1).padStart(2,'0'),b).className='ed-num';svgIcon(iconFor[route]??'Revision',b);
+  e('span',labelFor[route]??label??route,b).className='ed-label';e('span','›',b).className='ed-meta'}
 }
 
 // Tutorials: existing course tutorial problems plus tutorial documents stored on the device.

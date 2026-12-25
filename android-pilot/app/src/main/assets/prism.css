@@ -1,0 +1,226 @@
+/* ============================================================================
+   THE PRISM · Royal Black design system + Fluid Experience System (v1)
+   Loaded after every legacy stylesheet except theme-light.css.
+   - Tokens: palette, type, motion. Dark tokens are scoped to the dark theme;
+     the existing light theme keeps working.
+   - Course Universe (Notes) colours are NOT defined here: they stay scoped to
+     .notes-themed in notes-theme.css.
+   ========================================================================== */
+:root{
+ --pg-hi:#FFF1A0;--pg-gold:#FFD700;--pg-depth:#E6BB16;
+ --pg-metal:linear-gradient(180deg,#FFF1A0 0%,#FFD700 46%,#E6BB16 100%);
+ --hair:1px;
+ /* Unified motion timings */
+ --t-press:100ms;--t-select:150ms;--t-toggle:200ms;--t-expand:250ms;--t-page:320ms;--t-shared:400ms;--t-number:500ms;
+ --ease-out:cubic-bezier(.2,.8,.2,1);--ease-in-out:cubic-bezier(.4,0,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);
+ /* critically-damped-ish spring with tiny overshoot */
+ --ease-spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 20.4%,1.035 23.1%,1.032 26.4%,1.003 37%,.996 45%,1);
+}
+html:not([data-theme=light]):root{
+ --bg:#000;--surface:#000;--surface2:#0B0B0B;--line:#1A1A1A;--rule:#1A1A1A;--ink:#FFFFFF;--quiet:#9C9C9C;--muted:#9C9C9C;
+ --gold:#FFD700;--gold-2:#FFF1A0;--accent:#FFD700;--teal:#FFD700;--card-accent:#FFD700;--accent-soft:#FFD70012;
+ --shadow:none;background:#000;
+}
+html:not([data-theme=light]) body{background:#000}
+@media (prefers-reduced-motion:reduce){:root{--t-press:0ms;--t-select:0ms;--t-toggle:0ms;--t-expand:0ms;--t-page:0ms;--t-shared:0ms;--t-number:0ms}}
+html.reduce-motion{--t-press:0ms;--t-select:0ms;--t-toggle:0ms;--t-expand:0ms;--t-page:0ms;--t-shared:0ms;--t-number:0ms}
+
+/* ---------------- Diamond Micro-Edge ----------------
+   Polished gold interior + ~0.2px white contour that follows each glyph +
+   ~0.65px white halo outside the glyph (drop-shadow, so the gold interior is
+   never washed). Static: no pulsing. Applied only to selected accent labels. */
+.dme,
+html:not([data-theme=light]) :is(header h2,.drawer-heading small,#hub-drawer .drawer-course-group .drawer-group-title,
+ #hub-drawer nav#nav button[aria-current=page] span:last-child,.ch-head small,.ch-att-main small,.ch-continue small,
+ .hub-sheet-kicker,.hub-option[aria-selected=true] .hub-option-text strong,.workspace-context small,.ed-row[aria-current=true] .ed-label,
+ .ps-kicker){
+ color:var(--pg-gold);background:var(--pg-metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ -webkit-text-stroke:.2px rgba(255,255,255,.55);filter:drop-shadow(0 0 .65px rgba(255,255,255,.30));font-weight:500;
+}
+/* Small caps-size labels get a proportionally thinner contour so it stays sub-pixel */
+html:not([data-theme=light]) :is(.ch-att-main small,.ch-continue small,.hub-sheet-kicker,.workspace-context small,.drawer-heading small,#hub-drawer .drawer-course-group .drawer-group-title,.ps-kicker){-webkit-text-stroke-width:.15px;font-weight:600}
+html[data-theme=light] .dme{color:#8A6A00;-webkit-text-fill-color:#8A6A00}
+
+/* ---------------- Header: Prism brand + intelligent collapse ---------------- */
+header{transition:transform var(--t-expand) var(--ease-out),opacity var(--t-expand) var(--ease-out);will-change:transform;
+ padding-top:max(10px,env(safe-area-inset-top))!important;min-height:56px!important;margin-bottom:12px!important;border-bottom:var(--hair) solid var(--line)!important}
+html:not([data-theme=light]) header{background:rgba(0,0,0,.92)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header.is-collapsed{transform:translateY(calc(-100% - 1px))}
+header .prism-logo{width:34px!important;height:34px!important;flex:none;filter:none!important}
+header h2{font-size:.8rem!important;letter-spacing:.24em!important}
+header>div{flex:1;min-width:0}
+#hub-search-open{margin:0;width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:transparent!important;border:0!important;color:var(--ink);border-radius:50%}
+#hub-search-open svg{width:22px!important;height:22px!important}
+#menu-toggle{background:transparent!important;border:0!important}
+
+/* ---------------- Immediate touch feedback ---------------- */
+button,.hub-option,.ed-row,[role=option]{transition:transform var(--t-press) var(--ease-out),opacity var(--t-press) var(--ease-out),background-color var(--t-select) var(--ease-out),color var(--t-select) var(--ease-out)}
+button:active:not(:disabled),.ed-row:active{transform:scale(.975);opacity:.86}
+.notes-tool button:active,.katex button:active{transform:none}
+html{-webkit-tap-highlight-color:transparent}
+
+/* ---------------- Sidebar ---------------- */
+#hub-drawer{background:#000!important;border-right:var(--hair) solid var(--line)!important}
+#hub-drawer[open]{animation:drawer-in var(--t-page) var(--ease-out)}
+#hub-drawer.is-closing{animation:drawer-out 220ms var(--ease-exit) forwards}
+#hub-drawer::backdrop{background:rgba(0,0,0,.62)!important;backdrop-filter:none!important;animation:fade-in var(--t-page) var(--ease-out)}
+@keyframes drawer-in{from{transform:translateX(-100%)}}
+@keyframes drawer-out{to{transform:translateX(-100%)}}
+@keyframes fade-in{from{opacity:0}}
+.drawer-brand{display:flex;align-items:center;gap:12px}
+.drawer-brand img{width:40px;height:40px}
+#hub-drawer nav#nav button{min-height:40px!important;padding:6px 12px!important;border-radius:0!important}
+#hub-drawer nav#nav button[aria-current=page]{background:transparent!important;box-shadow:inset 2px 0 0 var(--pg-gold)!important}
+
+/* ---------------- Editorial Command (selection outside Notes) ---------------- */
+html:not([data-theme=light]) .hub-sheet{background:#000;border:0;border-top:var(--hair) solid #2a2a2a;border-radius:16px 16px 0 0;box-shadow:none}
+.hub-sheet[open]{animation:sheet-in var(--t-shared) var(--ease-spring)}
+.hub-sheet.is-closing{animation:sheet-out 200ms var(--ease-exit) forwards}
+.hub-sheet::backdrop{background:rgba(0,0,0,.6)!important;backdrop-filter:none!important}
+@keyframes sheet-in{from{transform:translateY(100%)}}
+@keyframes sheet-out{to{transform:translateY(100%)}}
+.hub-sheet-content{gap:8px!important;padding:6px 0 max(12px,env(safe-area-inset-bottom))!important}
+.hub-sheet-grip{display:block!important;width:32px;height:3px;opacity:.35;margin:4px auto 2px;touch-action:none;padding:8px 40px;background-clip:content-box}
+.hub-sheet-head{padding:0 16px}
+.hub-sheet-head h2{font-size:1.05rem!important;font-weight:600;margin:2px 0 0!important}
+.hub-sheet-kicker{font-size:.62rem!important;letter-spacing:.18em!important}
+.hub-option-search{margin:0 16px!important;width:calc(100% - 32px)!important;min-height:40px!important;border:0!important;border-bottom:var(--hair) solid var(--line)!important;border-radius:0!important;background:transparent!important}
+.hub-option-list{gap:0!important;counter-reset:ed}
+.hub-option{position:relative;min-height:44px!important;padding:6px 16px!important;gap:12px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;border-bottom:var(--hair) solid #141414!important}
+.hub-option::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--pg-metal);transform:scaleY(0);transition:transform var(--t-select) var(--ease-out)}
+.hub-option[aria-selected=true]::before{transform:scaleY(1)}
+.hub-option-num{width:1.6em;flex:none;font:500 .7rem/1 ui-monospace,monospace;color:#6b6b6b;font-variant-numeric:tabular-nums}
+.hub-option[aria-selected=true] .hub-option-num{color:var(--pg-gold)}
+.hub-option-thumb{width:26px!important;height:26px!important;border-radius:4px!important;border-color:#262626!important;font-size:.55rem!important}
+.hub-option-text{gap:0!important}
+.hub-option-text strong{font-size:.9rem!important;font-weight:500}
+.hub-option-text small{font-size:.7rem!important}
+.hub-option-check{border:0!important;background:transparent!important;width:18px!important;height:18px!important;color:var(--pg-gold)!important;font-size:.85rem!important}
+.hub-option[aria-selected=true] .hub-option-check{background:transparent!important}
+.hub-sheet-actions{padding:8px 16px 0!important}
+
+/* ---------------- Fluid page transitions (View Transitions API) ---------------- */
+main{view-transition-name:page}
+header{view-transition-name:appbar}
+::view-transition-group(*){animation-duration:var(--t-page);animation-timing-function:var(--ease-out)}
+::view-transition-old(page),::view-transition-new(page){animation-duration:var(--t-page);animation-timing-function:var(--ease-out)}
+html[data-nav=forward]::view-transition-old(page){animation-name:vt-out-left}
+html[data-nav=forward]::view-transition-new(page){animation-name:vt-in-right}
+html[data-nav=back]::view-transition-old(page){animation-name:vt-out-right}
+html[data-nav=back]::view-transition-new(page){animation-name:vt-in-left}
+html[data-nav=lateral]::view-transition-old(page){animation-name:vt-fade-out}
+html[data-nav=lateral]::view-transition-new(page){animation-name:vt-fade-in}
+html[data-nav=shared]::view-transition-old(page){animation:vt-fade-out 180ms var(--ease-exit) both}
+html[data-nav=shared]::view-transition-new(page){animation:vt-fade-in var(--t-shared) var(--ease-out) both}
+::view-transition-group(course-hero){animation-duration:var(--t-shared);animation-timing-function:var(--ease-spring)}
+@keyframes vt-in-right{from{transform:translateX(28%);opacity:0}}
+@keyframes vt-out-left{to{transform:translateX(-12%) scale(.97);opacity:0}}
+@keyframes vt-in-left{from{transform:translateX(-12%) scale(.97);opacity:0}}
+@keyframes vt-out-right{to{transform:translateX(28%);opacity:0}}
+@keyframes vt-fade-in{from{opacity:0}}
+@keyframes vt-fade-out{to{opacity:0}}
+/* Fallback when View Transitions are unavailable */
+main.enter-forward{animation:vt-in-right var(--t-page) var(--ease-out)}
+main.enter-back{animation:vt-in-left var(--t-page) var(--ease-out)}
+/* Predictive back: page follows the gesture */
+main.back-gesture{transform-origin:50% 50%;transform:translateX(calc(var(--bp,0)*var(--be,1)*32px)) scale(calc(1 - var(--bp,0)*.08));border-radius:calc(var(--bp,0)*28px);overflow:hidden;transition:none}
+main.back-release{transition:transform var(--t-expand) var(--ease-out),border-radius var(--t-expand) var(--ease-out)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}main.enter-forward,main.enter-back{animation:none}}
+
+/* ---------------- Course Home ---------------- */
+.course-home{display:grid;gap:0!important}
+.ch-head{padding:4px 0 12px!important}
+.ch-head h1{font-size:1.5rem!important;font-weight:600!important;letter-spacing:-.01em}
+.ch-attendance{min-height:clamp(104px,15svh,150px)!important;padding:14px 0!important;border:0!important;border-top:var(--hair) solid var(--line)!important;border-bottom:var(--hair) solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.ch-att-main strong{font-weight:300!important;font-size:clamp(2.2rem,10vw,3rem)!important;letter-spacing:-.02em;color:#fff}
+.ch-att-main strong[data-state=good]{color:#fff!important}.ch-att-main strong[data-state=warn]{color:#FF6B6B!important}
+.ch-att-bar{height:3px!important;background:#1d1d1d!important}
+.ch-att-bar i{background:var(--pg-metal)!important;transform-origin:left;transition:width var(--t-number) var(--ease-out)}
+.ch-notes{border:0!important;border-radius:0!important;background:transparent!important;border-bottom:var(--hair) solid var(--line)!important}
+.ch-notes-open{padding:16px 0!important;min-height:72px!important}
+.ch-notes-open strong{font-size:1.25rem!important;font-weight:600!important}
+.ch-progress{grid-column:2;height:2px;background:#1d1d1d;margin-top:6px;position:relative;overflow:hidden}
+.ch-progress i{position:absolute;inset:0 auto 0 0;background:var(--pg-metal);transition:width var(--t-number) var(--ease-out)}
+.ch-continue{padding:10px 0 14px!important;background:transparent!important;border-top:var(--hair) solid #141414!important}
+.ch-sections{margin:14px 0 0;padding:0;list-style:none;counter-reset:ed}
+.ch-sections>h2{font-size:.62rem!important;letter-spacing:.2em;text-transform:uppercase;color:var(--quiet);margin:6px 0 4px!important;font-weight:600}
+.ed-row{display:grid;grid-template-columns:2.2em 22px 1fr auto;align-items:center;gap:12px;width:100%;margin:0;min-height:44px;padding:4px 0!important;text-align:left;border:0!important;border-bottom:var(--hair) solid #141414!important;border-radius:0!important;background:transparent!important;color:var(--ink);position:relative}
+.ed-row .ed-num{font:500 .7rem/1 ui-monospace,monospace;color:#666;font-variant-numeric:tabular-nums}
+.ed-row .ch-icon{width:20px!important;height:20px!important;color:var(--pg-gold)}
+.ed-row .ed-label{font-size:.95rem;font-weight:500}
+.ed-row .ed-meta{font-size:.72rem;color:var(--quiet);font-variant-numeric:tabular-nums}
+.ed-row::after{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--pg-metal);transform:scaleY(0);transition:transform var(--t-select) var(--ease-out)}
+.ed-row:active::after,.ed-row:focus-visible::after{transform:scaleY(1)}
+
+/* ---------------- Magnetic Carousel (Notes only) ---------------- */
+.mc{position:relative;display:grid;grid-template-columns:28px 1fr 28px;align-items:center;margin:2px 0 4px;min-height:48px;grid-column:1/-1;user-select:none}
+.mc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 calc(50% - 60px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);touch-action:pan-x;outline:none}
+.mc-track::-webkit-scrollbar{display:none}
+.mc-item{flex:0 0 auto;min-width:120px;max-width:70vw;scroll-snap-align:center;padding:10px 12px;margin:0;border:0!important;background:transparent!important;color:#fff;font-size:.86rem;line-height:1.2;white-space:nowrap;text-align:center;opacity:calc(.35 + .65*var(--f,0));transform:scale(calc(.86 + .14*var(--f,0)));min-height:40px;transition:none}
+.mc-item[aria-selected=true]{font-weight:600}
+.mc-focus{position:absolute;left:50%;top:6px;bottom:6px;width:124px;transform:translateX(-50%);pointer-events:none;border-left:1px solid;border-right:1px solid;border-image:linear-gradient(180deg,transparent,var(--nt-primary,#FFD700),transparent) 1;opacity:.85}
+.mc-step{width:28px;min-height:40px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:var(--nt-primary,#FFD700);font-size:1.1rem;opacity:.75}
+.mc-step:disabled{opacity:.2}
+.mc-dots{grid-column:1/-1;display:flex;justify-content:center;gap:5px;height:6px}
+.mc-dots i{width:4px;height:4px;border-radius:50%;background:#444;transition:background var(--t-select),transform var(--t-select)}
+.mc-dots i.on{background:var(--nt-primary,#FFD700);transform:scale(1.3)}
+.notes-themed .mc-item[aria-selected=true]{color:var(--nt-primary)}
+.notes-tool .tool-controls label:has(.mc){grid-template-columns:1fr}
+
+/* ---------------- Universal search ---------------- */
+.ps{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 0;view-transition-name:search}
+.ps[hidden]{display:none}
+.ps-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:var(--hair) solid var(--line)}
+.ps-bar input{flex:1;margin:0;min-height:44px;border:0!important;background:transparent!important;font-size:1rem;color:#fff;padding:0 6px;outline:none}
+.ps-bar button{margin:0;width:44px;padding:0;background:transparent!important;border:0!important;color:var(--quiet);font-size:1.3rem}
+.ps-chips{display:flex;gap:14px;padding:8px 16px;overflow-x:auto;scrollbar-width:none;border-bottom:var(--hair) solid #111}
+.ps-chips button{margin:0;padding:4px 0!important;min-height:32px!important;border:0!important;background:transparent!important;color:var(--quiet);font-size:.78rem;white-space:nowrap;border-radius:0!important}
+.ps-chips button[aria-pressed=true]{color:var(--pg-gold);box-shadow:inset 0 -1px var(--pg-gold)}
+.ps-results{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px max(16px,env(safe-area-inset-bottom))}
+.ps-group{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--quiet);margin:14px 0 2px;font-weight:600}
+.ps-hit{display:grid;grid-template-columns:3.6em 1fr;gap:10px;align-items:baseline;width:100%;margin:0;padding:9px 0!important;min-height:44px;text-align:left;border:0!important;border-bottom:var(--hair) solid #121212!important;border-radius:0!important;background:transparent!important;color:#fff}
+.ps-hit small{font:500 .62rem/1.2 ui-monospace,monospace;color:var(--pg-gold);letter-spacing:.04em}
+.ps-hit span{font-size:.9rem;line-height:1.35}.ps-hit em{display:block;font-style:normal;font-size:.72rem;color:var(--quiet);margin-top:2px}
+.ps-hit mark{background:transparent;color:var(--pg-gold)}
+.ps-empty{color:var(--quiet);padding:24px 0;font-size:.85rem}
+::view-transition-group(search){animation-duration:var(--t-shared);animation-timing-function:var(--ease-spring)}
+
+/* ---------------- Diagram viewer ---------------- */
+.dv{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.96);touch-action:none;display:grid;place-items:center;overflow:hidden;animation:fade-in var(--t-expand) var(--ease-out)}
+.dv.is-closing{animation:vt-fade-out 180ms var(--ease-exit) forwards}
+.dv-stage{max-width:100vw;max-height:100vh;transform-origin:0 0;will-change:transform}
+.dv-stage>*{display:block;width:min(100vw,1000px)!important;max-width:none!important;height:auto!important;background:#05070c}
+.dv-close{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2;width:44px;min-height:44px;padding:0;margin:0;border-radius:50%;background:rgba(20,20,20,.8)!important;border:0!important;color:#fff;font-size:1.4rem}
+.dv-hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:.72rem;color:#777;pointer-events:none}
+.notes-figure-svg,.notes-diagram-svg,.notes-visual img,.book-figure svg{cursor:zoom-in}
+
+/* ---------------- Contextual floating action ---------------- */
+.cfab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:30;display:flex;gap:0;background:rgba(0,0,0,.9);border:var(--hair) solid #2a2a2a;border-radius:22px;overflow:hidden;transition:transform var(--t-expand) var(--ease-out),opacity var(--t-expand) var(--ease-out)}
+.cfab.is-hidden{transform:translateY(140%);opacity:0;pointer-events:none}
+.cfab button{margin:0;min-height:44px;min-width:44px;padding:0 12px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff;font-size:.78rem;display:flex;align-items:center;gap:6px}
+.cfab button+button{border-left:var(--hair) solid #222!important}
+.cfab svg{width:18px;height:18px}
+
+/* ---------------- Skeletons (only when content genuinely loads) ---------------- */
+.notes-v2 .notes-loading{font-size:0!important;padding:18px 0!important;display:grid;gap:12px}
+.notes-v2 .notes-loading::before,.notes-v2 .notes-loading::after{content:'';display:block;height:14px;border-radius:3px;background:linear-gradient(90deg,#0d0d0d,#1a1a1a,#0d0d0d);background-size:200% 100%;animation:skel 1.2s linear infinite}
+.notes-v2 .notes-loading::before{width:62%;height:22px}
+@keyframes skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.notes-v2 .notes-loading::before,.notes-v2 .notes-loading::after{animation:none}}
+
+/* ---------------- Launch reveal (no startup delay: overlay never blocks input) ---------------- */
+#prism-reveal{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;pointer-events:none;animation:reveal-out 520ms var(--ease-out) 140ms forwards}
+#prism-reveal img{width:96px;height:96px;animation:reveal-logo 520ms var(--ease-out) both}
+@keyframes reveal-logo{from{transform:scale(.9);opacity:.0}40%{opacity:1}to{transform:scale(1.04)}}
+@keyframes reveal-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#prism-reveal{display:none}}
+
+/* Scrolling: native momentum, contained overscroll on inner scrollers */
+html{scroll-behavior:auto}
+.notes-math,.notes-table,.hub-option-list{overscroll-behavior-x:contain}
+
+/* Sticky secondary bars follow the collapsing app bar (transform only: no layout per frame) */
+.chat-bar{top:var(--hdr-h,61px)!important;transition:transform var(--t-expand) var(--ease-out)}
+body:has(>header.is-collapsed) .chat-bar{transform:translateY(calc(-1*var(--hdr-h,61px)))}
+.ch-att-main strong:not([data-state]){color:#5a5a5a}
+.ch-sections .ed-row:hover{background:transparent!important}

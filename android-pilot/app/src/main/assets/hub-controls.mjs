@@ -1,5 +1,6 @@
 // Shared native-free in-app selection, calendar, time, and confirmation surfaces.
 // Native form elements retain values and events for existing data logic and automation.
+import {magneticCarousel} from './magnetic-carousel.mjs';import {haptic,reducedMotion} from './fluid.mjs';
 const names={AML2050:'Applied Mathematics for Engineers',AML2060:'Experimental Methods',AML2070:'Biomechanics',AML2080:'Heat Transfer',AMP2090:'Experiments in Solid and Fluid Mechanics',ELL1000:'Introduction to Electrical Engineering',PYL1002:'Waves and Oscillations'};
 const accents={AML2050:'#b7a5ff',AML2060:'#65e0cb',AML2070:'#b7a5ff',AML2080:'#ffad68',AMP2090:'#64d9fa',ELL1000:'#72dcff',PYL1002:'#e8a3f9',all:'#8cb9ff'};
 const approved=new Set(['AML2070','AML2080','AMP2090','ELL1000','PYL1002']);
@@ -13,14 +14,14 @@ function sheet(title,kicker='ACADEMIC HUB',trigger=null){
  const head=el('div','hub-sheet-head',content),copy=el('div','hub-sheet-heading',head);
  el('small','hub-sheet-kicker',copy,kicker);el('h2','',copy,title);
  let resolve;const promise=new Promise(r=>resolve=r);
- const state={d,content,promise,finish(value){if(current!==state)return;current=null;d.close();d.remove();if(trigger?.isConnected){trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true})}resolve(value)}};
+ const state={d,content,promise,finish(value){if(current!==state)return;current=null;if(reducedMotion()){d.close();d.remove()}else{d.classList.add('is-closing');setTimeout(()=>{d.close();d.remove()},190)}if(trigger?.isConnected){trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true})}resolve(value)}};
  btn(head,'×','hub-sheet-close',()=>state.finish(null)).setAttribute('aria-label','Close dialog');
  d.addEventListener('cancel',e=>{e.preventDefault();state.finish(null)});
  d.addEventListener('click',e=>{if(e.target!==d)return;let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)state.finish(null)});
- current=state;trigger?.setAttribute('aria-expanded','true');d.showModal();return state;
+ current=state;trigger?.setAttribute('aria-expanded','true');d.showModal();dragDismiss(d,content,()=>state.finish(null));return state;
 }
 export function closeHubDialog(){if(!current)return false;current.finish(null);return true}
-function commit(n,v){if(!n.isConnected)return;n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));refreshControls()}
+function commit(n,v){if(!n.isConnected)return;haptic('tick');n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));refreshControls()}
 function titleFor(n){let label=n.getAttribute('aria-label');if(label)return label;const l=n.labels?.[0];if(l){const c=l.cloneNode(true);c.querySelectorAll('select,input,textarea,button,.hub-control').forEach(x=>x.remove());label=c.textContent.trim()}return label||n.getAttribute('placeholder')||(n.tagName==='SELECT'?'Select an option':n.type==='date'?'Choose date':n.type==='time'?'Choose time':'Choose file')}
 const pad=n=>String(n).padStart(2,'0');
 const formatDate=v=>v?new Date(v+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Choose date';
@@ -30,7 +31,7 @@ export function refreshControls(){document.querySelectorAll('[data-hub-control]'
 function selectSheet(n,trigger,title){let s=sheet(title,'SELECT / WORKSPACE',trigger);
  const list=el('div','hub-option-list',s.content);list.setAttribute('role','listbox');list.setAttribute('aria-label',title);
  let entries=[...n.options];if(entries.length>=9){let q=el('input','hub-option-search',s.content);q.type='search';q.placeholder='Find an option';q.setAttribute('aria-label','Find an option');s.content.insertBefore(q,list);q.oninput=()=>draw(q.value)}
- function draw(query=''){list.replaceChildren();let visible=entries.filter(o=>(o.textContent+' '+(names[o.value]||'')).toLowerCase().includes(query.toLowerCase()));for(const o of visible){let code=o.value,selected=o.selected,b=btn(list,'','hub-option',()=>{s.finish(code);commit(n,code)});b.setAttribute('role','option');b.setAttribute('aria-selected',String(selected));b.disabled=o.disabled;let thumb=el('span','hub-option-thumb',b);thumb.style.setProperty('--option-accent',accents[code]||'var(--accent)');if(approved.has(code)){let img=el('img','',thumb);img.src='artwork/'+code+'.svg';img.alt=''}else thumb.textContent=code==='all'?'▦':names[code]?code.slice(0,3):'•';let text=el('span','hub-option-text',b);el('strong','',text,names[code]?code:o.textContent);if(names[code]||code==='all')el('small','',text,names[code]||'Combined attendance and course overview');el('span','hub-option-check',b,selected?'✓':'');}if(!visible.length)el('p','hub-option-empty',list,'No matching options.')}
+ function draw(query=''){list.replaceChildren();let visible=entries.filter(o=>(o.textContent+' '+(names[o.value]||'')).toLowerCase().includes(query.toLowerCase()));for(const [oi,o] of visible.entries()){let code=o.value,selected=o.selected,b=btn(list,'','hub-option',()=>{s.finish(code);commit(n,code)});b.setAttribute('role','option');b.setAttribute('aria-selected',String(selected));b.disabled=o.disabled;el('span','hub-option-num',b,String(oi+1).padStart(2,'0'));let thumb=el('span','hub-option-thumb',b);thumb.style.setProperty('--option-accent',accents[code]||'var(--accent)');if(approved.has(code)){let img=el('img','',thumb);img.src='artwork/'+code+'.svg';img.alt=''}else if(code==='all')thumb.textContent='▦';else thumb.remove();let text=el('span','hub-option-text',b);el('strong','',text,names[code]?code:o.textContent);if(names[code]||code==='all')el('small','',text,names[code]||'Combined attendance and course overview');el('span','hub-option-check',b,selected?'✓':'');}if(!visible.length)el('p','hub-option-empty',list,'No matching options.')}
  list.addEventListener('keydown',ev=>{if(!['ArrowDown','ArrowUp','Home','End'].includes(ev.key))return;ev.preventDefault();const opts=[...list.querySelectorAll('button:not(:disabled)')];if(!opts.length)return;let i=opts.indexOf(document.activeElement);let next=ev.key==='Home'?0:ev.key==='End'?opts.length-1:Math.max(0,Math.min(opts.length-1,i+(ev.key==='ArrowDown'?1:-1)));opts[next].focus()});draw();
 }
 function dateSheet(n,trigger,title){const s=sheet(title,'CALENDAR / SELECT DATE',trigger);let selected=n.value||new Date().toISOString().slice(0,10),month=new Date(selected.slice(0,7)+'-01T00:00:00Z');if(!Number.isFinite(+month))month=new Date();
@@ -57,7 +58,7 @@ function timeSheet(n,trigger,title){const s=sheet(title,'TIMETABLE · 24-HOUR CL
  el('div','hub-wheel-band',clocks).setAttribute('aria-hidden','true');
  const f=el('div','hub-sheet-actions',s.content);btn(f,'Cancel','hub-secondary',()=>s.finish(null));btn(f,'Apply time','hub-primary',()=>{const v=pad(hours.value)+':'+pad(mins.value);s.finish(v);commit(n,v)});
 }
-function enhance(n){if(n.dataset.hubControl||n.multiple||n.closest('.hub-sheet'))return;const title=titleFor(n);if(!n.hasAttribute('aria-label'))n.setAttribute('aria-label',title);n.dataset.hubControl='true';const wrap=el('span','hub-control',null);wrap.dataset.kind=n.tagName==='SELECT'?'select':n.type;n.before(wrap);wrap.append(n);n.tabIndex=-1;n.setAttribute('aria-hidden','true');
+function enhance(n){if(n.dataset.hubControl||n.multiple||n.closest('.hub-sheet'))return;if(n.tagName==='SELECT'&&n.closest('.notes-themed')&&n.getAttribute('aria-label')!=='Current section'&&n.options.length>1&&n.options.length<=40){magneticCarousel(n,el,commit);return}const title=titleFor(n);if(!n.hasAttribute('aria-label'))n.setAttribute('aria-label',title);n.dataset.hubControl='true';const wrap=el('span','hub-control',null);wrap.dataset.kind=n.tagName==='SELECT'?'select':n.type;n.before(wrap);wrap.append(n);n.tabIndex=-1;n.setAttribute('aria-hidden','true');
  const trigger=btn(wrap,'','hub-control-trigger',()=>{if(n.disabled)return;if(n.type==='file'){n.click();return}if(n.tagName==='SELECT')selectSheet(n,trigger,title);else if(n.type==='date')dateSheet(n,trigger,title);else timeSheet(n,trigger,title)});trigger.setAttribute('aria-label','Choose '+title);if(n.type!=='file'){trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false')}
  el('span','hub-control-symbol',trigger,n.type==='date'?'▦':n.type==='time'?'◷':n.type==='file'?'↥':'◈');el('span','hub-control-value',trigger,labelValue(n));el('span','hub-control-chevron',trigger,n.type==='file'?'＋':'⌄');
  n.addEventListener('input',()=>sync(n));n.addEventListener('change',()=>sync(n));sync(n)
@@ -67,3 +68,12 @@ function message(title,message,kind,initial=''){let s=sheet(title,'ACADEMIC HUB 
 export const hubConfirm=async messageText=>Boolean(await message('Confirm action',String(messageText),'confirm'));
 export const hubAlert=messageText=>message('Notice',String(messageText),'alert');
 export const hubPrompt=(messageText,initial='')=>message('Edit details',String(messageText),'prompt',initial);
+
+// Gesture-responsive sheet: the sheet follows the finger from its grip/header and settles with a spring
+// or dismisses past a distance/velocity threshold. Content scrolling is untouched.
+function dragDismiss(d,content,dismiss){let y0=null,t0=0,dy=0;const zone=e=>e.target.closest('.hub-sheet-grip,.hub-sheet-head')&&!e.target.closest('button');
+ content.addEventListener('pointerdown',e=>{if(!zone(e))return;y0=e.clientY;t0=performance.now();dy=0;d.style.transition='none';content.setPointerCapture(e.pointerId)});
+ content.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);d.style.transform='translateY('+dy+'px)'});
+ const end=()=>{if(y0===null)return;const v=dy/Math.max(1,performance.now()-t0);y0=null;d.style.transition='transform 260ms cubic-bezier(.2,.8,.2,1)';
+  if(dy>110||v>.6){d.style.transform='translateY(100%)';setTimeout(dismiss,200)}else d.style.transform=''};
+ content.addEventListener('pointerup',end);content.addEventListener('pointercancel',end)}

@@ -1,0 +1,14 @@
+import {launch} from './qa-helpers.mjs';import {mkdirSync} from 'node:fs';
+const out=process.env.OUT||'/tmp/shots';mkdirSync(out,{recursive:true});
+const h=await launch();const p=h.page;const shot=async n=>{await p.waitForTimeout(900);await p.screenshot({path:out+'/'+n+'.png'})};
+await h.nav('Home');await shot('01-home');
+await p.getByRole('button',{name:'Open navigation'}).click();await shot('02-drawer');await p.keyboard.press('Escape');await p.waitForTimeout(400);
+await h.open('AML2080');await shot('03-course-AML2080');
+await h.chapter(2);await shot('04-notes-AML2080');
+await p.mouse.wheel(0,2500);await shot('05-notes-AML2080-scrolled');
+await p.mouse.wheel(0,-300);await shot('06-notes-scroll-up');
+await p.locator('#hub-search-open').click();await p.keyboard.type('fourier');await shot('07-search');
+await p.keyboard.press('Escape');
+await p.waitForTimeout(500);await h.open('AML2050');await p.locator('main .ch-sections .ed-row').first().waitFor();
+await p.evaluate(()=>document.querySelector('body>header').classList.remove('is-collapsed'));await p.getByRole('button',{name:'Open navigation'}).click();await p.getByRole('button',{name:'Choose Select course'}).click();await shot('08-editorial');
+console.log('errors',h.errors);await h.close();
