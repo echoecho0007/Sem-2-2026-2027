@@ -75,3 +75,9 @@ Academic content, notes data, figures, artwork files, signing config and package
 Tests: tests/fluid-ui.test.mjs (VT forced on, 31 checks) + all existing suites (tools/run-ci-tests.sh mirrors CI).
 Automation note: page View Transitions are skipped when navigator.webdriver is true (like Espresso animator scale 0) unless window.__forceVT is set; fluid-ui.test sets it.
 Screenshots: OUT=dir node tests/ux-shots.mjs ; qa-screenshots/fluid/*.png.
+
+## Post-release correction — branch fix/post-release-correction (based on ui/ultimate-overhaul)
+- Notes purification layer: courses/purify.mjs (+ purify-overrides.mjs). Practice, answer keys and self-assessment are REMOVED from Notes and NOT moved into Practice Problems (user directive). The existing Practice banks are unchanged.
+- CI checks: tools/notes-purify/audit.mjs --strict, tests/rendered-notes-audit.mjs (all 69 chapters).
+- Performance: tests/nav-perf.mjs probe. Measurements and fixes are in docs/post-release-correction.md.
+- Next step if needed: progressive section rendering for very long chapters.
