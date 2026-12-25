@@ -3,7 +3,7 @@
   "course": "AML2050",
   "chapters": 14,
   "lines": 16876,
-  "covered": 16682,
+  "covered": 16684,
   "removed": 163,
   "missing": [
    {
@@ -29,6 +29,10 @@
    {
     "line": 2080,
     "text": "Interactive tool description: The graph displays three sinusoidal curves over . Green represents the cosine component, o"
+   },
+   {
+    "line": 2960,
+    "text": "Let be consecutive positive peak amplitudes."
    },
    {
     "line": 3163,
@@ -87,10 +91,6 @@
     "text": "Interactive tool recreation description: Display a time axis divided into a grey elapsed interval and cyan additional in"
    },
    {
-    "line": 11471,
-    "text": "Interactive tool recreation description: Create a reliability simulator with survival-function and hazard-rate tabs. Pro"
-   },
-   {
     "line": 12579,
     "text": "Interactive tool recreation description: Generate two independent standard Gaussian sequences , using a fixed random see"
    },
@@ -101,10 +101,6 @@
    {
     "line": 17686,
     "text": "Interactive tool recreation description: Draw a space-time plane with horizontal and vertical. Display a movable observa"
-   },
-   {
-    "line": 18368,
-    "text": "Interactive tool recreation description: Plot the normalized Gaussian heat kernel on a Cartesian coordinate system. Use "
    },
    {
     "line": 18508,
@@ -125,17 +121,13 @@
    {
     "line": 21037,
     "text": "Interactive tool recreation description: Plot the original function on the positive half-domain using a solid cyan line."
-   },
-   {
-    "line": 28425,
-    "text": "Interactive tool recreation description: Plot a repeating unit-height square pulse with a 50% duty cycle over a 12-secon"
    }
   ],
   "math": 3612,
   "mathErrors": [],
   "tools": 132,
   "visuals": 169,
-  "coverage": 99.82
+  "coverage": 99.83
  },
  {
   "course": "AML2060",
@@ -159,7 +151,7 @@
   "course": "AML2070",
   "chapters": 9,
   "lines": 11194,
-  "covered": 10833,
+  "covered": 10836,
   "removed": 356,
   "missing": [
    {
@@ -169,37 +161,42 @@
    {
     "line": 9723,
     "text": "This mapping is supported by the uploaded course plan. fileciteturn5file0 The worked examples, schematic diagrams and"
-   },
-   {
-    "line": 13711,
-    "text": "Description of the interactive tool: Increasing the fluid-column height increases pressure at the lower measurement poin"
-   },
-   {
-    "line": 15200,
-    "text": "Description of the interactive tool: The dashed grey curve is the Newtonian parabolic velocity profile. The cyan curve i"
-   },
-   {
-    "line": 16633,
-    "text": "Description of the interactive tool: Increasing the number of divisions refines the rectangular computational mesh. The "
    }
   ],
   "math": 1862,
   "mathErrors": [],
   "tools": 120,
   "visuals": 197,
-  "coverage": 99.96
+  "coverage": 99.98
  },
  {
   "course": "AML2080",
   "chapters": 14,
   "lines": 6371,
-  "covered": 6271,
+  "covered": 6267,
   "removed": 100,
-  "missing": [],
-  "math": 916,
+  "missing": [
+   {
+    "line": 104,
+    "text": "For one-dimensional heat conduction in the -direction:"
+   },
+   {
+    "line": 672,
+    "text": "\\\\mathrm{W/(m^2\\\\cdot K^4)}1\\\\ \\\\mathrm W=1\\\\ \\\\mathrm{J/s}"
+   },
+   {
+    "line": 898,
+    "text": "For one-dimensional conduction in the -direction:"
+   },
+   {
+    "line": 944,
+    "text": "The heat flux is positive in the -direction because Fourier's law contains a negative sign:"
+   }
+  ],
+  "math": 917,
   "mathErrors": [],
   "tools": 17,
   "visuals": 0,
-  "coverage": 100
+  "coverage": 99.94
  }
 ]

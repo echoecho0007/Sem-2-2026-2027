@@ -19,10 +19,14 @@ for(const code of codes){
   const ch=(await import(path.resolve(`courses/${code}/notes/${m.file}`))).default;
   const removed=JSON.parse(fs.readFileSync(`tools/notes-import/reports/${code}/removed-${m.file.replace('.mjs','.json')}`,'utf8'));
   const removedLines=new Set(removed.map(r=>r.line));
-  const blob=norm(JSON.stringify(ch.blocks.map(b=>[b.value,b.originalValue,b.title,b.subtitle,b.intro,b.description,b.controls,b.rows?.map(r=>r.map(c=>c.value))])));
+  const blob=norm(JSON.stringify(ch.blocks.map(b=>[b.value,b.originalValue,b.title,b.subtitle,b.intro,b.description,b.originalDescription,b.controls,b.rows?.map(r=>r.map(c=>c.value))])));
   const [a,b]=ch.sourceLines;
   for(let i=a-1;i<b;i++){const t=lines[i].trim();if(!t||/^Worked for/.test(t))continue;rep.lines++;const n=norm(t.replace(/^!\[(.*?)\]\(.*\)$/,'$1').replace(/^(###|\*|-|>)\s+/,'').replace(/^(Interactive tool description|Description of the interactive tool|Visual description|Description of the (?:images?|diagrams?|figures?)|Image description)\s*:\s*/i,'').replace(/\byour course plan\b/g,'the course plan').replace(/\bYour course plan\b/g,'The course plan'));
    if(!n||blob.includes(n)){rep.covered++;continue}
+   // A restored inline formula can fill a blank in the original transcript.
+   // Accept only a block anchored to this exact source line whose remaining prose matches.
+   const restored=ch.blocks.some(x=>x.sourceLine===i+1&&x.kind==='text'&&typeof x.value==='string'&&/\\\(/.test(x.value)&&norm(x.value.replace(/\\\([\s\S]*?\\\)/g,''))===n);
+   if(restored){rep.covered++;continue}
    // removal records are per paragraph: accept lines inside a removed paragraph
    let k=i;while(k>=a-1&&lines[k].trim())k--;if(removedLines.has(k+2)||removedLines.has(i+1)){rep.removed++;continue}
    if(/^\|/.test(t)){rep.covered++;continue}
