@@ -20,6 +20,7 @@
   "186": "At high frequency ratios, where \\(r=\\omega/\\omega_n\\) is sufficiently greater than 1, the amplitude ratio approaches 1:",
   "191": "The textbook's practical guideline is that displacement measurement is suitable at frequencies well above the natural frequency (\\(\\omega\\gg\\omega_n\\), i.e. \\(r\\gg1\\)), with damping ratio around 0.7. The natural frequency should be low, which can be achieved using a soft spring.",
   "206": "The textbook's practical guideline is that acceleration measurement is suitable when the vibration frequency is well below the natural frequency (\\(\\omega\\ll\\omega_n\\), i.e. \\(r\\ll1\\)). A relatively high natural frequency is desirable, which can be achieved using a stiff spring.",
+  "211": "For \\(r\\ll1\\): \\(Z_0\\approx\\dfrac{A_0}{\\omega_n^2}\\). Relative movement is proportional to input acceleration.",
   "240": "where \\(d_p\\) is the piezoelectric charge sensitivity.",
   "241": "If the piezoelectric element has capacitance \\(C_p\\), its output voltage is:",
   "258": "\\(I\\) = mass moment of inertia about the spin axis.",

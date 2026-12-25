@@ -22,7 +22,10 @@
   "508": "The cutoff frequency is \\(k_c\\).",
   "552": "Take the Fourier transform with respect to \\(x\\), leaving time unchanged.",
   "640": "At \\(k=0\\), the second factor is interpreted through its limit \\(t\\).",
+  "643": "\\(\\cos(ckt)=\\dfrac{e^{ickt}+e^{-ickt}}2,\\)",
   "662": "Here \\(c\\) is a constant transport velocity and \\(D\\) is the diffusivity.",
+  "664": "\\(U_t+ickU=-Dk^2U.\\)",
+  "672": "\\(e^{-ickt}\\)",
   "673": "causes spatial translation by \\(ct\\).",
   "711": "in \\(\\mathbb R^3\\).",
   "724": "The characteristic diffusion distance remains proportional to \\(\\sqrt{\\alpha t}\\), but the peak decreases as \\(t^{-3/2}\\).",
@@ -35,7 +38,8 @@
   "824": "\\(W\\) is a learned local linear transformation.",
   "825": "\\(R_\\ell(k)\\) contains learned spectral weights.",
   "826": "\\(\\sigma\\) is a nonlinear activation function.",
-  "832": "For the exponential and Gaussian transform pairs, assume \\(a>0\\)."
+  "832": "For the exponential and Gaussian transform pairs, assume \\(a>0\\).",
+  "953": "\\(\\mathcal F\\{\\mathcal Lu\\}=P(i\\mathbf k)\\widehat u\\) for a constant-coefficient differential operator with polynomial symbol \\(P\\)."
  },
  "cells": {
   "91": {

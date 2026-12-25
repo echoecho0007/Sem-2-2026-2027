@@ -57,8 +57,10 @@
   "For , the jump is −1": "For the Green's function of \\(-u''=\\delta(x-\\xi)\\), the jump in \\(G_x\\) at \\(x=\\xi\\) is −1"
  },
  "at": {
+  "5": "\\(u_{tt}=c^2u_{xx}\\): propagation",
   "66": "At \\(t=0\\),",
   "145": "The argument for points on the other side of the initial disturbance is analogous.",
+  "163": "\\(v(x,s;s)=0,\\quad v_t(x,s;s)=F(x,s).\\)",
   "400": "for \\(t>0\\).",
   "497": "For a thickness of \\(2\\) cm,",
   "499": "For a thickness of \\(10\\) cm,",
@@ -66,7 +68,11 @@
   "795": "Differentiating twice with respect to \\(y\\),",
   "844": "For \\(0\\le q<1\\),",
   "874": "For \\(x\\neq\\xi\\),",
-  "881": "At \\(x=\\xi\\),"
+  "881": "At \\(x=\\xi\\),",
+  "1067": "Determine the direction and speed of \\(u=e^{-(x+4t)^2}\\).",
+  "1076": "Solve \\(u_{tt}=4u_{xx}\\) with \\(u(x,0)=\\cos(3x)\\), \\(u_t(x,0)=0\\).",
+  "1085": "Solve the infinite-line wave equation with \\(u(x,0)=0\\) and \\(u_t(x,0)=V_0\\).",
+  "1154": "Solve \\(u_t-\\alpha u_{xx}=5\\) with spatially uniform initial temperature 20 on the infinite line."
  },
  "cells": {
   "14": {

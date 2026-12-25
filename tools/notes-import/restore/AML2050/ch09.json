@@ -49,5 +49,12 @@
     "3,0": "\\Delta>0"
    }
   }
+ },
+ "at": {
+  "35": "\\(u_{tt}+EIu_{xxxx}=0\\)",
+  "78": "\\(u_t-u_{xx}=0\\): all terms involving \\(u\\) and its derivatives are linear.",
+  "80": "\\(u_t-u_{xx}+u^3=0\\): nonlinearity occurs in lower-order terms.",
+  "82": "\\(u_t-u\\,u_{xx}=0\\): highest-order coefficients depend on the solution.",
+  "84": "\\(u_{xx}u_{yy}-u_{xy}^2=1\\): highest-order derivatives interact nonlinearly."
  }
 }

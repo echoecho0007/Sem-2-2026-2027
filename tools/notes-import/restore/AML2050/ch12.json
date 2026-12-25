@@ -60,7 +60,10 @@
   "942": "Multiply the PDE by \\(w\\) and integrate:",
   "950": "Thus, \\(w\\) is constant in a connected domain. Its zero boundary value implies",
   "971": "and \\(E(t)\\ge0\\) is non-increasing,",
-  "1001": "Here \\(M\\) is a mass-like matrix and \\(K\\) is a stiffness or diffusion matrix."
+  "1001": "Here \\(M\\) is a mass-like matrix and \\(K\\) is a stiffness or diffusion matrix.",
+  "1131": "\\(f=\\sum_n f_n\\phi_n\\): break a complicated source or initial condition into independent spatial modes.",
+  "1133": "\\(a_n'+\\alpha\\lambda_na_n=F_n(t)\\): determine how each mode responds to the governing physical dynamics.",
+  "1135": "\\(u=\\sum_n a_n\\phi_n\\): superpose all modal responses to reconstruct the physical solution."
  },
  "cells": {
   "31": {

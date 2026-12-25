@@ -24,6 +24,7 @@
   "259": "Amplitude ratio is relative to the static output amplitude \\(KX_i\\). The calculation assumes a stable, linear second-order model.",
   "260": "Explanation: Explore values around \\(r=1\\). You will see the influence of resonance and damping. The response depends on both the frequency ratio and damping ratio, not on frequency alone.",
   "275": "This applies when \\(0<\\zeta<1\\).",
+  "295": "\\(M_1,\\ M_2,\\ M_3\\)",
   "331": "for \\(t\\ge0\\)."
  },
  "math": {

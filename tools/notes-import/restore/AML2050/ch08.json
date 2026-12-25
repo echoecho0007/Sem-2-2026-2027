@@ -65,7 +65,11 @@
  "at": {
   "191": "For a vector field \\(\\mathbf J\\),",
   "197": "For a vector field \\(\\mathbf v\\),",
-  "647": "Dividing by \\(dx\\) and taking the limit,"
+  "647": "Dividing by \\(dx\\) and taking the limit,",
+  "667": "\\(\\sigma=E\\varepsilon\\). Deformation is visually exaggerated. The linear model is only valid within the material's elastic regime.",
+  "896": "Solve \\(u_t+3u_x=0\\) with \\(u(x,0)=\\sin x\\).",
+  "899": "Solve \\(u_t-2u_x=0\\) with \\(u(x,0)=e^{-x^2}\\).",
+  "962": "Determine the required dimensions of \\(D\\) in \\(u_t=Du_{xx}\\)."
  },
  "cells": {
   "64": {
