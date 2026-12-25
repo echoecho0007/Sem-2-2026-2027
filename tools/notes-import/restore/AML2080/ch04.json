@@ -1,0 +1,9 @@
+{
+ "at": {
+  "434": "A plane wall of total thickness \\(2L=40\\ \\mathrm{mm}\\) has: (Reconstructed values: the original figures were lost in import.)",
+  "436": "Both surfaces are at \\(T_s=30^\\circ\\mathrm C\\).",
+  "439": "A solid cylinder has radius \\(r_o=10\\ \\mathrm{mm}\\), conductivity \\(k=20\\ \\mathrm{W/(m\\cdot K)}\\), and uniform heat generation \\(\\dot q'''=2\\times10^6\\ \\mathrm{W/m^3}\\). The surface temperature is \\(T_s=50^\\circ\\mathrm C\\). (Reconstructed values: the original figures were lost in import.)",
+  "444": "with SI units, fin length \\(L=0.05\\ \\mathrm m\\) and an insulated tip. The base is \\(T_b=100^\\circ\\mathrm C\\), and the surrounding fluid is \\(T_\\infty=25^\\circ\\mathrm C\\). (Reconstructed values: the original figures were lost in import.)",
+  "445": "Calculate \\(m=\\sqrt{hP/(kA_c)}\\) and the fin heat-transfer rate."
+ }
+}

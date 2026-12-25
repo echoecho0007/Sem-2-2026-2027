@@ -10,5 +10,85 @@
   91,
   92,
   93
- ]
+ ],
+ "at": {
+  "28": "Suppose a wall of area \\(2\\ \\mathrm{m^2}\\) transfers heat at a rate of \\(1000\\ \\mathrm W\\).",
+  "53": "For a plane wall of thickness \\(L\\), constant thermal conductivity \\(k\\), and a linear temperature profile, we can integrate Fourier's law.",
+  "56": "For constant \\(k\\):",
+  "108": "\\(k\\) = thermal conductivity, W/(m·K)",
+  "109": "\\(\\rho\\) = density, kg/m³",
+  "110": "\\(c_p\\) = specific heat at constant pressure, J/(kg·K)",
+  "124": "\\(Q\\) = energy transferred, J",
+  "125": "\\(m\\) = mass, kg",
+  "126": "\\(c\\) = specific heat capacity, J/(kg·K)",
+  "127": "\\(\\Delta T\\) = temperature change, K",
+  "164": "Let heat enter through the left face at rate \\(\\dot Q_x\\) and leave through the right face at rate \\(\\dot Q_{x+\\Delta x}\\).",
+  "180": "The heat rate leaving the element is evaluated at \\(x+\\Delta x\\).",
+  "185": "If \\(k\\) is constant:",
+  "187": "Dividing by \\(k\\):",
+  "233": "Your governing equation: \\(\\dfrac{d^2T}{dx^2}=0\\). Linear temperature distribution for constant \\(k\\).",
+  "277": "We have two unknown constants: \\(C_1\\) and \\(C_2\\).",
+  "286": "For example, the left face of a wall is maintained at \\(T_s\\).",
+  "302": "where \\(n\\) is the direction normal to the surface.",
+  "312": "\\(k\\) = thermal conductivity of solid.",
+  "313": "\\(h\\) = convection coefficient.",
+  "314": "\\(T_s\\) = solid surface temperature.",
+  "315": "\\(T_\\infty\\) = surrounding fluid temperature.",
+  "321": "For example, suppose a metal block initially has a uniform temperature of \\(25^\\circ\\mathrm C\\).",
+  "322": "At time \\(t=0\\):",
+  "326": "where \\(f(x)\\) is a known initial temperature distribution.",
+  "331": "Suppose a plane wall is initially at \\(25^\\circ\\mathrm C\\). At time zero, its left surface is suddenly maintained at \\(100^\\circ\\mathrm C\\), while its right surface is insulated.",
+  "347": "A material has thermal conductivity \\(k=40\\ \\mathrm{W/(m\\cdot K)}\\). Its temperature gradient is:"
+ },
+ "cells": {
+  "24": {
+   "set": {
+    "1,0": "q''_x",
+    "2,0": "k",
+    "3,0": "T",
+    "4,0": "x",
+    "5,0": "dT/dx"
+   }
+  },
+  "62": {
+   "set": {
+    "1,0": "k",
+    "2,0": "A",
+    "3,0": "T_1-T_2",
+    "4,0": "L"
+   }
+  },
+  "193": {
+   "set": {
+    "1,0": "\\dfrac{\\partial^2T}{\\partial x^2}",
+    "2,0": "\\dfrac{\\dot q'''}{k}",
+    "3,0": "\\dfrac{\\partial T}{\\partial t}",
+    "4,0": "\\alpha=\\dfrac{k}{\\rho c_p}"
+   }
+  },
+  "374": {
+   "set": {
+    "1,1": "q''_x=-k\\dfrac{dT}{dx}",
+    "2,1": "q''=\\dot Q/A",
+    "3,1": "\\dot Q=kA\\dfrac{T_1-T_2}{L}",
+    "4,1": "\\alpha=\\dfrac{k}{\\rho c_p}",
+    "5,1": "Q=mc\\Delta T",
+    "6,1": "\\rho=m/V",
+    "7,1": "\\dfrac{\\partial}{\\partial x}\\left(k\\dfrac{\\partial T}{\\partial x}\\right)+\\dot q'''=\\rho c_p\\dfrac{\\partial T}{\\partial t}",
+    "8,1": "\\dfrac{\\partial^2T}{\\partial x^2}+\\dfrac{\\dot q'''}{k}=\\dfrac1\\alpha\\dfrac{\\partial T}{\\partial t}",
+    "9,1": "\\dfrac{d^2T}{dx^2}=0",
+    "10,1": "\\dfrac{d^2T}{dx^2}+\\dfrac{\\dot q'''}{k}=0",
+    "11,1": "\\dfrac{\\partial^2T}{\\partial x^2}=\\dfrac1\\alpha\\dfrac{\\partial T}{\\partial t}"
+   }
+  },
+  "376": {
+   "set": {
+    "1,1": "T(0,t)=T_s",
+    "2,1": "-k\\dfrac{\\partial T}{\\partial n}=q''_s\\ \\text{(with the stated normal convention)}",
+    "3,1": "\\dfrac{\\partial T}{\\partial n}=0",
+    "4,1": "-k\\dfrac{\\partial T}{\\partial n}=h(T_s-T_\\infty)\\ \\text{(with the stated normal convention)}",
+    "5,1": "T(x,0)=f(x)"
+   }
+  }
+ }
 }

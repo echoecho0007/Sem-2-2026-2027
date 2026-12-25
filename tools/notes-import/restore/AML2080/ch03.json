@@ -1,0 +1,51 @@
+{
+ "at": {
+  "36": "For steady conduction with constant \\(k\\), integrate from the hot face to the cold face:",
+  "174": "The temperature difference is \\(60\\ \\mathrm K\\).",
+  "199": "For a cylinder of length \\(L\\):",
+  "201": "At the inner radius \\(r_1\\), the area is:",
+  "203": "At the outer radius \\(r_2\\), the area is:",
+  "205": "Since \\(r_2>r_1\\):",
+  "215": "Integrate from inner radius \\(r_1\\), temperature \\(T_1\\), to outer radius \\(r_2\\), temperature \\(T_2\\):",
+  "219": "This is the steady-state heat-transfer equation for radial conduction through a hollow cylinder with constant \\(k\\), no internal heat generation and no axial or angular temperature variation.",
+  "253": "At radius \\(r\\), the surface area is:",
+  "297": "\\(R_{tc}\\) = thermal contact resistance, K/W.",
+  "298": "\\(\\Delta T_c\\) = temperature drop across the interface, K.",
+  "299": "\\(\\dot Q\\) = heat-transfer rate, W.",
+  "306": "For a total area \\(A\\):",
+  "317": "Two materials have an interface area of \\(0.5\\ \\mathrm{m^2}\\). Their contact conductance is:",
+  "321": "If the heat-transfer rate is \\(1000\\ \\mathrm W\\), the temperature drop across the interface is:"
+ },
+ "mathAt": {
+  "37": "\\begin{gathered}\\int_{T_1}^{T_2}dT = -\\frac{q_x''}{k}\\int_0^L dx\\\\ T_2-T_1=-\\frac{q_x''L}{k}\\end{gathered}",
+  "216": "\\begin{gathered}\\int_{T_1}^{T_2}dT = -\\frac{\\dot Q}{2\\pi kL} \\int_{r_1}^{r_2}\\frac{dr}{r}\\\\ T_2-T_1= -\\frac{\\dot Q}{2\\pi kL} \\ln\\left(\\frac{r_2}{r_1}\\right)\\end{gathered}"
+ },
+ "cells": {
+  "275": {
+   "set": {
+    "1,1": "R=\\dfrac{L}{kA}",
+    "2,1": "R=\\dfrac{\\ln(r_2/r_1)}{2\\pi kL}",
+    "3,1": "R=\\dfrac{1}{4\\pi k}\\left(\\dfrac1{r_1}-\\dfrac1{r_2}\\right)"
+   }
+  },
+  "369": {
+   "set": {
+    "1,1": "\\dot Q=kA\\dfrac{T_1-T_2}{L}",
+    "2,1": "R=\\dfrac{L}{kA}",
+    "3,1": "R_{\\mathrm{tot}}=\\sum R_i",
+    "4,1": "\\dfrac1{R_{\\mathrm{eq}}}=\\sum\\dfrac1{R_i}",
+    "5,1": "\\Delta T_i=\\dot QR_i",
+    "6,1": "R_{\\mathrm{conv}}=\\dfrac1{hA}",
+    "7,1": "\\dot Q=\\dfrac{T_{\\infty,1}-T_{\\infty,2}}{\\frac1{h_1A}+\\sum\\frac{L_i}{k_iA}+\\frac1{h_2A}}",
+    "8,1": "\\dot Q=\\dfrac{2\\pi kL(T_1-T_2)}{\\ln(r_2/r_1)}",
+    "9,1": "R=\\dfrac{\\ln(r_2/r_1)}{2\\pi kL}",
+    "10,1": "A_r=2\\pi rL",
+    "11,1": "\\dot Q=\\dfrac{4\\pi k(T_1-T_2)}{1/r_1-1/r_2}",
+    "12,1": "R=\\dfrac{1/r_1-1/r_2}{4\\pi k}",
+    "13,1": "A_r=4\\pi r^2",
+    "14,1": "R_{tc}=\\dfrac{\\Delta T_c}{\\dot Q}",
+    "15,1": "R_{tc}''=\\dfrac1{h_c}"
+   }
+  }
+ }
+}

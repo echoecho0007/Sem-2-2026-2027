@@ -1,0 +1,71 @@
+{
+ "at": {
+  "48": "\\(q''_x\\) = heat flux in the \\(x\\)-direction, W/m²",
+  "49": "\\(k\\) = thermal conductivity, W/(m·K)",
+  "50": "\\(T\\) = temperature, K",
+  "51": "\\(x\\) = distance, m",
+  "52": "\\(dT/dx\\) = temperature gradient",
+  "58": "\\(\\dot Q\\) = heat-transfer rate, W",
+  "59": "\\(A\\) = cross-sectional area, m²",
+  "60": "\\(L\\) = wall thickness, m",
+  "61": "\\(\\Delta T\\) = temperature difference, K",
+  "86": "\\(h\\) = convection heat-transfer coefficient, W/(m²·K)",
+  "87": "\\(A_s\\) = surface area, m²",
+  "88": "\\(T_s\\) = surface temperature",
+  "89": "\\(T_\\infty\\) = fluid temperature sufficiently far from the surface",
+  "117": "\\(E_b\\) = blackbody emissive power, W/m²",
+  "118": "\\(\\sigma\\) = Stefan–Boltzmann constant",
+  "119": "\\(T\\) = absolute temperature, K",
+  "137": "\\(\\dot Q\\) = heat-transfer rate, W",
+  "138": "\\(\\Delta T\\) = temperature difference, K",
+  "139": "\\(R_{\\mathrm{th}}\\) = thermal resistance, K/W",
+  "157": "A system has a total thermal resistance of \\(0.2\\ \\mathrm{K/W}\\) and a temperature difference of \\(40\\ \\mathrm K\\).",
+  "179": "Increase \\(L\\): the resistance increases and heat-transfer rate decreases.",
+  "180": "Increase \\(k\\): the resistance decreases and heat-transfer rate increases.",
+  "181": "Increase \\(A\\): the resistance decreases and heat-transfer rate increases.",
+  "182": "Increase \\(\\Delta T\\): the heat-transfer rate increases.",
+  "190": "\\(\\Delta E\\) = change in total energy of the system",
+  "191": "\\(Q\\) = heat added to the system",
+  "192": "\\(W\\) = work done by the system",
+  "198": "\\(\\dot E_{\\mathrm{st}}\\) = rate of energy accumulation",
+  "199": "\\(\\dot E_{\\mathrm{in}}\\) = rate of energy entering",
+  "200": "\\(\\dot E_{\\mathrm{out}}\\) = rate of energy leaving",
+  "201": "\\(\\dot E_{\\mathrm g}\\) = rate of energy generation within the control volume",
+  "240": "For example, if a surface of area \\(2\\ \\mathrm{m^2}\\) transfers heat at \\(600\\ \\mathrm W\\):",
+  "279": "Surface temperature \\(T_s\\).",
+  "280": "Ambient fluid temperature \\(T_\\infty\\).",
+  "281": "Surface area \\(A_s\\).",
+  "282": "Convection coefficient \\(h\\)."
+ },
+ "cells": {
+  "229": {
+   "set": {
+    "1,1": "T",
+    "2,1": "Q",
+    "3,1": "\\dot Q",
+    "4,1": "q''",
+    "5,1": "k",
+    "6,1": "h",
+    "7,1": "R_{\\mathrm{th}}",
+    "8,1": "c_p",
+    "9,1": "\\rho",
+    "10,1": "A",
+    "11,1": "L"
+   }
+  },
+  "301": {
+   "set": {
+    "1,1": "q''_x=-k\\dfrac{dT}{dx}",
+    "2,1": "\\dot Q=kA\\dfrac{T_1-T_2}{L}",
+    "3,1": "\\dot Q=hA_s(T_s-T_\\infty)",
+    "4,1": "E_b=\\sigma T^4",
+    "5,1": "\\dot Q=\\varepsilon\\sigma A_s(T_s^4-T_{\\mathrm{surr}}^4)",
+    "6,1": "\\dot Q=\\dfrac{\\Delta T}{R_{\\mathrm{th}}}",
+    "7,1": "R_{\\mathrm{cond}}=\\dfrac{L}{kA}",
+    "8,1": "R_{\\mathrm{conv}}=\\dfrac1{hA_s}",
+    "9,1": "q''=\\dfrac{\\dot Q}{A}",
+    "10,1": "\\dot E_{\\mathrm{in}}-\\dot E_{\\mathrm{out}}+\\dot E_{\\mathrm g}=\\dot E_{\\mathrm{st}}"
+   }
+  }
+ }
+}

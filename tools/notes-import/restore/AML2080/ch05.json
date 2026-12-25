@@ -1,0 +1,84 @@
+{
+ "at": {
+  "37": "Consider a solid initially at temperature \\(T_i\\), exposed to a fluid at temperature \\(T_\\infty\\).",
+  "42": "Heat transfer occurs by convection with coefficient \\(h\\).",
+  "56": "Integrating from the initial condition \\(\\theta(0)=\\theta_i=T_i-T_\\infty\\):",
+  "67": "At \\(t=\\tau\\):",
+  "78": "\\(h\\) = convection heat-transfer coefficient",
+  "79": "\\(k\\) = thermal conductivity of the solid",
+  "80": "\\(L_c\\) = characteristic length",
+  "83": "Here \\(A_s\\) is the surface area through which convection occurs.",
+  "86": "Small \\(Bi\\): internal conduction is relatively easy, so temperature gradients are small.",
+  "87": "Large \\(Bi\\): internal conduction resistance matters, so significant internal temperature gradients can develop.",
+  "98": "If \\(T_i>T_\\infty\\), the object cools towards the surrounding temperature.",
+  "100": "If \\(T_i<T_\\infty\\), the object heats towards the surrounding temperature.",
+  "117": "High \\(\\alpha\\): temperature changes spread relatively quickly.",
+  "118": "Low \\(\\alpha\\): temperature changes spread relatively slowly.",
+  "123": "Consider a plane wall initially at a uniform temperature \\(T_i\\). Both sides are exposed to a fluid at temperature \\(T_\\infty\\).",
+  "127": "For a plane wall of total thickness \\(2L\\), with the centre at \\(x=0\\), symmetry gives:",
+  "129": "At the surface \\(x=L\\), convection gives:",
+  "138": "Here \\(\\zeta_1\\) is the first eigenvalue, determined by:",
+  "172": "Suppose a semi-infinite solid is initially at a uniform temperature \\(T_i\\). At time \\(t=0\\), its surface temperature is suddenly changed and maintained at \\(T_s\\).",
+  "175": "where \\(\\operatorname{erf}\\) is the error function.",
+  "184": "Another boundary condition is a specified constant heat flux \\(q_s''\\).",
+  "185": "For a semi-infinite solid initially at \\(T_i\\), with positive heat flux directed into the solid:",
+  "207": "Illustrative calculator using the lumped model. The time constant uses \\(\\tau=\\rho c_pL_c/h\\), with \\(\\rho c_p\\) represented by the material's volumetric heat capacity assumption below.",
+  "233": "How to use it: Increase \\(h\\) to see how stronger convection speeds up cooling. Increase \\(L_c\\) to see how a larger object responds more slowly and may develop internal gradients. The displayed lumped temperature should only be trusted when \\(Bi<0.1\\). The Fourier number is shown as a separate indicator for transient conduction.",
+  "240": "Characteristic length: \\(L_c=0.005\\ \\mathrm m\\)",
+  "241": "Thermal conductivity: \\(k=15\\ \\mathrm{W/(m\\cdot K)}\\)",
+  "242": "Volumetric heat capacity: \\(\\rho c_p=3.9\\times10^6\\ \\mathrm{J/(m^3\\cdot K)}\\)",
+  "251": "Answer: The metal component cools from \\(200^\\circ\\mathrm C\\) to approximately \\(119.4^\\circ\\mathrm C\\) after 120 seconds.",
+  "253": "Using the same component, determine how long it takes to cool to \\(80^\\circ\\mathrm C\\).",
+  "260": "Answer: Approximately 225 seconds are required to reach \\(80^\\circ\\mathrm C\\).",
+  "262": "A large solid is initially at \\(20^\\circ\\mathrm C\\). Its surface is suddenly maintained at \\(100^\\circ\\mathrm C\\).",
+  "263": "Given: \\(\\alpha=1\\times10^{-5}\\ \\mathrm{m^2/s}\\) and \\(t=10\\ \\mathrm s\\).",
+  "264": "Find the temperature at depth \\(x=10\\ \\mathrm{mm}\\).",
+  "271": "Answer: The temperature at a depth of 10 mm is approximately \\(58.4^\\circ\\mathrm C\\).",
+  "272": "Notice that the surface is at \\(100^\\circ\\mathrm C\\), but the material deeper inside is still cooler.",
+  "274": "A semi-infinite solid initially at \\(25^\\circ\\mathrm C\\) receives a constant heat flux of \\(q_s''=5\\times10^4\\ \\mathrm{W/m^2}\\).",
+  "275": "Given: \\(k=40\\ \\mathrm{W/(m\\cdot K)}\\), \\(\\alpha=1\\times10^{-5}\\ \\mathrm{m^2/s}\\) and \\(t=10\\ \\mathrm s\\). (Flux and conductivity reconstructed to match the worked result.)",
+  "281": "Answer: The surface temperature rises to approximately \\(39.1^\\circ\\mathrm C\\).",
+  "285": "\\(Bi<0.1\\) is the usual criterion for lumped analysis.",
+  "287": "\\(L_c=V/A_s\\) is the characteristic length for lumped analysis.",
+  "335": "1. A metal sphere of diameter \\(10\\ \\mathrm{mm}\\) initially at \\(300^\\circ\\mathrm C\\) is cooled in air at \\(25^\\circ\\mathrm C\\). Given \\(h=50\\ \\mathrm{W/(m^2K)}\\), \\(k=200\\ \\mathrm{W/(m\\cdot K)}\\), and \\(L_c=V/A_s=D/6\\), determine whether lumped analysis is valid. (Reconstructed values: the original figures were lost in import.)",
+  "336": "2. A solid has \\(\\rho=8000\\ \\mathrm{kg/m^3}\\), \\(c_p=500\\ \\mathrm{J/(kg\\cdot K)}\\), \\(V=10^{-5}\\ \\mathrm{m^3}\\), \\(A_s=3\\times10^{-3}\\ \\mathrm{m^2}\\), and \\(h=40\\ \\mathrm{W/(m^2K)}\\). Calculate its thermal time constant. (Reconstructed values: the original figures were lost in import.)",
+  "337": "3. For a material with \\(\\alpha=1.2\\times10^{-5}\\ \\mathrm{m^2/s}\\), calculate the Fourier number after 60 seconds when \\(L=20\\ \\mathrm{mm}\\). (Reconstructed values: the original figures were lost in import.)",
+  "338": "4. A semi-infinite solid initially at \\(20^\\circ\\mathrm C\\) has its surface suddenly maintained at \\(150^\\circ\\mathrm C\\). Explain how you would determine its temperature at a depth of 5 mm after 20 seconds.",
+  "363": "Suggested study order: First master the lumped method and Biot number. Then study the plane-wall solution, followed by radial systems and the semi-infinite solid. Spend extra practice time on numerical problems involving \\(Bi\\), \\(Fo\\), the time constant, and the error function."
+ },
+ "mathAt": {
+  "250": "\\begin{gathered}T(t)=T_\\infty+(T_i-T_\\infty)e^{-t/\\tau}\\\\ T(120)=25+(200-25)e^{-120/195}\\\\ \\boxed{T(120)\\approx119.4^\\circ C}\\end{gathered}"
+ },
+ "cells": {
+  "70": {
+   "set": {
+    "1,0": "t=\\tau",
+    "2,0": "t=2\\tau",
+    "3,0": "t=3\\tau",
+    "4,0": "t=4\\tau",
+    "5,0": "t=5\\tau"
+   }
+  },
+  "94": {
+   "set": {
+    "1,1": "Bi=\\dfrac{hL_c}{k}",
+    "2,1": "Fo=\\dfrac{\\alpha t}{L_c^2}"
+   }
+  },
+  "283": {
+   "set": {
+    "1,1": "\\dfrac{\\partial^2T}{\\partial x^2}=\\dfrac1\\alpha\\dfrac{\\partial T}{\\partial t}",
+    "2,1": "\\alpha=\\dfrac{k}{\\rho c_p}",
+    "3,1": "L_c=\\dfrac{V}{A_s}",
+    "4,1": "Bi=\\dfrac{hL_c}{k}",
+    "5,1": "Fo=\\dfrac{\\alpha t}{L_c^2}",
+    "6,1": "\\tau=\\dfrac{\\rho Vc_p}{hA_s}",
+    "7,1": "\\dfrac{T-T_\\infty}{T_i-T_\\infty}=e^{-t/\\tau}",
+    "8,1": "t=-\\tau\\ln\\dfrac{T-T_\\infty}{T_i-T_\\infty}",
+    "9,1": "Q=\\rho Vc_p(T_i-T_\\infty)(1-e^{-t/\\tau})",
+    "10,1": "\\theta^*\\approx C_1e^{-\\zeta_1^2Fo}\\cos(\\zeta_1x/L)",
+    "11,1": "\\dfrac{T-T_s}{T_i-T_s}=\\operatorname{erf}\\dfrac{x}{2\\sqrt{\\alpha t}}"
+   }
+  }
+ }
+}
