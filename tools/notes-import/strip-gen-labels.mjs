@@ -1,6 +1,6 @@
 // Strips generation labels ("Interactive tool description:", "Visual description:" ...) and citation tokens from visible notes text.
 import fs from 'node:fs';
-const lab=/^(Interactive tool description|Description of the interactive tool|Visual description|Description of the images?|Image description)\s*:\s*/i;
+const lab=/^(Interactive tool description|Description of the interactive tool|Visual description|Description of the (?:images?|diagrams?|figures?)|Image description)\s*:\s*/i;
 const cite=/\s*(?:\uE200)?file?cite(?:\uE202)?turn\d+file\d+(?:\uE201)?/gi;
 const clean=s=>typeof s==='string'?s.replace(lab,'').replace(cite,''):s;let n=0;
 for(const c of ['AML2050','AML2060','AML2070','AML2080']){const dir='courses/'+c+'/notes/';for(const f of fs.readdirSync(dir).filter(f=>/^ch\d+\.mjs$/.test(f))){
