@@ -21,7 +21,7 @@ for(const code of codes){
   const removedLines=new Set(removed.map(r=>r.line));
   const blob=norm(JSON.stringify(ch.blocks.map(b=>[b.value,b.originalValue,b.title,b.subtitle,b.intro,b.description,b.controls,b.rows?.map(r=>r.map(c=>c.value))])));
   const [a,b]=ch.sourceLines;
-  for(let i=a-1;i<b;i++){const t=lines[i].trim();if(!t||/^Worked for/.test(t))continue;rep.lines++;const n=norm(t.replace(/^!\[(.*?)\]\(.*\)$/,'$1').replace(/^(###|\*|-|>)\s+/,''));
+  for(let i=a-1;i<b;i++){const t=lines[i].trim();if(!t||/^Worked for/.test(t))continue;rep.lines++;const n=norm(t.replace(/^!\[(.*?)\]\(.*\)$/,'$1').replace(/^(###|\*|-|>)\s+/,'').replace(/^(Interactive tool description|Description of the interactive tool|Visual description|Description of the (?:images?|diagrams?|figures?)|Image description)\s*:\s*/i,'').replace(/\byour course plan\b/g,'the course plan').replace(/\bYour course plan\b/g,'The course plan'));
    if(!n||blob.includes(n)){rep.covered++;continue}
    // removal records are per paragraph: accept lines inside a removed paragraph
    let k=i;while(k>=a-1&&lines[k].trim())k--;if(removedLines.has(k+2)||removedLines.has(i+1)){rep.removed++;continue}

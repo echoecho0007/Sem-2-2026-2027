@@ -3,13 +3,9 @@
   "course": "AML2050",
   "chapters": 14,
   "lines": 16876,
-  "covered": 16663,
+  "covered": 16682,
   "removed": 163,
   "missing": [
-   {
-    "line": 214,
-    "text": "Interactive tool description: A dropdown allows the student to choose between six differential equations. The selected e"
-   },
    {
     "line": 324,
     "text": "Interactive tool description: The graph displays a family of grey parabolas satisfying . A highlighted cyan parabola rep"
@@ -35,48 +31,12 @@
     "text": "Interactive tool description: The graph displays three sinusoidal curves over . Green represents the cosine component, o"
    },
    {
-    "line": 2787,
-    "text": "Interactive tool description: A circular phase-space trajectory is plotted with displacement on the horizontal axis and "
-   },
-   {
-    "line": 3008,
-    "text": "Interactive tool description: A cyan decaying oscillatory curve illustrates the reduction in successive amplitudes. Oran"
-   },
-   {
     "line": 3163,
     "text": "Interactive tool description: Two vertically stacked graphs display the same Euler–Cauchy solution in different coordina"
    },
    {
-    "line": 3749,
-    "text": "Interactive tool description: A graph displays capacitor charge against time for a source-free series RLC circuit with u"
-   },
-   {
     "line": 3819,
     "text": "Interactive tool description: A graph compares the exact sine function, shown in cyan, with the linear approximation , s"
-   },
-   {
-    "line": 4273,
-    "text": "Interactive tool description: A time-domain graph displays an orange exponentially decaying transient oscillation, a gre"
-   },
-   {
-    "line": 4958,
-    "text": "Interactive tool description: The green curve represents instantaneous external power, which can be positive or negative"
-   },
-   {
-    "line": 5112,
-    "text": "Interactive tool description: A dropdown selects one of four characteristic-polynomial configurations. A complex-plane g"
-   },
-   {
-    "line": 5724,
-    "text": "Interactive tool description: The upper schematic displays two masses connected by three springs, with their positions c"
-   },
-   {
-    "line": 5835,
-    "text": "Interactive tool description: The upper graph shows a rectangular input pulse in green and a time-reversed, shifted impu"
-   },
-   {
-    "line": 6389,
-    "text": "Interactive tool description: A six-by-six matrix represents all 36 ordered outcomes of rolling two fair independent dic"
    },
    {
     "line": 6461,
@@ -85,42 +45,6 @@
    {
     "line": 6633,
     "text": "Interactive tool description: Two sliders control the number of available objects and the number selected. A dropdown sw"
-   },
-   {
-    "line": 6739,
-    "text": "Interactive tool description: Pascal's triangle displays binomial coefficients arranged in successive rows. A cyan cell "
-   },
-   {
-    "line": 6937,
-    "text": "Interactive tool description: Four horizontal bars represent the probabilities of the disjoint regions A only, intersect"
-   },
-   {
-    "line": 7118,
-    "text": "Interactive tool description: Twenty-four numbered cells represent equally likely outcomes. Sliders define two divisibil"
-   },
-   {
-    "line": 7234,
-    "text": "Interactive tool description: A two-stage probability tree represents successive component selections. Green branches co"
-   },
-   {
-    "line": 7335,
-    "text": "Interactive tool description: A unit-area rectangle is divided vertically into regions A and its complement, with widths"
-   },
-   {
-    "line": 7772,
-    "text": "Interactive tool description: A bar graph displays the probabilities of obtaining each possible number of successes in r"
-   },
-   {
-    "line": 7813,
-    "text": "Interactive tool description: A cyan curve plots the probability of at least one shared birthday against group size. An "
-   },
-   {
-    "line": 7876,
-    "text": "Interactive tool description: A dynamic reliability block diagram switches between series and parallel configurations. S"
-   },
-   {
-    "line": 8079,
-    "text": "Visual description: The first illustration should show a meshed mechanical component with a coloured stress contour. The"
    },
    {
     "line": 8666,
@@ -211,7 +135,7 @@
   "mathErrors": [],
   "tools": 132,
   "visuals": 169,
-  "coverage": 99.7
+  "coverage": 99.82
  },
  {
   "course": "AML2060",
@@ -235,464 +159,47 @@
   "course": "AML2070",
   "chapters": 9,
   "lines": 11194,
-  "covered": 10740,
+  "covered": 10833,
   "removed": 356,
   "missing": [
    {
-    "line": 37,
-    "text": "According to Module 1 of your course plan, the emphasis is on mechanical vocabulary and foundational concepts rather tha"
-   },
-   {
-    "line": 147,
-    "text": "Description of the diagram: Molecular motors generate forces inside muscle fibres. These forces combine across the muscl"
-   },
-   {
-    "line": 228,
-    "text": "Description of the interactive tool: The horizontal bar represents a simplified bone rotating about a joint. The blue ar"
-   },
-   {
-    "line": 353,
-    "text": "Description of the interactive tool: The grey specimen represents the original tissue geometry, while the blue specimen "
-   },
-   {
-    "line": 504,
-    "text": "Description of the interactive tool: A tissue-like rod is fixed at one end and subjected to a constant tensile force of "
-   },
-   {
     "line": 637,
     "text": "Description of the interactive tool: The blue curve follows the linear equation , while the green curve follows . Increa"
-   },
-   {
-    "line": 683,
-    "text": "Description of the interactive tool: The simulator has two experimental modes. Creep uses a Kelvin–Voigt model to demons"
-   },
-   {
-    "line": 813,
-    "text": "Description of the interactive tool: The grey segment represents a fixed limb segment, and the blue segment represents a"
-   },
-   {
-    "line": 1335,
-    "text": "The derivations, interactive tools and numerical examples in this lesson are original instructional expansions of the fo"
-   },
-   {
-    "line": 1591,
-    "text": "Description of the interactive tool: The green boundary represents a spherical cell membrane. The radius slider changes "
-   },
-   {
-    "line": 1849,
-    "text": "Description of the interactive tool: The blue filament represents a microtubule subjected to compressive forces at both "
-   },
-   {
-    "line": 1986,
-    "text": "Description of the interactive tool: The blue spring represents the cell and the green spring represents its surrounding"
-   },
-   {
-    "line": 2101,
-    "text": "Description of the interactive tool: The upper diagram illustrates an AFM cantilever pressing a spherical probe into a c"
-   },
-   {
-    "line": 2167,
-    "text": "Description of the interactive tool: The dashed circle represents the equilibrium position of a trapped bead. The purple"
-   },
-   {
-    "line": 2284,
-    "text": "Description of the interactive tool: The grey structure represents a micropipette, while the green region represents a d"
-   },
-   {
-    "line": 2658,
-    "text": "Description of the interactive tool: This simulator compares four idealized viscoelastic models under sustained stress a"
-   },
-   {
-    "line": 2773,
-    "text": "Description of the interactive tool: The upper graph shows normalized sinusoidal stress and strain signals. Their phase "
-   },
-   {
-    "line": 2853,
-    "text": "Description of the interactive tool: The green cable represents a prestressed tensile element. The blue midpoint undergo"
-   },
-   {
-    "line": 2937,
-    "text": "Description of the interactive tool: The interconnected lines represent an idealized cytoskeletal network. Increasing re"
-   },
-   {
-    "line": 3115,
-    "text": "Description of the interactive tool: The graph displays the predicted probability that a hypothetical mechanosensitive c"
-   },
-   {
-    "line": 3741,
-    "text": "Neither prescribed textbook comprehensively covers epithelial tissue mechanics, as identified in your course plan. There"
-   },
-   {
-    "line": 3927,
-    "text": "Description of the interactive tool: The blue and green regions represent neighbouring epithelial cells. The orange spri"
-   },
-   {
-    "line": 4088,
-    "text": "Description of the interactive tool: Each blue rectangle represents an idealized epithelial cell. Cells within a row are"
-   },
-   {
-    "line": 4323,
-    "text": "Description of the interactive tool: The dashed rectangle represents the undeformed tissue. The blue cellular grid repre"
-   },
-   {
-    "line": 4698,
-    "text": "Description of the interactive tool: The upper polygon can be stretched horizontally while being compressed vertically b"
-   },
-   {
-    "line": 4801,
-    "text": "Description of the interactive tool: The blue curve represents the combined relaxation modulus of two Maxwell branches a"
-   },
-   {
-    "line": 4919,
-    "text": "Description of the interactive tool: The green curve is the exact exponential relaxation solution. The orange points are"
-   },
-   {
-    "line": 5016,
-    "text": "Description of the interactive tool: The arrows inside the cells indicate relative collective velocities. Cells nearest "
-   },
-   {
-    "line": 5133,
-    "text": "Description of the interactive tool: The blue line represents the epithelial sheet, while the purple supports represent "
-   },
-   {
-    "line": 5915,
-    "text": "Description of the interactive tool: The green curve represents an exponential tissue constitutive law. The orange line "
-   },
-   {
-    "line": 5961,
-    "text": "Description of the interactive tool: The upper specimen represents the original tissue, while the lower specimen changes"
-   },
-   {
-    "line": 6063,
-    "text": "Description of the interactive tool: The left cuboid is the reference tissue element. The right cuboid elongates or cont"
-   },
-   {
-    "line": 6256,
-    "text": "Description of the interactive tool: All three models have the same initial shear modulus. However, their predictions at"
-   },
-   {
-    "line": 6482,
-    "text": "Description of the interactive tool: The curve represents a generalized Maxwell material with two relaxation processes. "
-   },
-   {
-    "line": 6591,
-    "text": "Description of the interactive tool: The blue and orange waves represent normalized strain and stress, respectively. Str"
-   },
-   {
-    "line": 6743,
-    "text": "Description of the interactive tool: The blue curve represents passive elastic resistance, the orange curve represents a"
-   },
-   {
-    "line": 6957,
-    "text": "Description of the interactive tool: The dashed square represents the undeformed tissue element. The green grid represen"
-   },
-   {
-    "line": 7456,
-    "text": "Your course plan identifies Ethier and Simmons, Chapter 9, particularly §§9.8–9.10, as the primary foundation for nonlin"
-   },
-   {
-    "line": 7570,
-    "text": "Description of the interactive tool: Reduce the sarcomere length using the slider. The Z-discs approach each other, and "
-   },
-   {
-    "line": 7727,
-    "text": "Description of the interactive tool: The blue curve represents active force, the orange curve represents passive tension"
-   },
-   {
-    "line": 7831,
-    "text": "Description of the interactive tool: Positive velocity corresponds to shortening and negative velocity to lengthening. T"
-   },
-   {
-    "line": 7911,
-    "text": "Description of the interactive tool: The blue curve decreases with shortening velocity. The green power curve initially "
-   },
-   {
-    "line": 8012,
-    "text": "Description of the interactive tool: The dashed blue line represents a rectangular neural excitation pulse. The green cu"
-   },
-   {
-    "line": 8115,
-    "text": "Description of the interactive tool: The calculator isolates the geometric effects of muscle volume, fibre length and pe"
-   },
-   {
-    "line": 8417,
-    "text": "Description of the interactive tool: The gray bar represents a bone rotating about a joint. The green line represents mu"
-   },
-   {
-    "line": 8553,
-    "text": "Description of the interactive tool: Two rigid links rotate about a common joint. The green line connects their muscle a"
-   },
-   {
-    "line": 8992,
-    "text": "Description of the interactive tool: The schematic network represents a porous trabecular structure. Increasing relative"
-   },
-   {
-    "line": 9112,
-    "text": "Description of the interactive tool: The calculator applies elementary beam theory to a hollow circular section. Changin"
-   },
-   {
-    "line": 9268,
-    "text": "Description of the interactive tool: The graph represents a simplified single-exponential creep response under constant "
    },
    {
     "line": 9723,
     "text": "This mapping is supported by the uploaded course plan. fileciteturn5file0 The worked examples, schematic diagrams and"
    },
    {
-    "line": 9779,
-    "text": "This chapter follows the five major topics specified in your course plan: gait terminology, walking and running mechanic"
-   },
-   {
-    "line": 9952,
-    "text": "Description of the interactive tool: The blue segment rotates relative to the lower segment. Orange points represent ind"
-   },
-   {
-    "line": 10134,
-    "text": "Description of the interactive tool: The calculator demonstrates the mathematical relationships between cadence, step le"
-   },
-   {
-    "line": 10178,
-    "text": "Description of the interactive tool: The blue, green and orange curves represent illustrative hip, knee and ankle angle "
-   },
-   {
-    "line": 10549,
-    "text": "Description of the interactive tool: The leg behaves like a simplified hanging pendulum. Increasing effective length red"
-   },
-   {
-    "line": 10633,
-    "text": "Description of the interactive tool: In the walking preset, the two energy components are out of phase. In the running p"
-   },
-   {
-    "line": 10931,
-    "text": "Description of the interactive tool: The blue mass oscillates about the equilibrium position of the green spring. Increa"
-   },
-   {
-    "line": 11145,
-    "text": "Description of the interactive tool: Changing gravity, characteristic length or speed changes the Froude number. The gau"
-   },
-   {
-    "line": 11332,
-    "text": "Description of the interactive tool: The green arrow represents net joint moment and the blue arrow represents angular v"
-   },
-   {
-    "line": 12230,
-    "text": "Description of the interactive tool: The circles represent idealized spherical ventricular chambers at maximum and minim"
-   },
-   {
-    "line": 12472,
-    "text": "Description of the interactive tool: The green line represents ventricular ESPVR. The dashed blue line represents effect"
-   },
-   {
-    "line": 12621,
-    "text": "Description of the interactive tool: In series mode, both resistances carry identical flow. In parallel mode, the pressu"
-   },
-   {
-    "line": 12642,
-    "text": "Description of the diagram: The inner circle represents the lumen, and the surrounding ring represents the arterial wall"
-   },
-   {
-    "line": 12744,
-    "text": "Description of the interactive tool: Increasing pressure or radius increases calculated wall stress, while increasing wa"
-   },
-   {
-    "line": 13069,
-    "text": "Description of the interactive tool: The red curve represents exponential pressure decay after inflow ceases. Increasing"
-   },
-   {
-    "line": 13169,
-    "text": "Description of the interactive tool: The red sinusoid represents the fluctuating component of ventricular inflow, while "
-   },
-   {
-    "line": 13445,
-    "text": "Description of the interactive tool: The blue pulse is incident on the impedance interface. The orange pulse is reflecte"
-   },
-   {
-    "line": 13567,
-    "text": "Description of the interactive tool: Adjust the hydrostatic pressures, oncotic pressures and membrane coefficients to in"
-   },
-   {
     "line": 13711,
     "text": "Description of the interactive tool: Increasing the fluid-column height increases pressure at the lower measurement poin"
-   },
-   {
-    "line": 13830,
-    "text": "Description of the interactive tool: The parent vessel divides into equal daughter vessels satisfying Murray's cubic rad"
-   },
-   {
-    "line": 14473,
-    "text": "Description of the interactive tool: The tube represents an idealized separated blood sample. The red region represents "
-   },
-   {
-    "line": 14717,
-    "text": "Description of the interactive tool: The cyan curve shows how effective viscosity changes over five orders of magnitude "
-   },
-   {
-    "line": 14805,
-    "text": "Description of the interactive tool: The channel has two different cross-sectional diameters. Cyan arrows indicate inlet"
-   },
-   {
-    "line": 15093,
-    "text": "Description of the interactive tool: Adjust the vessel radius, length, viscosity and pressure difference. The diagram up"
    },
    {
     "line": 15200,
     "text": "Description of the interactive tool: The dashed grey curve is the Newtonian parabolic velocity profile. The cyan curve i"
    },
    {
-    "line": 15349,
-    "text": "Description of the interactive tool: The dashed grey curve represents Newtonian flow under the same pressure gradient. T"
-   },
-   {
-    "line": 15417,
-    "text": "Description of the interactive tool: The simulator calculates Reynolds number using diameter, mean velocity and viscosit"
-   },
-   {
-    "line": 15605,
-    "text": "Description of the interactive tool: The calculator evaluates Womersley number and the characteristic oscillatory viscou"
-   },
-   {
-    "line": 15774,
-    "text": "Description of the interactive tool: This simulator evaluates the exact harmonic solution for Newtonian flow between two"
-   },
-   {
-    "line": 16068,
-    "text": "Description of the interactive tool: The purple curve represents time-dependent shear stress. Cyan shading represents po"
-   },
-   {
-    "line": 16157,
-    "text": "Description of the interactive tool: The left bar represents discharge hematocrit, while the right represents the red-ce"
-   },
-   {
-    "line": 16214,
-    "text": "Description of the interactive tool: The slider changes the model vessel diameter logarithmically. The graph demonstrate"
-   },
-   {
-    "line": 16321,
-    "text": "Description of the interactive tool: The circular diagram represents a cell-rich core surrounded by a plasma annulus. Th"
-   },
-   {
     "line": 16633,
     "text": "Description of the interactive tool: Increasing the number of divisions refines the rectangular computational mesh. The "
-   },
-   {
-    "line": 17525,
-    "text": "Description of the interactive tool: The grey axes represent the fixed laboratory coordinate system. Cyan and green axes"
-   },
-   {
-    "line": 17678,
-    "text": "Description of the interactive tool: The cyan points represent hip, knee and ankle markers. The grey links represent rig"
-   },
-   {
-    "line": 17767,
-    "text": "Description of the interactive tool: The cyan links represent a two-link mechanical limb model. The yellow point is the "
-   },
-   {
-    "line": 18036,
-    "text": "Description of the interactive tool: The green curve represents the true mathematical signal and the orange curve repres"
-   },
-   {
-    "line": 18094,
-    "text": "Description of the interactive tool: The cyan curve shows how a Butterworth low-pass filter attenuates different frequen"
-   },
-   {
-    "line": 18221,
-    "text": "Description of the interactive tool: The cyan and green arrows represent idealized contact forces at the heel and forefo"
-   },
-   {
-    "line": 18330,
-    "text": "Description of the interactive tool: The grey rod represents an idealized uniform rigid segment. The cyan point is its c"
-   },
-   {
-    "line": 18720,
-    "text": "Description of the interactive tool: The simulator distributes a required joint moment between two idealized muscles whi"
-   },
-   {
-    "line": 18764,
-    "text": "Description of the interactive tool: Both muscle forces increase together as the co-contraction slider increases. Their "
-   },
-   {
-    "line": 18942,
-    "text": "Description of the interactive tool: The green curve represents the exact analytical solution of a rotational oscillator"
-   },
-   {
-    "line": 19079,
-    "text": "Description of the interactive tool: Yellow points represent synthetic stress-strain measurements with a deterministic m"
-   },
-   {
-    "line": 19249,
-    "text": "Description of the interactive tool: The simulator estimates how independent measurement uncertainties propagate into Po"
-   },
-   {
-    "line": 19344,
-    "text": "Description of the interactive tool: The green curve represents synthetic reference measurements, while the orange dashe"
-   },
-   {
-    "line": 19445,
-    "text": "Description of the interactive tool: The cyan points illustrate two correlated biomechanical variables. The yellow line "
    }
   ],
   "math": 1862,
   "mathErrors": [],
   "tools": 120,
   "visuals": 197,
-  "coverage": 99.12
+  "coverage": 99.96
  },
  {
   "course": "AML2080",
   "chapters": 14,
   "lines": 6371,
-  "covered": 6260,
+  "covered": 6271,
   "removed": 100,
-  "missing": [
-   {
-    "line": 4059,
-    "text": "Try these independently. They are designed around the exact four problem types specified in your course plan."
-   },
-   {
-    "line": 5870,
-    "text": "Your course plan identifies these topics for Module 7:"
-   },
-   {
-    "line": 7029,
-    "text": "Focus especially on the physical derivation and interpretation of , , and . Your course plan explicitly emphasizes under"
-   },
-   {
-    "line": 7048,
-    "text": "This chapter applies the convection fundamentals from Chapter 7 to fluids flowing over external surfaces. We'll study th"
-   },
-   {
-    "line": 7594,
-    "text": "Your course plan covers four central areas:"
-   },
-   {
-    "line": 8827,
-    "text": "This chapter covers exactly the Module 11 topics in your course plan:"
-   },
-   {
-    "line": 9432,
-    "text": "Your course plan specifies five areas:"
-   },
-   {
-    "line": 9838,
-    "text": "This is an important conceptual question and is explicitly included in your course plan."
-   },
-   {
-    "line": 10006,
-    "text": "These are the sections identified for Module 12 in your course plan."
-   },
-   {
-    "line": 10025,
-    "text": "According to your course plan, Module 13 focuses on radiation properties and laws, including building a table of radiati"
-   },
-   {
-    "line": 11057,
-    "text": "This is the systematic method your course plan explicitly expects."
-   }
-  ],
+  "missing": [],
   "math": 916,
   "mathErrors": [],
   "tools": 17,
   "visuals": 0,
-  "coverage": 99.83
+  "coverage": 100
  }
 ]
