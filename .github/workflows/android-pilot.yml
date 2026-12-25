@@ -67,6 +67,7 @@ jobs:
           node tests/runtime-browser.test.mjs
           node tests/master-ui.test.mjs
           node tests/fluid-ui.test.mjs
+          node tests/rendered-notes-audit.mjs
           node tests/pdf-library-theme.test.mjs
           node tests/figures.test.mjs
           node tests/regression-directive.test.mjs
