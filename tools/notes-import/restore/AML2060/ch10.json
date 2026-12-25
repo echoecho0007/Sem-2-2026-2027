@@ -1,0 +1,68 @@
+{
+ "at": {
+  "14": "\\(T\\) = torque (N·m)",
+  "15": "\\(F\\) = applied force (N)",
+  "16": "\\(r\\) = distance from axis (m)",
+  "17": "\\(\\theta\\) = angle between radius and force",
+  "29": "Here, \\(N\\) is rotational speed in revolutions per minute (rpm).",
+  "66": "where \\(\\gamma\\) is the shear strain.",
+  "74": "\\(G\\) = shear modulus (Pa)",
+  "75": "\\(r_o\\) = outer radius (m)",
+  "76": "\\(r_i\\) = inner radius (m)",
+  "77": "\\(L\\) = length between measurement sections (m)",
+  "78": "\\(\\phi\\) = angle of twist (rad)",
+  "79": "For a solid shaft, put \\(r_i=0\\).",
+  "90": "Explanation: Disc A and disc B rotate with the shaft. When torque is transmitted, one disc moves relative to the other. Measuring this angular difference gives \\(\\phi\\), which is substituted into the torsion equation to calculate torque.",
+  "113": "\\(T_1\\) = higher belt tension",
+  "114": "\\(T_2\\) = lower belt tension",
+  "115": "\\(R_4\\) = radius of the driven pulley",
+  "132": "\\(T_i\\) = input torque",
+  "133": "\\(T_o\\) = output torque",
+  "134": "\\(N_i\\) = input speed",
+  "135": "\\(N_o\\) = output speed",
+  "136": "\\(m\\) = balancing mass",
+  "137": "\\(R\\) = balancing arm length",
+  "150": "Explanation: The motor casing tends to rotate due to the reaction torque. The torque arm and an external balancing load prevent this rotation. If the balancing load is \\(F\\) and the arm length is \\(L\\), then:",
+  "152": "If the DC motor input voltage and current are \\(e\\) and \\(i\\), respectively, the textbook gives the electrical input power as:",
+  "200": "Explanation: The mass produces a downward force \\(mg\\), while the spring balance produces a force \\(S\\). The difference in these forces creates the net frictional torque about the pulley.",
+  "204": "\\(m\\) = suspended mass (kg)",
+  "205": "\\(g\\) = acceleration due to gravity (m/s²)",
+  "206": "\\(S\\) = spring balance reading (N)",
+  "207": "\\(r\\) = pulley radius (m)",
+  "216": "Here \\(S_1\\) and \\(S_2\\) are forces acting at lever arms \\(x_1\\) and \\(x_2\\).",
+  "263": "\\(m\\) = known mass",
+  "264": "\\(g\\) = acceleration due to gravity",
+  "265": "\\(L\\) = effective torque arm length",
+  "274": "Instead of physically applying torque, a known calibration shunt resistance \\(R_C\\) is connected in parallel with a strain-gauge resistance \\(R\\).",
+  "280": "where \\(F\\) is the strain-gauge factor.",
+  "284": "Record the calibration output \\(V_{\\mathrm{cal}}\\).",
+  "286": "Record the measurement output \\(V_{\\mathrm{meas}}\\)."
+ },
+ "mathAt": {
+  "210": "\\begin{gathered}T=(mg-S)r\\\\ T=(20\\times9.81-40)(0.2)=(196.2-40)(0.2)\\\\ \\boxed{T=31.24\\text{ N}\\cdot\\text{m}}\\end{gathered}",
+  "298": "\\begin{gathered}P=T\\omega\\\\ P=80\\times125.66\\\\ \\boxed{P=10.05\\text{ kW}}\\end{gathered}",
+  "302": "\\begin{gathered}T=(mg-S)r\\\\ T=(30\\times9.81-55)(0.25)\\\\ \\boxed{T=59.825\\text{ N}\\cdot\\text{m}}\\end{gathered}"
+ },
+ "cells": {
+  "330": {
+   "sig": "Quantity|Formula",
+   "set": {
+    "1,1": "T=Fr",
+    "2,1": "T=Fr\\sin\\theta",
+    "3,1": "\\omega=\\dfrac{2\\pi N}{60}",
+    "4,1": "P=T\\omega=\\dfrac{2\\pi NT}{60}",
+    "5,1": "P(\\text{kW})=\\dfrac{2\\pi NT}{60\\,000}",
+    "6,1": "T=(mg-S)r",
+    "7,1": "T=S_1x_1+S_2x_2",
+    "8,1": "T_{\\mathrm{standard}}=mgL",
+    "9,1": "T=\\dfrac{\\pi G(r_o^4-r_i^4)}{2L}\\phi",
+    "10,1": "J=\\dfrac{\\pi}{2}(r_o^4-r_i^4)",
+    "11,1": "J=\\dfrac{\\pi r^4}{2}",
+    "12,1": {
+     "text": "\\(\\pm45^\\circ\\) to shaft axis"
+    },
+    "13,1": "\\varepsilon_{45^\\circ}=\\dfrac{\\gamma}{2}"
+   }
+  }
+ }
+}

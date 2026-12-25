@@ -1,0 +1,65 @@
+{
+ "at": {
+  "16": "\\(p\\) = pressure (Pa)",
+  "17": "\\(F\\) = normal force (N)",
+  "18": "\\(A\\) = area (m²)",
+  "64": "\\(\\Delta p\\) = pressure difference (Pa)",
+  "65": "\\(\\rho\\) = density of manometer liquid (kg/m³)",
+  "66": "\\(g\\) = gravitational acceleration (m/s²)",
+  "67": "\\(h\\) = vertical height difference (m)",
+  "75": "Pressure \\(p_1\\) is applied to the left limb and pressure \\(p_2\\) to the right limb.",
+  "76": "The difference between the liquid levels is \\(h\\). At hydrostatic equilibrium:",
+  "101": "Explanation: When pressure is applied, the liquid level changes in both the reservoir and the tube. Because the reservoir area \\(A\\) is much larger than the tube area \\(a\\), the reservoir-level movement is usually small.",
+  "111": "Explanation: The actual liquid displacement along the inclined tube is \\(l\\), while the vertical height difference is:",
+  "200": "For a clamped circular diaphragm, the textbook gives the deflection at radial position \\(r\\):",
+  "202": "The maximum deflection occurs at the centre, where \\(r=0\\):",
+  "205": "\\(p\\) = applied pressure",
+  "206": "\\(R\\) = diaphragm radius",
+  "207": "\\(E\\) = Young's modulus",
+  "208": "\\(t\\) = diaphragm thickness",
+  "209": "\\(\\nu\\) = Poisson's ratio",
+  "223": "Here \\(\\rho\\) is the diaphragm material density.",
+  "260": "\\(C\\) = capacitance",
+  "261": "\\(\\varepsilon\\) = permittivity",
+  "262": "\\(A\\) = overlapping plate area",
+  "263": "\\(d\\) = separation between plates",
+  "273": "\\(Q\\) = generated charge (C)",
+  "274": "\\(d_p\\) = piezoelectric charge coefficient",
+  "275": "\\(F\\) = applied force (N)",
+  "328": "For a wire of length \\(L\\), diameter \\(D\\) and resistivity \\(\\rho_e\\):",
+  "336": "Where \\(S_p\\) is the pressure coefficient of resistance.",
+  "343": "and the wire is subjected to:",
+  "400": "\\(p\\) = original unknown pressure.",
+  "401": "\\(V\\) = initial trapped gas volume.",
+  "402": "\\(p_c\\) = compressed gas pressure.",
+  "403": "\\(V_c\\) = final compressed gas volume.",
+  "409": "\\(A_c\\) = measuring capillary area.",
+  "410": "\\(y\\) = mercury-column height difference.",
+  "411": "\\(V\\) = initial bulb volume.",
+  "580": "For a mass \\(m\\):",
+  "584": "A dead-weight tester has a piston area of \\(2\\times10^{-4}\\ \\mathrm{m^2}\\). A mass of 20 kg is placed on it.",
+  "665": "An inclined manometer contains a liquid of density \\(850\\ \\mathrm{kg/m^3}\\). The displacement along the tube is 100 mm, and the inclination is \\(30^\\circ\\)."
+ },
+ "mathAt": {
+  "661": "\\rho=13600\\text{ kg/m}^3,\\qquad h=0.25\\text{ m}",
+  "663": "\\begin{gathered}\\Delta p=\\rho gh\\\\ \\Delta p=13600(9.81)(0.25)\\\\ \\boxed{\\Delta p=33.35\\text{ kPa}}\\end{gathered}",
+  "668": "\\begin{gathered}h=l\\sin\\theta\\\\ h=0.1\\sin30^\\circ=0.05\\text{ m}\\end{gathered}",
+  "670": "\\begin{gathered}\\Delta p=\\rho gh\\\\ \\Delta p=850(9.81)(0.05)\\\\ \\boxed{\\Delta p=416.93\\text{ Pa}}\\end{gathered}",
+  "696": "\\begin{gathered}p=\\frac{F}{A}\\\\ p_{\\mathrm{abs}}=p_{\\mathrm{atm}}+p_{\\mathrm{gauge}}\\\\ p_{\\mathrm{vac}}=p_{\\mathrm{atm}}-p_{\\mathrm{abs}}\\end{gathered}",
+  "698": "\\begin{gathered}\\Delta p=\\rho gh\\\\ h=l\\sin\\theta\\\\ \\Delta p=\\rho gl\\sin\\theta\\end{gathered}",
+  "702": "\\begin{gathered}C=\\frac{\\varepsilon A}{d}\\\\ GF=\\frac{\\Delta R/R}{\\varepsilon}\\\\ Q=d_pF\\\\ V=\\frac{Q}{C_p}\\end{gathered}",
+  "704": "\\frac{\\Delta R}{R}=S_p\\,p",
+  "706": "\\begin{gathered}pV=p_cV_c\\\\ p\\approx\\frac{A_cy^2}{V}\\end{gathered}"
+ },
+ "cells": {
+  "338": {
+   "sig": "Wire material|Pressure coefficient",
+   "set": {
+    "1,1": "S_p\\approx2.5\\times10^{-11}\\ \\mathrm{Pa^{-1}}",
+    "2,1": {
+     "text": "Lower than manganin (smaller pressure sensitivity)"
+    }
+   }
+  }
+ }
+}

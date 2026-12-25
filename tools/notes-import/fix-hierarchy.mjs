@@ -8,6 +8,7 @@ const courses=new URL('../../courses/',import.meta.url);
 const args=process.argv.slice(2),check=args.includes('--check');
 const list=args.filter(a=>!a.startsWith('--')).length?args.filter(a=>!a.startsWith('--')):['AML2050','AML2060','AML2070','AML2080'];
 export const isValueHeading=v=>{const s=String(v??'').replace(/\\[()]/g,'').trim();if(!s)return true;
+ if(s.length<=2&&!/^[IVX]+$/.test(s)||s==='I')return true; // dimension symbols such as 'Θ', 'L', 'I' imported as headings
  if(/^\d+(\.\d+)*\.?\s+[A-Z][A-Za-z]{2,}/.test(s)&&!/^[\d.]+\s+(Hz|Pa|kPa|MPa|Ns|Nm)$/.test(s))return false; // numbered heading: 5.6 Hysteresis
  if(/^[±+\-−–~≈]?\s*\(?[\d.,]+\)?\s*(×\s*10\S*)?\s*(%|°\s*[CF]?|[A-Za-zΩμ°/·²³⁻¹^\-()]{1,10}(\s*[A-Za-zΩμ°/·²³⁻¹^\-]{1,5})?)?$/.test(s))return true; // 5 rad/s, ±0.20 A, 12.57 s
  if(/^\d+\s*\/\s*\d+(\s+\w+)?$/.test(s))return true; // 0 / 4 correct
