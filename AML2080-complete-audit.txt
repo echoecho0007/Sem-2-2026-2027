@@ -1,0 +1,49 @@
+AML2080 — HEAT TRANSFER | CONSOLIDATED ROUND 1 + ROUND 2 AUDIT
+Baseline: AH-v013-audit.zip (v0.13). This document consolidates the previously reported audit findings; it is not a new independent execution or visual verification. Recheck locations against current branch, especially after shared-engine corrections. Treat reported defects as targeted reproduction tasks, and review candidates as candidates, not proven errors.
+
+1. INVENTORY (reported retained data)
+Chapter | Topic | Display equations | Tools | Tables | Reconstructed table cells
+1 | Introduction | 26 | 2 | 5 | 21
+2 | Conduction fundamentals | 58 | 2 | 7 | 29
+3 | Steady conduction | 88 | 1 | 5 | 18
+4 | Heat generation and fins | 85 | 1 | 5 | 23
+5 | Transient conduction | 51 | 1 | 3 | 18
+6 | Spatial effects and semi-infinite solids | 60 | 1 | 3 | 10
+7 | Convection fundamentals | 64 | 1 | 6 | 18
+8 | External forced convection | 30 | 1 | 2 | 10
+9 | Internal forced convection | 33 | 1 | 4 | 16
+10 | Natural convection | 31 | 1 | 4 | 13
+11 | Heat exchangers LMTD | 27 | 1 | 3 | 10
+12 | Effectiveness NTU | 37 | 1 | 2 | 9
+13 | Radiation properties and laws | 33 | 1 | 3 | 14
+14 | Radiation networks and gas radiation | 56 | 2 | 6 | 26
+Reported totals: 679 equations, 17 tools, 58 tables, 235 reconstructed cells. Audit all 14 file-backed chapters, not only the originally planned ten. Reported 733 practice blocks removed, 11 retained artifact-flagged blocks, no empty retained display equations or table cells. Ten flagged blocks in chapter 2 contain conductivity values/material names (copper, aluminium, stainless steel, glass, insulating foam). Verify that educational values remain accessible without duplicate snapshots.
+
+2. ROUND 1 — SIMULATOR ASSIGNMENTS
+Source lines refer to original imported TXT, not necessarily current module line numbers. Prefer explicit per-tool simulator IDs; do not change generic engines in ways that break other courses.
+R1-001 | Ch1 line 462 | Energy balance assigned thermal resistance network. Implement energy in/out/generation controls and accumulation = in - out + generation. Test 500,300,100 W => 300 W.
+R1-002 | Ch2 line 1404 | Heat diffusion equation selector assigned measurement/ODE classifier. Implement steady/transient and generation selectors, with geometry as required by source. Constant-property 1D Cartesian: T_xx + q'''/k = (1/alpha) T_t; omit generation term if absent, RHS zero for steady.
+R1-003 | Ch6 line 5647 | Semi-infinite solid assigned lumped capacitance. Implement depth/time dependence for fixed surface temperature: T=Ts+(Ti-Ts)*erf(x/(2*sqrt(alpha*t))). Handle t=0 and x=0 boundary consistently. Example Ts=150 C, Ti=25 C, alpha=5e-6 m2/s, x=0.01 m, t=20 s gives approximately 84.94 C. Surface at positive time must equal Ts. Do not conflate with lumped model.
+R1-004 | Ch14 line 11167 | View-factor reciprocity assigned blackbody. Reuse existing viewFactor implementation if suitable. A1*F12=A2*F21. A1=2,A2=4,F12=.6 => F21=.3. Validate factors in [0,1], no silent graph clipping.
+R1-005 | Ch14 line 11193 | Grey-gas radiation assigned two-surface enclosure. Implement original simplified effective emissivity model Q=eps_g*sigma*A*(Tg^4-Ts^4), absolute temperatures in K. Equal temperatures => zero. Preserve enclosure model for other uses.
+
+3. ROUND 2 — NUMERICAL AND PHYSICAL VALIDATION
+R2-001 | notes-tools.mjs lines 159–162, fin engine | Reported circular-fin equal base/ambient 50 C gives undefined efficiency/effectiveness; infinite fin at L=5 mm gives efficiency 14.142. Use appropriate exposed surface area for convective tip, avoid finite-length efficiency for infinite-fin model. Zero delta T means zero heat transfer; efficiency/effectiveness may have a defined limiting ratio or be explicitly not applicable. Do not display misleading values. Circular fin is a shared-engine review, not currently assigned to Ch4.
+R2-002 | Ch4 rectangular fin | Equal base/ambient 50 C gives undefined effectiveness. Handle explicitly as above. Test zero heat rate.
+R2-003 | Ch9 line 7985 | Internal convection switches at Re=2300 to Dittus-Boelter; reported Re=3125 gives Nu=28.22. Do not treat transitional results as validated turbulent predictions. State fully developed laminar assumptions; distinguish heating/cooling exponent (0.4/0.3 for Dittus-Boelter under its usual applicability conditions). Enforce/document correlation validity limits.
+R2-004 | Ch11 line 9135 | LMTD accepts hot inlet 100 C, hot outlet 120 C; reported 163.704 kW. For passive sensible heat exchanger model require hot stream cooling, cold stream warming and valid terminal temperature differences for selected arrangement. Reject inconsistent inputs, handle equal terminal differences by limit. Test both differences 50 K => LMTD 50 K. Do not reject valid counterflow outlet temperature crossing merely because cold outlet exceeds hot outlet.
+R2-005 | Ch14 view factor | Area ratio 10 and F12=1 yields invalid reverse factor; reported warning correct but graph clips invalid value. Do not draw misleading graph; clearly flag invalid geometry/input.
+R2-006 | Ch5 lumped capacitance | Preserve Biot-number warning, distinguish predictions outside model validity. t=0 => initial temperature.
+R2-007 | Ch8 flat plate | Enforce correlation applicability and distinguish laminar/turbulent boundary layer thickness.
+R2-008 | Ch10 natural convection | State vertical plate and property assumptions, validate correlation range.
+R2-009 | Ch12 NTU | Preserve existing special cases Cr=0 and Cr=1. Counterflow NTU=2, Cr=1 => effectiveness 2/3. No unnecessary rewrite.
+
+4. ACADEMIC CONTENT LOCATIONS
+Reported definite omissions: Ch1 line 41 heat symbol Q and temperature symbol T; Ch1 line 104 conduction in x-direction; Ch2 line 898 conduction in x-direction; Ch2 line 944 heat flux positive in x-direction. Ch1 line 671 concatenated independent equations: separate sigma=5.670e-8 W/(m^2 K^4) and 1 W=1 J/s.
+Review candidates from round 1: Ch1 section 1.6.1 SI quantities table missing symbols; Ch2 line 1404 onward incomplete constant-property statement; Ch6 section 11 formula sheet missing expressions; Ch14 immediately before line 11167 worked example conclusion omits heat-transfer quantity; Ch14 section 9 formula sheet missing expressions. Some may already be restored. Verify all 235 reconstructed table cells against surrounding derivations; not 235 confirmed errors. Do not invent original values or silently replace correct formulas.
+
+5. SHARED ENGINE AND VISUAL ACCEPTANCE
+Reuse AML2050/2060/2070 shared fixes. Check every chapter for invisible math, empty placeholders, unexplained gaps, incomplete diagrams, stale snapshots, incorrect tool mappings and missing inline notation. Compare retained academic blocks to actual rendered output while scrolling, returning and reopening. Validate all 17 tools across defaults, boundaries and representative intermediate inputs, correct units and graph axes. Do not count successful execution alone as semantic correctness. Keep opaque headers and responsive navigation; avoid redundant full chapter rerenders. Preserve Solar AMOLED theme and artwork, Royal Black UI, existing attendance, other course functionality, protected original sources. No practice collection relocation or restoration; preserve legitimate worked examples and independent practice sections. Remove AI conversational filler only, not academic material.
+
+6. EXECUTION PROTOCOL
+Continue latest corrected branch; preserve earlier course fixes. Implement targeted changes, add regression tests for confirmed issues, update AUDIT_FIX_LOG.md with locations, results and unresolved issues, commit and report SHA. No APK or Android release build until final ELL1000 stage. Do not claim physical device or complete visual verification without evidence. Both reported source-audit rounds are consolidated here; exhaustive parameter testing, individual equation/diagram visual verification and Android audit remain incomplete. No application files changed by this consolidation.
