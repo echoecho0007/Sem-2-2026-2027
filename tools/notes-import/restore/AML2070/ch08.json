@@ -132,5 +132,8 @@
     "7,1": "\\tau=RC"
    }
   }
+ },
+ "mathAt": {
+  "860": "\\begin{gathered}\\tau=\\mu\\dot\\gamma\\\\ \\tau=0.0035(200)\\\\ \\boxed{\\tau=0.7\\ \\mathrm{Pa}}\\end{gathered}"
  }
 }

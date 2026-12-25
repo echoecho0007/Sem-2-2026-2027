@@ -26,6 +26,7 @@
   "751": "The reading sequence follows the course plan and the Ethier & Simmons textbook contents."
  },
  "mathAt": {
+  "603": "\\begin{gathered}F_z-Mg=Ma_z\\\\ a_z=\\frac{750-60(9.81)}{60}\\\\ \\boxed{a_z=2.69\\text{ m/s}^2}\\end{gathered}",
   "615": "\\begin{gathered}\\Delta z=L(1-\\cos\\theta_0)\\\\ \\Delta z=0.9(1-\\cos20^\\circ)\\\\ \\boxed{\\Delta z=0.0543\\text{ m}}\\end{gathered}"
  },
  "cells": {

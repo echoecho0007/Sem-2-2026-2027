@@ -29,6 +29,7 @@
   "119": "\\begin{gathered}C_h=\\dot m_hc_{p,h}\\\\ C_h=2(4000)\\\\ \\boxed{C_h=8000\\ W/K}\\end{gathered}",
   "121": "\\begin{gathered}C_c=\\dot m_cc_{p,c}\\\\ C_c=3(2000)\\\\ \\boxed{C_c=6000\\ W/K}\\end{gathered}",
   "123": "C_{\\min}=6000\\ W/K,\\qquad C_{\\max}=8000\\ W/K",
+  "132": "C_{\\min}=6000\\ W/K,\\qquad C_r=0.75",
   "165": "\\begin{gathered}\\dot Q_{\\mathrm{parallel}} =0.527(600)=316.2\\ kW\\\\ \\dot Q_{\\mathrm{counter}} =0.638(600)=382.8\\ kW\\end{gathered}"
  },
  "cells": {

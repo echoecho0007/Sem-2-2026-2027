@@ -82,5 +82,11 @@
     "39,1": "\\tau_w=\\dfrac{4\\mu Q}{\\pi r^3}"
    }
   }
+ },
+ "mathAt": {
+  "698": "\\begin{gathered}\\sigma_\\theta=\\frac{Pr}{h}\\\\ \\sigma_\\theta=13332.2(10)\\\\ \\boxed{\\sigma_\\theta=133.32\\text{ kPa}}\\end{gathered}",
+  "707": "\\begin{gathered}\\sigma_\\theta(a)=12+\\frac{432}{16}\\\\ \\boxed{\\sigma_\\theta(a)=39\\text{ kPa}}\\end{gathered}",
+  "709": "\\begin{gathered}\\sigma_\\theta(b)=12+\\frac{432}{36}\\\\ \\boxed{\\sigma_\\theta(b)=24\\text{ kPa}}\\end{gathered}",
+  "755": "\\begin{gathered}3^3=2r_d^3\\\\ r_d=\\frac3{2^{1/3}}\\\\ \\boxed{r_d=2.381\\text{ mm}}\\end{gathered}"
  }
 }

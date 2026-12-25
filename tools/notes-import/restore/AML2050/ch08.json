@@ -91,5 +91,8 @@
  },
  "ok": [
   "Visual description: A translucent cyan continuum element with a downward amber body-force arrow acting through its interior. On one surface, an emerald outward unit-normal vector \\(\\mathbf n\\) and a violet traction vector \\(\\mathbf t\\), not necessarily parallel to the normal, are drawn with the traction relation \\(\\mathbf t=\\boldsymbol\\sigma\\mathbf n\\). The diagram distinguishes volume-distributed forces from surface-distributed forces."
- ]
+ ],
+ "mathAt": {
+  "841": "\\begin{gathered}u_t+cu_x=0\\\\ u(x,t)=f(x-ct)\\\\ u_t=D\\nabla^2u\\\\ u_t+cu_x=Du_{xx}-ku\\end{gathered}"
+ }
 }
