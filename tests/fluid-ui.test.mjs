@@ -53,6 +53,11 @@ await h.open('AML2070');await h.chapter(5);const fig=p.locator('main .notes-figu
 if(await fig.count()){await fig.scrollIntoViewIfNeeded();await p.waitForTimeout(300);const ys=await p.evaluate(()=>scrollY);await fig.click();await p.locator('.dv').waitFor();await p.waitForTimeout(450);
  await p.screenshot({path:out+'/diagram-viewer.png'});ok('diagram viewer opens',true);await p.evaluate(()=>window.academicBack());await p.waitForTimeout(400);
  ok('viewer closes on back, reading position kept',await p.locator('.dv').count()===0&&Math.abs(await p.evaluate(()=>scrollY)-ys)<4)}
+// Contextual floating actions (Notes only, on upward scroll)
+await p.mouse.wheel(0,2400);await p.waitForTimeout(500);ok('contextual actions hidden while reading down',await p.$eval('.cfab',b=>b.classList.contains('is-hidden')));
+await p.mouse.wheel(0,-300);await p.waitForTimeout(500);ok('contextual actions appear on upward scroll',await p.$eval('.cfab',b=>!b.classList.contains('is-hidden')));
+await p.screenshot({path:out+'/contextual-actions.png'});
+await p.locator('.cfab button[aria-label=Bookmark]').click();await p.waitForTimeout(300);ok('contextual Bookmark uses the existing topic bookmark',await p.locator('.cfab button[aria-label=Bookmark]').getAttribute('aria-pressed')==='true'&&await p.getByRole('button',{name:'Remove bookmark'}).count()>=1);
 // Magnetic Carousel (PYL1002 ch.6 acoustic explorer)
 await h.open('PYL1002');await h.chapter(6);const mc=p.locator('.mc').first();await mc.scrollIntoViewIfNeeded();
 const sel=mc.locator('select');const before=await sel.inputValue();await mc.locator('.mc-step').last().click();await p.waitForTimeout(900);

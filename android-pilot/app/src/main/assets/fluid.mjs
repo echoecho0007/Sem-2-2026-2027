@@ -115,8 +115,21 @@ function openViewer(src){const y=scrollY;const dv=document.createElement('div');
 function installViewer(){document.addEventListener('click',e=>{const f=e.target.closest?.(FIG);if(!f||!f.closest('main')||f.closest('.notes-tool,.book-lab,.visualization,button,a'))return;
  const target=f.matches('svg,img')?f:(f.querySelector('svg,img')??f);openViewer(target)});}
 
+// ---- Contextual floating actions: only in a Notes chapter, only while scrolling up (never permanent). ----
+// Both actions delegate to controls that already exist in the reader (section menu, topic bookmark).
+function installContextualActions(){const bar=document.createElement('div');bar.className='cfab is-hidden';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Chapter actions');
+ const mk=(label,path,fn)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg><span></span>';b.lastChild.textContent=label;b.onclick=()=>{haptic('tick');fn()};bar.append(b);return b};
+ const topic=()=>{const ts=[...document.querySelectorAll('main .studio-topic')];let cur=ts[0];for(const t of ts){if(t.getBoundingClientRect().top<=innerHeight*.3)cur=t;else break}return cur};
+ mk('Sections','M4 6h16M4 12h16M4 18h10',()=>document.querySelector('main [aria-label="Choose Current section"]')?.click());
+ const bm=mk('Bookmark','M6 3h12v18l-6-4-6 4z',()=>{markBtn(topic())?.click();setTimeout(sync,60)});
+ const markBtn=t=>t&&[...t.querySelectorAll('button')].find(b=>/^(Bookmark topic|Remove bookmark)$/.test((b.getAttribute('aria-label')||b.textContent).trim()));
+ const sync=()=>{const m=markBtn(topic());const b=m&&/^Remove/.test((m.getAttribute('aria-label')||m.textContent).trim());bm.lastChild.textContent=b?'Bookmarked':'Bookmark';bm.setAttribute('aria-pressed',String(!!b))};
+ document.body.append(bar);let last=scrollY,acc=0,t=0;const reading=()=>document.querySelector('main')?.dataset.page==='Notes'&&document.querySelector('main .studio-topic')&&document.querySelector('main [aria-label="Choose Current section"]');
+ const hide=()=>bar.classList.add('is-hidden');
+ addEventListener('scroll',()=>{const y=scrollY,dy=y-last;last=y;if(!reading()||y<500||document.querySelector('dialog[open]')){hide();return}acc=(Math.sign(dy)===Math.sign(acc)?acc:0)+dy;if(acc<-40){bar.classList.remove('is-hidden');sync();clearTimeout(t);t=setTimeout(hide,3500)}else if(acc>24)hide()},{passive:true});
+ document.addEventListener('academic:navigated',hide)}
 export function installFluid(){if(globalThis.__fluidInstalled)return;globalThis.__fluidInstalled=true;
- mq.addEventListener?.('change',()=>{});installCollapsingHeader();installPredictiveBack();installViewer();
+ mq.addEventListener?.('change',()=>{});installCollapsingHeader();installPredictiveBack();installViewer();installContextualActions();
  // Haptic feedback for meaningful toggles/selections (not ordinary scrolling or reading).
  document.addEventListener('change',e=>{if(e.target.matches?.('input[type=checkbox],input[type=radio]'))haptic('toggle')},true);
 }
