@@ -37,6 +37,8 @@ jobs:
           node tests/notes-tools.test.mjs
           if [ -d source_txt ]; then node tools/notes-import/verify_notes.mjs --strict; fi
           node tools/math-audit/validate-math.mjs --strict --json math-audit-report.json
+          node tools/notes-purify/audit.mjs --strict
+          node tools/notes-purify/build-practice.mjs --check
           if [ "$GITHUB_REF_NAME" != 'integration/shared-runtime' ]; then
             node courses/AML2060/analysis.test.mjs
             node tests/aml2060.test.mjs
