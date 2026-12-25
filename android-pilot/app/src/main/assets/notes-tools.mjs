@@ -378,17 +378,59 @@ export const specs={
  classifier:{title:'Measurement / equation classifier',params:[S('item','Item',['Thermometer reading a temperature','Calculating density from mass and volume','Vernier caliper length','Power from V and I','Strain gauge strain from ΔR']),S('ode',"Equation",["y′ + 3y = x","y″ + y = 0","(y′)² + y = 1","∂u/∂t = ∂²u/∂x²","y′ = y²"])],
   out:p=>{const m={'Thermometer reading a temperature':'Direct measurement','Calculating density from mass and volume':'Indirect (derived) measurement','Vernier caliper length':'Direct measurement','Power from V and I':'Indirect measurement','Strain gauge strain from ΔR':'Indirect (via transducer)'}[p.item];const o={"y′ + 3y = x":'ODE · order 1 · linear',"y″ + y = 0":'ODE · order 2 · linear homogeneous',"(y′)² + y = 1":'ODE · order 1 · nonlinear (degree 2)',"∂u/∂t = ∂²u/∂x²":'PDE · order 2 · linear (parabolic)',"y′ = y²":'ODE · order 1 · nonlinear'}[p.ode];return[['Measurement type',m],['Equation class',o]]},
   plot:()=>null},
+ // ── AML2060 corrected tool specs ──────────────────────────────────────────
+ decimalDisplay:{title:'Decimal digital display resolution',params:[S('range','Full-scale range',['1 V','10 V','100 V','1000 V','10 mV','100 mV']),P('digits','Display digits n',1,6,1,3)],
+  out:p=>{const rmap={'1 V':1,'10 V':10,'100 V':100,'1000 V':1000,'10 mV':0.01,'100 mV':0.1};const R=rmap[p.range]??10;const res=R/Math.pow(10,p.digits);return[['Full-scale range',p.range],['Digits n',String(p.digits)],['Resolution R/10ⁿ',f3(res,6)+' V'],['Resolution (mV)',f3(res*1e3,4)+' mV'],['% of full scale',f3(100*res/R,4)+' %']]},
+  plot:p=>{const rmap={'1 V':1,'10 V':10,'100 V':100,'1000 V':1000,'10 mV':0.01,'100 mV':0.1};const R=rmap[p.range]??10;return{x:'digits n',y:'resolution (V)',series:[{name:'resolution R/10ⁿ',color:C[0],dots:true,points:range(1,6,5).map(n=>[n,R/Math.pow(10,n)])},{name:'selected',color:C[1],dots:true,points:[[p.digits,R/Math.pow(10,p.digits)]]}]}}},
+ vibrationMotion:{title:'Displacement, velocity and acceleration in vibration',params:[P('A','Amplitude A',0.001,100,0.001,2,'mm'),P('f','Frequency f',0.1,1000,0.1,10,'Hz')],
+  out:p=>{const w=2*Math.PI*p.f;return[['Angular frequency ω = 2πf',f3(w,3)+' rad/s'],['Peak velocity ωA',f3(w*p.A,3)+' mm/s'],['Peak acceleration ω²A',f3(w*w*p.A,3)+' mm/s²'],['Peak acceleration',f3(w*w*p.A/9810,4)+' g']]},
+  plot:p=>{const w=2*Math.PI*p.f,T=1/p.f;return{x:'t (s)',y:'normalised (1 = peak)',yr:[-1.4,1.4],series:[fn(t=>Math.sin(w*t),0,2*T,'x/A (disp.)',C[0],300),fn(t=>Math.cos(w*t),0,2*T,'v/ωA (vel.)',C[1],300),fn(t=>-Math.sin(w*t),0,2*T,'−a/ω²A (accel.)',C[2],300)]}};},
+ pneumaticGauge:{title:'Pneumatic back-pressure gauge',params:[P('Ps','Supply pressure Ps',1,500,1,100,'kPa'),P('Pb','Back pressure Pb',0,500,1,60,'kPa')],
+  out:p=>{if(p.Ps<=0)return[['Supply pressure must be positive','—']];const r=p.Pb/p.Ps;return[['Pressure ratio Pb/Ps',f3(r,4)],['Back pressure Pb',f3(p.Pb)+' kPa'],['Supply pressure Ps',f3(p.Ps)+' kPa'],['Pressure drop Ps − Pb',f3(p.Ps-p.Pb,1)+' kPa']]},
+  plot:p=>{if(p.Ps<=0)return null;return{x:'Pb (kPa)',y:'Pb/Ps',yr:[0,1],series:[fn(pb=>pb/p.Ps,0,p.Ps,'Pb/Ps',C[0]),{name:'current',color:C[1],dots:true,points:[[p.Pb,p.Pb/p.Ps]]}]}}},
+ torsionMeter:{title:'Torsion meter — shaft torque from angular twist',params:[P('G','Shear modulus G',10,250,1,80,'GPa'),P('L','Gauge length L',0.01,1,0.01,0.3,'m'),P('theta','Twist angle θ',0.01,15,0.01,0.5,'°'),P('ro','Outer radius rₒ',1,200,0.5,20,'mm'),P('ri','Inner radius rᵢ (0 = solid)',0,199,0.5,0,'mm')],
+  out:p=>{const ro=p.ro/1000,ri=Math.min(p.ri,p.ro-0.5)/1000,G=p.G*1e9,th=p.theta*Math.PI/180;const J=Math.PI/2*(Math.pow(ro,4)-Math.pow(ri,4));const T=G*J*th/p.L;return[['Polar moment J = π(rₒ⁴ − rᵢ⁴)/2',f3(J*1e9,4)+' mm⁴'],['Torque T = GJθ/L',f3(T,3)+' N·m'],['Shear stress at rₒ: Trₒ/J',f3(T*ro/J/1e6,3)+' MPa']]},
+  plot:p=>{const ro=p.ro/1000,ri=Math.min(p.ri,p.ro-0.5)/1000,G=p.G*1e9,J=Math.PI/2*(Math.pow(ro,4)-Math.pow(ri,4));return{x:'θ (°)',y:'T (N·m)',series:[fn(th=>G*J*(th*Math.PI/180)/p.L,0,15,'T(θ)',C[0]),{name:'current',color:C[1],dots:true,points:[[p.theta,G*J*(p.theta*Math.PI/180)/p.L]]}]}}},
+ pressureSelect:{title:'Pressure measurement instrument selection',params:[S('range','Pressure range',['< 1 Pa (high vacuum)','1 Pa – 1 kPa (low pressure)','1 kPa – 1 MPa (process)','> 1 MPa (high pressure)']),S('medium','Fluid medium',['Gas (clean)','Liquid','Corrosive or aggressive','Vacuum / special'])],
+  out:p=>{const tbl={'< 1 Pa (high vacuum)':{'Gas (clean)':'Ionisation gauge','Liquid':'McLeod gauge','Corrosive or aggressive':'Ionisation gauge (metal envelope)','Vacuum / special':'McLeod gauge or Pirani (> 10⁻⁵ mmHg)'},'1 Pa – 1 kPa (low pressure)':{'Gas (clean)':'Pirani gauge','Liquid':'Capacitance manometer','Corrosive or aggressive':'Capacitance manometer','Vacuum / special':'Pirani gauge'},'1 kPa – 1 MPa (process)':{'Gas (clean)':'Bourdon tube or dead-weight tester','Liquid':'Bourdon tube or diaphragm gauge','Corrosive or aggressive':'Sealed diaphragm transducer','Vacuum / special':'Differential pressure transducer'},'> 1 MPa (high pressure)':{'Gas (clean)':'Dead-weight tester or Bourdon tube','Liquid':'Strain-gauge transducer','Corrosive or aggressive':'Strain-gauge transducer (flush)','Vacuum / special':'Not applicable'}};return[['Recommended instrument',tbl[p.range]?.[p.medium]??'—'],['Pressure range',p.range],['Medium',p.medium]]},
+  plot:()=>null},
+ dac:{title:'DAC (digital-to-analogue) converter',params:[P('n','Resolution bits',1,16,1,8),P('Vref','Reference voltage Vref',0.5,15,0.1,5,'V'),P('code','Digital input code',0,65535,1,128)],
+  out:p=>{const max=Math.pow(2,p.n)-1;const cod=Math.min(p.code,max);const Vout=cod*p.Vref/max;const lsb=p.Vref/max;return[['Analogue output',f3(Vout,4)+' V'],['Resolution (LSB)',f3(lsb*1000,4)+' mV'],['% of full scale',f3(100*cod/max,2)+' %'],['Max code',String(max)]];},
+  plot:p=>{const max=Math.pow(2,p.n)-1;return{x:'digital code',y:'V_out (V)',series:[fn(c=>c*p.Vref/max,0,max,'V_out',C[0]),{name:'selected',color:C[1],dots:true,points:[[Math.min(p.code,max),Math.min(p.code,max)*p.Vref/max]]}]}}},
+ leverBalance:{title:'Lever balance — moment equilibrium',params:[P('m','Known mass m',0.001,100,0.001,5,'kg'),P('l','Known-mass arm l',0.01,2,0.01,0.4,'m'),P('L','Unknown-force arm L',0.01,2,0.01,0.2,'m'),P('g','g',9.5,10,0.001,9.81,'m/s²')],
+  out:p=>[['Moment from known mass m·g·l',f3(p.m*p.g*p.l,4)+' N·m'],['Unknown force F = m·g·l / L',f3(p.m*p.g*p.l/p.L,4)+' N'],['Equivalent mass F/g',f3(p.m*p.l/p.L,4)+' kg']],
+  plot:p=>({x:'L (m)',y:'F (N)',series:[fn(L=>p.m*p.g*p.l/L,0.01,2,'F(L)',C[0]),{name:'current',color:C[1],dots:true,points:[[p.L,p.m*p.g*p.l/p.L]]}]})},
+ deadWeight:{title:'Dead-weight tester — pressure from mass and piston',params:[P('d','Piston diameter d',1,100,0.1,20,'mm'),P('mk','Known mass mₖ',0,50,0.1,5,'kg'),P('ma','Additional mass mₐ',0,100,0.1,2,'kg'),P('g','g',9.5,10,0.001,9.81,'m/s²')],
+  out:p=>{const A=Math.PI*(p.d/1000)**2/4;const P_=(p.mk+p.ma)*p.g/A;return[['Piston area A = πd²/4',f3(A*1e6,4)+' mm²'],['Total mass',f3(p.mk+p.ma,3)+' kg'],['Pressure P = (mₖ + mₐ)g/A',f3(P_/1e6,4)+' MPa'],['Pressure (kPa)',f3(P_/1e3,2)+' kPa']]},
+  plot:p=>{const A=Math.PI*(p.d/1000)**2/4;return{x:'additional mass (kg)',y:'pressure (MPa)',series:[fn(ma=>(p.mk+ma)*p.g/A/1e6,0,100,'P(mₐ)',C[0]),{name:'current',color:C[1],dots:true,points:[[p.ma,(p.mk+p.ma)*p.g/A/1e6]]}]}}},
 };
 
 // Ordered keyword rules: [regex, spec id].  First match wins.
 const RULES=[
- [/seven-segment/i,'sevenSegment'],[/vernier|micrometer/i,'vernier'],[/sine bar/i,'sineBar'],[/interferomet/i,'interferometer'],[/roughness/i,'roughness'],[/planimeter|monte carlo integ/i,'planimeter'],[/mcleod|dead-weight/i,'mcleod'],
- [/classifier|identify the (correct|error)|measurement classif/i,'classifier'],[/4.20 ?mA|transmitter/i,'transmitter'],[/decibel|binary/i,'decibel'],[/\b(adc|dac)\b|digital resolution|display resolution|quantis|quantiz/i,'adc'],
+ [/seven-segment/i,'sevenSegment'],[/vernier|micrometer/i,'vernier'],[/sine bar/i,'sineBar'],[/interferomet/i,'interferometer'],[/roughness/i,'roughness'],[/planimeter|monte carlo integ/i,'planimeter'],
+ // dead-weight tester must precede mcleod so the dedicated spec is used
+ [/dead.weight tester/i,'deadWeight'],[/mcleod/i,'mcleod'],
+ [/classifier|identify the (correct|error)|measurement classif/i,'classifier'],[/4.20 ?mA|transmitter/i,'transmitter'],[/decibel|binary/i,'decibel'],
+ // decimal display resolution precedes generic ADC/DAC rule
+ [/display resolution|decimal.*display|digital.*display.*resolution/i,'decimalDisplay'],
+ // DAC simulator gets its own spec
+ [/\bdac simulator\b|\bdac\b.*simulator/i,'dac'],
+ [/\b(adc|dac)\b|digital resolution|quantis|quantiz/i,'adc'],
  [/op-amp|amplifier|op amp/i,'opamp'],[/differentiator|integrator|signal operation/i,'signalOps'],[/\bcro\b|oscilloscope/i,'cro'],[/filter|cutoff|cut-off|low-pass|spectral filter/i,'lowpass'],
  [/encoder/i,'encoder'],[/strain.gauge|wheatstone|bridge|resistance change/i,'bridge'],[/capacitive/i,'capacitive'],[/potentiometer|divider/i,'divider'],[/diaphragm|cantilever/i,'diaphragm'],
- [/manometer|absolute, gauge|pressure conversion|pressure calculator|pneumatic/i,'manometer'],[/pressure-to-force|hydraulic load|load.cell/i,'pressureForce'],[/torque|dynamometer|torsion meter|rotating shaft|power calculator/i,'torquePower'],
+ // pneumatic gauge gets its own spec before manometer rule
+ [/pneumatic/i,'pneumaticGauge'],
+ [/manometer|absolute, gauge|pressure conversion|pressure calculator/i,'manometer'],[/pressure-to-force|hydraulic load|load.cell/i,'pressureForce'],
+ // torsion meter gets dedicated spec before general torque rule
+ [/torsion meter/i,'torsionMeter'],
+ [/torque|dynamometer|rotating shaft|power calculator/i,'torquePower'],
+ // lever balance gets dedicated spec before generic lever/spring rule
+ [/lever balance/i,'leverBalance'],
  [/lever|hooke|spring force|optical trap/i,'spring'],[/uncertainty|error propagation|power uncertainty/i,'uncertainty'],[/accuracy|precision/i,'accuracy'],[/calibration|regression|elastic modulus|least.squares|sensitivity calculator/i,'regression'],
- [/aliasing|sampling and/i,'sampling'],[/emg/i,'emg'],[/neural excitation|activation dynamics/i,'firstOrder'],[/muscle architecture|muscle.tendon equilibrium|force sharing/i,'hill'],[/static joint equilibrium/i,'momentArm'],[/porous bone|bone architecture|bone density/i,'porousBone'],[/noise amplification/i,'convergence'],[/functional elements/i,'functionalElements'],[/convergence of|numerical convergence|finite.difference/i,'convergence'],[/pca|dimensionality/i,'correlation'],
+ // instrument selection and motion calculator get dedicated specs before sampling rule
+ [/instrument selection/i,'pressureSelect'],
+ [/displacement.velocity|motion calculator/i,'vibrationMotion'],
+ [/aliasing|sampling and|multichannel/i,'sampling'],[/emg/i,'emg'],[/neural excitation|activation dynamics/i,'firstOrder'],[/muscle architecture|muscle.tendon equilibrium|force sharing/i,'hill'],[/static joint equilibrium/i,'momentArm'],[/porous bone|bone architecture|bone density/i,'porousBone'],[/noise amplification/i,'convergence'],[/functional elements/i,'functionalElements'],[/convergence of|numerical convergence|finite.difference/i,'convergence'],[/pca|dimensionality/i,'correlation'],
  [/seismic|frequency ratio|transmissib|frequency.response laboratory|second-order system|forced-mode resonance|resonance laboratory/i,'freq2'],[/frequency response of a first|phase-lag/i,'freq1'],
  [/overshoot|damping|mass.spring|mass–spring|second-order solution|logarithmic decrement|mechanical response|oscillator phase|energy exchange and phase|experimental damping/i,'secondOrder'],
  [/rlc/i,'rlc'],[/coupled oscillator/i,'coupled'],[/beat/i,'beats'],[/transient and steady|forced/i,'forced'],
@@ -424,7 +466,6 @@ const RULES=[
  [/inverted pendulum|swing-leg|froude/i,'pendulum'],[/spring–mass|spring-mass|walking versus running|grf|contact and flight|energy exchange/i,'springMass'],[/airborne|trajectory/i,'projectile'],
  [/gait/i,'gait'],[/centre of mass|center of mass/i,'com'],[/segment inertia/i,'segmentInertia'],[/inverse dynamics|forward dynamics|rotating link/i,'inverseDynamics'],
  [/centre of pressure|force plate/i,'cop'],[/joint (angle|kinematics)|inverse kinematics|joint-angle/i,'inverseDynamics'],[/model validation/i,'regression'],
- [/motion calculator|displacement.velocity|instrument selection|multichannel/i,'sampling'],
  [/heat/i,'heatRod'],[/probability|distribution/i,'normal'],
 ];
 export function matchTool(title,description=''){
