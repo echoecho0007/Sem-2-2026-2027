@@ -90,5 +90,11 @@
     "5,1": "T(x,0)=f(x)"
    }
   }
+ },
+ "text": {
+  "2.2.1 Thermal conductivity,": "2.2.1 Thermal conductivity, k",
+  "2.2.2 Thermal diffusivity,": "2.2.2 Thermal diffusivity, α",
+  "2.2.3 Specific heat capacity,": "2.2.3 Specific heat capacity, cₚ",
+  "2.2.4 Density,": "2.2.4 Density, ρ"
  }
 }

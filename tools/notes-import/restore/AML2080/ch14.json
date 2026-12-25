@@ -1,0 +1,67 @@
+{
+ "at": {
+  "14": "The view factor \\(F_{ij}\\) is the fraction of radiation leaving surface \\(i\\) that directly reaches surface \\(j\\).",
+  "21": "How to read the diagram: Surface 1 emits radiation in many directions. Some reaches surface 2 and the rest reaches surface 3. In this example, \\(F_{12}+F_{13}=1\\) and \\(F_{11}=0\\).",
+  "37": "\\(F_{12}=0.6\\) and \\(A_1F_{12}=A_2F_{21}\\).",
+  "40": "Notice that \\(F_{12}\\neq F_{21}\\). The view factors need not be equal, even though the reciprocity relation must hold.",
+  "42": "A surface's self-view factor is \\(F_{ii}\\).",
+  "43": "A convex surface has \\(F_{ii}=0\\).",
+  "44": "A concave surface can have \\(F_{ii}>0\\), because parts of the surface can see other parts of itself.",
+  "46": "A surface has \\(F_{11}=0\\), \\(F_{12}=0.45\\), and \\(F_{13}=0.25\\) in a four-surface enclosure. What is \\(F_{14}\\)? (Reconstructed values consistent with the answer.)",
+  "62": "Irradiation, \\(G_i\\): Radiation incident on surface \\(i\\).",
+  "63": "Radiosity, \\(J_i\\): Total radiation leaving surface \\(i\\), including emitted and reflected radiation.",
+  "82": "If \\(\\varepsilon_i=1\\), then:",
+  "99": "The temperature difference expressed through \\(E_{b,1}-E_{b,2}=\\sigma(T_1^4-T_2^4)\\).",
+  "132": "Using \\(T_1=1000\\ \\mathrm K\\), \\(T_2=600\\ \\mathrm K\\) and \\(T_3=400\\ \\mathrm K\\):",
+  "133": "\\(E_{b,1}=56{,}703.7\\ \\mathrm{W/m^2}\\), \\(E_{b,2}=7{,}348.8\\ \\mathrm{W/m^2}\\), \\(E_{b,3}=1{,}451.6\\ \\mathrm{W/m^2}\\)",
+  "180": "Calculate \\(A_iF_{ij}\\) for each pair of surfaces.",
+  "199": "Water vapour, \\(\\mathrm{H_2O}\\).",
+  "213": "A common engineering approach uses gas emissivity or absorptivity charts and correlations involving the gas pressure–path-length product, often written \\(p_gL_e\\).",
+  "219": "\\(T_g\\) is the gas temperature.",
+  "220": "\\(T_s\\) is the surrounding surface temperature.",
+  "221": "\\(\\varepsilon_g\\) is the effective gas emissivity for the assumed model.",
+  "222": "\\(A\\) is the reference exchange area.",
+  "225": "A hot gas is at \\(1200\\ \\mathrm K\\). It exchanges radiation with a large surrounding surface at \\(600\\ \\mathrm K\\).",
+  "256": "The view factor from surface 1 to surface 2 is \\(F_{12}=1\\).",
+  "258": "\\(F_{21}\\) using reciprocity.",
+  "259": "If surface 1 is convex and the enclosure contains only these two surfaces, find \\(F_{11}\\) and \\(F_{12}\\)'s required value from the summation rule. Does the given value satisfy it?",
+  "265": "A gas at \\(1000\\ \\mathrm K\\) exchanges radiation with a surface at \\(500\\ \\mathrm K\\). Assume: (Reconstructed values: the original figures were lost in import.)",
+  "412": "Given \\(UA\\), inlet temperatures and capacity rates → use the effectiveness–NTU method."
+ },
+ "cells": {
+  "242": {
+   "set": {
+    "1,1": "\\sum_jF_{ij}=1",
+    "2,1": "A_iF_{ij}=A_jF_{ji}",
+    "3,1": "E_b=\\sigma T^4",
+    "4,1": "J=\\varepsilon E_b+(1-\\varepsilon)G",
+    "5,1": "R_{s,i}=\\dfrac{1-\\varepsilon_i}{A_i\\varepsilon_i}",
+    "6,1": "R_{ij}=\\dfrac1{A_iF_{ij}}",
+    "7,1": "\\dot Q_i=\\dfrac{E_{b,i}-J_i}{(1-\\varepsilon_i)/(A_i\\varepsilon_i)}",
+    "8,1": "\\dfrac{E_{b,i}-J_i}{R_{s,i}}=\\sum_j\\dfrac{J_i-J_j}{R_{ij}}",
+    "9,1": "\\sum_i\\dot Q_i=0",
+    "10,1": "\\dot Q=\\varepsilon_g\\sigma A(T_g^4-T_s^4)"
+   }
+  },
+  "409": {
+   "set": {
+    "1,1": "q''_x=-k\\dfrac{dT}{dx}",
+    "2,1": "\\dot Q=kA\\dfrac{\\Delta T}{L}",
+    "3,1": "\\dot Q=\\dfrac{\\Delta T}{R_{\\mathrm{th}}}",
+    "4,1": "\\dot Q=hA_s(T_s-T_\\infty)",
+    "5,1": "\\dot Q=\\varepsilon\\sigma A_s(T_s^4-T_{\\mathrm{surr}}^4)",
+    "6,1": "\\alpha=\\dfrac{k}{\\rho c_p}",
+    "7,1": "Bi=\\dfrac{hL_c}{k}",
+    "8,1": "Fo=\\dfrac{\\alpha t}{L_c^2}",
+    "9,1": "Re=\\dfrac{\\rho uL}{\\mu}",
+    "10,1": "Pr=\\dfrac{\\nu}{\\alpha}",
+    "11,1": "Nu=\\dfrac{hL}{k_f}",
+    "12,1": "Gr=\\dfrac{g\\beta\\Delta TL^3}{\\nu^2}",
+    "13,1": "\\Delta T_{lm}=\\dfrac{\\Delta T_1-\\Delta T_2}{\\ln(\\Delta T_1/\\Delta T_2)}",
+    "14,1": "\\varepsilon=\\dfrac{\\dot Q}{\\dot Q_{\\max}}",
+    "15,1": "NTU=\\dfrac{UA}{C_{\\min}}",
+    "16,1": "A_iF_{ij}=A_jF_{ji}"
+   }
+  }
+ }
+}

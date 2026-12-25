@@ -1,0 +1,49 @@
+{
+ "at": {
+  "11": "A hot fluid enters a heat exchanger at \\(T_{h,i}\\). A cold fluid enters at \\(T_{c,i}\\).",
+  "28": "\\(C\\) = heat-capacity rate (W/K)",
+  "29": "\\(\\dot m\\) = mass flow rate (kg/s)",
+  "30": "\\(c_p\\) = specific heat capacity (J/kg·K)",
+  "68": "\\(U\\) = overall heat-transfer coefficient (W/m²·K)",
+  "69": "\\(A\\) = heat-transfer area (m²)",
+  "70": "\\(C_{\\min}\\) = smaller heat-capacity rate (W/K)",
+  "79": "Since \\(C_{\\min}\\) cannot be greater than \\(C_{\\max}\\):",
+  "82": "It is important because the relationship between effectiveness and NTU depends on the heat-exchanger flow arrangement and \\(C_r\\).",
+  "95": "For the special case \\(C_r=1\\), use the limiting expression:",
+  "102": "For the same NTU and \\(C_r\\), counterflow generally provides greater effectiveness than parallel flow. That is one reason counterflow arrangements are commonly used in engineering applications.",
+  "106": "Mass flow rate = \\(2\\ \\mathrm{kg/s}\\)",
+  "107": "Specific heat = \\(4000\\ \\mathrm{J/(kg\\cdot K)}\\)",
+  "108": "Inlet temperature = \\(120^\\circ\\mathrm C\\)",
+  "110": "Mass flow rate = \\(3\\ \\mathrm{kg/s}\\)",
+  "111": "Specific heat = \\(2000\\ \\mathrm{J/(kg\\cdot K)}\\)",
+  "112": "Inlet temperature = \\(20^\\circ\\mathrm C\\)",
+  "115": "\\(C_{\\min}\\) and \\(C_{\\max}\\).",
+  "167": "This demonstrates why the flow arrangement matters even when \\(U\\), area and fluid inlet conditions are unchanged.",
+  "185": "For counterflow when \\(C_r=1\\):",
+  "229": "1. A hot fluid has \\(\\dot m_h=1.5\\ \\mathrm{kg/s}\\) and \\(c_{p,h}=4200\\ \\mathrm{J/(kg\\cdot K)}\\). A cold fluid has \\(\\dot m_c=2\\ \\mathrm{kg/s}\\) and \\(c_{p,c}=2500\\ \\mathrm{J/(kg\\cdot K)}\\). Find \\(C_h\\), \\(C_c\\), \\(C_{\\min}\\), and \\(C_r\\). (Reconstructed values: the original figures were lost in import.)",
+  "230": "2. An exchanger has \\(U=300\\ \\mathrm{W/(m^2\\cdot K)}\\), \\(A=10\\ \\mathrm{m^2}\\) and \\(C_{\\min}=2000\\ \\mathrm{W/K}\\). Find NTU. (Reconstructed values: the original figures were lost in import.)",
+  "231": "3. A heat exchanger has \\(C_{\\min}=5000\\ \\mathrm{W/K}\\), hot inlet temperature \\(150^\\circ\\mathrm C\\), cold inlet temperature \\(30^\\circ\\mathrm C\\), and effectiveness 0.65. Find the actual heat-transfer rate. (Reconstructed values: the original figures were lost in import.)",
+  "232": "4. For a counterflow exchanger, \\(NTU=2\\) and \\(C_r=0.5\\). Calculate effectiveness. (Reconstructed values: the original figures were lost in import.)"
+ },
+ "mathAt": {
+  "119": "\\begin{gathered}C_h=\\dot m_hc_{p,h}\\\\ C_h=2(4000)\\\\ \\boxed{C_h=8000\\ W/K}\\end{gathered}",
+  "121": "\\begin{gathered}C_c=\\dot m_cc_{p,c}\\\\ C_c=3(2000)\\\\ \\boxed{C_c=6000\\ W/K}\\end{gathered}",
+  "123": "C_{\\min}=6000\\ W/K,\\qquad C_{\\max}=8000\\ W/K",
+  "165": "\\begin{gathered}\\dot Q_{\\mathrm{parallel}} =0.527(600)=316.2\\ kW\\\\ \\dot Q_{\\mathrm{counter}} =0.638(600)=382.8\\ kW\\end{gathered}"
+ },
+ "cells": {
+  "180": {
+   "set": {
+    "1,1": "C_h=\\dot m_hc_{p,h}",
+    "2,1": "C_c=\\dot m_cc_{p,c}",
+    "3,1": "C_{\\min}=\\min(C_h,C_c)",
+    "4,1": "C_{\\max}=\\max(C_h,C_c)",
+    "5,1": "C_r=C_{\\min}/C_{\\max}",
+    "6,1": "\\dot Q_{\\max}=C_{\\min}(T_{h,i}-T_{c,i})",
+    "7,1": "\\varepsilon=\\dot Q/\\dot Q_{\\max}",
+    "8,1": "\\dot Q=\\varepsilon C_{\\min}(T_{h,i}-T_{c,i})",
+    "9,1": "NTU=\\dfrac{UA}{C_{\\min}}"
+   }
+  }
+ }
+}

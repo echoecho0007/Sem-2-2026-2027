@@ -46,5 +46,8 @@
     "6,1": "\\dot Q=UA\\Delta T_{lm}"
    }
   }
+ },
+ "text": {
+  "5. Overall heat-transfer coefficient,": "5. Overall heat-transfer coefficient, U"
  }
 }

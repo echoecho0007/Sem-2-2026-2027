@@ -1,0 +1,79 @@
+{
+ "text": {
+  "3.1 Emissive power,": "3.1 Emissive power, E",
+  "3.2 Irradiation,": "3.2 Irradiation, G",
+  "3.3 Radiosity,": "3.3 Radiosity, J"
+ },
+ "at": {
+  "26": "\\(c\\) = speed of light (m/s)",
+  "27": "\\(\\lambda\\) = wavelength (m)",
+  "28": "\\(\\nu\\) = frequency (Hz)",
+  "30": "For thermal-radiation calculations, wavelength is commonly measured in micrometres (\\(1\\ \\mu\\mathrm m=10^{-6}\\ \\mathrm m\\)).",
+  "45": "Emissive power \\(E\\): radiation leaving a surface.",
+  "46": "Irradiation \\(G\\): radiation arriving at a surface.",
+  "53": "Here, \\(\\rho\\) is reflectivity.",
+  "92": "\\(E_{\\lambda,b}\\) = spectral blackbody emissive power",
+  "93": "\\(\\lambda\\) = wavelength",
+  "94": "\\(T\\) = absolute temperature (K)",
+  "95": "\\(C_1,\\ C_2\\) = radiation constants",
+  "104": "\\(E_b\\) = blackbody emissive power (W/m²)",
+  "105": "\\(\\sigma\\) = Stefan–Boltzmann constant",
+  "111": "Here, \\(0\\le\\varepsilon\\le1\\).",
+  "112": "A blackbody has \\(\\varepsilon=1\\), while a real surface generally has emissivity below 1.",
+  "131": "A blackbody is at \\(1000\\ \\mathrm K\\). Find the wavelength of maximum spectral emission.",
+  "152": "Consider a small grey surface surrounded by a much larger enclosure at uniform temperature \\(T_{\\mathrm{surr}}\\).",
+  "156": "\\(T_s\\) = surface temperature (K)",
+  "157": "\\(T_{\\mathrm{surr}}\\) = surrounding temperature (K)",
+  "158": "\\(A_s\\) = surface area (m²)",
+  "159": "\\(\\varepsilon\\) = surface emissivity",
+  "160": "If \\(T_s>T_{\\mathrm{surr}}\\), the surface loses net heat by radiation.",
+  "161": "If \\(T_s<T_{\\mathrm{surr}}\\), the surface gains net heat by radiation.",
+  "239": "1. A blackbody is maintained at \\(800\\ \\mathrm K\\). Calculate its total emissive power. (Reconstructed values: the original figures were lost in import.)",
+  "240": "2. A surface has emissivity 0.65 and temperature \\(600\\ \\mathrm K\\). Calculate its emissive power. (Reconstructed values: the original figures were lost in import.)",
+  "241": "3. A blackbody is at \\(5800\\ \\mathrm K\\). Find its peak wavelength using Wien's law. (Reconstructed values: the original figures were lost in import.)",
+  "242": "4. A grey surface has \\(\\varepsilon=0.8\\), \\(A_s=0.5\\ \\mathrm{m^2}\\), \\(T_s=500\\ \\mathrm K\\), and \\(T_{\\mathrm{surr}}=300\\ \\mathrm K\\). Find its net radiation heat-transfer rate. (Reconstructed values: the original figures were lost in import.)",
+  "243": "5. A surface receives irradiation of \\(1000\\ \\mathrm{W/m^2}\\). Its absorptivity is 0.6, reflectivity is 0.3 and transmissivity is 0.1. Calculate the absorbed, reflected and transmitted radiation fluxes. (Reconstructed values: the original figures were lost in import.)"
+ },
+ "cells": {
+  "150": {
+   "set": {
+    "1,1": "\\varepsilon=1",
+    "2,1": {
+     "text": "Constant \\(\\varepsilon\\), usually below 1"
+    }
+   }
+  },
+  "191": {
+   "set": {
+    "1,0": {
+     "text": "Emissive power, \\(E\\)"
+    },
+    "2,0": {
+     "text": "Irradiation, \\(G\\)"
+    },
+    "3,0": {
+     "text": "Radiosity, \\(J\\)"
+    },
+    "4,0": {
+     "text": "Absorptivity, \\(\\alpha\\)"
+    },
+    "5,0": {
+     "text": "Reflectivity, \\(\\rho\\)"
+    },
+    "6,0": {
+     "text": "Transmissivity, \\(\\tau\\)"
+    },
+    "7,0": {
+     "text": "Emissivity, \\(\\varepsilon\\)"
+    },
+    "9,1": "E_b=\\sigma T^4",
+    "10,1": "\\lambda_{\\max}T=2898\\ \\mu\\mathrm m\\cdot\\mathrm K",
+    "11,1": {
+     "text": "\\(\\varepsilon_\\lambda=\\alpha_\\lambda\\) at thermal equilibrium"
+    },
+    "12,1": "E=\\varepsilon\\sigma T^4",
+    "13,1": "\\dot Q=\\varepsilon\\sigma A_s(T_s^4-T_{\\mathrm{surr}}^4)"
+   }
+  }
+ }
+}
