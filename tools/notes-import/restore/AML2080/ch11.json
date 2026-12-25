@@ -1,0 +1,50 @@
+{
+ "at": {
+  "22": "Hot fluid enters at \\(T_{h,i}\\).",
+  "23": "Cold fluid enters at \\(T_{c,i}\\).",
+  "24": "If \\(T_{h,i}>T_{c,i}\\), heat flows from the hot fluid to the cold fluid.",
+  "78": "\\(\\dot m\\) = mass flow rate (kg/s)",
+  "79": "\\(c_p\\) = specific heat capacity (J/kg·K)",
+  "80": "\\(T\\) = temperature (°C or K for temperature differences)",
+  "82": "Hot water enters a heat exchanger at \\(90^\\circ\\mathrm C\\) and leaves at \\(60^\\circ\\mathrm C\\). Its mass flow rate is \\(0.5\\ \\mathrm{kg/s}\\). Take \\(c_p=4180\\ \\mathrm{J/(kg\\cdot K)}\\).",
+  "109": "Here, \\(U\\) is the overall heat-transfer coefficient, measured in W/(m²·K).",
+  "130": "\\(\\Delta T_1\\) = temperature difference at one end.",
+  "131": "\\(\\Delta T_2\\) = temperature difference at the other end.",
+  "145": "\\(\\dot Q\\) = heat-transfer rate (W)",
+  "146": "\\(U\\) = overall heat-transfer coefficient (W/m²·K)",
+  "147": "\\(A\\) = heat-transfer area (m²)",
+  "148": "\\(\\Delta T_{lm}\\) = logarithmic mean temperature difference (K)",
+  "174": "A counterflow heat exchanger has \\(U=400\\ \\mathrm{W/(m^2\\cdot K)}\\) and \\(A=5\\ \\mathrm{m^2}\\), with:",
+  "175": "Hot fluid inlet = \\(160^\\circ\\mathrm C\\)",
+  "176": "Hot fluid outlet = \\(100^\\circ\\mathrm C\\)",
+  "177": "Cold fluid inlet = \\(30^\\circ\\mathrm C\\)",
+  "178": "Cold fluid outlet = \\(80^\\circ\\mathrm C\\)",
+  "232": "1. A parallel-flow exchanger has hot-fluid temperatures of \\(150^\\circ\\mathrm C\\) and \\(90^\\circ\\mathrm C\\), and cold-fluid temperatures of \\(20^\\circ\\mathrm C\\) and \\(60^\\circ\\mathrm C\\). Calculate its LMTD. (Reconstructed values: the original figures were lost in import.)",
+  "233": "2. A counterflow exchanger has hot-fluid temperatures of \\(150^\\circ\\mathrm C\\) and \\(90^\\circ\\mathrm C\\), and cold-fluid temperatures of \\(20^\\circ\\mathrm C\\) and \\(60^\\circ\\mathrm C\\). Calculate its LMTD. (Reconstructed values: the original figures were lost in import.)",
+  "234": "3. A heat exchanger has \\(U=250\\ \\mathrm{W/(m^2\\cdot K)}\\), \\(A=8\\ \\mathrm{m^2}\\), and \\(\\Delta T_{lm}=35\\ \\mathrm K\\). Find the heat-transfer rate. (Reconstructed values: the original figures were lost in import.)",
+  "235": "4. A wall has \\(h_h=500\\ \\mathrm{W/(m^2\\cdot K)}\\), \\(L=5\\ \\mathrm{mm}\\), \\(k=15\\ \\mathrm{W/(m\\cdot K)}\\), and \\(h_c=100\\ \\mathrm{W/(m^2\\cdot K)}\\). Find \\(U\\). (Reconstructed values: the original figures were lost in import.)"
+ },
+ "mathAt": {
+  "181": "\\begin{gathered}\\Delta T_1=T_{h,i}-T_{c,o}=160-80=80\\ K\\\\ \\Delta T_2=T_{h,o}-T_{c,i}=100-30=70\\ K\\end{gathered}"
+ },
+ "cells": {
+  "30": {
+   "set": {
+    "1,0": "h",
+    "2,0": "c",
+    "3,0": "i",
+    "4,0": "o"
+   }
+  },
+  "187": {
+   "set": {
+    "1,1": "\\dot Q=\\dot m_hc_{p,h}(T_{h,i}-T_{h,o})",
+    "2,1": "\\dot Q=\\dot m_cc_{p,c}(T_{c,o}-T_{c,i})",
+    "3,1": "\\dfrac1{UA}=\\dfrac1{h_hA}+R_w+\\dfrac1{h_cA}",
+    "4,1": "\\dfrac1U=\\dfrac1{h_h}+\\dfrac Lk+\\dfrac1{h_c}",
+    "5,1": "\\Delta T_{lm}=\\dfrac{\\Delta T_1-\\Delta T_2}{\\ln(\\Delta T_1/\\Delta T_2)}",
+    "6,1": "\\dot Q=UA\\Delta T_{lm}"
+   }
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "at": {
+  "33": "\\(\\rho_\\infty\\) = density at the reference fluid temperature",
+  "34": "\\(\\beta\\) = volumetric thermal expansion coefficient (K⁻¹)",
+  "35": "\\(T\\) = local fluid temperature",
+  "36": "\\(T_\\infty\\) = ambient temperature",
+  "64": "\\(g\\) = gravitational acceleration (m/s²)",
+  "65": "\\(\\beta\\) = thermal expansion coefficient (K⁻¹)",
+  "66": "\\(T_s\\) = surface temperature",
+  "67": "\\(T_\\infty\\) = ambient fluid temperature",
+  "68": "\\(L\\) = characteristic length (m)",
+  "69": "\\(\\nu\\) = kinematic viscosity (m²/s)",
+  "71": "Large \\(Gr\\): buoyancy effects are strong relative to viscous resistance.",
+  "72": "Small \\(Gr\\): viscous resistance is relatively important.",
+  "92": "\\(C\\) = empirical constant",
+  "93": "\\(n\\) = empirical exponent",
+  "94": "\\(Ra_L\\) = Rayleigh number",
+  "95": "\\(Nu_L\\) = Nusselt number",
+  "98": "The constants \\(C\\) and \\(n\\) are not universal. They depend on geometry and the applicable Rayleigh-number range.",
+  "102": "The characteristic length is normally the vertical height \\(L\\).",
+  "113": "For a vertical plate, transition is often associated with a Rayleigh number of order \\(10^9\\), but this is an approximate guide rather than a universal threshold.",
+  "122": "where \\(A_s\\) is the plate area and \\(P\\) is its perimeter.",
+  "148": "Important: Use absolute temperature where required, especially for ideal-gas calculations of \\(\\beta=1/T_f\\). Temperature differences in kelvin and degrees Celsius have the same numerical value.",
+  "150": "A vertical plate is maintained at \\(80^\\circ\\mathrm C\\) in still air at \\(20^\\circ\\mathrm C\\).",
+  "151": "Given: \\(\\nu=18.5\\times10^{-6}\\ \\mathrm{m^2/s}\\), \\(\\alpha=26\\times10^{-6}\\ \\mathrm{m^2/s}\\), \\(k_f=0.028\\ \\mathrm{W/(m\\cdot K)}\\), evaluated at \\(T_f=50^\\circ\\mathrm C\\).",
+  "152": "Plate height \\(L=0.5\\ \\mathrm m\\)",
+  "153": "Plate width \\(W=0.4\\ \\mathrm m\\)",
+  "200": "Increasing characteristic length has a strong effect because \\(Gr\\) contains \\(L^3\\).",
+  "251": "Calculate the Grashof number for a vertical plate using \\(g=9.81\\ \\mathrm{m/s^2}\\), \\(\\beta=1/320\\ \\mathrm{K^{-1}}\\), \\(\\Delta T=40\\ \\mathrm K\\), \\(L=0.3\\ \\mathrm m\\), and \\(\\nu=1.7\\times10^{-5}\\ \\mathrm{m^2/s}\\). (Reconstructed values: the original figures were lost in import.)",
+  "252": "Given \\(Gr_L=2\\times10^7\\) and \\(Pr=0.71\\), calculate the Rayleigh number. (Reconstructed values: the original figures were lost in import.)",
+  "254": "A vertical plate has \\(\\overline{Nu}_L=60\\), \\(k_f=0.027\\ \\mathrm{W/(m\\cdot K)}\\) and \\(L=0.6\\ \\mathrm m\\). Calculate its average heat-transfer coefficient. (Reconstructed values: the original figures were lost in import.)"
+ },
+ "mathAt": {
+  "164": "\\begin{gathered}Ra_L=Gr_LPr\\\\ Ra_L=(6.62\\times10^7)(0.712)\\\\ \\boxed{Ra_L\\approx4.71\\times10^7}\\end{gathered}",
+  "174": "\\begin{gathered}A_s=WL=0.4(0.5)=0.2\\,m^2\\\\ \\dot Q=\\bar hA_s(T_s-T_\\infty)\\\\ \\dot Q=2.66(0.2)(60)\\\\ \\boxed{\\dot Q\\approx31.9\\,W}\\end{gathered}"
+ },
+ "cells": {
+  "85": {
+   "set": {
+    "1,0": "Gr",
+    "2,0": "Pr",
+    "3,0": "Ra"
+   }
+  },
+  "209": {
+   "set": {
+    "1,1": "\\beta=\\dfrac1{T_f}\\ \\text{(ideal gas)}",
+    "2,1": "Gr_L=\\dfrac{g\\beta(T_s-T_\\infty)L^3}{\\nu^2}",
+    "3,1": "Pr=\\dfrac{\\nu}{\\alpha}",
+    "4,1": "Ra_L=Gr_LPr",
+    "5,1": "\\overline{Nu}_L=C\\,Ra_L^n",
+    "6,1": "Nu_L=\\dfrac{\\bar hL}{k_f}",
+    "7,1": "\\bar h=\\dfrac{\\overline{Nu}_Lk_f}{L}",
+    "8,1": "\\dot Q=\\bar hA_s(T_s-T_\\infty)",
+    "9,1": "T_f=\\dfrac{T_s+T_\\infty}{2}",
+    "10,1": "\\rho\\approx\\rho_\\infty[1-\\beta(T-T_\\infty)]"
+   }
+  }
+ }
+}
