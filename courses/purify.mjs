@@ -76,7 +76,7 @@ export function classify(blocks,sections,{code,number}={}){
   if(WIDGET.test(t)){mark(i,'remove','widget control label');continue}
   if(COMPLETE.test(t)&&t.length<200&&!/heat|energy|reaction|equation|fluid|flow/i.test(t)){mark(i,'remove','generation/completion status');continue}
   if(PRACTICE_PANEL.test(t)){mark(i,'remove','practice widget description');continue}
-  {const RV=(x,K)=>NUM.test(x)&&/[.%]/.test(x)||/^%$/.test(x)||/^-?\d[\d.,]*\s?(%|°|[A-Za-zμΩ]{1,4}(\/[A-Za-z]{1,3})?)?$/.test(x)&&!/^0\d$/.test(x)&&(/[^\d]/.test(x)||K==='heading');let j=i,pairs=0,sub=0;while(j+1<N&&nb[j].kind!=='math'&&nb[j].text.trim().length<48&&!/[.:]$/.test(nb[j].text.trim())&&!NUM.test(nb[j].text.trim())&&RV(nb[j+1].text.trim(),nb[j+1].kind)){pairs++;if(nb[j+1].kind==='heading')sub++;j+=2;if(nb[j]?.text?.trim()==='%')j++}
+  {const RV=(x,K)=>NUM.test(x)&&/[.%]/.test(x)||/^%$/.test(x)||/^-?\d[\d.,]*\s?(%|°|[A-Za-zμΩ]{1,4}(\/[A-Za-z]{1,3})?)?$/.test(x)&&!/^0\d$/.test(x)&&(/[^\d]/.test(x)||K==='heading');let j=i,pairs=0,sub=0;while(j+1<N&&nb[j].kind!=='math'&&!/(explorer|simulator|visuali[sz]ation|calculator|laborator(y|ies)|\blab)$/i.test(nb[j].text.trim())&&nb[j].text.trim().length<48&&!/[.:]$/.test(nb[j].text.trim())&&!NUM.test(nb[j].text.trim())&&RV(nb[j+1].text.trim(),nb[j+1].kind)){pairs++;if(nb[j+1].kind==='heading')sub++;j+=2;if(nb[j]?.text?.trim()==='%')j++}
    if(pairs>=2||(pairs===1&&sub===1&&nb[i].kind==='text')){for(let k=i;k<j;k++)mark(k,'remove','interactive-tool read-out snapshot (label/value)');i=j-1;continue}}
   if(t==='%'||t==='.'){mark(i,'remove','orphaned symbol');continue}
   if(NUM.test(t)&&(STAT_LABEL.test(nb[i+1]?.text?.trim()??'')||STAT_LABEL.test(nb[i-1]?.text?.trim()??''))){mark(i,'remove','statistics card value');mark(i+1,'remove','statistics card label');mark(i-1,'remove','statistics card label');continue}
@@ -122,9 +122,11 @@ export function purifyLegacy(chapter,bounds,code,number){
  chapter.blocks.forEach((b,i)=>{if(act[i]&&b.kind!=='quiz'){log.push({i,action:act[i],reason:why[i],kind:b.kind,text:String(b.value??b.title??'').slice(0,160)});if(act[i]==='practice')practice.push(b);return}
   map[i]=blocks.length;if(rew.has(i)&&typeof b.value==='string'){log.push({i,action:'rewrite',reason:'conversational phrasing removed',kind:b.kind,text:b.value.slice(0,160),to:rew.get(i).slice(0,160)});blocks.push({...b,value:rew.get(i)})}else blocks.push(b)});
  const nbounds=[];bounds.forEach(([start,title,...rest],k)=>{const end=k+1<bounds.length?bounds[k+1][0]:chapter.blocks.length;let st=-1,real=0;for(let i=start;i<end;i++)if(map[i]!==undefined){if(st<0)st=map[i];if(chapter.blocks[i].type!=='Section'&&chapter.blocks[i].kind!=='subheading')real++}
-  if(st<0||!real){log.push({section:k,action:'remove-section',reason:'no academic content left',text:title});return}nbounds.push([st,title,...rest])});
+  if(st<0||!real){log.push({section:k,action:'remove-section',reason:'no academic content left',text:title});return}
+  if(k>0&&/^-?\d+\.\d{2,}\s?[A-Za-zμΩ°%]{0,3}$/.test(String(title).trim())){log.push({section:k,action:'remove-section',reason:'interactive read-out value used as a section title (content merged into previous section)',text:title});return}
+  nbounds.push([st,title,...rest])});
  // drop the now-unreferenced Section marker blocks are kept only when their section survives
- return {chapter:{...chapter,blocks,purified:{log,practice}},bounds:nbounds};
+ return {chapter:{...chapter,blocks,purified:{log,practice,map}},bounds:nbounds};
 }
 
 // Title-only section classification (used for manifests before a chapter is loaded).

@@ -5,6 +5,9 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {lessons} from './index.mjs';
 import {labs} from './labs.mjs';
+import {purifyLegacy} from '../purify.mjs';
+// The app renders purified Notes: self-check lists and practice reveals are removed from Notes (practice stays in the course bank).
+const purified=lessons.map((d,i)=>purifyLegacy(d.chapter,d.sections,'PYL1002',i+1));
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const root=resolve(process.env.ACADEMIC_HUB_ASSETS||'android-pilot/app/src/main/assets');
@@ -18,12 +21,12 @@ let browser;try{
  await nav('Notes');await page.locator('.chapter-index h1').waitFor();
  for(const [i,d] of lessons.entries()){
   await page.locator('main').getByRole('button',{name:new RegExp('^'+(i+1)+'\\. ')}).first().click();
-  await page.locator('.pyl-audit').waitFor();assert.equal(await page.locator('.studio-topic').count(),d.sections.length);
-  assert.equal(await page.locator('.numbered-equation').count(),d.chapter.blocks.filter(b=>b.kind==='math').length);
+  await page.locator('.pyl-audit').waitFor();const P=purified[i];assert.equal(await page.locator('.studio-topic').count(),P.bounds.length);
+  assert.equal(await page.locator('.numbered-equation').count(),P.chapter.blocks.filter(b=>b.kind==='math').length);
   assert.equal(await page.locator('.math-error').count(),0);assert.equal(await page.locator('.pyl-lab').count(),labs.filter(x=>x.chapter===i+1).length);
-  assert.equal(await page.locator('.pyl-figure').count(),d.images.length);assert.equal(await page.locator('.pyl-check').count(),d.checklist.length);assert.equal(await page.locator('.pyl-reveal').count(),d.practice.length);
+  assert.equal(await page.locator('.pyl-figure').count(),d.images.length);assert.equal(await page.locator('.pyl-check').count(),0);assert.equal(await page.locator('.pyl-reveal').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile overflow chapter '+(i+1));
-  if(i===0){const check=page.locator('.pyl-check input').first();await check.check();assert(await check.isChecked());await page.locator('.studio-topic-actions button').first().click();await page.locator('.pyl-audit').waitFor();assert(await page.locator('.pyl-check input').first().isChecked());assert((await page.locator('.studio-topic-actions button').first().textContent()).includes('incomplete'));await page.locator('.pyl-reveal summary').first().click();assert(await page.locator('.pyl-reveal[open]').count());}
+  if(i===0){await page.locator('.studio-topic-actions button').first().click();await page.locator('.pyl-audit').waitFor();assert((await page.locator('.studio-topic-actions button').first().textContent()).includes('incomplete'));}
   console.log('PASS chapter',i+1,d.chapter.title);
   await page.getByRole('button',{name:'Back to chapters',exact:true}).click();
  }
