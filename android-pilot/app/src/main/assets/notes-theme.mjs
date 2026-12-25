@@ -32,15 +32,17 @@ export function applyNotesTheme(root,code){
  const pieces=[];let cursor=0,side=rand()<0.5?-1:1;
  const vh=()=>Math.max(560,window.innerHeight),vw=()=>root.clientWidth||window.innerWidth;
  const io=new IntersectionObserver(entries=>{for(const en of entries){const el=en.target;if(en.isIntersecting){if(!el.style.backgroundImage)el.style.backgroundImage=`url("${el.dataset.src}")`}else if(el.style.backgroundImage&&Math.abs(en.boundingClientRect.top)>vh()*5)el.style.backgroundImage=''}},{rootMargin:'150% 0px 150% 0px'});
- function extend(){const H=root.scrollHeight;const unit=vh();if(!cursor)cursor=unit*0.35;
-  while(cursor<H-unit*0.4){const big=rand()<0.18;const w=vw()*t.scale*(big?1.5:0.95+rand()*0.45);const h=w*(0.85+rand()*0.35);
+ function extend(){const H=root.scrollHeight;const unit=vh(),W=vw(),frag=document.createDocumentFragment(),added=[];if(!cursor)cursor=unit*0.35;
+  while(cursor<H-unit*0.4){const big=rand()<0.18;const w=W*t.scale*(big?1.5:0.95+rand()*0.45);const h=w*(0.85+rand()*0.35);
    const el=document.createElement('div');el.className='notes-bg-piece';const name=next();el.dataset.src='notes-art/'+code+'/'+name+'.webp';el.dataset.name=name;
-   const centre=vw()/2+side*vw()*(big?0.05:0.18+rand()*0.22);side=-side;if(rand()<0.25)side=-side;
+   const centre=W/2+side*W*(big?0.05:0.18+rand()*0.22);side=-side;if(rand()<0.25)side=-side;
    el.style.cssText=`top:${Math.round(cursor-h*0.25)}px;left:${Math.round(centre-w/2)}px;width:${Math.round(w)}px;height:${Math.round(h)}px;transform:rotate(${Math.round((rand()-0.5)*(t.kind==='gradient'?160:50))}deg) scale(${rand()<0.5?-1:1},1);opacity:${t.intensity}`;
-   layer.append(el);io.observe(el);pieces.push(el);
+   frag.append(el);added.push(el);pieces.push(el);
    cursor+=unit*(1.5+rand()*1.0)*t.spacing*RECURRENCE;}
-  layer.style.height=H+'px'}
+  layer.append(frag);for(const el of added)io.observe(el);layer.style.height=H+'px'}
  extend();
  const ro=new ResizeObserver(()=>extend());ro.observe(root);
- return {pieces,refresh:extend,destroy(){io.disconnect();ro.disconnect();layer.remove()}};
+ let pend=0;
+ // Coalesced: lazy section fills call refresh() repeatedly; one post-frame extend avoids forced synchronous layouts.
+ return {pieces,refresh(){if(!pend)pend=requestAnimationFrame(()=>{pend=0;extend()})},destroy(){cancelAnimationFrame(pend);io.disconnect();ro.disconnect();layer.remove()}};
 }

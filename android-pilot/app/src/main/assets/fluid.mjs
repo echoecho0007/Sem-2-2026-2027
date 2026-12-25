@@ -24,7 +24,7 @@ export async function pageTransition(dir,fn,{shared=null}={}){
  if(shared)shared.style.viewTransitionName='course-hero';
  const t=document.startViewTransition(async()=>{if(shared)shared.style.viewTransitionName='';await fn();
   const hero=shared&&document.querySelector('main .ch-head');if(hero)hero.style.viewTransitionName='course-hero'});
- running=t;
+ running=t;window.__lastVT=t;
  t.finished.finally(()=>{if(running===t){running=null;delete root.dataset.nav}document.querySelectorAll('main .ch-head').forEach(h=>h.style.viewTransitionName='')});
  try{await t.updateCallbackDone}catch{}
 }

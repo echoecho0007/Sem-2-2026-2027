@@ -1,7 +1,11 @@
 // KaTeX is bundled by CI, including fonts. No network access at runtime.
+// Rendered markup is memoised: revisiting a chapter re-uses KaTeX output instead of re-typesetting it.
+const cache=new Map();
 export function equation(tex,parent,display=true){
  const el=document.createElement(display?'div':'span');el.className=display?'equation':'inline-equation';parent.append(el);
- try{if(!globalThis.katex)throw new Error('renderer unavailable');globalThis.katex.render(tex,el,{displayMode:display,throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'});}
+ try{if(!globalThis.katex)throw new Error('renderer unavailable');const k=(display?'D':'I')+tex;let html=cache.get(k);
+  if(html===undefined){html=globalThis.katex.renderToString(tex,{displayMode:display,throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'});if(cache.size>6000)cache.delete(cache.keys().next().value);cache.set(k,html)}
+  el.innerHTML=html;}
  catch(err){el.classList.add('math-error');el.textContent='Equation unavailable — rendering error';console.error('Mathematics rendering failed',err);}
  return el;
 }

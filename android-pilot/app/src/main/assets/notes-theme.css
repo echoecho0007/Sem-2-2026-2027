@@ -22,6 +22,8 @@
 
 /* ---- chat-v2 imported content ---- */
 .notes-v2 .studio-topic{content-visibility:visible}
+/* Off-screen topics skip layout/paint until near the viewport; sizes are remembered once rendered. */
+main .studio-topic{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .notes-v2 .notes-loading{color:var(--quiet);text-align:center;padding:40px 0}
 .notes-v2 .chat-list{margin:0 0 .9em;padding-left:1.3em}
 .notes-v2 .chat-list li{margin:0 0 .4em;line-height:1.7}

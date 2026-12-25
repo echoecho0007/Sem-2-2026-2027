@@ -11,7 +11,7 @@
  --pg-metal:linear-gradient(180deg,#FFF1A0 0%,#FFD700 46%,#E6BB16 100%);
  --hair:1px;
  /* Unified motion timings */
- --t-press:100ms;--t-select:150ms;--t-toggle:200ms;--t-expand:250ms;--t-page:320ms;--t-shared:400ms;--t-number:500ms;
+ --t-press:100ms;--t-select:150ms;--t-toggle:200ms;--t-expand:250ms;--t-page:240ms;--t-shared:400ms;--t-number:500ms;
  --ease-out:cubic-bezier(.2,.8,.2,1);--ease-in-out:cubic-bezier(.4,0,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);
  /* critically-damped-ish spring with tiny overshoot */
  --ease-spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 20.4%,1.035 23.1%,1.032 26.4%,1.003 37%,.996 45%,1);
@@ -100,18 +100,19 @@ html:not([data-theme=light]) .hub-sheet{background:#000;border:0;border-top:var(
 .hub-sheet-actions{padding:8px 16px 0!important}
 
 /* ---------------- Fluid page transitions (View Transitions API) ---------------- */
-main{view-transition-name:page}
+/* Page motion uses the viewport-sized root snapshot (not a full-length snapshot of long Notes pages). */
+main{view-transition-name:none}
 header{view-transition-name:appbar}
 ::view-transition-group(*){animation-duration:var(--t-page);animation-timing-function:var(--ease-out)}
-::view-transition-old(page),::view-transition-new(page){animation-duration:var(--t-page);animation-timing-function:var(--ease-out)}
-html[data-nav=forward]::view-transition-old(page){animation-name:vt-out-left}
-html[data-nav=forward]::view-transition-new(page){animation-name:vt-in-right}
-html[data-nav=back]::view-transition-old(page){animation-name:vt-out-right}
-html[data-nav=back]::view-transition-new(page){animation-name:vt-in-left}
-html[data-nav=lateral]::view-transition-old(page){animation-name:vt-fade-out}
-html[data-nav=lateral]::view-transition-new(page){animation-name:vt-fade-in}
-html[data-nav=shared]::view-transition-old(page){animation:vt-fade-out 180ms var(--ease-exit) both}
-html[data-nav=shared]::view-transition-new(page){animation:vt-fade-in var(--t-shared) var(--ease-out) both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--t-page);animation-timing-function:var(--ease-out)}
+html[data-nav=forward]::view-transition-old(root){animation-name:vt-out-left}
+html[data-nav=forward]::view-transition-new(root){animation-name:vt-in-right}
+html[data-nav=back]::view-transition-old(root){animation-name:vt-out-right}
+html[data-nav=back]::view-transition-new(root){animation-name:vt-in-left}
+html[data-nav=lateral]::view-transition-old(root){animation-name:vt-fade-out}
+html[data-nav=lateral]::view-transition-new(root){animation-name:vt-fade-in}
+html[data-nav=shared]::view-transition-old(root){animation:vt-fade-out 180ms var(--ease-exit) both}
+html[data-nav=shared]::view-transition-new(root){animation:vt-fade-in var(--t-shared) var(--ease-out) both}
 ::view-transition-group(course-hero){animation-duration:var(--t-shared);animation-timing-function:var(--ease-spring)}
 @keyframes vt-in-right{from{transform:translateX(28%);opacity:0}}
 @keyframes vt-out-left{to{transform:translateX(-12%) scale(.97);opacity:0}}

@@ -29,5 +29,6 @@ export function magneticCarousel(n,el,commit){
  // External value changes (restored state, presets) re-centre without committing again.
  n.addEventListener('change',()=>{if(n.selectedIndex!==nearest())go(n.selectedIndex,false)});
  const init=()=>{if(!track.clientWidth)return false;go(cur,false);return true};
- if(!init()){const ro=new ResizeObserver(()=>{if(init())ro.disconnect()});ro.observe(track)}
+ // Centre lazily when the carousel approaches the viewport (avoids forced layout for every carousel on chapter open).
+ const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&init())io.disconnect()},{rootMargin:'100% 0px'});io.observe(track);
  mark(cur);return wrap}

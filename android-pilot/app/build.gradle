@@ -17,7 +17,7 @@ if (requireKey) {
 // Monotonic version code: CI passes VERSION_CODE = 1000 + GITHUB_RUN_NUMBER (always > historical 11).
 def vCode = (System.getenv('VERSION_CODE') ?: '11') as int
 android { namespace 'in.academichub.pilot'; compileSdk 35
- defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode vCode; versionName '0.12-course-release' }
+ defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode vCode; versionName '0.13-correction' }
  signingConfigs {
   if (hasPersistentKey) {
    persistent {
