@@ -1,0 +1,49 @@
+{
+ "at": {
+  "16": "\\(\\dot Q\\) = heat-transfer rate (W)",
+  "17": "\\(\\bar h\\) = average convection heat-transfer coefficient (W/m²·K)",
+  "18": "\\(A_s\\) = surface area (m²)",
+  "19": "\\(T_s\\) = surface temperature",
+  "20": "\\(T_\\infty\\) = free-stream fluid temperature",
+  "21": "The challenge is finding \\(\\bar h\\). For external flow, we generally obtain it from an empirical or experimentally supported correlation.",
+  "32": "At the leading edge, the fluid touching the plate satisfies the no-slip condition: its velocity relative to the plate is zero. Moving away from the plate, fluid velocity approaches the free-stream velocity \\(u_\\infty\\).",
+  "38": "The local coefficient \\(h_x\\) describes heat transfer at a particular position \\(x\\).",
+  "41": "For a plate of width \\(W\\), with uniform surface temperature:",
+  "43": "Do not confuse \\(h_x\\) with \\(\\bar h_L\\). A correlation may give one or the other.",
+  "58": "The fluid thermal conductivity is \\(k_f\\), not the solid plate's conductivity.",
+  "69": "Interpretation: The characteristic length is the cylinder diameter \\(D\\). The wake and flow separation make cylinder cross-flow fundamentally different from flow over a flat plate.",
+  "79": "After calculating \\(Nu_D\\):",
+  "90": "\\(\\mu_\\infty\\) = dynamic viscosity evaluated at free-stream temperature.",
+  "91": "\\(\\mu_s\\) = dynamic viscosity evaluated at the sphere surface temperature.",
+  "103": "You would look up the fluid properties at \\(T_f=50^\\circ\\mathrm C\\), unless the particular correlation specifies a different property-evaluation procedure.",
+  "113": "Usually at \\(T_f=(T_s+T_\\infty)/2\\), subject to the correlation's instructions.",
+  "142": "Step 3: Calculate \\(\\bar h\\).",
+  "145": "Air flows around a sphere of diameter \\(D=0.02\\ \\mathrm m\\).",
+  "146": "Given: \\(Re_D=10{,}000\\), \\(Pr=0.71\\), \\(k_f=0.0263\\ \\mathrm{W/(m\\cdot K)}\\) and \\(\\mu_\\infty/\\mu_s\\approx1\\).",
+  "198": "Air flows over a plate of length \\(1\\ \\mathrm m\\) at \\(10\\ \\mathrm{m/s}\\). Given \\(\\nu=1.6\\times10^{-5}\\ \\mathrm{m^2/s}\\), calculate \\(Re_L\\) and identify the likely regime. (Reconstructed values: the original figures were lost in import.)",
+  "199": "A smooth plate has \\(Re_L=2\\times10^5\\), \\(Pr=0.7\\), and \\(k_f=0.027\\ \\mathrm{W/(m\\cdot K)}\\) with \\(L=0.4\\ \\mathrm m\\). Find its average \\(Nu_L\\) and \\(\\bar h\\) if the flow is laminar, using the laminar correlation. (Reconstructed values: the original figures were lost in import.)",
+  "200": "A cylinder of diameter \\(25\\ \\mathrm{mm}\\) is exposed to air flowing at \\(5\\ \\mathrm{m/s}\\). Calculate \\(\\bar h\\) using the given air properties in a suitable property table. (Reconstructed values: the original figures were lost in import.)",
+  "218": "Chapter 8 takeaway: External forced convection is geometry-dependent. Identify the surface, choose the right characteristic length, calculate the dimensionless numbers, verify the correlation's validity and then calculate \\(\\bar h\\) and \\(\\dot Q\\)."
+ },
+ "mathAt": {
+  "131": "\\begin{gathered}A_s=WL=1(0.5)=0.5\\,m^2\\\\ \\dot Q=\\bar hA_s(T_s-T_\\infty)\\\\ \\dot Q=12.3(0.5)(60-20)\\\\ \\boxed{\\dot Q\\approx246\\,W}\\end{gathered}",
+  "143": "\\begin{gathered}\\bar h=\\frac{Nu_Dk_f}{D}\\\\ \\bar h=\\frac{107.2(0.0263)}{0.05}\\\\ \\boxed{\\bar h\\approx56.4\\,W/(m^2K)}\\end{gathered}",
+  "153": "\\begin{gathered}\\bar h=\\frac{Nu_Dk_f}{D}\\\\ \\bar h=\\frac{61.2(0.0263)}{0.02}\\\\ \\boxed{\\bar h\\approx80.4\\,W/(m^2K)}\\end{gathered}"
+ },
+ "cells": {
+  "161": {
+   "set": {
+    "1,1": "Re_L=\\dfrac{u_\\infty L}{\\nu}",
+    "2,1": "Re_D=\\dfrac{VD}{\\nu}",
+    "3,1": "Re_D=\\dfrac{VD}{\\nu}",
+    "4,1": "Nu_x=\\dfrac{h_xx}{k_f}",
+    "5,1": "Nu_L=\\dfrac{\\bar h_LL}{k_f}",
+    "6,1": "\\overline{Nu}_L=0.664Re_L^{1/2}Pr^{1/3}",
+    "7,1": "Nu_x=0.332Re_x^{1/2}Pr^{1/3}",
+    "8,1": "\\bar h=\\dfrac{Nu\\,k_f}{L_c}",
+    "9,1": "\\dot Q=\\bar hA_s(T_s-T_\\infty)",
+    "10,1": "T_f=\\dfrac{T_s+T_\\infty}{2}"
+   }
+  }
+ }
+}

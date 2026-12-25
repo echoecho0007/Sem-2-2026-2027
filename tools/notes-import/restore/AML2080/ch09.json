@@ -1,0 +1,53 @@
+{
+ "at": {
+  "18": "Here, \\(T_m\\) is the bulk mean fluid temperature, not necessarily the temperature at the pipe centre.",
+  "21": "where \\(D\\) is the inside diameter and \\(L\\) is the heated length.",
+  "60": "Suppose fluid enters a heated pipe at a uniform temperature \\(T_{m,i}\\). As heat enters from the wall, fluid near the wall heats first.",
+  "76": "\\(L_h\\) = hydrodynamic entrance length.",
+  "77": "\\(L_t\\) = thermal entrance length.",
+  "79": "Example: For \\(Re_D=1000\\), \\(Pr=7\\), and \\(D=0.02\\ \\mathrm m\\):",
+  "80": "\\(L_h=0.05(1000)(0.02)=1\\ \\mathrm m\\), \\(\\quad L_t=0.05(1000)(7)(0.02)=7\\ \\mathrm m\\)",
+  "87": "\\(\\dot Q\\) = heat transferred to the fluid (W)",
+  "88": "\\(\\dot m\\) = mass flow rate (kg/s)",
+  "89": "\\(c_p\\) = specific heat capacity (J/kg·K)",
+  "90": "\\(T_{m,i}\\) = inlet bulk mean temperature",
+  "91": "\\(T_{m,o}\\) = outlet bulk mean temperature",
+  "120": "where \\(u_m\\) is the mean velocity and \\(R=D/2\\).",
+  "149": "This correlation is commonly applied when the flow is fully developed or sufficiently developed, the tube is smooth, and properties are approximately constant. Typical textbook applicability ranges are approximately \\(0.6\\le Pr\\le160\\), \\(Re_D\\gtrsim10{,}000\\), and sufficiently long tubes (often \\(L/D\\gtrsim10\\)); check the exact conditions given in your problem or reference.",
+  "162": "Step 3: Calculate \\(h\\).",
+  "172": "\\(\\mu\\) = viscosity evaluated at bulk mean fluid temperature.",
+  "173": "\\(\\mu_s\\) = viscosity evaluated at wall temperature.",
+  "203": "What to observe: Increasing velocity increases Reynolds number. Increasing diameter also increases Reynolds number at a fixed velocity. For a fixed Nusselt number, a smaller diameter produces a larger calculated \\(h\\), because \\(h=Nu_Dk_f/D\\).",
+  "247": "Water flows through a circular pipe of diameter \\(20\\ \\mathrm{mm}\\) at a mean velocity of \\(0.5\\ \\mathrm{m/s}\\). Given \\(\\nu=1.0\\times10^{-6}\\ \\mathrm{m^2/s}\\), calculate the Reynolds number and classify the flow. (Reconstructed values: the original figures were lost in import.)",
+  "248": "A pipe has diameter \\(25\\ \\mathrm{mm}\\), mean velocity \\(2\\ \\mathrm{m/s}\\), and \\(\\nu=8\\times10^{-7}\\ \\mathrm{m^2/s}\\). Given \\(Pr=5.4\\), \\(k_f=0.62\\ \\mathrm{W/(m\\cdot K)}\\), find the turbulent Nusselt number using Dittus–Boelter for fluid heating. (Reconstructed values: the original figures were lost in import.)",
+  "249": "A fully developed laminar flow passes through a circular tube with constant wall temperature. Given \\(D=10\\ \\mathrm{mm}\\), \\(k_f=0.14\\ \\mathrm{W/(m\\cdot K)}\\), calculate \\(h\\). (Reconstructed values: the original figures were lost in import.)",
+  "250": "Water flows at \\(0.2\\ \\mathrm{kg/s}\\) through a heater. Its inlet and outlet bulk temperatures are \\(20^\\circ\\mathrm C\\) and \\(60^\\circ\\mathrm C\\). Given \\(c_p=4180\\ \\mathrm{J/(kg\\cdot K)}\\), calculate heat-transfer rate. (Reconstructed values: the original figures were lost in import.)",
+  "252": "Explain why a turbulent-flow correlation should not automatically be used for a pipe with \\(Re_D=1500\\)."
+ },
+ "cells": {
+  "56": {
+   "set": {
+    "1,0": "Re_D<2300",
+    "2,0": "2300\\lesssim Re_D\\lesssim10{,}000",
+    "3,0": "Re_D>10{,}000"
+   }
+  },
+  "205": {
+   "set": {
+    "1,1": "A_c=\\dfrac{\\pi D^2}{4}",
+    "2,1": "u_m=\\dfrac{\\dot m}{\\rho A_c}",
+    "3,1": "\\dot m=\\rho u_mA_c",
+    "4,1": "Re_D=\\dfrac{\\rho u_mD}{\\mu}",
+    "5,1": "L_h\\approx0.05Re_DD",
+    "6,1": "L_t\\approx0.05Re_DPr\\,D",
+    "7,1": "\\dot Q=\\dot mc_p(T_{m,o}-T_{m,i})",
+    "8,1": "A_s=\\pi DL",
+    "9,1": "Nu_D=\\dfrac{hD}{k_f}",
+    "10,1": "Nu_D=3.66",
+    "11,1": "Nu_D=4.36",
+    "12,1": "Nu_D=0.023Re_D^{0.8}Pr^n",
+    "13,1": "h=\\dfrac{Nu_Dk_f}{D}"
+   }
+  }
+ }
+}
