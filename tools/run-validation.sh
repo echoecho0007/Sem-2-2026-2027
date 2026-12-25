@@ -4,6 +4,9 @@ set -u; cd "$(dirname "$0")/.."; fail=0
 run(){ if "$@" > /tmp/val-step.log 2>&1; then echo "PASS $*"; else echo "FAIL $*"; tail -15 /tmp/val-step.log; fail=1; fi; }
 for f in android-pilot/app/src/main/assets/*.mjs; do node --check "$f" || fail=1; done
 run node courses/AML2050/test.mjs
+run node tests/signing-config.test.mjs
+run node tests/import-guard.test.mjs
+run node tests/modules.test.mjs
 run node android-pilot/app/src/main/assets/runtime.test.mjs
 run node tests/notes-tools.test.mjs
 run node tools/notes-import/verify_notes.mjs --strict

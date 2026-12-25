@@ -9,3 +9,6 @@ shared-vendor/
 browser-stage/
 qa-screenshots/
 __pycache__/
+*.jks
+*.keystore
+*.p12

@@ -68,6 +68,8 @@ jobs:
           node tests/pdf-library-theme.test.mjs
           node tests/figures.test.mjs
           node tests/regression-directive.test.mjs
+          node tests/signing-config.test.mjs
+          node tests/import-guard.test.mjs
           node tools/notes-import/scan-gaps.mjs > /dev/null
           if [ -f courses/ELL1000/studio/test-renderer.mjs ]; then node courses/ELL1000/studio/test-renderer.mjs browser-stage; fi
           if [ -f tests/release-courses-browser.test.mjs ]; then node tests/release-courses-browser.test.mjs; fi
@@ -81,6 +83,8 @@ jobs:
       - name: Prepare persistent signing key (GitHub secrets; never committed)
         env:
           KS_B64: ${{ secrets.ACADEMIC_HUB_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ACADEMIC_HUB_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ACADEMIC_HUB_KEY_ALIAS }}
         run: |
           echo "VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
           if [ -n "$KS_B64" ]; then
@@ -88,21 +92,28 @@ jobs:
             echo "ACADEMIC_HUB_KEYSTORE=$RUNNER_TEMP/academic-hub.jks" >> "$GITHUB_ENV"
             echo "SIGNING=persistent" >> "$GITHUB_ENV"
           else
-            echo "::warning::ACADEMIC_HUB_KEYSTORE_B64 secret not set - APK is signed with a throw-away debug key and CANNOT update an installed copy."
-            echo "SIGNING=ephemeral" >> "$GITHUB_ENV"
+            echo "::error::ACADEMIC_HUB_KEYSTORE_B64 secret not set - refusing to build a randomly signed APK."
+            exit 1
           fi
+          keytool -list -keystore "$RUNNER_TEMP/academic-hub.jks" -storepass "$KS_PASS" -alias "$KS_ALIAS" >/dev/null || { echo "::error::Keystore cannot be opened with ACADEMIC_HUB_KEYSTORE_PASSWORD / ACADEMIC_HUB_KEY_ALIAS"; exit 1; }
       - run: gradle -p android-pilot assembleDebug
         env:
           ACADEMIC_HUB_KEYSTORE_PASSWORD: ${{ secrets.ACADEMIC_HUB_KEYSTORE_PASSWORD }}
           ACADEMIC_HUB_KEY_ALIAS: ${{ secrets.ACADEMIC_HUB_KEY_ALIAS }}
           ACADEMIC_HUB_KEY_PASSWORD: ${{ secrets.ACADEMIC_HUB_KEY_PASSWORD }}
-      - run: |
+      - env:
+          ACADEMIC_HUB_KEYSTORE_PASSWORD: ${{ secrets.ACADEMIC_HUB_KEYSTORE_PASSWORD }}
+          ACADEMIC_HUB_KEY_ALIAS: ${{ secrets.ACADEMIC_HUB_KEY_ALIAS }}
+        run: |
           APK=android-pilot/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" | tee android-pilot/app/build/outputs/apk/debug/SIGNING.txt
           echo "signing=$SIGNING versionCode=$VERSION_CODE" | tee -a android-pilot/app/build/outputs/apk/debug/SIGNING.txt
+          if grep -q 'CN=Android Debug' android-pilot/app/build/outputs/apk/debug/SIGNING.txt; then echo "::error::APK signed with a debug key"; exit 1; fi
+          EXP=$(keytool -list -v -keystore "$ACADEMIC_HUB_KEYSTORE" -storepass "$ACADEMIC_HUB_KEYSTORE_PASSWORD" -alias "$ACADEMIC_HUB_KEY_ALIAS" | grep -i 'SHA256:' | head -1 | sed 's/.*SHA256: *//; s/://g' | tr 'A-F' 'a-f')
+          grep -qi "certificate SHA-256 digest: $EXP" android-pilot/app/build/outputs/apk/debug/SIGNING.txt || { echo "::error::APK certificate does not match the persistent keystore"; exit 1; }
           unzip -l "$APK" | grep 'assets/courses/AML2060/index.mjs'
           if [ -f courses/AML2070/learning/assemble.mjs ]; then unzip -l "$APK" | grep 'assets/courses/AML2070/learning/assemble.mjs'; fi
-          for c in AML2080 ELL1000 PYL1002; do unzip -l "$APK" | grep "assets/courses/$c/index.mjs"; done
+          for c in AML2080 AMP2090 ELL1000 PYL1002; do unzip -l "$APK" | grep "assets/courses/$c/index.mjs"; done
           sha256sum "$APK"  | tee android-pilot/app/build/outputs/apk/debug/SHA256.txt
       - uses: actions/upload-artifact@v4
         with:

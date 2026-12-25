@@ -1,0 +1,3 @@
+Notes in this directory were manually restored (maths, figures, tool text, cleanup) after import.
+import_notes.py / rebuild.sh refuse to overwrite them unless --force-overwrite-restored is given.
+See docs/CONTINUATION.md.

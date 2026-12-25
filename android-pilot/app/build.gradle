@@ -7,6 +7,13 @@ plugins { id 'com.android.application' }
 // The workflow decodes it to $RUNNER_TEMP and exports ACADEMIC_HUB_KEYSTORE=<path>.
 def ksPath = System.getenv('ACADEMIC_HUB_KEYSTORE')
 def hasPersistentKey = ksPath && file(ksPath).exists()
+// Distributable builds (CI, or any release task) must use the persistent key: never unsigned or randomly signed.
+def requireKey = System.getenv('CI') == 'true' || System.getenv('ACADEMIC_HUB_REQUIRE_SIGNING') == 'true' ||
+  gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
+if (requireKey) {
+ if (!hasPersistentKey) throw new GradleException('Persistent signing key missing: set ACADEMIC_HUB_KEYSTORE (decoded from secret ACADEMIC_HUB_KEYSTORE_B64). Refusing to build an unsigned/randomly signed APK.')
+ ['ACADEMIC_HUB_KEYSTORE_PASSWORD','ACADEMIC_HUB_KEY_ALIAS','ACADEMIC_HUB_KEY_PASSWORD'].each { if (!System.getenv(it)) throw new GradleException("Signing secret ${it} is not set.") }
+}
 // Monotonic version code: CI passes VERSION_CODE = 1000 + GITHUB_RUN_NUMBER (always > historical 11).
 def vCode = (System.getenv('VERSION_CODE') ?: '11') as int
 android { namespace 'in.academichub.pilot'; compileSdk 35

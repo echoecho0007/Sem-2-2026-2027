@@ -10,6 +10,7 @@ recorded in courses/<COURSE>/notes/import-report.json so it can be audited.
 Usage: python3 tools/notes-import/import_notes.py AML2050 [AML2060 ...]
 """
 import json, re, sys, hashlib, pathlib
+import restore_guard
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -363,6 +364,7 @@ def run(code):
     chapters = find_chapters(lines)
     ranges = chapter_ranges(lines, chapters)
     out_dir = ROOT / 'courses' / code / 'notes'
+    restore_guard.check(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     rep_dir = ROOT / 'tools' / 'notes-import' / 'reports' / code
     rep_dir.mkdir(parents=True, exist_ok=True)
@@ -394,5 +396,5 @@ def run(code):
 
 
 if __name__ == '__main__':
-    for c in sys.argv[1:] or ['AML2050', 'AML2060', 'AML2070', 'AML2080']:
+    for c in [a for a in sys.argv[1:] if not a.startswith('--')] or ['AML2050', 'AML2060', 'AML2070', 'AML2080']:
         run(c)
