@@ -1,0 +1,44 @@
+{
+ "at": {
+  "33": "Not every function possesses a Laplace transform at every value of \\(s\\).",
+  "44": "If \\(f\\) is piecewise continuous on every finite interval and is of exponential order \\(a\\), then its Laplace transform converges absolutely for",
+  "47": "Write \\(s=\\sigma+i\\omega\\).",
+  "106": "Using the substitution \\(x=st\\) for positive real \\(s\\), followed by analytic extension,",
+  "131": "For real \\(a\\), their ROC is \\(\\operatorname{Re}(s)>|a|\\).",
+  "158": "replace \\(s\\) by \\(s+2\\):",
+  "205": "Differentiate the transform with respect to \\(s\\):",
+  "223": "For positive real \\(s\\), this follows by interchanging the integrals and using",
+  "262": "We cannot directly apply the second shifting theorem because the factor is \\(t\\), not \\(t-2\\).",
+  "268": "Consider an input that switches on at \\(t=a\\) and switches off at \\(t=b\\).",
+  "289": "where \\(P>0\\) is the period.",
+  "300": "For bounded periodic functions, this derivation is valid for \\(\\operatorname{Re}(s)>0\\).",
+  "316": "For \\(a>0\\),",
+  "354": "Setting \\(s=-1\\),",
+  "356": "Setting \\(s=-3\\),",
+  "452": "For rational causal transforms, a standard sufficient condition is that all poles of \\(sF(s)\\), after cancellation, lie strictly in the open left half-plane.",
+  "456": "take \\(s\\to0^+\\).",
+  "566": "Integrate the governing equation over a small interval surrounding \\(t=a\\):",
+  "568": "Taking \\(\\varepsilon\\to0\\), assuming bounded displacement,",
+  "588": "\\((sI-A)^{-1}\\) is called the resolvent.",
+  "589": "Its singularities are associated with eigenvalues of \\(A\\).",
+  "610": "Consider a linear time-invariant system with input \\(u(t)\\) and output \\(y(t)\\).",
+  "639": "\\(\\tau\\) is the time constant.",
+  "640": "\\(K\\) is the static gain.",
+  "647": "At \\(t=\\tau\\),",
+  "649": "At \\(t=5\\tau\\),",
+  "704": "the zeros are the roots of \\(N(s)\\), while the poles are the roots of \\(D(s)\\), after common-factor cancellation.",
+  "758": "At time zero, the boundary is maintained at temperature \\(T_0\\):",
+  "771": "Choose the square-root branch with positive real part for \\(\\operatorname{Re}(s)>0\\).",
+  "813": "For the bounded outgoing solution when \\(\\operatorname{Re}(s)>0\\),",
+  "863": "If the imaginary axis lies inside the ROC, we may set \\(s=i\\omega\\):"
+ },
+ "cells": {
+  "867": {
+   "sig": "Feature|Fourier transform|Laplace transform",
+   "set": {
+    "1,1": "e^{-i\\omega t}",
+    "1,2": "e^{-st}"
+   }
+  }
+ }
+}

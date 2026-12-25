@@ -1,0 +1,103 @@
+{
+ "at": {
+  "53": "Consider a function \\(f(x)\\) defined on the interval \\([-L,L]\\).",
+  "95": "For spatial signals, \\(k\\) is called the angular wavenumber.",
+  "105": "If \\(f\\in L^1(\\mathbb R)\\), then",
+  "109": "If both \\(f\\) and \\(\\widehat f\\) are absolutely integrable, Fourier inversion recovers \\(f\\) almost everywhere and at its continuity points.",
+  "199": "At \\(k=0\\),",
+  "216": "If \\(f\\) is even, the sine contribution vanishes:",
+  "218": "If \\(f\\) is odd, the cosine contribution vanishes:",
+  "244": "Consider \\(g(x)=f(x-x_0)\\).",
+  "261": "Consider \\(g(x)=f(ax)\\), where \\(a\\neq0\\).",
+  "265": "Accounting for the direction of integration when \\(a<0\\),",
+  "301": "Differentiate the Fourier transform with respect to \\(k\\):",
+  "310": "find the transform of \\(xe^{-x^2}\\).",
+  "319": "If \\(f\\) is real,",
+  "326": "The phase is odd modulo \\(2\\pi\\), wherever defined.",
+  "431": "Here \\(\\operatorname{sinc}(k)=\\sin k/k\\).",
+  "436": "Setting \\(g=f\\),",
+  "446": "Recognizing the inner integral as \\(F(k)\\),",
+  "468": "Define its spatial variance using the normalized energy density \\(|f(x)|^2\\):",
+  "505": "where \\(H(k)\\) is the filter transfer function.",
+  "508": "The cutoff frequency is \\(k_c\\).",
+  "552": "Take the Fourier transform with respect to \\(x\\), leaving time unchanged.",
+  "640": "At \\(k=0\\), the second factor is interpreted through its limit \\(t\\).",
+  "662": "Here \\(c\\) is a constant transport velocity and \\(D\\) is the diffusivity.",
+  "673": "causes spatial translation by \\(ct\\).",
+  "711": "in \\(\\mathbb R^3\\).",
+  "724": "The characteristic diffusion distance remains proportional to \\(\\sqrt{\\alpha t}\\), but the peak decreases as \\(t^{-3/2}\\).",
+  "742": "where \\(W^*\\) denotes the conjugate transpose.",
+  "746": "For \\(m=0\\),",
+  "768": "Define the smaller DFTs \\(E_m\\) and \\(O_m\\).",
+  "777": "For \\(N=1024\\), the two growth expressions are",
+  "783": "Suppose a continuous signal is sampled at intervals \\(\\Delta t\\).",
+  "786": "For a band-limited signal with maximum frequency \\(f_{\\max}\\), the sampling theorem requires, in the standard strict form,",
+  "824": "\\(W\\) is a learned local linear transformation.",
+  "825": "\\(R_\\ell(k)\\) contains learned spectral weights.",
+  "826": "\\(\\sigma\\) is a nonlinear activation function.",
+  "832": "For the exponential and Gaussian transform pairs, assume \\(a>0\\)."
+ },
+ "cells": {
+  "91": {
+   "sig": "Convention|Forward kernel|Normalization",
+   "set": {
+    "1,1": "e^{-ikx}",
+    "1,2": {
+     "text": "Inverse contains \\(1/(2\\pi)\\)"
+    },
+    "2,1": "e^{-2\\pi i\\nu x}",
+    "3,1": "\\dfrac{1}{\\sqrt{2\\pi}}e^{-ikx}",
+    "3,2": {
+     "text": "Both contain \\(1/\\sqrt{2\\pi}\\)"
+    }
+   }
+  },
+  "658": {
+   "sig": "Property|Heat equation|Wave equation",
+   "set": {
+    "2,1": "e^{-\\alpha k^2t}",
+    "2,2": "\\cos(ckt),\\ \\dfrac{\\sin(ckt)}{ck}"
+   }
+  }
+ },
+ "tableRows": {
+  "831": [
+   [
+    "\\delta(x)",
+    "1"
+   ],
+   [
+    "1",
+    "2\\pi\\delta(k)"
+   ],
+   [
+    "e^{-a|x|}",
+    "\\dfrac{2a}{a^2+k^2}"
+   ],
+   [
+    "e^{-ax^2}",
+    "\\sqrt{\\dfrac{\\pi}{a}}\\,e^{-k^2/(4a)}"
+   ],
+   [
+    "\\mathbf 1_{\\{|x|<a\\}}",
+    "\\dfrac{2\\sin(ka)}{k}"
+   ],
+   [
+    "f(x-x_0)",
+    "e^{-ikx_0}F(k)"
+   ],
+   [
+    "f(ax)",
+    "\\dfrac1{|a|}F(k/a)"
+   ],
+   [
+    "f'(x)",
+    "ikF(k)"
+   ],
+   [
+    "(f*g)(x)",
+    "F(k)G(k)"
+   ]
+  ]
+ }
+}

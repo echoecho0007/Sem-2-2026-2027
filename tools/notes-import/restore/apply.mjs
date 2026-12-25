@@ -3,6 +3,7 @@
 //   text:  { "<exact imported string>": "<restored string, inline math as \\( ... \\)>" }
 //          applied to every string field of every block (text, list items, tool descriptions...)
 //   cells: { "<blockIndex>": { "sig": "<header cells joined by |>", "set": { "row,col": "<TeX>" | {"text":"..."} } } }
+//   tableRows:{ "<blockIndex>": [[cell,...],...] }  body rows for a table whose rows were lost (string = TeX, {text} = prose); header kept
 //   mathAt:{ "<blockIndex>": "<TeX>" }  replaces a display equation by index (fused/garbled equations)
 //   math:  { "<exact imported TeX>": "<corrected TeX>" }   for fused / erroneous display equations
 //   hide:  [ blockIndex, ... ]  import artefacts (e.g. widget snapshot text) not caught by format.mjs
@@ -22,6 +23,7 @@ for(const code of list){const dir=new URL(code+'/',here);if(!existsSync(dir))con
   const fixStr=v=>{if(typeof v!=='string')return v;const t=v.trim();if(fix.text&&Object.hasOwn(fix.text,t)&&fix.text[t]!==null){used.add(t);return fix.text[t]}return v};
   const deep=v=>Array.isArray(v)?v.map(deep):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,['kind','originalValue','sourceLine','id'].includes(k)?x:deep(x)])):fixStr(v);
   for(const [bi,val] of Object.entries(fix.at??{})){const b=data.blocks[bi];if(b&&b.kind!=='math'&&b.value!==val&&!b.restored){b.originalValue=b.value;b.value=val;b.restored=true;n++}}
+  for(const [bi,rows] of Object.entries(fix.tableRows??{})){const b=data.blocks[bi];if(b&&b.kind==='table'&&!b.restoredRows){b.originalRows=b.rows;b.rows=[...b.rows.slice(0,1),...rows.map(r=>r.map(c=>typeof c==='string'?{kind:'math',value:c}:{kind:'text',value:c.text}))];b.restoredRows=true;n++}}
   for(const [bi,val] of Object.entries(fix.mathAt??{})){const b=data.blocks[bi];if(b&&b.kind==='math'&&b.value!==val){b.originalValue??=b.value;b.value=val;b.restored=true;n++}}
   for(const b of data.blocks)if(b.kind==='math'&&fix.math&&Object.hasOwn(fix.math,b.value)){b.originalValue=b.value;b.value=fix.math[b.value];b.restored=true;n++}
   data.blocks.forEach((b,i)=>{if(b.kind==='math')return;const before=JSON.stringify(b);const nb=deep(b);if(JSON.stringify(nb)!==before){if(nb.originalValue===undefined&&typeof b.value==='string')nb.originalValue=b.value;nb.restored=true;data.blocks[i]=nb;n++}});
