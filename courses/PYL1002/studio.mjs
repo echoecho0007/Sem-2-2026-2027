@@ -54,7 +54,11 @@ export function renderLab(model,parent){
  const motion=model.controls.find(c=>!c.options&&(c.id==='t'||c.id==='p')&&/time|phase/i.test(c.label));
  if(motion){let running=false,last=0;const b=el('button','Play',box);b.type='button';const tick=now=>{if(!running||!box.isConnected){running=false;b.textContent='Play';return}if(!last||now-last>80){last=now;let next=state[motion.id]+Math.max(motion.step,(motion.max-motion.min)/120);if(next>motion.max)next=motion.min;state[motion.id]=Number(next.toFixed(5));inputs[motion.id].value=state[motion.id];draw()}requestAnimationFrame(tick)};b.onclick=()=>{running=!running;b.textContent=running?'Pause':'Play';last=0;if(running)requestAnimationFrame(tick)}}
  const result=el('div',null,box);result.className='pyl-result';
- function draw(){for(const c of model.controls)outputs[c.id].textContent=String(state[c.id])+(c.unit?' '+c.unit:'');result.replaceChildren();const data=model.compute(state);for(const p of data.plots)drawPlot(p,result,data.cursor);const metrics=el('div',null,result);metrics.className='pyl-metrics';for(const m of data.metrics??[]){let cell=el('div',null,metrics);el('small',m.label,cell);el('strong',String(m.value)+(m.unit?' '+m.unit:''),cell)}}draw();return box;
+ function draw(){result.replaceChildren();const data=model.compute(state);
+  // Apply controlConstraints before updating display (R2-003: synchronize clamped controls)
+  if(data.controlConstraints){for(const [id,con] of Object.entries(data.controlConstraints)){if(inputs[id]){if(con.max!==undefined){inputs[id].max=con.max;if(Number(state[id])>con.max){state[id]=con.max;inputs[id].value=con.max}}if(con.value!==undefined&&Number(state[id])!==con.value){state[id]=con.value;inputs[id].value=con.value}}}}
+  for(const c of model.controls)outputs[c.id].textContent=String(state[c.id])+(c.unit?' '+c.unit:'');
+  for(const p of data.plots)drawPlot(p,result,data.cursor);const metrics=el('div',null,result);metrics.className='pyl-metrics';for(const m of data.metrics??[]){let cell=el('div',null,metrics);el('small',m.label,cell);el('strong',String(m.value)+(m.unit?' '+m.unit:''),cell)}}draw();return box;
 }
 function replace(old,tag,cls){const node=el(tag);node.id=old.id;if(cls)node.className=cls;old.replaceWith(node);return node}
 function reconstructImage(old,info,chapter){
@@ -84,18 +88,23 @@ function inlineContent(parent,value){for(const p of value.split(/(\\\([\s\S]*?\\
 function table(old,b){const wrap=replace(old,'div','pyl-table'),t=el('table',null,wrap);const rows=b.cells??b.value.split('\n').filter(x=>!/^\s*\|[\s|:-]+\|\s*$/.test(x)).map(x=>x.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));for(const [i,cells] of rows.entries()){const row=el('tr',null,t);for(const c of cells){let cell=el(i?'td':'th',null,row);inlineContent(cell,c||'—');if(!c){cell.title='Not present in copied transcript';cell.setAttribute('aria-label','Missing in copied transcript')}}}}
 function enhanceReader(stream,d){const c=d.chapter;let progress=null;const key='pyl1002:mastery:'+c.id;let checked;try{checked=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{checked=new Set()}
  const update=()=>{if(progress)progress.textContent=checked.size+'/'+d.checklist.length;try{localStorage.setItem(key,JSON.stringify([...checked]))}catch{}};
- const info=el('details',null);info.className='pyl-audit';el('summary','Transcript preservation and reconstructed artifacts',info);el('p','The original transcript remains preserved. Missing table equations and flagged inline expressions have been reconstructed; practice solutions are newly worked. Offline simulations and schematics are newly implemented, not exact original visual assets.'+(c.id.endsWith('10')?' The copied text ends at 10.64; the continuation, revision and practice are newly authored supplements.':''),info);stream.querySelector('.studio-heading')?.append(info);
+ // R2-006: Transcript reconstruction info is preserved in documentation, not injected into Notes content.
  const byImage=new Map(d.images.map(x=>[x.block,x]));const byLab=new Map(labs.filter(x=>x.chapter===Number(c.id.slice(-2))).map(x=>[x.title,x]));let checkIndex=0;
- for(const [i,b] of c.blocks.entries()){let node=document.getElementById(c.id+'-b'+i);if(!node)continue;
- if(b.role==='section-heading'){if(node.parentElement.querySelector('h2')?.textContent===b.value)node.hidden=true}
- else if(b.role==='heading'){node=replace(node,'h3');inlineContent(node,b.value)}
- else if(b.role==='table'){table(node,b)}
- else if(b.role==='image'){reconstructImage(node,byImage.get(i),Number(c.id.slice(-2)))}
- else if(b.role==='check-progress'){node=replace(node,'output');node.setAttribute('aria-label','Mastery checklist progress');progress=node;update()}
- else if(b.role==='check'){const n=checkIndex++;let lab=replace(node,'label','pyl-check'),input=el('input',null,lab);input.type='checkbox';input.checked=checked.has(n);el('span',b.value,lab);input.onchange=()=>{if(input.checked)checked.add(n);else checked.delete(n);update()}}
- else if(b.role==='reveal'){const details=replace(node,'details','pyl-reveal');el('summary',b.value,details);const q=d.practice.find(q=>q.id===b.questionId);const p=el('p',null,details);inlineContent(p,q?.answer??'The original hidden solution was not included in the supplied transcript.');el('small','Reconstructed worked answer',details)}
- if(byLab.has(b.value)){let mount=el('div',null);node.after(mount);renderLab(byLab.get(b.value),mount)}
- }
+ // R2-005: Track processed block indices to allow re-processing when lazy sections load.
+ const processed=new Set();
+ function processBlocks(){for(const [i,b] of c.blocks.entries()){if(processed.has(i))continue;let node=document.getElementById(c.id+'-b'+i);if(!node)continue;processed.add(i);
+  if(b.role==='section-heading'){if(node.parentElement.querySelector('h2')?.textContent===b.value)node.hidden=true}
+  else if(b.role==='heading'){node=replace(node,'h3');inlineContent(node,b.value)}
+  else if(b.role==='table'){table(node,b)}
+  else if(b.role==='image'){reconstructImage(node,byImage.get(i),Number(c.id.slice(-2)))}
+  else if(b.role==='check-progress'){node=replace(node,'output');node.setAttribute('aria-label','Mastery checklist progress');progress=node;update()}
+  else if(b.role==='check'){const n=checkIndex++;let lab=replace(node,'label','pyl-check'),input=el('input',null,lab);input.type='checkbox';input.checked=checked.has(n);el('span',b.value,lab);input.onchange=()=>{if(input.checked)checked.add(n);else checked.delete(n);update()}}
+  else if(b.role==='reveal'){const details=replace(node,'details','pyl-reveal');el('summary',b.value,details);const q=d.practice.find(q=>q.id===b.questionId);const p=el('p',null,details);inlineContent(p,q?.answer??'The original hidden solution was not included in the supplied transcript.');el('small','Reconstructed worked answer',details)}
+  if(byLab.has(b.value)&&!node.dataset.labMounted){node.dataset.labMounted='1';let mount=el('div',null);node.after(mount);renderLab(byLab.get(b.value),mount)}
+ }}
+ processBlocks();
+ // R2-005: Observe newly rendered sections (IntersectionObserver fills sections lazily).
+ new MutationObserver(()=>processBlocks()).observe(stream,{childList:true,subtree:true});
 }
 export function installStudio(chapters){if(typeof document==='undefined'||typeof MutationObserver==='undefined')return;const boot=()=>{const main=document.querySelector('#main');if(!main)return;let style=el('style',sty,document.head);style.id='pyl1002-course-style';const done=new WeakSet();let queued=false;
  const render=()=>{queued=false;if(document.documentElement.dataset.course!=='PYL1002')return;
