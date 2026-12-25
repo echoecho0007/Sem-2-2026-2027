@@ -1,0 +1,168 @@
+AML2070 — Consolidated rounds 1 and 2 audit
+
+Baseline: v0.13, commit 11ff080. Consolidation of prior conversation
+findings; no new execution or visual verification in this file creation
+step. Recheck exact locations against current branch before editing.
+Source line numbers refer to original imported TXT, not JavaScript line
+numbers.
+
+Inventory
+
+Chapter | display equations | visuals | tools | tables 1 Foundations |
+92 | 23 | 6 | 7 2 Cellular mechanics | 184 | 38 | 12 | 12 3 Epithelial
+mechanics | 149 | 15 | 11 | 7 4 Nonlinear soft tissue | 149 | 14 | 12 |
+6 5 Musculoskeletal | 156 | 20 | 14 | 7 6 Human movement | 148 | 27 | 13
+| 6 7 Circulation | 209 | 27 | 16 | 7 8 Hemodynamics | 249 | 21 | 19 |
+15 9 Data analysis | 213 | 12 | 17 | 9 Total 1549 equations, 197
+visuals, 120 tools, 76 tables. No retained display equations flagged as
+artifacts or removed as metadata reported.
+
+Round 1: simulator mismatches (reported confirmed)
+
+-   Ch1 L482 structural stiffness -> nonlinear hyperelasticity;
+    implement intended structural stiffness.
+-   Ch2 L3101 mechanosensitive channel activation -> nonlinear
+    hyperelasticity; implement intended activation model.
+-   Ch2 L3224 fluid shear stimulation -> nonlinear hyperelasticity;
+    implement intended shear model.
+-   Ch5 L7550 sliding filament -> Wheatstone bridge; adjustable
+    sarcomere length and actin/myosin overlap.
+-   Ch5 L7801 muscle force–velocity -> Gaussian distribution; Hill model
+    and appropriate eccentric branch.
+-   Ch5 L7897 muscle power optimization -> Gaussian distribution; force
+    times velocity and power maximum.
+-   Ch5 L9052 hollow bone beam -> Gaussian distribution; intended beam
+    geometry and mechanics.
+-   Ch8 L16050 oscillatory shear index -> Poiseuille flow; implement
+    time-dependent shear and OSI.
+-   Ch9 L18014 noise amplification by differentiation -> finite
+    difference convergence; demonstrate noise effects.
+-   Ch9 L19433 PCA -> correlation; implement intended PCA outputs.
+
+Missing notation
+
+-   Ch2 L2217: Let [missing] be internal pipette radius. Candidate R_p.
+-   Ch4 L6308: Let [missing] be unit vector along reference fibre
+    direction. Candidate a_0 vector.
+-   Ch9 L18599: If [missing] has full row rank. Candidate R matrix.
+-   Ch9 L19275: Let [missing] be experimental measurements and [missing]
+    be model predictions. Recover variables from adjacent error metrics.
+    Verify notation in context; candidates are not verbatim source
+    recovery.
+
+Round 2: additional reported specification mismatches
+
+-   Ch3 L3911 junction stiffness: relative displacement and junction
+    stiffness.
+-   Ch3 L4060 multicellular network (hyperelasticity): number of cells,
+    series/parallel arrangement.
+-   Ch3 L4682 shape index/rigidity (surface tension): area-preserving
+    polygon deformation.
+-   Ch3 L4895 overdamped simulation (viscoelasticity): Euler timestep
+    and stability.
+-   Ch3 L4998 collective motion (viscoelasticity): spatial velocity
+    decay.
+-   Ch4 L6719 cardiac tension: activation and separate passive/active
+    tension.
+-   Ch7 L13421 wave reflection: impedance interface and reflection
+    coefficients.
+-   Ch8 L14457 blood composition (Carreau): hematocrit and component
+    volumes.
+-   Ch8 L14783 continuity: independent inlet/outlet cross sections.
+-   Ch8 L16137 Fahraeus effect (Carreau): discharge and tube hematocrit.
+-   Ch8 L16299 cell-rich core/plasma layer (Carreau): core radius, layer
+    thickness, separate viscosities.
+-   Ch9 L17505 coordinate transformation: assigned probability transform
+    (aX+b, expectation, standard deviation), not spatial
+    rotation/translation. All nine tested configurations reportedly
+    generate nonfinite plot coordinates. Preserve probability transform
+    for AML2050 and implement dedicated spatial transform.
+-   Ch9 L17747 inverse kinematics (inverse dynamics): target coordinates
+    and alternative joint configurations.
+-   Ch9 L18742 co-contraction (Hill muscle): antagonist forces at
+    constant net moment.
+
+Remaining review candidates (not confirmed failures)
+
+-   Ch3 L4585 polygonal cell geometry and energy -> surface tension.
+-   Ch4 L6345 fibre orientation/stretch -> hyperelasticity.
+-   Ch4 L7004 fluid redistribution timescale -> viscoelasticity.
+-   Ch6 L11113 Froude number/gravity -> pendulum. Round 2 clarification:
+    existing controls include leg length, speed and gravity; verify
+    outputs, do not replace solely because of ID.
+-   Ch7 L12059 pressure-operated valve -> Windkessel.
+-   Ch7 L12772 thick vessel wall stress -> Laplace law.
+-   Ch7 L13647 collapsible vein -> Windkessel. Other round 1 candidates
+    promoted to round 2 findings above.
+
+Visuals and import residue
+
+197 figure definitions and local referenced assets reportedly present;
+actual visual accuracy/visibility unverified. Review Ch1 L861 Korean
+medical website; Ch3 L3789 journal article title and L3791 checking your
+browser/reCAPTCHA (remove nonacademic residue); Ch8 L16530 research
+article and L16668 French research news. Preserve legitimate citations.
+
+Purification
+
+489 removed blocks reported. Recover academic methodology in Ch1:
+identify biological system, define mechanical question, select modelling
+assumptions, specify geometry/material properties (classified tool
+snapshots). Review Ch7 reference book mapping and textbook
+coverage/supplementary topics (mastery metadata), Ch9 conceptual
+summaries connecting nine modules (completion metadata). Restore only
+genuine educational material, not AI announcements, fake progress or
+standalone practice collections.
+
+Shared formatting defect
+
+File android-pilot/app/src/main/assets/notes-tools.mjs. Reported
+expression: (+p[q.k]).toPrecision(4).replace(/.?0+$/,’’). Example 1000
+-> 1. Preserve integer magnitude; strip only insignificant fractional
+zeros. Verify against current code and test integers, fractions,
+scientific notation and zero. Reuse previous shared fixes.
+
+Reported testing and limitations
+
+120 assignments, 44 distinct implementations, 606 configurations
+(defaults, individual min/max/midpoints, options, combined min/max);
+nine configurations with nonfinite plot coordinates in one
+implementation. Default calculations and plots executed for all 120, no
+nonfinite default output strings reported. All 76 tables structurally
+screened, no new definite missing cells. These are prior audit reports,
+not freshly reproduced in this consolidation. No exhaustive parameter
+combinations, complete visual chapter inspection, diagram accuracy
+verification or physical Android testing completed. No application
+changes made.
+
+Acceptance tests (proposed)
+
+-   Rotate (2,1) 90 degrees -> (-1,2) before translation.
+-   Two identical springs: series k/2, parallel 2k.
+-   Equal wave impedances -> zero reflected pressure amplitude.
+-   Outlet area half inlet area -> double outlet velocity for steady
+    incompressible flow.
+-   Zero cardiac activation -> passive tension only.
+-   Equal red-cell and bulk velocities -> equal tube/discharge
+    hematocrit.
+-   Equal increases in antagonist forces with equal moment arms ->
+    unchanged net moment.
+-   All simulator outputs and plot coordinates finite for valid inputs;
+    handle singularities explicitly.
+
+Implementation protocol
+
+Continue from latest completed AML2050/AML2060 corrections. Use explicit
+validated simulator IDs rather than broad keyword matching; preserve
+existing working simulators and other courses. Verify each listed defect
+against current code before editing, then inspect all 120 intended lab
+specifications. Correct only genuine mismatches; validate formulas,
+units, controls, output and graphs. Verify all nine chapters for missing
+equations, abnormal gaps, diagrams and tables with actual rendered
+inspection. Preserve original protected sources, theory, proofs, worked
+examples, approved themes and functionality. No regeneration or
+shortening, no relocation/restoration of removed standalone practice or
+AI filler. Add targeted regression tests and update AUDIT_FIX_LOG.md
+with evidence, unresolved issues and commit SHA. Do not claim
+unperformed tests. Commit corrections; do not generate APK or trigger
+Android release build until final ELL1000 stage.
