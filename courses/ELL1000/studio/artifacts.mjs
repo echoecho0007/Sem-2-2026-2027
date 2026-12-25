@@ -49,7 +49,7 @@ graph('vₖ=cos(θ−2πk/3)',[p('Electrical phase offset',0,360,5,60,'°')],'An
 calc('PY=VL²/R; PΔ=3VL²/R',[p('Line voltage (virtual)',1,12,.5,12,'V RMS'),p('Phase resistance',2,20,1,6,'Ω')],([u,r])=>[v('Star line current',u/(Math.sqrt(3)*r),'A'),v('Delta line current',Math.sqrt(3)*u/r,'A'),v('Star power',u*u/r,'W'),v('Delta power',3*u*u/r,'W')],'Equal positive resistances, ideal balanced model.'),
 graph('Σ2 cosθₖ cos(θₖ−φ)=3 cosφ',[p('Load angle',-90,90,5,30,'°')],'Angle (°)','Normalized power',[0,360],[...['R','Y','B'].map((name,k)=>s(name,(t,[a])=>2*Math.cos(rad(t-120*k))*Math.cos(rad(t-120*k-a)))),s('Total',(t,[a])=>3*Math.cos(rad(a)))],'Balanced loads with identical angle. Total has no twice-frequency ripple.'),
 calc('IN=|IR+IY+IB|',[p('R phase',2,30,1,10,'Ω'),p('Y phase',2,30,1,10,'Ω'),p('B phase',2,30,1,10,'Ω')],([a,b,c])=>[v('Neutral current',Math.hypot(12/a-6/b-6/c,6*Math.sqrt(3)*(1/c-1/b)),'A')],'Virtual 12 V phase source and resistive loads; ideal neutral.'),
-graph('W₁/(VLIL)=cos(30°−φ); W₂/(VLIL)=cos(30°+φ)',[p('Load angle',-90,90,5,45,'°')],'Reference phase angle (°)','Normalized wattmeter reading',[-90,90],[s('W₁',(x,[a])=>Math.cos(rad(30-x+a))),s('W₂',(x,[a])=>Math.cos(rad(30+x-a)))],'Balanced sinusoidal load, selected sign convention.',([a])=>[v('W₁',Math.cos(rad(30-a))),v('W₂',Math.cos(rad(30+a))),v('Total',Math.sqrt(3)*Math.cos(rad(a)))])
+graph('W₁/(VLIL)=cos(30°−φ); W₂/(VLIL)=cos(30°+φ)',[p('Load angle',-90,90,5,45,'°')],'Load angle φ (°)','Normalized wattmeter reading',[-90,90],[s('W₁',(x)=>Math.cos(rad(30-x))),s('W₂',(x)=>Math.cos(rad(30+x)))],'Balanced sinusoidal load. W₁=cos(30°−φ), W₂=cos(30°+φ); selected angle marked by cursor. W₁+W₂=√3 cos φ.',([a])=>[v('W₁ at selected angle',Math.cos(rad(30-a))),v('W₂ at selected angle',Math.cos(rad(30+a))),v('Total √3·cos φ',Math.sqrt(3)*Math.cos(rad(a)))])
 ],[
 calc('V₂/V₁=N₂/N₁; I₁=I₂N₂/N₁',[p('Secondary turns',20,400,10,200),p('Secondary load',2,50,1,10,'Ω')],([n,r])=>{let u=12*n/200;return [v('Secondary voltage',u,'V'),v('Secondary current',u/r,'A'),v('Primary current',u/r*n/200,'A')]},'Virtual 12 V RMS, 200 primary turns, lossless model.'),
 calc('Zref=a²Z',[p('Turns ratio',.5,5,.1,3),p('Load R',1,20,.5,4,'Ω'),p('Load X',-10,10,.5,3,'Ω')],([a,r,x])=>[v('Referred R',a*a*r,'Ω'),v('Referred X',a*a*x,'Ω'),v('Referred |Z|',a*a*Math.hypot(r,x),'Ω')],'Ideal impedance reflection.'),
@@ -120,12 +120,16 @@ export function renderArtifact(config,title,parent){
   result.replaceChildren();for(const m of computeArtifact(config,values,state))create(result,'p',m.name+': '+fmt(m.value)+(m.unit?' '+m.unit:''));
   if(!chart)return;
   chart.replaceChildren();const [a,b]=config.range;const curves=config.series.map(z=>({name:z.name,pts:Array.from({length:241},(_,i)=>{let t=a+(b-a)*i/240;return [config.xy?config.xy(t,values):t,z.fn(t,values)]})}));
-  const all=curves.flatMap(c=>c.pts);let x0=config.xy?-1:a,x1=config.xy?1:b,y0=Math.min(0,...all.map(z=>z[1])),y1=Math.max(0,...all.map(z=>z[1]));if(y0===y1){y0-=1;y1+=1}
+  // R2-002: Filter nonfinite values for bounds and polyline rendering
+  const all=curves.flatMap(c=>c.pts.filter(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)));
+  let x0=config.xy?-1:a,x1=config.xy?1:b,y0=all.length?Math.min(0,...all.map(z=>z[1])):0,y1=all.length?Math.max(0,...all.map(z=>z[1])):1;
+  if(!Number.isFinite(y0)||!Number.isFinite(y1)||y0===y1){y0=Number.isFinite(y0)?y0:-1;y1=Number.isFinite(y1)?y1:1;if(y0===y1){y0-=1;y1+=1}}
   const X=x=>45+(x-x0)/(x1-x0)*275,Y=y=>185-(y-y0)/(y1-y0)*150;
   const label=(x,y,t,fill='currentColor')=>svg(chart,'text',{x,y,fill,'font-size':10}).textContent=t;
   for(let i=0;i<=4;i++){let x=x0+(x1-x0)*i/4,y=y0+(y1-y0)*i/4;svg(chart,'path',{d:'M'+X(x)+' 35V185 M45 '+Y(y)+'H320',stroke:'currentColor',opacity:.2,fill:'none'});label(X(x)-10,200,fmt(x));label(2,Y(y)+4,fmt(y))}
   label(105,221,config.xlabel);label(5,14,config.ylabel);const colors=['#22d3ee','#f59e0b','#a3e635','#f472b6'];
-  curves.forEach((c,i)=>{svg(chart,'polyline',{points:c.pts.map(([x,y])=>X(x)+','+Y(y)).join(' '),stroke:colors[i%4],'stroke-width':2,fill:'none'});label(48+i*70,28,c.name,colors[i%4])});
+  // Break polyline at nonfinite points to avoid spurious path connections
+  curves.forEach((c,i)=>{let d='',started=false;for(const [px,py] of c.pts){if(!Number.isFinite(px)||!Number.isFinite(py)){started=false;continue}const sx=X(px).toFixed(1),sy=Y(py).toFixed(1);d+=started?` L${sx},${sy}`:`M${sx},${sy}`;started=true}if(d)svg(chart,'path',{d,stroke:colors[i%4],'stroke-width':2,fill:'none'});label(48+i*70,28,c.name,colors[i%4])});
  }
  config.params.forEach((q,i)=>{let wrap=create(opts,'label',q.name+' '),input=create(wrap,'input'),out=create(wrap,'output');input.type='range';input.min=q.min;input.max=q.max;input.step=q.step;input.value=q.value;input.setAttribute('aria-label',q.name);const show=()=>out.textContent=fmt(values[i])+' '+q.unit;input.oninput=()=>{values[i]=Number(input.value);if(config.stateful==='sar')state.steps=0;show();draw()};controls.push({input,show});show()});
  if(config.stateful==='sar'){state.steps=0;create(box,'button','Next comparison').onclick=()=>{state.steps=Math.min(4,state.steps+1);draw()}}
