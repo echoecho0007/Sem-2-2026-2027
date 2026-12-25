@@ -1,0 +1,60 @@
+ACADEMIC HUB — AML2060 EXPERIMENTAL METHODS
+Consolidated round 1 and round 2 audit handoff
+Baseline: AH-v013-audit.zip, v0.13 (11ff080). This file consolidates the findings reported in the two preceding audit rounds; it is not a new execution of those tests. Recheck against the current branch, especially shared fixes from AML2050. Source line references refer to the original imported text, not necessarily current module line numbers.
+
+ROUND 1 — INVENTORY
+Chapter | Topic | retained display math | hidden math | figure titles | tools | tables
+1 | Introduction to Experimental Measurements | 24 | 0 | 7 | 4 | 10
+2 | Errors, Uncertainties and Static Characteristics | 29 | 0 | 11 | 4 | 3
+3 | Dynamic Characteristics | 62 | 0 | 13 | 5 | 4
+4 | Transducer Elements | 21 | 0 | 13 | 4 | 5
+5 | Intermediate Elements | 40 | 0 | 16 | 8 | 5
+6 | Indicating, Recording and Display Elements | 13 | 1 | 13 | 4 | 5
+7 | Motion and Vibration Measurements | 59 | 0 | 13 | 2 | 5
+8 | Dimensional Metrology | 41 | 0 | 16 | 6 | 6
+9 | Force Measurement | 51 | 0 | 14 | 4 | 6
+10 | Torque and Power Measurement | 34 | 0 | 12 | 2 | 3
+11 | Pressure Measurement | 56 | 0 | 19 | 6 | 10
+Totals reported: 430 math, 1 hidden, 147 figure titles, 49 tools, 62 tables, 4295 retained blocks, 525 practice blocks removed. No empty retained display equations or display equations classified as conversational metadata reported. Inventory is not proof of visible rendering.
+
+R1-001: Ch06, courses/AML2060/notes/ch06.mjs, source_txt/AML2060.txt lines 5323, 5325, 5327. Corrupted snapshot: NaN V, NaN mV, alphabetic sequence in exponent. Suppress corrupted snapshot, retain valid theory and verify live calculator uses numeric decimal digits. Simplified chapter model R=range/10^n. Example 10 V, 3 digits -> 0.01 V = 10 mV. Actual live NaN not established. See R2 tool mismatch at 5309.
+
+ROUND 2 — CONTENT DEFECTS
+R2-001: Ch11 source line 9985, pressure conversion table: missing numerical factors before Pa. Restore 1 kPa = 1000 Pa; 1 MPa = 1000000 Pa; 1 bar = 100000 Pa. Preserve 1 atm = 101325 Pa and 1 mmHg approximately 133.322 Pa.
+R2-002: Ch03 line 2110, first-order instrument input and output, missing own fig definition.
+R2-003: Ch03 line 2293, four damping responses, missing own fig definition.
+R2-004: Ch03 line 2371, frequency response and resonance, missing own fig definition.
+R2-005: Ch05 line 4017, integration of a square wave, missing own fig definition.
+For R2-002 through 005, verify adjacent blocks and renderer before adding diagrams. Missing own definition does not establish missing visual. Preserve explanations and avoid duplicate figures.
+
+RECONSTRUCTED TABLE CELLS — VERIFY, DO NOT ASSUME INCORRECT
+Ch11 line 10707: manganin pressure coefficient 2.5e-11 Pa^-1; gold-chrome coefficient described as lower than manganin, no numeric value.
+Ch11 line 11327: McLeod gauge around 1e-4 mmHg and above; Pirani gauge 1e-5 to 1 mmHg; ionisation gauge 1e-3 to 1e-10 mmHg. Verify against prescribed references if available, account for instrument-dependent ranges; do not invent precise values or claim verbatim recovery. These five cells were reported as previously reconstructed.
+
+TOOL MAPPING DEFECTS — reported by round 2 matchTool() inspection
+Ch06 line 5309: decimal digital display resolution mapped to binary ADC resolution. Use numeric decimal digit count and simplified R=range/10^n model; distinguish from actual ADC bit resolution.
+Ch07 line 5617: displacement/velocity/acceleration mapped to sampling and aliasing. Use amplitude A, frequency f, omega=2*pi*f, vmax=omega*A, amax=omega^2*A; appropriate units and motion plots.
+Ch08 line 7068: pneumatic pressure ratio mapped to hydrostatic manometer. Use back pressure Pb and supply pressure Ps, ratio Pb/Ps; validate positive supply pressure and consistent pressure reference.
+Ch10 line 9241: shaft torque from angular twist mapped to general torque/power. Use G, L, theta in radians, inner/outer radii; J=pi/2*(ro^4-ri^4), T=G*J*theta/L. Validate geometry and units.
+Ch11 line 11352: pressure instrument selection mapped to sampling and aliasing. Replace with relevant pressure measurement scenarios, appropriate instrument recommendations and explanations.
+Partial mismatches:
+Ch05 line 4283: DAC simulator must accept digital code and calculate analogue output, not accept analogue input; follow chapter transfer convention.
+Ch09 line 7930: lever balance should accept known mass and lever-arm lengths directly; verify moment balance.
+Ch11 line 11230: dead-weight tester should accept piston diameter, known mass, additional mass and g; verify P=total mass*g/piston area, consistent units and chapter assumptions.
+All 49 mappings reportedly matched a simulator and default calculations/plots executed without exceptions. This does not prove semantic correctness or full parameter-range validity.
+
+EMPTY IMPORTED CONTROL ARRAYS — REVIEW ONLY
+Ch04 2939 potentiometer; 3123 capacitive sensor.
+Ch05 3713 amplifier; 4283 DAC; 4378 binary/decibel conversion; 4460 current transmitter.
+Ch06 5059 multichannel acquisition.
+Ch08 6691 vernier; 6862 sine bar; 7068 pneumatic gauge; 7180 interferometer; 7327 roughness; 7433 planimeter.
+Ch09 7930 lever balance; 8707 dynamic calibration.
+Ch10 9241 torsion meter.
+Ch11 10875 McLeod gauge; 11230 dead-weight tester; 11352 instrument selection.
+19 candidates. notes-tools.mjs supplies controls independently; empty imported arrays are not inherently defects. Verify matching, labels, inputs, units, outputs, plots and edge cases. Prefer explicit stable tool IDs/configurations over ambiguous title matching; avoid breaking other courses.
+
+SHARED ENGINE AND ACCEPTANCE REQUIREMENTS
+Continue from latest AML2050 corrected state. Check whether missing-equation rendering, oversized lazy placeholders, transparent headers and full chapter rerendering have already been corrected; do not duplicate fixes. Verify all 11 chapters with actual rendered content, scroll down/up and reopen, compare expected equations and figures to visible output, detect unexplained gaps, verify all 49 tools semantically and over representative parameter ranges. Add targeted regressions for the listed defects. Preserve legitimate theory, derivations, worked examples, diagrams, tools, themes, attendance, navigation and existing independent practice content. Do not restore standalone practice collections or AI filler. Keep protected originals intact; use appropriate correction layer. Do not regenerate or shorten chapters. Record exact fixes, tests, unresolved candidates and commit SHA in AUDIT_FIX_LOG.md. No APK or release build until ELL1000 final stage.
+
+LIMITATIONS
+This is a consolidated handoff of the two reported source-audit rounds, not a fresh source verification. Full visual gap inspection and physical Android verification remain incomplete; full simulator parameter-range validation remains pending. No defect-free claim for chapters 1 or 2. Recheck all reported locations against actual code before modifying. No application files modified by this consolidation.
