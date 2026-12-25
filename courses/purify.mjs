@@ -89,18 +89,21 @@ export function classify(blocks,sections,{code,number}={}){
  // F. headings whose content was removed (next surviving block is a heading or the end)
  for(let i=N-1;i>=0;i--){if(act[i]||nb[i].kind!=='heading')continue;let j=i+1,removed=false;while(j<N&&(act[j]||nb[j].artifact)){if(act[j])removed=true;j++}
   if(removed&&(j>=N||nb[j].kind==='heading'))mark(i,'remove','heading left without content')}
+ // Educational illustrations are never discarded with a practice/meta section (only completion graphics are).
+ for(let i=0;i<N;i++)if(act[i]&&blocks[i].kind==='visual'&&!COMPLETE.test(nb[i].text)&&!FOOTER_COMPLETE.test(nb[i].text)&&!BADGE.test(nb[i].text)&&!/^chapter footer/.test(why[i]))act[i]=null;
  return {act,why,rew,secClass};
 }
 
 // ---- chat-v2 chapters (AML2050/2060/2070/2080 Notes) ----
 export function purifyChat(ch,code){
  if(!ch||ch.purified)return ch;
- const {act,why,rew}=classify(ch.blocks,ch.sections,{code,number:ch.number,title:ch.title});
+ const {act,why,rew,secClass}=classify(ch.blocks,ch.sections,{code,number:ch.number,title:ch.title});
  const blocks=[],map=new Array(ch.blocks.length),log=[],practice=[];
  ch.blocks.forEach((b,i)=>{if(act[i]){log.push({i,action:act[i],reason:why[i],kind:b.kind,text:String(b.value??'').slice(0,160)});if(act[i]==='practice')practice.push(b);return}
   map[i]=blocks.length;if(rew.has(i)){log.push({i,action:'rewrite',reason:'conversational phrasing removed',kind:b.kind,text:String(b.value).slice(0,160),to:rew.get(i).slice(0,160)});blocks.push({...b,value:rew.get(i)})}else blocks.push(b)});
  const sections=[];ch.sections.forEach((s,k)=>{const end=k+1<ch.sections.length?ch.sections[k+1].start:ch.blocks.length;let st=-1;for(let i=s.start;i<end;i++)if(map[i]!==undefined&&!ch.blocks[i].artifact){st=map[i];break}
   if(st<0){log.push({section:k,action:'remove-section',reason:'no academic content left',text:s.title});return}
+  if(secClass[k]!=='keep'){log.push({section:k,action:'remove-section',reason:'retained illustration merged into previous section',text:s.title});return}
   // a section whose only remaining content is its own heading is dropped too
   let real=0;for(let i=s.start;i<end;i++)if(map[i]!==undefined&&!ch.blocks[i].artifact&&ch.blocks[i].kind!=='heading')real++;
   if(!real){for(let i=s.start;i<end;i++)if(map[i]!==undefined)blocks[map[i]]={...blocks[map[i]],artifact:'purified-empty'};log.push({section:k,action:'remove-section',reason:'heading only',text:s.title});return}

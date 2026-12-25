@@ -1,6 +1,10 @@
 // Reconstructed academic visuals: every spec'd visual block renders an SVG figure (with its image, if any) in its chapter.
 import {launch} from './qa-helpers.mjs';
 import {mkdirSync,existsSync} from 'node:fs';
+import {purifyChat} from '../courses/purify.mjs';
+// Visual specs whose source block is removed by Notes purification (e.g. course-completion graphics) are not expected.
+async function purgedVisuals(code){const out=new Set();const man=(await import('../courses/'+code+'/notes/manifest.mjs')).default;
+ for(const m of man.chapters){if(!m.file)continue;const o=purifyChat((await import('../courses/'+code+'/notes/'+m.file)).default,code);for(const x of o.purified.log)if(x.kind==='visual'&&x.action!=='rewrite')out.add(m.number+':'+x.i)}return out}
 const shots=process.env.FIG_SHOTS;if(shots)mkdirSync(shots,{recursive:true});
 let fail=0;const ok=(c,m)=>{if(!c){fail++;console.error('FAIL',m)}};
 for(const scheme of ['dark','light']){
@@ -8,7 +12,7 @@ for(const scheme of ['dark','light']){
  for(const code of ['AML2050','AML2060','AML2070','AML2080']){
   const per={};
   for(const name of [code+'.mjs',code+'-captions.mjs']){const p=new URL('../tools/notes-import/figures/'+name,import.meta.url);if(!existsSync(p))continue;
-   const specs=(await import(p)).default;for(const k of Object.keys(specs)){const ch=+k.split(':')[0];per[ch]=(per[ch]||0)+1}}
+   const specs=(await import(p)).default;const purged=await purgedVisuals(code);for(const k of Object.keys(specs)){if(purged.has(k))continue;const ch=+k.split(':')[0];per[ch]=(per[ch]||0)+1}}
   await q.open(code);
   for(const [ch,n] of Object.entries(per)){
    if(scheme==='light'&&!['1','5','13'].includes(ch))continue;
