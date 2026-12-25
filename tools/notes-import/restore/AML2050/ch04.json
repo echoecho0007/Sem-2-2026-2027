@@ -54,7 +54,8 @@
  },
  "at": {
   "225": "A collection \\(\\mathcal F\\) of subsets of \\(\\Omega\\) is a sigma-algebra if",
-  "633": "For \\(n=23\\),"
+  "633": "For \\(n=23\\),",
+  "744": "A meshed mechanical component with a coloured stress contour (left), and the spread of simulation outputs obtained by sampling uncertain material properties, loads and geometry (right)."
  },
  "cells": {
   "429": {

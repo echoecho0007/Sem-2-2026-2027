@@ -65,5 +65,8 @@
     "3,1": "\\omega_{\\mathrm{peak}}=\\omega_n\\sqrt{1-2\\zeta^2}"
    }
   }
- }
+ },
+ "hide": [
+  716
+ ]
 }

@@ -22,7 +22,8 @@
   "470": "Integrating from \\(t_0\\) to \\(t_1\\),",
   "478": "For initial vertical velocity \\(v_0\\),",
   "532": "\\(\\mathbf M(\\mathbf q)\\) is the mass matrix, \\(\\mathbf h(\\mathbf q,\\dot{\\mathbf q})\\) contains gravitational and velocity-dependent terms, \\(\\mathbf R\\) is the muscle moment-arm matrix, \\(\\mathbf J_c\\) is the contact Jacobian and \\(\\boldsymbol\\lambda\\) contains contact forces.",
-  "614": "A rigid-leg model has length 0.9 m and extreme leg angle \\(\\theta_0=20^\\circ\\)."
+  "614": "A rigid-leg model has length 0.9 m and extreme leg angle \\(\\theta_0=20^\\circ\\).",
+  "751": "The reading sequence follows the course plan and the Ethier & Simmons textbook contents."
  },
  "mathAt": {
   "615": "\\begin{gathered}\\Delta z=L(1-\\cos\\theta_0)\\\\ \\Delta z=0.9(1-\\cos20^\\circ)\\\\ \\boxed{\\Delta z=0.0543\\text{ m}}\\end{gathered}"

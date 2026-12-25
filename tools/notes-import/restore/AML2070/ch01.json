@@ -18,7 +18,8 @@
   "242": "Set \\(b=0\\) and observe that both curves coincide.",
   "306": "where \\(I_G\\) is the mass moment of inertia about the centre of mass.",
   "345": "Suppose a characteristic force is \\(F_c\\), characteristic displacement is \\(L_c\\), and characteristic movement time is \\(T\\).",
-  "353": "If \\(mL_c/(F_cT^2)\\) is comparable to or greater than unity, inertia generally cannot be ignored."
+  "353": "If \\(mL_c/(F_cT^2)\\) is comparable to or greater than unity, inertia generally cannot be ignored.",
+  "543": "The course plan identifies Uchida and Delp as the practical movement-terminology reference and Ethier and Simmons as the broader biological orientation."
  },
  "text": {
   "Description of the interactive tool: The blue curve follows the linear equation , while the green curve follows . Increasing increases strain-stiffening behaviour. The selected strain slider moves the marked points along both curves and calculates the stress and tangent modulus.": "The blue curve follows the linear equation \\(\\sigma=a\\varepsilon\\), while the green curve follows \\(\\sigma=a\\varepsilon+b\\varepsilon^3\\). Increasing \\(b\\) increases strain-stiffening behaviour. The selected strain slider moves the marked points along both curves and calculates the stress and tangent modulus."

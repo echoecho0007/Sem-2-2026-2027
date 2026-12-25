@@ -74,7 +74,8 @@
   "158": "For \\(h(y)\\neq0\\),",
   "415": "Applying \\(y(0)=1\\),",
   "510": "Since \\(N=1/z\\) and \\(N(0)=N_0\\) gives \\(C=1/N_0-1/K\\),",
-  "595": "Applying \\(T(0)=T_0\\),"
+  "595": "Applying \\(T(0)=T_0\\),",
+  "791": "The Kreyszig mapping follows the course plan. The Greenberg section references follow the printed contents of the textbook."
  },
  "cells": {
   "53": {

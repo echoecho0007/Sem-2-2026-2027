@@ -54,7 +54,8 @@
   "775": "If the length increases to \\(10\\ \\mu\\mathrm m\\),",
   "779": "An AFM spherical probe has radius \\(R=2\\ \\mu\\mathrm m\\). An indentation of \\(\\delta=200\\ \\mathrm{nm}\\) produces a force of 1 nN.",
   "780": "Assume \\(\\nu=0.5\\).",
-  "813": "At \\(t=4\\ \\mathrm s\\),"
+  "813": "At \\(t=4\\ \\mathrm s\\),",
+  "913": "The chapter organization follows the course plan and the textbook's cellular biomechanics chapter."
  },
  "mathAt": {
   "812": "\\begin{gathered}\\tau=\\frac{20}{5}=4\\text{ s}\\\\ \\varepsilon(t)= \\frac{\\sigma_0}{E} (1-e^{-t/\\tau})\\end{gathered}"

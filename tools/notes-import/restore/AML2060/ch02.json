@@ -21,7 +21,8 @@
   "196": "If the displacement changes by another \\(2\\ \\mathrm{mm}\\), a linear sensor with this sensitivity produces an output change of:",
   "206": "where \\(a\\) is the intercept and \\(b\\) is the slope.",
   "213": "Example: A pressure gauge has a range of \\(0\\) to \\(200\\ \\mathrm{kPa}\\).",
-  "215": "If an instrument has a range from \\(-50^\\circ\\mathrm{C}\\) to \\(150^\\circ\\mathrm{C}\\), its span is:"
+  "215": "If an instrument has a range from \\(-50^\\circ\\mathrm{C}\\) to \\(150^\\circ\\mathrm{C}\\), its span is:",
+  "240": "A compact comparison of the characteristics covered in this chapter follows."
  },
  "text": {
   "External estimate, : An uncertainty estimate based on external information, such as instrument specifications, calibration or other available evidence.": "External estimate, \\(U_E\\): An uncertainty estimate based on external information, such as instrument specifications, calibration or other available evidence.",
