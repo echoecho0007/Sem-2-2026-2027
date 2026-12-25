@@ -91,7 +91,7 @@ export function chatReader(root,ctx){
    case 'math':{const w=e('div',undefined,p);w.className='notes-math';equation(b.value,w,true);return}
    case 'table':{const holder=e('div',undefined,p);holder.className='notes-table';const t=e('table',undefined,holder);for(const [i,row] of b.rows.entries()){const tr=e('tr',undefined,t);for(const cell of row){const td=e(i?'td':'th',undefined,tr);if(cell.kind==='math')equation(cell.value,td,false);else inlineMath(cell.value,td,equation)}}return}
    case 'diagram':{mountDiagram(b.diagram,p,e,b.value);return}
-   case 'figure-title':{e('p',b.value,p).className='notes-figure-title';return}
+   case 'figure-title':{if(b.fig){const f=e('figure',undefined,p);f.className='notes-visual has-figure titled-figure';e('figcaption',b.value,f).className='notes-figure-title';const sv=e('div',undefined,f);sv.className='notes-figure-svg';sv.innerHTML=renderFigure(b.fig);return}e('p',b.value,p).className='notes-figure-title';return}
    case 'visual':{const f=e('figure',undefined,p);f.className='notes-visual';if(b.fig){f.classList.add('has-figure');const sv=e('div',undefined,f);sv.className='notes-figure-svg';sv.innerHTML=renderFigure(b.fig)}const cap=e('figcaption',undefined,f);inlineMath(b.value,cap,equation);return}
    // 'image-ref' blocks are titles of web image-search results the chat showed (e.g. "CellMech Package | Bruker");
    // the images were never part of the transcript, so the bare titles are import artefacts and are not rendered.

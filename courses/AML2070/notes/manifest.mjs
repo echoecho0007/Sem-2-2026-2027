@@ -271,18 +271,6 @@ export default {
      "title": "2.31 Parallel-plate flow chamber"
     },
     {
-     "id": "aml2070-notes-ch02-s33",
-     "title": "0.800 dyn/cm²"
-    },
-    {
-     "id": "aml2070-notes-ch02-s34",
-     "title": "6.67 mm/s"
-    },
-    {
-     "id": "aml2070-notes-ch02-s35",
-     "title": "10.00 mm/s"
-    },
-    {
      "id": "aml2070-notes-ch02-s36",
      "title": "2.32 Mechanobiological responses in different tissues"
     },
@@ -383,36 +371,12 @@ export default {
      "title": "3.10 Nonlinear elastic response"
     },
     {
-     "id": "aml2070-notes-ch03-s13",
-     "title": "0.387 kJ/m³"
-    },
-    {
      "id": "aml2070-notes-ch03-s14",
      "title": "3.11 Vertex models of epithelial tissues"
     },
     {
      "id": "aml2070-notes-ch03-s15",
      "title": "3.12 Derivation of forces in a vertex model"
-    },
-    {
-     "id": "aml2070-notes-ch03-s16",
-     "title": "64.95 μm²"
-    },
-    {
-     "id": "aml2070-notes-ch03-s17",
-     "title": "30.00 μm"
-    },
-    {
-     "id": "aml2070-notes-ch03-s18",
-     "title": "0.00 fJ"
-    },
-    {
-     "id": "aml2070-notes-ch03-s19",
-     "title": "0.00 fJ"
-    },
-    {
-     "id": "aml2070-notes-ch03-s20",
-     "title": "0.000 fJ"
     },
     {
      "id": "aml2070-notes-ch03-s21",
@@ -437,14 +401,6 @@ export default {
     {
      "id": "aml2070-notes-ch03-s26",
      "title": "3.18 Apical constriction and epithelial curvature"
-    },
-    {
-     "id": "aml2070-notes-ch03-s27",
-     "title": "0.0100 μm⁻¹"
-    },
-    {
-     "id": "aml2070-notes-ch03-s28",
-     "title": "100.0 μm"
     },
     {
      "id": "aml2070-notes-ch03-s29",
@@ -579,10 +535,6 @@ export default {
      "title": "4.21 Hysteresis and energy dissipation"
     },
     {
-     "id": "aml2070-notes-ch04-s23",
-     "title": "125.66 J/m³"
-    },
-    {
      "id": "aml2070-notes-ch04-s24",
      "title": "4.22 Mechanical architecture of the myocardium"
     },
@@ -649,10 +601,6 @@ export default {
     {
      "id": "aml2070-notes-ch04-s40",
      "title": "Part VIII — Conceptual mastery test"
-    },
-    {
-     "id": "aml2070-notes-ch04-s41",
-     "title": "0 / 8"
     }
    ],
    "stats": {
@@ -919,14 +867,6 @@ export default {
      "title": "6.14 Ground reaction force and impulse"
     },
     {
-     "id": "aml2070-notes-ch06-s15",
-     "title": "0.600 s"
-    },
-    {
-     "id": "aml2070-notes-ch06-s16",
-     "title": "1.00 s"
-    },
-    {
      "id": "aml2070-notes-ch06-s17",
      "title": "6.15 The inverted pendulum model"
     },
@@ -1019,10 +959,6 @@ export default {
      "title": "6.37 Work–energy interpretation"
     },
     {
-     "id": "aml2070-notes-ch06-s40",
-     "title": "0.102 s"
-    },
-    {
      "id": "aml2070-notes-ch06-s41",
      "title": "6.38 Muscular functions during gait"
     },
@@ -1065,10 +1001,6 @@ export default {
     {
      "id": "aml2070-notes-ch06-s51",
      "title": "Part XIII — Interactive mastery assessment"
-    },
-    {
-     "id": "aml2070-notes-ch06-s52",
-     "title": "0 / 15"
     },
     {
      "id": "aml2070-notes-ch06-s53",
@@ -1125,10 +1057,6 @@ export default {
     {
      "id": "aml2070-notes-ch07-s07",
      "title": "7.6 Heart anatomy and pumping"
-    },
-    {
-     "id": "aml2070-notes-ch07-s08",
-     "title": "300.0 mL/s"
     },
     {
      "id": "aml2070-notes-ch07-s09",
@@ -1285,10 +1213,6 @@ export default {
     {
      "id": "aml2070-notes-ch07-s47",
      "title": "7.45 Moens–Korteweg equation"
-    },
-    {
-     "id": "aml2070-notes-ch07-s48",
-     "title": "1060 kg/m³"
     },
     {
      "id": "aml2070-notes-ch07-s49",

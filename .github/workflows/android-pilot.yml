@@ -1,7 +1,7 @@
 name: Android integration validation
 on:
   push:
-    branches: ['integration/shared-runtime', 'integration/aml2060-android', 'integration/ui-refurbish', 'ui/**']
+    branches: ['integration/shared-runtime', 'integration/aml2060-android', 'integration/ui-refurbish', 'ui/**', 'fix/**']
   workflow_dispatch:
 jobs:
   build:
@@ -77,10 +77,28 @@ jobs:
           name: AcademicHub-QA-Screenshots
           path: qa-screenshots/
           if-no-files-found: ignore
+      - name: Prepare persistent signing key (GitHub secrets; never committed)
+        env:
+          KS_B64: ${{ secrets.ACADEMIC_HUB_KEYSTORE_B64 }}
+        run: |
+          echo "VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/academic-hub.jks"
+            echo "ACADEMIC_HUB_KEYSTORE=$RUNNER_TEMP/academic-hub.jks" >> "$GITHUB_ENV"
+            echo "SIGNING=persistent" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ACADEMIC_HUB_KEYSTORE_B64 secret not set - APK is signed with a throw-away debug key and CANNOT update an installed copy."
+            echo "SIGNING=ephemeral" >> "$GITHUB_ENV"
+          fi
       - run: gradle -p android-pilot assembleDebug
+        env:
+          ACADEMIC_HUB_KEYSTORE_PASSWORD: ${{ secrets.ACADEMIC_HUB_KEYSTORE_PASSWORD }}
+          ACADEMIC_HUB_KEY_ALIAS: ${{ secrets.ACADEMIC_HUB_KEY_ALIAS }}
+          ACADEMIC_HUB_KEY_PASSWORD: ${{ secrets.ACADEMIC_HUB_KEY_PASSWORD }}
       - run: |
           APK=android-pilot/app/build/outputs/apk/debug/app-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" | tee android-pilot/app/build/outputs/apk/debug/SIGNING.txt
+          echo "signing=$SIGNING versionCode=$VERSION_CODE" | tee -a android-pilot/app/build/outputs/apk/debug/SIGNING.txt
           unzip -l "$APK" | grep 'assets/courses/AML2060/index.mjs'
           if [ -f courses/AML2070/learning/assemble.mjs ]; then unzip -l "$APK" | grep 'assets/courses/AML2070/learning/assemble.mjs'; fi
           for c in AML2080 ELL1000 PYL1002; do unzip -l "$APK" | grep "assets/courses/$c/index.mjs"; done
@@ -91,4 +109,5 @@ jobs:
           path: |
             android-pilot/app/build/outputs/apk/debug/app-debug.apk
             android-pilot/app/build/outputs/apk/debug/SHA256.txt
+            android-pilot/app/build/outputs/apk/debug/SIGNING.txt
 

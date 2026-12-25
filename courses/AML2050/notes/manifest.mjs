@@ -79,22 +79,6 @@ export default {
      "title": "1.12 Engineering applications"
     },
     {
-     "id": "aml2050-notes-ch01-s16",
-     "title": "10.00 m/s"
-    },
-    {
-     "id": "aml2050-notes-ch01-s17",
-     "title": "7.77 m/s"
-    },
-    {
-     "id": "aml2050-notes-ch01-s18",
-     "title": "2.00 s"
-    },
-    {
-     "id": "aml2050-notes-ch01-s19",
-     "title": "1.12 m/s²"
-    },
-    {
      "id": "aml2050-notes-ch01-s20",
      "title": "1.13 Method selection and chapter revision"
     },
@@ -181,22 +165,6 @@ export default {
     {
      "id": "aml2050-notes-ch02-s11",
      "title": "2.9 Free mechanical vibrations"
-    },
-    {
-     "id": "aml2050-notes-ch02-s12",
-     "title": "2.000 rad/s"
-    },
-    {
-     "id": "aml2050-notes-ch02-s13",
-     "title": "3.142 s"
-    },
-    {
-     "id": "aml2050-notes-ch02-s14",
-     "title": "0.500 m"
-    },
-    {
-     "id": "aml2050-notes-ch02-s15",
-     "title": "0.000 m/s"
     },
     {
      "id": "aml2050-notes-ch02-s16",
@@ -289,22 +257,6 @@ export default {
     {
      "id": "aml2050-notes-ch03-s05",
      "title": "3.3 Undamped forced oscillations"
-    },
-    {
-     "id": "aml2050-notes-ch03-s06",
-     "title": "5 rad/s"
-    },
-    {
-     "id": "aml2050-notes-ch03-s07",
-     "title": "0.50 rad/s"
-    },
-    {
-     "id": "aml2050-notes-ch03-s08",
-     "title": "12.57 s"
-    },
-    {
-     "id": "aml2050-notes-ch03-s09",
-     "title": "4.75 rad/s"
     },
     {
      "id": "aml2050-notes-ch03-s10",
@@ -887,10 +839,6 @@ export default {
      "title": "8.4 Lumped-parameter mathematical models"
     },
     {
-     "id": "aml2050-notes-ch08-s06",
-     "title": "50 L"
-    },
-    {
      "id": "aml2050-notes-ch08-s07",
      "title": "8.5 Distributed-parameter models"
     },
@@ -901,10 +849,6 @@ export default {
     {
      "id": "aml2050-notes-ch08-s09",
      "title": "8.7 Flux of a physical quantity"
-    },
-    {
-     "id": "aml2050-notes-ch08-s10",
-     "title": "5.196 m³/s"
     },
     {
      "id": "aml2050-notes-ch08-s11",
@@ -951,14 +895,6 @@ export default {
      "title": "8.18 Conservation of mass — Continuity equation"
     },
     {
-     "id": "aml2050-notes-ch08-s22",
-     "title": "2.00 m/s"
-    },
-    {
-     "id": "aml2050-notes-ch08-s23",
-     "title": "4.00 m/s"
-    },
-    {
      "id": "aml2050-notes-ch08-s24",
      "title": "8.19 Conservation of linear momentum"
     },
@@ -973,10 +909,6 @@ export default {
     {
      "id": "aml2050-notes-ch08-s27",
      "title": "8.22 Mathematical modelling in solid mechanics"
-    },
-    {
-     "id": "aml2050-notes-ch08-s28",
-     "title": "2000.0 MPa"
     },
     {
      "id": "aml2050-notes-ch08-s29",
@@ -1965,14 +1897,6 @@ export default {
     {
      "id": "aml2050-notes-ch14-s42",
      "title": "AML2050 — Complete course synthesis"
-    },
-    {
-     "id": "aml2050-notes-ch14-s43",
-     "title": "14 / 14"
-    },
-    {
-     "id": "aml2050-notes-ch14-s44",
-     "title": "5 / 5"
     }
    ],
    "stats": {

@@ -1,9 +1,31 @@
 plugins { id 'com.android.application' }
+// Persistent signing: every APK must be signed with the same certificate, otherwise Android refuses
+// to install it over an existing copy ("App not installed"). CI previously used the runner's freshly
+// generated ~/.android/debug.keystore, i.e. a different certificate on every run.
+// The keystore is supplied via GitHub Actions secrets (never committed):
+//   ACADEMIC_HUB_KEYSTORE_B64, ACADEMIC_HUB_KEYSTORE_PASSWORD, ACADEMIC_HUB_KEY_ALIAS, ACADEMIC_HUB_KEY_PASSWORD
+// The workflow decodes it to $RUNNER_TEMP and exports ACADEMIC_HUB_KEYSTORE=<path>.
+def ksPath = System.getenv('ACADEMIC_HUB_KEYSTORE')
+def hasPersistentKey = ksPath && file(ksPath).exists()
+// Monotonic version code: CI passes VERSION_CODE = 1000 + GITHUB_RUN_NUMBER (always > historical 11).
+def vCode = (System.getenv('VERSION_CODE') ?: '11') as int
 android { namespace 'in.academichub.pilot'; compileSdk 35
- defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode 11; versionName '0.11-course-release' }
+ defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode vCode; versionName '0.12-course-release' }
+ signingConfigs {
+  if (hasPersistentKey) {
+   persistent {
+    storeFile file(ksPath)
+    storePassword System.getenv('ACADEMIC_HUB_KEYSTORE_PASSWORD')
+    keyAlias System.getenv('ACADEMIC_HUB_KEY_ALIAS')
+    keyPassword System.getenv('ACADEMIC_HUB_KEY_PASSWORD')
+   }
+  }
+ }
+ buildTypes {
+  debug { if (hasPersistentKey) signingConfig signingConfigs.persistent }
+  release { minifyEnabled false; if (hasPersistentKey) signingConfig signingConfigs.persistent }
+ }
  sourceSets { main { assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), '../../shared-vendor'] } }
 }
 tasks.register('copyCourse', Copy) { from('../../courses') { exclude 'test.mjs', 'README.md' }; into(layout.buildDirectory.dir('generated/courseAssets').get().dir('courses')) }
 tasks.named('preBuild').configure { dependsOn 'copyCourse' }
-
-

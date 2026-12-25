@@ -472,7 +472,7 @@ export function mountTool(block,parent,e,prose){
   for(const q of spec.params){const row=e('label',undefined,controls);const name=e('span',q.label,row);if(q.options){const sel=e('select',undefined,row);for(const o of q.options)e('option',o,sel).value=o;sel.value=q.v;p[q.k]=q.v;sel.onchange=()=>{p[q.k]=sel.value;update()};continue}
    const val=e('output',undefined,row);const r=e('input',undefined,row);r.type='range';r.min=q.min;r.max=q.max;r.step=q.step;r.value=q.v;p[q.k]=q.v;const show=()=>val.textContent=(+p[q.k]).toPrecision(4).replace(/\.?0+$/,'')+(q.unit?' '+q.unit:'');show();r.oninput=()=>{p[q.k]=+r.value;show();update()};name.setAttribute('id','');}
   wrap.insertBefore(svg,outs);update();
-  e('small','Reconstruction: '+spec.title+' (offline model)',wrap).className='tool-model';}
+  }
  else{e('p','This interactive tool could not be reconstructed as a working simulator; its original description is preserved below.',wrap).className='tool-missing'}
  for(const d of block.description??[])prose(d,wrap).className='tool-description';
  return wrap;

@@ -47,10 +47,6 @@ export default {
      "title": "1.5 Relationship to thermodynamics"
     },
     {
-     "id": "aml2080-notes-ch01-s08",
-     "title": "200 W"
-    },
-    {
      "id": "aml2080-notes-ch01-s09",
      "title": "1.6 Units and dimensions"
     },
@@ -363,30 +359,6 @@ export default {
     {
      "id": "aml2080-notes-ch05-s11",
      "title": "Lumped model: test the response"
-    },
-    {
-     "id": "aml2080-notes-ch05-s12",
-     "title": "15 W/m·K"
-    },
-    {
-     "id": "aml2080-notes-ch05-s13",
-     "title": "100 W/m²·K"
-    },
-    {
-     "id": "aml2080-notes-ch05-s14",
-     "title": "5 mm"
-    },
-    {
-     "id": "aml2080-notes-ch05-s15",
-     "title": "120 s"
-    },
-    {
-     "id": "aml2080-notes-ch05-s16",
-     "title": "200 °C"
-    },
-    {
-     "id": "aml2080-notes-ch05-s17",
-     "title": "25 °C"
     },
     {
      "id": "aml2080-notes-ch05-s18",
@@ -1215,10 +1187,6 @@ export default {
     {
      "id": "aml2080-notes-ch14-s13",
      "title": "13. Final mastery checklist"
-    },
-    {
-     "id": "aml2080-notes-ch14-s14",
-     "title": "14 / 14"
     }
    ],
    "stats": {

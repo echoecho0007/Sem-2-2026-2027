@@ -54,8 +54,10 @@ html[data-theme=light] .notes-v2 .notes-visual figcaption,html[data-theme=light]
 /* ---- Localised readability protection over artwork (both themes, no global dimming) ---- */
 .notes-themed .chat-reply button{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:none}
 html[data-theme=light] .notes-themed .chat-reply button{background:rgba(255,255,255,.86);color:#111114}
-.notes-themed .notes-math{background:radial-gradient(ellipse at center,rgba(0,0,0,.6),rgba(0,0,0,.35) 70%,transparent);border-radius:10px}
-html[data-theme=light] .notes-themed .notes-math{background:radial-gradient(ellipse at center,rgba(255,255,255,.82),rgba(255,255,255,.55) 70%,transparent)}
+/* Equations sit directly on the course artwork (transparent, no card); a soft glyph halo keeps them legible. */
+.notes-themed .notes-math,.notes-themed .recovered-math{background:none;border:0;box-shadow:none;border-radius:0}
+.notes-themed .notes-math .katex,.notes-themed .recovered-math .katex{text-shadow:0 0 6px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+html[data-theme=light] .notes-themed .notes-math .katex,html[data-theme=light] .notes-themed .recovered-math .katex{text-shadow:0 0 6px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,1)}
 .notes-themed .notes-table table{background:rgba(0,0,0,.62)}
 html[data-theme=light] .notes-themed .notes-table table{background:rgba(255,255,255,.85)}
 
@@ -82,3 +84,7 @@ html[data-theme=light] .notes-themed .notes-tool figcaption strong,html[data-the
 html[data-theme=light] .notes-v2 .notes-visual.has-figure{background:rgba(255,255,255,.94)}
 html[data-theme=light] .notes-v2 .notes-figure-svg{color:#0F172A;--fig-c:#0891b2;--fig-g:#059669;--fig-a:#b45309;--fig-r:#e11d48;--fig-v:#7c3aed;--fig-b:#2563eb;--fig-p:#db2777;--fig-o:#c2410c;--fig-m:#64748b}
 html[data-theme=light] .notes-v2 .notes-visual.has-figure figcaption{color:#334155;text-shadow:none}
+/* Readability over bright Notes artwork: glyph halos instead of dimming the art or adding cards. */
+.notes-themed .chat-reply .studio-topic h2,.notes-themed .chat-reply .studio-topic h3,.notes-themed .notes-figure-title,.notes-themed .notes-visual figcaption{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
+html[data-theme=light] .notes-themed .chat-reply .studio-topic h2,html[data-theme=light] .notes-themed .chat-reply .studio-topic h3,html[data-theme=light] .notes-themed .notes-figure-title{text-shadow:0 0 3px #fff,0 0 10px rgba(255,255,255,.9)}
+.chat-bar select{max-width:100%;text-overflow:ellipsis;white-space:normal}

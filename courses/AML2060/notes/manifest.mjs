@@ -127,10 +127,6 @@ export default {
      "title": "4. Propagation of uncertainty in compound quantities"
     },
     {
-     "id": "aml2060-notes-ch02-s06",
-     "title": "1000 W"
-    },
-    {
      "id": "aml2060-notes-ch02-s07",
      "title": "5. Static performance characteristics of instruments"
     },
@@ -295,24 +291,12 @@ export default {
      "title": "3. Potentiometric resistance transducers"
     },
     {
-     "id": "aml2060-notes-ch04-s05",
-     "title": "100 mm"
-    },
-    {
-     "id": "aml2060-notes-ch04-s06",
-     "title": "40 mm"
-    },
-    {
      "id": "aml2060-notes-ch04-s07",
      "title": "4. Inductive-type transducers"
     },
     {
      "id": "aml2060-notes-ch04-s08",
      "title": "5. Capacitive transducers"
-    },
-    {
-     "id": "aml2060-notes-ch04-s09",
-     "title": "100 mm²"
     },
     {
      "id": "aml2060-notes-ch04-s10",
@@ -411,20 +395,12 @@ export default {
      "title": "6. Analog-to-digital and digital-to-analog converters"
     },
     {
-     "id": "aml2060-notes-ch05-s08",
-     "title": "4 bits"
-    },
-    {
      "id": "aml2060-notes-ch05-s09",
      "title": "7. Terminology and conversions"
     },
     {
      "id": "aml2060-notes-ch05-s10",
      "title": "8. Data transmission elements"
-    },
-    {
-     "id": "aml2060-notes-ch05-s11",
-     "title": "50 kPa"
     },
     {
      "id": "aml2060-notes-ch05-s12",
@@ -933,10 +909,6 @@ export default {
     {
      "id": "aml2060-notes-ch11-s15",
      "title": "13. Recommended textbook reading"
-    },
-    {
-     "id": "aml2060-notes-ch11-s16",
-     "title": "11 / 11 Chapters"
     }
    ],
    "stats": {
