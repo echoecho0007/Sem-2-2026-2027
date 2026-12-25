@@ -55,3 +55,6 @@
 .notes-v2 .notes-diagram figcaption{margin-top:6px;font-size:.82rem;letter-spacing:.04em;color:#FBBF24;text-transform:uppercase}
 .notes-v2 .notes-diagram-svg svg{display:block;margin:0 auto}
 .notes-v2 .restored-note{font-size:.78rem;color:#94A3B8;font-style:italic}
+
+.notes-v2 .notes-visual.has-figure{border-left:0;padding:8px;border-radius:12px;border:1px solid rgba(148,163,184,.25)}
+.notes-v2 .notes-figure-svg{color:#E2E8F0;margin-bottom:6px}.notes-v2 .notes-figure-svg svg{display:block;margin:0 auto;height:auto}

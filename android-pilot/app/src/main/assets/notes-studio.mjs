@@ -3,6 +3,7 @@
 // approach the viewport, so long chapters with thousands of equations stay smooth.
 import {mountTool} from './notes-tools.mjs';
 import {mountDiagram} from './notes-diagrams.mjs';
+import {renderFigure} from './notes-figures.mjs';
 import {isBareTex,splitTexCaption,delimitInline,normTex} from './math.mjs';
 import {applyNotesTheme} from './notes-theme.mjs';
 
@@ -91,7 +92,7 @@ export function chatReader(root,ctx){
    case 'table':{const holder=e('div',undefined,p);holder.className='notes-table';const t=e('table',undefined,holder);for(const [i,row] of b.rows.entries()){const tr=e('tr',undefined,t);for(const cell of row){const td=e(i?'td':'th',undefined,tr);if(cell.kind==='math')equation(cell.value,td,false);else inlineMath(cell.value,td,equation)}}return}
    case 'diagram':{mountDiagram(b.diagram,p,e,b.value);return}
    case 'figure-title':{e('p',b.value,p).className='notes-figure-title';return}
-   case 'visual':{const f=e('figure',undefined,p);f.className='notes-visual';const cap=e('figcaption',undefined,f);inlineMath(b.value,cap,equation);return}
+   case 'visual':{const f=e('figure',undefined,p);f.className='notes-visual';if(b.fig){f.classList.add('has-figure');const sv=e('div',undefined,f);sv.className='notes-figure-svg';sv.innerHTML=renderFigure(b.fig)}const cap=e('figcaption',undefined,f);inlineMath(b.value,cap,equation);return}
    // 'image-ref' blocks are titles of web image-search results the chat showed (e.g. "CellMech Package | Bruker");
    // the images were never part of the transcript, so the bare titles are import artefacts and are not rendered.
    case 'image-ref':return;
