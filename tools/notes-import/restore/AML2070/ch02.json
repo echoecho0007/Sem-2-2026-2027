@@ -1,0 +1,111 @@
+{
+ "at": {
+  "52": "For a thin membrane of thickness \\(h\\), a simplified relationship is",
+  "54": "where \\(\\sigma\\) is the corresponding in-plane stress.",
+  "56": "The resistance of a membrane to changes in surface area can be characterized by an area expansion modulus \\(K_A\\).",
+  "58": "where \\(T_0\\) is the initial membrane tension.",
+  "68": "\\(\\kappa_b\\) is the bending rigidity.",
+  "69": "\\(H\\) is the mean curvature.",
+  "70": "\\(A\\) is the membrane surface.",
+  "72": "For a surface with principal radii of curvature \\(R_1\\) and \\(R_2\\),",
+  "76": "Consider an idealized spherical cell or membrane-enclosed droplet of radius \\(R\\), with uniform surface tension \\(T\\).",
+  "107": "If a molecular motor produces a force \\(F\\) while moving at velocity \\(v\\),",
+  "167": "As deformation increases, the effective stiffness increases for positive \\(a\\) and \\(b\\).",
+  "177": "where \\(E\\) is the Young's modulus and \\(I\\) is the second moment of area.",
+  "188": "where \\(K\\) is the effective length factor.",
+  "198": "Applying the boundary condition \\(y(0)=0\\),",
+  "200": "Applying \\(y(L)=0\\),",
+  "204": "The smallest critical force corresponds to \\(n=1\\).",
+  "217": "\\(k_B\\) is Boltzmann's constant and \\(T\\) is absolute temperature.",
+  "220": "Here, \\(\\mathbf t(s)\\) is the unit tangent vector at contour position \\(s\\).",
+  "245": "Let the cell stiffness be \\(k_c\\) and the matrix stiffness be \\(k_m\\).",
+  "281": "where \\(k_c\\) is its spring constant and \\(d\\) is the cantilever deflection.",
+  "282": "If the total probe approach after contact is \\(z\\), the indentation depth is approximately",
+  "296": "\\(E\\) is the apparent Young's modulus.",
+  "297": "\\(\\nu\\) is Poisson's ratio.",
+  "298": "\\(R\\) is the spherical probe radius.",
+  "299": "\\(\\delta\\) is the indentation depth.",
+  "332": "where \\(\\mathbf m\\) is its magnetic dipole moment and \\(\\mathbf B\\) is the magnetic field.",
+  "352": "Suppose a cell behaves like a liquid droplet surrounded by a cortex with uniform effective tension \\(T\\).",
+  "365": "where \\(\\Phi\\) is a geometry-dependent wall correction factor.",
+  "405": "Apply a constant strain \\(\\varepsilon_0\\) at \\(t=0\\).",
+  "406": "For \\(t>0\\),",
+  "421": "At \\(t=\\tau\\),",
+  "425": "Under constant stress \\(\\sigma_0\\),",
+  "441": "Apply a constant stress \\(\\sigma_0\\).",
+  "443": "Dividing by \\(\\eta\\),",
+  "447": "Solving with \\(\\varepsilon(0)=0\\),",
+  "451": "As \\(t\\to\\infty\\),",
+  "453": "At \\(t=\\tau\\),",
+  "457": "Suppose the stress is removed at time \\(t_1\\).",
+  "458": "For \\(t>t_1\\),",
+  "466": "One representation consists of an equilibrium spring \\(E_\\infty\\) in parallel with a Maxwell branch containing spring \\(E_1\\) and dashpot \\(\\eta\\).",
+  "469": "Let the Maxwell branch stress be \\(\\sigma_M\\).",
+  "493": "For constant stress \\(\\sigma_0\\),",
+  "512": "For comparison, the SLS model uses an equilibrium modulus \\(E_\\infty\\), a Maxwell-branch modulus \\(E_1\\) and viscosity \\(\\eta\\). The Burgers model uses spring moduli \\(E_1\\) and \\(E_2\\), and viscosities \\(\\eta_1\\) and \\(\\eta_2\\). These parameter choices are illustrative rather than experimentally fitted.",
+  "522": "where \\(\\delta\\) is the phase angle between stress and strain.",
+  "537": "Assume harmonic fields proportional to \\(e^{i\\omega t}\\).",
+  "547": "At low values of \\(\\omega\\tau\\), the Maxwell model behaves predominantly like a viscous material. At high values, it behaves predominantly like an elastic material.",
+  "565": "Consider a tensile cable of length \\(2L\\), under an initial tension \\(T_0\\).",
+  "566": "If its midpoint undergoes a small transverse displacement \\(y\\), the restoring force is approximately",
+  "592": "where \\(t\\) is filament thickness and \\(l\\) is a characteristic network length.",
+  "706": "Consider two stationary parallel plates separated by a distance \\(h\\), with channel width \\(w\\) much greater than \\(h\\).",
+  "763": "A spherical cell has a radius of \\(10\\ \\mu\\mathrm m\\) and an effective surface tension of \\(0.4\\ \\mathrm{mN/m}\\).",
+  "775": "If the length increases to \\(10\\ \\mu\\mathrm m\\),",
+  "779": "An AFM spherical probe has radius \\(R=2\\ \\mu\\mathrm m\\). An indentation of \\(\\delta=200\\ \\mathrm{nm}\\) produces a force of 1 nN.",
+  "780": "Assume \\(\\nu=0.5\\).",
+  "813": "At \\(t=4\\ \\mathrm s\\),"
+ },
+ "mathAt": {
+  "812": "\\begin{gathered}\\tau=\\frac{20}{5}=4\\text{ s}\\\\ \\varepsilon(t)= \\frac{\\sigma_0}{E} (1-e^{-t/\\tau})\\end{gathered}"
+ },
+ "cells": {
+  "834": {
+   "set": {
+    "1,1": "T\\approx\\sigma h",
+    "2,1": "T-T_0=K_A\\dfrac{A-A_0}{A_0}",
+    "3,1": "\\Delta P=\\dfrac{2T}{R}",
+    "4,1": "B=EI",
+    "5,1": "I=\\dfrac{\\pi}{4}(R_o^4-R_i^4)",
+    "6,1": "F_{\\mathrm{cr}}=\\dfrac{\\pi^2EI}{(KL)^2}",
+    "7,1": "L_p=\\dfrac{B}{k_BT}"
+   }
+  },
+  "836": {
+   "set": {
+    "1,1": "F=k_cd",
+    "2,1": "F=\\dfrac43\\dfrac{E}{1-\\nu^2}\\sqrt R\\,\\delta^{3/2}",
+    "3,1": "F=k_{\\mathrm{trap}}\\Delta x",
+    "4,1": "k_{\\mathrm{trap}}=\\dfrac{k_BT}{\\langle\\Delta x^2\\rangle}",
+    "5,1": "\\boldsymbol M=\\mathbf m\\times\\mathbf B",
+    "6,1": "F\\approx\\pi R_p^2\\Delta P",
+    "7,1": "\\Delta P=2T\\left(\\dfrac1{R_p}-\\dfrac1{R_c}\\right)"
+   }
+  },
+  "838": {
+   "set": {
+    "1,1": "\\sigma=E\\varepsilon",
+    "2,1": "\\sigma=\\eta\\dot\\varepsilon",
+    "3,1": "\\dot\\varepsilon=\\dfrac{\\dot\\sigma}{E}+\\dfrac{\\sigma}{\\eta}",
+    "4,1": "\\sigma=E\\varepsilon+\\eta\\dot\\varepsilon",
+    "5,1": "\\sigma+\\tau_\\sigma\\dot\\sigma=E_\\infty(\\varepsilon+\\tau_\\varepsilon\\dot\\varepsilon)",
+    "6,1": "\\tau=\\eta/E",
+    "7,1": "\\sigma(t)=E\\varepsilon_0e^{-t/\\tau}",
+    "8,1": "\\varepsilon(t)=\\dfrac{\\sigma_0}{E}(1-e^{-t/\\tau})",
+    "9,1": "E'=\\dfrac{\\sigma_0}{\\varepsilon_0}\\cos\\delta",
+    "10,1": "E''=\\dfrac{\\sigma_0}{\\varepsilon_0}\\sin\\delta",
+    "11,1": "W_d=\\pi E''\\varepsilon_0^2"
+   }
+  },
+  "840": {
+   "set": {
+    "1,1": "\\dfrac1{k_{\\mathrm{eff}}}=\\dfrac1{k_c}+\\dfrac1{k_m}",
+    "2,1": "k\\approx\\dfrac{2T_0}{L}",
+    "3,1": "E^*\\sim E_s\\phi^2",
+    "4,1": "\\nabla\\cdot\\boldsymbol\\sigma+\\mathbf b=\\mathbf 0",
+    "5,1": "\\tau=\\mu\\dfrac{du}{dy}",
+    "6,1": "\\tau_w=\\dfrac{6\\mu Q}{wh^2}"
+   }
+  }
+ }
+}

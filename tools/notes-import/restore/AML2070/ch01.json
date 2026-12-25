@@ -1,0 +1,64 @@
+{
+ "at": {
+  "56": "Human movement spans many scales: molecular motors generate forces inside muscle fibres. These forces combine across the muscle and are transmitted through tendons to bones, producing moments about joints and resulting in movement.",
+  "76": "\\(r\\) is the distance from the reference point to the force application point.",
+  "77": "\\(F\\) is the magnitude of the force.",
+  "78": "\\(\\theta\\) is the angle between the position and force vectors.",
+  "86": "At \\(\\theta=0^\\circ\\) and \\(\\theta=180^\\circ\\), the moment is zero.",
+  "87": "At \\(\\theta=90^\\circ\\), the moment is maximum for a fixed force and distance.",
+  "98": "where \\(A\\) is the cross-sectional area perpendicular to the force.",
+  "111": "For a surface with unit normal \\(\\mathbf n\\), the traction vector is",
+  "119": "Consider a tissue specimen of initial length \\(L_0\\), stretched to a final length \\(L\\).",
+  "149": "where \\(E\\) is Young's modulus.",
+  "174": "where \\(k\\) is the stiffness.",
+  "177": "Consider a uniform rod with cross-sectional area \\(A\\), length \\(L_0\\) and Young's modulus \\(E\\).",
+  "184": "Comparing with \\(F=k\\Delta L\\),",
+  "217": "For positive \\(a\\) and \\(b\\), the material stiffens with increasing tensile strain.",
+  "221": "where \\(\\mu\\) is dynamic viscosity and \\(\\dot\\gamma\\) is shear strain rate.",
+  "242": "Set \\(b=0\\) and observe that both curves coincide.",
+  "306": "where \\(I_G\\) is the mass moment of inertia about the centre of mass.",
+  "345": "Suppose a characteristic force is \\(F_c\\), characteristic displacement is \\(L_c\\), and characteristic movement time is \\(T\\).",
+  "353": "If \\(mL_c/(F_cT^2)\\) is comparable to or greater than unity, inertia generally cannot be ignored."
+ },
+ "text": {
+  "Description of the interactive tool: The blue curve follows the linear equation , while the green curve follows . Increasing increases strain-stiffening behaviour. The selected strain slider moves the marked points along both curves and calculates the stress and tangent modulus.": "The blue curve follows the linear equation \\(\\sigma=a\\varepsilon\\), while the green curve follows \\(\\sigma=a\\varepsilon+b\\varepsilon^3\\). Increasing \\(b\\) increases strain-stiffening behaviour. The selected strain slider moves the marked points along both curves and calculates the stress and tangent modulus."
+ },
+ "cells": {
+  "134": {
+   "set": {
+    "1,1": "\\varepsilon=\\dfrac{L-L_0}{L_0}",
+    "2,1": "\\varepsilon_{\\ln}=\\ln\\lambda=\\ln\\dfrac{L}{L_0}",
+    "3,1": "E_{GL}=\\tfrac12(\\lambda^2-1)"
+   }
+  },
+  "496": {
+   "set": {
+    "1,1": "\\sum\\mathbf F=\\mathbf 0",
+    "2,1": "\\mathbf M=\\mathbf r\\times\\mathbf F",
+    "3,1": "M=rF\\sin\\theta",
+    "4,1": "\\sigma=F/A",
+    "5,1": "\\varepsilon=\\Delta L/L_0",
+    "6,1": "\\lambda=L/L_0",
+    "7,1": "\\varepsilon_{\\ln}=\\ln\\lambda",
+    "8,1": "E_{GL}=\\tfrac12(\\lambda^2-1)",
+    "9,1": "\\sigma=E\\varepsilon",
+    "10,1": "E_t=d\\sigma/d\\varepsilon",
+    "11,1": "E_s=\\sigma/\\varepsilon",
+    "12,1": "k=EA/L_0",
+    "13,1": "C=1/k",
+    "14,1": "\\tau=\\mu\\dot\\gamma",
+    "15,1": "\\tau_c=\\eta/E",
+    "16,1": "v=dx/dt",
+    "17,1": "a=dv/dt",
+    "18,1": "\\omega=d\\theta/dt",
+    "19,1": "\\alpha=d\\omega/dt",
+    "20,1": "P=M\\omega",
+    "21,1": "U=\\tfrac12k(\\Delta L)^2",
+    "22,1": "u=\\tfrac12\\sigma\\varepsilon"
+   }
+  }
+ },
+ "hide": [
+  329
+ ]
+}

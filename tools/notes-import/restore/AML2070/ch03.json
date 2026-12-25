@@ -1,0 +1,84 @@
+{
+ "at": {
+  "48": "where \\(E_x\\) represents an effective in-plane modulus and \\(E_z\\) represents a through-thickness modulus.",
+  "65": "where \\(k_j\\) is the effective junction stiffness.",
+  "82": "where \\(\\zeta\\) represents active contractile stress.",
+  "85": "where \\(\\mathbf n\\) represents the preferred direction of contraction.",
+  "100": "Suppose a sheet has thickness \\(h\\), width \\(w\\) and is subjected to a tensile force \\(F\\).",
+  "120": "Consider \\(N\\) identical cells arranged in a row, each represented by an elastic spring of stiffness \\(k\\).",
+  "154": "where \\(\\mathbf b\\) is body force per unit volume.",
+  "158": "For a two-dimensional sheet using stress resultants \\(\\mathbf N=h\\boldsymbol\\sigma\\),",
+  "160": "where \\(\\mathbf f_s\\) is external force per unit area of the sheet.",
+  "170": "where \\(G\\) is the shear modulus and \\(\\lambda_L\\) is the first Lamé parameter.",
+  "172": "Here, \\(E\\) is Young's modulus and \\(\\nu\\) is Poisson's ratio.",
+  "181": "Using \\(\\sigma_{zz}=0\\),",
+  "198": "where \\(E_0\\) is the initial modulus and \\(\\beta\\) controls nonlinearity.",
+  "208": "For \\(\\beta>0\\), the tissue exhibits strain stiffening.",
+  "227": "Area \\(A_i\\).",
+  "228": "Perimeter \\(P_i\\).",
+  "229": "Vertex positions \\(\\mathbf r_j\\).",
+  "230": "Edge lengths \\(\\ell_{jk}\\).",
+  "231": "Preferred area \\(A_0\\).",
+  "232": "Preferred perimeter \\(P_0\\).",
+  "264": "Using the shoelace formula, only two adjacent terms depend directly on vertex \\(j\\).",
+  "301": "Because perimeter has units of length and the square root of area also has units of length, \\(q\\) is dimensionless.",
+  "303": "For a regular polygon with \\(n\\) sides and side length \\(a\\),",
+  "314": "The target shape index \\(p_0\\) is a model parameter. It is distinct from the measured shape index \\(q\\).",
+  "342": "where \\(H(t)\\) is the Heaviside step function,",
+  "362": "where \\(\\xi\\) is an effective drag coefficient.",
+  "409": "where \\(\\mathbf f_a\\) represents active propulsion per unit area.",
+  "454": "where \\(q\\) is the wavenumber.",
+  "463": "The critical load corresponds to the minimum of \\(N(q)\\).",
+  "478": "Consider a tissue of thickness \\(h\\), bent into an arc with mid-surface radius \\(R\\) and angle \\(\\theta\\).",
+  "526": "Here, \\(G_{ij}\\) is the substrate Green's function.",
+  "527": "The experimental inverse problem is to estimate the unknown traction field \\(\\mathbf t\\) from measured displacement \\(\\mathbf u\\).",
+  "536": "where \\(T_0\\) is the effective pre-existing force and \\(\\xi\\) is effective mechanical drag.",
+  "572": "At \\(\\varepsilon=0.2\\),",
+  "613": "The apical strain is \\(\\varepsilon_a=-0.10\\), while the basal strain is \\(\\varepsilon_b=0.05\\)."
+ },
+ "hide": [
+  14,
+  15
+ ],
+ "cells": {
+  "621": {
+   "set": {
+    "1,1": "F_j=k_j\\Delta x",
+    "2,1": "U_j=\\tfrac12k_j(\\Delta x)^2",
+    "3,1": "T=\\sigma h",
+    "4,1": "\\dfrac1{k_{\\mathrm{eq}}}=\\sum_i\\dfrac1{k_i}",
+    "5,1": "\\varepsilon_{ij}=\\tfrac12\\left(\\dfrac{\\partial u_i}{\\partial x_j}+\\dfrac{\\partial u_j}{\\partial x_i}\\right)",
+    "6,1": "\\nabla\\cdot\\boldsymbol\\sigma+\\mathbf b=\\mathbf 0",
+    "7,1": "\\sigma_{xx}=\\dfrac{E}{1-\\nu^2}(\\varepsilon_{xx}+\\nu\\varepsilon_{yy})",
+    "8,1": "G=\\dfrac{E}{2(1+\\nu)}",
+    "9,1": "\\sigma=E_0\\varepsilon+\\beta\\varepsilon^3",
+    "10,1": "E_t=E_0+3\\beta\\varepsilon^2"
+   }
+  },
+  "623": {
+   "set": {
+    "1,1": "A=\\tfrac12\\sum_j(x_jy_{j+1}-x_{j+1}y_j)",
+    "2,1": "P=\\sum_j\\ell_{j,j+1}",
+    "3,1": "E=\\sum_i\\left[\\tfrac{K_A}{2}(A_i-A_0)^2+\\tfrac{K_P}{2}(P_i-P_0)^2\\right]",
+    "4,1": "\\mathbf F_j=-\\nabla_jE",
+    "5,1": "q=P/\\sqrt A",
+    "6,1": "p_0=P_0/\\sqrt{A_0}",
+    "7,1": "q_n=2\\sqrt{n\\tan(\\pi/n)}",
+    "8,1": "\\xi\\dfrac{d\\mathbf r_j}{dt}=-\\nabla_jU+\\mathbf F_j^{\\mathrm{active}}"
+   }
+  },
+  "625": {
+   "set": {
+    "1,1": "\\sigma(t)=\\varepsilon_0E(t)",
+    "2,1": "\\tau=\\eta/E",
+    "3,1": "N_{\\mathrm{cr}}=\\dfrac{\\pi^2D}{L^2}",
+    "4,1": "\\ell=\\sqrt{\\eta h/\\xi}",
+    "5,1": "v=\\dfrac{T_0}{\\xi}",
+    "6,1": "D=\\dfrac{Eh^3}{12(1-\\nu^2)}",
+    "7,1": "N_{\\mathrm{cr}}=2\\sqrt{Dk_f}",
+    "8,1": "\\lambda_c=2\\pi\\left(\\dfrac{D}{k_f}\\right)^{1/4}",
+    "9,1": "\\kappa=\\dfrac{\\varepsilon_b-\\varepsilon_a}{h}"
+   }
+  }
+ }
+}

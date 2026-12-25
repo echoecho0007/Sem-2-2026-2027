@@ -1,0 +1,58 @@
+{
+ "at": {
+  "49": "where \\(A\\) has units of stress and \\(B\\) is dimensionless.",
+  "90": "Proof: For a rigid rotation, \\(\\mathbf F=\\mathbf R\\), where \\(\\mathbf R^T\\mathbf R=\\mathbf I\\).",
+  "119": "Here, \\(\\mathbf P\\) is the first Piola–Kirchhoff stress tensor.",
+  "132": "For incompressible materials, a pressure-like Lagrange multiplier \\(p\\) must also be introduced to enforce \\(J=1\\).",
+  "134": "For isotropic hyperelastic materials, the energy can be expressed using invariants of \\(\\mathbf C\\):",
+  "143": "where \\(\\mu\\) is the infinitesimal shear modulus.",
+  "176": "Setting \\(C_{01}=0\\) recovers the Neo-Hookean model with \\(\\mu=2C_{10}\\).",
+  "197": "where \\(Q\\) is a quadratic function of strain components.",
+  "246": "Under a step strain \\(\\varepsilon_0\\),",
+  "335": "Here, \\(\\mathbf f\\) is the current unit fibre direction and \\(T_a\\) is active tension.",
+  "394": "An anisotropic model may additionally incorporate local axonal orientation through \\(I_4=\\mathbf a_0\\cdot\\mathbf C\\mathbf a_0\\).",
+  "422": "Here \\(k\\) is intrinsic permeability, \\(\\mu_f\\) is fluid viscosity, and \\(\\mathbf q\\) is relative volumetric fluid flux.",
+  "432": "Here \\(D_p\\) is an effective poroelastic diffusivity and \\(M\\) is an appropriate constrained modulus.",
+  "461": "at stretches \\(\\lambda_i\\).",
+  "464": "where \\(\\boldsymbol\\theta\\) is the vector of unknown material parameters.",
+  "502": "Find the stress, tangent modulus and secant modulus at a strain of \\(\\varepsilon=0.1\\).",
+  "524": "An incompressible tissue is stretched uniaxially by \\(\\lambda=1.4\\). A reinforcing fibre initially makes an angle of \\(45^\\circ\\) with the loading direction.",
+  "533": "At \\(t=0^+\\),"
+ },
+ "mathAt": {
+  "504": "\\begin{gathered}\\sigma=4(e^1-1)=6.873\\text{ kPa}\\\\ E_t=40e^1=108.73\\text{ kPa}\\\\ E_s=\\frac{6.873}{0.1}=68.73\\text{ kPa}\\\\ \\boxed{E_t=108.73\\text{ kPa},\\quad E_s=68.73\\text{ kPa}}\\end{gathered}",
+  "527": "\\begin{gathered}I_4=\\frac{1.96}{2}+ \\frac{1}{2(1.4)} =1.33714\\\\ \\lambda_f=\\sqrt{1.33714}\\\\ \\boxed{\\lambda_f=1.1563}\\end{gathered}"
+ },
+ "cells": {
+  "561": {
+   "set": {
+    "1,1": "k=dF/d\\Delta L",
+    "2,1": "E_t=d\\sigma/d\\varepsilon",
+    "3,1": "E_s=\\sigma/\\varepsilon",
+    "4,1": "\\lambda=L/L_0",
+    "5,1": "\\varepsilon=\\lambda-1",
+    "6,1": "E=\\tfrac12(\\lambda^2-1)",
+    "7,1": "\\varepsilon_{\\ln}=\\ln\\lambda",
+    "8,1": "\\mathbf F=\\partial\\mathbf x/\\partial\\mathbf X",
+    "9,1": "J=\\det\\mathbf F",
+    "10,1": "J=1",
+    "11,1": "\\mathbf C=\\mathbf F^T\\mathbf F",
+    "12,1": "\\mathbf E=\\tfrac12(\\mathbf C-\\mathbf I)",
+    "13,1": "\\sigma=\\lambda\\dfrac{dW}{d\\lambda}",
+    "14,1": "W=\\tfrac{\\mu}{2}(I_1-3)",
+    "15,1": "P=\\mu(\\lambda-\\lambda^{-2})",
+    "16,1": "I_4=\\mathbf a_0\\cdot\\mathbf C\\mathbf a_0",
+    "17,1": "\\lambda_f=\\sqrt{I_4}",
+    "18,1": "G(t)=G_\\infty+\\sum_iG_ie^{-t/\\tau_i}",
+    "19,1": "E^*=E'+iE''",
+    "20,1": "\\tan\\delta=E''/E'",
+    "21,1": "W_d=\\oint\\sigma\\,d\\varepsilon",
+    "22,1": "\\boldsymbol\\sigma=\\boldsymbol\\sigma_{\\text{passive}}+T_a\\mathbf f\\otimes\\mathbf f",
+    "23,1": "\\sigma_\\theta=\\dfrac{pr}{2h}",
+    "24,1": "\\sigma_{12}=\\mu\\gamma",
+    "25,1": "\\mathbf q=-\\dfrac{k}{\\mu_f}\\nabla p",
+    "26,1": "t_p\\sim\\dfrac{L^2}{D_p}"
+   }
+  }
+ }
+}
