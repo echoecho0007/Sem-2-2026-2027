@@ -5,6 +5,7 @@
   "28": "\\(A_v\\) = voltage gain",
   "29": "\\(V_o\\) = output voltage",
   "30": "\\(V_i\\) = input voltage",
+  "34": "If the input voltage is \\(0.05\\ \\mathrm V\\) and the voltage gain is 40:",
   "53": "where \\(l_o\\) and \\(l_i\\) are the output and input arm lengths respectively.",
   "82": "If the forward gain is \\(G\\), then:",
   "88": "where \\(H\\) is the feedback factor.",

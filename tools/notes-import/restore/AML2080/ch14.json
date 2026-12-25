@@ -14,6 +14,7 @@
   "99": "The temperature difference expressed through \\(E_{b,1}-E_{b,2}=\\sigma(T_1^4-T_2^4)\\).",
   "132": "Using \\(T_1=1000\\ \\mathrm K\\), \\(T_2=600\\ \\mathrm K\\) and \\(T_3=400\\ \\mathrm K\\):",
   "133": "\\(E_{b,1}=56{,}703.7\\ \\mathrm{W/m^2}\\), \\(E_{b,2}=7{,}348.8\\ \\mathrm{W/m^2}\\), \\(E_{b,3}=1{,}451.6\\ \\mathrm{W/m^2}\\)",
+  "144": "Since all areas are \\(1\\ \\mathrm{m^2}\\) and all mutual view factors are 0.5:",
   "180": "Calculate \\(A_iF_{ij}\\) for each pair of surfaces.",
   "199": "Water vapour, \\(\\mathrm{H_2O}\\).",
   "213": "A common engineering approach uses gas emissivity or absorptivity charts and correlations involving the gas pressure–path-length product, often written \\(p_gL_e\\).",

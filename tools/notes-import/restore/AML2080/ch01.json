@@ -16,6 +16,7 @@
   "117": "\\(E_b\\) = blackbody emissive power, W/m²",
   "118": "\\(\\sigma\\) = Stefan–Boltzmann constant",
   "119": "\\(T\\) = absolute temperature, K",
+  "123": "Where \\(\\varepsilon\\) is the surface emissivity.",
   "137": "\\(\\dot Q\\) = heat-transfer rate, W",
   "138": "\\(\\Delta T\\) = temperature difference, K",
   "139": "\\(R_{\\mathrm{th}}\\) = thermal resistance, K/W",

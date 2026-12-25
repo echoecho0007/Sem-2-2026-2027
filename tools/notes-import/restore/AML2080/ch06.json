@@ -1,5 +1,7 @@
 {
  "at": {
+  "31": "When \\(Bi\\) is sufficiently small, internal temperature gradients are negligible.",
+  "32": "When \\(Bi\\) is not small, the internal temperature distribution must be considered.",
   "63": "For a wall of total thickness \\(2L\\), with its centre at \\(x=0\\):",
   "67": "At \\(x=L\\):",
   "71": "Consider a plane wall initially at a uniform temperature \\(T_i\\). Both sides are exposed to a fluid at temperature \\(T_\\infty\\), with convection coefficient \\(h\\).",
@@ -11,6 +13,7 @@
   "165": "Here \\(J_0\\) is the zeroth-order Bessel function, and the eigenvalues and coefficients depend on the geometry and convection boundary condition.",
   "175": "The solid is initially at uniform temperature \\(T_i\\).",
   "179": "The surface condition changes suddenly at \\(t=0\\).",
+  "181": "Suppose the surface temperature suddenly changes to \\(T_s\\) and remains constant.",
   "184": "where \\(\\operatorname{erf}\\) is the error function.",
   "192": "At the surface \\(x=0\\):",
   "216": "This tells us that the surface temperature rise is proportional to \\(\\sqrt t\\).",

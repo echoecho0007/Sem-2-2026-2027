@@ -41,6 +41,8 @@
   "348": "Suppose a sensor is intended to measure vertical force \\(F_V\\), but horizontal force \\(F_H\\) also affects its output.",
   "351": "where \\(K_V\\) and \\(K_H\\) are the sensitivities to the two force components.",
   "352": "If \\(K_H\\) is not zero, the vertical-force reading is affected by the horizontal force. This is called cross-sensitivity.",
+  "357": "Strain at \\(\\theta=90^\\circ\\) is due to vertical force only.",
+  "358": "Strain at \\(\\theta=39.6^\\circ\\) is due to horizontal force only.",
   "370": "One bridge is designed to measure vertical force \\(F_V\\).",
   "371": "The other bridge is designed to measure horizontal force \\(F_H\\).",
   "401": "Calculate its force using \\(F=mg\\).",

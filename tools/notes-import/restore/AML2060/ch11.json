@@ -11,6 +11,7 @@
   "76": "The difference between the liquid levels is \\(h\\). At hydrostatic equilibrium:",
   "101": "Explanation: When pressure is applied, the liquid level changes in both the reservoir and the tube. Because the reservoir area \\(A\\) is much larger than the tube area \\(a\\), the reservoir-level movement is usually small.",
   "111": "Explanation: The actual liquid displacement along the inclined tube is \\(l\\), while the vertical height difference is:",
+  "117": "A liquid of density \\(1000\\ \\mathrm{kg/m^3}\\) moves 80 mm along a tube inclined at \\(30^\\circ\\) to the horizontal.",
   "200": "For a clamped circular diaphragm, the textbook gives the deflection at radial position \\(r\\):",
   "202": "The maximum deflection occurs at the centre, where \\(r=0\\):",
   "205": "\\(p\\) = applied pressure",
@@ -26,6 +27,7 @@
   "273": "\\(Q\\) = generated charge (C)",
   "274": "\\(d_p\\) = piezoelectric charge coefficient",
   "275": "\\(F\\) = applied force (N)",
+  "278": "Where \\(C_p\\) is the effective capacitance.",
   "328": "For a wire of length \\(L\\), diameter \\(D\\) and resistivity \\(\\rho_e\\):",
   "336": "Where \\(S_p\\) is the pressure coefficient of resistance.",
   "343": "and the wire is subjected to:",
@@ -36,7 +38,10 @@
   "409": "\\(A_c\\) = measuring capillary area.",
   "410": "\\(y\\) = mercury-column height difference.",
   "411": "\\(V\\) = initial bulb volume.",
+  "501": "The textbook describes a wide measuring range for the Pirani gauge, approximately \\(10^{-5}\\) to \\(1\\) mmHg in the discussed arrangement (typical textbook values).",
+  "533": "The textbook gives an approximate ionisation-gauge range of \\(10^{-3}\\) to \\(10^{-10}\\) mmHg for the types discussed (typical textbook values).",
   "580": "For a mass \\(m\\):",
+  "582": "Where \\(A\\) is the effective piston area.",
   "584": "A dead-weight tester has a piston area of \\(2\\times10^{-4}\\ \\mathrm{m^2}\\). A mass of 20 kg is placed on it.",
   "665": "An inclined manometer contains a liquid of density \\(850\\ \\mathrm{kg/m^3}\\). The displacement along the tube is 100 mm, and the inclination is \\(30^\\circ\\)."
  },
@@ -58,6 +63,19 @@
     "1,1": "S_p\\approx2.5\\times10^{-11}\\ \\mathrm{Pa^{-1}}",
     "2,1": {
      "text": "Lower than manganin (smaller pressure sensitivity)"
+    }
+   }
+  },
+  "635": {
+   "set": {
+    "6,1": {
+     "text": "Around \\(10^{-4}\\) mmHg and above, depending on design"
+    },
+    "7,1": {
+     "text": "Approximately \\(10^{-5}\\) to \\(1\\) mmHg"
+    },
+    "8,1": {
+     "text": "Approximately \\(10^{-3}\\) to \\(10^{-10}\\) mmHg"
     }
    }
   }

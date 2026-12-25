@@ -94,5 +94,9 @@
     "7,1": "\\dfrac{e^{tb}-e^{ta}}{t(b-a)}"
    }
   }
+ },
+ "at": {
+  "19": "The pair \\((X,Y)\\)",
+  "21": "Studying the distributions of \\(X\\) and \\(Y\\) individually does not necessarily reveal how they vary together."
  }
 }

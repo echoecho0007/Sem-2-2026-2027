@@ -5,6 +5,7 @@
   "16": "\\(r\\) = distance from axis (m)",
   "17": "\\(\\theta\\) = angle between radius and force",
   "29": "Here, \\(N\\) is rotational speed in revolutions per minute (rpm).",
+  "60": "The principal tensile and compressive strains occur at approximately \\(+45^\\circ\\) and \\(-45^\\circ\\) to the shaft axis.",
   "66": "where \\(\\gamma\\) is the shear strain.",
   "74": "\\(G\\) = shear modulus (Pa)",
   "75": "\\(r_o\\) = outer radius (m)",
@@ -35,6 +36,7 @@
   "265": "\\(L\\) = effective torque arm length",
   "274": "Instead of physically applying torque, a known calibration shunt resistance \\(R_C\\) is connected in parallel with a strain-gauge resistance \\(R\\).",
   "280": "where \\(F\\) is the strain-gauge factor.",
+  "281": "The output from the shunt calibration is compared with the output during actual torque measurement. The ratio allows the actual strain at the gauge location to be estimated.",
   "284": "Record the calibration output \\(V_{\\mathrm{cal}}\\).",
   "286": "Record the measurement output \\(V_{\\mathrm{meas}}\\)."
  },

@@ -45,9 +45,11 @@
   "where represents random measurement error.": "where \\(\\varepsilon\\) represents random measurement error."
  },
  "at": {
+  "12": "Then the possible numerical values of \\(X\\) are",
   "60": "Find \\(k\\) and \\(P(X\\ge3)\\).",
   "93": "Find \\(c\\) and \\(P(1\\le X\\le2)\\).",
   "108": "For \\(a<b\\),",
+  "166": "One approach would be to determine the entire distribution of \\(Y\\) and then calculate its expectation.",
   "175": "Let \\(Y=g(X)\\).",
   "248": "Since \\(E[X]=\\mu\\),",
   "272": "Let \\(Y=aX+b\\).",

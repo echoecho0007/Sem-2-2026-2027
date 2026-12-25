@@ -12,6 +12,7 @@
   "170": "where \\(G\\) is the shear modulus and \\(\\lambda_L\\) is the first Lamé parameter.",
   "172": "Here, \\(E\\) is Young's modulus and \\(\\nu\\) is Poisson's ratio.",
   "181": "Using \\(\\sigma_{zz}=0\\),",
+  "183": "Multiply the second equation by \\(\\nu\\) and add it to the first:",
   "198": "where \\(E_0\\) is the initial modulus and \\(\\beta\\) controls nonlinearity.",
   "208": "For \\(\\beta>0\\), the tissue exhibits strain stiffening.",
   "227": "Area \\(A_i\\).",
@@ -80,5 +81,8 @@
     "9,1": "\\kappa=\\dfrac{\\varepsilon_b-\\varepsilon_a}{h}"
    }
   }
+ },
+ "mathAt": {
+  "182": "\\begin{gathered}E\\varepsilon_{xx}=\\sigma_{xx}-\\nu\\sigma_{yy}\\\\ E\\varepsilon_{yy}=\\sigma_{yy}-\\nu\\sigma_{xx}\\end{gathered}"
  }
 }

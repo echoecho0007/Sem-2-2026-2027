@@ -60,6 +60,7 @@
   "675": "The heatmap shows \\(u(x,y)=\\dfrac{\\sinh(n\\pi y)}{\\sinh(n\\pi H)}\\sin(n\\pi x)\\) on the unit-width plate of adjustable height \\(H\\): the top-boundary pattern decays rapidly into the plate, faster for higher modes.",
   "677": "For large \\(n\\), away from the top boundary,",
   "703": "Multiply the first equation by \\(y_n\\) and the second by \\(y_m\\), then subtract.",
+  "721": "Multiplying the Sturm–Liouville equation by \\(y\\) and integrating gives",
   "754": "Mistake 4: Using incorrect Fourier normalization. Full-range coefficients on \\([-L,L]\\) involve \\(1/L\\), whereas half-range sine and cosine coefficients on \\([0,L]\\) involve \\(2/L\\).",
   "755": "Mistake 5: Confusing eigenvalues with natural frequencies. For the wave equation, \\(\\omega_n=c\\sqrt{\\lambda_n}=n\\pi c/L\\), not \\(\\lambda_n\\)."
  },

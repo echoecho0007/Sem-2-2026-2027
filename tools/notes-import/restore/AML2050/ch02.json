@@ -45,6 +45,8 @@
   "151": "Since \\(e^{rx}\\neq0\\),",
   "414": "Divide by \\(m\\):",
   "465": "Since \\(c\\ge0\\),",
+  "557": "When \\(R(x)\\) is not identically zero, the equation is nonhomogeneous.",
+  "558": "Physically, \\(R(x)\\) often represents an external input or forcing.",
   "748": "Divide by \\(x^2\\):"
  },
  "cells": {

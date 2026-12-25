@@ -64,7 +64,8 @@
  },
  "at": {
   "191": "For a vector field \\(\\mathbf J\\),",
-  "197": "For a vector field \\(\\mathbf v\\),"
+  "197": "For a vector field \\(\\mathbf v\\),",
+  "647": "Dividing by \\(dx\\) and taking the limit,"
  },
  "cells": {
   "64": {
