@@ -1,0 +1,53 @@
+{
+ "at": {
+  "63": "For a wall of total thickness \\(2L\\), with its centre at \\(x=0\\):",
+  "67": "At \\(x=L\\):",
+  "71": "Consider a plane wall initially at a uniform temperature \\(T_i\\). Both sides are exposed to a fluid at temperature \\(T_\\infty\\), with convection coefficient \\(h\\).",
+  "84": "Notice that this wall solution uses \\(L\\), the half-thickness, as its characteristic length in the dimensionless coordinates.",
+  "85": "The solution is determined by \\(Bi\\), \\(Fo\\), and the position \\(x/L\\).",
+  "100": "where \\(\\zeta_1\\) is the first positive root of:",
+  "125": "For a wall of total thickness \\(2L\\), with uniform initial temperature \\(T_i\\), the initial energy relative to the final fluid-temperature reference is:",
+  "149": "where \\(r_0\\) is the cylinder radius.",
+  "165": "Here \\(J_0\\) is the zeroth-order Bessel function, and the eigenvalues and coefficients depend on the geometry and convection boundary condition.",
+  "175": "The solid is initially at uniform temperature \\(T_i\\).",
+  "179": "The surface condition changes suddenly at \\(t=0\\).",
+  "184": "where \\(\\operatorname{erf}\\) is the error function.",
+  "192": "At the surface \\(x=0\\):",
+  "216": "This tells us that the surface temperature rise is proportional to \\(\\sqrt t\\).",
+  "222": "Half-thickness \\(L=0.02\\ \\mathrm m\\)",
+  "223": "Thermal conductivity \\(k=15\\ \\mathrm{W/(m\\cdot K)}\\)",
+  "224": "Convection coefficient \\(h=150\\ \\mathrm{W/(m^2\\cdot K)}\\)",
+  "225": "Thermal diffusivity \\(\\alpha=4\\times10^{-6}\\ \\mathrm{m^2/s}\\)",
+  "226": "Time \\(t=100\\ \\mathrm s\\)",
+  "227": "Calculate \\(Bi\\) and \\(Fo\\).",
+  "230": "Since \\(Bi=0.20>0.1\\), the conventional lumped-capacitance criterion is not satisfied.",
+  "235": "A large metal body initially at \\(25^\\circ\\mathrm C\\) has its surface suddenly maintained at \\(125^\\circ\\mathrm C\\).",
+  "236": "Given: \\(\\alpha=5\\times10^{-6}\\ \\mathrm{m^2/s}\\), \\(x=10\\ \\mathrm{mm}\\) and \\(t=20\\ \\mathrm s\\).",
+  "244": "Answer: The temperature at a depth of 10 mm after 20 seconds is approximately \\(72.95^\\circ\\mathrm C\\).",
+  "246": "A semi-infinite solid initially at \\(30^\\circ\\mathrm C\\) receives a constant heat flux of \\(40{,}000\\ \\mathrm{W/m^2}\\).",
+  "247": "Given: \\(k=40\\ \\mathrm{W/(m\\cdot K)}\\), \\(\\alpha=1.0\\times10^{-5}\\ \\mathrm{m^2/s}\\) and \\(t=10\\ \\mathrm s\\).",
+  "253": "Answer: The surface temperature is approximately \\(41.28^\\circ\\mathrm C\\).",
+  "329": "1. A plane wall has \\(L=0.01\\ \\mathrm m\\), \\(k=50\\ \\mathrm{W/(m\\cdot K)}\\), and \\(h=200\\ \\mathrm{W/(m^2\\cdot K)}\\). Calculate its Biot number and comment on whether lumped analysis is justified. (Reconstructed values: the original figures were lost in import.)",
+  "330": "2. A plane wall has \\(\\alpha=1.5\\times10^{-5}\\ \\mathrm{m^2/s}\\). Its half-thickness is \\(15\\ \\mathrm{mm}\\). Calculate the Fourier number after 45 seconds. (Reconstructed values: the original figures were lost in import.)",
+  "331": "3. A semi-infinite solid is initially at \\(20^\\circ\\mathrm C\\), and its surface is suddenly held at \\(100^\\circ\\mathrm C\\). Calculate its temperature at \\(x=5\\ \\mathrm{mm}\\) after 10 seconds if \\(\\alpha=1\\times10^{-5}\\ \\mathrm{m^2/s}\\). (Reconstructed values: the original figures were lost in import.)"
+ },
+ "mathAt": {
+  "252": "\\begin{gathered}T_s-30= \\frac{2(40{,}000)}{40} \\sqrt{\\frac{(1.0\\times10^{-5})(10)}{\\pi}}\\\\ T_s-30\\approx11.28^\\circ C\\\\ \\boxed{T_s\\approx41.28^\\circ C}\\end{gathered}"
+ },
+ "cells": {
+  "283": {
+   "set": {
+    "1,1": "\\dfrac{\\partial^2T}{\\partial x^2}=\\dfrac1\\alpha\\dfrac{\\partial T}{\\partial t}",
+    "2,1": "\\alpha=\\dfrac{k}{\\rho c_p}",
+    "3,1": "Bi=\\dfrac{hL}{k}",
+    "4,1": "Fo=\\dfrac{\\alpha t}{L^2}",
+    "5,1": "\\theta^*=\\dfrac{T-T_\\infty}{T_i-T_\\infty}",
+    "6,1": "\\zeta_1\\tan\\zeta_1=Bi",
+    "7,1": "\\theta^*\\approx C_1e^{-\\zeta_1^2Fo}\\cos(\\zeta_1x/L)",
+    "8,1": "\\dfrac1r\\dfrac{\\partial}{\\partial r}\\left(r\\dfrac{\\partial T}{\\partial r}\\right)=\\dfrac1\\alpha\\dfrac{\\partial T}{\\partial t}",
+    "9,1": "\\dfrac1{r^2}\\dfrac{\\partial}{\\partial r}\\left(r^2\\dfrac{\\partial T}{\\partial r}\\right)=\\dfrac1\\alpha\\dfrac{\\partial T}{\\partial t}",
+    "10,1": "\\dfrac{T-T_s}{T_i-T_s}=\\operatorname{erf}\\dfrac{x}{2\\sqrt{\\alpha t}}"
+   }
+  }
+ }
+}

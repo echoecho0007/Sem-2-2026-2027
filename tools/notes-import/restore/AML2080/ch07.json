@@ -1,0 +1,77 @@
+{
+ "at": {
+  "31": "\\(\\dot Q\\) = convection heat-transfer rate (W)",
+  "32": "\\(h\\) = convection heat-transfer coefficient (W/m²K)",
+  "33": "\\(A_s\\) = surface area (m²)",
+  "34": "\\(T_s\\) = surface temperature",
+  "35": "\\(T_\\infty\\) = fluid temperature sufficiently far from the surface",
+  "47": "Important: Unlike thermal conductivity \\(k\\), \\(h\\) is not simply a fixed material property. The same fluid can produce very different convection coefficients under different flow conditions.",
+  "56": "Far from the plate, the air moves with a uniform velocity \\(u_\\infty\\). But at the plate surface, the fluid velocity is zero relative to the stationary plate.",
+  "61": "What the diagram shows: The velocity is zero at the wall and increases with distance from it. The boundary layer starts very thin near the leading edge and grows downstream. The outer flow is approximately at \\(u_\\infty\\).",
+  "69": "The velocity boundary-layer thickness, conventionally denoted by \\(\\delta\\), is often defined at the position where:",
+  "81": "The thermal boundary-layer thickness, \\(\\delta_t\\), is conventionally measured where the dimensionless temperature difference has fallen to about 1% of its wall value.",
+  "112": "\\(\\rho\\) = fluid density",
+  "113": "\\(u\\) = characteristic fluid velocity",
+  "114": "\\(L\\) = characteristic length",
+  "115": "\\(\\mu\\) = dynamic viscosity",
+  "116": "\\(\\nu=\\mu/\\rho\\) = kinematic viscosity",
+  "139": "Here \\(u,v,w\\) are velocity components in the three coordinate directions.",
+  "219": "High \\(Pr\\): momentum diffuses more readily than heat, relative to the two diffusivities; the thermal boundary layer tends to be thinner.",
+  "220": "Low \\(Pr\\): heat diffuses more readily; the thermal boundary layer tends to be thicker.",
+  "226": "Remember that fluid properties, including \\(Pr\\), can vary with temperature.",
+  "237": "Low \\(Pe\\): thermal diffusion is relatively important.",
+  "238": "High \\(Pe\\): transport by fluid motion is relatively important.",
+  "245": "where \\(k_f\\) is the thermal conductivity of the fluid.",
+  "249": "Larger \\(Nu\\): convection enhances heat transfer relative to that conduction reference.",
+  "261": "Multiply by \\(L/k_f\\):",
+  "345": "Calculate \\(h=Nu\\,k_f/L\\).",
+  "355": "What the flowchart shows: Dimensionless analysis is the bridge between fluid-flow conditions and the practical heat-transfer rate. The correct correlation must be selected before calculating \\(h\\).",
+  "367": "Interpretation: This Reynolds number is below the commonly used approximate flat-plate transition value of \\(5\\times10^5\\), so a laminar boundary-layer treatment is appropriate under the usual idealized assumptions.",
+  "377": "A fluid flows at \\(2\\ \\mathrm{m/s}\\) over a characteristic length of \\(0.1\\ \\mathrm m\\).",
+  "386": "Given: \\(Nu_L=120\\), \\(k_f=0.026\\ \\mathrm{W/(m\\cdot K)}\\) and \\(L=0.5\\ \\mathrm m\\).",
+  "387": "Calculate \\(h\\).",
+  "391": "If the surface area is \\(2\\ \\mathrm{m^2}\\), with a surface-to-fluid temperature difference of \\(50\\ \\mathrm K\\):",
+  "461": "1. Air flows over a plate at \\(8\\ \\mathrm{m/s}\\). Given \\(\\rho=1.16\\ \\mathrm{kg/m^3}\\), \\(\\mu=1.85\\times10^{-5}\\ \\mathrm{Pa\\cdot s}\\), and \\(L=0.4\\ \\mathrm m\\), calculate the Reynolds number. (Reconstructed values: the original figures were lost in import.)",
+  "462": "2. A fluid has \\(\\mu=8.9\\times10^{-4}\\ \\mathrm{Pa\\cdot s}\\), \\(c_p=4180\\ \\mathrm{J/(kg\\cdot K)}\\), and \\(k=0.61\\ \\mathrm{W/(m\\cdot K)}\\). Calculate its Prandtl number. (Reconstructed values: the original figures were lost in import.)",
+  "463": "3. A fluid flows at \\(0.5\\ \\mathrm{m/s}\\) over a length of \\(0.2\\ \\mathrm m\\), with thermal diffusivity \\(1.4\\times10^{-7}\\ \\mathrm{m^2/s}\\). Calculate the Peclet number. (Reconstructed values: the original figures were lost in import.)",
+  "464": "4. An experimentally obtained Nusselt number is 85. If \\(k_f=0.03\\ \\mathrm{W/(m\\cdot K)}\\) and \\(L=0.3\\ \\mathrm m\\), determine \\(h\\). (Reconstructed values: the original figures were lost in import.)",
+  "467": "7. Starting from the definitions of \\(Re\\) and \\(Pr\\), derive \\(Pe=Re\\,Pr\\).",
+  "486": "Focus especially on the physical derivation and interpretation of \\(Re\\), \\(Pr\\), \\(Pe\\) and \\(Nu\\). Your course plan explicitly emphasizes understanding these numbers rather than memorising formulas."
+ },
+ "mathAt": {
+  "381": "\\begin{gathered}Pe=\\frac{uL}{\\alpha}\\\\ Pe= \\frac{2(0.1)}{1.5\\times10^{-7}}\\\\ \\boxed{Pe=1.33\\times10^6}\\end{gathered}",
+  "392": "\\begin{gathered}\\dot Q=hA_s\\Delta T\\\\ \\dot Q=6.24(2)(50)\\\\ \\boxed{\\dot Q=624\\ W}\\end{gathered}"
+ },
+ "cells": {
+  "84": {
+   "set": {
+    "3,1": "u\\to u_\\infty",
+    "3,2": "T\\to T_\\infty",
+    "4,1": "\\delta",
+    "4,2": "\\delta_t"
+   }
+  },
+  "174": {
+   "set": {
+    "1,1": "L",
+    "2,1": "\\delta",
+    "3,1": "u_\\infty",
+    "4,1": "u_\\infty\\delta/L",
+    "5,1": "T_s-T_\\infty"
+   }
+  },
+  "396": {
+   "set": {
+    "1,1": "\\dot Q=hA_s(T_s-T_\\infty)",
+    "2,1": "Re_L=\\dfrac{\\rho uL}{\\mu}",
+    "3,1": "Pr=\\dfrac{\\nu}{\\alpha}",
+    "4,1": "Pe=\\dfrac{uL}{\\alpha}",
+    "5,1": "Pe=Re\\,Pr",
+    "6,1": "Nu_L=\\dfrac{hL}{k_f}",
+    "7,1": "\\alpha=\\dfrac{k}{\\rho c_p}",
+    "8,1": "\\nu=\\dfrac{\\mu}{\\rho}",
+    "9,1": "h=\\dfrac{Nu_Lk_f}{L}"
+   }
+  }
+ }
+}
