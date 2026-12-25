@@ -1,0 +1,100 @@
+{
+ "at": {
+  "17": "\\(F\\) = force in newtons (N).",
+  "18": "\\(m\\) = mass in kilograms (kg).",
+  "19": "\\(a\\) = acceleration in metres per second squared (m/s²).",
+  "54": "Consider a lever pivoted at a point. An unknown force \\(F\\) acts at distance \\(L\\) from the pivot. A known mass \\(m\\) acts at distance \\(l\\).",
+  "67": "\\(F\\) = unknown force.",
+  "68": "\\(m\\) = known mass.",
+  "69": "\\(g\\) = acceleration due to gravity.",
+  "70": "\\(l\\) = distance of known mass from pivot.",
+  "71": "\\(L\\) = distance of unknown force from pivot.",
+  "107": "\\(F\\) = applied force in N.",
+  "108": "\\(P\\) = fluid pressure in Pa.",
+  "109": "\\(A\\) = effective area of the diaphragm or piston in m².",
+  "154": "Compressed air is supplied at constant pressure \\(P_s\\).",
+  "205": "\\(F\\) = applied force.",
+  "206": "\\(k\\) = spring stiffness in N/m.",
+  "207": "\\(x\\) = spring displacement in m.",
+  "211": "A spring has stiffness \\(k=2000\\ \\mathrm{N/m}\\). It is compressed by 0.015 m.",
+  "218": "Consider a straight bar of original length \\(L\\), cross-sectional area \\(A\\), and Young's modulus \\(E\\).",
+  "231": "\\(P\\) = applied force.",
+  "232": "\\(A\\) = cross-sectional area.",
+  "233": "\\(E\\) = Young's modulus.",
+  "234": "\\(L\\) = original length.",
+  "235": "\\(\\varepsilon\\) = axial strain.",
+  "242": "For a rectangular cantilever of width \\(b\\), thickness \\(t\\), length \\(L\\), and end force \\(P\\), the textbook gives the root strain as:",
+  "254": "Vertical force \\(V\\).",
+  "255": "Horizontal force \\(H\\).",
+  "259": "At \\(90^\\circ\\):",
+  "261": "At \\(39.6^\\circ\\):",
+  "264": "\\(r\\) = mean radius of the ring.",
+  "265": "\\(b\\) = width.",
+  "266": "\\(t\\) = thickness.",
+  "267": "\\(E\\) = Young's modulus.",
+  "268": "The important feature is that the strain at \\(90^\\circ\\) is due to vertical force only, while the strain at \\(39.6^\\circ\\) is due to horizontal force only, for the idealised arrangement described.",
+  "269": "An octagonal ring is also discussed. It helps prevent rolling due to the horizontal force; the corresponding gauge locations for isolating the vertical and horizontal components are \\(90^\\circ\\) and \\(50^\\circ\\), respectively.",
+  "291": "\\(Q\\) = generated charge in coulombs.",
+  "292": "\\(d_p\\) = piezoelectric charge coefficient.",
+  "293": "\\(F\\) = applied force.",
+  "296": "where \\(C_p\\) is the capacitance of the crystal.",
+  "348": "Suppose a sensor is intended to measure vertical force \\(F_V\\), but horizontal force \\(F_H\\) also affects its output.",
+  "351": "where \\(K_V\\) and \\(K_H\\) are the sensitivities to the two force components.",
+  "352": "If \\(K_H\\) is not zero, the vertical-force reading is affected by the horizontal force. This is called cross-sensitivity.",
+  "370": "One bridge is designed to measure vertical force \\(F_V\\).",
+  "371": "The other bridge is designed to measure horizontal force \\(F_H\\).",
+  "401": "Calculate its force using \\(F=mg\\).",
+  "428": "\\(m\\) = attached mass.",
+  "429": "\\(\\omega\\) = angular frequency in rad/s.",
+  "430": "\\(x_0\\) = displacement amplitude.",
+  "431": "\\(F_0\\) = force amplitude.",
+  "455": "A hydraulic load cell has a diaphragm area of \\(4\\times10^{-3}\\ \\mathrm{m^2}\\). The pressure gauge reads 1.5 MPa. Determine the applied force.",
+  "464": "Applied force \\(P=10\\ \\mathrm{kN}\\).",
+  "465": "Cross-sectional area \\(A=200\\ \\mathrm{mm^2}\\).",
+  "466": "Young's modulus \\(E=200\\ \\mathrm{GPa}\\)."
+ },
+ "mathAt": {
+  "75": "m=5\\text{ kg},\\quad g=9.81\\text{ m/s}^2,\\quad l=0.4\\text{ m},\\quad L=0.2\\text{ m}",
+  "125": "\\begin{gathered}F=PA\\\\ F=(2.5\\times10^6)(0.002)\\\\ \\boxed{F=5000\\text{ N}=5\\text{ kN}}\\end{gathered}",
+  "212": "\\begin{gathered}F=kx\\\\ F=2000\\times0.015\\\\ \\boxed{F=30\\text{ N}}\\end{gathered}",
+  "440": "\\begin{gathered}F_0=m\\omega^2x_0\\\\ F_0=0.5(125.66)^2(0.002)\\\\ \\boxed{F_0\\approx15.79\\text{ N}}\\end{gathered}",
+  "457": "\\begin{gathered}F=PA\\\\ F=1.5\\times10^6\\times4\\times10^{-3}\\\\ \\boxed{F=6000\\text{ N}=6\\text{ kN}}\\end{gathered}",
+  "461": "\\begin{gathered}x=4\\times10^{-3}\\text{ m}\\\\ F=kx\\\\ F=5000\\times0.004\\\\ \\boxed{F=20\\text{ N}}\\end{gathered}",
+  "469": "\\begin{gathered}A=200\\times10^{-6}\\text{ m}^2,\\qquad E=200\\times10^9\\text{ Pa}\\\\ \\varepsilon=\\frac{P}{AE}\\\\ \\varepsilon= \\frac{10,000} {(200\\times10^{-6})(200\\times10^9)}\\\\ \\boxed{\\varepsilon=2.5\\times10^{-4}}\\end{gathered}",
+  "474": "\\begin{gathered}\\omega=2\\pi f=2\\pi(50)=314.16\\text{ rad/s}\\\\ F_0=m\\omega^2x_0\\\\ F_0=0.2(314.16)^2(0.001)\\\\ \\boxed{F_0=19.74\\text{ N}}\\end{gathered}",
+  "477": "\\begin{gathered}FL=mgl\\\\ F=\\frac{10(9.81)(0.25)}{0.5}\\\\ \\boxed{F=49.05\\text{ N}}\\end{gathered}"
+ },
+ "cells": {
+  "479": {
+   "sig": "Topic|Formula",
+   "set": {
+    "1,1": "F=ma",
+    "2,1": "FL=mgl",
+    "3,1": "F=\\dfrac{mgl}{L}",
+    "4,1": "F=PA",
+    "5,1": "F=kx",
+    "6,1": "\\varepsilon=\\dfrac{P}{AE}",
+    "7,1": "k=\\dfrac{EA}{L}",
+    "8,1": "\\varepsilon=\\dfrac{6PL}{Ebt^2}",
+    "9,1": "k=\\dfrac{Ebt^3}{4L^3}",
+    "10,0": {
+     "text": "Circular ring strain at \\(90^\\circ\\)"
+    },
+    "10,1": "\\varepsilon_{90^\\circ}=\\dfrac{1.09Vr}{Ebt^2}",
+    "11,0": {
+     "text": "Circular ring strain at \\(39.6^\\circ\\)"
+    },
+    "11,1": "\\varepsilon_{39.6^\\circ}=\\dfrac{2.31Hr}{Ebt^2}",
+    "12,1": "Q=d_pF",
+    "13,1": "V=\\dfrac{Q}{C_p}",
+    "14,1": "GF=\\dfrac{\\Delta R/R}{\\varepsilon}",
+    "15,1": "a_0=\\omega^2x_0",
+    "16,1": "F_0=m\\omega^2x_0",
+    "17,1": "\\omega=2\\pi f"
+   }
+  }
+ },
+ "text": {
+  "This tool illustrates the hydraulic relation . It can also help you understand the role of effective area in pressure-based force measurement.": "This tool illustrates the hydraulic relation \\(F=PA\\). It can also help you understand the role of effective area in pressure-based force measurement."
+ }
+}

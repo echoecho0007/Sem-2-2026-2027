@@ -1,0 +1,57 @@
+{
+ "at": {
+  "77": "Here, MSR is the main-scale reading immediately before the vernier zero, and \\(n\\) is the coinciding vernier division number.",
+  "156": "\\(h\\) = height of the slip-gauge stack.",
+  "157": "\\(L\\) = distance between roller centres.",
+  "158": "\\(\\theta\\) = angle of inclination.",
+  "186": "where \\(x\\) is the wiper displacement from the reference end and \\(L\\) is the total track length.",
+  "211": "\\(C\\) = capacitance.",
+  "212": "\\(\\varepsilon\\) = permittivity of the dielectric.",
+  "213": "\\(A\\) = overlapping plate area.",
+  "214": "\\(d\\) = distance between plates.",
+  "220": "\\(Q\\) = generated charge.",
+  "221": "\\(d_p\\) = piezoelectric charge coefficient.",
+  "222": "\\(F\\) = applied force.",
+  "223": "\\(C_p\\) = sensor capacitance.",
+  "231": "where \\(\\varepsilon\\) is mechanical strain.",
+  "243": "Compressed air is supplied at a controlled pressure \\(P_s\\).",
+  "335": "For small relative angles \\(\\theta\\), a useful approximation is:",
+  "338": "\\(S\\) = fringe spacing.",
+  "339": "\\(p\\) = grating pitch.",
+  "340": "\\(\\theta\\) = small relative angle in radians.",
+  "387": "\\(L\\) = evaluation length.",
+  "388": "\\(y(x)\\) = profile deviation from the mean line.",
+  "429": "\\(A\\) = measured area.",
+  "430": "\\(A_o\\) = zero-circle area for the instrument setting.",
+  "431": "\\(C\\) = planimeter calibration constant.",
+  "432": "\\(N\\) = number of wheel revolutions.",
+  "435": "where \\(D\\) is the wheel diameter and \\(R\\) is the relevant tracer-arm length in the stated arrangement.",
+  "438": "Calibration constant \\(C=7.49\\ \\mathrm{cm^2}\\) per revolution.",
+  "439": "Wheel revolutions \\(N=3.82\\)."
+ },
+ "math": {
+  "Q=d_pFV=\\frac{Q}{C_p}": "Q=d_pF,\\qquad V=\\frac{Q}{C_p}",
+  "A=CNA=7.49\\times3.82\\boxed{A=28.61\\ \\text{cm}^2}": "\\begin{gathered}A=CN\\\\ A=7.49\\times3.82\\\\ \\boxed{A=28.61\\ \\text{cm}^2}\\end{gathered}"
+ },
+ "cells": {
+  "475": {
+   "sig": "Topic|Formula",
+   "set": {
+    "1,1": "LC=1\\ \\text{MSD}-1\\ \\text{VSD}",
+    "2,1": "\\text{Reading}=\\text{MSR}+n(LC)",
+    "3,1": "LC=\\dfrac{\\text{Pitch}}{\\text{No. of circular-scale divisions}}",
+    "4,1": "\\text{Sleeve reading}+\\text{Thimble reading}\\times LC",
+    "5,1": "\\sin\\theta=h/L",
+    "6,1": "V_o=V_i\\dfrac{x}{L}",
+    "7,1": "C=\\dfrac{\\varepsilon A}{d}",
+    "8,1": "GF=\\dfrac{\\Delta R/R}{\\varepsilon}",
+    "9,1": "Q=d_pF",
+    "10,1": "d=N\\dfrac{\\lambda}{2}",
+    "11,1": "S\\approx\\dfrac{p}{\\theta}",
+    "12,1": "R_a=\\dfrac1L\\int_0^L|y(x)|\\,dx",
+    "13,1": "A=CN",
+    "14,1": "A=A_o+CN"
+   }
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "at": {
+  "16": "\\(X_0\\) = displacement amplitude.",
+  "17": "\\(\\omega\\) = angular frequency in rad/s.",
+  "18": "\\(t\\) = time in seconds.",
+  "21": "where \\(f\\) is frequency in hertz.",
+  "93": "For a Michelson arrangement, a mirror displacement \\(d\\) changes the round-trip optical path by \\(2d\\).",
+  "117": "The book gives the approximate fringe spacing for a small angle \\(\\theta\\):",
+  "120": "\\(S\\) = fringe spacing.",
+  "121": "\\(p\\) = grating pitch.",
+  "122": "\\(\\theta\\) = small relative angle in radians.",
+  "135": "Seismic mass \\(m\\).",
+  "136": "Spring of stiffness \\(k\\).",
+  "137": "Damper with damping coefficient \\(c\\).",
+  "143": "\\(x\\) = absolute displacement of the instrument base.",
+  "144": "\\(y\\) = absolute displacement of the seismic mass.",
+  "145": "\\(z=y-x\\) = displacement of the mass relative to the base.",
+  "149": "The absolute motion of the mass is \\(y(t)\\).",
+  "180": "For harmonic base excitation, the steady-state relative-displacement amplitude is \\(Z_0\\).",
+  "186": "At high frequency ratios, where \\(r=\\omega/\\omega_n\\) is sufficiently greater than 1, the amplitude ratio approaches 1:",
+  "191": "The textbook's practical guideline is that displacement measurement is suitable at frequencies well above the natural frequency (\\(\\omega\\gg\\omega_n\\), i.e. \\(r\\gg1\\)), with damping ratio around 0.7. The natural frequency should be low, which can be achieved using a soft spring.",
+  "206": "The textbook's practical guideline is that acceleration measurement is suitable when the vibration frequency is well below the natural frequency (\\(\\omega\\ll\\omega_n\\), i.e. \\(r\\ll1\\)). A relatively high natural frequency is desirable, which can be achieved using a stiff spring.",
+  "240": "where \\(d_p\\) is the piezoelectric charge sensitivity.",
+  "241": "If the piezoelectric element has capacitance \\(C_p\\), its output voltage is:",
+  "258": "\\(I\\) = mass moment of inertia about the spin axis.",
+  "259": "\\(\\omega_s\\) = angular velocity of the rotor.",
+  "260": "\\(H\\) = angular momentum.",
+  "263": "where \\(\\Omega\\) is the angular velocity of precession.",
+  "321": "If the accelerometer falls from height \\(h_1\\) and rebounds to height \\(h_2\\), the magnitudes of velocity before and after impact are:",
+  "325": "If the output voltage is \\(e(t)\\), the acceleration sensitivity can be determined from:",
+  "351": "Mass \\(m=0.1\\ \\mathrm{kg}\\).",
+  "352": "Spring stiffness \\(k=1000\\ \\mathrm{N/m}\\)."
+ },
+ "cells": {
+  "367": {
+   "sig": "Quantity|Formula",
+   "set": {
+    "1,1": "\\omega=2\\pi f",
+    "2,1": "V_0=\\omega X_0",
+    "3,1": "A_0=\\omega^2X_0",
+    "4,1": "z=y-x",
+    "5,1": "m\\ddot z+c\\dot z+kz=-m\\ddot x",
+    "6,1": "\\omega_n=\\sqrt{k/m}",
+    "7,1": "c_c=2\\sqrt{mk}",
+    "8,1": "\\zeta=\\dfrac{c}{2\\sqrt{mk}}",
+    "9,1": "r=\\omega/\\omega_n",
+    "10,1": "\\dfrac{Z_0}{X_0}=\\dfrac{r^2}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}",
+    "11,1": "A_0\\approx\\omega_n^2Z_0",
+    "12,1": "d=\\dfrac{N\\lambda}{2}",
+    "13,1": "H=I\\omega_s",
+    "14,1": "T=H\\Omega",
+    "15,1": "v=\\sqrt{2gh}"
+   }
+  }
+ }
+}
