@@ -59,7 +59,7 @@ try{
  }
  // PYL is also covered by the detailed dedicated test; capture its real rendered UI here.
  await nav('Home');await page.getByRole('button',{name:'Open PYL1002',exact:true}).click();await nav('Notes');await page.locator('.chapter-index h1').waitFor();
- await page.locator('main').getByRole('button',{name:/^1\. /}).first().click();await page.locator('.studio-topic').first().waitFor();await page.locator('.pyl-audit').waitFor();await page.screenshot({path:'qa-screenshots/PYL1002-chapter-1.png'});
+ await page.locator('main').getByRole('button',{name:/^1\. /}).first().click();await page.locator('.studio-topic').first().waitFor();await page.locator('.studio-topic').first().waitFor();assert.equal(await page.locator('.pyl-audit').count(),0);await page.screenshot({path:'qa-screenshots/PYL1002-chapter-1.png'});
  const lab=page.locator('.pyl-lab').first();await lab.scrollIntoViewIfNeeded();await page.screenshot({path:'qa-screenshots/PYL1002-lab-1.png'});
  await page.setViewportSize({width:1440,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.screenshot({path:'qa-screenshots/PYL1002-desktop.png'});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS new course browser QA, formula counts, image decode, mobile layout and offline routing');

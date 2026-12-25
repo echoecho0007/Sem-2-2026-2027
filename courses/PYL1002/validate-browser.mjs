@@ -21,12 +21,12 @@ let browser;try{
  await nav('Notes');await page.locator('.chapter-index h1').waitFor();
  for(const [i,d] of lessons.entries()){
   await page.locator('main').getByRole('button',{name:new RegExp('^'+(i+1)+'\\. ')}).first().click();
-  await page.locator('.pyl-audit').waitFor();const P=purified[i];assert.equal(await page.locator('.studio-topic').count(),P.bounds.length);
+  await page.locator('.studio-topic').first().waitFor();assert.equal(await page.locator('.pyl-audit').count(),0);const P=purified[i];assert.equal(await page.locator('.studio-topic').count(),P.bounds.length);
   assert.equal(await page.locator('.numbered-equation').count(),P.chapter.blocks.filter(b=>b.kind==='math').length);
   assert.equal(await page.locator('.math-error').count(),0);assert.equal(await page.locator('.pyl-lab').count(),labs.filter(x=>x.chapter===i+1).length);
   assert.equal(await page.locator('.pyl-figure').count(),d.images.length);assert.equal(await page.locator('.pyl-check').count(),0);assert.equal(await page.locator('.pyl-reveal').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile overflow chapter '+(i+1));
-  if(i===0){await page.locator('.studio-topic-actions button').first().click();await page.locator('.pyl-audit').waitFor();assert((await page.locator('.studio-topic-actions button').first().textContent()).includes('incomplete'));}
+  if(i===0){await page.locator('.studio-topic-actions button').first().click();await page.locator('.studio-topic').first().waitFor();assert.equal(await page.locator('.pyl-audit').count(),0);assert((await page.locator('.studio-topic-actions button').first().textContent()).includes('incomplete'));}
   console.log('PASS chapter',i+1,d.chapter.title);
   await page.getByRole('button',{name:'Back to chapters',exact:true}).click();
  }
