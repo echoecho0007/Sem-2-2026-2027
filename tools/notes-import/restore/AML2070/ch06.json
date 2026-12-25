@@ -1,0 +1,67 @@
+{
+ "at": {
+  "60": "For a distributed normal pressure \\(p(x,y)\\),",
+  "105": "If cadence \\(C\\) is expressed in steps per minute, and average step length is \\(L_s\\), then",
+  "183": "Consider a point mass \\(m\\) attached to a massless rigid leg of length \\(L\\).",
+  "184": "Let \\(\\theta\\) be measured from the upward vertical.",
+  "202": "For sufficiently small \\(\\theta\\),",
+  "218": "At an extreme leg angle \\(\\theta_0\\),",
+  "247": "where \\(d\\) is the distance between the pivot and segment COM.",
+  "252": "For a point mass at distance \\(L\\),",
+  "304": "If the incoming velocity has magnitude \\(v^-\\), and the collision removes the velocity component along the new stance leg, then",
+  "326": "Using metabolic power \\(P_{\\mathrm{met}}\\) and average speed \\(v\\),",
+  "344": "A point mass \\(M\\).",
+  "346": "Uncompressed leg length \\(L_0\\).",
+  "347": "Effective leg stiffness \\(k\\).",
+  "351": "for \\(L<L_0\\).",
+  "390": "If the spring begins uncompressed with downward velocity \\(v_0\\),",
+  "406": "Using \\(F_{\\max}=k\\Delta L\\),",
+  "416": "For symmetric running with \\(D<\\tfrac12\\),",
+  "427": "\\(v\\) is locomotion speed, \\(g\\) is gravitational acceleration and \\(L\\) is a characteristic leg length.",
+  "445": "At \\(v^2=gL\\),",
+  "470": "Integrating from \\(t_0\\) to \\(t_1\\),",
+  "478": "For initial vertical velocity \\(v_0\\),",
+  "532": "\\(\\mathbf M(\\mathbf q)\\) is the mass matrix, \\(\\mathbf h(\\mathbf q,\\dot{\\mathbf q})\\) contains gravitational and velocity-dependent terms, \\(\\mathbf R\\) is the muscle moment-arm matrix, \\(\\mathbf J_c\\) is the contact Jacobian and \\(\\boldsymbol\\lambda\\) contains contact forces.",
+  "614": "A rigid-leg model has length 0.9 m and extreme leg angle \\(\\theta_0=20^\\circ\\)."
+ },
+ "mathAt": {
+  "615": "\\begin{gathered}\\Delta z=L(1-\\cos\\theta_0)\\\\ \\Delta z=0.9(1-\\cos20^\\circ)\\\\ \\boxed{\\Delta z=0.0543\\text{ m}}\\end{gathered}"
+ },
+ "cells": {
+  "650": {
+   "set": {
+    "1,1": "\\mathbf r_{COM}=\\dfrac{\\sum_im_i\\mathbf r_i}{M}",
+    "2,1": "M\\ddot{\\mathbf r}_{COM}=\\mathbf F_{GRF}+M\\mathbf g",
+    "3,1": "x_{COP}=\\dfrac{\\int_Ax\\,p\\,dA}{\\int_Ap\\,dA}",
+    "4,1": "v=\\dfrac{L_{\\mathrm{stride}}}{T_{\\mathrm{stride}}}",
+    "5,1": "L_{\\mathrm{stride}}=2L_s",
+    "6,1": "T_{\\mathrm{stride}}=1/f_{\\mathrm{stride}}",
+    "7,1": "D=\\dfrac{t_c}{T_{\\mathrm{stride}}}",
+    "8,1": "a_z=\\dfrac{F_z-Mg}{M}",
+    "9,1": "\\mathbf J=\\int\\mathbf F\\,dt",
+    "10,1": "\\int(F_z-Mg)\\,dt=M\\Delta v_z",
+    "11,1": "\\int_0^{T}F_z\\,dt=MgT",
+    "12,1": "\\ddot\\theta=\\dfrac gL\\sin\\theta",
+    "13,1": "\\ddot\\theta\\approx\\dfrac gL\\theta",
+    "14,1": "\\Delta z=L(1-\\cos\\theta_0)",
+    "15,1": "\\omega_n=\\sqrt{mgd/I}",
+    "16,1": "E_k=\\tfrac12Mv_{COM}^2",
+    "17,1": "E_p=Mgz_{COM}",
+    "18,1": "R=\\dfrac{W_k+W_p-W_{\\mathrm{ext}}}{W_k+W_p}",
+    "19,1": "\\Delta E=\\tfrac12M(v^{-2}-v^{+2})",
+    "20,1": "COT=\\dfrac{E_{\\mathrm{met}}}{Mgd}",
+    "21,1": "Fr=\\dfrac{v^2}{gL}",
+    "22,1": "Fr_1=Fr_2",
+    "23,1": "F_s=k(L_0-L)",
+    "24,1": "\\Delta y_{eq}=Mg/k",
+    "25,1": "\\omega_n=\\sqrt{k/M}",
+    "26,1": "U=\\tfrac12k\\Delta L^2",
+    "27,1": "k_{\\mathrm{leg}}=F_{\\max}/\\Delta L",
+    "28,1": "z(t)=z_0+v_0t-\\tfrac12gt^2",
+    "29,1": "v_z(t)=v_0-gt",
+    "30,1": "P_j=M_j\\omega_j",
+    "31,1": "W_j=\\int M_j\\omega_j\\,dt"
+   }
+  }
+ }
+}

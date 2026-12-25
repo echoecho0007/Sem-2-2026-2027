@@ -1,0 +1,136 @@
+{
+ "at": {
+  "56": "Consider fluid between two parallel plates separated by distance \\(h\\).",
+  "57": "The bottom plate is stationary, and the top plate moves with velocity \\(U\\).",
+  "70": "where \\(\\mu\\) is the dynamic viscosity.",
+  "97": "\\(K\\) is the consistency coefficient.",
+  "98": "\\(n\\) is the flow behaviour index.",
+  "110": "where \\(\\tau_y\\) is a fitted yield-stress parameter and \\(\\mu_c\\) is a viscosity parameter.",
+  "123": "At high shear rates, for \\(\\lambda\\dot\\gamma\\gg1\\) and \\(n<1\\),",
+  "125": "The cyan curve shows how effective viscosity changes over five orders of magnitude of shear rate. At low shear rates, viscosity approaches its upper plateau. As shear rate increases, viscosity decreases toward the high-shear plateau. The simulator uses illustrative model parameters and fixes the transition parameter \\(a=2\\).",
+  "152": "If \\(U\\) denotes cross-sectional mean velocity,",
+  "198": "Consider a cylindrical vessel of radius \\(R\\) and length \\(L\\), with inlet pressure \\(p_1\\) and outlet pressure \\(p_2\\).",
+  "261": "Suppose the original radius is \\(R_0\\).",
+  "282": "Integrating from \\(r\\) to \\(R\\), using \\(u(R)=0\\),",
+  "290": "For \\(n=1\\) and \\(K=\\mu\\), these equations reduce to Newtonian Poiseuille flow.",
+  "291": "The dashed grey curve is the Newtonian parabolic velocity profile. The cyan curve is the power-law profile. Both are normalized by their respective maximum velocities. For shear-thinning fluids, the central region becomes flatter than the Newtonian profile. For \\(n=1\\), the two profiles coincide.",
+  "309": "Since \\(Q=\\dfrac{\\pi R^4G}{8\\mu}\\) and \\(\\Delta p=GL\\),",
+  "320": "If the fluid has a model yield stress \\(\\tau_y\\), the central region may remain unsheared.",
+  "327": "For \\(\\xi<1\\), the central region moves with a uniform velocity while the surrounding region undergoes shear.",
+  "328": "For \\(\\xi\\ge1\\), the idealized yield-stress model predicts no flow.",
+  "334": "Integrating from \\(r\\) to \\(R\\),",
+  "338": "for \\(R_c\\le r\\le R\\).",
+  "397": "where \\(R_c\\) is the centreline radius of curvature.",
+  "487": "Consider two stationary plates at \\(y=\\pm h\\).",
+  "498": "Symmetry gives \\(B=0\\).",
+  "499": "Applying no slip at \\(y=\\pm h\\),",
+  "503": "The diagram automatically rescales velocity to emphasize profile shape. Numerical velocities are normalized by \\(G_0/(\\rho\\omega)\\).",
+  "524": "The core velocity therefore lags the pressure gradient by approximately \\(90^\\circ\\).",
+  "573": "At \\(r=R\\),",
+  "673": "Inner core of radius \\(a\\) and viscosity \\(\\mu_c\\).",
+  "674": "Outer plasma annulus of viscosity \\(\\mu_p\\).",
+  "675": "Total tube radius \\(R\\).",
+  "678": "and a common pressure gradient \\(G=-dp/dx\\).",
+  "684": "Using \\(u_p(R)=0\\),",
+  "686": "for \\(a\\le r\\le R\\).",
+  "694": "for \\(0\\le r\\le a\\).",
+  "826": "Increasing the number of divisions refines the rectangular computational mesh. The displayed error follows an illustrative convergence law \\(e\\propto h^p\\), where \\(p\\) is the numerical order. This is a convergence demonstration, not an actual CFD solver or measured error study."
+ },
+ "hide": [
+  790,
+  843
+ ],
+ "cells": {
+  "120": {
+   "set": {
+    "1,0": "\\mu_0",
+    "2,0": "\\mu_\\infty",
+    "3,0": "\\lambda",
+    "4,0": "n",
+    "5,0": "a"
+   }
+  },
+  "177": {
+   "set": {
+    "1,0": "\\rho\\dfrac{\\partial\\mathbf u}{\\partial t}",
+    "2,0": "\\rho(\\mathbf u\\cdot\\nabla)\\mathbf u",
+    "3,0": "-\\nabla p",
+    "4,0": "\\mu\\nabla^2\\mathbf u",
+    "5,0": "\\rho\\mathbf b"
+   }
+  },
+  "441": {
+   "set": {
+    "1,0": "\\alpha\\ll1",
+    "2,0": "\\alpha\\sim1",
+    "3,0": "\\alpha\\gg1"
+   }
+  },
+  "773": {
+   "set": {
+    "1,0": "J_v",
+    "2,0": "L_p",
+    "3,0": "S",
+    "4,0": "P_c,\\ P_i",
+    "5,0": "\\pi_c,\\ \\pi_i",
+    "6,0": "\\sigma"
+   }
+  },
+  "952": {
+   "set": {
+    "1,1": "H=\\dfrac{V_{\\mathrm{RBC}}}{V_{\\mathrm{blood}}}",
+    "2,1": "\\dot\\gamma=\\dfrac{du}{dy}",
+    "3,1": "\\tau=\\mu\\dot\\gamma",
+    "4,1": "\\tau=K\\dot\\gamma^n",
+    "5,1": "\\mu_{\\mathrm{eff}}=K\\dot\\gamma^{n-1}",
+    "6,1": "\\sqrt\\tau=\\sqrt{\\tau_y}+\\sqrt{\\mu_c\\dot\\gamma}",
+    "7,1": "\\nu=\\mu/\\rho"
+   }
+  },
+  "954": {
+   "set": {
+    "1,1": "\\nabla\\cdot\\mathbf u=0",
+    "2,1": "Q=AU",
+    "3,1": "\\dfrac{D}{Dt}=\\dfrac{\\partial}{\\partial t}+\\mathbf u\\cdot\\nabla",
+    "4,1": "\\boldsymbol\\tau=\\mu(\\nabla\\mathbf u+\\nabla\\mathbf u^T)",
+    "5,1": "\\mathrm{Re}=\\dfrac{\\rho UD}{\\mu}",
+    "6,1": "\\mathrm{De}=\\mathrm{Re}\\sqrt{\\dfrac{D}{2R_c}}",
+    "7,1": "L_e\\approx0.06\\,\\mathrm{Re}\\,D"
+   }
+  },
+  "956": {
+   "set": {
+    "1,1": "u(r)=\\dfrac{G}{4\\mu}(R^2-r^2)",
+    "2,1": "Q=\\dfrac{\\pi R^4\\Delta p}{8\\mu L}",
+    "3,1": "R_h=\\dfrac{8\\mu L}{\\pi R^4}",
+    "4,1": "U=\\dfrac{GR^2}{8\\mu}",
+    "5,1": "u_{\\max}=2U",
+    "6,1": "\\tau_w=\\dfrac{GR}{2}",
+    "7,1": "\\tau_w=\\dfrac{4\\mu Q}{\\pi R^3}",
+    "8,1": "P=\\Delta p\\,Q",
+    "9,1": "R_c=\\dfrac{2\\tau_y}{G}"
+   }
+  },
+  "958": {
+   "set": {
+    "1,1": "\\omega=2\\pi f",
+    "2,1": "\\alpha=R\\sqrt{\\dfrac{\\omega\\rho}{\\mu}}",
+    "3,1": "\\delta=\\sqrt{\\dfrac{2\\nu}{\\omega}}",
+    "4,1": "\\dfrac{\\delta}{R}=\\dfrac{\\sqrt2}{\\alpha}",
+    "5,1": "\\alpha_n=\\alpha\\sqrt n",
+    "6,1": "\\mathrm{TAWSS}=\\dfrac1T\\int_0^T|\\boldsymbol\\tau_w|\\,dt"
+   }
+  },
+  "960": {
+   "set": {
+    "1,1": "H_T<H_D",
+    "2,1": "\\mu_{\\mathrm{app}}=\\dfrac{\\pi R^4\\Delta p}{8QL}",
+    "3,1": "Q=\\dfrac{\\pi G}{8}\\left[\\dfrac{R^4-a^4}{\\mu_p}+\\dfrac{a^4}{\\mu_c}\\right]",
+    "4,1": "R=\\sum_iR_i",
+    "5,1": "\\dfrac1R=\\sum_i\\dfrac1{R_i}",
+    "6,1": "r_0^3=r_1^3+r_2^3",
+    "7,1": "\\tau=RC"
+   }
+  }
+ }
+}
