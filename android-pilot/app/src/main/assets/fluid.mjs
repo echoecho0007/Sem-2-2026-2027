@@ -10,28 +10,32 @@ export function haptic(kind='tick'){try{globalThis.AcademicHaptics?.perform(kind
 // ---- Navigation depth → direction ----
 const DEPTH={Home:0,Attendance:1,Settings:1,Course:1,Notes:2,Tutorials:2,Practice:2,PracticeProblems:2,Formulas:2,Revision:2,Materials:2,Visuals:2,Analysis:2,Chapter:3};
 export const depthOf=p=>DEPTH[p]??2;
-let running=null;
-// Runs fn (which swaps the page DOM) inside a View Transition. Interruptible: a new navigation skips
-// the previous transition instead of waiting for it. Falls back to a CSS entrance animation.
+let running=null,fallbackTimer=0;
+// Native View Transitions capture the visible root only; never capture a
+// chapter-sized main. Shared hero names are owned by one navigation and cleaned
+// on interruption as well as completion.
 export async function pageTransition(dir,fn,{shared=null}={}){
  const root=document.documentElement,main=document.querySelector('main');
- if(running){try{running.skipTransition()}catch{}running=null}
- // Automated functional suites run with page transitions off (like Espresso's animator scale 0) so DOM
- // assertions are deterministic; the motion suite opts back in with window.__forceVT.
+ if(running){const old=running;running=null;old.clean();try{old.t.skipTransition()}catch{}}
+ clearTimeout(fallbackTimer);main?.classList.remove('enter-forward','enter-back','back-gesture','back-release');
+ main?.style.removeProperty('--bp');
  if(reducedMotion()||dir==='none'||(navigator.webdriver&&!globalThis.__forceVT)){await fn();return}
- if(!document.startViewTransition){await fn();if(main&&dir!=='lateral'){main.classList.remove('enter-forward','enter-back');void main.offsetWidth;main.classList.add(dir==='back'?'enter-back':'enter-forward');setTimeout(()=>main.classList.remove('enter-forward','enter-back'),400)}return}
- root.dataset.nav=shared?'shared':dir;
- if(shared)shared.style.viewTransitionName='course-hero';
- const t=document.startViewTransition(async()=>{if(shared)shared.style.viewTransitionName='';await fn();
-  const hero=shared&&document.querySelector('main .ch-head');if(hero)hero.style.viewTransitionName='course-hero'});
- running=t;window.__lastVT=t;
- t.finished.finally(()=>{if(running===t){running=null;delete root.dataset.nav}document.querySelectorAll('main .ch-head').forEach(h=>h.style.viewTransitionName='')});
+ if(!document.startViewTransition){await fn();if(main&&dir!=='lateral'){main.classList.add(dir==='back'?'enter-back':'enter-forward');fallbackTimer=setTimeout(()=>main.classList.remove('enter-forward','enter-back'),250)}return}
+ const source=shared?.source?.isConnected?shared.source:null;
+ root.dataset.nav=source?'shared':dir;
+ if(source)source.style.viewTransitionName='course-hero';
+ let target=null,record;
+ const t=document.startViewTransition(async()=>{if(running===record&&source)source.style.viewTransitionName='';await fn();
+  if(running===record&&source){target=main?.querySelector(shared.target);if(target)target.style.viewTransitionName='course-hero'}});
+ record={t,clean(){if(source)source.style.viewTransitionName='';if(target)target.style.viewTransitionName='';if(running===record||!running)delete root.dataset.nav}};
+ running=record;window.__lastVT=t;
+ const finish=()=>{if(running===record){record.clean();running=null}};
+ t.ready.catch(()=>{});t.finished.then(finish,finish);
  try{await t.updateCallbackDone}catch{}
 }
-
 // ---- Visual continuity: per-destination scroll memory ----
 const scrolls=new Map();
-export function rememberScroll(key){scrolls.set(key,window.scrollY)}
+export function rememberScroll(key){scrolls.delete(key);scrolls.set(key,window.scrollY);if(scrolls.size>100)scrolls.delete(scrolls.keys().next().value)}
 export function restoreScroll(key,fallback=0){const y=scrolls.get(key);window.scrollTo(0,y??fallback);return y!=null}
 
 // ---- Fluid numerical updates: interpolates display text; the final (confirmed) value is set exactly. ----
@@ -64,20 +68,22 @@ function installCollapsingHeader(){const h=document.querySelector('body>header')
 
 // ---- Predictive back bridge (Android 14+: progress events from OnBackAnimationCallback) ----
 function installPredictiveBack(){
- const report=()=>{const page=document.querySelector('main')?.dataset.page;const open=!!document.querySelector('dialog[open], .ps:not([hidden]), .dv');
-  const on=open||(page&&page!=='Home');try{globalThis.AcademicNav?.setBackEnabled(on)}catch{}};
+ let lastReport=null,reportPending=false,gesture=0,cancelTimer=0;
+ const report=()=>{reportPending=false;const page=document.querySelector('main')?.dataset.page;const open=!!document.querySelector('dialog[open], .ps:not([hidden]), .dv');
+  const on=Boolean(open||(page&&page!=='Home'));if(on===lastReport)return;lastReport=on;try{globalThis.AcademicNav?.setBackEnabled(on)}catch{}};
+ const queueReport=()=>{if(!reportPending){reportPending=true;queueMicrotask(report)}};
  globalThis.__academicSyncBack=report;
- new MutationObserver(report).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','data-page']});
+ // Only relevant overlay/route mutations need a native bridge notification.
+ const relevant=n=>n.nodeType===1&&(n.matches('dialog,.ps,.dv,main')||!!n.querySelector('dialog,.ps,.dv'));
+ new MutationObserver(records=>{if(records.some(r=>r.type==='attributes'?(r.target.matches('dialog,.ps,main')):[...r.addedNodes,...r.removedNodes].some(relevant)))queueReport()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','data-page']});
  document.addEventListener('academic:navigated',report);report();
  globalThis.__academicBackGesture=(phase,progress,edge)=>{const m=document.querySelector('main');if(!m)return;
-  // Overlays (sheets, search, viewer, drawer) close instantly on commit; only full pages preview.
-  if(document.querySelector('dialog[open], .ps:not([hidden]), .dv')||reducedMotion()){m.classList.remove('back-gesture');return}
-  if(phase==='start'){m.classList.remove('back-release');m.classList.add('back-gesture');m.style.setProperty('--be',edge===1?-1:1);m.style.setProperty('--bp',0)}
+  if(document.querySelector('dialog[open], .ps:not([hidden]), .dv')||reducedMotion()){m.classList.remove('back-gesture','back-release');return}
+  if(phase==='start'){gesture++;clearTimeout(cancelTimer);m.classList.remove('back-release');m.classList.add('back-gesture');m.style.setProperty('--be',edge===1?-1:1);m.style.setProperty('--bp',0)}
   else if(phase==='progress'){m.classList.add('back-gesture');m.style.setProperty('--bp',Math.max(0,Math.min(1,progress)))}
-  else if(phase==='cancel'){m.classList.add('back-release');m.style.setProperty('--bp',0);setTimeout(()=>m.classList.remove('back-gesture','back-release'),260)}
-  else if(phase==='commit'){m.classList.remove('back-gesture','back-release');m.style.removeProperty('--bp')}};
+  else if(phase==='cancel'){const token=++gesture;clearTimeout(cancelTimer);m.classList.add('back-release');m.style.setProperty('--bp',0);cancelTimer=setTimeout(()=>{if(token===gesture)m.classList.remove('back-gesture','back-release')},250)}
+  else if(phase==='commit'){gesture++;clearTimeout(cancelTimer);m.classList.remove('back-gesture','back-release');m.style.removeProperty('--bp')}};
 }
-
 // ---- Exit animations for dialogs (drawer + sheets): close after the exit animation, interruptible ----
 export function animatedClose(d,cls='is-closing',ms=210){if(!d?.open)return;if(reducedMotion()){d.close();return}
  if(d.classList.contains(cls))return;d.inert=true;d.classList.add(cls);setTimeout(()=>{d.classList.remove(cls);d.inert=false;if(d.open)d.close()},ms)}

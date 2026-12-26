@@ -14,7 +14,7 @@ export const fmtSize=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':(n/104
 const fmtDate=t=>{if(!t)return 'Date unknown';const d=new Date(t);const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear()};
 export function sortRecords(rs){return [...rs].sort((a,b)=>(a.order??1e12)-(b.order??1e12)||(a.uploaded??0)-(b.uploaded??0)||a.title.localeCompare(b.title))}
 
-export async function pdfLibrary(root,{course,lib,tx,e,button,confirm,prompt,alert,previewDocument,render,extra}){
+export async function pdfLibrary(root,{course,lib,tx,e,button,confirm,prompt,alert,previewDocument,render,extra,isCurrent=()=>true}){
  const L=LIBRARIES[lib];root.classList.add('pdf-library');root.dataset.library=lib;
  const head=e('header',undefined,root);head.className='lib-head';e('h1',L.title,head);e('small',course.code+' · stored on this device · works offline',head);
  const pick=e('input',undefined,root);pick.type='file';pick.accept='application/pdf,.pdf';pick.multiple=true;pick.hidden=true;pick.setAttribute('aria-label',L.upload);
@@ -25,7 +25,7 @@ export async function pdfLibrary(root,{course,lib,tx,e,button,confirm,prompt,ale
   const existing=(await all()).filter(d=>inLibrary(d,course.code,lib));let order=existing.reduce((m,d)=>Math.max(m,d.order??0),0);const now=Date.now();
   await tx('readwrite',s=>{for(const [i,f] of ok.entries())s.put({id:crypto.randomUUID(),title:f.name,course:course.code,library:lib,category:L.title,uploaded:now+i,order:++order,size:f.size,blob:f});return s.count()});
   status.textContent=ok.length+' PDF'+(ok.length>1?'s':'')+' added'+(bad?' · '+bad+' non-PDF file'+(bad>1?'s':'')+' skipped':'');render()};
- const records=sortRecords((await all()).filter(d=>inLibrary(d,course.code,lib)));
+ const records=sortRecords((await all()).filter(d=>inLibrary(d,course.code,lib)));if(!isCurrent())return;
  const list=e('ol',undefined,root);list.className='lib-list';
  if(!records.length){list.remove();const empty=e('div',undefined,root);empty.className='lib-empty';e('p','No '+L.noun+'s yet',empty);e('small','PDFs you upload stay private to '+course.code+' '+L.title+' and are available offline.',empty)}
  const save=async(rs)=>{await tx('readwrite',s=>{rs.forEach((d,i)=>{d.order=i+1;s.put(d)});return s.count()})};

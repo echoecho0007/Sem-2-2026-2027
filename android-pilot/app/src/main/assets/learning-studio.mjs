@@ -82,8 +82,8 @@ export function reader(root,ctx){
   let visible=0,placed=0;for(const b of x.items){if(!bulletless(b,part))block(b,part);if(b.kind==='text'||b.kind==='component')visible++;if(visible>=2+placed*3&&placed<bookFigures.length){const f=bookFigures[placed++];staticFigure(f,part,f.number)}}while(placed<bookFigures.length){const f=bookFigures[placed++];staticFigure(f,part,f.number)}
   for(const lab of labs){let f=e('div',undefined,part);f.className='book-lab';e('small','Interactive exploration',f);visualization(lab.spec,f)}
   const actions=e('div',undefined,part);actions.className='studio-topic-actions';
-  const doneBtn=button(sectionDone.includes(x.id)?'Mark topic incomplete':'Mark topic complete',()=>{ctx.onSection?.(j);onComplete(x.id)},actions);doneBtn.dataset.icon='done';if(sectionDone.includes(x.id))doneBtn.setAttribute('aria-pressed','true');
-  const markBtn=button(marks.includes(x.id)?'Remove bookmark':'Bookmark topic',()=>{ctx.onSection?.(j);onMark(x.id)},actions);markBtn.dataset.icon='mark';if(marks.includes(x.id))markBtn.setAttribute('aria-pressed','true');
+  const doneBtn=button(sectionDone.includes(x.id)?'Mark topic incomplete':'Mark topic complete',()=>{ctx.onSection?.(j);const on=onComplete(x.id);doneBtn.textContent=on?'Mark topic incomplete':'Mark topic complete';doneBtn.setAttribute('aria-pressed',String(on));progress.value+=on?1:-1;progress.setAttribute('aria-label',progress.value+' of '+ss.length+' topics completed')},actions);doneBtn.dataset.icon='done';if(sectionDone.includes(x.id))doneBtn.setAttribute('aria-pressed','true');
+  const markBtn=button(marks.includes(x.id)?'Remove bookmark':'Bookmark topic',()=>{ctx.onSection?.(j);const on=onMark(x.id);markBtn.textContent=on?'Remove bookmark':'Bookmark topic';markBtn.setAttribute('aria-pressed',String(on))},actions);markBtn.dataset.icon='mark';if(marks.includes(x.id))markBtn.setAttribute('aria-pressed','true');
   // "My notes" annotation UI removed by request; stored annotations are preserved.
  }
  ss.forEach(drawSection);
@@ -92,7 +92,7 @@ export function reader(root,ctx){
  if(c.formulas?.length){let formula=e('details',undefined,tools);e('summary','Chapter formulas ('+c.formulas.length+')',formula);for(const f of c.formulas){equation(f.tex,formula);prose(f.conditions??'',formula)}}
  const end=e('div',undefined,page);end.className='studio-end chat-end';
  if(selected>0)button('‹ Previous',()=>openChapter(selected-1,0),end).className='chat-nav';
- const complete=button(done.includes(c.id)?'Mark chapter incomplete':'Mark chapter complete',onChapterComplete,end);complete.className='chat-complete';
+ const complete=button(done.includes(c.id)?'Mark chapter incomplete':'Mark chapter complete',()=>{complete.textContent=onChapterComplete()?'Mark chapter incomplete':'Mark chapter complete'},end);complete.className='chat-complete';
  if(selected<course.chapters.length-1)button('Next ›',()=>openChapter(selected+1,0),end).className='chat-nav';
- requestAnimationFrame(()=>{if(anchor)jump(section,anchor);else if(section>0)jump(section);else window.scrollTo(0,0)});
+ requestAnimationFrame(()=>{if(!toolbar.isConnected)return;if(anchor)jump(section,anchor);else if(section>0)jump(section);else window.scrollTo(0,0)});
 }

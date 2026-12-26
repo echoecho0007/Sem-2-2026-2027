@@ -19,3 +19,4 @@ jobs:
           cp node_modules/katex/dist/katex.min.{js,css} browser-stage/katex/
           cp -r node_modules/katex/dist/fonts browser-stage/katex/
           node tests/navigation-profile.mjs
+          node tests/navigation-attendance.test.mjs

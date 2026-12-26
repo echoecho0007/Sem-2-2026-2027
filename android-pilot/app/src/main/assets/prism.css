@@ -102,7 +102,7 @@ html:not([data-theme=light]) .hub-sheet{background:#000;border:0;border-top:var(
 /* ---------------- Fluid page transitions (View Transitions API) ---------------- */
 /* Page motion uses the viewport-sized root snapshot (not a full-length snapshot of long Notes pages). */
 main{view-transition-name:none}
-header{view-transition-name:appbar}
+body>header{view-transition-name:appbar}
 ::view-transition-group(*){animation-duration:var(--t-page);animation-timing-function:var(--ease-out)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--t-page);animation-timing-function:var(--ease-out)}
 html[data-nav=forward]::view-transition-old(root){animation-name:vt-out-left}
@@ -112,8 +112,8 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-left}
 html[data-nav=lateral]::view-transition-old(root){animation-name:vt-fade-out}
 html[data-nav=lateral]::view-transition-new(root){animation-name:vt-fade-in}
 html[data-nav=shared]::view-transition-old(root){animation:vt-fade-out 180ms var(--ease-exit) both}
-html[data-nav=shared]::view-transition-new(root){animation:vt-fade-in var(--t-shared) var(--ease-out) both}
-::view-transition-group(course-hero){animation-duration:var(--t-shared);animation-timing-function:var(--ease-spring)}
+html[data-nav=shared]::view-transition-new(root){animation:vt-fade-in var(--t-page) var(--ease-out) both}
+::view-transition-group(course-hero){animation-duration:var(--t-page);animation-timing-function:var(--ease-out)}
 @keyframes vt-in-right{from{transform:translateX(28%);opacity:0}}
 @keyframes vt-out-left{to{transform:translateX(-12%) scale(.97);opacity:0}}
 @keyframes vt-in-left{from{transform:translateX(-12%) scale(.97);opacity:0}}
@@ -124,7 +124,7 @@ html[data-nav=shared]::view-transition-new(root){animation:vt-fade-in var(--t-sh
 main.enter-forward{animation:vt-in-right var(--t-page) var(--ease-out)}
 main.enter-back{animation:vt-in-left var(--t-page) var(--ease-out)}
 /* Predictive back: page follows the gesture */
-main.back-gesture{transform-origin:50% 50%;transform:translateX(calc(var(--bp,0)*var(--be,1)*32px)) scale(calc(1 - var(--bp,0)*.08));border-radius:calc(var(--bp,0)*28px);overflow:hidden;transition:none}
+main.back-gesture{transform-origin:50% 50%;transform:translateX(calc(var(--bp,0)*var(--be,1)*32px)) scale(calc(1 - var(--bp,0)*.08));border-radius:calc(var(--bp,0)*28px);transition:none}
 main.back-release{transition:transform var(--t-expand) var(--ease-out),border-radius var(--t-expand) var(--ease-out)}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}main.enter-forward,main.enter-back{animation:none}}
 

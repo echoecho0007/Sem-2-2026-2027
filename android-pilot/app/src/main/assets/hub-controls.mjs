@@ -21,13 +21,13 @@ function sheet(title,kicker='ACADEMIC HUB',trigger=null){
  current=state;trigger?.setAttribute('aria-expanded','true');d.showModal();dragDismiss(d,content,()=>state.finish(null));return state;
 }
 export function closeHubDialog(){if(!current)return false;current.finish(null);return true}
-function commit(n,v){if(!n.isConnected)return;haptic('tick');n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));refreshControls()}
+function commit(n,v){if(!n.isConnected)return;haptic('tick');n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));if(n.isConnected)refreshControls(n.closest('main')??document)}
 function titleFor(n){let label=n.getAttribute('aria-label');if(label)return label;const l=n.labels?.[0];if(l){const c=l.cloneNode(true);c.querySelectorAll('select,input,textarea,button,.hub-control').forEach(x=>x.remove());label=c.textContent.trim()}return label||n.getAttribute('placeholder')||(n.tagName==='SELECT'?'Select an option':n.type==='date'?'Choose date':n.type==='time'?'Choose time':'Choose file')}
 const pad=n=>String(n).padStart(2,'0');
 const formatDate=v=>v?new Date(v+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Choose date';
 function labelValue(n){if(n.tagName==='SELECT')return n.selectedOptions[0]?.textContent||'Choose option';if(n.type==='date')return formatDate(n.value);if(n.type==='file')return n.files?.[0]?.name||'Choose a local file';return n.value||'Choose time'}
 function sync(n){let b=n.parentElement?.querySelector(':scope > .hub-control-trigger');if(!b)return;let txt=b.querySelector('.hub-control-value'),v=labelValue(n);if(txt.textContent!==v)txt.textContent=v;if(b.disabled!==n.disabled)b.disabled=n.disabled;if(b.getAttribute('aria-disabled')!==String(n.disabled))b.setAttribute('aria-disabled',String(n.disabled));if(b.getAttribute('aria-description')!==v)b.setAttribute('aria-description',v)}
-export function refreshControls(){document.querySelectorAll('[data-hub-control]').forEach(sync)}
+export function refreshControls(root=document){if(root.matches?.('[data-hub-control]'))sync(root);root.querySelectorAll('[data-hub-control]').forEach(sync)}
 function selectSheet(n,trigger,title){let s=sheet(title,'SELECT / WORKSPACE',trigger);
  const list=el('div','hub-option-list',s.content);list.setAttribute('role','listbox');list.setAttribute('aria-label',title);
  let entries=[...n.options];if(entries.length>=9){let q=el('input','hub-option-search',s.content);q.type='search';q.placeholder='Find an option';q.setAttribute('aria-label','Find an option');s.content.insertBefore(q,list);q.oninput=()=>draw(q.value)}
@@ -63,7 +63,17 @@ function enhance(n){if(n.dataset.hubControl||n.multiple||n.closest('.hub-sheet')
  el('span','hub-control-symbol',trigger,n.type==='date'?'▦':n.type==='time'?'◷':n.type==='file'?'↥':'◈');el('span','hub-control-value',trigger,labelValue(n));el('span','hub-control-chevron',trigger,n.type==='file'?'＋':'⌄');
  n.addEventListener('input',()=>sync(n));n.addEventListener('change',()=>sync(n));sync(n)
 }
-export function installControls(){if(installed)return;installed=true;const scan=()=>{document.querySelectorAll('select,input[type=date],input[type=time],input[type=file]').forEach(enhance);refreshControls()};new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.type==='attributes'))scan()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});scan()}
+export function installControls(){if(installed)return;installed=true;
+ const selector='select,input[type=date],input[type=time],input[type=file]';
+ // Scan added subtrees only. Numerical text animations and lazy math/diagram
+ // inserts must not cause repeated document-wide control initialization.
+ const visit=(node,set)=>{if(node.nodeType!==1)return;if(node.matches(selector))set.add(node);node.querySelectorAll(selector).forEach(n=>set.add(n))};
+ new MutationObserver(records=>{const controls=new Set();for(const r of records){if(r.type==='attributes'){if(r.target.matches(selector))controls.add(r.target);continue}
+  const select=r.target.nodeType===1?r.target.closest('select'):null;if(select)controls.add(select);
+  for(const n of r.addedNodes)visit(n,controls);
+ }for(const n of controls)if(n.isConnected){enhance(n);sync(n)}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+ document.querySelectorAll(selector).forEach(enhance);refreshControls();
+}
 function message(title,message,kind,initial=''){let s=sheet(title,'ACADEMIC HUB / ACTION');el('p','hub-message',s.content,message);let input;if(kind==='prompt'){input=el('input','hub-message-input',s.content);input.value=initial;input.setAttribute('aria-label','New name');input.addEventListener('keydown',e=>{if(e.key==='Enter')s.finish(input.value)})}const f=el('div','hub-sheet-actions',s.content);if(kind!=='alert')btn(f,'Cancel','hub-secondary',()=>s.finish(null));btn(f,kind==='alert'?'OK':kind==='prompt'?'Save':'Confirm','hub-primary',()=>s.finish(kind==='prompt'?input.value:true));if(input)input.focus();return s.promise}
 export const hubConfirm=async messageText=>Boolean(await message('Confirm action',String(messageText),'confirm'));
 export const hubAlert=messageText=>message('Notice',String(messageText),'alert');
