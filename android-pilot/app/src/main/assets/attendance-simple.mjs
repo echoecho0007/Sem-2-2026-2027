@@ -26,7 +26,7 @@ export function simpleAttendance(root,{e,button,render,courseCode,courseCodes,ca
  const hint=e('p',undefined,summary);hint.className='as-hint';
  function updateSummary(){percent.textContent=st.percent===null?'—':st.percent.toFixed(1)+'%';total.textContent=st.n?st.p+' of '+st.n+' counted classes':'No classes marked yet';
   for(const k of Object.keys(metrics))metrics[k].textContent=String(k==='excused'?st.excused+st.cancelled:st[k]);
-  bar.style.visibility=st.n?'visible':'hidden';fill.style.width=(st.percent??0)+'%';hint.hidden=target===null||st.required===null;hint.textContent=hint.hidden?'':st.possible?(st.safe+' more absences allowed to stay at '+target+'%'):'Target of '+target+'% can no longer be reached';
+  bar.style.visibility=st.n?'visible':'hidden';fill.style.width=(st.percent??0)+'%';hint.hidden=target===null;hint.style.visibility=st.required===null?'hidden':'visible';hint.textContent=st.required===null?'':st.possible?(st.safe+' more absences allowed to stay at '+target+'%'):'Target of '+target+'% can no longer be reached';
  }
  updateSummary();
  const days=e('section',undefined,root);days.className='as-days';const dh=e('div',undefined,days);dh.className='as-section-head';e('h2','Class days',dh);e('small','Tap the days this course meets',dh);

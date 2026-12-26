@@ -48,9 +48,36 @@ try {
    await page.reload();await page.locator('.home-course-card').first().waitFor();
    await page.getByRole('button',{name:'Open '+code,exact:true}).click();await page.locator('.ch-attendance').click();await page.locator('.as-row').nth(16).waitFor();
    assert.equal(await page.locator('.as-row').nth(16).locator('[data-status="present"]').getAttribute('aria-pressed'),'true');
+   if(theme==='dark'){
+    await page.getByRole('button',{name:'Advanced tools',exact:true}).click();
+    await page.locator('.att-tabs').getByRole('button',{name:'History',exact:true}).click();
+    const session=page.locator('.att-session[data-att-id]').nth(12);
+    await session.waitFor();
+    for(const status of ['present','absent','excused','cancelled','unmarked']) await mark(session,status,status);
+    await page.evaluate(()=>window.academicBack());await page.locator('.as-row').nth(16).waitFor();
+   }
    await home();console.log('Attendance scroll/persistence PASS',theme,code,a.before);
   }
   assert.deepEqual(errors,[]);await page.close();
  }
+ // On the native View Transition path, interrupt a forward transition before
+ // the update callback; the newest intent must win and the stack stay coherent.
+ const rapid=await browser.newPage({viewport:{width:393,height:852},reducedMotion:'no-preference'});
+ const errors=[];rapid.on('pageerror',e=>errors.push(e.message));await rapid.addInitScript(()=>window.__forceVT=true);
+ await rapid.goto(origin);await rapid.locator('.home-course-card').first().waitFor();
+ for(const code of codes){
+  await rapid.evaluate(code=>{document.querySelector('.home-course-card[data-code="'+code+'"] .home-course-open').click();window.academicBack()},code);
+  await rapid.waitForFunction(()=>document.querySelector('main').dataset.page==='Home');
+  await rapid.evaluate(async()=>{try{await window.__lastVT?.finished}catch{}});
+  assert.equal(await rapid.locator('.home-course-card').count(),7);
+ }
+ await rapid.getByRole('button',{name:'Open AML2050',exact:true}).click();
+ await rapid.locator('.ch-notes-open').click();await rapid.locator('.ci-row').last().waitFor();
+ await rapid.evaluate(async()=>{try{await window.__lastVT?.finished}catch{}});
+ const index=rapid.locator('.ci-row').last();await index.scrollIntoViewIfNeeded();const indexY=await rapid.evaluate(()=>scrollY);
+ await index.click();await rapid.locator('.studio-topic').first().waitFor();await rapid.evaluate(async()=>{try{await window.__lastVT?.finished}catch{}});
+ await rapid.evaluate(()=>window.academicBack());await rapid.locator('.ci-row').last().waitFor();await rapid.evaluate(async()=>{try{await window.__lastVT?.finished}catch{}});
+ assert(Math.abs(await rapid.evaluate(()=>scrollY)-indexY)<=4,'Notes index scroll restoration');
+ assert.deepEqual(errors,[]);await rapid.close();
  console.log('NAVIGATION_ATTENDANCE PASS');
 } finally {await browser.close();server.close()}
