@@ -7,6 +7,7 @@ import {renderFigure} from './notes-figures.mjs';
 import {isBareTex,splitTexCaption,delimitInline,normTex} from './math.mjs';
 import {applyNotesTheme} from './notes-theme.mjs';
 import {purifyChat} from './courses/purify.mjs';
+import {refreshControls} from './hub-controls.mjs';
 
 const cache=new Map();
 export async function loadChapter(course,i){
@@ -34,21 +35,21 @@ function inlineMath(text,parent,equation){
 
 export function chatReader(root,ctx){
  const {course,e,button,equation,prose,get,put,index,section,marks,sectionDone,done,onMark,onComplete,onChapterComplete,openChapter,goIndex,onSection,anchor}=ctx;
- const m=course.notes.manifest.chapters[index];
+ const m=course.notes.manifest.chapters[index];const savedMarks=new Set(marks),savedDone=new Set(sectionDone);let disposed=false,dispose=()=>{};ctx.registerCleanup?.(()=>{disposed=true;dispose()});
  root.classList.add('studio-workspace','chat-reader','notes-v2');
  const toolbar=e('div',undefined,root);toolbar.className='studio-toolbar chat-bar';
  const back=button('‹',goIndex,toolbar);back.className='chat-back';back.setAttribute('aria-label','Back to chapters');
  const titleBox=e('div',undefined,toolbar);titleBox.className='chat-bar-title';e('small','Chapter '+m.number+' · '+(index+1)+' of '+course.notes.manifest.chapters.length,titleBox);e('strong',m.title,titleBox);
  const navigation=e('div',undefined,toolbar);navigation.className='studio-navigation';const nav=e('select',undefined,navigation);nav.setAttribute('aria-label','Current section');
  for(const [i,x] of m.sections.entries()){const o=e('option',x.title,nav);o.value=String(i)}nav.value=String(section);
- const progress=e('progress',undefined,root);progress.className='chat-progress';progress.max=m.sections.length;progress.value=m.sections.filter(x=>sectionDone.includes(x.id)).length;progress.setAttribute('aria-label',progress.value+' of '+m.sections.length+' topics completed');
+ const progress=e('progress',undefined,root);progress.className='chat-progress';progress.max=m.sections.length;progress.value=m.sections.filter(x=>savedDone.has(x.id)).length;progress.setAttribute('aria-label',progress.value+' of '+m.sections.length+' topics completed');
  const page=e('div',undefined,root);page.className='studio-stream chat-thread';
  const loading=e('p','Loading chapter…',page);loading.className='notes-loading';
- loadChapter(course,index).then(ch=>{loading.remove();render(ch)}).catch(err=>{loading.textContent='This chapter could not be loaded: '+err.message});
+ loadChapter(course,index).then(ch=>{if(disposed||!toolbar.isConnected)return;loading.remove();render(ch)}).catch(err=>{if(disposed)return;loading.textContent='This chapter could not be loaded: '+err.message});
 
  function render(ch){
   const theme=applyNotesTheme(root,course.code);
-  {const cur=nav.value;nav.replaceChildren();for(const [i,x] of m.sections.entries()){const o=e('option',x.title,nav);o.value=String(i)}nav.value=m.sections[+cur]?cur:'0';progress.max=m.sections.length;progress.value=m.sections.filter(x=>sectionDone.includes(x.id)).length}
+  {const cur=nav.value;nav.replaceChildren();for(const [i,x] of m.sections.entries()){const o=e('option',x.title,nav);o.value=String(i)}nav.value=m.sections[+cur]?cur:'0';progress.max=m.sections.length;progress.value=m.sections.filter(x=>savedDone.has(x.id)).length}
   const ask=e('div',undefined,page);ask.className='chat-user';e('p','Chapter '+m.number+' · '+m.title,ask);
   const reply=e('div',undefined,page);reply.className='chat-reply';
   const who=e('div',undefined,reply);who.className='chat-author';e('span','✦',who).setAttribute('aria-hidden','true');e('span',course.code,who);
@@ -65,23 +66,23 @@ export function chatReader(root,ctx){
    actions(s,j,part);theme?.refresh();};
   const io=new IntersectionObserver(entries=>{for(const en of entries)if(en.isIntersecting)fill(Number(en.target.dataset.index))},{rootMargin:'1800px 0px 1800px 0px'});
   shells.forEach(s=>io.observe(s));
-  ctx.registerCleanup?.(()=>{io.disconnect();theme?.destroy()});
+  dispose=()=>{io.disconnect();theme?.destroy()};
   const tools=e('details',undefined,page);tools.className='chat-tools';e('summary','Find in chapter',tools);
   const search=e('input',undefined,tools);search.type='search';search.placeholder='Find in chapter';search.setAttribute('aria-label','Find in chapter');const found=e('div',undefined,tools);
   search.oninput=()=>{found.replaceChildren();const q=search.value.toLowerCase().trim();if(q.length<2)return;let n=0;for(const [j,s] of secs.entries()){if(JSON.stringify(ch.blocks.slice(s.start,s.end)).toLowerCase().includes(q)){button(s.title,()=>jump(j),found);if(++n>40)break}}if(!n)e('p','No matches in this chapter.',found)};
   const end=e('div',undefined,page);end.className='studio-end chat-end';
   if(index>0)button('‹ Previous',()=>openChapter(index-1,0),end).className='chat-nav';
-  const complete=button(done.includes(m.id)?'Mark chapter incomplete':'Mark chapter complete',onChapterComplete,end);complete.className='chat-complete';
+  const complete=button(done.includes(m.id)?'Mark chapter incomplete':'Mark chapter complete',()=>{complete.textContent=onChapterComplete()?'Mark chapter incomplete':'Mark chapter complete'},end);complete.className='chat-complete';
   if(index<course.notes.manifest.chapters.length-1)button('Next ›',()=>openChapter(index+1,0),end).className='chat-nav';
-  function jump(j,id){for(let x=0;x<=j;x++)fill(x);nav.value=String(j);onSection?.(j);requestAnimationFrame(()=>{const t=document.getElementById(id??secs[j].id);if(t)t.scrollIntoView({block:'start'})})}
+  function jump(j,id){for(let x=0;x<=j;x++)fill(x);nav.value=String(j);refreshControls(nav.parentElement);onSection?.(j);requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const t=document.getElementById(id??secs[j].id);if(t)t.scrollIntoView({block:'start'})})}
   nav.onchange=()=>jump(Number(nav.value));
   root.notesJump=jump;
-  requestAnimationFrame(()=>{const saved=get('notes2:scroll:'+m.sections[section]?.id,null);if(anchor)jump(section,anchor);else if(section>0){jump(section);if(saved!==null)setTimeout(()=>window.scrollTo(0,saved),60)}else{fill(0);window.scrollTo(0,0)}});
+  requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const saved=get('notes2:scroll:'+m.sections[section]?.id,null);if(anchor)jump(section,anchor);else if(section>0){for(let x=0;x<=section;x++)fill(x);if(saved!==null)window.scrollTo(0,saved);else document.getElementById(secs[section].id)?.scrollIntoView({block:'start'})}else{fill(0);window.scrollTo(0,0)}});
  }
  function actions(s,j,part){
   const row=e('div',undefined,part);row.className='studio-topic-actions';
-  const d=button(sectionDone.includes(s.id)?'Mark topic incomplete':'Mark topic complete',()=>{onSection?.(j);onComplete(s.id)},row);d.dataset.icon='done';if(sectionDone.includes(s.id))d.setAttribute('aria-pressed','true');
-  const b=button(marks.includes(s.id)?'Remove bookmark':'Bookmark topic',()=>{onSection?.(j);onMark(s.id)},row);b.dataset.icon='mark';if(marks.includes(s.id))b.setAttribute('aria-pressed','true');
+  const d=button(savedDone.has(s.id)?'Mark topic incomplete':'Mark topic complete',()=>{onSection?.(j);const on=onComplete(s.id);if(on)savedDone.add(s.id);else savedDone.delete(s.id);d.textContent=on?'Mark topic incomplete':'Mark topic complete';d.setAttribute('aria-pressed',String(on));progress.value=m.sections.filter(x=>savedDone.has(x.id)).length;progress.setAttribute('aria-label',progress.value+' of '+progress.max+' topics completed')},row);d.dataset.icon='done';if(savedDone.has(s.id))d.setAttribute('aria-pressed','true');
+  const b=button(savedMarks.has(s.id)?'Remove bookmark':'Bookmark topic',()=>{onSection?.(j);const on=onMark(s.id);if(on)savedMarks.add(s.id);else savedMarks.delete(s.id);b.textContent=on?'Remove bookmark':'Bookmark topic';b.setAttribute('aria-pressed',String(on))},row);b.dataset.icon='mark';if(savedMarks.has(s.id))b.setAttribute('aria-pressed','true');
   // "My notes" annotation UI removed by request; previously saved 'reading:annotation:*' data is left untouched in storage.
  }
  function para(text,p,cls){text=String(text??'');if(!cls&&isBareTex(text)){const w=e('div',undefined,p);w.className='notes-math recovered-math';equation(normTex(text).trim(),w,true);return w}const sp=!cls&&splitTexCaption(text);if(sp){const w=e('div',undefined,p);w.className='notes-math recovered-math';equation(sp[0],w,true);text=sp[1]}text=delimitInline(text);const el=e('p',undefined,p);if(cls)el.className=cls;const lm=/^([A-Z][A-Za-z ]{1,40}?(?:\s[\d.]+)?\s*[:.—])\s/.exec(text);if(lm&&lm[1].length<44){const strong=e('strong',lm[1],el);strong.className='notes-label';inlineMath(text.slice(lm[1].length),el,equation)}else inlineMath(text,el,equation);return el}

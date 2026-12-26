@@ -64,6 +64,8 @@ jobs:
           cp -r android-pilot/app/src/main/assets/. browser-stage/
           cp -r shared-vendor/. browser-stage/
           cp -r courses/. browser-stage/courses/
+          node tests/navigation-profile.mjs
+          node tests/navigation-attendance.test.mjs
           node tests/runtime-browser.test.mjs
           node tests/master-ui.test.mjs
           node tests/fluid-ui.test.mjs
@@ -126,4 +128,5 @@ jobs:
             android-pilot/app/build/outputs/apk/debug/app-debug.apk
             android-pilot/app/build/outputs/apk/debug/SHA256.txt
             android-pilot/app/build/outputs/apk/debug/SIGNING.txt
+
 
