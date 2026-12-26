@@ -64,7 +64,10 @@ export function chatReader(root,ctx){
    let list=null;
    for(;k<s.end;k++){const b=ch.blocks[k];if(b.kind!=='bullet')list=null;block(b,part,()=>{if(!list){list=e('ul',undefined,part);list.className='chat-list'}return list})}
    actions(s,j,part);theme?.refresh();};
-  const io=new IntersectionObserver(entries=>{for(const en of entries)if(en.isIntersecting)fill(Number(en.target.dataset.index))},{rootMargin:'1800px 0px 1800px 0px'});
+  // Materialize intervening sections when a fast scroll skips placeholders.
+  // Otherwise a long chapter can appear to reach its end before earlier
+  // sections (and their figures) have been constructed.
+  const io=new IntersectionObserver(entries=>{if(disposed)return;let furthest=-1;for(const en of entries)if(en.isIntersecting)furthest=Math.max(furthest,Number(en.target.dataset.index));for(let j=0;j<=furthest;j++)fill(j)},{rootMargin:'1800px 0px 1800px 0px'});
   shells.forEach(s=>io.observe(s));
   dispose=()=>{io.disconnect();theme?.destroy()};
   const tools=e('details',undefined,page);tools.className='chat-tools';e('summary','Find in chapter',tools);
