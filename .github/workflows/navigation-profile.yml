@@ -1,0 +1,21 @@
+name: Navigation baseline profile
+on:
+  push:
+    branches: ['diagnostics/navigation-baseline']
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p browser-stage/courses browser-stage/katex
+          cp -r android-pilot/app/src/main/assets/. browser-stage/
+          cp -r courses/. browser-stage/courses/
+          cp node_modules/katex/dist/katex.min.{js,css} browser-stage/katex/
+          cp -r node_modules/katex/dist/fonts browser-stage/katex/
+          node tests/navigation-profile.mjs
