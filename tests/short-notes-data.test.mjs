@@ -37,6 +37,32 @@ for(const [code,r] of Object.entries(revisions)){
   }
  }
 }
-assert.equal(chapters,66);assert.deepEqual(missing,['AML2050:11','AML2050:12','AML2050:13']);
+assert.equal(chapters,69);assert.deepEqual(missing,[]);
 assert(!revisions.AMP2090);
 console.log(JSON.stringify({chapters,math,figures,tools,missing}));
+// The supplemental revision models use analytical, not screenshot-derived, values.
+const defaults=id=>Object.fromEntries(revisionModels[id].params.map(q=>[q.k,q.v]));
+const result=(id,over={})=>Object.fromEntries(revisionModels[id].out({...defaults(id),...over}));
+assert.equal(+result('rev11Eigen',{bc:'Neumann',n:1})['λL²'],0);
+assert.equal(+result('rev11Orth',{m:3,n:4})['Normalized integral'],0);
+assert.equal(+result('rev11Orth',{m:3,n:3})['Normalized integral'],.5);
+assert.equal(+result('rev11Heat',{t:0})['First mode amplitude'],3);
+assert.equal(+result('rev11Heat',{t:0})['Third mode amplitude'],2);
+assert(Math.abs(+result('rev12Parseval',{N:1})['Captured energy (%)']-81.0569)<.01);
+assert(Math.abs(+result('rev12Gibbs',{N:100})['Relative overshoot (%)']-8.949)<.02);
+assert.equal(+result('rev13Pulse',{a:2,A:3})['F(0)'],12);
+assert.equal(+result('rev13Gaussian',{a:4})['Product'],.5);
+assert.equal(+result('rev13Shift',{x:2})['Magnitude change'],0);
+for(const n of [11,12,13]){
+ const ch=(await revisions.AML2050.load('ch'+n+'.mjs')).default;
+ assert.equal(ch.sourceKind,'conversation-supplement');
+ assert.equal(ch.blocks.filter(b=>b.kind==='revision-tool').length,n===13?3:4);
+ assert.equal(ch.blocks.filter(b=>b.kind==='visual').length,1);
+ for(const b of ch.blocks.filter(b=>b.kind==='revision-tool')){
+  const model=revisionModels[b.modelId];const p=defaults(b.modelId);
+  for(const q of model.params)for(const v of q.options??[q.min,q.max]){
+   const state={...p,[q.k]:v};const panels=[model.plot(state),...(model.extraPlots?.(state)??[])];
+   for(const panel of panels)for(const series of panel.series??[])for(const point of series.points)assert(point.every(Number.isFinite),b.modelId+' finite plot');
+  }
+ }
+}

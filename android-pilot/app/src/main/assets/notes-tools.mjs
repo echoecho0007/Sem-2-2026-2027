@@ -616,8 +616,8 @@ function drawPlot(svg,spec,width=360,height=220){
  const legend=[];for(const s of spec.series??[]){const pts=s.points.filter(([x,y])=>Number.isFinite(x)&&Number.isFinite(y));if(!pts.length)continue;
   if(s.bars){const bw=Math.max(2,Math.min(28,W/Math.max(1,(x1-x0))*0.7));for(const [x,y] of pts)mk('rect',{x:X(x)-bw/2,y:Math.min(Y(y),Y(0)),width:bw,height:Math.abs(Y(0)-Y(y)),fill:s.color,opacity:0.85})}
   else if(s.dots){for(const [x,y] of pts)mk('circle',{cx:X(x),cy:Y(y),r:s.small?1.6:3.4,fill:s.color})}
-  else if(s.fill){mk('path',{d:`M${X(pts[0][0])},${Y(Math.max(0,y0))}`+pts.map(([x,y])=>`L${X(x)},${Y(y)}`).join('')+`L${X(pts.at(-1)[0])},${Y(Math.max(0,y0))}Z`,fill:s.color,stroke:'none'})}
-  else mk('path',{d:pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)).join(''),fill:'none',stroke:s.color,'stroke-width':s.thick?6:2,'stroke-linecap':'round','stroke-linejoin':'round'});
+  else if(s.fill){mk('path',{d:`M${X(pts[0][0])},${Y(0)}`+pts.map(([x,y])=>`L${X(x)},${Y(y)}`).join('')+`L${X(pts.at(-1)[0])},${Y(0)}Z`,fill:s.color,stroke:'none'})}
+  else mk('path',{d:pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)).join(''),fill:'none',stroke:s.color,'stroke-width':s.thick?6:2,'stroke-linecap':'round','stroke-linejoin':'round',...(s.dash?{'stroke-dasharray':'5 4'}:{})});
   if(s.name)legend.push(s)}
  legend.slice(0,5).forEach((s,i)=>{mk('rect',{x:m.l+8,y:m.t+6+i*13,width:10,height:3,fill:s.color.slice(0,7)});const t=mk('text',{x:m.l+22,y:m.t+10+i*13,fill:'#e2e8f0','font-size':9.5});t.textContent=s.name});
 }
@@ -631,7 +631,7 @@ export function mountTool(block,parent,e,prose){
  const spec=id&&specs[id];
  if(spec){const p={};const controls=e('div',undefined,wrap);controls.className='tool-controls';const outs=e('dl',undefined,wrap);outs.className='tool-outputs';
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','tool-plot');svg.setAttribute('role','img');svg.setAttribute('aria-label',spec.title);
-  const update=()=>{outs.replaceChildren();for(const [k,v] of spec.out(p)){e('dt',k,outs);e('dd',v,outs)}const pl=spec.plot(p);svg.style.display=pl?'':'none';drawPlot(svg,pl)};
+  const extra=[];const update=()=>{outs.replaceChildren();for(const [k,v] of spec.out(p)){e('dt',k,outs);e('dd',v,outs)}const pl=spec.plot(p);svg.style.display=pl?'':'none';drawPlot(svg,pl);if(spec.extraPlots){const panels=spec.extraPlots(p);for(let i=0;i<panels.length;i++){if(!extra[i]){extra[i]=svg.cloneNode(false);extra[i].setAttribute('aria-label',panels[i].y);wrap.insertBefore(extra[i],outs)}drawPlot(extra[i],panels[i],360,panels[i].height??220)}}};
   for(const q of spec.params){const row=e('label',undefined,controls);const name=e('span',q.label,row);if(q.options){const sel=e('select',undefined,row);for(const o of q.options)e('option',o,sel).value=o;sel.value=q.v;p[q.k]=q.v;sel.onchange=()=>{p[q.k]=sel.value;update()};continue}
    const val=e('output',undefined,row);const r=e('input',undefined,row);r.type='range';r.min=q.min;r.max=q.max;r.step=q.step;r.value=q.v;p[q.k]=q.v;const show=()=>{const s=(+p[q.k]).toPrecision(4);val.textContent=(s.includes('.')?s.replace(/\.?0+$/,''):s)+(q.unit?' '+q.unit:'')};show();r.oninput=()=>{p[q.k]=+r.value;show();update()};name.setAttribute('id','');}
   wrap.insertBefore(svg,outs);update();
