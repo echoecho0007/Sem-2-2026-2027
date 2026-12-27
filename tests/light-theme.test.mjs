@@ -19,7 +19,8 @@ const inspect=()=>page.evaluate(({visual})=>{
  const tools=[...main.querySelectorAll(visual)];
  const svgs=[...main.querySelectorAll('.tool-plot,.notes-diagram-svg svg,.notes-figure-svg svg,.visualization svg,.pyl-lab svg,.pyl-figure svg,.book-figure svg')];
  const badPatches=nodes.filter(e=>!transparent(style(e,'backgroundColor'))||style(e,'backgroundImage')!=='none'||style(e,'boxShadow')!=='none').slice(0,6).map(e=>[e.className,e.tagName,e.textContent.slice(0,45),style(e,'backgroundColor')]);
- const darkPanels=tools.filter(e=>luminance(style(e,'backgroundColor'))<.62).slice(0,8).map(e=>[e.className,style(e,'backgroundColor')]);
+ const surface=e=>{for(let n=e;n;n=n.parentElement){const c=style(n,'backgroundColor');if(!transparent(c))return c}return 'rgb(255,255,255)'};
+ const darkPanels=tools.filter(e=>luminance(surface(e))<.62).slice(0,8).map(e=>[e.className,surface(e)]);
  const lowInk=nodes.filter(e=>!e.closest('svg')&&contrast(style(e,'color'),'rgb(207,207,207)')<4.5).slice(0,8).map(e=>[e.tagName,e.className,e.textContent.slice(0,45),style(e,'color')]);
  const lowLabels=svgs.flatMap(s=>[...s.querySelectorAll('text')]).filter(e=>e.textContent.trim()&&contrast(style(e,'fill'),'rgb(255,255,255)')<3).slice(0,8).map(e=>[e.textContent.slice(0,40),style(e,'fill')]);
  const plots=[...main.querySelectorAll('.tool-plot rect[fill="#05070c" i]')].filter(e=>luminance(style(e,'fill'))<.7).length;
@@ -36,7 +37,7 @@ try{
   assert(await page.locator('.ch-attendance').count());await page.screenshot({path:out+'/'+course.code+'-home-light.png'});
   await scheme('dark');await page.screenshot({path:out+'/'+course.code+'-home-dark.png'});await scheme('light');
   const n=course.notes?.manifest.chapters.length??course.chapters.length;
-  if(!n){await q.nav('Notes');assert.equal(await page.locator('.notes-themed').count(),0);console.log(course.code,'course home/empty Notes verified in both themes; no authored chapters');continue}
+  if(!n){await q.nav('Notes');assert.equal(await page.locator('.notes-themed').count(),0);await scheme('dark');assert.equal(await page.locator('.notes-themed').count(),0);await scheme('light');console.log(course.code,'course home/empty Notes verified in both themes; no authored chapters');continue}
   let count=0,tools=0,svgs=0,math=0,interactions=0;
   for(let i=1;i<=n;i++){
    await q.chapter(i);await page.locator('.studio-topic h2').first().waitFor();
