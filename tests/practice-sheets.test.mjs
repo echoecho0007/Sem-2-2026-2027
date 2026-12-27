@@ -35,7 +35,7 @@ try{
  assert.equal(await page.locator('main .ci-row').count(),chapters.length);
  assert.match(await page.locator('main .ci-desc').first().innerText(),/12 questions · 50 marks · 6 PDF pages/);
  await page.locator('main .ci-row').first().click();
- const waitCanvas=()=>page.waitForFunction(()=>{const c=document.querySelector('.practice-original-page');return c?.width>100&&c.getContext('2d').getImageData(Math.round(c.width*40/540),Math.round(c.height*30/780),1,1).data[0]===0});
+ const waitCanvas=()=>page.locator('.practice-original-page[data-rendered=true]').first().waitFor();
  await waitCanvas();await page.waitForFunction(()=>document.querySelector('.practice-pdf-toolbar [role=status]').textContent.includes('Page 1 / 6'));
  assert.equal(await page.locator('main .practice-page-slot').count(),6);
  // Sampling actual PDF bytes rendered to canvas rather than merely checking CSS.
@@ -53,7 +53,7 @@ try{
  await page.getByRole('button',{name:'Fit width'}).click();await page.getByRole('button',{name:'Zoom in'}).click();await page.waitForFunction(()=>document.querySelector('.practice-pdf-toolbar [role=status]').textContent.includes('125%'));
  await page.evaluate(()=>{const v=document.querySelector('.practice-pdf-viewport');v.scrollTop=v.querySelector('[data-page="4"]').offsetTop+30;v.dispatchEvent(new Event('scroll'))});
  await page.waitForFunction(()=>document.querySelector('.practice-pdf-toolbar [role=status]').textContent.includes('Page 4 / 6'));
- await page.waitForFunction(()=>document.querySelector('[data-page="4"] canvas')?.width>100);
+ await page.waitForFunction(()=>document.querySelector('[data-page="4"] canvas[data-rendered=true]')?.width>100);
  assert((await page.locator('.practice-original-page').count())<=4);
  const y=await page.locator('.practice-pdf-viewport').evaluate(el=>el.scrollTop);
  await page.evaluate(()=>window.academicBack());await page.locator('main .ci-row').first().waitFor();

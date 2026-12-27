@@ -68,7 +68,7 @@ export async function mountPracticePdf(root,{entry,e,button,get,put,goIndex,regi
       discard(s);const c=document.createElement('canvas');c.className='practice-original-page';c.setAttribute('role','img');c.setAttribute('aria-label','Original PDF page '+(k+1));c.width=Math.ceil(view.width);c.height=Math.ceil(view.height);s.canvas=c;s.el.append(c);
       const context=c.getContext('2d',{alpha:false});context.fillStyle='#fff';context.fillRect(0,0,c.width,c.height);
       s.render=pg.render({canvasContext:context,viewport:view,background:'#ffffff'});await s.render.promise;
-      s.render=null;if(!disposed&&g===generation)s.generation=g;
+      s.render=null;if(!disposed&&g===generation){s.generation=g;c.dataset.rendered='true'}
      }catch(err){if(!disposed&&err?.name!=='RenderingCancelledException'){status.textContent='PDF rendering error · '+(err.message??err);return}}
    }});
   })}

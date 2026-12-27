@@ -1,13 +1,14 @@
 // Personal PDF libraries + system light/dark theme (mobile Chromium; not an Android device test).
-import assert from 'node:assert/strict';import {mkdir} from 'node:fs/promises';import {launch} from './qa-helpers.mjs';
+import assert from 'node:assert/strict';import {mkdir} from 'node:fs/promises';import {launch} from './qa-helpers.mjs';import {practiceSheets} from '../browser-stage/practice-sheets-registry.mjs';
 const pdf=(label)=>{const body='%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length 44>>stream\nBT /F1 24 Tf 30 100 Td ('+label+') Tj ET\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF';return {name:label+'.pdf',mimeType:'application/pdf',buffer:Buffer.from(body)}};
 await mkdir('qa-screenshots/libraries',{recursive:true});
 const q=await launch({colorScheme:'dark'});const {page}=q;let pass=0;const ok=(m,c)=>{assert(c,m);pass++;console.log('PASS',m)};
 const navTo=async l=>{await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('#nav').getByRole('button',{name:l,exact:true}).click();await page.locator('#hub-drawer').waitFor({state:'hidden'})};
+const personalPractice=async()=>{const b=page.getByRole('button',{name:'Personal Practice Sheets library ›',exact:true});if(await b.count()){await b.click();await page.locator('main .lib-head').waitFor()}};
 const items=()=>page.locator('main .lib-item h3').allInnerTexts();
 const dialog=async(action,value)=>{const d=page.locator('.hub-sheet-actions').last();await d.waitFor();if(value!==undefined)await page.locator('.hub-message-input').fill(value);await d.getByRole('button',{name:action,exact:true}).click()};
 for(const code of ['AML2050','AML2060','AML2070','AML2080','AMP2090','ELL1000','PYL1002']){await q.open(code);
- for(const lib of ['Tutorials','Formula sheets','Practice sheets']){await navTo(lib);ok(code+' '+lib+' starts empty',await page.locator('main .lib-empty').count()===1&&await page.locator('main .lib-item').count()===0);ok(code+' '+lib+' has no preloaded equations/problems',await page.locator('main .equation, main .tutorial-item').count()===0)}}
+ for(const lib of ['Tutorials','Formula sheets','Practice sheets']){await navTo(lib);if(lib==='Practice sheets'&&practiceSheets[code]){await page.locator('main .ci-row').first().waitFor();ok(code+' built-in chapter index exists',await page.locator('main .ci-row').count()===practiceSheets[code].length);await personalPractice()}ok(code+' '+lib+' personal library starts empty',await page.locator('main .lib-empty').count()===1&&await page.locator('main .lib-item').count()===0);ok(code+' '+lib+' has no preloaded equations/problems',await page.locator('main .equation, main .tutorial-item').count()===0)}}
 await q.open('AML2080');await navTo('Tutorials');await page.screenshot({path:'qa-screenshots/libraries/tutorials-empty-dark.png'});
 await page.locator('main input[type=file]').first().setInputFiles([pdf('Tutorial-1'),pdf('Tutorial-2'),pdf('Tutorial-3')]);await page.locator('main .lib-item').nth(2).waitFor();
 ok('multiple upload keeps order',JSON.stringify(await items())===JSON.stringify(['Tutorial-1.pdf','Tutorial-2.pdf','Tutorial-3.pdf']));
@@ -21,13 +22,13 @@ await page.locator('main .lib-item').nth(1).locator('input[type=file]').setInput
 await page.locator('main .lib-item').last().getByRole('button',{name:'Delete'}).click();await dialog('Cancel');await page.waitForTimeout(200);ok('delete cancel keeps file',(await items()).length===4);
 await page.locator('main .lib-item').last().getByRole('button',{name:'Delete'}).click();await dialog('Confirm');await page.waitForTimeout(300);ok('delete confirm removes file',(await items()).length===3);
 await page.locator('main input[type=file]').first().setInputFiles([{name:'notes.txt',mimeType:'text/plain',buffer:Buffer.from('x')}]);await dialog('OK');ok('non-PDF rejected',(await items()).length===3);
-await navTo('Practice sheets');ok('category separation: Practice Sheets still empty',await page.locator('main .lib-item').count()===0);
+await navTo('Practice sheets');if(practiceSheets.AML2080){await page.locator('main .ci-row').first().waitFor();await personalPractice()}ok('category separation: Practice Sheets still empty',await page.locator('main .lib-item').count()===0);
 await page.locator('main input[type=file]').first().setInputFiles([pdf('Practice-A')]);await page.locator('main .lib-item').first().waitFor();
 await navTo('Formula sheets');ok('category separation: Formula Sheets still empty',await page.locator('main .lib-item').count()===0);
 await q.open('ELL1000');await navTo('Tutorials');ok('course separation: ELL1000 Tutorials empty',await page.locator('main .lib-item').count()===0);
 await navTo('Practice problems & mock exams');await page.getByText(/matching questions/).first().waitFor();ok('interactive practice problems preserved',true);
 await page.reload();await page.waitForFunction(()=>!!window.katex);await q.open('AML2080');await navTo('Tutorials');ok('persists across reload',(await items()).length===3);
-await navTo('Practice sheets');ok('practice sheet persisted',(await items())[0]==='Practice-A.pdf');
+await navTo('Practice sheets');if(practiceSheets.AML2080){await page.locator('main .ci-row').first().waitFor();await personalPractice()}ok('practice sheet persisted',(await items())[0]==='Practice-A.pdf');
 // ---- theme ----
 ok('dark theme follows system',await page.evaluate(()=>document.documentElement.dataset.theme)==='dark');
 await q.chapter(1);await page.mouse.wheel(0,1200);await page.waitForTimeout(400);const y=await page.evaluate(()=>scrollY);
