@@ -2,6 +2,7 @@
 // Chapters are loaded lazily per chapter and sections are rendered lazily as they
 // approach the viewport, so long chapters with thousands of equations stay smooth.
 import {mountTool} from './notes-tools.mjs';
+import {mountRevisionTool} from './revision-render.mjs';
 import {mountDiagram} from './notes-diagrams.mjs';
 import {renderFigure} from './notes-figures.mjs';
 import {isBareTex,splitTexCaption,delimitInline,normTex} from './math.mjs';
@@ -80,7 +81,7 @@ export function chatReader(root,ctx){
   function jump(j,id){for(let x=0;x<=j;x++)fill(x);nav.value=String(j);refreshControls(nav.parentElement);onSection?.(j);requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const t=document.getElementById(id??secs[j].id);if(t)t.scrollIntoView({block:'start'})})}
   nav.onchange=()=>jump(Number(nav.value));
   root.notesJump=jump;
-  requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const saved=get('notes2:scroll:'+m.sections[section]?.id,null);if(anchor)jump(section,anchor);else if(section>0){for(let x=0;x<=section;x++)fill(x);if(saved!==null)window.scrollTo(0,saved);else document.getElementById(secs[section].id)?.scrollIntoView({block:'start'})}else{fill(0);window.scrollTo(0,0)}});
+  requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const saved=get('notes2:scroll:'+m.sections[section]?.id,null);if(anchor)jump(section,anchor);else if(section>0){for(let x=0;x<=section;x++)fill(x);if(saved!==null)window.scrollTo(0,saved);else document.getElementById(secs[section].id)?.scrollIntoView({block:'start'})}else{fill(0);window.scrollTo(0,ctx.revision&&saved!==null?saved:0)}});
  }
  function actions(s,j,part){
   const row=e('div',undefined,part);row.className='studio-topic-actions';
@@ -104,6 +105,7 @@ export function chatReader(root,ctx){
    // 'image-ref' blocks are titles of web image-search results the chat showed (e.g. "CellMech Package | Bruker");
    // the images were never part of the transcript, so the bare titles are import artefacts and are not rendered.
    case 'image-ref':return;
+   case 'revision-tool':{mountRevisionTool(b,p,e,(t,parent)=>para(t,parent));return}
    case 'tool':{mountTool(b,p,e,(t,parent)=>para(t,parent));return}
   }
  }
