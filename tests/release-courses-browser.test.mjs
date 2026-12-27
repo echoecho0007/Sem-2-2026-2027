@@ -55,7 +55,7 @@ try{
    await page.getByRole('button',{name:'Calculate',exact:true}).first().click();await page.getByText(/Power \(W\) =/).first().waitFor();
    await page.screenshot({path:'qa-screenshots/AML2080-analysis.png'});
   }
-  await nav('Revision');assert.equal(await page.locator('main article h2').count(),Math.ceil(count/3));assert.equal(await page.locator('.math-error').count(),0);
+  await nav('Revision');await page.locator('main .ci-row').first().waitFor();assert.equal(await page.locator('main .ci-row').count(),count,code+' complete Short Notes index');assert.deepEqual(await page.locator('main .ci-title').allTextContents(),list.map(c=>c.title));await page.locator('main .ci-row').first().click();await page.locator('main .studio-topic').first().waitFor();assert.equal(await page.locator('main .math-error,.tool-missing').count(),0);await page.getByRole('button',{name:'Back to chapters',exact:true}).click();await page.locator('main .ci-row').first().waitFor();
  }
  // PYL is also covered by the detailed dedicated test; capture its real rendered UI here.
  await nav('Home');await page.getByRole('button',{name:'Open PYL1002',exact:true}).click();await nav('Notes');await page.locator('.chapter-index h1').waitFor();
