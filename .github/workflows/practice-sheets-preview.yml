@@ -1,0 +1,35 @@
+name: Practice Sheets viewer validation (no APK)
+on:
+  push:
+    branches: ['content/practice-sheets-staging']
+  workflow_dispatch:
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1 pdfjs-dist@4.10.38 mammoth@1.9.0 fflate@0.8.2
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p browser-stage/courses browser-stage/katex browser-stage/pdfjs browser-stage/mammoth
+          cp -r android-pilot/app/src/main/assets/. browser-stage/
+          cp -r courses/. browser-stage/courses/
+          cp node_modules/katex/dist/katex.min.{js,css} browser-stage/katex/
+          cp -r node_modules/katex/dist/fonts browser-stage/katex/
+          cp node_modules/pdfjs-dist/legacy/build/pdf.mjs node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs browser-stage/pdfjs/
+          cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts browser-stage/pdfjs/
+          cp node_modules/mammoth/mammoth.browser.min.js browser-stage/mammoth/
+          node tests/short-notes-data.test.mjs
+          node tests/practice-sheets-data.test.mjs
+          node tests/practice-sheets.test.mjs
+          node tests/pdf-library-theme.test.mjs
+          node tests/navigation-attendance.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PracticeSheets-Preview-QA
+          path: qa-screenshots/
+          if-no-files-found: ignore

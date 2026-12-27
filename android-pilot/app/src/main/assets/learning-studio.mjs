@@ -9,8 +9,8 @@ export function library(root,ctx){
  const {course,modules,sections,get,e,button,openChapter,done,marks}=ctx;root.classList.add('studio-library','chapter-index');
  const head=e('div',undefined,root);head.className='ci-head';
  e('small',course.code,head);e('h1',ctx.title??course.title??course.code,head);
- const total=course.chapters.length;e('p',done.length+' of '+total+' chapters completed',head).className='ci-meta';
- let bar=e('progress',undefined,head);bar.max=total;bar.value=done.length;bar.className='ci-progress';bar.setAttribute('aria-label','Course progress');
+ const total=course.chapters.length;e('p',ctx.documentIndex?total+' chapter PDFs · available offline':done.length+' of '+total+' chapters completed',head).className='ci-meta';
+ if(!ctx.documentIndex){let bar=e('progress',undefined,head);bar.max=total;bar.value=done.length;bar.className='ci-progress';bar.setAttribute('aria-label','Course progress')}
  const last=get('reading:chapter',null);
  if(last!==null&&course.chapters[last]){let r=button(undefined,()=>openChapter(last,get('reading:section',0)),root);r.className='ci-resume';r.setAttribute('aria-label','Continue reading chapter '+(course.chapters[last].number??last+1));e('small','Continue reading',r);e('span',(course.chapters[last].number??last+1)+'. '+course.chapters[last].title,r)}
  let search=e('input',undefined,root);search.type='search';search.className='ci-search';search.placeholder='Search chapters and topics';search.setAttribute('aria-label','Search learning content');
@@ -24,6 +24,7 @@ export function library(root,ctx){
     if(q){const ss=sections(c,idx);for(const [j,s] of ss.entries())if(s.title.toLowerCase().includes(q)){let b=button((idx+1)+'.'+(j+1)+' '+s.title,()=>openChapter(idx,j),li);b.className='ci-topic'}}}}
   if(!results.children.length)e('p','No matching chapters or topics.',results).className='ci-empty';}
  search.oninput=draw;draw();
+ if(ctx.documentIndex)return;
  const more=e('details',undefined,root);more.className='ci-more';e('summary','Bookmarks & reference index',more);
  let count=0;for(const [i,c] of course.chapters.entries())for(const [j,s] of sections(c,i).entries())if(marks.includes(s.id)){button(c.title+' · '+s.title,()=>openChapter(i,j),more);count++}if(!count)e('p','Bookmarked topics will appear here.',more);
  if(ctx.legacyNotes?.length){const old=e('details',undefined,more);e('summary','Notes written in the previous edition ('+ctx.legacyNotes.length+')',old);for(const n of ctx.legacyNotes){const p=e('p',undefined,old);e('small',n.id+' · ',p);p.append(document.createTextNode(n.text))}}
