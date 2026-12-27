@@ -1,0 +1,351 @@
+% ELL1000 — Chapter 7: Transformers
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{mathptmx}\usepackage{amsmath,amssymb}\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}},per-mode=symbol}
+\usepackage{circuitikz}\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}\usepackage{booktabs}\usepackage{fancyhdr}
+\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textbf{ELL1000} — Introduction to Electrical Engineering}
+\fancyhead[R]{\small IIT Delhi}
+\fancyfoot[L]{\small Chapter 7 Practice Sheet}\fancyfoot[C]{\small\textit{For Academic Use Only}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+\newcommand{\qmarks}[1]{\hfill[\textit{#1 marks}]}
+\newcommand{\qdiff}[1]{\quad\textbf{[#1]}}
+\newcommand{\qref}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\separator}{\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}}
+\newcounter{qnum}
+\newcommand{\question}[3]{\refstepcounter{qnum}\vspace{8pt}\noindent\textbf{Question \theqnum.}\qdiff{#1}\qmarks{#2}\\[3pt]#3}
+\begin{document}
+\begin{center}
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+{\normalsize Department of Electrical Engineering}\\[6pt]
+\rule{\linewidth}{1pt}\\[4pt]
+{\LARGE\textbf{ELL1000 — Introduction to Electrical Engineering}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 7}}\\[2pt]
+{\large\textit{Transformers}}\\[4pt]
+\rule{\linewidth}{1pt}
+\end{center}
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Questions:} 12 &\textbf{Total Marks:} 97 &\textbf{Difficulty:} Hard -- Very Hard\\[2pt]
+\multicolumn{3}{l}{\textbf{Textbook:} Hughes 10th ed., Ch.\ 34 (\S\S{}34.1--34.22, pp.\ 681--707)}
+\end{tabular}
+\end{center}
+\vspace{2pt}\noindent\textit{Difficulty: \textbf{[H]} Hard\quad\textbf{[VH]} Very Hard}\separator
+
+\question{H}{7}{%
+A single-phase transformer has 500 primary turns and 125 secondary turns. The primary is connected to a \SI{2400}{\volt}, \SI{50}{\hertz} supply.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item State the turns ratio $a = N_1/N_2$ and calculate the \textbf{secondary no-load voltage}.
+  \item Derive the \textbf{EMF equation} $E = 4.44\,f\,N\,\Phi_m$ for a sinusoidal flux.
+  \item Find the \textbf{maximum core flux} $\Phi_m$ if the core cross-section is \SI{200}{\centi\metre\squared}.
+  \item If the secondary supplies a load drawing \SI{20}{\ampere}, calculate the primary current (assume ideal transformer).
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S\S{}34.1--34.5, pp.\ 681--685); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A \SI{10}{\kilo\volt\ampere}, 2000/400,\text{V}, \SI{50}{\hertz} single-phase transformer has the following equivalent circuit parameters referred to the \textbf{primary}: $R_1=1.5\,\Omega$, $R_2'=1.0\,\Omega$, $X_1=2.5\,\Omega$, $X_2'=2.0\,\Omega$. Core losses at rated voltage are \SI{80}{\watt}.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.85,transform shape]
+  \draw (0,2) to[sV,l=$V_1$] (0,0) node[ground]{};
+  \draw (0,2) to[R,l=$R_1{=}1.5\,\Omega$] (2,2)
+        to[L,l=$X_1{=}2.5\,\Omega$] (4,2)
+        to[R,l=$R_2'{=}1.0\,\Omega$] (6,2)
+        to[L,l=$X_2'{=}2.0\,\Omega$] (8,2);
+  \draw (8,2) -- (9,2) node[right]{$V_2'$};
+  \draw (4,2) to[R,l=$R_c$] (4,0) node[ground]{};
+  \fill (4,2) circle(2pt);
+  \node at (4.5,0.5) {\small(core loss)};
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the total series resistance $R_\text{eq}$ and reactance $X_\text{eq}$ referred to the primary.
+  \item At full load, unity power factor: find the primary current and the \textbf{voltage regulation}.
+  \item At full load, 0.8 pf lagging: find the voltage regulation. Use the approximate formula $\varepsilon\% = \varepsilon_R\cos\phi + \varepsilon_X\sin\phi$.
+  \item Calculate the \textbf{full-load efficiency} at unity pf and at 0.8 pf lagging.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S\S{}34.7--34.16, pp.\ 689--702); adapted.}
+}
+\separator
+
+\question{VH}{10}{%
+The \textbf{open-circuit} and \textbf{short-circuit} tests on a \SI{5}{\kilo\volt\ampere}, 500/100,\text{V}, \SI{50}{\hertz} transformer give:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Test & Voltage (V) & Current (A) & Power (W)\\
+\midrule
+Open circuit (LV side) & 100 & 2.0 & 100\\
+Short circuit (HV side) & 20 & 10 & 100\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item From the OC test, determine the \textbf{core-loss resistance} $R_c$ and \textbf{magnetising reactance} $X_m$ (referred to LV side).
+  \item From the SC test, determine the equivalent series resistance $R_\text{eq}$ and reactance $X_\text{eq}$ (referred to HV side).
+  \item Refer all parameters to the HV side and draw the complete equivalent circuit.
+  \item Predict the efficiency at \textbf{half load} and \textbf{full load}, both at 0.85 pf.
+  \item Find the load at which \textbf{maximum efficiency} occurs and the value of that efficiency.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S\S{}34.14--34.19, pp.\ 696--705); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A \SI{20}{\kilo\volt\ampere}, 3300/240,\text{V} transformer has an equivalent resistance of 1.5\% and equivalent reactance of 3.0\% (per-unit values on rated base). It supplies a load of \SI{15}{\kilo\watt} at 0.75 pf lagging.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Convert the per-unit impedance to actual ohms referred to the HV side.
+  \item Calculate the \textbf{voltage regulation} using the phasor method.
+  \item Find the secondary terminal voltage at this load if the primary is held at \SI{3300}{\volt}.
+  \item Determine the \textbf{copper losses} at this load.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S\S{}34.14--34.16, pp.\ 696--702); per-unit analysis adapted.}
+}
+\separator
+
+\question{H}{8}{%
+An \textbf{auto-transformer} has a single winding of 1000 turns. A tapping at 400 turns from one end forms the secondary. The primary voltage is \SI{250}{\volt} and the secondary supplies a \SI{5}{\ampere} load.
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,4) node[left]{$V_1{=}250\,\text{V}$} to[sV] (0,0) node[ground]{};
+  \draw (0,4) -- (2,4) -- (2,2.5) node[right]{Tap (400 T)};
+  \draw (2,0) node[below]{0 T} -- (2,4) node[above]{1000 T};
+  % Winding symbol
+  \foreach \y in {0.5,1.0,1.5,2.0,2.5,3.0,3.5} {
+    \draw[thick] (1.7,\y) arc(180:0:0.15);
+  }
+  \draw (2,2.5) -- (3.5,2.5) node[right]{$V_2$};
+  \draw (2,0) -- (3.5,0) node[right]{};
+  \draw[dashed] (3.5,2.5) -- (3.5,0);
+  \node at (4,1.25) {Load};
+\end{circuitikz}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the secondary (output) voltage $V_2$.
+  \item Find the \textbf{current in the common winding} section and in the series winding section.
+  \item Calculate the \textbf{kVA transformed} through magnetic action and the \textbf{kVA conducted} directly.
+  \item Compare the auto-transformer kVA rating with an equivalent two-winding transformer and explain the advantage.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S{}34.20, pp.\ 706--707); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A three-phase \textbf{delta--star} (D/Y) transformer bank has a primary line voltage of \SI{11}{\kilo\volt} and a turns ratio (per phase) of $a = N_1/N_2 = 10$. It supplies a balanced three-phase load of \SI{500}{\kilo\volt\ampere} at 0.85 pf lagging.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Determine the secondary line voltage.
+  \item Calculate the rated secondary line current and the rated primary line current.
+  \item Find the full-load active and reactive power.
+  \item Explain the \SI{30}{\degree} phase shift introduced by the D/Y connection and its significance for parallel operation.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S{}34.20, pp.\ 706--707); 3-phase transformer adapted.}
+}
+\separator
+
+\question{VH}{10}{%
+A transformer has the following phasor diagram data at full load, 0.80 pf lagging. Primary: $V_1 = 2200\,\text{V}$; Core-loss current $I_c = 0.5\,\text{A}$ (in phase with $V_1$); Magnetising current $I_m = 1.5\,\text{A}$ (lagging $V_1$ by $90°$); Load component of primary current $I_1' = 20\,\text{A}$ at 0.80 pf lagging.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Sketch the complete \textbf{phasor diagram} for the transformer on no-load and on load. Label all phasors.
+  \item Calculate the \textbf{no-load current} $I_0 = \sqrt{I_c^2 + I_m^2}$ and the no-load power factor.
+  \item Find the total \textbf{primary current} $\mathbf{I}_1 = \mathbf{I}_0 + \mathbf{I}_1'$ by phasor addition.
+  \item Calculate the \textbf{primary power factor} and compare with the load power factor.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S\S{}34.4--34.6, pp.\ 683--688); phasor diagram adapted.}
+}
+\separator
+
+\question{H}{7}{%
+A \SI{100}{\kilo\volt\ampere}, 11000/440,\text{V} transformer has core losses of \SI{800}{\watt} and full-load copper losses of \SI{1200}{\watt}.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive an expression for the \textbf{efficiency} $\eta$ as a function of load fraction $x$ and power factor $\cos\phi$:
+        $\eta = \frac{x\,S_n\cos\phi}{x\,S_n\cos\phi + P_\text{Fe} + x^2 P_\text{Cu}}$.
+  \item Find the \textbf{efficiency at full load}, 0.80 pf lagging.
+  \item Find the \textbf{efficiency at half load}, 0.80 pf lagging.
+  \item Determine the \textbf{load fraction} $x$ at which efficiency is maximum, and calculate the maximum efficiency at unity pf.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S\S{}34.14--34.16, pp.\ 696--702); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A transformer is used to match a \SI{600}{\ohm} source to a \SI{8}{\ohm} loudspeaker to achieve \textbf{maximum power transfer}.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the required turns ratio $a = N_1/N_2 = \sqrt{R_\text{source}/R_\text{load}}$.
+  \item Calculate the turns ratio for this application.
+  \item If the source EMF is \SI{10}{\volt} (open circuit, internal resistance \SI{600}{\ohm}), find the power delivered to the \SI{8}{\ohm} load through the ideal matching transformer.
+  \item Compare with the power delivered when the \SI{8}{\ohm} speaker is connected \textbf{directly} to the \SI{600}{\ohm} source (no transformer). Justify using maximum power transfer theorem.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 and Ch.\ 4 (\S{}4.11); impedance matching adapted.}
+}
+\separator
+
+\question{H}{7}{%
+A 250/50,\text{V} ideal transformer (turns ratio $a=5$) has a \SI{10}{\ohm} resistor connected across its secondary. A \SI{200}{\ohm} resistor is connected in \textbf{series with the primary}.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Refer the \SI{10}{\ohm} secondary load to the primary side.
+  \item Find the total primary circuit impedance and primary current.
+  \item Calculate the actual secondary voltage and current.
+  \item Determine the power delivered to the secondary load and the power dissipated in the series primary resistor.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S\S{}34.3--34.6, pp.\ 682--688); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A transformer for a \SI{50}{\hertz} supply has a core of silicon-steel laminations with cross-sectional area $A_c = \SI{150}{\centi\metre\squared}$ and mean magnetic path $\ell = \SI{1.2}{\metre}$. The core material saturates at $B_\text{max} = \SI{1.5}{\tesla}$ and the transformer must not exceed this.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Using the EMF equation, determine the \textbf{maximum number of primary turns} for a \SI{11000}{\volt} primary.
+  \item For a \SI{415}{\volt} secondary, calculate the number of secondary turns.
+  \item Calculate the \textbf{no-load magnetising current} required if the magnetic field strength at $B=1.5\,\text{T}$ for silicon steel is $H=4000\,\text{A/m}$.
+  \item Explain why a transformer should not be operated at voltages significantly above its rated value.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S\S{}34.3--34.5, pp.\ 682--685); core design adapted.}
+}
+\separator
+
+\question{H}{6}{%
+A \textbf{current transformer} (CT) has a \SI{500}{\ampere} primary (single turn) and 1000 secondary turns. It is used with a \SI{5}{\ampere} ammeter.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Verify that the CT ratio and ammeter correctly indicate a \SI{500}{\ampere} primary current.
+  \item Explain why the secondary of a CT \textbf{must never be open-circuited} during operation.
+  \item If the secondary burden (ammeter + lead resistance) is \SI{0.5}{\ohm}, calculate the secondary induced voltage at full primary current.
+  \item State the accuracy class implications of the phase angle error in a CT and its effect on power measurement.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 34 (\S{}34.22, pp.\ 707); current transformer adapted.}
+}
+\separator
+\begin{center}\textit{--- End of Practice Sheet --- See separate Answer Key ---}\end{center}
+\newpage
+\begin{center}
+{\large\textbf{ELL1000 — Chapter 7 Practice Sheet — Answer Key}}\\[4pt]\rule{\linewidth}{0.8pt}
+\end{center}
+
+\noindent\textbf{Q1 — Transformer Basics (7 marks, H)}\\[2pt]
+$a=500/125=\mathbf{4}$; $V_2=2400/4=\mathbf{600\,\text{V}}$.\\
+EMF equation derivation: sinusoidal flux $\Phi=\Phi_m\sin\omega t$; $e=N\,d\Phi/dt=N\Phi_m\omega\cos\omega t$; $E_m=N\omega\Phi_m$; $E_\text{rms}=N\omega\Phi_m/\sqrt{2}=4.44fN\Phi_m$.\\
+$\Phi_m=E_1/(4.44fN_1)=2400/(4.44\times50\times500)=\mathbf{21.6\,\text{mWb}}$; $B_m=\Phi_m/A=21.6\times10^{-3}/0.02=\mathbf{1.08\,\text{T}}$.\\
+$I_1=I_2/a=20/4=\mathbf{5\,\text{A}}$.
+
+\separator
+
+\noindent\textbf{Q2 — Equivalent Circuit, Regulation and Efficiency (8 marks, H)}\\[2pt]
+$R_\text{eq}=R_1+R_2'=2.5\,\Omega$; $X_\text{eq}=X_1+X_2'=4.5\,\Omega$.\\
+Rated primary current: $I_1=10000/2000=5\,\text{A}$.
+Unity pf: $V_2'=V_1-I_1(R_\text{eq}\cos\phi+X_\text{eq}\sin\phi)=2000-5\times2.5=1987.5\,\text{V}$; VR$=(2000-1987.5)/2000\times100=\mathbf{0.625\%}$.\\
+0.8 pf lag: $\varepsilon_R\%=I_1 R_\text{eq}/V_1\times100=12.5/2000\times100=0.625\%$; $\varepsilon_X\%=22.5/2000\times100=1.125\%$; VR$=0.625\times0.8+1.125\times0.6=0.5+0.675=\mathbf{1.175\%}$.\\
+Copper loss$=I_1^2 R_\text{eq}=25\times2.5=\mathbf{62.5\,\text{W}}$.
+$\eta_\text{unity}=10000/(10000+80+62.5)=10000/10142.5=\mathbf{98.6\%}$.
+$\eta_{0.8}=8000/(8000+80+62.5)=8000/8142.5=\mathbf{98.2\%}$.
+
+\separator
+
+\noindent\textbf{Q3 — OC/SC Tests and Efficiency Prediction (10 marks, VH)}\\[2pt]
+OC test (LV): $P_\text{Fe}=100\,\text{W}$ (core loss); $I_0=2\,\text{A}$; $V_\text{LV}=100\,\text{V}$.
+$R_c=V_1^2/P_\text{Fe}=10000/100=\mathbf{100\,\Omega}$ (LV); $I_m=\sqrt{4-I_c^2}=\sqrt{4-1}=\sqrt{3}=1.732\,\text{A}$; $X_m=100/1.732=\mathbf{57.74\,\Omega}$ (LV).\\
+SC test (HV): $R_\text{eq,HV}=P_\text{sc}/I^2=100/100=\mathbf{1\,\Omega}$; $Z_\text{eq}=V_{sc}/I_{sc}=20/10=2\,\Omega$; $X_\text{eq}=\sqrt{4-1}=\sqrt{3}=\mathbf{1.732\,\Omega}$.\\
+Referred to HV ($a=5$): $R_{c,HV}=100\times25=2500\,\Omega$; $X_{m,HV}=57.74\times25=1443.5\,\Omega$.\\
+Full load: $P_\text{Cu}=100\,\text{W}$; $P_\text{Fe}=100\,\text{W}$; output at 0.85 pf$=5000\times0.85=4250\,\text{W}$.
+$\eta_\text{FL}=4250/(4250+100+100)=4250/4450=\mathbf{95.5\%}$.\\
+Half load: $P_\text{Cu,HL}=(0.5)^2\times100=25\,\text{W}$. $\eta_\text{HL}=2125/(2125+100+25)=2125/2250=\mathbf{94.4\%}$.\\
+Max efficiency: $x=\sqrt{P_\text{Fe}/P_\text{Cu}}=\sqrt{100/100}=1$ (at full load); $\eta_\text{max}$ at unity pf$=5000/(5000+200)=\mathbf{96.2\%}$.
+
+\separator
+
+\noindent\textbf{Q4 — Per-Unit Voltage Regulation (8 marks, H)}\\[2pt]
+Base impedance (HV): $Z_b=V_b^2/S_b=3300^2/20000=544.5\,\Omega$.
+$R_\text{eq}=0.015\times544.5=\mathbf{8.17\,\Omega}$; $X_\text{eq}=0.030\times544.5=\mathbf{16.34\,\Omega}$.\\
+Load: $S=15/0.75=20\,\text{kVA}$; $I_1=20000/3300=\mathbf{6.06\,\text{A}}$; $\phi=\arccos0.75=41.4°$.
+VR$=I_1(R_\text{eq}\cos\phi+X_\text{eq}\sin\phi)/V_1=6.06(8.17\times0.75+16.34\times0.661)/3300=6.06(6.13+10.80)/3300=6.06\times16.93/3300=\mathbf{3.11\%}$.\\
+$V_2'=3300\times(1-0.0311)=\mathbf{3197\,\text{V}}$ (primary referred); $V_{2,\text{actual}}=3197\times440/3300=\mathbf{426.3\,\text{V}}$.\\
+$P_\text{Cu}=I_1^2\times R_\text{eq}=36.7\times8.17=\mathbf{299.8\,\text{W}}\approx300\,\text{W}$.
+
+\separator
+
+\noindent\textbf{Q5 — Auto-transformer (8 marks, H)}\\[2pt]
+Turns in secondary section = 400 T; primary = 1000 T.
+$V_2=V_1\times(400/1000)=250\times0.4=\mathbf{100\,\text{V}}$.\\
+Load current $I_2=5\,\text{A}$; primary current (ideal): $I_1=V_2 I_2/V_1=100\times5/250=2\,\text{A}$.
+Current in series winding (top 600 T): $I_1=2\,\text{A}$.
+Current in common winding (bottom 400 T): $I_2-I_1=5-2=3\,\text{A}$.\\
+kVA transformed magnetically: $V_\text{series}\times I_1=(250-100)\times2=150\times2=\mathbf{300\,\text{VA}}$.
+kVA conducted: $V_2\times(I_2-I_1)=100\times3=\mathbf{300\,\text{VA}}$.
+Total output$=500\,\text{VA}$. A conventional two-winding transformer would need 500\,VA rating vs 300\,VA magnetically processed: auto-transformer is more economical (60\% of transformer kVA as equivalent two-winding).
+
+\separator
+
+\noindent\textbf{Q6 — Three-Phase D/Y Transformer (8 marks, H)}\\[2pt]
+Per-phase turns ratio $a=10$.\\
+Primary phase voltage (delta)$=V_{L1}=11000\,\text{V}$.
+Secondary phase voltage$=11000/10=1100\,\text{V}$.
+Secondary line voltage (star)$=\sqrt{3}\times1100=\mathbf{1905\,\text{V}}$.\\
+$S=500\,\text{kVA}$; secondary line current$=500000/(\sqrt{3}\times1905)=\mathbf{151.6\,\text{A}}$.
+Primary phase current$=I_{2,\text{line}}/a\approx151.6/10=15.16\,\text{A}$; primary line current (delta)$=15.16/\sqrt{3}=\mathbf{8.75\,\text{A}}$.
+$P=500\times0.85=\mathbf{425\,\text{kW}}$; $Q=500\times\sin(\arccos0.85)=500\times0.527=\mathbf{263.5\,\text{kVAR}}$.\\
+D/Y introduces $\pm30°$ phase shift; transformers for parallel operation must have same vector group (both D/Y or both Y/Y) to avoid circulating currents.
+
+\separator
+
+\noindent\textbf{Q7 — Phasor Diagram and No-Load Current (10 marks, VH)}\\[2pt]
+$I_0=\sqrt{0.5^2+1.5^2}=\sqrt{0.25+2.25}=\sqrt{2.5}=\mathbf{1.581\,\text{A}}$.
+No-load pf$=I_c/I_0=0.5/1.581=\mathbf{0.316}$ (very low, typical for transformers).\\
+$I_1'=20\,\text{A}$ at 0.8 pf lag: $I_{1,R}'=16\,\text{A}$, $I_{1,X}'=-12\,\text{A}$.
+$I_0$: $I_{0R}=I_c=0.5\,\text{A}$, $I_{0X}=-I_m=-1.5\,\text{A}$.
+$I_1=\sqrt{(16+0.5)^2+(12+1.5)^2}=\sqrt{272.25+182.25}=\sqrt{454.5}=\mathbf{21.32\,\text{A}}$.
+$\phi_1=\arctan(13.5/16.5)=39.3°$; pf$=\cos39.3°=\mathbf{0.774}$ (slightly lower than load pf due to magnetising component).
+
+\separator
+
+\noindent\textbf{Q8 — Efficiency as a Function of Load (7 marks, H)}\\[2pt]
+Full load, 0.8 pf: Output$=100\times0.8=80\,\text{kW}$; Losses$=800+1200=2000\,\text{W}$; $\eta=80000/82000=\mathbf{97.6\%}$.\\
+Half load, 0.8 pf: Output$=40\,\text{kW}$; $P_\text{Cu,HL}=0.25\times1200=300\,\text{W}$; $\eta=40000/(40000+800+300)=40000/41100=\mathbf{97.3\%}$.\\
+Max efficiency: $x=\sqrt{P_\text{Fe}/P_\text{Cu}}=\sqrt{800/1200}=0.816$ (81.6\% of full load).
+$\eta_\text{max}$ at unity pf: Output$=81600\,\text{W}$; $P_\text{Cu}=0.816^2\times1200=800\,\text{W}=P_\text{Fe}$.
+$\eta_\text{max}=81600/(81600+800+800)=81600/83200=\mathbf{98.1\%}$.
+
+\separator
+
+\noindent\textbf{Q9 — Impedance Matching (8 marks, H)}\\[2pt]
+$a=\sqrt{600/8}=\sqrt{75}=\mathbf{8.66}$.\\
+Reflected load impedance: $R_L'=a^2\times8=75\times8=600\,\Omega$.
+Total primary circuit: $R_\text{source}+R_L'=600+600=1200\,\Omega$.
+$I_1=10/1200=8.333\,\text{mA}$; $P_L=I_1^2\times R_L'=(8.333)^2\times600=\mathbf{41.67\,\text{mW}}$.\\
+Direct connection: $I=10/(600+8)=16.45\,\text{mA}$; $P_L=(16.45)^2\times8=\mathbf{2.164\,\text{mW}}$.
+Matching transformer delivers $41.67/2.164=\mathbf{19.3\times}$ more power to the load -- dramatic improvement.
+
+\separator
+
+\noindent\textbf{Q10 — Referred Impedances (7 marks, H)}\\[2pt]
+$Z_L' = a^2\times Z_L = 25\times10 = 250\,\Omega$ (referred to primary).\\
+Total primary impedance: $200+250=450\,\Omega$.
+$I_1=250/450=\mathbf{0.556\,\text{A}}$.\\
+$V_1'=I_1\times250=\mathbf{138.9\,\text{V}}$ (voltage across referred load); actual $V_2=138.9/5=\mathbf{27.78\,\text{V}}$.
+$I_2=V_2/10=\mathbf{2.778\,\text{A}}$ (or $I_2=a\times I_1=5\times0.556=2.78\,\text{A}$~\checkmark).\\
+$P_\text{load}=V_2 I_2=27.78\times2.778=\mathbf{77.2\,\text{W}}$; $P_\text{series R}=I_1^2\times200=0.309\times200=\mathbf{61.8\,\text{W}}$.
+
+\separator
+
+\noindent\textbf{Q11 — Core Design (8 marks, H)}\\[2pt]
+$N_1=E_1/(4.44fB_m A_c)=11000/(4.44\times50\times1.5\times150\times10^{-4})=11000/(4.44\times50\times0.0225)=11000/4.995=\mathbf{2202\,\text{turns}}$.\\
+$N_2=N_1\times(V_2/V_1)=2202\times415/11000=\mathbf{83\,\text{turns}}$.\\
+Magnetising MMF$=H\ell=4000\times1.2=4800\,\text{A}$; $I_m=4800/N_1=4800/2202=\mathbf{2.18\,\text{A}}$.\\
+Above rated voltage: $B_m$ increases proportionally; at some point core saturates ($B>\approx1.7\,\text{T}$ for silicon steel), causing very high magnetising current, increased core losses, and distorted sinusoidal flux waveform, potentially overheating the core and primary winding.
+
+\separator
+
+\noindent\textbf{Q12 — Current Transformer (6 marks, H)}\\[2pt]
+$I_2=I_1\times N_1/N_2=500\times1/1000=\mathbf{0.5\,\text{A}}$... but ammeter is rated 5\,A. CT ratio$=500:5=100:1$; each 1\,A on primary gives 10\,mA on secondary -- ammeter reads proportionally.\\
+Actually: $N_1/N_2=1/1000$; $I_2=I_1\times N_1/N_2=500/1000=0.5\,\text{A}$. But if ammeter is 5\,A, CT ratio should be $500/1000=0.5$\,A secondary at full primary current. So ammeter scale is marked to read 500\,A when it actually sees 0.5\,A.\\
+If secondary is open-circuited: primary MMF is not balanced by secondary; entire primary current magnetises the core, driving $B$ to saturation. This induces a very high dangerous secondary voltage that can cause electric shock and insulation failure. \textbf{Never open-circuit a CT under primary current.}\\
+$V_s=I_2\times R_\text{burden}=0.5\times0.5=\mathbf{0.25\,\text{V}}$ (safely low).
+
+\vspace{10pt}\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\end{document}

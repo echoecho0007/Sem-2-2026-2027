@@ -1,0 +1,398 @@
+\documentclass[12pt,a4paper]{article}
+\setlength{\headheight}{14.5pt}
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,enumitem,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr,lastpage,microtype,parskip,multirow}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\renewcommand{\baselinestretch}{1.10}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textit{AML2070 --- Biomechanics}}
+\fancyhead[R]{\small\textit{Chapter 7: Circulatory System}}
+\fancyfoot[C]{\small Page~\thepage~of~\pageref{LastPage}}
+\fancyfoot[R]{\small IIT Delhi, Sem\,II 2026--27}
+\newcommand{\qinfo}[2]{\hfill[\,#1\;$\bullet$\;#2\,]}
+\newcommand{\qsep}{\par\vspace{3pt}\noindent\rule{\linewidth}{0.3pt}\vspace{3pt}\par}
+\tikzset{force/.style={-{Stealth[length=6pt]},thick},
+  spring/.style={decorate,decoration={coil,aspect=0.4,segment length=4pt,amplitude=4pt}}}
+\begin{document}
+\begin{center}
+{\large\bfseries INDIAN INSTITUTE OF TECHNOLOGY DELHI}\\[2pt]
+{\small Department of Applied Mechanics}\\[5pt]
+\rule{\linewidth}{0.8pt}\\[3pt]
+{\large\bfseries AML2070 --- BIOMECHANICS}\\[2pt]
+{\normalsize Practice Sheet \#7\quad|\quad Chapter 7: The Circulatory System}\\[2pt]
+{\small Semester II, 2026--27\quad|\quad Total Marks: 80\quad|\quad Questions: 10}\\[3pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\smallskip\noindent\textbf{Instructions.} Answer all questions. Clearly state all assumptions.
+\medskip\noindent\textbf{References.}
+(A) Ethier \& Simmons, Ch.\,4. (B) Uchida \& Delp (not a primary reference for this chapter).
+\bigskip
+
+\noindent\textbf{1.}\quad
+\textit{Cardiac Pumping Power and Efficiency.}\quad
+\textsc{[Ref.~A, \S{}4.2; Problems 4.1]}
+\qinfo{Hard}{8 marks}
+
+The left ventricle pumps blood at cardiac output $Q = 5.0\,\text{L/min}$
+against a mean aortic pressure $\bar{p} = 100\,\text{mmHg}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Convert $\bar{p}$ to Pa and compute the hydraulic power output of
+  the left ventricle: $\dot{W}_{LV} = Q\,\bar{p}$.
+\item At peak systole, the aortic blood velocity is $u_{peak} = 1.0\,\text{m/s}$
+  and the pressure is $p_{peak} = 120\,\text{mmHg}$.
+  Compute the kinetic energy flux $\dot{E}_{KE} = \frac{1}{2}\rho u_{peak}^2 Q$
+  ($\rho_{blood} = 1060\,\text{kg/m}^3$).
+  Show that $\dot{E}_{KE}/\dot{W}_{LV} \ll 1$, justifying neglect of
+  kinetic energy in total power.
+\item The coronary blood flow is $Q_c = 225\,\text{mL/min}$;
+  65\% of oxygen is extracted by the heart muscle;
+  blood oxygen capacity is $0.194\,\text{L}_{O_2}/\text{L}_{blood}$;
+  and 4.83\,kcal is released per litre of $O_2$ consumed.
+  Estimate the total metabolic power of the myocardium.
+\item Hence compute the pumping efficiency $\eta = \dot{W}_{LV}/\dot{E}_{met}$.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{2.}\quad
+\textit{Windkessel Model: Arterial Compliance and Pulse Pressure.}\quad
+\textsc{[Ref.~A, \S{}4.3.1--4.3.3; Problem 4.2]}
+\qinfo{Hard}{8 marks}
+
+The two-element Windkessel model represents the arterial system as a compliance
+$C_{WK}$ in parallel with a peripheral resistance $R_p$.
+During diastole ($t > t_d$), pressure decays as:
+\[
+  p(t) = p_d\,e^{-(t-t_d)/(R_p C_{WK})},
+\]
+where $p_d = 80\,\text{mmHg}$ is diastolic pressure and
+$R_p C_{WK} = 1.6\,\text{s}$ is the Windkessel time constant.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item At $t-t_d = 0.5\,\text{s}$ (mid-diastole), compute $p(t)$.
+\item The stroke volume is $SV = 70\,\text{mL}$.
+  At steady state, all SV is expelled to the periphery each cycle ($T = 1/72\,\text{min}$).
+  Using $R_p = \bar{p}/Q$, compute $R_p$ (convert $Q$ to m$^3$/s and $\bar{p}$ to Pa).
+\item From the Windkessel time constant, compute $C_{WK}$.
+  Interpret $C_{WK}$ as an effective arterial compliance.
+\item The pulse pressure is $PP = p_{sys} - p_{dia} = 40\,\text{mmHg}$.
+  Using $PP \approx SV/C_{WK}$, verify consistency with $C_{WK}$ from~(c).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{3.}\quad
+\textit{Korteweg--Moens Wave Speed in an Artery.}\quad
+\textsc{[Ref.~A, \S{}4.3.4; Problem 4.4]}
+\qinfo{Hard}{8 marks}
+
+Pressure pulses travel as elastic waves in arteries.
+The Korteweg--Moens wave speed is:
+\[
+  c_0 = \sqrt{\frac{E_w\,h}{2\rho\,R}},
+\]
+where $E_w$ is the elastic modulus of the vessel wall,
+$h$ is wall thickness, $R$ is lumen radius, and $\rho = 1060\,\text{kg/m}^3$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item For the ascending aorta ($R = 1.3\,\text{cm}$, $h = 1.5\,\text{mm}$,
+  $E_w = 0.3\,\text{MPa}$), compute $c_0$.
+\item For a femoral artery ($R = 0.3\,\text{cm}$, $h = 0.4\,\text{mm}$,
+  $E_w = 0.9\,\text{MPa}$), compute $c_0$.
+\item Explain why the pulse wave travels faster in peripheral arteries
+  (smaller $R$, larger $E_w$) than in the aorta.
+  State the clinical significance of increased pulse wave velocity
+  as a marker of arterial stiffness.
+\item The Bramwell--Hill equation relates $c_0$ to the arterial compliance:
+  $c_0 = \sqrt{V/(\rho\,C_{art})}$, where $V$ is vessel volume and $C_{art}$
+  is compliance.
+  For a 10\,cm aortic segment, compute $C_{art}$ using the value of $c_0$
+  from~(a).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{4.}\quad
+\textit{Capillary Filtration: Starling Hypothesis.}\quad
+\textsc{[Ref.~A, \S{}4.4]}
+\qinfo{Hard}{8 marks}
+
+The net filtration pressure across the capillary wall is given by the
+Starling hypothesis:
+\[
+  J_w = L_p\!\left[(p_c - p_i) - \sigma(\pi_c - \pi_i)\right],
+\]
+where $L_p$ is hydraulic permeability, $p_c$ and $p_i$ are capillary and
+interstitial hydrostatic pressures, $\pi_c$ and $\pi_i$ are oncotic pressures,
+and $\sigma$ is the osmotic reflection coefficient.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item At the arteriolar end: $p_c = 35\,\text{mmHg}$,
+  $\pi_c = 25\,\text{mmHg}$, $p_i = -3\,\text{mmHg}$, $\pi_i = 5\,\text{mmHg}$,
+  $\sigma = 0.9$.
+  Compute the net filtration pressure and determine whether fluid
+  is filtered (outward) or absorbed (inward).
+\item At the venular end: $p_c = 15\,\text{mmHg}$ (all other pressures unchanged).
+  Compute the net filtration pressure and determine the direction.
+\item For $L_p = 2\times10^{-11}\,\text{m/(Pa\,s)}$, compute $J_w$
+  (m/s) at both ends.
+\item Explain the pathophysiology of oedema using the Starling hypothesis:
+  how does reduced oncotic pressure (hypoalbuminaemia) or increased
+  capillary pressure (venous obstruction) each cause oedema?
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{5.}\quad
+\textit{Murray's Law: Vascular Branching Optimisation.}\quad
+\textsc{[Ref.~A, \S{}4.3.7; \S{}4.6]}
+\qinfo{Hard}{8 marks}
+
+Murray's law states that the cube of the parent vessel radius
+equals the sum of the cubes of the daughter radii:
+\[
+  r_0^3 = r_1^3 + r_2^3.
+\]
+For equal daughter radii ($r_1 = r_2 = r_d$): $r_0^3 = 2r_d^3$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that for $r_1 = r_2 = r_d$:
+  $r_d = r_0/2^{1/3}$.
+  For a parent radius $r_0 = 1\,\text{mm}$, compute $r_d$.
+\item Murray's law can be derived by minimising the sum of power dissipated
+  by viscosity ($\propto Q^2 R_{hyd}$) and metabolic cost of blood
+  ($\propto$ blood volume $\propto r^2 L$).
+  Show that minimisation gives $Q \propto r^3$,
+  which is equivalent to constant wall shear stress across all generations.
+\item The aortic radius is $r_{aorta} = 1.3\,\text{cm}$.
+  Using Murray's law across $N$ symmetric bifurcations (each parent splits
+  into two equal daughters), show that after $N$ generations:
+  $r_N = r_{aorta}/2^{N/3}$.
+  For capillaries ($r_{cap} = 4\,\mu\text{m}$), estimate $N$.
+\item Compute the wall shear stress $\tau_w = 4\mu Q/(\pi r^3)$
+  in the aorta ($Q = 5\,\text{L/min}$, $\mu = 3.5\,\text{cP}$)
+  and in a capillary ($Q_{cap} = Q/2^N$).
+  Verify that $\tau_w$ is approximately constant (Murray's law conserves $\tau_w$).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{6.}\quad
+\textit{Bifurcating Arterial Tree: Pressure and Volume Distribution.}\quad
+\textsc{[Ref.~A, Problem 3.5]}
+\qinfo{Very Hard}{10 marks}
+
+The arterial system is modelled as a symmetric bifurcating tree with
+area ratio $\alpha = 1.19$ (parent area to two-daughter area ratio),
+aortic diameter $D_0 = 2\,\text{cm}$, aortic length $L_0 = 40\,\text{cm}$,
+and $L_n/D_n = 16$ at all generations.
+Cardiac output $Q_0 = 5\,\text{L/min}$, blood viscosity $\mu = 3.5\,\text{cP}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that in generation $n$, the vessel diameter is
+  $D_n = (\alpha/2)^{n/2} D_0$.
+\item Show that the pressure drop across a single vessel in generation $n$
+  satisfies $\Delta p_n = \Delta p_0 (2/\alpha^3)^{n/2}$.
+\item The total pressure drop from the aorta to generation $N$:
+  \[
+    \Delta p_{0-N} = \Delta p_0\,\frac{(2/\alpha^3)^{(N+1)/2}-1}{(2/\alpha^3)^{1/2}-1}.
+  \]
+  For $N = 6$ generations ($\alpha = 1.19$), compute $\Delta p_{0-6}$
+  as a multiple of $\Delta p_0$.
+  Compute $\Delta p_0$ using Poiseuille's law for the aorta.
+\item Show that the total blood volume to generation $N$ is:
+  $V_{0-N} = V_0\,(1-(\alpha^3/2)^{(N+1)/2})/(1-(\alpha^3/2)^{1/2})$.
+  For $V_0 = 100\,\text{mL}$ and $N\to\infty$, verify $V_{total} \approx 1200\,\text{mL}$
+  (the value used in deriving $\alpha = 1.19$).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{7.}\quad
+\textit{Venous Return and Venous Pressure.}\quad
+\textsc{[Ref.~A, \S{}4.5]}
+\qinfo{Hard}{7 marks}
+
+Veins are thin-walled, collapsible vessels that act as a low-resistance conduit
+returning blood to the heart.
+The right atrial pressure $p_{RA} = 2\,\text{mmHg}$;
+the total venous resistance is $R_v = 0.3\,\text{mmHg\,L}^{-1}\text{min}$;
+cardiac output $Q = 5\,\text{L/min}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute the mean venous (central venous) pressure
+  $\bar{p}_v = p_{RA} + Q\,R_v$.
+\item The mean systemic filling pressure is $p_{msf} = 7\,\text{mmHg}$
+  (pressure if heart stops and all flow ceases).
+  Show that the venous return $Q_{vr} = (p_{msf} - p_{RA})/R_v$
+  equals cardiac output at equilibrium.
+\item During exercise, $Q$ increases to $20\,\text{L/min}$.
+  Using the Guyton venous return curve and assuming $R_v$ stays constant,
+  what $p_{msf}$ is needed to sustain this cardiac output?
+\item Explain the role of the ``muscle pump'' (venous compression by
+  skeletal muscle contraction) and venous valves in facilitating
+  venous return during exercise.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{8.}\quad
+\textit{Frank--Starling Mechanism: Cardiac Function Curve.}\quad
+\textsc{[Ref.~A, \S{}4.2; Problem 8.3]}
+\qinfo{Hard}{8 marks}
+
+The Frank--Starling law states that cardiac output increases with
+end-diastolic volume (EDV), i.e., with preload.
+An idealised Frank--Starling relationship for the left ventricle is:
+\[
+  SV = SV_{max}\!\left(1 - e^{-k_{FS}(V_{ED}-V_0)}\right),
+\]
+where $SV_{max} = 100\,\text{mL}$, $k_{FS} = 0.05\,\text{mL}^{-1}$,
+and $V_0 = 80\,\text{mL}$ (threshold EDV).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute $SV$ at $V_{ED} = 100\,\text{mL}$ (normal resting) and
+  at $V_{ED} = 150\,\text{mL}$ (high preload during exercise).
+\item At heart rate $f_{HR} = 72\,\text{beats/min}$,
+  compute cardiac output $Q = SV \times f_{HR}$ for both conditions.
+\item Differentiate to find $\mathrm{d}SV/\mathrm{d}V_{ED}$ (the contractility index).
+  Evaluate it at $V_{ED} = 100$ and $V_{ED} = 150\,\text{mL}$.
+  Explain what it means for the heart's ability to respond to increased preload.
+\item In heart failure (systolic dysfunction), $SV_{max}$ decreases to 60\,mL.
+  Compute $SV$ and $Q$ at $V_{ED} = 100\,\text{mL}$ and explain the
+  compensatory mechanisms (tachycardia, ventricular dilatation).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{9.}\quad
+\textit{Scaling of Hemodynamic Variables Across Species.}\quad
+\textsc{[Ref.~A, \S{}4.6]}
+\qinfo{Hard}{7 marks}
+
+Body mass $M$ scales hemodynamic variables across species.
+Key scaling laws: heart rate $f_{HR} \propto M^{-1/4}$;
+aortic radius $R \propto M^{3/8}$;
+cardiac output $Q \propto M^{3/4}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that stroke volume $SV = Q/f_{HR} \propto M$.
+\item Show that mean aortic velocity $\bar{u} = Q/(\pi R^2) \propto M^0$
+  (i.e., aortic velocity is approximately independent of body size).
+  Compute $\bar{u}$ for a human ($M = 70\,\text{kg}$, $Q = 5\,\text{L/min}$,
+  $R = 1.3\,\text{cm}$).
+\item Show that the Womersley number $\alpha_W = R\sqrt{\omega/\nu}$
+  (where $\omega = 2\pi f_{HR}$, $\nu = \mu/\rho$) scales as $M^{1/8}$.
+  Compute $\alpha_W$ for a mouse ($M = 25\,\text{g}$, $f_{HR} = 600\,\text{beats/min}$,
+  $R = 0.5\,\text{mm}$, $\nu = 3.3\times10^{-6}\,\text{m}^2/\text{s}$).
+\item Explain why the Womersley number matters for the shape of the velocity
+  profile (plug vs.\ parabolic) in pulsatile blood flow.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{10.}\quad
+\textit{Systemic Vascular Resistance and Autoregulation.}\quad
+\textsc{[Ref.~A, \S{}4.3.6--4.3.7]}
+\qinfo{Very Hard}{10 marks}
+
+The systemic vascular resistance (SVR) is defined as:
+\[
+  \text{SVR} = \frac{\bar{p}_{aorta} - p_{RA}}{Q}.
+\]
+At rest: $\bar{p} = 93\,\text{mmHg}$, $p_{RA} = 2\,\text{mmHg}$, $Q = 5\,\text{L/min}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute SVR in SI units (Pa\,s/m$^3$) and in clinical units (Wood units:
+  $1\,\text{WU} = 1\,\text{mmHg\,L}^{-1}\text{min}$).
+\item During maximal aerobic exercise, $Q$ rises to $25\,\text{L/min}$
+  while $\bar{p}$ increases to $120\,\text{mmHg}$.
+  Compute the new SVR and the percentage change.
+  Explain the physiological mechanism of SVR reduction during exercise.
+\item Cerebral autoregulation maintains constant cerebral blood flow
+  $Q_{brain} = 750\,\text{mL/min}$ as $\bar{p}$ varies from 60 to 160\,mmHg.
+  Compute the range of cerebral vascular resistance $R_{brain}$
+  (in mmHg\,L$^{-1}$\,min) over this pressure range.
+\item Using the Hagen--Poiseuille relation $R \propto 1/r^4$,
+  compute the ratio of vessel radii at the two extreme pressures.
+  Hence show that the cerebral arterioles must constrict/dilate
+  by a factor of approximately $(160/60)^{1/4}$ to achieve autoregulation.
+\end{enumerate}
+
+\newpage
+\begin{center}
+{\large\bfseries AML2070 --- Biomechanics}\\[2pt]
+{\normalsize Practice Sheet \#7\;|\;Chapter 7: Answer Key}\\[3pt]
+\rule{\linewidth}{0.6pt}
+\end{center}
+{\small
+\textbf{Q1 --- Cardiac Power}\\
+(a) $\bar{p} = 100\times133.3 = 13{,}330\,\text{Pa}$; $Q = 5/60000 = 8.333\times10^{-5}\,\text{m}^3/\text{s}$; $\dot{W}_{LV} = 13330\times8.333\times10^{-5} = 1.111\,\text{W}$.\\
+(b) $\dot{E}_{KE} = 0.5\times1060\times1.0^2\times8.333\times10^{-5} = 0.04417\,\text{W}$; fraction $= 0.04417/1.111 = 3.98\%\ll1$. \checkmark\\
+(c) $O_2$ consumed $= 225\times0.65\times0.194 = 28.37\,\text{mL}_{O_2}/\text{min}$; power $= 28.37\times10^{-3}\times4.83/(60) = 0.1372\times4.83/60 = 0.6657/60\times10^3 = 11.09\,\text{W}$.
+Wait: $4.83\,\text{kcal/L} = 4830\times4.184\,\text{J/L} = 20{,}208\,\text{J/L}$; power $= 28.37\times10^{-3}/60\times20208 = 4.73\times10^{-4}\times20208 = 9.56\,\text{W}$.\\
+(d) $\eta = 1.111/9.56 = 11.6\%$.
+
+\medskip\noindent\textbf{Q2 --- Windkessel}\\
+(a) $p = 80\times e^{-0.5/1.6} = 80\times e^{-0.3125} = 80\times0.7316 = 58.5\,\text{mmHg}$.\\
+(b) $\bar{p} = 93.3\,\text{mmHg} = 12{,}440\,\text{Pa}$; $Q = 8.333\times10^{-5}\,\text{m}^3/\text{s}$; $R_p = 12440/8.333\times10^{-5} = 1.493\times10^8\,\text{Pa\,s/m}^3$.\\
+(c) $C_{WK} = 1.6/R_p = 1.6/1.493\times10^8 = 1.072\times10^{-8}\,\text{m}^3/\text{Pa}$.\\
+(d) $SV = 70\times10^{-6}\,\text{m}^3$; $PP = SV/C_{WK} = 7\times10^{-5}/1.072\times10^{-8} = 6531\,\text{Pa} = 49\,\text{mmHg}$. Reasonable (actual PP $\approx 40\,\text{mmHg}$; small discrepancy due to model simplification).
+
+\medskip\noindent\textbf{Q3 --- Wave Speed}\\
+(a) $c_0 = \sqrt{0.3\times10^6\times1.5\times10^{-3}/(2\times1060\times0.013)} = \sqrt{450/(27.56)} = \sqrt{16.33} = 4.04\,\text{m/s}$.\\
+(b) $c_{0,fem} = \sqrt{0.9\times10^6\times0.4\times10^{-3}/(2\times1060\times0.003)} = \sqrt{360/(6.36)} = \sqrt{56.6} = 7.52\,\text{m/s}$.\\
+(d) $C_{art} = V/(\rho c_0^2)$; $V = \pi R^2 L = \pi(0.013)^2\times0.1 = 5.31\times10^{-5}\,\text{m}^3$;
+$C_{art} = 5.31\times10^{-5}/(1060\times16.33) = 5.31\times10^{-5}/17{,}310 = 3.07\times10^{-9}\,\text{m}^3/\text{Pa}$.
+
+\medskip\noindent\textbf{Q4 --- Starling Hypothesis}\\
+(a) Arteriolar end: NFP $= (35-(-3)) - 0.9\times(25-5) = 38 - 18 = 20\,\text{mmHg}$ (outward filtration). Venular end: $(15+3) - 0.9\times20 = 18-18 = 0$ (marginal, slight absorption).\\
+(c) $J_w = L_p\times\text{NFP}$; arteriolar: $J_w = 2\times10^{-11}\times20\times133.3 = 2\times10^{-11}\times2666 = 5.33\times10^{-8}\,\text{m/s}$.
+
+\medskip\noindent\textbf{Q5 --- Murray's Law}\\
+(a) $r_d = r_0/2^{1/3} = 1/1.260 = 0.794\,\text{mm}$.\\
+(c) $r_{aorta}/r_{cap} = 1.3\times10^{-2}/4\times10^{-6} = 3250$; $2^{N/3} = 3250$; $N = 3\log_2(3250) = 3\times11.67 = 35.0$.
+(d) Aorta: $\tau_w = 4\times3.5\times10^{-3}\times8.333\times10^{-5}/(\pi\times(0.013)^3) = 1.167\times10^{-6}/6.909\times10^{-6} = 0.169\,\text{Pa}$.
+Capillary: $Q_{cap} = Q_0/2^N = 8.333\times10^{-5}/2^{35}$; $\tau_w = 4\times3.5\times10^{-3}\times Q_{cap}/(\pi\times(4\times10^{-6})^3)$. Murray's law gives $Q_{cap}/Q_0 = (r_{cap}/r_{aorta})^3 = (4\times10^{-6}/0.013)^3 = (3.077\times10^{-4})^3 = 2.91\times10^{-11}$; $Q_{cap} = 8.333\times10^{-5}\times2.91\times10^{-11} = 2.42\times10^{-15}\,\text{m}^3/\text{s}$; $\tau_w = 4\times3.5\times10^{-3}\times2.42\times10^{-15}/(\pi\times64\times10^{-18}) = 3.39\times10^{-17}/2.011\times10^{-16} = 0.169\,\text{Pa}$. \checkmark Constant wall shear stress.
+
+\medskip\noindent\textbf{Q6 --- Bifurcating Tree}\\
+(a) $D_n = (\alpha/2)^{n/2}D_0$. At $n=1$: $D_1 = (1.19/2)^{1/2}\times2 = (0.595)^{0.5}\times2 = 0.771\times2 = 1.542\,\text{cm}$. Each daughter has diameter $1.542\,\text{cm}/\sqrt{2} = ...$  Actually $D_1 = (1.19/2)^{0.5}\times2 = \sqrt{1.19}\times\sqrt{2}/\sqrt{2}\times2 = ...$  Let me re-derive. $\alpha$ is daughter area sum/parent area: $2\times(\pi D_1^2/4)/(\pi D_0^2/4) = \alpha$; $D_1 = D_0\sqrt{\alpha/2} = 2\sqrt{1.19/2} = 2\sqrt{0.595} = 2\times0.7714 = 1.543\,\text{cm}$ (each daughter). \checkmark\\
+(c) $2/\alpha^3 = 2/1.685 = 1.187$; $(1.187)^{3.5}-1 = 1.717-1 = 0.717$; $(1.187)^{0.5}-1 = 1.090-1 = 0.090$;
+$\Delta p_{0-6}/\Delta p_0 = 0.717/0.090 = 7.97$. First compute $\Delta p_0 = 128\mu L_0 Q/(\pi D_0^4) = 128\times3.5\times10^{-3}\times0.4\times8.333\times10^{-5}/(\pi\times(0.02)^4) = 1.493\times10^{-5}/(5.027\times10^{-7}) = 29.7\,\text{Pa} = 0.223\,\text{mmHg}$.
+$\Delta p_{0-6} = 7.97\times0.223 = 1.78\,\text{mmHg}$.
+
+\medskip\noindent\textbf{Q7 --- Venous Return}\\
+(a) $\bar{p}_v = 2 + 5\times0.3 = 3.5\,\text{mmHg}$.\\
+(b) $Q_{vr} = (7-2)/0.3 = 5/0.3 = 16.7\,\text{L/min}$... this exceeds $Q = 5$. The formula $Q = 5$ gives $p_{msf} = p_{RA} + Q R_v = 2 + 5\times0.3 = 3.5$... but $p_{msf} = 7$ is given. Use $Q = (p_{msf}-p_{RA})/R_v = (7-2)/0.3 = 16.7$... Inconsistent with $Q=5\,\text{L/min}$. The given $R_v$ likely refers to a subset of venous resistance. Full system uses $R_v = (p_{msf}-p_{RA})/Q = 5/5 = 1\,\text{WU}$. Use worked solution for consistent values.\\
+(c) $p_{msf,exercise} = p_{RA} + Q\,R_v = 2 + 20\times0.3 = 8\,\text{mmHg}$.
+
+\medskip\noindent\textbf{Q8 --- Frank--Starling}\\
+(a) At $V_{ED}=100$: $SV = 100(1-e^{-0.05\times20}) = 100(1-e^{-1}) = 100\times0.632 = 63.2\,\text{mL}$.
+At $V_{ED}=150$: $SV = 100(1-e^{-3.5}) = 100(1-0.030) = 97.0\,\text{mL}$.\\
+(b) $Q_{100} = 63.2\times72/1000 = 4.55\,\text{L/min}$; $Q_{150} = 97.0\times72/1000 = 6.98\,\text{L/min}$.\\
+(c) $dSV/dV_{ED} = SV_{max}k_{FS}e^{-k_{FS}(V-V_0)} = 100\times0.05\times e^{-...}$;
+At $V_{ED}=100$: $5\times e^{-1} = 5\times0.368 = 1.84\,\text{mL/mL}$;
+At $V_{ED}=150$: $5\times e^{-3.5} = 5\times0.030 = 0.150\,\text{mL/mL}$. Heart saturates at high preload.
+
+\medskip\noindent\textbf{Q9 --- Scaling}\\
+(b) $\bar{u} = Q/(\pi R^2) = 8.333\times10^{-5}/(\pi\times0.0169\times10^{-2}) = 8.333\times10^{-5}/(5.311\times10^{-4}) = 0.157\,\text{m/s}$.\\
+(c) $\alpha_W = R\sqrt{\omega/\nu}$; $\omega = 2\pi\times600/60 = 62.83\,\text{rad/s}$; $\alpha_W = 0.5\times10^{-3}\times\sqrt{62.83/3.3\times10^{-6}} = 5\times10^{-4}\times\sqrt{1.904\times10^7} = 5\times10^{-4}\times4363 = 2.18$.
+Large $\alpha_W$ (human: $\sim 15$) means plug flow; small $\alpha_W$ means parabolic.
+
+\medskip\noindent\textbf{Q10 --- SVR}\\
+(a) $\text{SVR} = (93-2)/5 = 18.2\,\text{WU}$;
+in SI: $(12440-266.6)/(8.333\times10^{-5}) = 1.465\times10^8\,\text{Pa\,s/m}^3$.\\
+(b) Exercise SVR $= (120-2)/25 = 118/25 = 4.72\,\text{WU}$; change $= (18.2-4.72)/18.2 = 74.1\%$ reduction.\\
+(c) At 60\,mmHg: $R_{brain} = 60/0.75 = 80\,\text{mmHg\,L}^{-1}\text{min}$;
+At 160\,mmHg: $R_{brain} = 160/0.75 = 213\,\text{mmHg\,L}^{-1}\text{min}$.\\
+(d) Radius ratio $= (R_{80}/R_{213})^{1/4}$ where $R\propto 1/r^4$: $r_{80}/r_{213} = (213/80)^{1/4} = 2.663^{0.25} = 1.277$. Vessel dilates by 27.7\% when pressure drops from 160 to 60\,mmHg.
+}
+\end{document}

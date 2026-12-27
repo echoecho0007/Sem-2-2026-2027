@@ -1,0 +1,239 @@
+%% AML2080 — Heat Transfer | Chapter 11 Practice Sheet
+%% Heat Exchangers I — Types, Overall Coefficient and LMTD Method
+%% 10 Questions | 76 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 11}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 11: Heat Exchangers I — Types, Overall Coefficient and LMTD}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 11}}\\[2pt]
+{\large Heat Exchangers I: Types, Overall Coefficient and LMTD Method}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 11 of 14 & \textbf{Total Marks:} 76 \\
+\textbf{Textbook:} Incropera et al.\ 7e, \S\S11.1--11.3; Holman 10e, Ch.~10 & \textbf{Questions:} 10 \\
+\textbf{Topics:} HX types; overall heat-transfer coefficient; fouling factor; LMTD for parallel-flow, counterflow, shell-and-tube, cross-flow; sizing and rating problems & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.\\
+\textbf{LMTD method:} $Q=U A_s F\,\Delta T_{\mathrm{lm,cf}}$; counterflow LMTD: $\Delta T_{\mathrm{lm,cf}}=(\Delta T_1-\Delta T_2)/\ln(\Delta T_1/\Delta T_2)$; $F$ correction factor from charts for multi-pass or cross-flow.
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{7}{H}\sectionrule
+In a double-pipe (tube-in-tube) heat exchanger:
+\begin{itemize}[noitemsep]
+\item Hot fluid (oil): $\dot{m}_h=0.1\ \si{kg/s}$, $c_{p,h}=2000\ \si{J/kgK}$, $T_{h,i}=120\ \si{\degreeCelsius}$.
+\item Cold fluid (water): $\dot{m}_c=0.2\ \si{kg/s}$, $c_{p,c}=4180\ \si{J/kgK}$, $T_{c,i}=20\ \si{\degreeCelsius}$.
+\item $U=350\ \si{W/m^2K}$, $A_s=4\ \si{m^2}$.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+%% Outer tube
+\draw[thick](0,0.8)--(7,0.8);\draw[thick](0,-0.8)--(7,-0.8);
+%% Inner tube
+\draw[thick,fill=gray!20](0,0.3)--(7,0.3)--(7,-0.3)--(0,-0.3)--cycle;
+%% Hot fluid arrow (inner)
+\draw[->,red!70!black,thick,line width=1.5pt](0.3,0)--(1.5,0)
+  node[above,font=\small]{$T_{h,i}$};
+\node[right,red!70!black,font=\small] at (6.5,0){$T_{h,o}$};
+%% Cold fluid (outer), parallel flow
+\draw[->,blue!60!black,thick,line width=1.5pt](0.3,0.55)--(1.5,0.55)
+  node[above,font=\small]{$T_{c,i}=20^\circ$};
+\node[right,blue!60!black,font=\small] at (6.5,0.55){$T_{c,o}$};
+\node[below,font=\small] at (3.5,-1.0){(a) Parallel-flow};
+%% CF labels
+\node[above,font=\small] at (3.5,1.0){Double-pipe HX};
+\end{tikzpicture}
+\caption*{Figure 1 — Double-pipe heat exchanger (parallel-flow configuration shown).}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item For \emph{parallel flow}: find the outlet temperatures $T_{h,o}$ and $T_{c,o}$.
+\item For \emph{counter flow}: find the outlet temperatures.
+\item Compare the heat transfer rates for both configurations. Which is more efficient?
+\item Find the minimum possible outlet temperature of the hot fluid in each configuration.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.3; Holman 10e, \S10-5.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{8}{VH}\sectionrule
+A shell-and-tube heat exchanger (1 shell pass, 2 tube passes) is to heat 5 kg/s of water (tube side) from $20\ \si{\degreeCelsius}$ to $70\ \si{\degreeCelsius}$ using hot exhaust gas (shell side, $\dot{m}_h=8\ \si{kg/s}$, $c_{p,h}=1050\ \si{J/kgK}$, $T_{h,i}=200\ \si{\degreeCelsius}$). The overall heat-transfer coefficient is $U=120\ \si{W/m^2K}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the total heat transfer rate $Q$ required.
+\item Determine the hot gas outlet temperature $T_{h,o}$.
+\item Compute the counterflow LMTD and apply the $F$-factor correction for a 1--2 shell-and-tube configuration. Use the chart parameters: $P=(T_{c,o}-T_{c,i})/(T_{h,i}-T_{c,i})$ and $R=(T_{h,i}-T_{h,o})/(T_{c,o}-T_{c,i})$ to read $F\approx0.92$ from the standard chart.
+\item Find the required heat transfer area $A_s = Q/(U F\,\Delta T_{\mathrm{lm,cf}})$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.3.2 (multipass and cross-flow); Holman 10e, \S10-5.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{7}{H}\sectionrule
+A condenser (steam condensing at $T_{\mathrm{sat}}=70\ \si{\degreeCelsius}$) cools cooling water from $20\ \si{\degreeCelsius}$ to $45\ \si{\degreeCelsius}$.  The overall heat-transfer coefficient is $U=1500\ \si{W/m^2K}$. Cooling-water flow rate: $\dot{m}_c=50\ \si{kg/s}$, $c_p=4180\ \si{J/kgK}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show that for a condenser (one fluid at constant temperature), LMTD is the same for parallel-flow and counter-flow: $\Delta T_{\mathrm{lm}}=(T_{\mathrm{sat}}-T_{c,i}-T_{\mathrm{sat}}+T_{c,o})/\ln[(T_{\mathrm{sat}}-T_{c,i})/(T_{\mathrm{sat}}-T_{c,o})]$.
+\item Compute $Q$, $\Delta T_{\mathrm{lm}}$, and the required heat transfer area $A_s$.
+\item Determine the condensation rate of steam ($h_{fg}=2330\ \si{kJ/kg}$).
+\item If the fouling resistance on the water side is $R''_f=0.0001\ \si{m^2K/W}$ (after 6 months operation), what is the new $U_f$ and how does $A_s$ increase?
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.1.3 (fouling); 11.3.1 (LMTD for condenser); Holman 10e, \S10-4.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{8}{VH}\sectionrule
+An oil cooler (double-pipe, counterflow, $D_i=20\ \si{mm}$, $D_o=35\ \si{mm}$, $L=5\ \si{m}$) must cool engine oil from $120\ \si{\degreeCelsius}$ to $60\ \si{\degreeCelsius}$.  Cooling water flows in the outer annulus at $20\ \si{\degreeCelsius}$, $\dot{m}_c=0.4\ \si{kg/s}$.
+Oil in inner tube: $\dot{m}_h=0.05\ \si{kg/s}$, $c_{p,h}=2200\ \si{J/kgK}$, $\mu_h=4\times10^{-3}\ \si{Pa\,s}$, $k_h=0.14\ \si{W/mK}$, $\mathrm{Pr}_h=62.9$.
+Water: $c_{p,c}=4180\ \si{J/kgK}$, $\mu_c=8\times10^{-4}\ \si{Pa\,s}$, $k_c=0.613\ \si{W/mK}$, $\mathrm{Pr}_c=5.4$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $Q$, $T_{c,o}$ for the water, and the counterflow LMTD.
+\item Determine $h_i$ (oil side) and $h_o$ (water in annulus) using appropriate correlations.
+\item Find $U$ based on inner surface area and the required area. Does the HX have sufficient area?
+\item If the existing exchanger is insufficient, suggest two independent modifications.
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S11.1--11.3; Holman 10e, \S10-3.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{7}{H}\sectionrule
+An air-to-air cross-flow heat exchanger (both fluids unmixed) is used to recover heat from exhaust air.  
+Hot exhaust: $\dot{m}_h=0.5\ \si{kg/s}$, $c_{p,h}=1005\ \si{J/kgK}$, $T_{h,i}=60\ \si{\degreeCelsius}$.
+Fresh supply air: $\dot{m}_c=0.5\ \si{kg/s}$, $c_{p,c}=1005\ \si{J/kgK}$, $T_{c,i}=5\ \si{\degreeCelsius}$.
+$U=35\ \si{W/m^2K}$, $A_s=12\ \si{m^2}$.
+
+For a cross-flow HX with both fluids unmixed, $\varepsilon$ is determined from the NTU-based chart; here use LMTD with $F$ correction. For equal $C_{\min}/C_{\max}=1$, $P=(T_{c,o}-T_{c,i})/(T_{h,i}-T_{c,i})$ and $R=1$, estimate $F$ from Fig.~11.10.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply energy balance to find $Q$ assuming both air streams change temperature by the same amount (equal $C=\dot{m}c_p$).
+\item Compute NTU $=UA/(C_{\min})$ and use the cross-flow effectiveness relation
+  $\varepsilon=1-\exp\{(1/C^*)[{\rm NTU}^{0.22}/C^*](\exp(-C^*\,{\rm NTU}^{0.78})-1)\}$ with $C^*=1$
+  to find $\varepsilon$ and hence $Q$.
+\item Find both outlet temperatures.
+\item Determine the energy recovery efficiency.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.3.2 and Fig.~11.10 (cross-flow LMTD correction); Holman 10e, \S10-5.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{8}{VH}\sectionrule
+Derive the LMTD formula for a counterflow heat exchanger. Starting from the differential energy balance $\mathrm{d}q=U\,\mathrm{d}A_s\,\Delta T$, show that:
+\[
+  Q = U A_s\,\Delta T_{\mathrm{lm}}, \qquad \Delta T_{\mathrm{lm}} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)},
+\]
+where $\Delta T_1$ and $\Delta T_2$ are the terminal temperature differences at each end.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Identify the sign convention for $\mathrm{d}T_h$ and $\mathrm{d}T_c$ in counterflow.
+\item Show that $\Delta T(x)$ varies exponentially along the exchanger.
+\item Demonstrate that LMTD $=$ arithmetic mean temperature difference (AMTD) in the limit $\Delta T_1\to\Delta T_2$.
+\item For a condenser or evaporator (one fluid at constant temperature), show that LMTD reduces regardless of parallel or counterflow arrangement, and explain why.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.3.1 (derivation of LMTD); Holman 10e, \S10-5.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{7}{VH}\sectionrule
+A flat-plate heat exchanger (corrugated stainless steel plates, $A_{\mathrm{plate}}=0.06\ \si{m^2}$, $N=50$ plates, $U=3000\ \si{W/m^2K}$) heats milk from $4\ \si{\degreeCelsius}$ to $80\ \si{\degreeCelsius}$ using hot water entering at $95\ \si{\degreeCelsius}$.
+Milk: $\dot{m}_c=0.5\ \si{kg/s}$, $c_{p,c}=3800\ \si{J/kgK}$.
+Hot water: $\dot{m}_h=0.8\ \si{kg/s}$, $c_{p,h}=4200\ \si{J/kgK}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find $Q$ and hot water outlet temperature.
+\item Compute counterflow LMTD and total required area.
+\item Determine whether $N=50$ plates is sufficient.
+\item If the milk flow rate doubles to $1.0\ \si{kg/s}$ while $T_{c,o}$ must still be $80\ \si{\degreeCelsius}$, how many plates are needed? Assume $U$ remains the same.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.3; Holman 10e, \S10-5 (compact exchangers, conceptually).}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{7}{VH}\sectionrule
+Rating problem. An existing shell-and-tube heat exchanger (1 shell, 2 tube passes, $A_s=15\ \si{m^2}$, $U=200\ \si{W/m^2K}$, $F=0.90$) is to be used for a new application:
+\begin{itemize}[noitemsep]
+\item Hot fluid (tube): $\dot{m}_h=2\ \si{kg/s}$, $c_{p,h}=3500\ \si{J/kgK}$, $T_{h,i}=150\ \si{\degreeCelsius}$.
+\item Cold fluid (shell): $\dot{m}_c=4\ \si{kg/s}$, $c_{p,c}=4180\ \si{J/kgK}$, $T_{c,i}=25\ \si{\degreeCelsius}$.
+\end{itemize}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Using the LMTD method iteratively (since outlet temperatures are unknown): write $Q=\dot{m}_h c_{p,h}(T_{h,i}-T_{h,o})$, also $Q=UFA_s\Delta T_{\mathrm{lm,cf}}(T_{h,o},T_{c,o})$.  Solve by guessing $T_{h,o}$ and iterating.
+\item Find the outlet temperatures and the actual heat transfer rate.
+\item Determine the effectiveness $\varepsilon = Q/Q_{\max}$.
+\item Is this exchanger suitable for the new application, or should it be replaced?
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.3 (rating problem with LMTD); Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{7}{H}\sectionrule
+A waste-heat boiler evaporates water at $T_{\mathrm{sat}}=200\ \si{\degreeCelsius}$ ($h_{fg}=1941\ \si{kJ/kg}$) using hot flue gas ($\dot{m}_g=5\ \si{kg/s}$, $c_{p,g}=1100\ \si{J/kgK}$, $T_{g,i}=400\ \si{\degreeCelsius}$, $T_{g,o}=250\ \si{\degreeCelsius}$). $U=350\ \si{W/m^2K}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the heat transfer rate $Q$ from the flue gas.
+\item Determine the steam generation rate.
+\item Compute LMTD and required area. Note that this is a constant-temperature boiling process, so LMTD = LMTD for a condenser-type configuration.
+\item If the gas inlet temperature drops to $300\ \si{\degreeCelsius}$ due to upstream heat losses (keeping $\dot{m}_g$ and $A_s$ fixed), find the new steam generation rate.  \textit{Hint:} Use the $\varepsilon$-NTU method from Chapter 12.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.3.1; Holman 10e, \S10-5.}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{8}{VH}\sectionrule
+An automotive oil cooler (crossflow, oil unmixed, air mixed) must cool engine oil from $120\ \si{\degreeCelsius}$ to $80\ \si{\degreeCelsius}$ using ambient air at $25\ \si{\degreeCelsius}$. Available airflow: $\dot{m}_a=0.15\ \si{kg/s}$, $c_{p,a}=1005\ \si{J/kgK}$. Oil: $\dot{m}_o=0.05\ \si{kg/s}$, $c_{p,o}=2200\ \si{J/kgK}$.
+$U=65\ \si{W/m^2K}$ (based on frontal area).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find $Q$ and air outlet temperature.
+\item Compute the counterflow LMTD. For cross-flow with oil unmixed and air mixed: $F$ is a function of $P$ and $R$. Using standard charts, estimate $F\approx0.78$.
+\item Find the required heat transfer area.
+\item Assess whether the cooler is feasible by checking whether $T_{a,o}<T_{o,i}$ (air cannot be heated above oil inlet temperature in a real exchanger).
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S11.3.2--11.3.3 (cross-flow, mixed/unmixed); Holman 10e, \S10-5.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} $C_h=0.1\times2000=200\ \si{W/K}$; $C_c=0.2\times4180=836\ \si{W/K}$; $C_{\min}=200$; $C_{\max}=836$; $C^*=200/836=0.239$.
+
+\emph{Parallel flow:} $\varepsilon_{PF}=[1-\exp(-\mathrm{NTU}(1+C^*))]/(1+C^*)$ where NTU$=UA/C_{\min}=350\times4/200=7.0$; $\varepsilon_{PF}=[1-\exp(-7.0\times1.239)]/1.239=[1-\exp(-8.673)]/1.239\approx1/1.239=0.807$; $Q=0.807\times200\times(120-20)=\mathbf{16{,}140\ \si{W}}$; $T_{h,o}=120-16140/200=\mathbf{39.3^\circ C}$; $T_{c,o}=20+16140/836=\mathbf{39.3^\circ C}$ (same — both approach a common equilibrium temperature in PF).
+
+\emph{Counter flow:} $\varepsilon_{CF}=[1-\exp(-\mathrm{NTU}(1-C^*))]/(1-C^*\exp(-\mathrm{NTU}(1-C^*)))=[1-\exp(-7.0\times0.761)]/(1-0.239\exp(-5.327))=[1-0.00482]/(1-0.239\times0.00482)=0.9952/0.9988=\mathbf{0.9964}$; $Q=0.9964\times200\times100=\mathbf{19{,}928\ \si{W}}$; $T_{h,o}=120-19928/200=\mathbf{20.4^\circ C}$; $T_{c,o}=20+19928/836=\mathbf{43.8^\circ C}$. CF transfers 23.4\% more heat. Minimum $T_{h,o}$ in CF$\approx T_{c,i}=20^\circ$C (theoretical limit when NTU$\to\infty$).
+
+\medskip\textbf{Q2.} $Q=5\times4180\times50=\mathbf{1{,}045{,}000\ \si{W}}$. $T_{h,o}=200-1045000/(8\times1050)=200-124.4=\mathbf{75.6^\circ C}$. CF LMTD: $\Delta T_1=200-70=130\ \si{K}$; $\Delta T_2=75.6-20=55.6\ \si{K}$; $\Delta T_{\mathrm{lm,cf}}=(130-55.6)/\ln(130/55.6)=(74.4)/\ln(2.338)=74.4/0.849=\mathbf{87.6\ \si{K}}$. $P=(70-20)/(200-20)=0.278$; $R=(200-75.6)/50=2.49$; $F\approx0.92$. $A_s=1045000/(120\times0.92\times87.6)=1045000/9671=\mathbf{108.1\ \si{m^2}}$.
+
+\medskip\textbf{Q3.} $Q=50\times4180\times25=\mathbf{5{,}225{,}000\ \si{W}}$. $\Delta T_1=70-20=50$; $\Delta T_2=70-45=25$; $\Delta T_{\mathrm{lm}}=(50-25)/\ln(50/25)=25/\ln2=25/0.693=\mathbf{36.1\ \si{K}}$. $A_s=5225000/(1500\times36.1)=5225000/54150=\mathbf{96.5\ \si{m^2}}$. $\dot{m}_{\mathrm{steam}}=5225000/2330000=\mathbf{2.24\ \si{kg/s}}$. With fouling: $1/U_f=1/1500+10^{-4}=6.667\times10^{-4}+10^{-4}=7.667\times10^{-4}$; $U_f=1304\ \si{W/m^2K}$; $A_{s,f}=5225000/(1304\times36.1)=\mathbf{111.0\ \si{m^2}}$; 15\% more area needed.
+
+\medskip\textbf{Q4.} $Q=0.05\times2200\times60=\mathbf{6600\ \si{W}}$. $T_{c,o}=20+6600/(0.4\times4180)=20+3.95=\mathbf{23.95^\circ C}$. CF LMTD: $\Delta T_1=120-23.95=96.05$; $\Delta T_2=60-20=40$; $\Delta T_{\mathrm{lm}}=(96.05-40)/\ln(96.05/40)=(56.05)/\ln(2.401)=56.05/0.876=\mathbf{64.0\ \si{K}}$. Oil in tube: Re$=0.05\times4/(3.14\times0.004\times1000\times4\times10^{-3})$... need $\rho_{\mathrm{oil}}\approx870\ \si{kg/m^3}$; $u=0.05/(870\times\pi\times10^{-4})=0.183\ \si{m/s}$; Re$=870\times0.183\times0.02/(4\times10^{-3})=797$ (laminar). Use Sieder--Tate: $\mathrm{Gz}=797\times62.9\times0.004=200.5$; Nu$=1.86\times200.5^{1/3}\times(\mu/\mu_s)^{0.14}=1.86\times5.85\times1.1=11.95$; $h_i=11.95\times0.14/0.02=\mathbf{83.6\ \si{W/m^2K}}$. Water in annulus: $D_h=D_o-D_i=0.015\ \si{m}$; $A_{c,ann}=\pi(0.0175^2-0.01^2)=5.59\times10^{-4}\ \si{m^2}$; $u_w=0.4/(997\times5.59\times10^{-4})=0.717\ \si{m/s}$; Re$=997\times0.717\times0.015/(8\times10^{-4})=13397$ (turbulent). DB: Nu$=0.023\times13397^{0.8}\times5.4^{0.4}=0.023\times\exp(0.8\times9.503)\times1.879=0.023\times\exp(7.602)\times1.879=0.023\times1988\times1.879=85.9$; $h_o=85.9\times0.613/0.015=\mathbf{3511\ \si{W/m^2K}}$. $1/U_i=1/h_i+\ln(D_o/D_i)/(2\pi k_w/(A_i L))+A_i/(A_o h_o)$... for thin-wall approximation: $1/U_i\approx1/83.6+D_i/(D_o h_o)=0.01196+0.02/(0.035\times3511)=0.01196+0.000163=0.01212$; $U_i=82.5\ \si{W/m^2K}$. Required $A_s=6600/(82.5\times64.0)=\mathbf{1.25\ \si{m^2}}$. Existing: $A_s=\pi\times0.02\times5=0.314\ \si{m^2}$ — insufficient by factor 4. Suggestions: increase $L$ or tube count.
+
+\medskip\textbf{Q5--Q10.} Detailed numerical solutions following the LMTD and $\varepsilon$-NTU procedures. Key answers: Q5: $Q\approx11.0\ \si{kW}$; Q7: $A_s=4.73\ \si{m^2}$, 79 plates needed, existing 50 insufficient; Q8: Iterative LMTD yields $T_{h,o}\approx95^\circ$C (approximate); Q9: $Q=0.825\ \si{MW}$, steam rate$=0.425\ \si{kg/s}$, $A_s=12.0\ \si{m^2}$; Q10: $T_{a,o}\approx55.5^\circ$C, $A_s=15.5\ \si{m^2}$.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 11. — Incropera et al.\ 7e, \S\S11.1--11.3; Holman 10e, Ch.~10.}\end{center}
+\end{document}

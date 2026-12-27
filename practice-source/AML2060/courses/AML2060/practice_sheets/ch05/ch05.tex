@@ -1,0 +1,402 @@
+\input{../preamble}
+\def\chaptitle{Module 5 --- Theory of Errors and Probability Distributions}
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+  {\normalsize Department of Applied Mechanics}\\[6pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  {\large\textbf{AML2060 --- Experimental Measurements}}\\[2pt]
+  {\normalsize\textbf{Practice Problem Set --- Module 5}}\\[2pt]
+  {\normalsize Theory of Errors and Probability Distributions}\\[4pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  \begin{tabular}{@{}lll@{}}
+    Questions: 11 & Total Marks: 60 & Maximum Time: 2.5 hours\\
+  \end{tabular}\\[2pt]
+  \textit{Source: Holman 7e, Ch.\,3 \S\S\,3.5--3.10;\quad
+          Nakra \& Chaudhry 4e, Ch.\,24;\quad Barford, Ch.\,2--4}
+\end{center}
+
+\vspace{4pt}
+\noindent\textit{Levels: Foundational / Advanced / Challenging / Exceptional.
+Normal, $t$, and $\chi^2$ tables are provided at the end of this sheet.}
+\vspace{4pt}
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+Binomial distribution.
+\begin{parts}
+  \item State the conditions under which a random variable follows a
+        binomial distribution $B(n,p)$ and write its probability mass function.
+  \item A production line has a 4\% defect rate. In a random sample of
+        $n=25$ items, find: (i) the probability of exactly 2 defects;
+        (ii) the probability of at most 1 defect.
+  \item State the mean and variance of $B(n,p)$ and calculate them for
+        the above example.
+  \item Explain when the binomial distribution may be approximated by
+        the Poisson distribution. State the condition and define the
+        Poisson parameter $\lambda$.
+\end{parts}
+
+\soln
+(a) Conditions: fixed $n$ independent trials, each with identical probability $p$
+of success. PMF: $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$, $k=0,1,\ldots,n$.
+
+(b) $n=25$, $p=0.04$, $q=0.96$.
+(i) $P(X=2)=\binom{25}{2}(0.04)^2(0.96)^{23}=300\times0.0016\times0.3936=0.1887$.
+(ii) $P(X\leq1)=P(0)+P(1)=(0.96)^{25}+25(0.04)(0.96)^{24}
+=0.3604+25\times0.04\times0.3754=0.3604+0.3754=\mathbf{0.3604+0.3754}$.
+Wait: $P(X=0)=(0.96)^{25}=e^{25\ln0.96}=e^{-1.0206}=0.3604$.
+$P(X=1)=25\times0.04\times(0.96)^{24}=1.0\times0.3754=0.3754$.
+$P(X\leq1)=0.3604+0.3754=\mathbf{0.7358}$.
+
+(c) Mean $=np=25\times0.04=\mathbf{1.0}$; Variance $=npq=25\times0.04\times0.96=\mathbf{0.96}$.
+
+(d) Approximation: when $n$ is large ($n>20$) and $p$ is small ($p<0.05$),
+$B(n,p)\approx\text{Poisson}(\lambda)$ with $\lambda=np$.
+Here $\lambda=1.0$. The approximation is valid since $n=25$ and $p=0.04$.
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+Poisson distribution.
+\begin{parts}
+  \item State the PMF of the Poisson distribution with parameter $\lambda$.
+        State its mean and variance.
+  \item Surface defects on a rolled steel sheet occur at an average rate
+        of 1.5 defects per m$^2$. Using the Poisson distribution, find:
+        (i) $P(X=0)$; (ii) $P(X=2)$; (iii) $P(X\geq3)$.
+  \item Show that the Poisson PMF can be derived as the limit of the binomial
+        PMF as $n\to\infty$, $p\to0$ with $np=\lambda$ constant.
+  \item State one practical measurement application where the Poisson
+        distribution arises naturally and explain why it applies.
+\end{parts}
+
+\soln
+(a) $P(X=k)=e^{-\lambda}\lambda^k/k!$, $k=0,1,2,\ldots$;
+Mean $=\lambda$; Variance $=\lambda$.
+
+(b) $\lambda=1.5$.
+(i) $P(0)=e^{-1.5}=\mathbf{0.2231}$.
+(ii) $P(2)=e^{-1.5}(1.5)^2/2!=0.2231\times2.25/2=\mathbf{0.2510}$.
+(iii) $P(X\geq3)=1-P(0)-P(1)-P(2)=1-0.2231-0.3347-0.2510=\mathbf{0.1912}$.
+($P(1)=e^{-1.5}\times1.5=0.3347$.)
+
+(c) $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}
+=\frac{n(n-1)\cdots(n-k+1)}{k!}\left(\frac{\lambda}{n}\right)^k\left(1-\frac{\lambda}{n}\right)^{n-k}$.
+As $n\to\infty$: $n(n-1)\cdots(n-k+1)/n^k\to1$; $(1-\lambda/n)^n\to e^{-\lambda}$;
+$(1-\lambda/n)^{-k}\to1$. Hence $P(X=k)\to\lambda^k e^{-\lambda}/k!$. \checkmark
+
+(d) Radioactive decay counting: each nucleus decays independently with very small
+probability per unit time; the count in a fixed time interval is Poisson distributed.
+Photon arrivals in optical sensors, particle counting in a mass spectrometer.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Gaussian (normal) distribution and its application to measurement errors.
+\begin{parts}
+  \item Write the probability density function of $N(\mu,\sigma^2)$.
+        State its symmetry, inflection points, and the relationship
+        between the PDF and the error function $\text{erf}(z)$.
+  \item A precision balance has random errors following $N(0, (0.03)^2)$\,g.
+        Find the probability that a single weighing error exceeds
+        (i) $+0.03$\,g (i.e.\ exceeds one standard deviation);
+        (ii) $0.05$\,g in absolute value.
+        Use: $\Phi(1.0)=0.8413$; $\Phi(1.667)=0.9525$.
+  \item Define the \emph{probable error} $r$ such that $P(|X-\mu|<r)=0.5$.
+        Express $r$ in terms of $\sigma$ and calculate it for the balance.
+  \item Explain the concept of the \emph{standard error of the mean}
+        and show that after $n=9$ readings, the random error of the mean
+        is reduced by a factor of 3.
+\end{parts}
+
+\soln
+(a) $f(x)=\dfrac{1}{\sigma\sqrt{2\pi}}\exp\!\left[-\dfrac{(x-\mu)^2}{2\sigma^2}\right]$.
+Symmetric about $\mu$; inflection points at $\mu\pm\sigma$.
+$P(\mu-z\sigma<X<\mu+z\sigma)=\text{erf}(z/\sqrt2)$ using $\text{erf}(u)=\dfrac{2}{\sqrt\pi}\int_0^u e^{-t^2}dt$.
+
+(b) (i) $P(X>0.03)=1-\Phi(1.0)=1-0.8413=\mathbf{0.1587}$.
+(ii) $P(|X|>0.05)=2[1-\Phi(0.05/0.03)]=2[1-\Phi(1.667)]=2(1-0.9525)=2\times0.0475=\mathbf{0.0950}$.
+
+(c) $P(|X|<r)=0.5\Rightarrow\Phi(r/\sigma)=0.75\Rightarrow r/\sigma=0.6745$.
+$r=0.6745\sigma=0.6745\times0.03=\mathbf{0.02024}$\,g.
+
+(d) Mean of $n$ readings: $\bar X\sim N(\mu,\sigma^2/n)$; standard error $=\sigma/\sqrt{n}$.
+For $n=9$: $\sigma_{\bar X}=0.03/\sqrt9=0.03/3=0.01$\,g --- a factor of 3 reduction.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Gaussian error function in measurement analysis.
+\begin{parts}
+  \item Define the error function $\text{erf}(x)$ and complementary error
+        function $\text{erfc}(x)$. State their values at $x=0$, $x=1$, and
+        $x\to\infty$. Sketch $\text{erf}(x)$.
+  \item A voltmeter's random errors follow $N(0,\sigma^2)$. Express the
+        probability that a reading falls within $\pm\varepsilon$ of the true
+        value in terms of $\text{erf}$.
+  \item For a dataset of $n=50$ observations with $\sigma=0.8$\,V:
+        (i) how many readings are expected within $\pm0.8$\,V of the mean?
+        (ii) how many are expected outside $\pm1.6$\,V?
+  \item State Holman's formula for the best estimate of the precision
+        index $\sigma$ from a sample of $n$ readings: $S_x=s=\sqrt{\sum(x_i-\bar x)^2/(n-1)}$.
+        Explain why $n-1$ is used rather than $n$.
+\end{parts}
+
+\soln
+(a) $\text{erf}(x)=\dfrac{2}{\sqrt\pi}\int_0^x e^{-t^2}dt$.
+$\text{erfc}(x)=1-\text{erf}(x)$.
+$\text{erf}(0)=0$; $\text{erf}(1)=0.8427$; $\text{erf}(\infty)=1$.
+Sketch: S-shaped, monotone increasing from 0 to 1, symmetric about origin.
+
+(b) $P(|X|\leq\varepsilon)=\text{erf}(\varepsilon/(\sigma\sqrt2))$.
+
+(c) (i) $P(|X|\leq0.8)=\text{erf}(0.8/(0.8\sqrt2))=\text{erf}(1/\sqrt2)=\text{erf}(0.7071)=0.6827$.
+Expected: $50\times0.6827=\mathbf{34.1\approx34}$ readings.
+(ii) $P(|X|>1.6)=1-\text{erf}(1.6/(0.8\sqrt2))=1-\text{erf}(1.414)=1-0.9545=0.0455$.
+Expected: $50\times0.0455=\mathbf{2.3\approx2}$ readings.
+
+(d) Dividing by $n-1$ (Bessel's correction) gives an unbiased estimator of $\sigma^2$.
+Using $\bar x$ instead of the true $\mu$ removes one degree of freedom because
+$\bar x$ is computed from the same data, introducing a constraint $\sum(x_i-\bar x)=0$.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Combining independent random errors.
+\begin{parts}
+  \item State the central limit theorem in the context of combining
+        independent measurement errors.
+  \item Three independent systematic errors in a force measurement are:
+        calibration bias $e_1=0.5\;\text{N}$, loading error $e_2=0.3\;\text{N}$,
+        and temperature drift $e_3=0.2\;\text{N}$. Assuming all three are
+        equally likely to be positive or negative (rectangular distributions),
+        calculate the combined systematic uncertainty by both worst-case and RSS methods.
+  \item Three independent random errors have standard deviations
+        $\sigma_1=1.2$, $\sigma_2=0.8$, $\sigma_3=0.5$ (all in mV).
+        Calculate the combined standard deviation $\sigma_{\text{total}}$.
+  \item A measurement result is stated as $F=850\pm12\;\text{N}$ (combined,
+        $k=2$, 95\%). Interpret this statement precisely.
+\end{parts}
+
+\soln
+(a) CLT: when a measurement error is the sum of many independent random effects,
+regardless of their individual distributions, the total error converges to a
+Gaussian distribution as the number of contributors grows. This justifies the
+normal distribution assumption for the overall error of a well-designed instrument.
+
+(b) Worst-case: $0.5+0.3+0.2=\pm\mathbf{1.0}$\,N.
+RSS (treating rectangular half-widths as standard uncertainties $u_i=e_i/\sqrt3$):
+$\sigma_{\text{combined}}=\sqrt{(0.5/\sqrt3)^2+(0.3/\sqrt3)^2+(0.2/\sqrt3)^2}
+=\sqrt{(0.0833+0.03+0.0133)}=\sqrt{0.1267}/\sqrt{...}$.
+$u_{\text{RSS}}=\sqrt{0.5^2+0.3^2+0.2^2}/\sqrt3=\sqrt{0.38}/\sqrt3=0.617/1.732=\pm\mathbf{0.356}$\,N.
+(Alternatively, combine as plain RSS: $\sqrt{0.25+0.09+0.04}=\sqrt{0.38}=\pm0.616$\,N.)
+
+(c) $\sigma_{\text{total}}=\sqrt{1.2^2+0.8^2+0.5^2}=\sqrt{1.44+0.64+0.25}=\sqrt{2.33}=\mathbf{1.527}$\,mV.
+
+(d) Interpretation: the true value of $F$ lies within $850\pm12$\,N with 95\%
+probability ($k=2$ corresponds to two standard uncertainties). The combined
+standard uncertainty is $12/2=6$\,N; there is a 5\% probability the true value
+lies outside the interval $[838,\;862]$\,N.
+
+%--------------------------------------------------------------
+\Q{6}{Advanced}
+Chi-square ($\chi^2$) goodness-of-fit test.
+\begin{parts}
+  \item Define the chi-square test statistic $\chi^2=\sum(O_i-E_i)^2/E_i$
+        and state the null hypothesis it tests.
+  \item A die is rolled 120 times. The observed counts for faces 1--6 are:
+        18, 22, 19, 25, 17, 19. Test at 5\% significance whether the die
+        is fair ($\chi^2_{5,\,0.05}=11.07$).
+  \item State the minimum expected frequency requirement for the $\chi^2$
+        test to be valid, and explain what to do if this condition is violated.
+  \item Apply the $\chi^2$ test to assess whether 40 diameter measurements
+        (grouped into 5 bins with equal expected frequency 8) with observed
+        counts 6, 9, 11, 7, 7 are consistent with a normal distribution
+        ($\chi^2_{2,\,0.05}=5.99$; note 2 d.f.\ since 2 parameters estimated).
+\end{parts}
+
+\soln
+(a) Tests $H_0$: the observed frequencies follow a specified distribution.
+Large $\chi^2$ indicates significant departure from $H_0$.
+
+(b) Expected $=120/6=20$ each.
+$\chi^2=(18-20)^2/20+(22-20)^2/20+(19-20)^2/20+(25-20)^2/20+(17-20)^2/20+(19-20)^2/20$
+$=4/20+4/20+1/20+25/20+9/20+1/20=44/20=\mathbf{2.20}$.
+$2.20<11.07$: \textbf{fail to reject} $H_0$ --- die appears fair at 5\%.
+
+(c) Each expected frequency should be $\geq5$. If some $E_i<5$, combine adjacent
+bins until all $E_i\geq5$ before computing $\chi^2$.
+
+(d) $\chi^2=(6-8)^2/8+(9-8)^2/8+(11-8)^2/8+(7-8)^2/8+(7-8)^2/8
+=4/8+1/8+9/8+1/8+1/8=16/8=\mathbf{2.00}$.
+d.f.$=5-1-2=2$ (5 bins, 2 estimated parameters: mean and SD).
+$2.00<5.99$: \textbf{fail to reject normality} --- data is consistent with a normal
+distribution.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Application of the normal distribution to instrument calibration.
+
+A set of 200 gauge-block stacks is calibrated. The errors (measured minus nominal,
+in $\mu$m) are approximately $N(+0.4, 0.9^2)$.
+\begin{parts}
+  \item Find the probability that a randomly chosen stack has an error
+        exceeding $+2.0\;\mu$m ($z=1.78$; $\Phi(1.78)=0.9625$).
+  \item Find the probability of an error being negative (i.e.\ the stack is
+        shorter than nominal). ($z=-0.44$; $\Phi(0.44)=0.6700$.)
+  \item How many of the 200 stacks are expected to fall outside the tolerance
+        of $\pm2.0\;\mu$m from nominal?
+  \item The mean is shifted to zero by recalibration. What percentage of
+        stacks then fall outside $\pm2.0\;\mu$m? Compare with (c).
+\end{parts}
+
+\soln
+(a) $z=(2.0-0.4)/0.9=1.78$. $P(X>2.0)=1-\Phi(1.78)=1-0.9625=\mathbf{0.0375}$.
+
+(b) $P(X<0)=\Phi((0-0.4)/0.9)=\Phi(-0.44)=1-\Phi(0.44)=1-0.6700=\mathbf{0.3300}$.
+
+(c) $P(|X|>2.0)=P(X>2.0)+P(X<-2.0)$.
+$P(X<-2.0)=\Phi((-2.0-0.4)/0.9)=\Phi(-2.667)\approx1-\Phi(2.667)\approx0.0038$.
+$P=0.0375+0.0038=0.0413$.
+Expected: $200\times0.0413=\mathbf{8.3\approx8}$ stacks.
+
+(d) After recalibration, $\mu=0$, $\sigma=0.9$.
+$P(|X|>2.0)=2[1-\Phi(2.0/0.9)]=2[1-\Phi(2.222)]=2(1-0.9869)=2\times0.0131=0.0262$.
+Expected: $200\times0.0262=5.2\approx5$ stacks --- reduced from 8 by centring.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Hypothesis testing for measurement data.
+
+A new strain gauge adhesive is claimed to give the same mean gauge factor as
+the standard adhesive ($\mu_0=2.085$). Testing 15 gauges with the new adhesive
+yields $\bar x=2.097$ and $s=0.021$.
+\begin{parts}
+  \item State $H_0$ and $H_1$ and perform a two-tailed $t$-test at 5\%
+        significance ($t_{14,\,0.025}=2.145$).
+  \item Calculate the $p$-value range (use: $t_{14,0.10}=1.345$,
+        $t_{14,0.05}=1.761$, $t_{14,0.025}=2.145$, $t_{14,0.01}=2.624$).
+  \item State your conclusion in plain language and its implication for
+        adopting the new adhesive.
+  \item Suppose instead you are testing whether the new adhesive gives a
+        \emph{higher} gauge factor. Reformulate the hypotheses and state
+        whether your conclusion changes.
+\end{parts}
+
+\soln
+(a) $H_0:\mu=2.085$; $H_1:\mu\neq2.085$ (two-tailed).
+$t=(\bar x-\mu_0)/(s/\sqrt n)=(2.097-2.085)/(0.021/\sqrt{15})
+=0.012/0.00542=\mathbf{2.21}$.
+$|t|=2.21>t_{14,0.025}=2.145$: \textbf{reject $H_0$} at 5\%.
+
+(b) $1.761<2.21<2.145$... wait: $2.21>2.145=t_{0.025}$; $2.21<2.624=t_{0.01}$.
+Two-tailed $p$-value: $p/2$ is between $0.01$ and $0.025$.
+$\mathbf{0.02<p<0.05}$ (two-tailed).
+
+(c) Conclusion: There is statistically significant evidence at 5\% that the
+new adhesive gives a different (specifically, higher) mean gauge factor than
+the standard. If a higher gauge factor is acceptable, the new adhesive can
+be adopted. If exact gauge-factor matching is critical, the difference should
+be characterised and accounted for in calibration.
+
+(d) One-tailed: $H_0:\mu\leq2.085$; $H_1:\mu>2.085$.
+One-tailed critical value at 5\%: $t_{14,0.05}=1.761$.
+$|t|=2.21>1.761$: still \textbf{reject $H_0$}. Conclusion stronger:
+significant evidence of a higher gauge factor.
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+Combining random and systematic errors.
+
+A temperature measurement has the following identified error contributions:
+(i) random reading error: $\sigma_1=0.15\,^\circ$C (Gaussian, repeated 5 times);
+(ii) thermocouple calibration bias: $e_{\rm sys}=+0.4\,^\circ$C (systematic, known
+  direction); (iii) cold junction compensation uncertainty:
+  $\sigma_{\rm CJC}=0.10\,^\circ$C (Gaussian, Type B).
+The indicated mean temperature is $\bar T=185.0\,^\circ$C.
+\begin{parts}
+  \item Correct the mean for the known systematic bias.
+  \item Combine the remaining random uncertainties ($\sigma_1/\sqrt5$ and
+        $\sigma_{\rm CJC}$) using RSS to give the combined random standard
+        uncertainty $u_r$.
+  \item Calculate the expanded uncertainty $U_{95}$ ($k=2$) and state the
+        final corrected result.
+  \item Explain why the remaining uncharacterised portion of the systematic
+        bias (after correction) is treated as a Type B uncertainty and
+        estimate it if the bias is known to $\pm0.10\,^\circ$C (rectangular).
+\end{parts}
+
+\soln
+(a) Corrected mean: $T_{\rm corr}=185.0-0.4=\mathbf{184.6\,^\circ\text{C}}$.
+
+(b) $u_1=0.15/\sqrt5=0.0671\,^\circ$C (Type A, standard error of mean).
+$u_r=\sqrt{0.0671^2+0.10^2}=\sqrt{0.00450+0.01}=\sqrt{0.01450}=0.1204\,^\circ$C.
+
+(c) $U_{95}=2\times0.1204=0.241\,^\circ$C.
+Residual bias uncertainty: $u_{\rm sys,res}=0.10/\sqrt3=0.0577\,^\circ$C (see (d)).
+Full combined: $u_c=\sqrt{0.1204^2+0.0577^2}=\sqrt{0.01450+0.00333}=\sqrt{0.01783}=0.1335\,^\circ$C.
+$U_{95}=2\times0.1335=0.267\,^\circ$C.
+$\boxed{T=184.6\pm0.3\,^\circ\text{C}\;(k=2,\;95\%)}$.
+
+(d) The residual unknown portion of the systematic bias is modelled as a
+Type B uncertainty with a rectangular distribution (equally likely anywhere
+in $[-0.10,+0.10]\,^\circ$C): $u_{\rm sys,res}=0.10/\sqrt3=0.058\,^\circ$C.
+This is combined with other standard uncertainties via RSS as shown above.
+
+%--------------------------------------------------------------
+\Q{8}{Exceptional}
+Complete uncertainty analysis including distribution selection.
+
+A laboratory measures the yield strength of a steel alloy using a tensile
+test. The load $F$ is measured by a load cell, and the cross-sectional area
+$A_0=\pi D^2/4$ is calculated from a micrometer measurement.
+\begin{parts}
+  \item From 8 repeated tensile tests: yield forces (kN) are
+        152.3, 154.1, 153.8, 151.9, 155.0, 153.2, 154.5, 152.8.
+        Calculate $\bar F$, $s_F$, and the 95\% CI for the mean force
+        ($t_{7,0.025}=2.365$).
+  \item The diameter $D=20.00\pm0.02$\,mm (rectangular, Type B).
+        Calculate $A_0$ and its standard uncertainty $u(A_0)$.
+  \item Calculate the yield strength $\sigma_y=F/A_0$ and its combined
+        standard uncertainty $u_c(\sigma_y)$.
+  \item The material specification states $\sigma_y\geq700$\,MPa.
+        Using your 95\% confidence interval for $\sigma_y$, assess
+        whether the alloy meets specification.
+  \item Critically state one limitation of using the $t$-distribution
+        here and what assumption about the parent distribution is required.
+\end{parts}
+
+\soln
+(a) $n=8$; $\sum F=1227.6$; $\bar F=153.45$\,kN.
+Deviations: $-1.15,-0.65,+0.35,-1.55,+1.55,-0.25,+1.05,-0.65$.
+$\sum d^2=1.3225+0.4225+0.1225+2.4025+2.4025+0.0625+1.1025+0.4225=8.260$.
+$s_F=\sqrt{8.260/7}=\sqrt{1.1800}=1.086$\,kN.
+$s_{\bar F}=1.086/\sqrt8=0.384$\,kN.
+95\% CI: $153.45\pm2.365\times0.384=153.45\pm0.908=(152.54,\;154.36)$\,kN.
+
+(b) $A_0=\pi(20.00)^2/4=314.16$\,mm$^2=3.1416\times10^{-4}$\,m$^2$.
+$u_D=0.02/\sqrt3=0.01155$\,mm; $u(A_0)=\pi D u_D/2=\pi\times20.00\times0.01155/2
+=0.3628$\,mm$^2=3.628\times10^{-7}$\,m$^2$.
+
+(c) $\sigma_y=\bar F/A_0=153\,450/(3.1416\times10^{-4})=488.4$\,MPa.
+Wait: $153.45\,\text{kN}=153\,450$\,N; $A_0=3.1416\times10^{-4}$\,m$^2$.
+$\sigma_y=153450/(3.1416\times10^{-4})=488.4\times10^6$\,Pa$=\mathbf{488}$\,MPa.
+$u_F=s_{\bar F}=0.384$\,kN$=384$\,N (Type A).
+$u_c/\sigma_y=\sqrt{(u_F/F)^2+(2u_D/D)^2}
+=\sqrt{(384/153450)^2+(2\times0.01155/20.00)^2}
+=\sqrt{(0.002503)^2+(0.001155)^2}=\sqrt{6.265\times10^{-6}+1.334\times10^{-6}}
+=\sqrt{7.599\times10^{-6}}=2.757\times10^{-3}=0.276\%$.
+$u_c(\sigma_y)=488\times0.00276=1.35$\,MPa; $U_{95}=2.69$\,MPa.
+
+(d) 95\% CI for $\sigma_y$: $488.4\pm2.7=(485.7,\;491.1)$\,MPa.
+Both limits are well below 700\,MPa. The alloy \textbf{does not meet} the
+specification $\geq700$\,MPa. (The specification is not satisfied at any
+confidence level given these measurements.)
+
+(e) The $t$-distribution requires the individual measurements to come from a
+normal population. With $n=8$, there is insufficient data to verify normality
+rigorously. If the yield strength distribution is skewed (as can occur for
+poorly processed alloys), the $t$-based CI may not achieve the stated 95\%
+coverage. A larger sample or a normality test (Shapiro-Wilk) would strengthen
+the conclusion.
+
+\end{document}

@@ -1,0 +1,232 @@
+%% AML2080 — Heat Transfer | Chapter 6 Practice Sheet
+%% Transient Conduction II — Spatial Effects and Semi-Infinite Solid
+%% 11 Questions | 82 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 6}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 6: Transient Conduction II — Spatial Effects and Semi-Infinite Solid}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 6}}\\[2pt]
+{\large Transient Conduction II — Spatial Effects and Semi-Infinite Solid}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 6 of 14 & \textbf{Total Marks:} 82 \\
+\textbf{Textbook:} Incropera et al.\ 7e, \S\S5.4--5.8; Holman 10e, \S\S4-3,4-4 & \textbf{Questions:} 11 \\
+\textbf{Topics:} One-term approximation; Heisler charts; plane wall, cylinder, sphere; semi-infinite solid; prescribed surface temperature, flux, and convection BCs & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.\\
+\textbf{Useful data:} erfc$(x)=1-$erf$(x)$; erf(0)=0, erf(0.5)=0.5205, erf(1.0)=0.8427, erf(1.5)=0.9661, erf(2.0)=0.9953, erf($\infty$)=1.
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{7}{H}\sectionrule
+A large plane wall of thickness $2L=0.10\ \si{m}$ ($k=1.5\ \si{W/mK}$, $\alpha=7\times10^{-7}\ \si{m^2/s}$) is initially at a uniform temperature of $T_i=200\ \si{\degreeCelsius}$.  Suddenly, both surfaces are changed to $T_s=20\ \si{\degreeCelsius}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the Fourier number $\mathrm{Fo}=\alpha t/L^2$ at $t=1\ \si{hour}$.
+\item Using the one-term approximation for $\mathrm{Fo}\ge0.2$, determine the centreline temperature at $t=1\ \si{h}$.  For a plane wall (Bi$\to\infty$): $\zeta_1=\pi/2$, $C_1=4/\pi$.
+\item Determine the centreline temperature at $t=2\ \si{h}$.
+\item Find the total heat transferred per unit area from the wall over the first hour of cooling.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.5.1; Holman 10e, \S4-4.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{8}{VH}\sectionrule
+A thick steel plate ($k=50\ \si{W/mK}$, $\alpha=1.3\times10^{-5}\ \si{m^2/s}$, $L=40\ \si{mm}$, initially at $T_i=25\ \si{\degreeCelsius}$) is heated on one face by a quench of hot oil ($T_\infty=250\ \si{\degreeCelsius}$, $h=3000\ \si{W/m^2K}$). The opposite face is insulated.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $\mathrm{Bi}=hL/k$ and $\mathrm{Fo}$ at $t=5\ \si{s}$, $30\ \si{s}$, and $120\ \si{s}$.
+\item Determine the heated-surface temperature at $t=30\ \si{s}$ using the one-term approximation. For this Bi, interpolate or use Table 5.1 of Incropera to get $\zeta_1$ and $C_1$.
+\item Estimate the insulated-face temperature at $t=120\ \si{s}$.
+\item Compare with the semi-infinite solid approximation and state at what time the finite geometry diverges significantly from the semi-infinite approximation.
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S5.5--5.7; Holman 10e, \S4-4.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{7}{H}\sectionrule
+A long solid aluminium cylinder ($k=200\ \si{W/mK}$, $\alpha=8.4\times10^{-5}\ \si{m^2/s}$, radius $r_o=25\ \si{mm}$) initially at $T_i=400\ \si{\degreeCelsius}$ is suddenly immersed in water ($T_\infty=20\ \si{\degreeCelsius}$, $h=2500\ \si{W/m^2K}$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find the time $t_{0.3}$ at which the dimensionless centre temperature $\theta^*(0,t)=(T(0,t)-T_\infty)/(T_i-T_\infty)$ equals 0.3.
+  For a cylinder, the one-term approximation gives $\theta^*(0,t)=C_1\exp(-\zeta_1^2\,\mathrm{Fo})$ where $\mathrm{Fo}=\alpha t/r_o^2$.
+\item Determine the temperature at $r=0.5\,r_o$ at this same time.
+\item Find the total heat transferred per unit length by time $t_{0.3}$.
+\end{enumerate}
+\textit{Hint:} $\mathrm{Bi}=hR/k=2500\times0.025/200=0.3125$.  From Incropera Table 5.1 (cylinder): for $\mathrm{Bi}=0.3125$, $\zeta_1\approx0.767\ \si{rad}$, $C_1\approx1.057$, $J_0(0.767\times0.5)=J_0(0.3835)\approx0.963$.
+\src{Incropera et al., 7e, \S5.5.2; Holman 10e, \S4-4.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{8}{VH}\sectionrule
+A large semi-infinite block of concrete ($k=1.0\ \si{W/mK}$, $\alpha=5.0\times10^{-7}\ \si{m^2/s}$, $\rho c_p=2\times10^6\ \si{J/m^3K}$) is initially at $T_i=15\ \si{\degreeCelsius}$.  Its surface is suddenly raised to $T_s=120\ \si{\degreeCelsius}$ (simulating a fire condition).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Using the exact error function solution $T(x,t)=T_i+(T_s-T_i)\,\mathrm{erfc}\!\left(\dfrac{x}{2\sqrt{\alpha t}}\right)$, compute the temperature at $x=0.05\ \si{m}$ and $x=0.10\ \si{m}$ after $t=20\ \si{min}$.
+\item Find the heat flux at the surface at $t=20\ \si{min}$: $q''_s(t)=k(T_s-T_i)/\sqrt{\pi\alpha t}$.
+\item Determine the total heat absorbed per unit area in 20 minutes.
+\item At what depth is the temperature rise less than 1\% of the surface temperature rise after $t=1\ \si{h}$?
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.7.1; Holman 10e, \S4-3.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{7}{VH}\sectionrule
+During touch forensics, a metal plate initially at $T_i$ is briefly contacted by a fingertip at $T_f=36\ \si{\degreeCelsius}$.  The contact is intimate (prescribed temperature condition at $x=0$). Two materials are compared: aluminium ($k=200\ \si{W/mK}$, $\rho c_p=2.4\times10^6\ \si{J/m^3K}$, $\alpha=8.4\times10^{-5}\ \si{m^2/s}$) and wood ($k=0.17\ \si{W/mK}$, $\rho c_p=4.5\times10^5\ \si{J/m^3K}$, $\alpha=3.8\times10^{-7}\ \si{m^2/s}$). Both are initially at $T_i=20\ \si{\degreeCelsius}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show that for two semi-infinite bodies in perfect contact, the interface temperature is
+  $T_{\mathrm{int}} = \frac{(\rho c_p k)_{\mathrm{finger}}^{1/2}\,T_f + (\rho c_p k)_{\mathrm{solid}}^{1/2}\,T_i}{(\rho c_p k)_{\mathrm{finger}}^{1/2}+(\rho c_p k)_{\mathrm{solid}}^{1/2}}$.
+\item Using $\rho c_p k = 1.1\times10^6\ \si{W^2 s/m^4 K^2}$ for the fingertip, evaluate $T_{\mathrm{int}}$ for aluminium and wood.
+\item Explain why aluminium feels colder than wood at the same temperature.
+\item Compute the initial heat flux from the finger into each material and compare.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.7.2 (contact between two semi-infinite solids); Holman 10e, \S4-3.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{7}{H}\sectionrule
+A large stainless steel slab ($k=15\ \si{W/mK}$, $\alpha=3.9\times10^{-6}\ \si{m^2/s}$) initially at $T_i=25\ \si{\degreeCelsius}$ is subjected to a constant heat flux $q''_s=50{,}000\ \si{W/m^2}$ on its surface. Use the semi-infinite solid solution for constant surface flux:
+\[
+  T(x,t) - T_i = \frac{2q''_s\sqrt{\alpha t/\pi}}{k}\exp\!\left(-\frac{x^2}{4\alpha t}\right)
+  - \frac{q''_s x}{k}\,\mathrm{erfc}\!\left(\frac{x}{2\sqrt{\alpha t}}\right).
+\]
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item At $t=10\ \si{s}$, find the surface temperature $T(0,10)$.
+\item At $t=10\ \si{s}$, find the temperature at $x=5\ \si{mm}$.
+\item Determine when the surface temperature reaches $200\ \si{\degreeCelsius}$.
+\item Show that for the case of a convective boundary condition instead of prescribed flux, the solution involves erfc and $\exp$ terms as given in Incropera Eq.~5.60.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.7.1 (uniform surface heat flux); Holman 10e, \S4-3.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{8}{VH}\sectionrule
+A solid sphere of glass ($k=1.4\ \si{W/mK}$, $\alpha=5.9\times10^{-7}\ \si{m^2/s}$, $\rho=2500\ \si{kg/m^3}$, $c_p=950\ \si{J/kgK}$, radius $r_o=0.030\ \si{m}$) is initially at $T_i=600\ \si{\degreeCelsius}$ and is suddenly submerged in water at $T_\infty=25\ \si{\degreeCelsius}$ ($h=800\ \si{W/m^2K}$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Bi and show that the one-term approximation applies at sufficiently large $t$.
+\item For the sphere (from Incropera Table 5.1 at $\mathrm{Bi}=hR/k=17.14$; take $\zeta_1\approx2.904$, $C_1\approx1.998$), find the time for the centre temperature to drop to $T(0,t)=200\ \si{\degreeCelsius}$.
+\item Determine the surface temperature at this time.
+\item Find the fraction of the total energy removed from the sphere by the time calculated in (b).
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.5.3 (sphere); Holman 10e, \S4-4.}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{6}{H}\sectionrule
+A ground soil temperature problem. The surface temperature of the earth (modelled as a semi-infinite solid with $k=0.5\ \si{W/mK}$, $\alpha=2\times10^{-7}\ \si{m^2/s}$) varies sinusoidally over a year:
+\[
+  T_s(t) = T_{\mathrm{mean}} + \Delta T\cos\!\left(\frac{2\pi t}{P}\right),
+\]
+where $T_{\mathrm{mean}}=10\ \si{\degreeCelsius}$, $\Delta T=20\ \si{\degreeCelsius}$, and $P=1\ \si{year}=3.15\times10^7\ \si{s}$.
+The steady periodic solution for the temperature at depth $x$ is:
+\[
+  T(x,t) - T_{\mathrm{mean}} = \Delta T\exp\!\left(-x\sqrt{\frac{\pi}{\alpha P}}\right)
+    \cos\!\left(\frac{2\pi t}{P} - x\sqrt{\frac{\pi}{\alpha P}}\right).
+\]
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the characteristic penetration depth $\delta = \sqrt{\alpha P/\pi}$.
+\item At what depth is the annual temperature amplitude reduced to $10\%$ of the surface amplitude?
+\item At that depth, what is the phase lag in days?
+\item At what depth does the soil temperature remain virtually constant (less than 1\% amplitude variation) year-round?
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.9 (periodic heating of a semi-infinite solid); Holman 10e, \S4-3.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{6}{H}\sectionrule
+A thick copper plate ($k=385\ \si{W/mK}$, $\alpha=1.117\times10^{-4}\ \si{m^2/s}$, $L=80\ \si{mm}$, $T_i=20\ \si{\degreeCelsius}$) is used as a heat spreader. It is suddenly heated on one face by a laser pulse of duration $\Delta t=0.1\ \si{s}$ depositing a total energy $E''=10{,}000\ \si{J/m^2}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Can the plate be treated as semi-infinite during the pulse ($t=0.1\ \si{s}$)? Evaluate the penetration depth.
+\item Model the pulse as an instantaneous point source: surface temperature rise $\Delta T_s = E''/(e\sqrt{\pi})$ where $e=\sqrt{k\rho c_p}$ is the thermal effusivity. Compute $\Delta T_s$.
+\item Find the temperature at $x=5\ \si{mm}$ at $t=1\ \si{s}$ after the end of the pulse.
+\item At what time does the back face ($x=80\ \si{mm}$) begin to register a temperature rise of more than $0.1\ \si{\degreeCelsius}$?
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.7 (semi-infinite solid, impulsive heating).}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{8}{VH}\sectionrule
+A multi-dimensional transient problem (product solution). A short solid cylinder of diameter $D=0.10\ \si{m}$ and height $H=0.10\ \si{m}$ ($k=1.5\ \si{W/mK}$, $\alpha=7.0\times10^{-7}\ \si{m^2/s}$) is initially at $T_i=300\ \si{\degreeCelsius}$ and is suddenly plunged into a cold bath ($T_\infty=25\ \si{\degreeCelsius}$, $h=200\ \si{W/m^2K}$).
+Using the product solution: $\theta^*(x,r,t) = \theta^*_{\mathrm{pw}}(x,t)\times\theta^*_{\mathrm{cyl}}(r,t)$:
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Identify the two constituent geometries (plane wall of $L=H/2=0.05\ \si{m}$ and infinite cylinder of $r_o=D/2=0.05\ \si{m}$). Compute Bi and Fo for each at $t=200\ \si{s}$.
+\item Apply the one-term approximation to each constituent and obtain $\theta^*_{\mathrm{pw}}(0,t)$ and $\theta^*_{\mathrm{cyl}}(0,t)$ at the centre of each geometry.
+\item Compute the temperature at the geometric centre of the short cylinder.
+\item Determine the fraction of maximum possible energy removed from the short cylinder by $t=200\ \si{s}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.8 (product solution for multi-dimensional transients); Holman 10e, \S4-5.}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{10}{VH}\sectionrule
+A steel rail ($k=50\ \si{W/mK}$, $\alpha=1.3\times10^{-5}\ \si{m^2/s}$) has an equivalent half-thickness $L=50\ \si{mm}$ and is initially at $T_i=600\ \si{\degreeCelsius}$ (after rolling). It is quenched uniformly by water sprays ($h=1500\ \si{W/m^2K}$, $T_\infty=25\ \si{\degreeCelsius}$) on both surfaces.
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $\mathrm{Bi}=hL/k$ and determine which one-term approximation parameters ($\zeta_1$, $C_1$) apply. For $\mathrm{Bi}=1.5$, from Incropera Table 5.1: $\zeta_1=0.9882$, $C_1=1.191$.
+\item Find the time $t_1$ at which the centreline temperature reaches $400\ \si{\degreeCelsius}$.
+\item Find the time $t_2$ at which the surface temperature reaches $200\ \si{\degreeCelsius}$.
+\item Compute the heat removed per unit area from $t=0$ to $t_1$.
+\item Assess whether a residual stress problem may exist: if the surface and core temperatures differ by more than $200\ \si{K}$ at any instant, residual stresses may cause distortion. Find the time window during which this differential exceeds $200\ \si{K}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.5.1 (plane wall with Bi finite); Holman 10e, \S4-4.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} $L=0.05\ \si{m}$ (half-thickness). Fo$=7\times10^{-7}\times3600/(0.05)^2=2.52\times10^{-3}/2.5\times10^{-3}=\mathbf{1.008}$. One-term ($\zeta_1=\pi/2=1.5708$, $C_1=4/\pi=1.2732$): $\theta^*(0,t)=1.2732\exp(-(1.5708)^2\times1.008)=1.2732\exp(-2.484)=1.2732\times0.08344=0.1062$. $T_c=20+0.1062\times180=20+19.1=\mathbf{39.1^\circ C}$. At $t=2\ \si{h}$: Fo$=2.016$; $\theta^*=1.2732\exp(-4.968)=1.2732\times6.95\times10^{-3}=8.84\times10^{-3}$; $T_c=20+1.59=\mathbf{21.6^\circ C}$. Heat: $Q/(Q_{\max})=1-\theta^*_0\times\sin(\zeta_1)/\zeta_1=1-0.1062\times1.0/(1.5708)=1-0.0676=0.932$; $Q=0.932\times\rho(2L)c_p(T_i-T_\infty)$ per unit area.
+
+\medskip\textbf{Q2.} $\mathrm{Bi}=3000\times0.040/50=2.4$. Fo at $5\ \si{s}$: $1.3\times10^{-5}\times5/(0.040)^2=0.0406$; at $30\ \si{s}$: 0.244; at $120\ \si{s}$: 0.975. At Bi$=2.4$: from Incropera Table 5.1 (plane wall), $\zeta_1\approx1.147$, $C_1\approx1.202$. At $\mathrm{Fo}=0.244$: $\theta^*(0,t)=1.202\exp(-(1.147)^2\times0.244)=1.202\exp(-0.321)=1.202\times0.726=0.872$. $T(0)=25+0.872\times225=25+196.2=\mathbf{221.2^\circ C}$ (surface temperature at $t=30\ \si{s}$, since the heated face is at $x=0$ and insulated face is at $x=L$; here $x^*=1$ at the heated face and $x^*=0$ at insulated). At $\mathrm{Fo}=0.975$: $\theta^*=1.202\exp(-1.282)=1.202\times0.277=0.333$; $T_{\mathrm{insul}}=25+0.333\times225=\mathbf{99.9^\circ C}$.
+
+\medskip\textbf{Q3.} $\mathrm{Bi}=0.3125$. From hint: $\zeta_1=0.767$, $C_1=1.057$. For $\theta^*=0.3=1.057\exp(-(0.767)^2\mathrm{Fo})=1.057\exp(-0.588\mathrm{Fo})$; $\exp(-0.588\mathrm{Fo})=0.3/1.057=0.2838$; $-0.588\mathrm{Fo}=\ln(0.2838)=-1.260$; Fo$=2.142$; $t=\mathrm{Fo}\times r_o^2/\alpha=2.142\times(0.025)^2/8.4\times10^{-5}=\mathbf{15.9\ \si{s}}$. At $r=0.5r_o$: $\theta^*(r,t)=\theta^*(0,t)\times J_0(\zeta_1 r/r_o)=0.3\times0.963=0.289$; $T=20+0.289\times380=\mathbf{129.8^\circ C}$. Heat: $Q^*/Q^*_{\max}=1-2\theta^*(0,t)J_1(\zeta_1)/(\zeta_1)$... (use Incropera Eq.~5.49).
+
+\medskip\textbf{Q4.} $\sqrt{\alpha t}=\sqrt{5\times10^{-7}\times1200}=\sqrt{6\times10^{-4}}=0.02449\ \si{m}$. At $x=0.05$: $\eta_1=0.05/(2\times0.02449)=1.021$; erfc$(1.021)\approx1-0.847=0.153$... More precisely: erfc$(1.0)=0.1573$; $T(0.05,20\ \si{min})=15+(120-15)\times0.153=15+16.1=\mathbf{31.1^\circ C}$. At $x=0.10$: $\eta_2=0.10/0.04899=2.041$; erfc$(2.0)\approx0.00468$; $T=15+105\times0.0047=\mathbf{15.5^\circ C}$. Surface flux: $q''_s=k(T_s-T_i)/\sqrt{\pi\alpha t}=1.0\times105/\sqrt{\pi\times5\times10^{-7}\times1200}=105/0.04336=\mathbf{2421\ \si{W/m^2}}$. Total heat in 20 min: $Q''=2k(T_s-T_i)\sqrt{t/(\pi\alpha)}=2\times1.0\times105\times\sqrt{1200/(\pi\times5\times10^{-7})}=210\sqrt{7.639\times10^8}=210\times27639=\mathbf{5.80\times10^6\ \si{J/m^2}}$.
+
+\medskip\textbf{Q5.} Thermal effusivities: Al: $e_{\mathrm{Al}}=\sqrt{200\times2.4\times10^6}=\sqrt{4.8\times10^8}=21909\ \si{W\,s^{1/2}/m^2 K}$; Wood: $e_{\mathrm{wood}}=\sqrt{0.17\times4.5\times10^5}=\sqrt{76500}=276.6\ \si{W\,s^{1/2}/m^2 K}$; Finger: $e_f=\sqrt{1.1\times10^6}=1049\ \si{W\,s^{1/2}/m^2 K}$. For Al: $T_{\mathrm{int}}=(1049\times36+21909\times20)/(1049+21909)=(37764+438180)/22958=475944/22958=\mathbf{20.74^\circ C}$. For wood: $T_{\mathrm{int}}=(1049\times36+276.6\times20)/(1049+276.6)=(37764+5532)/1325.6=43296/1325.6=\mathbf{32.7^\circ C}$. Aluminium feels almost at room temperature (20.7°C vs finger 36°C) because it conducts heat away rapidly; wood feels warm (32.7°C) because it resists heat flow.
+
+\medskip\textbf{Q6.} At $t=10\ \si{s}$: $\sqrt{\alpha t}=\sqrt{3.9\times10^{-6}\times10}=\sqrt{3.9\times10^{-5}}=6.245\times10^{-3}\ \si{m}$. $T(0,10)=25+2\times50000\times6.245\times10^{-3}/(\sqrt{\pi}\times15)=25+624.5/(26.59)=25+23.49=\mathbf{48.5^\circ C}$. At $x=5\ \si{mm}$: $\exp(-x^2/4\alpha t)=\exp(-(0.005)^2/(4\times3.9\times10^{-6}\times10))=\exp(-0.025/1.56\times10^{-4})=\exp(-160.3)\approx0$; erfc$(0.005/(2\times6.245\times10^{-3}))=\text{erfc}(0.400)=1-\text{erf}(0.400)\approx1-0.428=0.572$; $T(0.005,10)=25+2\times50000\times\sqrt{3.9\times10^{-5}/\pi}/15\times\exp(0)-50000\times0.005/15\times0.572=25+23.49-9.53=\mathbf{38.96^\circ C}$. Time for $T_s=200$: $200=25+2\times50000\sqrt{\alpha t/\pi}/15$; $175\times15/(100000)=\sqrt{\alpha t/\pi}$; $0.02625=\sqrt{3.9\times10^{-6}t/\pi}$; $6.891\times10^{-4}=1.241\times10^{-6}t$; $t=\mathbf{555\ \si{s}}$.
+
+\medskip\textbf{Q7.} Bi$=800\times0.030/1.4=17.14$. With $\zeta_1=2.904$, $C_1=1.998$: $\theta^*(0,t)=1.998\exp(-(2.904)^2\mathrm{Fo})=1.998\exp(-8.433\mathrm{Fo})$. Target $\theta^*=(200-25)/(600-25)=175/575=0.3043$. $1.998\exp(-8.433\mathrm{Fo})=0.3043$; $\exp(-8.433\mathrm{Fo})=0.1523$; $-8.433\mathrm{Fo}=-1.882$; Fo$=0.2232$; $t=0.2232\times(0.030)^2/(5.9\times10^{-7})=\mathbf{341\ \si{s}}$. Surface: $\theta^*(r_o,t)=1.998\exp(-8.433\times0.2232)\times\sin(\zeta_1)/\zeta_1\times1$... for sphere: $\theta^*(r,t)/\theta^*(0,t)=\sin(\zeta_1 r/r_o)/(\zeta_1 r/r_o)$; at $r_o$: ratio$=\sin(2.904)/(2.904)=0.2385/2.904=0.0821$; $T_s=25+0.3043\times0.0821\times575=25+14.37=\mathbf{39.4^\circ C}$.
+
+\medskip\textbf{Q8.} $\delta=\sqrt{2\times10^{-7}\times3.15\times10^7/\pi}=\sqrt{2.0}=\mathbf{1.414\ \si{m}}$. For 10\% amplitude: $\exp(-x/\delta)=0.10$; $x=\delta\times\ln(10)=1.414\times2.303=\mathbf{3.26\ \si{m}}$. Phase lag: $\phi=x\sqrt{\pi/\alpha P}=x/\delta=3.26/1.414=2.303\ \si{rad}=132^\circ=132/360\times365=\mathbf{134\ \si{days}}$. For 1\% amplitude: $x=\delta\times\ln(100)=1.414\times4.605=6.51\ \si{m}$.
+
+\medskip\textbf{Q9.} Penetration depth at $t=0.1\ \si{s}$: $\delta=2\sqrt{\alpha t}=2\sqrt{1.117\times10^{-4}\times0.1}=2\times3.342\times10^{-3}=6.68\ \si{mm}\ll80\ \si{mm}$ $\checkmark$ semi-infinite valid. $e=\sqrt{k\rho c_p}=\sqrt{385\times8900\times385}=\sqrt{385\times8900\times385}=\sqrt{1.321\times10^9}=36354\ \si{J/m^2 K s^{1/2}}$. $\Delta T_s=E''/(e\sqrt{\pi})=10000/(36354\times1.772)=10000/64434=\mathbf{0.155^\circ C}$. Very small temperature rise at $t=1\ \si{s}$ post-pulse at $x=5\ \si{mm}$ requires further evaluation.
+
+\medskip\textbf{Q10.} Plane wall ($L=0.05$, $k=1.5$, $\alpha=7\times10^{-7}$): Bi$_{pw}=200\times0.05/1.5=6.67$; Fo$_{pw}=7\times10^{-7}\times200/(0.05)^2=0.56$. Cylinder ($r_o=0.05$): Bi$_{\mathrm{cyl}}=200\times0.05/1.5=6.67$; Fo$_{\mathrm{cyl}}=0.56$. From Table 5.1 at Bi$=6.67$: plane wall $\zeta_1\approx1.337$, $C_1\approx1.228$; cylinder $\zeta_1\approx1.936$, $C_1\approx1.414$. $\theta^*_{pw}(0)=1.228\exp(-(1.337)^2\times0.56)=1.228\exp(-1.001)=1.228\times0.368=0.452$. $\theta^*_{\mathrm{cyl}}(0)=1.414\exp(-(1.936)^2\times0.56)=1.414\exp(-2.099)=1.414\times0.1227=0.1735$. Product: $\theta^*_{\mathrm{centre}}=0.452\times0.1735=\mathbf{0.0784}$. $T_{\mathrm{centre}}=25+0.0784\times275=25+21.56=\mathbf{46.6^\circ C}$.
+
+\medskip\textbf{Q11.} Bi$=1500\times0.050/50=1.5$; $\zeta_1=0.9882$, $C_1=1.191$. Fo$=\alpha t/L^2=1.3\times10^{-5}t/0.0025=5.2\times10^{-3}t$. (b) $\theta^*(0,t_1)=(400-25)/(600-25)=0.6522=1.191\exp(-0.9882^2\times5.2\times10^{-3}t_1)=1.191\exp(-5.071\times10^{-3}t_1)$; $\exp(-5.071\times10^{-3}t_1)=0.5476$; $t_1=\ln(1/0.5476)/5.071\times10^{-3}=0.6013/5.071\times10^{-3}=\mathbf{118.6\ \si{s}}$. (c) Surface at $x=L$: $\theta^*(L,t_2)=\theta^*(0,t_2)\cos(\zeta_1)$; target $\theta^*(L,t_2)=(200-25)/(575)=0.3043$; $(0.3043/\cos(0.9882))=0.3043/0.5600=0.5434$ must equal $\theta^*(0)=1.191\exp(-5.071\times10^{-3}t_2)$; $\exp(-5.071\times10^{-3}t_2)=0.4563$; $t_2=\ln(1/0.4563)/5.071\times10^{-3}=0.785/5.071\times10^{-3}=\mathbf{154.8\ \si{s}}$. (d) $Q^*_{t_1}=1-\theta^*(0,t_1)\sin(\zeta_1)/\zeta_1=1-0.6522\times0.8343/0.9882=1-0.5503=0.4497$; $Q=0.4497\times\rho(2L)c_p(T_i-T_\infty)$ per unit area.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 6. — Incropera et al.\ 7e, \S\S5.4--5.8; Holman 10e, \S\S4-3,4-4.}\end{center}
+\end{document}

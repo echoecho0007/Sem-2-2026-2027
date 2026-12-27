@@ -26,7 +26,7 @@ try{
  await mkdir(actualDir,{recursive:true});await mkdir('qa-screenshots/practice-sheets',{recursive:true});
  const catalog={AML2050:chapters.map((c,i)=>({number:c.number??i+1,file:'courses/'+code+'/practice-sheets/__qa-'+(i+1)+'.pdf',pages:6,questions:12,marks:50,sha256}))};
  for(const m of catalog.AML2050){const path=stage+'/'+m.file;await writeFile(path,b,{flag:'wx'});testFiles.push(path)}
- await writeFile(catalogPath,'export const practiceSheets = '+JSON.stringify(catalog)+';\n');
+ await writeFile(catalogPath,'export const practiceSheets = '+JSON.stringify(catalog)+';\nexport const practiceComplete = {};\n');
  q=await launch({colorScheme:'dark'});const {page}=q;
  await q.open(code);await q.nav('Notes');
  const titles=await page.locator('main .ci-title').allTextContents();

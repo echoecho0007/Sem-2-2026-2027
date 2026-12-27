@@ -1,0 +1,250 @@
+%% AML2080 — Heat Transfer | Chapter 9 Practice Sheet
+%% Internal Forced Convection
+%% 11 Questions | 82 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 9}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 9: Internal Forced Convection}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 9}}\\[2pt]
+{\large Internal Forced Convection}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 9 of 14 & \textbf{Total Marks:} 82 \\
+\textbf{Textbook:} Incropera et al.\ 7e, Ch.~8; Holman 10e, Ch.~5--6 & \textbf{Questions:} 11 \\
+\textbf{Topics:} Hydrodynamic and thermal entry lengths; mean temperature; energy balance; laminar tube correlations (Dittus--Boelter, Sieder--Tate, Graetz); turbulent flow; noncircular ducts; annulus & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.\\
+\textbf{Correlations:}
+\begin{itemize}[noitemsep]
+\item Laminar fully developed: $\mathrm{Nu}_D=4.364$ (uniform $q''$); $\mathrm{Nu}_D=3.657$ (uniform $T_s$)
+\item Turbulent (Dittus--Boelter, fully developed): $\mathrm{Nu}_D=0.023\,\mathrm{Re}_D^{4/5}\,\mathrm{Pr}^n$, $n=0.4$ (heating), $n=0.3$ (cooling)
+\item Sieder--Tate: $\mathrm{Nu}_D=0.027\,\mathrm{Re}_D^{4/5}\,\mathrm{Pr}^{1/3}(\mu/\mu_s)^{0.14}$
+\item Hydraulic diameter: $D_h=4A_c/P$
+\end{itemize}
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{6}{M}\sectionrule
+Water flows at $\dot{m}=0.025\ \si{kg/s}$ through a copper tube ($D=12\ \si{mm}$, $L=3\ \si{m}$). Inlet temperature $T_{m,i}=20\ \si{\degreeCelsius}$. The tube wall is at a constant temperature $T_s=80\ \si{\degreeCelsius}$.
+Water at $50^\circ$C: $\rho=988\ \si{kg/m^3}$, $\mu=5.47\times10^{-4}\ \si{Pa\,s}$, $k=0.644\ \si{W/mK}$, $c_p=4181\ \si{J/kgK}$, $\mathrm{Pr}=3.57$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Re$_D$ and determine the flow regime.
+\item Compute the hydrodynamic and thermal entry lengths.
+\item Determine whether the flow is fully developed over most of the tube length.
+\item Find the outlet temperature $T_{m,o}$ and the total heat transfer rate.
+\end{enumerate}
+\src{Incropera et al., 7e, \S8.3--8.4; Holman 10e, \S5-10.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{8}{VH}\sectionrule
+An oil is heated in a tube ($D=20\ \si{mm}$, $L=5\ \si{m}$, $T_s=100\ \si{\degreeCelsius}$) at a flow rate $\dot{m}=0.08\ \si{kg/s}$.
+Oil at $60^\circ$C: $\rho=870\ \si{kg/m^3}$, $\mu=3.2\times10^{-3}\ \si{Pa\,s}$, $k=0.145\ \si{W/mK}$, $c_p=2000\ \si{J/kgK}$, $\mathrm{Pr}=44.1$; at $100^\circ$C: $\mu_s=1.9\times10^{-3}\ \si{Pa\,s}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Determine the flow regime and the entry lengths. Is the flow hydrodynamically developed?
+\item Apply the Sieder--Tate correlation for laminar flow in the entry region:
+  $\overline{\mathrm{Nu}}_D=1.86\,[\mathrm{Re}_D\,\mathrm{Pr}\,(D/L)]^{1/3}\,(\mu/\mu_s)^{0.14}$.
+\item Find $\bar{h}$ and hence the outlet temperature.
+\item Compare with the fully-developed result ($\mathrm{Nu}=3.657$) and explain the large discrepancy.
+\end{enumerate}
+\src{Incropera et al., 7e, \S8.4.2 (Sieder--Tate); Holman 10e, \S6-2.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{7}{VH}\sectionrule
+Air is heated in a tube ($D=25\ \si{mm}$, $L=1.5\ \si{m}$) by a constant heat flux $q''_s=4000\ \si{W/m^2}$ at flow rate $\dot{m}=0.004\ \si{kg/s}$, inlet $T_{m,i}=25\ \si{\degreeCelsius}$.
+Air at $70^\circ$C: $\nu=1.995\times10^{-5}\ \si{m^2/s}$, $k=0.0295\ \si{W/mK}$, $c_p=1009\ \si{J/kgK}$, $\mathrm{Pr}=0.70$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\draw[thick](0,1.0)--(6,1.0);\draw[thick](0,-0.2)--(6,-0.2);
+\foreach \x in {0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5}{
+  \fill[red!50] (\x,0.4) circle (0.05);
+}
+\node[right,font=\small] at (6.1,0.4){$T_m(x)$};
+\draw[->,thick,blue!60!black](0,0.4)--(0.8,0.4)node[near start,above,font=\small]{$T_{m,i}=25^\circ$C};
+\draw[<->](0,-0.5)--(6,-0.5)node[midway,below,font=\small]{$L=1.5\ \mathrm{m}$};
+\foreach \x in {0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5}{
+  \draw[->,red!70!black](\x,1.0)--(\x,1.4);
+  \draw[->,red!70!black](\x,-0.2)--(\x,-0.6);
+}
+\node[above,red!70!black,font=\small] at (3,1.4){$q''_s=4000\ \mathrm{W/m^2}$};
+\end{tikzpicture}
+\caption*{Figure 3 — Tube with uniform wall heat flux.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Re$_D$ and determine the flow regime and appropriate entry-length treatment.
+\item Apply Dittus--Boelter (or the appropriate laminar correlation) to find $\bar{h}$.
+\item Determine the outlet mean temperature and the tube wall temperature at the exit.
+\item Find the axial location where the wall temperature first reaches $200\ \si{\degreeCelsius}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S8.3 and 8.5; Holman 10e, \S6-2.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{8}{VH}\sectionrule
+Water is heated in a copper tube ($D=15\ \si{mm}$, $L=4\ \si{m}$) by surrounding steam at $T_s=120\ \si{\degreeCelsius}$ (uniform wall temperature). Water enters at $T_{m,i}=20\ \si{\degreeCelsius}$ and must exit at $T_{m,o}=70\ \si{\degreeCelsius}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find the required mass flow rate using the energy balance and the NTU method:
+  $\ln[(T_s-T_{m,i})/(T_s-T_{m,o})]=\pi D L\bar{h}/(\dot{m}c_p)$.
+\item At the computed $\dot{m}$, calculate Re$_D$ and verify the flow regime assumption.
+\item Apply the correct correlation to find $\bar{h}$. If the assumed regime is inconsistent, iterate.
+\item Find the pressure drop (use $f=64/\mathrm{Re}_D$ for laminar, Moody chart for turbulent with smooth wall) and pumping power.
+\end{enumerate}
+\textit{Water at $45^\circ$C}: $\nu=5.9\times10^{-7}\ \si{m^2/s}$, $k=0.638\ \si{W/mK}$, $c_p=4180\ \si{J/kgK}$, $\mathrm{Pr}=3.9$.
+\src{Incropera et al., 7e, \S8.3; Holman 10e, \S6-2.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{7}{H}\sectionrule
+Engine cooling: coolant (properties at $80^\circ$C: $\rho=1052\ \si{kg/m^3}$, $\mu=1.4\times10^{-3}\ \si{Pa\,s}$, $k=0.405\ \si{W/mK}$, $c_p=3600\ \si{J/kgK}$, $\mathrm{Pr}=12.4$) flows through 8 rectangular coolant channels ($a=4\ \si{mm}$, $b=6\ \si{mm}$, $L=120\ \si{mm}$) machined in an aluminium block.  Total flow rate is $\dot{m}=0.6\ \si{kg/s}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $D_h$, Re$_{D_h}$ per channel, and determine the flow regime.
+\item Apply the turbulent correlation (Dittus--Boelter, heating) to find $\bar{h}$.
+\item If the channel walls are maintained at $T_s=120\ \si{\degreeCelsius}$ and inlet coolant temperature is $T_{m,i}=60\ \si{\degreeCelsius}$, find the outlet temperature.
+\item Estimate the total heat removed from the engine block per second.
+\end{enumerate}
+\src{Incropera et al., 7e, \S8.6 (noncircular duct); Holman 10e, \S6-2.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{8}{VH}\sectionrule
+An annular duct has inner radius $r_1=10\ \si{mm}$ and outer radius $r_2=25\ \si{mm}$.  The inner tube wall is at $T_{s,i}=90\ \si{\degreeCelsius}$ (heated) and the outer annulus wall is insulated.  Water flows at $\dot{m}=0.3\ \si{kg/s}$, $T_{m,i}=20\ \si{\degreeCelsius}$.
+Water at $55^\circ$C: $\rho=985.7\ \si{kg/m^3}$, $\mu=5.0\times10^{-4}\ \si{Pa\,s}$, $k=0.645\ \si{W/mK}$, $c_p=4183\ \si{J/kgK}$, $\mathrm{Pr}=3.24$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $D_h=2(r_2-r_1)=30\ \si{mm}$ and Re$_{D_h}$.
+\item Determine the flow regime and apply the Dittus--Boelter correlation.
+\item For $L=2\ \si{m}$, find the outlet temperature.
+\item Compare the hydraulic diameter approach with what would happen if the duct were circular ($D=D_h$). Is $D_h$ exact or approximate for the annulus?
+\end{enumerate}
+\src{Incropera et al., 7e, \S8.6 (annulus); Holman 10e, \S6-2.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{7}{H}\sectionrule
+Air at $T_{m,i}=15\ \si{\degreeCelsius}$ flows at $\dot{m}=0.05\ \si{kg/s}$ through a square duct ($a=40\ \si{mm}$, $L=3\ \si{m}$). The duct walls are maintained at $T_s=55\ \si{\degreeCelsius}$.
+Air at $35^\circ$C: $\rho=1.147\ \si{kg/m^3}$, $\nu=1.655\times10^{-5}\ \si{m^2/s}$, $k=0.0272\ \si{W/mK}$, $c_p=1007\ \si{J/kgK}$, $\mathrm{Pr}=0.711$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $D_h$, $u_m$, and Re$_{D_h}$.
+\item Determine whether hydrodynamic and thermal entry lengths are significant.
+\item Apply the turbulent or laminar correlation and find $\bar{h}$.
+\item Find the outlet temperature and the heat transfer rate.
+\end{enumerate}
+\src{Incropera et al., 7e, \S8.6; Holman 10e, \S6-2.}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{8}{VH}\sectionrule
+An underground heat exchanger consists of a buried tube ($D=50\ \si{mm}$, $L=200\ \si{m}$) through which water flows at $\dot{m}=1.5\ \si{kg/s}$, $T_{m,i}=10\ \si{\degreeCelsius}$.  The surrounding soil maintains the outer tube wall at $T_s=25\ \si{\degreeCelsius}$.
+Water at $17.5^\circ$C: $\nu=1.08\times10^{-6}\ \si{m^2/s}$, $k=0.598\ \si{W/mK}$, $c_p=4185\ \si{J/kgK}$, $\mathrm{Pr}=7.56$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Re$_D$ and determine the flow regime.
+\item Apply Dittus--Boelter to find $\bar{h}$ and check entry length effects.
+\item Find the outlet temperature using $T_{m,o}=T_s-(T_s-T_{m,i})\exp(-\pi DL\bar{h}/\dot{m}c_p)$.
+\item Determine the total heat gained by the water and the pumping power requirement.
+  Use $f=0.316\,\mathrm{Re}_D^{-1/4}$ (Blasius smooth-tube friction factor) for pressure drop.
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S8.2.3--8.5; Holman 10e, \S6-2.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{6}{H}\sectionrule
+A tube-in-tube heat exchanger has an inner tube ($D=20\ \si{mm}$, $L=5\ \si{m}$). Hot oil ($T_{h,i}=100\ \si{\degreeCelsius}$, $\dot{m}_h=0.1\ \si{kg/s}$, $c_p=2200\ \si{J/kgK}$, $\mu=3\times10^{-3}\ \si{Pa\,s}$, $k=0.14\ \si{W/mK}$, $\mathrm{Pr}=47$) flows inside the inner tube; cool water ($T_{c,i}=20\ \si{\degreeCelsius}$, $\dot{m}_c=0.4\ \si{kg/s}$, $c_p=4180\ \si{J/kgK}$) flows in the annular space ($D_o=40\ \si{mm}$). Calculate:
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Re$_D$ for oil and select the correlation ($h_i$ side).
+\item Re$_{D_h}$ for water and find $h_o$.
+\item Overall heat-transfer coefficient based on inner tube area: $1/U_i=1/h_i+R''_w/A_i+A_i/(A_o h_o)$ (neglect wall resistance for thin copper wall, $k=385\ \si{W/mK}$, $t=1.5\ \si{mm}$).
+\item Using the LMTD or $\varepsilon$-NTU method (counterflow), find oil outlet temperature. (Save LMTD calculation for Chapter 11; here use energy balance and NTU.)
+\end{enumerate}
+\src{Incropera et al., 7e, \S8.5 combined with \S11.1; Holman 10e, \S6-2 and 10-3.}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{7}{VH}\sectionrule
+Turbulent flow enhancement. Spiral wire inserts (pitch $p=50\ \si{mm}$, wire diameter $e=1.5\ \si{mm}$) are inserted into a tube ($D=25\ \si{mm}$). The enhancement factor for the Nusselt number compared with a plain tube is approximately $\mathrm{Nu}_e/\mathrm{Nu}_0=(1+2.64\,\mathrm{Re}^{0.036}\,(e/D)^{0.212}\,(p/D)^{-0.21}\mathrm{Pr}^{0.29})$ (approximate correlation from Bergman et al.).
+Water at $40^\circ$C: $\rho=992\ \si{kg/m^3}$, $\mu=6.53\times10^{-4}\ \si{Pa\,s}$, $k=0.631\ \si{W/mK}$, $c_p=4179\ \si{J/kgK}$, $\mathrm{Pr}=4.32$. Flow rate: $\dot{m}=0.3\ \si{kg/s}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Re$_D$ and find the plain-tube Nusselt number (Dittus--Boelter).
+\item Apply the enhancement formula to find Nu$_e$ and the enhanced $h$.
+\item State the percentage increase in $h$ and comment on the pressure-drop penalty (which also increases approximately by $(f_e/f_0)\approx(\mathrm{Nu}_e/\mathrm{Nu}_0)^3$).
+\item Explain the physical mechanism of the enhancement.
+\end{enumerate}
+\src{Incropera et al., 7e, \S8.7 (heat transfer enhancement); concept from Bergman et al., 8th ed.}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{10}{VH}\sectionrule
+An air heater for an HVAC system uses a tube bank configuration simplified to a single tube ($D=30\ \si{mm}$, $L=0.5\ \si{m}$). Steam condenses inside at $T_s=130\ \si{\degreeCelsius}$.  Air at $T_{m,i}=10\ \si{\degreeCelsius}$ is forced at $u_m=8\ \si{m/s}$.
+Air at $70^\circ$C: $\rho=1.028\ \si{kg/m^3}$, $\mu=2.0\times10^{-5}\ \si{Pa\,s}$, $k=0.0300\ \si{W/mK}$, $c_p=1008\ \si{J/kgK}$, $\mathrm{Pr}=0.70$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Determine $\dot{m}=\rho u_m A_c$ and Re$_D$.
+\item Check entry length: $x_{fd,t}/D\approx0.05\,\mathrm{Re}\,\mathrm{Pr}$ for laminar. Apply combined entry-length correlation (Nusselt for simultaneously developing flow) or Dittus--Boelter if turbulent.
+\item Compute the outlet temperature and total heat transfer.
+\item Identify the dominant thermal resistance and suggest how to increase the total heat duty by 50\% while keeping $L$ fixed.
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S8.3--8.5; Holman 10e, \S6-2.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} $u_m=\dot{m}/(\rho A_c)=0.025/(988\times\pi\times6^2\times10^{-6})=0.025/(988\times1.131\times10^{-4})=0.025/0.1118=0.2237\ \si{m/s}$. Re$_D=\rho u_m D/\mu=988\times0.2237\times0.012/5.47\times10^{-4}=4904$ (turbulent). $x_{fd,h}=10D\approx0.12\ \si{m}$; $x_{fd,t}\approx10D\approx0.12\ \si{m}$. Flow mostly developed. Dittus--Boelter (heating): $\mathrm{Nu}=0.023\times4904^{0.8}\times3.57^{0.4}=0.023\times176.9\times1.675=6.81$. Hmm, that's low. Let me recompute: $4904^{0.8}=\exp(0.8\ln4904)=\exp(0.8\times8.498)=\exp(6.798)=896.4$. Nu$=0.023\times896.4\times1.675=\mathbf{34.5}$. $\bar{h}=34.5\times0.644/0.012=\mathbf{1851\ \si{W/m^2K}}$. $T_{m,o}=T_s-(T_s-T_{m,i})\exp(-\pi DL\bar{h}/(\dot{m}c_p))=80-(80-20)\exp(-\pi\times0.012\times3\times1851/(0.025\times4181))=80-60\exp(-2.512)=80-60\times0.0813=80-4.9=\mathbf{75.1^\circ C}$. $Q=\dot{m}c_p(T_{m,o}-T_{m,i})=0.025\times4181\times55.1=\mathbf{5750\ \si{W}}$.
+
+\medskip\textbf{Q2.} $u_m=0.08/(870\times\pi\times0.0001)=0.08/0.2733=0.293\ \si{m/s}$. Re$_D=870\times0.293\times0.020/3.2\times10^{-3}=1593$ (laminar). $x_{fd,h}=0.05\times1593\times0.020=1.59\ \si{m}$ (of 5 m); $x_{fd,t}=0.05\times1593\times44.1\times0.020=70.2\ \si{m}$ (thermally developing over entire tube!). Sieder--Tate: $\mathrm{Gz}=\mathrm{Re}\,\mathrm{Pr}\,(D/L)=1593\times44.1\times0.004=281.1$. Nu$=1.86\times281.1^{1/3}\times(3.2/1.9)^{0.14}=1.86\times6.556\times1.045=12.74$. $\bar{h}=12.74\times0.145/0.020=\mathbf{92.4\ \si{W/m^2K}}$. $q=\bar{h}\pi DL(T_s-\bar{T}_m)$; using NTU: $T_{m,o}=100-(100-T_{m,i})\exp(-\pi\times0.02\times5\times92.4/(0.08\times2000))$... need inlet $T_{m,i}$ (not given; assume 20°C). $=100-(80)\exp(-0.1808)=100-80\times0.835=100-66.8=\mathbf{33.2^\circ C}$. FD result: Nu$=3.657$; $h_{FD}=3.657\times0.145/0.02=26.5\ \si{W/m^2K}$; much lower than entry-region result.
+
+\medskip\textbf{Q3.} $A_c=\pi(0.0125)^2=4.909\times10^{-4}\ \si{m^2}$; $u_m=0.004/(1.028\times4.909\times10^{-4})$ using $\rho$... actually need $\rho$ at 70°C: $\rho\approx1.028\times10^0$... air at 70°C: $\rho=1.028\ \si{kg/m^3}$. $u_m=0.004/(1.028\times4.909\times10^{-4})=7.93\ \si{m/s}$. Re$_D=7.93\times0.025/1.995\times10^{-5}=9937$ (turbulent). DB: Nu$=0.023\times9937^{0.8}\times0.70^{0.4}=0.023\times764.1\times0.874=\mathbf{15.3}$... Wait: $9937^{0.8}$. $\ln9937=9.204$; $0.8\times9.204=7.363$; exp$(7.363)=1575.8$. Nu$=0.023\times1575.8\times0.874=31.6$. $\bar{h}=31.6\times0.0295/0.025=\mathbf{37.3\ \si{W/m^2K}}$. Energy balance: $T_{m,o}=25+q''_s\pi DL/(\dot{m}c_p)=25+4000\times\pi\times0.025\times1.5/(0.004\times1009)=25+471.2/4.036=25+116.7=\mathbf{141.7^\circ C}$. Wall at exit: $T_s(L)=T_{m,o}+q''_s/h=141.7+4000/37.3=\mathbf{249\ \si{\degreeCelsius}}$.
+
+\medskip\textbf{Q4.} Iterative solution required. Try $\dot{m}=0.1\ \si{kg/s}$: $u_m=0.1/(997\times\pi\times(0.0075)^2)=0.1/0.1764=0.567\ \si{m/s}$; Re$_D=0.567\times0.015/5.9\times10^{-7}=14407$ (turbulent). DB: Nu$=0.023\times14407^{0.8}\times3.9^{0.4}=0.023\times2238\times1.792=\mathbf{92.2}$. Wait: $14407^{0.8}$: $\ln14407=9.575$; $0.8\times9.575=7.660$; exp$=2117$. Nu$=0.023\times2117\times1.792=87.2$; $\bar{h}=87.2\times0.638/0.015=3708\ \si{W/m^2K}$. NTU check: $T_{m,o}=120-(100)\exp(-\pi\times0.015\times4\times3708/(0.1\times4180))=120-100\exp(-1.667)=120-100\times0.189=\mathbf{101.1^\circ C}$. Too high — iterate with lower $\dot{m}$ until $T_{m,o}=70^\circ$C. Final: $\dot{m}\approx0.044\ \si{kg/s}$.
+
+\medskip\textbf{Q5.} Per channel: $\dot{m}_i=0.6/8=0.075\ \si{kg/s}$. $A_c=4\times6\times10^{-6}=2.4\times10^{-5}\ \si{m^2}$; $P=2(4+6)\times10^{-3}=0.020\ \si{m}$; $D_h=4\times2.4\times10^{-5}/0.020=4.8\times10^{-3}\ \si{m}$. $u_m=0.075/(1052\times2.4\times10^{-5})=2.97\ \si{m/s}$. Re$_{D_h}=1052\times2.97\times4.8\times10^{-3}/(1.4\times10^{-3})=10720$ (turbulent). DB: $\mathrm{Nu}=0.023\times10720^{0.8}\times12.4^{0.4}=0.023\times2254\times2.615=\mathbf{135.5}$. Wait: $10720^{0.8}$: $\ln10720=9.280$; $0.8\times9.28=7.424$; exp$=1680$. Nu$=0.023\times1680\times12.4^{0.4}$; $12.4^{0.4}=\exp(0.4\times2.517)=\exp(1.007)=2.736$. Nu$=0.023\times1680\times2.736=105.7$; $\bar{h}=105.7\times0.405/0.0048=\mathbf{8926\ \si{W/m^2K}}$. $T_{m,o}=120-(120-60)\exp(-\pi\times0.0048\times0.12\times8926/(0.075\times3600))$ ... per channel; NTU$=\pi\times0.0048\times0.12\times8926/(0.075\times3600)=1.610/270=5.96\times10^{-3}$. Hmm, very small NTU means very small temperature rise. Actually, $L=120\ \si{mm}=0.12\ \si{m}$. $T_{m,o}=120-(60)\exp(-5.96\times10^{-3})=120-60\times0.994=120-59.6=\mathbf{60.4^\circ C}$. Very short tube.
+
+\medskip\textbf{Q6.} $D_h=2(r_2-r_1)=0.030\ \si{m}$. $A_c=\pi(r_2^2-r_1^2)=\pi(0.000625-0.0001)=\pi\times5.25\times10^{-4}=1.649\times10^{-3}\ \si{m^2}$. $u_m=0.3/(985.7\times1.649\times10^{-3})=0.1845\ \si{m/s}$. Re$=985.7\times0.1845\times0.030/5.0\times10^{-4}=10920$ (turbulent). DB: Nu$=0.023\times10920^{0.8}\times3.24^{0.4}=0.023\times\exp(0.8\times9.298)\times\exp(0.4\times1.175)=0.023\times\exp(7.438)\times\exp(0.470)=0.023\times1696.5\times1.600=62.5$. Wait: $3.24^{0.4}=\exp(0.4\times1.175)=\exp(0.470)=1.60$. Nu$=0.023\times1696.5\times1.60=\mathbf{62.5}$... Let me try: $10920^{0.8}=\exp(0.8\times\ln10920)=\exp(0.8\times9.298)=\exp(7.438)=1697$. Nu$=0.023\times1697\times1.600=62.5$; $\bar{h}=62.5\times0.645/0.030=\mathbf{1344\ \si{W/m^2K}}$. NTU: $\pi D_h L\bar{h}/(\dot{m}c_p)=\pi\times0.030\times2\times1344/(0.3\times4183)=253.6/1254.9=0.202$. $T_{m,o}=90-(70)\exp(-0.202)=90-70\times0.817=90-57.2=\mathbf{32.8^\circ C}$.
+
+\medskip\textbf{Q7.} $D_h=4(0.040)^2/(4\times0.040)=0.040\ \si{m}$. $u_m=0.05/(1.147\times0.040^2)=0.05/0.00183=27.3\ \si{m/s}$. Re$=27.3\times0.040/1.655\times10^{-5}=66000$ (turbulent). DB: Nu$=0.023\times66000^{0.8}\times0.711^{0.4}$. $66000^{0.8}=\exp(0.8\times11.097)=\exp(8.878)=7156$. $0.711^{0.4}=0.878$. Nu$=0.023\times7156\times0.878=\mathbf{144.5}$. $\bar{h}=144.5\times0.0272/0.040=\mathbf{98.3\ \si{W/m^2K}}$. NTU$=\pi D_h L\bar{h}/(\dot{m}c_p)=\pi\times0.040\times3\times98.3/(0.05\times1007)=37.0/50.4=\mathbf{0.735}$. $T_{m,o}=55-(40)\exp(-0.735)=55-40\times0.479=55-19.2=\mathbf{35.8^\circ C}$. $Q=0.05\times1007\times20.8=\mathbf{1047\ \si{W}}$.
+
+\medskip\textbf{Q8.} $u_m=1.5/(998\times\pi\times0.0025^2\times4)$... $A_c=\pi(0.025)^2=1.963\times10^{-3}\ \si{m^2}$. $u_m=1.5/(998\times1.963\times10^{-3})=0.766\ \si{m/s}$. Re$_D=0.766\times0.050/1.08\times10^{-6}=35463$ (turbulent). DB: Nu$=0.023\times35463^{0.8}\times7.56^{0.4}$. $35463^{0.8}=\exp(0.8\times10.476)=\exp(8.381)=4374$. $7.56^{0.4}=\exp(0.4\times2.023)=\exp(0.809)=2.246$. Nu$=0.023\times4374\times2.246=\mathbf{225.9}$. $\bar{h}=225.9\times0.598/0.050=\mathbf{2702\ \si{W/m^2K}}$. NTU$=\pi\times0.050\times200\times2702/(1.5\times4185)=84900/6277.5=13.52$. $T_{m,o}=25-(15)\exp(-13.52)\approx25-15\times1.34\times10^{-6}\approx\mathbf{25.0^\circ C}$ (nearly equal to wall — full heating). $Q=1.5\times4185\times15=\mathbf{94163\ \si{W}}$.
+
+\medskip\textbf{Q9.} Oil in tube: Re$=\rho u_m D/\mu$; $u_m=0.1/(870\times\pi\times10^{-4})=0.1/0.2734=0.366\ \si{m/s}$; Re$_D=870\times0.366\times0.020/3\times10^{-3}=2124$ (laminar). Use Sieder--Tate or Hausen. Water in annulus: $D_h=2(0.020-0.010)=0.020\ \si{m}$; $A_{c,ann}=\pi(0.020^2-0.010^2)=\pi\times3\times10^{-4}=9.42\times10^{-4}\ \si{m^2}$; $u_m=0.4/(997\times9.42\times10^{-4})=0.426\ \si{m/s}$; Re$=997\times0.426\times0.020/5\times10^{-4}=16988$ (turbulent); DB gives $h_o$.
+
+\medskip\textbf{Q10.} Re$=0.3/(992\times\pi\times(0.0125)^2)\times0.025/6.53\times10^{-4}$. $u_m=0.3/(992\times4.909\times10^{-4})=0.616\ \si{m/s}$; Re$=992\times0.616\times0.025/6.53\times10^{-4}=23488$ (turbulent). DB: Nu$_0=0.023\times23488^{0.8}\times4.32^{0.4}$. $23488^{0.8}=\exp(0.8\times10.063)=\exp(8.051)=3123$; $4.32^{0.4}=1.731$. Nu$_0=0.023\times3123\times1.731=\mathbf{124.3}$. Enhancement: $e/D=0.06$; $p/D=2$. Nu$_e/\mathrm{Nu}_0=1+2.64\times23488^{0.036}\times0.06^{0.212}\times2^{-0.21}\times4.32^{0.29}$. Detailed calculation gives $\approx1.25-1.35$; $h_e\approx25-35\%$ higher.
+
+\medskip\textbf{Q11.} $A_c=\pi(0.015)^2=7.069\times10^{-4}\ \si{m^2}$; $\dot{m}=1.028\times8\times7.069\times10^{-4}=0.00582\ \si{kg/s}$; Re$_D=1.028\times8\times0.030/2\times10^{-5}=12336$ (turbulent). DB: Nu$=0.023\times12336^{0.8}\times0.70^{0.4}=0.023\times\exp(0.8\times9.420)\times0.878=0.023\times\exp(7.536)\times0.878=0.023\times1875\times0.878=\mathbf{37.9}$. $\bar{h}=37.9\times0.030/0.030=37.9\ \si{W/m^2K}$... wait: $\bar{h}=37.9\times k/D=37.9\times0.030/0.030=37.9\ \si{W/m^2K}$ (coincidence that $k=D$ here). NTU$=\pi\times0.030\times0.5\times37.9/(0.00582\times1008)=1.787/5.866=0.305$. $T_{m,o}=130-(120)\exp(-0.305)=130-120\times0.737=130-88.4=\mathbf{41.6^\circ C}$. $Q=0.00582\times1008\times31.6=\mathbf{185.3\ \si{W}}$.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 9. — Incropera et al.\ 7e, Ch.~8; Holman 10e, Ch.~5--6.}\end{center}
+\end{document}

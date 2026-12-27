@@ -1,0 +1,281 @@
+%% AML2080 — Heat Transfer | Chapter 7 Practice Sheet
+%% Convection Fundamentals — Boundary Layers, Scaling and Dimensionless Groups
+%% 12 Questions | 88 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 7}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 7: Convection Fundamentals — Boundary Layers and Dimensionless Groups}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 7}}\\[2pt]
+{\large Convection Fundamentals: Boundary Layers, Scaling and Dimensionless Groups}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 7 of 14 & \textbf{Total Marks:} 88 \\
+\textbf{Textbook:} Incropera et al.\ 7e, Ch.~6; Holman 10e, Ch.~5 & \textbf{Questions:} 12 \\
+\textbf{Topics:} Velocity and thermal boundary layers; convection coefficient; governing equations; scaling analysis; similarity; Re, Pr, Nu, St; Reynolds analogy; turbulence transition & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{6}{H}\sectionrule
+Air at $T_\infty=20\ \si{\degreeCelsius}$, $u_\infty=5\ \si{m/s}$ flows over a flat plate at $T_s=80\ \si{\degreeCelsius}$. Using properties at the film temperature: $\nu=1.87\times10^{-5}\ \si{m^2/s}$, $k=0.0282\ \si{W/mK}$, $\Pr=0.712$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\fill[gray!20](0,-0.1)rectangle(6,0.1);\draw[thick](0,0)--(6,0);
+%% Flow arrows
+\foreach \y in {1.0,1.5,2.0,2.5}{
+  \draw[->,blue!60!black,thick](0,\y)--(0.8,\y);
+}
+\node[left,blue!60!black,font=\small] at (0,1.75){$u_\infty$};
+%% Velocity BL
+\draw[thick,red!70!black](0,0)..controls(1,0.5)and(2,0.9)..(3,1.2)..controls(4,1.4)..(5,1.55);
+\node[red!70!black,font=\small] at (5.5,1.55){$\delta$};
+%% Thermal BL (smaller for Pr>1)
+\draw[thick,orange!80!black,dashed](0,0)..controls(1,0.4)and(2,0.75)..(3,1.0)..controls(4,1.15)..(5,1.28);
+\node[orange!80!black,font=\small] at (5.5,1.1){$\delta_t$};
+%% Labels
+\node[below,font=\small] at (3,-0.2){$T_s=80^\circ$C};
+\node[above left,font=\small] at (0,2.5){$T_\infty=20^\circ$C};
+\draw[<->](0,-0.5)--(5,-0.5)node[midway,below,font=\small]{$x$};
+\end{tikzpicture}
+\caption*{Figure 1 — Laminar boundary layers on a heated flat plate: velocity ($\delta$) and thermal ($\delta_t$).}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item At what $x$-position does the boundary layer transition from laminar to turbulent? (Use $\mathrm{Re}_{x,c}=5\times10^5$.)
+\item Estimate the hydrodynamic boundary-layer thickness $\delta(x)=5x/\sqrt{\mathrm{Re}_x}$ at $x=0.3\ \si{m}$.
+\item Estimate the thermal boundary-layer thickness $\delta_t=\delta/\mathrm{Pr}^{1/3}$ at $x=0.3\ \si{m}$.
+\item Find the local heat-transfer coefficient $h_x$ at $x=0.3\ \si{m}$ using the Blasius correlation: $\mathrm{Nu}_x=0.332\,\mathrm{Re}_x^{1/2}\,\mathrm{Pr}^{1/3}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S6.1--6.3; Holman 10e, \S5-4.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{8}{VH}\sectionrule
+Derive the x-momentum boundary-layer equation for laminar, incompressible, constant-property flow over a flat plate:
+\[
+  u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y} = \nu\frac{\partial^2 u}{\partial y^2},
+\]
+starting from the Navier--Stokes equations (supplement 6S.1 of Incropera). Clearly state the boundary-layer approximations used: $\partial^2/\partial x^2\ll\partial^2/\partial y^2$, $v\ll u$, and negligible pressure gradient ($\partial p/\partial x=0$ for flat plate).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item State the energy equation for the thermal boundary layer.
+\item Non-dimensionalise using $u^*=u/u_\infty$, $v^*=v/u_\infty$, $x^*=x/L$, $y^*=y/L$, $T^*=(T-T_s)/(T_\infty-T_s)$ and show that the momentum equation yields $\mathrm{Re}_L$ as the governing parameter, and the energy equation yields $\mathrm{Re}_L$ and $\mathrm{Pr}$.
+\item Explain why Nu$=f(\mathrm{Re},\mathrm{Pr})$ for forced convection and state the physical meaning of each of the three dimensionless groups.
+\item Demonstrate that for $\mathrm{Pr}=1$ the velocity and temperature profiles are identical (Reynolds analogy).
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S6.4--6.6 and supplement 6S.1; Holman 10e, \S5-2.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{7}{H}\sectionrule
+Using dimensional analysis (Buckingham $\Pi$ theorem), show that the forced convective heat transfer from a surface must be described by a relationship of the form $\mathrm{Nu}=f(\mathrm{Re},\mathrm{Pr},\mathrm{geometry})$.  Identify the repeating variables, derive the dimensionless groups step by step, and interpret each group physically in terms of the ratio of two transport effects.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item List the relevant variables for the heat transfer coefficient $h$: $h$, $k$, $\rho$, $\mu$, $c_p$, $u_\infty$, $L$.
+\item Select repeating variables $\rho$, $u_\infty$, $L$, $k$ and derive the $\Pi$ groups.
+\item Show that $\Pi_1=\mathrm{Nu}$, $\Pi_2=\mathrm{Re}$, $\Pi_3=\mathrm{Pr}$.
+\item Why does the Stanton number $\mathrm{St}=\mathrm{Nu}/(\mathrm{Re}\,\mathrm{Pr})=h/(\rho c_p u_\infty)$ arise naturally and what is its physical interpretation?
+\end{enumerate}
+\src{Incropera et al., 7e, \S6.5; Holman 10e, \S5-7.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{6}{M}\sectionrule
+Air ($\rho=1.161\ \si{kg/m^3}$, $c_p=1007\ \si{J/kgK}$, $\mu=1.846\times10^{-5}\ \si{Pa\,s}$, $k=0.0261\ \si{W/mK}$, $\mathrm{Pr}=0.712$) flows at $u_\infty=12\ \si{m/s}$ over a flat plate of length $L=0.60\ \si{m}$ at $T_s=90\ \si{\degreeCelsius}$ ($T_\infty=20\ \si{\degreeCelsius}$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Re$_L$ and determine the flow regime (laminar or mixed).
+\item For \emph{entirely laminar} flow: compute the average Nusselt number $\overline{\mathrm{Nu}}_L=0.664\,\mathrm{Re}_L^{1/2}\,\mathrm{Pr}^{1/3}$ and hence the average $\bar{h}$.
+\item Find the total heat transfer rate per unit width from the plate.
+\item Compute the local $h_x$ at the trailing edge ($x=L$) and explain why $\bar{h}=2h_x(L)$ for purely laminar flow.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.1; Holman 10e, \S5-4.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{8}{VH}\sectionrule
+Mixed boundary layer on a flat plate. Water at $T_\infty=25\ \si{\degreeCelsius}$ ($\nu=8.9\times10^{-7}\ \si{m^2/s}$, $k=0.610\ \si{W/mK}$, $\mathrm{Pr}=6.14$) flows at $u_\infty=0.5\ \si{m/s}$ over a $1.5\ \si{m}$ long heated plate at $T_s=65\ \si{\degreeCelsius}$.  Critical Reynolds number $\mathrm{Re}_{x,c}=5\times10^5$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Determine the transition location $x_c$ and state which fraction of the plate is laminar.
+\item Apply the mixed-flow average Nusselt number correlation:
+  $\overline{\mathrm{Nu}}_L=(0.037\,\mathrm{Re}_L^{4/5}-A)\,\mathrm{Pr}^{1/3}$, where $A=0.037\mathrm{Re}_{x,c}^{4/5}-0.664\mathrm{Re}_{x,c}^{1/2}$.
+\item Compute $\bar{h}$ and total heat transfer rate per unit width.
+\item Compare with the case of assuming fully laminar flow over the entire plate and explain the significance of turbulence in the design.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.2.3 (mixed boundary layer); Holman 10e, \S5-9.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{7}{VH}\sectionrule
+Scaling analysis of the boundary layer. Using order-of-magnitude estimates for the boundary layer equations, derive the scaling relationships:
+\[
+  \frac{\delta}{L}\sim\mathrm{Re}_L^{-1/2}, \qquad \frac{\delta_t}{\delta}\sim\mathrm{Pr}^{-1/3}\quad(\mathrm{Pr}\ge1),\qquad \mathrm{Nu}_L\sim\mathrm{Re}_L^{1/2}\mathrm{Pr}^{1/3}.
+\]
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show that balancing inertial and viscous terms in the x-momentum equation gives $\delta/L\sim\mathrm{Re}^{-1/2}$.
+\item Show that for $\mathrm{Pr}\gg1$ the thermal BL is thin compared to the velocity BL and $\delta_t/\delta\sim\mathrm{Pr}^{-1/3}$.
+\item Derive the scaling law for $\mathrm{Nu}$ from the wall heat-flux definition $q''_s=k|\partial T/\partial y|_{y=0}$.
+\item Evaluate: for liquid metals ($\mathrm{Pr}\ll1$), show that $\delta_t\gg\delta$ and $\mathrm{Nu}\sim\mathrm{Pe}^{1/2}$ where $\mathrm{Pe}=\mathrm{Re}\,\mathrm{Pr}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S6.5; Holman 10e, \S5-7.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{7}{H}\sectionrule
+Using the Chilton--Colburn $j_H$ analogy, relate the friction coefficient $C_f$ to the heat transfer coefficient for turbulent flow over a flat plate.
+\[
+  j_H = \frac{\mathrm{St}\,\mathrm{Pr}^{2/3}}{1} = \frac{C_f}{2}.
+\]
+An air-cooled turbine blade (chord $L=0.08\ \si{m}$, treated as a flat plate) has surface temperature $T_s=800\ \si{\degreeCelsius}$.  Hot gas flows past at $u_\infty=200\ \si{m/s}$, $T_\infty=1200\ \si{\degreeCelsius}$, $\rho=0.35\ \si{kg/m^3}$, $\mu=5.5\times10^{-5}\ \si{Pa\,s}$, $k=0.07\ \si{W/mK}$, $c_p=1150\ \si{J/kgK}$, $\mathrm{Pr}=0.70$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Re$_L$ and determine the flow regime.
+\item For turbulent flow over the entire blade, the average friction coefficient is $\bar{C}_f=0.074\,\mathrm{Re}_L^{-1/5}$. Find $\bar{h}$ using the Reynolds analogy.
+\item Compute the total convective heat load on the blade per unit span.
+\item Compare the result with the direct application of $\overline{\mathrm{Nu}}_L=0.037\,\mathrm{Re}_L^{4/5}\,\mathrm{Pr}^{1/3}$ for fully turbulent flow.
+\end{enumerate}
+\src{Incropera et al., 7e, \S6.7 (Chilton--Colburn analogy); Holman 10e, \S5-8.}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{7}{VH}\sectionrule
+An experimental velocity profile within a laminar boundary layer is approximated by a cubic polynomial $u/u_\infty = (3/2)(\eta) - (1/2)(\eta^3)$ where $\eta=y/\delta$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply the momentum integral (von Kármán) equation to show that
+  $\delta(x) = 4.64\,x/\mathrm{Re}_x^{1/2}$ (compare with the exact Blasius value of 5.0).
+\item Derive the wall shear stress $\tau_s = \mu u_\infty (3/2)/\delta$ and hence the local friction coefficient $C_{f,x} = \tau_s/(\rho u_\infty^2/2)$.
+\item Assuming the same cubic profile for $T$: $\theta=(3/2)(\eta_t)-(1/2)\eta_t^3$ where $\eta_t=y/\delta_t$, derive Nu$_x\approx0.332\,\mathrm{Re}_x^{1/2}\,\mathrm{Pr}^{1/3}$ (the Pohlhausen result).
+\item For air at $T_\infty=25\ \si{\degreeCelsius}$, $u_\infty=3\ \si{m/s}$, evaluate $\delta$, $\delta_t$, and $h_x$ at $x=0.5\ \si{m}$ using the cubic profile results.
+\end{enumerate}
+\src{Incropera et al., 7e, \S6.5 (integral methods, supplement 6S.2); Holman 10e, \S5-5.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{6}{H}\sectionrule
+An electronic circuit board ($L=0.15\ \si{m}$, $W=0.10\ \si{m}$) is cooled by airflow ($u_\infty=1.5\ \si{m/s}$, $T_\infty=30\ \si{\degreeCelsius}$) parallel to the board surface.  The board has a uniform heat flux $q''_s=800\ \si{W/m^2}$.
+Air properties at $50\ \si{\degreeCelsius}$: $\nu=1.80\times10^{-5}\ \si{m^2/s}$, $k=0.0282\ \si{W/mK}$, $\mathrm{Pr}=0.710$.
+For uniform heat flux: $\mathrm{Nu}_x=0.453\,\mathrm{Re}_x^{1/2}\,\mathrm{Pr}^{1/3}$ (local).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Verify that flow is laminar over the entire board.
+\item Find the local $h_x$ at the trailing edge and hence the maximum board temperature at $x=L$.
+\item Compute the average surface temperature $\bar{T}_s$ and total heat removed.
+\item If the design limit is $\bar{T}_s = 60\ \si{\degreeCelsius}$, what minimum $u_\infty$ is required?
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.1 (uniform heat flux case).}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{7}{VH}\sectionrule
+Two fluids are compared for cooling a flat plate at $T_s=80\ \si{\degreeCelsius}$ with $u_\infty=2\ \si{m/s}$, $T_\infty=20\ \si{\degreeCelsius}$, $L=0.20\ \si{m}$:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Fluid & $\rho$ (kg/m$^3$) & $\mu$ (Pa\,s) & $k$ (W/mK) & $c_p$ (J/kgK)\\\midrule
+Air & 1.161 & $1.85\times10^{-5}$ & 0.0263 & 1007 \\
+Water & 997 & $8.55\times10^{-4}$ & 0.613 & 4182 \\\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Re$_L$ and Pr for each fluid and classify the flow regime.
+\item Apply the appropriate average Nusselt number correlations and find $\bar{h}$ for each fluid.
+\item Determine the total heat transfer rate per unit width for each.
+\item Explain physically why water achieves much higher $h$ despite lower velocity diffusivity.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.1; Holman 10e, \S5-9.}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{8}{VH}\sectionrule
+In a similarity analysis of the flat-plate boundary layer, the stream function $\psi=\sqrt{\nu u_\infty x}\,f(\eta)$ with $\eta=y\sqrt{u_\infty/(\nu x)}$ reduces the PDE to the Blasius ODE:
+\[
+  f''' + \frac{1}{2}ff'' = 0, \qquad f(0)=f'(0)=0,\quad f'(\infty)=1.
+\]
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show that $u=u_\infty f'(\eta)$ and $v=\dfrac{1}{2}\sqrt{\dfrac{\nu u_\infty}{x}}(\eta f'-f)$.
+\item Demonstrate the BL thickness result: $\delta\approx5x/\sqrt{\mathrm{Re}_x}$ from the condition $f'(\eta)\approx0.99$ at $\eta\approx5$.
+\item For the temperature similarity: $\theta(\eta)=(T-T_s)/(T_\infty-T_s)$ obeys $\theta''+\frac{\mathrm{Pr}}{2}f\theta'=0$.  State the BCs and show that for $\mathrm{Pr}=1$ the solution is $\theta=f'$ (the velocity profile).
+\item Compute Nu$_x$ at $x=0.2\ \si{m}$ for air ($\mathrm{Pr}=0.71$, $u_\infty=4\ \si{m/s}$, $\nu=1.6\times10^{-5}\ \si{m^2/s}$, $k=0.027\ \si{W/mK}$) using the Blasius result: Nu$_x=0.332\,\mathrm{Re}_x^{1/2}\,\mathrm{Pr}^{1/3}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S6.5 (similarity solution); Holman 10e, \S5-5.}
+
+\bigskip
+
+%%---------- Q12 ----------
+\sectionrule\textbf{Question 12}\dtag{7}{H}\sectionrule
+An unheated starting length. A flat plate of length $L=0.4\ \si{m}$ has an unheated section of $\xi=0.1\ \si{m}$ from the leading edge before heating begins. Air: $u_\infty=4\ \si{m/s}$, $T_\infty=25\ \si{\degreeCelsius}$, $T_s=85\ \si{\degreeCelsius}$, $\nu=1.60\times10^{-5}\ \si{m^2/s}$, $k=0.027\ \si{W/mK}$, $\mathrm{Pr}=0.71$.
+For laminar flow with an unheated starting length:
+\[
+  \mathrm{Nu}_x = \frac{0.332\,\mathrm{Re}_x^{1/2}\,\mathrm{Pr}^{1/3}}{\left[1-(\xi/x)^{3/4}\right]^{1/3}}.
+\]
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the local $h_x$ at $x=0.4\ \si{m}$.
+\item Compare with the local $h_x$ at the same location for $\xi=0$ (no unheated starting length).
+\item Explain physically why the unheated starting length increases the local $h_x$.
+\item Compute the average $\bar{h}$ over the heated section ($\xi\le x\le L$) using the integral of $h_x$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.1 (unheated starting length); Holman 10e, \S5-4.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} Re$_{x,c}=5\times10^5$; $x_c=\nu\times5\times10^5/u_\infty=1.87\times10^{-5}\times5\times10^5/5=\mathbf{1.87\ \si{m}}$ (beyond plate for typical plates). At $x=0.3$: Re$_x=5\times0.3/1.87\times10^{-5}=8.02\times10^4$ (laminar). $\delta=5\times0.3/\sqrt{8.02\times10^4}=1.5/283.2=\mathbf{5.30\times10^{-3}\ \si{m}=5.3\ \si{mm}}$. $\delta_t=5.3/0.712^{1/3}=5.3/0.894=\mathbf{5.93\ \si{mm}}$. Wait: Pr$=0.712<1$ so $\delta_t>\delta$ — the thermal BL is thicker for gases. $\mathrm{Nu}_x=0.332\times(8.02\times10^4)^{0.5}\times0.712^{1/3}=0.332\times283.2\times0.894=84.1$; $h_x=84.1\times0.0282/0.3=\mathbf{7.90\ \si{W/m^2K}}$.
+
+\medskip\textbf{Q2.} See Incropera \S6.4 and Supplement 6S.1. Non-dimensionalisation yields: $u^*\partial u^*/\partial x^*+v^*\partial u^*/\partial y^*=\mathrm{Re}_L^{-1}\partial^2u^*/\partial y^{*2}$; energy: $u^*\partial T^*/\partial x^*+v^*\partial T^*/\partial y^*=(\mathrm{Re}_L\,\mathrm{Pr})^{-1}\partial^2T^*/\partial y^{*2}$. Hence Nu$=f$(\text{Re, Pr}).
+
+\medskip\textbf{Q3.} Variables: $h$ [W/m²K] = [kg/s³K], $k$, $\rho$, $\mu$, $c_p$, $u$, $L$ → 7 variables, 4 dimensions (M, L, T, $\Theta$) → 3 $\Pi$ groups. With repeating variables $\rho$, $u$, $L$, $k$: $\Pi_1=hL/k=\mathrm{Nu}$; $\Pi_2=\rho u L/\mu=\mathrm{Re}$; $\Pi_3=\mu c_p/k=\mathrm{Pr}$. St$=h/(\rho c_p u)$: ratio of heat transferred to thermal capacity flux — dimensionless heat flux per unit driving temperature.
+
+\medskip\textbf{Q4.} Re$_L=1.161\times12\times0.60/(1.846\times10^{-5})=8.356\times10^{-1}/(1.846\times10^{-5})$. Wait: Re$=\rho u L/\mu=1.161\times12\times0.60/(1.846\times10^{-5})=8.354/(1.846\times10^{-5})=4.526\times10^5<5\times10^5$ (laminar). $\overline{\mathrm{Nu}}_L=0.664\times(4.526\times10^5)^{0.5}\times0.712^{1/3}=0.664\times672.8\times0.894=399.7$; $\bar{h}=399.7\times0.0261/0.60=\mathbf{17.4\ \si{W/m^2K}}$. $q=\bar{h}\times L\times W\times\Delta T=17.4\times0.60\times1.0\times70=\mathbf{730.8\ \si{W/m}}$. Local at trailing edge: Nu$_L=0.332\times(4.526\times10^5)^{0.5}\times0.894=199.8$; $h_L=199.8\times0.0261/0.60=8.69\ \si{W/m^2K}$. Indeed $\bar{h}=2h_L=17.4\ \si{W/m^2K}$ $\checkmark$.
+
+\medskip\textbf{Q5.} $x_c=\nu\times5\times10^5/u_\infty=8.9\times10^{-7}\times5\times10^5/0.5=0.89\ \si{m}$; laminar fraction$=0.89/1.5=59.3\%$. Re$_L=0.5\times1.5/(8.9\times10^{-7})=8.427\times10^5$. $A=0.037\times(5\times10^5)^{0.8}-0.664\times(5\times10^5)^{0.5}=0.037\times17378-0.664\times707.1=643.0-469.5=173.5$. $\overline{\mathrm{Nu}}_L=[0.037\times(8.427\times10^5)^{0.8}-173.5]\times6.14^{1/3}=[0.037\times26826-173.5]\times1.826=[992.6-173.5]\times1.826=819.1\times1.826=\mathbf{1495.5}$. $\bar{h}=1495.5\times0.610/1.5=607.9\ \si{W/m^2K}$. $q=607.9\times1.5\times1.0\times40=\mathbf{36{,}474\ \si{W/m}}$.
+
+\medskip\textbf{Q6.} Scaling derivations: (a) From $\partial u/\partial x\sim u_\infty/L$ and $\partial^2u/\partial y^2\sim u_\infty/\delta^2$, balance gives $\delta^2\sim\nu L/u_\infty$; $\delta/L\sim(\nu/u_\infty L)^{1/2}=\mathrm{Re}^{-1/2}$. (b) Energy equation: $u_\infty T_{\Delta}/L\sim\alpha T_\Delta/\delta_t^2$; also $u_\infty T_\Delta/L\sim(\delta_t/\delta)^2 u_\infty T_\Delta/\delta_t^2$; using $v\sim u_\infty\delta/L$ and energy balance with $v$ entraining... For Pr$>1$: $\delta_t/\delta\sim\mathrm{Pr}^{-1/3}$.
+
+\medskip\textbf{Q7.} Re$_L=0.35\times200\times0.08/(5.5\times10^{-5})=\mathbf{101818}\approx10^5$ (turbulent). $\bar{C}_f=0.074\times(101818)^{-0.2}=0.074\times0.1259=9.316\times10^{-3}$. St$=\bar{C}_f/(2\mathrm{Pr}^{2/3})=9.316\times10^{-3}/(2\times0.70^{2/3})=9.316\times10^{-3}/(2\times0.7937)=5.869\times10^{-3}$. $\bar{h}=\text{St}\times\rho c_p u_\infty=5.869\times10^{-3}\times0.35\times1150\times200=\mathbf{472\ \si{W/m^2K}}$. $Q=472\times0.08\times1.0\times400=\mathbf{15{,}104\ \si{W/m}}$.
+
+\medskip\textbf{Q8.} (d) At $x=0.5$, air: $\nu\approx1.57\times10^{-5}\ \si{m^2/s}$, $k\approx0.0263$, Pr$=0.71$. Re$_x=3\times0.5/(1.57\times10^{-5})=9.554\times10^4$. $\delta=4.64\times0.5/309.1=7.50\times10^{-3}\ \si{m}=7.5\ \si{mm}$ (vs exact 8.1 mm). $\delta_t=\delta/\mathrm{Pr}^{1/3}=7.5/0.893=8.4\ \si{mm}$. Nu$_x=0.332\times309.1\times0.893=91.6$; $h_x=91.6\times0.0263/0.5=\mathbf{4.82\ \si{W/m^2K}}$.
+
+\medskip\textbf{Q9.} Re$_L=1.5\times0.15/(1.80\times10^{-5})=12500<5\times10^5$ (laminar). Nu$_L=0.453\times\sqrt{12500}\times0.710^{1/3}=0.453\times111.8\times0.894=45.3$; $h_L=45.3\times0.0282/0.15=\mathbf{8.52\ \si{W/m^2K}}$. $T_{s,\max}=30+800/8.52=30+93.9=\mathbf{123.9^\circ C}$. For uniform $q''$: $\bar{h}=0.6027/0.15\times0.0282/1\times\sqrt{12500}\times\ldots$ use $\overline{\mathrm{Nu}}=2\times0.453\times\mathrm{Re}_L^{1/2}\mathrm{Pr}^{1/3}=90.6$; $\bar{h}=90.6\times0.0282/0.15=17.03\ \si{W/m^2K}$; $\bar{T}_s=30+800/17.03=\mathbf{77^\circ C}$. For $\bar{T}_s=60^\circ$C: $\bar{h}_{\mathrm{req}}=800/(60-30)=26.67$; $u_{\mathrm{min}}=(26.67\times0.15/(0.0282\times0.906\times\sqrt{L/\nu}))^2$... iterate.
+
+\medskip\textbf{Q10.} Air: Re$_L=1.161\times2\times0.20/1.85\times10^{-5}=2.513\times10^4$; Pr$=0.713$; laminar. $\overline{\mathrm{Nu}}_L=0.664\times158.5\times0.894=94.1$; $\bar{h}=94.1\times0.0263/0.20=\mathbf{12.4\ \si{W/m^2K}}$; $q=12.4\times0.2\times1.0\times60=148.8\ \si{W/m}$. Water: Re$_L=997\times2\times0.20/(8.55\times10^{-4})=467000$; Pr$=\mu c_p/k=8.55\times10^{-4}\times4182/0.613=5.83$; laminar. $\overline{\mathrm{Nu}}_L=0.664\times683.4\times5.83^{1/3}=0.664\times683.4\times1.796=\mathbf{814.7}$; $\bar{h}=814.7\times0.613/0.20=\mathbf{2497\ \si{W/m^2K}}$; $q=2497\times0.2\times60=\mathbf{29{,}964\ \si{W/m}}$ (200$\times$ more than air due to higher $k$ and Pr).
+
+\medskip\textbf{Q11.} See Incropera \S6.5 for derivation. At $x=0.2$: Re$_x=4\times0.2/1.6\times10^{-5}=5\times10^4$; Nu$_x=0.332\times(5\times10^4)^{0.5}\times0.71^{1/3}=0.332\times223.6\times0.894=66.3$; $h_x=66.3\times0.027/0.2=\mathbf{8.95\ \si{W/m^2K}}$.
+
+\medskip\textbf{Q12.} At $x=0.4\ \si{m}$: Re$_x=4\times0.4/1.6\times10^{-5}=10^5$. Nu$_x^{\xi=0.1}=0.332\times316.2\times0.894/[1-(0.1/0.4)^{3/4}]^{1/3}=94.0/[1-0.3536]^{1/3}=94.0/(0.6464)^{1/3}=94.0/0.8651=\mathbf{108.7}$; $h_x=108.7\times0.027/0.4=\mathbf{7.34\ \si{W/m^2K}}$. Without $\xi$: Nu$_x^0=94.0$; $h_x=94.0\times0.027/0.4=6.35\ \si{W/m^2K}$. Increase: 15.6\%. The unheated starting length allows the velocity BL to thicken before heating begins, so the temperature gradient at the wall is steeper when heating starts.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 7. — Incropera et al.\ 7e, Ch.~6; Holman 10e, Ch.~5.}\end{center}
+\end{document}

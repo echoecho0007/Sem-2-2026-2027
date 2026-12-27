@@ -1,0 +1,622 @@
+\documentclass[12pt,a4paper]{article}
+\setlength{\headheight}{14.5pt}
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,enumitem,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.pathreplacing,positioning}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr,lastpage,microtype,parskip,multirow}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\renewcommand{\baselinestretch}{1.10}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textit{AML2070 --- Biomechanics}}
+\fancyhead[R]{\small\textit{Chapter 2: Cell Biomechanics}}
+\fancyfoot[C]{\small Page~\thepage~of~\pageref{LastPage}}
+\fancyfoot[R]{\small IIT Delhi, Sem\,II 2026--27}
+\newcommand{\qinfo}[2]{\hfill[\,#1\;$\bullet$\;#2\,]}
+\newcommand{\qsep}{\par\vspace{3pt}\noindent\rule{\linewidth}{0.3pt}\vspace{3pt}\par}
+\tikzset{force/.style={-{Stealth[length=6pt]},thick},
+  spring/.style={decorate,decoration={coil,aspect=0.4,segment length=4pt,amplitude=4pt}}}
+
+\begin{document}
+\begin{center}
+{\large\bfseries INDIAN INSTITUTE OF TECHNOLOGY DELHI}\\[2pt]
+{\small Department of Applied Mechanics}\\[5pt]
+\rule{\linewidth}{0.8pt}\\[3pt]
+{\large\bfseries AML2070 --- BIOMECHANICS}\\[2pt]
+{\normalsize Practice Sheet \#2\quad|\quad
+ Chapter 2: Mechanics of Cells and Cellular Constituents}\\[2pt]
+{\small Semester II, 2026--27\quad|\quad Total Marks: 104\quad|\quad Questions: 13}\\[3pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\smallskip
+\noindent\textbf{Instructions.} Answer all questions. Part marks are awarded for correct method.
+State all assumptions, free-body diagrams and sign conventions clearly.
+Give numerical answers to three significant figures with correct SI units.
+
+\medskip\noindent
+\textbf{References.} (A) Ethier \& Simmons, \textit{Introductory Biomechanics}, CUP 2007, Ch.\,2.
+(B) Uchida \& Delp, \textit{Biomechanics of Movement}, MIT Press 2021.
+
+\bigskip
+
+%% Q1
+\noindent\textbf{1.}\quad
+\textit{ATP Diffusion in a Muscle Cell.}\quad\textsc{[Ref.~A, \S{}2.2--2.3]}
+\qinfo{Hard}{8 marks}
+
+Muscle cells require ATP for myosin cross-bridge cycling.
+In a simplified 1-D model, ATP produced by mitochondria at $x=0$
+is consumed by actin--myosin fibres at $x=L = 0.5\,\mu\text{m}$.
+The steady-state ATP concentration profile satisfies Fick's second law
+$\partial c/\partial t = D\,\partial^2c/\partial x^2$,
+where $D = 4.5\times10^{-10}\,\text{m}^2/\text{s}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item At steady state $(\partial c/\partial t=0)$, solve for $c(x)$ subject to
+  $c(0)=c_0$ (maintained by mitochondria) and $c(L)=0$ (complete consumption).
+  Sketch the concentration profile.
+\item The characteristic diffusion time is $\tau_D = L^2/D$.
+  Calculate $\tau_D$ and interpret its physical meaning.
+\item At high exertion, muscle can produce $40\,\text{W/kg}$.
+  Cleaving 1 mol of ATP yields $104\,\text{J}$; the molecular weight of ATP
+  is $507\,\text{g/mol}$.
+  How many moles of ATP are consumed per second per kilogram of muscle?
+  Estimate the minimum ATP concentration $c_0$ needed to sustain this
+  consumption rate via diffusion alone, using
+  $J_{flux} = -D\,\mathrm{d}c/\mathrm{d}x\big|_{x=0}$.
+\item A mitochondrion maintains $c_0 = 5\,\text{mM}$.
+  Is diffusion alone sufficient to supply ATP to a fibre of length
+  $L = 2\,\mu\text{m}$? Justify with a flux calculation.
+\end{enumerate}
+
+\qsep
+
+%% Q2
+\noindent\textbf{2.}\quad
+\textit{Micropipette Aspiration: Cortical Tension of a Neutrophil.}\quad
+\textsc{[Ref.~A, \S{}2.5.3]}
+\qinfo{Hard}{8 marks}
+
+A neutrophil (radius $R = 4.25\,\mu\text{m}$, modelled as a liquid drop)
+is aspirated into a micropipette of inner radius $R_p = 2.0\,\mu\text{m}$.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % Pipette walls
+  \draw[thick] (-4,0.6) -- (0,0.6) -- (0,0.4);
+  \draw[thick] (-4,-0.6) -- (0,-0.6) -- (0,-0.4);
+  % Cell outside
+  \draw[thick,fill=gray!15] (0.5,0) circle (1.2);
+  \node[font=\scriptsize] at (0.5,0) {Cell};
+  % Aspirated tongue inside pipette
+  \draw[thick,fill=gray!30] (-0.4,0.4) -- (-2.0,0.4) arc(90:270:0.4) -- (-0.4,-0.4) -- cycle;
+  % Labels
+  \draw[<->,thin] (0,0.65) -- (-2.0,0.65) node[midway,above,font=\scriptsize] {$L_p$};
+  \draw[<->,thin] (0.08,0) -- (0.08,0.4) node[midway,right,font=\scriptsize] {$R_p$};
+  \draw[<->,thin] (-0.5,1.4) -- (1.5,1.4) node[midway,above,font=\scriptsize] {$R$};
+  % Pressure arrows
+  \draw[force,blue!70!black] (-4,0) -- (-3.0,0) node[right,font=\scriptsize] {$\Delta P$};
+\end{tikzpicture}
+\caption{Micropipette aspiration of a neutrophil. $R_p$: pipette radius;
+  $L_p$: aspirated tongue length; $R$: cell radius.}
+\end{figure}
+
+The cortical tension $T_c$ is related to the applied pressure difference $\Delta P$
+by the Young--Laplace equation generalised for aspiration:
+\[
+  \Delta P = 2T_c\!\left(\frac{1}{R_p} - \frac{1}{R}\right).
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Explain physically why $\Delta P$ must be positive (aspiration into pipette)
+  when $R_p < R$.
+\item For $\Delta P = 150\,\text{Pa}$, calculate the cortical tension $T_c$.
+\item As aspiration proceeds, the tongue length $L_p$ increases.
+  At the critical point $L_p = R_p$, the cell is at the threshold of
+  ``sucking in'' (whole-cell aspiration begins).
+  Show that this threshold corresponds to
+  $\Delta P^* = 2T_c/R_p$, by considering $R\to\infty$ (large cell limit).
+\item Derive the relationship between $L_p$ and $\Delta P$ for a cell that
+  behaves as a linearly elastic half-space with Young's modulus~$E$,
+  following the formula $\Delta P = \frac{\pi E}{3}\,\frac{L_p}{R_p}$.
+  For $E = 200\,\text{Pa}$ and $R_p = 2\,\mu\text{m}$, calculate the
+  stiffness of the aspiration curve (N/m$^2$ per metre of tongue length).
+\end{enumerate}
+
+\qsep
+
+%% Q3
+\noindent\textbf{3.}\quad
+\textit{Viscoelastic Cell Model: Kelvin Body Response to Magnetic Bead Force.}\quad
+\textsc{[Ref.~A, \S{}2.5.2, \S{}2.6.1]}
+\qinfo{Very Hard}{10 marks}
+
+A magnetic bead is attached to the surface of an adherent cell.
+The cell is modelled as a \emph{Kelvin body}: a spring $k_1$ in series with
+a parallel combination of spring $k_2$ and dashpot $\eta$
+(Fig.~\ref{fig:kelvin}).
+At $t=0$, the magnet is switched off after the bead has been displaced
+a constant distance $x_0 = 100\,\text{nm}$ under a steady force $F_0$.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % Series spring k1
+  \draw[spring] (0,0) -- (2,0);
+  \node[above=10pt,font=\small] at (1,0) {$k_1$};
+  % Junction
+  \fill[black] (2,0) circle (3pt);
+  % Upper branch: spring k2
+  \draw[thick] (2,0) -- (2,0.7);
+  \draw[spring] (2,0.7) -- (5,0.7);
+  \node[above=10pt,font=\small] at (3.5,0.7) {$k_2$};
+  \draw[thick] (5,0.7) -- (5,0);
+  % Lower branch: dashpot eta
+  \draw[thick] (2,0) -- (2,-0.7);
+  \draw[thick] (2,-0.7) -- (2.5,-0.7);
+  \fill[gray!30] (2.5,-1.0) rectangle (4.5,-0.4);
+  \draw[thick] (2.5,-1.0) rectangle (4.5,-0.4);
+  \draw[thick] (3.0,-1.0) -- (3.0,-0.4);
+  \draw[thick] (4.5,-0.7) -- (5,-0.7);
+  \node[below=5pt,font=\small] at (3.5,-1.0) {$\eta$};
+  \draw[thick] (5,-0.7) -- (5,0);
+  % Right node and force
+  \fill[black] (5,0) circle (3pt);
+  \draw[force] (5,0) -- (6.5,0) node[right,font=\small] {$F$};
+  % Left wall
+  \fill[pattern=north east lines,draw=black] (-0.3,-0.4) rectangle (0,0.4);
+  \draw[thick] (0,-0.4) -- (0,0.4);
+  % Displacement x
+  \draw[<->,thin,gray] (5,-1.5) -- (0,-1.5) node[midway,below,font=\scriptsize] {$x$};
+\end{tikzpicture}
+\caption{Kelvin body model for the cell: $k_1$ in series with the parallel ($k_2$--$\eta$) element.}
+\label{fig:kelvin}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Write the constitutive equation for the Kelvin body relating $F(t)$,
+  $x(t)$, and $\dot{x}(t)$.
+  [\textit{Hint}: the displacement of $k_1$ and of the ($k_2$--$\eta$) unit must sum to $x$;
+  the force is the same through each.]
+\item At steady state ($t\to-\infty$, constant $F_0$), show that the bead
+  displacement is $x_0 = F_0/(k_1 + k_2)$ if $\dot{x}=0$... but
+  for a true Kelvin body the equilibrium displacement is actually
+  $x_0 = F_0/k_1$.
+  Resolve this by identifying which element has zero force in steady state.
+\item After the magnet switches off ($F=0$ for $t>0$), derive $x(t)$
+  as the sum of an instantaneous elastic recovery and a time-dependent
+  creep-back.
+  Your result should contain the retardation time $\tau = \eta/k_2$.
+\item For $k_1 = 10\,\text{nN}/\mu\text{m}$, $k_2 = 20\,\text{nN}/\mu\text{m}$,
+  $\eta = 60\,\text{nN\,s}/\mu\text{m}$:
+  \begin{enumerate}[label=(\roman*)]
+    \item Calculate $\tau$.
+    \item Determine the fraction of displacement recovered instantaneously
+          (at $t=0^+$) and the fraction recovered as $t\to\infty$.
+  \end{enumerate}
+\item Explain how the shape of the $x(t)$ recovery curve (sketch it) can be
+  used in a magnetic bead microrheometry experiment to extract $k_1$, $k_2$
+  and $\eta$ independently.
+\end{enumerate}
+
+\qsep
+
+%% Q4
+\noindent\textbf{4.}\quad
+\textit{Actin Filament Stiffness: Persistence Length and Bending.}\quad
+\textsc{[Ref.~A, \S{}2.3.1]}
+\qinfo{Hard}{8 marks}
+
+Actin filaments have a persistence length $l_p \approx 17\,\mu\text{m}$
+and a cross-sectional diameter $d \approx 7\,\text{nm}$.
+The persistence length is related to the bending stiffness $\kappa = EI$
+by $l_p = \kappa / (k_B T)$, where $k_B = 1.38\times10^{-23}\,\text{J/K}$
+and $T = 310\,\text{K}$ (body temperature).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute the bending stiffness $\kappa = k_BT\,l_p$ of an actin filament.
+\item Modelling the filament as a solid cylinder of diameter $d$,
+  use $I = \pi d^4/64$ to estimate the Young's modulus $E$ of actin.
+  Compare with typical values for hard engineering materials (steel: 200\,GPa).
+\item A filament of length $L=1\,\mu\text{m}$ is cantilevered at one end
+  and subjected to a transverse force $F$ at the free end.
+  Derive the tip deflection $\delta = FL^3/(3EI)$.
+  For $F = 1\,\text{pN}$, calculate $\delta$.
+\item Microtubules have $d_{MT}\approx 25\,\text{nm}$ (outer diameter) and $E_{MT}\approx 1\,\text{GPa}$.
+  Show that the bending stiffness of a single microtubule is approximately $70\times$
+  greater than that of an actin filament.
+  Explain how this difference underpins the functional specialisation of the cytoskeleton.
+\end{enumerate}
+
+\qsep
+
+%% Q5
+\noindent\textbf{5.}\quad
+\textit{Atomic Force Microscopy: Hertz Contact Indentation of a Cell.}\quad
+\textsc{[Ref.~A, \S{}2.5.1]}
+\qinfo{Hard}{7 marks}
+
+An AFM tip (assumed spherical, tip radius $R_{tip} = 20\,\text{nm}$) indents a
+living endothelial cell.
+For an incompressible half-space ($\nu = 0.5$), the Hertz contact model
+gives the indentation force:
+\[
+  F = \frac{4}{3}\,\frac{E}{1-\nu^2}\,R_{tip}^{1/2}\,\delta^{3/2},
+\]
+where $\delta$ is the indentation depth and $E$ is the apparent Young's modulus.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that for $\nu=0.5$ the equation simplifies to
+  $F = \tfrac{16}{9}E\,R_{tip}^{1/2}\,\delta^{3/2}$.
+\item An experiment gives $F = 100\,\text{pN}$ at $\delta = 50\,\text{nm}$.
+  Solve for the apparent Young's modulus~$E$ of the cell.
+\item The apparent stiffness is defined as $k_{app} = \mathrm{d}F/\mathrm{d}\delta$.
+  Derive $k_{app}(\delta)$ and evaluate it at $\delta = 50\,\text{nm}$.
+\item Explain two key limitations of applying the Hertz model to living cells
+  (consider cell geometry, viscoelasticity, and substrate effects).
+\end{enumerate}
+
+\qsep
+
+%% Q6
+\noindent\textbf{6.}\quad
+\textit{Actin Network as an Open-Cell Foam: Modulus Scaling.}\quad
+\textsc{[Ref.~A, \S{}2.6.3]}
+\qinfo{Hard}{8 marks}
+
+The elastic modulus of a 3-D open-cell foam scales as
+$E^* / E_s \approx C_1 (\rho^*/\rho_s)^2$,
+where $E_s$ and $\rho_s$ are the modulus and density of the solid material
+(actin filament), $\rho^*$ is the network density, and $C_1 \approx 1$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that the foam-modulus formula follows from considering a cubic unit cell
+  of side $l$ occupied by a filament of cross-section $t\times t$, bent by a
+  transverse force $F$.
+  Show that the relative modulus scales as $(t/l)^4$,
+  and hence $E^*/E_s \propto (\rho^*/\rho_s)^2$.
+  [\textit{Derivation outline only; do not reproduce the full text proof.}]
+\item For an actin network with $\rho^* = 1\,\text{mg/mL}$ and an actin
+  filament density $\rho_s = 1300\,\text{mg/mL}$:
+  \begin{enumerate}[label=(\roman*)]
+    \item Compute the relative density $\rho^*/\rho_s$.
+    \item Using $E_s = 2.6\,\text{GPa}$ (Young's modulus of actin filaments),
+          estimate the network modulus $E^*$.
+  \end{enumerate}
+\item A cell doubles its actin network concentration from $1\,\text{mg/mL}$ to
+  $2\,\text{mg/mL}$ in response to mechanical stimulation.
+  By what factor does $E^*$ increase?
+\item Compare the predicted $E^*$ with experimentally measured cell stiffnesses
+  of $100$--$1000\,\text{Pa}$.
+  Is the foam model consistent?
+  Identify one molecular mechanism by which cells could actively tune their
+  cytoskeletal stiffness.
+\end{enumerate}
+
+\qsep
+
+%% Q7
+\noindent\textbf{7.}\quad
+\textit{Cone-and-Plate Viscometer: Shear Stress Applied to Cultured Cells.}\quad
+\textsc{[Ref.~A, \S{}2.8.3]}
+\qinfo{Hard}{7 marks}
+
+A cone-and-plate viscometer applies steady laminar shear to a monolayer of
+endothelial cells.
+The cone half-angle is $\alpha = 0.5^\circ$,
+the cone rotates at angular velocity $\omega = 2.0\,\text{rad/s}$,
+and the medium viscosity is $\mu = 1.0\times10^{-3}\,\text{Pa\,s}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that for small cone angles the shear stress is uniform
+  across the plate and equals $\tau = \mu\,\omega/\alpha$ (angle in radians).
+  Calculate $\tau$.
+\item Explain why the uniformity of shear stress across the plate surface
+  is experimentally advantageous compared to a parallel-plate device.
+\item For a cell of apical area $A_c = 1000\,\mu\text{m}^2$,
+  estimate the total shear force experienced by the cell.
+\item Endothelial cells respond to shear stress by aligning their long axis
+  parallel to flow.
+  At what threshold shear stress ($\tau_{th} \approx 1.5\,\text{Pa}$) does
+  this morphological response typically occur?
+  For the same viscosity, what cone angular velocity is needed to reach $\tau_{th}$?
+\end{enumerate}
+
+\qsep
+
+%% Q8
+\noindent\textbf{8.}\quad
+\textit{Optical Tweezers: Elasticity of a Single Spectrin Molecule.}\quad
+\textsc{[Ref.~A, \S{}2.5.1]}
+\qinfo{Hard}{7 marks}
+
+Spectrin is a cytoskeletal protein that provides the red blood cell membrane
+with mechanical resilience.
+A single spectrin tetramer ($L_c = 200\,\text{nm}$ contour length,
+persistence length $l_p^{sp} = 7.5\,\text{nm}$) is stretched by optical tweezers.
+
+The worm-like chain (WLC) interpolation formula gives the extension force:
+\[
+  F = \frac{k_BT}{l_p^{sp}}\!\left[\frac{1}{4\!\left(1 - r/L_c\right)^2}
+    - \frac{1}{4} + \frac{r}{L_c}\right],
+\]
+where $r$ is the end-to-end extension and $k_BT = 4.28\times10^{-21}\,\text{J}$
+at $37^\circ$C.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that for small extensions ($r\ll L_c$), the WLC force reduces to
+  the linear form $F \approx (3k_BT/2l_p^{sp}L_c)\,r$,
+  identifying the effective spring constant~$k_{WLC}$.
+\item Calculate $k_{WLC}$ for the spectrin tetramer.
+\item For $r = 0.9L_c$ ($90\%$ extension), compute the force $F$ required
+  and contrast it with the linear approximation. What is the percentage error?
+\item The red blood cell membrane area can expand by up to 7\% under applied
+  tension.
+  Assuming spectrin tetramers are the primary load-bearing element,
+  estimate the membrane tension $T_m$ required to produce this 7\% area
+  increase, given a network mesh size of $\sim 80\,\text{nm}$.
+\end{enumerate}
+
+\qsep
+
+%% Q9
+\noindent\textbf{9.}\quad
+\textit{Equi-biaxial Stretching of a Cell Membrane.}\quad
+\textsc{[Ref.~A, \S{}2.8.2]}
+\qinfo{Hard}{8 marks}
+
+Cells cultured on a circular silicone membrane are subjected to equi-biaxial
+strain $\varepsilon_r = \varepsilon_\theta = \varepsilon_0$
+using the device described by Ethier \& Simmons (\S{}2.8.2).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item For an isotropic linearly elastic membrane with Young's modulus $E_m$
+  and Poisson ratio $\nu_m$, show that equi-biaxial stress is
+  $\sigma_r = \sigma_\theta = E_m\varepsilon_0/(1-\nu_m)$.
+\item For the silicone membrane ($E_m = 1.5\,\text{MPa}$, $\nu_m = 0.49$,
+  thickness $h = 0.5\,\text{mm}$), and $\varepsilon_0 = 0.05$ (5\% strain):
+  \begin{enumerate}[label=(\roman*)]
+    \item Calculate the in-plane stress $\sigma$ in the membrane.
+    \item Calculate the in-plane tension (force per unit width) $N = \sigma h$.
+  \end{enumerate}
+\item The cell is attached to the membrane and experiences the same strain.
+  If the cell Young's modulus is $E_c = 500\,\text{Pa}$ and $\nu_c = 0.5$,
+  what is the equi-biaxial stress in the cell?
+  Compare to the membrane stress and comment on the biomechanical relevance.
+\item Explain why a uniform equi-biaxial strain is experimentally preferred
+  over a non-uniform strain distribution (as produced by some earlier devices),
+  and describe one biological observation that motivates this experimental design.
+\end{enumerate}
+
+\qsep
+
+%% Q10
+\noindent\textbf{10.}\quad
+\textit{Mechanotransduction: Flow-Induced Shear on Vascular Endothelial Cells.}\quad
+\textsc{[Ref.~A, \S{}2.7, \S{}2.9.1]}
+\qinfo{Hard}{8 marks}
+
+Vascular endothelial cells (ECs) are exposed to wall shear stress (WSS)
+from blood flow.
+In a parallel-plate flow chamber of gap height $h = 300\,\mu\text{m}$,
+width $w = 25\,\text{mm}$, and length $L_{ch} = 60\,\text{mm}$,
+blood (viscosity $\mu = 3.5\times10^{-3}\,\text{Pa\,s}$) is driven by
+a pressure gradient $\Delta p = 400\,\text{Pa}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Assuming fully developed laminar (Couette-like) flow in the narrow
+  gap, show that the WSS on the lower plate is $\tau_w = 6\mu Q/(wh^2)$,
+  where $Q$ is the volume flow rate.
+\item Calculate $Q$ using the pressure-driven flow formula
+  $Q = wh^3\Delta p/(12\mu L_{ch})$ and hence find $\tau_w$.
+\item Endothelial cells ($A_{cell} = 500\,\mu\text{m}^2$) are plated on
+  the lower surface.
+  Estimate the total drag force on a single cell due to the WSS.
+\item Integrin mechanoreceptors at focal adhesions resist the drag.
+  If each integrin can sustain $1\,\text{nN}$ of shear force,
+  how many integrins per cell are required?
+\item Explain the concept of \emph{mechanotransduction} and identify three
+  distinct mechanosensory structures in endothelial cells
+  (beyond integrins) that convert WSS into intracellular signals.
+\end{enumerate}
+
+\qsep
+
+%% Q11
+\noindent\textbf{11.}\quad
+\textit{Tensegrity Model of the Cell: Prestress and Effective Modulus.}\quad
+\textsc{[Ref.~A, \S{}2.6.2]}
+\qinfo{Very Hard}{10 marks}
+
+The tensegrity model represents the cell as a prestressed network of
+tension cables (cytoskeletal filaments) and compression struts (microtubules).
+Consider a simplified 1-D tensegrity unit: a compression strut of stiffness
+$k_c$ and length $L_0$ connected in parallel with a tension cable
+of stiffness $k_t$ and prestress $T_0$ (force).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Write the force equilibrium of this 1-D unit at any displacement $u$
+  from the equilibrium configuration.
+  Show that the effective stiffness is $k_{eff} = k_c + k_t$,
+  independent of the prestress $T_0$.
+\item Now consider a 3-D icosahedron-based tensegrity.
+  It can be shown that the effective Young's modulus~$E^*$ scales as:
+  \[
+    E^* \propto \frac{T_0}{V_0^{1/3}},
+  \]
+  where $T_0$ is cable prestress and $V_0$ is cell volume.
+  If cell volume doubles (osmotic swelling), by what factor does $E^*$ decrease,
+  assuming $T_0$ remains constant?
+\item A cell has $T_0 = 10\,\text{nN}$, cable stiffness $k_t = 2\,\text{nN}/\mu\text{m}$,
+  and strut stiffness $k_c = 5\,\text{nN}/\mu\text{m}$.
+  For a displacement $u = 50\,\text{nm}$, calculate the restoring force
+  and the work done.
+\item Experimental evidence shows that $E^*$ increases with cytoskeletal
+  prestress $T_0$.
+  State three experimental results that support the tensegrity hypothesis,
+  and two observations that it cannot explain.
+\item Distinguish the tensegrity model from the continuum viscoelastic
+  cell model (Kelvin body). What experimental measurements can
+  differentiate them?
+\end{enumerate}
+
+\qsep
+
+%% Q12
+\noindent\textbf{12.}\quad
+\textit{Cell-Matrix Interaction: Traction Forces and Substrate Deformation.}\quad
+\textsc{[Ref.~A, \S{}2.4]}
+\qinfo{Hard}{8 marks}
+
+A fibroblast adheres to a polyacrylamide gel substrate (Young's modulus
+$E_g = 5\,\text{kPa}$, Poisson ratio $\nu_g = 0.45$).
+Traction force microscopy (TFM) measures the gel surface displacement
+field $\mathbf{u}(\mathbf{x})$ from which cell traction stresses $\mathbf{t}(\mathbf{x})$ are
+recovered.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item For a point force $\mathbf{F}$ applied at the surface of a semi-infinite
+  elastic half-space, the Boussinesq solution gives a surface displacement
+  magnitude:
+  \[
+    u = \frac{(1-\nu^2)}{\pi E}\,\frac{F}{r},
+  \]
+  where $r$ is the distance from the point of application.
+  For $F = 10\,\text{nN}$ applied at the surface of the gel,
+  calculate the displacement at $r = 5\,\mu\text{m}$.
+\item A cell is modelled as two equal and opposite point forces
+  $\pm F$ separated by distance $d = 20\,\mu\text{m}$.
+  Write an expression for the total displacement field $u(r)$ along the
+  line of the two forces (use superposition).
+\item The dipole strength (contractile moment) of the cell is $M = F \cdot d$.
+  For $F = 50\,\text{nN}$, calculate~$M$ and state its SI units.
+\item Explain how the substrate stiffness $E_g$ affects the
+  behaviour of a cell: stiffer substrates tend to produce larger
+  traction forces (durotaxis). Using the Boussinesq equation,
+  argue why the \emph{displacement} of a stiff substrate for a
+  given cellular force is smaller, and how cells might sense this.
+\end{enumerate}
+
+\qsep
+
+%% Q13
+\noindent\textbf{13.}\quad
+\textit{Chondrocyte in Articular Cartilage: Compression and Fluid Flow.}\quad
+\textsc{[Ref.~A, \S{}2.9.3; \S{}9.10.6]}
+\qinfo{Hard}{7 marks}
+
+A chondrocyte (cell radius $a_c = 5\,\mu\text{m}$) is embedded in articular
+cartilage and subjected to a macroscopic compressive strain $\varepsilon_0 = 0.03$.
+The aggregate modulus of the cartilage matrix is $H_A = 0.6\,\text{MPa}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Estimate the macroscopic compressive stress in the cartilage.
+\item Assuming the chondrocyte and matrix deform together
+  (affine deformation), estimate the compressive strain and stress
+  within the chondrocyte, given that its apparent Young's modulus is
+  $E_c = 1.0\,\text{kPa}$.
+  Is the cell stress larger or smaller than the matrix stress?
+  Explain the mechanical consequence for cell biology.
+\item The biphasic theory of cartilage predicts that fluid is expelled
+  from the matrix during compression.
+  Using Darcy's law $\mathbf{v} = -(k/\mu)\nabla p$,
+  with permeability $k = 10^{-15}\,\text{m}^2$, fluid viscosity
+  $\mu = 10^{-3}\,\text{Pa\,s}$, and a pressure gradient
+  $\nabla p = H_A\varepsilon_0/t_c$ over a characteristic length $t_c = 2\,\text{mm}$
+  (cartilage thickness), estimate the fluid velocity in the matrix.
+\item Explain qualitatively how the expelled fluid (and resulting streaming
+  potentials) may act as a mechanotransduction signal to chondrocytes,
+  and why the biphasic behaviour is relevant to cartilage nutrition.
+\end{enumerate}
+
+%% ANSWER KEY
+\newpage
+\begin{center}
+{\large\bfseries AML2070 --- Biomechanics}\\[2pt]
+{\normalsize Practice Sheet \#2\;|\;Chapter 2: Answer Key and Solution Hints}\\[3pt]
+\rule{\linewidth}{0.6pt}
+\end{center}
+{\small
+\textbf{Q1 --- ATP Diffusion}\\
+(a) At steady state: $c''=0 \Rightarrow c(x) = c_0(1-x/L)$. Linear profile.\\
+(b) $\tau_D = L^2/D = (0.5\times10^{-6})^2/(4.5\times10^{-10}) = 5.56\times10^{-4}\,\text{s} = 0.556\,\text{ms}$.\\
+(c) Power = 40\,W/kg; moles/s/kg $= 40/(104\times10^3) = 3.846\times10^{-4}\,\text{mol/s/kg}$.
+Flux = $D\,c_0/L$; set $=$ consumption rate $\times L\,c_{molar}$...
+Flux from diffusion $= D c_0/L$; at $x=0$: $J = -D\cdot(-c_0/L) = Dc_0/L$.
+Consumption per unit area $= $ (moles/s/kg) $\times$ (volume per area). Full calculation in worked solutions.\\
+(d) For $L=2\,\mu$m: $\tau_D = 8.9\,\text{ms}$; $J = Dc_0/L = 4.5\times10^{-10}\times5/2 = 1.125\times10^{-9}\,\text{mol/m}^2/\text{s}$. Compare with required flux from (c). Diffusion is typically adequate for cells up to a few micrometres.
+
+\medskip\noindent\textbf{Q2 --- Micropipette Aspiration}\\
+(b) $T_c = \Delta P/[2(1/R_p-1/R)] = 150/[2(1/2-1/4.25)\times10^6] = 150/(2\times3.647\times10^5) = 2.057\times10^{-4}\,\text{N/m} \approx 0.206\,\text{mN/m}$\\
+(c) As $R\to\infty$: $\Delta P = 2T_c(1/R_p-0) = 2T_c/R_p$. \checkmark\\
+(d) Stiffness $= \pi E/(3R_p) = \pi\times200/(3\times2\times10^{-6}) = 1.047\times10^8\,\text{Pa/m}$.
+
+\medskip\noindent\textbf{Q3 --- Kelvin Body}\\
+(a) Let $x_1$ = extension of $k_1$, $x_2$ = extension of parallel unit.
+$x = x_1 + x_2$; $F = k_1 x_1 = k_2 x_2 + \eta\dot{x}_2$.\\
+(b) At true steady state $\dot{x}=0$: $k_2 x_2 = F$ so dashpot carries no force; $k_1 x_1 = F$; $x_0 = F_0/k_1 + F_0/k_2$... See worked solution for careful treatment.\\
+(c) $x(t) = (F_0/k_1)(1-e^{-k_2 t/\eta})$ for $t>0$ (recovery): instantaneous drop of $F_0/k_1$ then exponential recovery. Full derivation in solution.\\
+(d) $\tau = \eta/k_2 = 60/20 = 3.0\,\text{nN\,s}/\mu\text{m}$... Wait: $\tau = 60/20 = 3.0\,\text{s}$ if units are nN, $\mu$m, s. Actually: $60\,\text{nN\,s}/\mu\text{m} / 20\,\text{nN}/\mu\text{m} = 3.0\,\text{s}$.
+Instantaneous fraction $= k_2/(k_1+k_2) = 20/30 = 0.667$; long-time fraction $= 1.0$ (full recovery).
+
+\medskip\noindent\textbf{Q4 --- Actin Bending Stiffness}\\
+(a) $\kappa = k_BT\,l_p = 1.38\times10^{-23}\times310\times17\times10^{-6} = 7.26\times10^{-26}\,\text{N\,m}^2$\\
+(b) $I = \pi(7\times10^{-9})^4/64 = 1.179\times10^{-34}\,\text{m}^4$; $E = \kappa/I = 616\,\text{MPa}$ (much softer than steel at 200\,GPa)\\
+(c) $\delta = FL^3/(3EI) = 1\times10^{-12}\times(10^{-6})^3/(3\times7.26\times10^{-26}) = 4.59\,\text{nm}$\\
+(d) $\kappa_{MT} = E_{MT}\times\pi(d_{MT}^4-d_{inner}^4)/64$. Using $d_{outer}=25\,\text{nm}$, $d_{inner}=14\,\text{nm}$:
+$I_{MT} = \pi(25^4-14^4)\times10^{-36}/64 = 2.123\times10^{-32}\,\text{m}^4$;
+$\kappa_{MT} = 10^9\times2.123\times10^{-32} = 2.123\times10^{-23}\,\text{N\,m}^2$;
+Ratio $= 2.123\times10^{-23}/7.26\times10^{-26} \approx 292$. Even larger than 70$\times$ because MT is hollow.
+
+\medskip\noindent\textbf{Q5 --- AFM Hertz Model}\\
+(b) $F = (16/9)E R_{tip}^{1/2}\delta^{3/2}$; $E = 9F/(16 R_{tip}^{1/2}\delta^{3/2})$\\
+$= 9\times10^{-10}/(16\times(20\times10^{-9})^{1/2}\times(50\times10^{-9})^{3/2})$\\
+$= 9\times10^{-10}/(16\times4.472\times10^{-5}\times3.536\times10^{-13})$\\
+Denominator: $16\times1.580\times10^{-17} = 2.528\times10^{-16}$\\
+$E = 9\times10^{-10}/2.528\times10^{-16} = 3560\,\text{Pa} \approx 3.56\,\text{kPa}$\\
+(c) $k_{app} = \mathrm{d}F/\mathrm{d}\delta = 8E R_{tip}^{1/2}\delta^{1/2} = 8\times3560\times4.472\times10^{-5}\times7.071\times10^{-5} = 9.0\times10^{-3}\,\text{N/m} = 9\,\text{pN/nm}$.
+
+\medskip\noindent\textbf{Q6 --- Actin Foam}\\
+(b)(i) $\rho^*/\rho_s = 1/1300 = 7.69\times10^{-4}$\\
+(ii) $E^* = 2.6\times10^9\times(7.69\times10^{-4})^2 = 2.6\times10^9\times5.91\times10^{-7} = 1537\,\text{Pa}\approx 1.5\,\text{kPa}$\\
+(c) Factor $= (2/1)^2 = 4\times$ (since $E^*\propto(\rho^*)^2$).
+
+\medskip\noindent\textbf{Q7 --- Cone-and-Plate}\\
+(a) $\alpha = 0.5^\circ = 8.727\times10^{-3}\,\text{rad}$; $\tau = \mu\omega/\alpha = 10^{-3}\times2.0/8.727\times10^{-3} = 0.229\,\text{Pa}$\\
+(c) $F_{cell} = \tau\times A_c = 0.229\times1000\times10^{-12} = 2.29\times10^{-10}\,\text{N} = 0.229\,\text{pN}$\\
+(d) $\omega_{th} = \tau_{th}\,\alpha/\mu = 1.5\times8.727\times10^{-3}/10^{-3} = 13.1\,\text{rad/s}$.
+
+\medskip\noindent\textbf{Q8 --- Optical Tweezers (WLC)}\\
+(b) $k_{WLC} = 3k_BT/(2l_p L_c) = 3\times4.28\times10^{-21}/(2\times7.5\times10^{-9}\times200\times10^{-9}) = 4.28\times10^{-3}\,\text{N/m} = 4.28\,\text{pN}/\mu\text{m}$... Wait: $= 3\times4.28\times10^{-21}/(2\times7.5\times200\times10^{-18}) = 12.84\times10^{-21}/(3000\times10^{-18}) = 4.28\times10^{-3}\,\text{N/m}$.\\
+(c) At $r = 0.9L_c$: $F = (4.28\times10^{-21}/7.5\times10^{-9})[1/(4\times0.01) - 0.25 + 0.9] = 5.707\times10^{-13}\times[25 - 0.25 + 0.9] = 5.707\times10^{-13}\times25.65 = 14.63\,\text{pN}$. Linear: $F_{lin} = k_{WLC}\times0.9\times200\times10^{-9} = 4.28\times10^{-3}\times180\times10^{-9} = 0.77\,\text{pN}$. Error huge: $(14.63-0.77)/14.63\approx 94.7\%$.
+
+\medskip\noindent\textbf{Q9 --- Equi-biaxial Stretch}\\
+(b)(i) $\sigma = E_m\varepsilon_0/(1-\nu_m) = 1.5\times10^6\times0.05/0.51 = 1.471\times10^5\,\text{Pa} = 147.1\,\text{kPa}$\\
+(ii) $N = \sigma h = 147.1\times10^3\times0.5\times10^{-3} = 73.6\,\text{N/m}$\\
+(c) Cell stress $= 500\times0.05/0.5 = 50\,\text{Pa}$; membrane stress $\gg$ cell stress by factor $\sim 3000$.
+
+\medskip\noindent\textbf{Q10 --- Endothelial Shear}\\
+(b) $Q = wh^3\Delta p/(12\mu L_{ch}) = 25\times10^{-3}\times(300\times10^{-6})^3\times400/(12\times3.5\times10^{-3}\times60\times10^{-3})$\\
+$= 25\times10^{-3}\times2.7\times10^{-14}\times400/(2.52\times10^{-3}) = 2.7\times10^{-10}/2.52\times10^{-3} = 1.071\times10^{-7}\,\text{m}^3/\text{s}$\\
+$\tau_w = 6\mu Q/(wh^2) = 6\times3.5\times10^{-3}\times1.071\times10^{-7}/(25\times10^{-3}\times9\times10^{-8}) = 2.25\times10^{-9}/(2.25\times10^{-9}) = 1.0\,\text{Pa}$\\
+(c) $F_{drag} = 1.0\times500\times10^{-12} = 5\times10^{-10}\,\text{N} = 0.5\,\text{nN}$\\
+(d) $n_{int} = F_{drag}/1\,\text{nN} = 0.5$ (less than 1 integrin!) -- emphasizes that multiple cells share the load cooperatively.
+
+\medskip\noindent\textbf{Q11 --- Tensegrity}\\
+(c) $k_{eff} = k_c + k_t = 7\,\text{nN}/\mu\text{m}$; $F = 7\times0.05 = 0.35\,\text{nN}$; $W = \tfrac{1}{2}k_{eff}u^2 = 0.5\times7\times0.0025 = 8.75\times10^{-3}\,\text{nN}\,\mu\text{m} = 8.75\,\text{aJ}$.
+
+\medskip\noindent\textbf{Q12 --- Traction Forces}\\
+(a) $u = (1-0.45^2)/(\pi\times5000)\times10\times10^{-9}/5\times10^{-6} = 0.7975/(15708)\times2\times10^{-3} = 1.016\times10^{-7}\,\text{m} \approx 102\,\text{nm}$\\
+(c) $M = 50\times10^{-9}\times20\times10^{-6} = 1\times10^{-12}\,\text{N\,m} = 1\,\text{pN\,m}$.
+
+\medskip\noindent\textbf{Q13 --- Chondrocyte}\\
+(a) $\sigma = H_A\varepsilon_0 = 0.6\times10^6\times0.03 = 18{,}000\,\text{Pa} = 18\,\text{kPa}$\\
+(b) Cell stress $= E_c\varepsilon_0 = 1000\times0.03 = 30\,\text{Pa}$. Cell stress $\ll$ matrix stress. The matrix shields the cell; matrix-cell modulus ratio determines load partitioning.\\
+(c) $\nabla p = H_A\varepsilon_0/t_c = 18000/0.002 = 9\times10^6\,\text{Pa/m}$; $v = k\nabla p/\mu = 10^{-15}\times9\times10^6/10^{-3} = 9\times10^{-6}\,\text{m/s} = 9\,\mu\text{m/s}$.
+}
+\end{document}

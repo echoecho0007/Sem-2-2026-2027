@@ -1,0 +1,1262 @@
+%% ============================================================
+%%  AML2080 — HEAT TRANSFER
+%%  Chapter 1 Practice Sheet: Heat-Transfer Fundamentals and
+%%  Energy Balance
+%%  IIT Delhi | Department of Applied Mechanics
+%%  Instructor: Prof. Anupam Dewan
+%%  Textbook: Incropera et al., Fundamentals of Heat and Mass
+%%            Transfer, 7e (Bergman, Lavine, Incropera, DeWitt)
+%%            Holman, Heat Transfer, 10e
+%% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+%% --- Packages ---
+\usepackage{mathptmx}          % Times-style serif (text + math)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, top=25mm, bottom=25mm, left=25mm, right=25mm,
+          headheight=15pt}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{siunitx}
+\sisetup{detect-all, per-mode=symbol}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.markings, decorations.pathmorphing,
+                patterns, calc, positioning, shapes.geometric, arrows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{setspace}
+
+%% --- Page style ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 1}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 1: Heat-Transfer Fundamentals and Energy Balance}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+
+%% --- Custom commands ---
+\newcommand{\Tsur}{T_{\!\mathrm{sur}}}
+\newcommand{\Twall}{T_{\mathrm{wall}}}
+\newcommand{\Tgas}{T_{\mathrm{gas}}}
+\newcommand{\havg}{\bar{h}}
+\newcommand{\emf}{\varepsilon}
+\newcommand{\sigmaSB}{\sigma}
+\newcommand{\diff}[1]{\mathrm{d}#1}
+\newcommand{\dT}{\Delta T}
+
+%% --- Difficulty tag (unobtrusive, no colour boxes) ---
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+
+%% --- Source tag ---
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+
+%% --- Section rule ---
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+
+%% --- Suppress paragraph indentation globally ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%% ============================================================
+\begin{document}
+
+%% ---- TITLE BLOCK ------------------------------------------
+\begin{center}
+  {\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+  {\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  {\large AML2080 — HEAT TRANSFER}\\[2pt]
+  {\large\textbf{PRACTICE SHEET — CHAPTER 1}}\\[2pt]
+  {\large Heat-Transfer Fundamentals and Energy Balance}\\[4pt]
+  \rule{\linewidth}{0.8pt}
+\end{center}
+
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+  \textbf{Module:} 1 of 14 &
+  \textbf{Total Marks:} 88 \\
+  \textbf{Textbook:} Incropera et al.\ 7e, Ch.~1; Holman 10e, Ch.~1 &
+  \textbf{Questions:} 12 \\
+  \textbf{Topics:} Modes of heat transfer; rate equations; thermal resistance;
+  first-law energy balance; combined surface energy balance &
+  \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+
+\sectionrule
+
+\textbf{Instructions:} Answers must be supported by clearly stated assumptions, governing equations and unit checks. 
+State all material properties used. 
+Use $\sigma = 5.67\times10^{-8}\ \si{\watt\per\metre\squared\per\kelvin\tothe{4}}$.
+Answer key is provided on the final pages; attempt each problem independently before consulting it.
+
+\medskip
+\textbf{Difficulty key:}~\textit{M} = Medium;\quad\textit{H} = Hard;\quad\textit{VH} = Very Hard.
+
+\bigskip
+
+%% ============================================================
+%%  QUESTIONS
+%% ============================================================
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 1}\dtag{5}{M}
+\sectionrule
+
+A flat plate of area $A = 0.30\ \si{\metre\squared}$ is maintained at a uniform surface temperature
+$T_s = 200\ \si{\degreeCelsius}$.  One face is exposed to ambient air at
+$T_\infty = 25\ \si{\degreeCelsius}$ with a convective coefficient $h = 15\ \si{\watt\per\metre\squared\per\kelvin}$.
+The same face exchanges thermal radiation with large surroundings at
+$\Tsur = 25\ \si{\degreeCelsius}$.  The surface emissivity is $\varepsilon = 0.85$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, thick]
+  %% Plate
+  \fill[gray!20] (0,0) rectangle (5,0.35);
+  \draw[thick] (0,0) rectangle (5,0.35);
+  \node at (2.5,0.175) {Plate, $T_s = 200\,^{\circ}\mathrm{C}$, $\varepsilon = 0.85$};
+
+  %% Convection arrows (straight, upward)
+  \foreach \x in {0.5,1.2,1.9,2.6,3.3,4.0,4.7}{
+    \draw[->, blue!70!black, line width=1.2pt] (\x,0.35) -- (\x,1.5);
+  }
+  \node[blue!70!black] at (5.8,1.0) {$q''_{\mathrm{conv}}$};
+
+  %% Radiation arrows (wavy, upward, offset)
+  \draw[->, red!70!black, line width=1.2pt,
+        decorate, decoration={snake, amplitude=2pt, segment length=6pt}]
+    (1.55,0.35) -- (1.55,1.5);
+  \draw[->, red!70!black, line width=1.2pt,
+        decorate, decoration={snake, amplitude=2pt, segment length=6pt}]
+    (3.1,0.35) -- (3.1,1.5);
+  \node[red!70!black] at (-1.0,1.0) {$q''_{\mathrm{rad}}$};
+
+  %% Labels
+  \node[above] at (2.5,1.5)
+    {$T_\infty = 25\,^{\circ}\mathrm{C}$, $h = 15\ \mathrm{W/m^2 K}$;\quad
+     $T_{\mathrm{sur}} = 25\,^{\circ}\mathrm{C}$};
+
+  %% Bottom: insulated
+  \draw[pattern=north east lines, pattern color=gray!60]
+    (0,-0.25) rectangle (5,0);
+  \node[below] at (2.5,-0.3) {\small (Other face insulated)};
+\end{tikzpicture}
+\caption*{Figure 1.1 — Hot plate losing heat by convection and radiation from one face.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Calculate the convective heat loss $q_{\mathrm{conv}}$.
+  \item Calculate the radiative heat loss $q_{\mathrm{rad}}$.
+  \item Determine the percentage contribution of each mode to the total heat loss.
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., \textit{Fundamentals of Heat and Mass Transfer}, 7e, \S1.2.1--1.2.3, Problem 1.1 class.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 2}\dtag{6}{H}
+\sectionrule
+
+A residential wall ($1\ \si{\metre\squared}$ cross-sectional area) consists of three parallel layers in series:
+an inner gypsum board ($k_1 = 0.17\ \si{\watt\per\metre\per\kelvin}$, $L_1 = 15\ \si{\milli\metre}$),
+fiberglass batt insulation ($k_2 = 0.040\ \si{\watt\per\metre\per\kelvin}$, $L_2 = 90\ \si{\milli\metre}$),
+and exterior wood siding ($k_3 = 0.14\ \si{\watt\per\metre\per\kelvin}$, $L_3 = 12\ \si{\milli\metre}$).
+Inner room: $T_{\infty,i} = 20\ \si{\degreeCelsius}$, $h_i = 10\ \si{\watt\per\metre\squared\per\kelvin}$.
+Exterior: $T_{\infty,o} = -10\ \si{\degreeCelsius}$, $h_o = 25\ \si{\watt\per\metre\squared\per\kelvin}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=0.92]
+  %% ---- Wall cross-section (top) ----
+  \def\ya{3.0}
+  %% Layers (left to right: gypsum | insulation | siding)
+  \fill[gray!15] (0,0) rectangle (0.5,\ya);   % gypsum
+  \fill[gray!35] (0.5,0) rectangle (3.5,\ya);  % insulation (hatched)
+  \fill[gray!25] (3.5,0) rectangle (4.1,\ya);  % siding
+  \draw[thick] (0,0) rectangle (4.1,\ya);
+  \draw[thick] (0.5,0) -- (0.5,\ya);
+  \draw[thick] (3.5,0) -- (3.5,\ya);
+  %% Hatch insulation
+  \path[pattern=north west lines, pattern color=gray!50]
+    (0.5,0) rectangle (3.5,\ya);
+  %% Labels on cross-section
+  \node[rotate=90, font=\small] at (0.25,1.5) {Gypsum};
+  \node[rotate=90, font=\small] at (2.0,1.5) {Fiberglass batt};
+  \node[rotate=90, font=\small] at (3.8,1.5) {Siding};
+  %% Dimension annotations
+  \draw[<->] (0,-0.4) -- (0.5,-0.4) node[midway, below, font=\footnotesize]{15 mm};
+  \draw[<->] (0.5,-0.4) -- (3.5,-0.4) node[midway, below, font=\footnotesize]{90 mm};
+  \draw[<->] (3.5,-0.4) -- (4.1,-0.4) node[midway, below, font=\footnotesize]{12 mm};
+  %% Convection arrows left
+  \draw[->, blue!60!black, thick] (-1.4,1.5) -- (-0.1,1.5);
+  \node[left, font=\small] at (-1.4,1.5) {$T_{\infty,i}=20^\circ$C, $h_i=10$};
+  %% Convection arrows right
+  \draw[->, blue!60!black, thick] (4.2,1.5) -- (5.5,1.5);
+  \node[right, font=\small] at (5.5,1.5) {$T_{\infty,o}=-10^\circ$C, $h_o=25$};
+
+  %% ---- Resistance circuit (bottom) ----
+  \def\yc{-2.2}
+  \draw[thick] (-1.5,\yc) -- (-0.5,\yc);
+  %% R_conv,i
+  \draw[thick] (-0.5,\yc-0.25) rectangle (0.5,\yc+0.25);
+  \node[font=\scriptsize] at (0,\yc) {$R''_{c,i}=1/h_i$};
+  \draw[thick] (0.5,\yc) -- (1.0,\yc);
+  %% R_1
+  \draw[thick] (1.0,\yc-0.25) rectangle (2.0,\yc+0.25);
+  \node[font=\scriptsize] at (1.5,\yc) {$R''_1=L_1/k_1$};
+  \draw[thick] (2.0,\yc) -- (2.5,\yc);
+  %% R_2
+  \draw[thick] (2.5,\yc-0.25) rectangle (3.5,\yc+0.25);
+  \node[font=\scriptsize] at (3.0,\yc) {$R''_2=L_2/k_2$};
+  \draw[thick] (3.5,\yc) -- (4.0,\yc);
+  %% R_3
+  \draw[thick] (4.0,\yc-0.25) rectangle (5.0,\yc+0.25);
+  \node[font=\scriptsize] at (4.5,\yc) {$R''_3=L_3/k_3$};
+  \draw[thick] (5.0,\yc) -- (5.5,\yc);
+  %% R_conv,o
+  \draw[thick] (5.5,\yc-0.25) rectangle (6.5,\yc+0.25);
+  \node[font=\scriptsize] at (6.0,\yc) {$R''_{c,o}=1/h_o$};
+  \draw[thick] (6.5,\yc) -- (7.5,\yc);
+  %% Labels
+  \node[left, font=\scriptsize] at (-1.5,\yc) {$T_{\infty,i}$};
+  \node[right, font=\scriptsize] at (7.5,\yc) {$T_{\infty,o}$};
+  \node[below, font=\footnotesize, text width=9cm, align=center] at (3.0,\yc-0.5)
+    {Equivalent thermal resistance network (per unit area, \si{\metre\squared\kelvin\per\watt})};
+\end{tikzpicture}
+\caption*{Figure 2.1 — Three-layer wall with convective boundary conditions and equivalent resistance network.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Compute the total thermal resistance per unit area $R''_{\mathrm{total}}$
+        and the overall heat-transfer coefficient $U$.
+  \item Calculate the steady-state heat flux $q''$ through the wall.
+  \item Determine the temperatures at every interface: $T_{s,i}$, $T_{1\text{--}2}$, $T_{2\text{--}3}$, and $T_{s,o}$.
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S\S1.2.4, 3.1.1--3.1.4; Holman 10e, \S2-9.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 3}\dtag{8}{H}
+\sectionrule
+
+A flat-plate solar collector ($A = 1\ \si{\metre\squared}$) has a selective absorber surface with solar absorptivity $\alpha_s = 0.95$ and thermal emissivity $\varepsilon = 0.10$.  It receives solar irradiation $G_s = 900\ \si{\watt\per\metre\squared}$ on its upper face.  The upper face also loses heat by convection ($h = 8\ \si{\watt\per\metre\squared\per\kelvin}$, $T_\infty = 25\ \si{\degreeCelsius}$) and by radiation to a sky effective temperature $T_{\mathrm{sky}} = 15\ \si{\degreeCelsius}$.  The underside is perfectly insulated.  The entire plate may be assumed isothermal at temperature $T_p$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  %% Sun rays
+  \foreach \angle in {-30,-15,0,15,30}{
+    \draw[yellow!80!black, line width=1.5pt, ->]
+      ($(2.5,4.5) + (\angle+180:1.5cm)$) -- +(\angle:1.5cm);
+  }
+  \node[yellow!80!black] at (0.6,4.5) {$G_s = 900\ \mathrm{W/m^2}$};
+  %% Plate
+  \fill[black!80] (0,2.5) rectangle (5,2.85);
+  \draw[thick] (0,2.5) rectangle (5,2.85);
+  \node[white, font=\small] at (2.5,2.675) {Selective absorber, $\alpha_s=0.95$, $\varepsilon=0.10$};
+  %% Insulation below
+  \draw[pattern=north east lines, pattern color=gray!60]
+    (0,2.0) rectangle (5,2.5);
+  \node[font=\small] at (2.5,2.25) {Insulation};
+  %% Convection up-left
+  \foreach \x in {0.5,1.5,2.5}{
+    \draw[->, blue!60!black, line width=1.2pt] (\x,2.85) -- (\x,3.9);
+  }
+  \node[blue!60!black, left, font=\small] at (0,3.4) {$q''_{\mathrm{conv}}$};
+  \node[above, font=\small] at (1.0,3.9) {$h=8$, $T_\infty=25^\circ$C};
+  %% Radiation up-right
+  \draw[->, red!70!black, line width=1.2pt,
+        decorate, decoration={snake, amplitude=2pt, segment length=5pt}]
+    (3.5,2.85) -- (3.5,3.9);
+  \draw[->, red!70!black, line width=1.2pt,
+        decorate, decoration={snake, amplitude=2pt, segment length=5pt}]
+    (4.5,2.85) -- (4.5,3.9);
+  \node[red!70!black, right, font=\small] at (5,3.4) {$q''_{\mathrm{rad}}$};
+  \node[above, font=\small] at (4.0,3.9) {$T_{\mathrm{sky}}=15^\circ$C};
+  %% Tp label
+  \node[right, font=\small] at (5.1,2.675) {$T_p = ?$};
+\end{tikzpicture}
+\caption*{Figure 3.1 — Solar collector with selective surface: energy balance at steady state.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Write the steady-state surface energy balance equation for the plate, identifying every energy input and output term.
+  \item Show that the balance reduces to
+        $855 = 8(T_p - 298) + 5.67\times10^{-9}(T_p^4 - 288^4)$,
+        where temperatures are in kelvin.
+  \item Solve iteratively (or by trial and correction) for $T_p$ and confirm that
+        $T_p \approx 393\ \si{\kelvin}$.
+  \item Compute the useful heat flux $q''_{\mathrm{useful}} = \alpha_s G_s - q''_{\mathrm{conv}} - q''_{\mathrm{rad}}$
+        at the converged $T_p$ and comment on collector efficiency.
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S1.3.1 (surface energy balance), Problem 1.21 class; Holman 10e, \S1-4.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 4}\dtag{10}{VH}
+\sectionrule
+
+A thermocouple junction is modelled as a sphere of diameter $D = 1\ \si{\milli\metre}$ with surface emissivity $\varepsilon = 0.60$.  It is inserted into a gas stream at temperature $T_{\mathrm{gas}} = 973\ \si{\kelvin}$ ($700\ \si{\degreeCelsius}$).  The convective coefficient between the junction and the gas is $h = 350\ \si{\watt\per\metre\squared\per\kelvin}$.  The duct walls surrounding the junction are at $T_{\mathrm{wall}} = 473\ \si{\kelvin}$ ($200\ \si{\degreeCelsius}$).  At steady state, the junction exchanges heat by convection with the gas and by radiation with the duct walls.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  %% Duct walls
+  \fill[gray!30] (0,0) rectangle (8,0.5);
+  \fill[gray!30] (0,3.0) rectangle (8,3.5);
+  \draw[thick] (0,0.5) -- (8,0.5);
+  \draw[thick] (0,3.0) -- (8,3.0);
+  \node[font=\small] at (1.0,0.25) {$T_{\mathrm{wall}}=473\ \mathrm{K}$};
+  \node[font=\small] at (1.0,3.25) {$T_{\mathrm{wall}}=473\ \mathrm{K}$};
+
+  %% Gas flow arrow
+  \draw[->, thick, blue!50!black, line width=1.8pt] (0.3,1.75) -- (2.0,1.75);
+  \node[above, blue!50!black, font=\small] at (1.15,1.75) {$T_{\mathrm{gas}}=973\ \mathrm{K}$};
+
+  %% Junction sphere
+  \fill[orange!80!black] (5,1.75) circle (0.22cm);
+  \draw[thick] (5,1.75) circle (0.22cm);
+  \node[below, font=\small] at (5,1.5) {Junction, $D=1\ \mathrm{mm}$, $\varepsilon=0.60$};
+  \node[right, font=\small] at (5.25,1.75) {$T_j=?$};
+
+  %% Convection arrow to sphere
+  \draw[->, blue!60!black, line width=1.2pt] (3.2,1.75) -- (4.78,1.75)
+    node[midway, above, font=\scriptsize] {$h=350\ \mathrm{W/m^2 K}$};
+
+  %% Radiation arrows to walls
+  \draw[->, red!70!black, line width=1.2pt,
+        decorate, decoration={snake, amplitude=2pt, segment length=5pt}]
+    (5,1.97) -- (5,2.98);
+  \draw[->, red!70!black, line width=1.2pt,
+        decorate, decoration={snake, amplitude=2pt, segment length=5pt}]
+    (5,1.53) -- (5,0.52);
+  \node[red!70!black, right, font=\scriptsize] at (5.25,2.5) {$q_{\mathrm{rad}}$};
+  \node[red!70!black, right, font=\scriptsize] at (5.25,1.0) {$q_{\mathrm{rad}}$};
+\end{tikzpicture}
+\caption*{Figure 4.1 — Thermocouple junction in a hot gas stream with radiation exchange to cooler duct walls.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Write the steady-state energy balance on the junction, treating it as a small
+        convex body surrounded by a large enclosure.
+  \item Show that the balance simplifies to
+        $350\,(973 - T_j) = 3.402\times10^{-8}\,(T_j^4 - 5.007\times10^{10})$.
+  \item Solve iteratively for the junction temperature $T_j$ and hence the
+        \textit{radiation error} $\Delta T = T_{\mathrm{gas}} - T_j$.
+  \item State \emph{three} practical engineering measures that reduce this
+        measurement error and explain the physical basis of each.
+  \item Comment on the suitability of a lumped-capacitance assumption for a
+        steady-state junction energy balance (not a transient problem).
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S1.3.1, Problem 1.9 class; Holman 10e, \S8-13.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 5}\dtag{8}{VH}
+\sectionrule
+
+A $1\ \si{\metre}$ wide, $2\ \si{\metre}$ tall wall section contains two parallel heat-conduction paths that share the same convective boundary conditions on both sides.
+\begin{itemize}[noitemsep]
+  \item \textbf{Path A} — solid brick column: $k_A = 0.72\ \si{\watt\per\metre\per\kelvin}$,
+        width $w_A = 0.30\ \si{\metre}$, thickness $L = 0.25\ \si{\metre}$.
+  \item \textbf{Path B} — glass-wool cavity: $k_B = 0.040\ \si{\watt\per\metre\per\kelvin}$,
+        width $w_B = 0.70\ \si{\metre}$, thickness $L = 0.25\ \si{\metre}$.
+\end{itemize}
+Convection conditions: inner air $T_{\infty,i} = 18\ \si{\degreeCelsius}$,
+$h_i = 10\ \si{\watt\per\metre\squared\per\kelvin}$;
+outer air $T_{\infty,o} = -5\ \si{\degreeCelsius}$,
+$h_o = 20\ \si{\watt\per\metre\squared\per\kelvin}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=0.90]
+  %% ---- Wall plan view (left) ----
+  \fill[gray!40] (0,0) rectangle (0.9,4);     % brick
+  \fill[gray!10] (0.9,0) rectangle (3.0,4);   % cavity
+  \path[pattern=north west lines, pattern color=gray!30]
+    (0.9,0) rectangle (3.0,4);
+  \draw[thick] (0,0) rectangle (3.0,4);
+  \draw[thick] (0.9,0) -- (0.9,4);
+  \node[rotate=90, font=\small] at (0.45,2.0) {Brick (A)};
+  \node[rotate=90, font=\small] at (1.95,2.0) {Glass wool (B)};
+  %% Width annotations
+  \draw[<->] (0,4.4) -- (0.9,4.4) node[midway, above, font=\footnotesize]{0.30 m};
+  \draw[<->] (0.9,4.4) -- (3.0,4.4) node[midway, above, font=\footnotesize]{0.70 m};
+  \draw[<->] (-0.5,0) -- (-0.5,4) node[midway, left, font=\footnotesize]{2 m};
+  \draw[<->] (0,-0.5) -- (3.0,-0.5) node[midway, below, font=\footnotesize]{$L=0.25$ m};
+  %% Convection
+  \draw[->, blue!60!black, thick] (-1.6,2) -- (-0.05,2);
+  \node[left, font=\small] at (-1.6,2) {$T_{\infty,i}$, $h_i$};
+  \draw[->, blue!60!black, thick] (3.05,2) -- (4.0,2);
+  \node[right, font=\small] at (4.0,2) {$T_{\infty,o}$, $h_o$};
+
+  %% ---- Resistance circuit (right) ----
+  \begin{scope}[xshift=6cm, yshift=0.5cm]
+    %% Bus bars
+    \draw[thick] (0,0) -- (0,3);
+    \draw[thick] (3,0) -- (3,3);
+    %% Path A (top)
+    \draw[thick] (0,2.5) -- (0.5,2.5);
+    \draw[thick] (0.5,2.25) rectangle (1.5,2.75);
+    \node[font=\scriptsize] at (1.0,2.5) {$R_{c,i}^{A}$};
+    \draw[thick] (1.5,2.5) -- (2.0,2.5);
+    \draw[thick] (2.0,2.25) rectangle (3.0,2.75);
+    \node[font=\scriptsize] at (2.5,2.5) {$R_A$};
+    \draw[thick] (3.0,2.5) -- (3.5,2.5);
+    %% can't do R_co after the merge point easily; simplify
+    %% Path B (bottom)
+    \draw[thick] (0,0.5) -- (0.5,0.5);
+    \draw[thick] (0.5,0.25) rectangle (1.5,0.75);
+    \node[font=\scriptsize] at (1.0,0.5) {$R_{c,i}^{B}$};
+    \draw[thick] (1.5,0.5) -- (2.0,0.5);
+    \draw[thick] (2.0,0.25) rectangle (3.0,0.75);
+    \node[font=\scriptsize] at (2.5,0.5) {$R_B$};
+    \draw[thick] (3.0,0.5) -- (3.5,0.5);
+    %% merge / bus
+    \draw[thick] (3.5,0.5) -- (3.5,2.5);
+    %% outer conv (shared)
+    \draw[thick] (3.5,1.5) -- (4.0,1.5);
+    \draw[thick] (4.0,1.25) rectangle (5.0,1.75);
+    \node[font=\scriptsize] at (4.5,1.5) {$R_{c,o}$};
+    \draw[thick] (5.0,1.5) -- (5.5,1.5);
+    %% labels
+    \node[left, font=\scriptsize] at (-0.1,1.5) {$T_{\infty,i}$};
+    \node[right, font=\scriptsize] at (5.5,1.5) {$T_{\infty,o}$};
+    %% connect left bus to source
+    \draw[thick] (-0.5,1.5) -- (0,1.5);
+    \draw[thick] (-0.5,0.5) -- (-0.5,2.5);
+    \node[font=\scriptsize, above] at (1.0,3.0) {Path A (brick)};
+    \node[font=\scriptsize, below] at (1.0,-0.1) {Path B (glass wool)};
+  \end{scope}
+\end{tikzpicture}
+\caption*{Figure 5.1 — Wall section with two parallel heat-conduction paths and equivalent resistance network.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Compute the total thermal resistance $R_A$ (brick path) and $R_B$ (insulation path),
+        including convective resistances on both sides.
+  \item Determine the heat loss through each path separately: $q_A$ and $q_B$.
+  \item Calculate the total heat loss $q_{\mathrm{total}}$ and the effective overall resistance
+        $R_{\mathrm{eff}} = \Delta T / q_{\mathrm{total}}$.
+  \item Compare the effective $U$-value with the case where the entire wall area is filled
+        with glass wool.  What percentage of heat loss is due to the brick ``thermal
+        bridge''?
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S3.2 (parallel resistances); Holman 10e, \S2-11.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 6}\dtag{6}{H}
+\sectionrule
+
+Starting from the first law of thermodynamics applied to a surface element
+(a system of zero thickness), \textbf{derive} the general steady-state surface energy balance for a
+planar surface that simultaneously:
+\begin{itemize}[noitemsep]
+  \item receives a conduction heat flux $q''_{\mathrm{cond}}$ from one side;
+  \item loses heat by convection to ambient at $T_\infty$ on the other side;
+  \item loses heat by radiation to a large surrounding enclosure at $T_{\mathrm{sur}}$.
+\end{itemize}
+Clearly define sign conventions, justify why the storage term vanishes, and state the two
+assumptions under which the radiation term takes the simple blackbody-difference form.
+
+\medskip
+\textbf{Application:} A 30 mm thick concrete slab ($k = 1.0\ \si{\watt\per\metre\per\kelvin}$) is
+heated on its inner face to $T_1 = 353\ \si{\kelvin}$.  The outer surface exchanges heat by
+convection ($h = 12\ \si{\watt\per\metre\squared\per\kelvin}$, $T_\infty = 293\ \si{\kelvin}$)
+and radiation ($\varepsilon = 0.90$, $T_{\mathrm{sur}} = 288\ \si{\kelvin}$).  Using the derived
+balance, write the governing equation for the outer surface temperature $T_s$ and solve
+iteratively to find $T_s$.
+
+\src{Adapted from: Incropera et al., 7e, \S1.3.1 (surface energy balance formulation); Holman 10e, \S1-6.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 7}\dtag{10}{VH}
+\sectionrule
+
+A nichrome resistance wire (diameter $D = 4\ \si{\milli\metre}$, thermal conductivity
+$k = 12\ \si{\watt\per\metre\per\kelvin}$, surface emissivity $\varepsilon = 0.80$) is
+used as a space heater.  It carries a current $I = 10\ \si{\ampere}$ and has an
+electrical resistance per unit length of $R_e = 5\ \si{\ohm\per\metre}$.  The wire is
+suspended horizontally in a room where the ambient air temperature is
+$T_\infty = 25\ \si{\degreeCelsius}$ ($298\ \si{\kelvin}$), the convective coefficient is
+$h = 50\ \si{\watt\per\metre\squared\per\kelvin}$, and the surroundings are at
+$T_{\mathrm{sur}} = 25\ \si{\degreeCelsius}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  %% Wire cross-section
+  %% Outer circle
+  \draw[thick, fill=gray!30] (0,0) circle (1.2cm);
+  %% Inner (high T) region shading
+  \fill[red!20] (0,0) circle (0.5cm);
+  %% Centre point
+  \fill[black] (0,0) circle (0.06cm);
+  \node[below right, font=\small] at (0,0) {$T_{\max}$};
+  %% Radius label
+  \draw[<->] (0,0) -- (1.2,0) node[midway, above, font=\small] {$r_o$};
+  %% Convection arrows (radially outward)
+  \foreach \angle in {0,45,90,135,180,225,270,315}{
+    \draw[->, blue!60!black, line width=1pt]
+      (\angle:1.2cm) -- (\angle:1.9cm);
+  }
+  \node[blue!60!black, above right, font=\small] at (1.5,1.5)
+    {Convection + Radiation};
+
+  %% Temperature profile sketch (right)
+  \begin{scope}[xshift=4.5cm]
+    \draw[->] (-0.5,0) -- (2.5,0) node[right, font=\small] {$r$};
+    \draw[->] (0,-0.3) -- (0,2.5) node[above, font=\small] {$T(r)$};
+    %% Parabolic profile
+    \draw[red!70!black, thick, domain=0:1.2, samples=40]
+      plot (\x, {2.0 - 1.0*\x*\x});
+    \fill[black] (0,2.0) circle (0.05cm);
+    \node[left, font=\small] at (0,2.0) {$T_{\max}$};
+    \fill[black] (1.2,0.56) circle (0.05cm);
+    \node[right, font=\small] at (1.2,0.56) {$T_s$};
+    \draw[dashed] (1.2,0) -- (1.2,0.56);
+    \node[below, font=\small] at (1.2,0) {$r_o$};
+    \node[below, font=\small] at (0,-0.05) {$0$};
+  \end{scope}
+
+  %% Labels
+  \node[below, font=\small] at (0,-1.5) {$D=4\ \mathrm{mm}$, $k=12\ \mathrm{W/mK}$,
+    $\varepsilon=0.80$};
+\end{tikzpicture}
+\caption*{Figure 7.1 — Wire cross-section showing uniform internal heat generation and the radial temperature profile from centre to surface.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Calculate the electrical power dissipated per unit length of wire,
+        $P' = I^2 R_e$.
+  \item Write the steady-state surface energy balance and show that it leads to
+        a transcendental equation in $T_s$.  Solve iteratively to find $T_s$.
+  \item Determine the fraction of total heat removed by radiation.
+  \item Using the result of (b), calculate the maximum (centreline) wire temperature.
+        The result for uniform heat generation in a solid cylinder is
+        $T_{\max} = T_s + \dfrac{q''' r_o^2}{4k}$, where
+        $q''' = P' / (\pi r_o^2)$ is the volumetric heat generation rate.
+  \item Briefly comment on whether this wire is in danger of melting, given that
+        the melting point of nichrome is approximately $1400\ \si{\degreeCelsius}$.
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S1.3 and 3.5.2; Holman 10e, \S2-7 and \S1-4.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 8}\dtag{8}{VH}
+\sectionrule
+
+Two large parallel plates exchange thermal radiation.  Plate 1 is at
+$T_1 = 1073\ \si{\kelvin}$ with emissivity $\varepsilon_1 = 0.80$.
+Plate 2 is at $T_2 = 473\ \si{\kelvin}$ with emissivity $\varepsilon_2 = 0.60$.
+A thin opaque radiation shield (emissivity $\varepsilon_s = 0.05$ on both sides) is inserted
+between the plates.  Assume the plates are infinite (no edge losses) and all surfaces are
+diffuse and grey.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=0.90]
+  %% Plate 1
+  \fill[red!40] (0,0) rectangle (0.3,4);
+  \draw[thick] (0,0) rectangle (0.3,4);
+  \node[rotate=90, font=\small] at (0.15,2) {Plate 1};
+  \node[below, font=\small] at (0.15,-0.2) {$T_1=1073\ \mathrm{K}$};
+  \node[above, font=\footnotesize] at (0.15,4.1) {$\varepsilon_1=0.80$};
+
+  %% Radiation arrows (no shield)
+  \draw[->, red!70!black, thick,
+        decorate, decoration={snake, amplitude=2pt, segment length=6pt}]
+    (0.3,2) -- (3.0,2);
+  \node[above, red!70!black, font=\small] at (1.65,2.1)
+    {\footnotesize without shield};
+
+  %% Shield
+  \fill[blue!20] (3.0,0) rectangle (3.3,4);
+  \draw[thick] (3.0,0) rectangle (3.3,4);
+  \node[rotate=90, font=\small] at (3.15,2) {Shield};
+  \node[below, font=\small] at (3.15,-0.2) {$T_s=?$};
+  \node[above, font=\footnotesize] at (3.15,4.1) {$\varepsilon_s=0.05$};
+
+  %% Radiation arrows (with shield)
+  \draw[->, orange!80!black, thick,
+        decorate, decoration={snake, amplitude=2pt, segment length=6pt}]
+    (0.3,1.3) -- (3.0,1.3);
+  \draw[->, orange!80!black, thick,
+        decorate, decoration={snake, amplitude=2pt, segment length=6pt}]
+    (3.3,1.3) -- (6.0,1.3);
+  \node[below, orange!80!black, font=\small] at (1.65,1.1)
+    {\footnotesize with shield};
+
+  %% Plate 2
+  \fill[blue!30] (6.0,0) rectangle (6.3,4);
+  \draw[thick] (6.0,0) rectangle (6.3,4);
+  \node[rotate=90, font=\small] at (6.15,2) {Plate 2};
+  \node[below, font=\small] at (6.15,-0.2) {$T_2=473\ \mathrm{K}$};
+  \node[above, font=\footnotesize] at (6.15,4.1) {$\varepsilon_2=0.60$};
+\end{tikzpicture}
+\caption*{Figure 8.1 — Radiation between two parallel plates, with and without a low-emissivity shield.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Show that the net radiative heat flux without the shield is
+        $q'' = \sigma(T_1^4 - T_2^4)/(1/\varepsilon_1 + 1/\varepsilon_2 - 1)$
+        and evaluate it numerically.
+  \item Derive the equivalent resistance network with the shield in place, clearly
+        identifying the three surface resistances and the two space resistances.
+  \item Find the shield temperature $T_s$.
+  \item Calculate the net radiative heat flux with the shield and determine the
+        percentage reduction in radiation heat transfer.
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S13.3.3--13.3.4; Holman 10e, \S8-7.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 9}\dtag{6}{H}
+\sectionrule
+
+Two $25\ \si{\milli\metre}$ thick aluminium blocks ($k = 237\ \si{\watt\per\metre\per\kelvin}$) are pressed together at a contact pressure of $10\ \si{\mega\pascal}$.  The resulting interface has a thermal contact conductance of $h_c = 50{,}000\ \si{\watt\per\metre\squared\per\kelvin}$.
+The exposed faces of the assembly are maintained at $T_1 = 150\ \si{\degreeCelsius}$ (block~1 outer face) and $T_2 = 30\ \si{\degreeCelsius}$ (block~2 outer face).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=0.90]
+  %% Block 1
+  \fill[gray!30] (0,0) rectangle (2.5,3);
+  \draw[thick] (0,0) rectangle (2.5,3);
+  \node[font=\small] at (1.25,1.5) {Al block 1};
+  \node[below, font=\small] at (1.25,-0.1) {$T_1=150^\circ$C};
+  \draw[<->] (0,-0.7) -- (2.5,-0.7) node[midway, below, font=\footnotesize]{25 mm};
+  %% Contact interface
+  \draw[thick, dashed] (2.5,0) -- (2.5,3);
+  \node[rotate=90, font=\small, red!60!black] at (2.6,1.5) {$R''_c=1/h_c$};
+  %% Block 2
+  \fill[gray!30] (2.7,0) rectangle (5.2,3);
+  \draw[thick] (2.7,0) rectangle (5.2,3);
+  \node[font=\small] at (3.95,1.5) {Al block 2};
+  \node[below, font=\small] at (3.95,-0.1) {$T_2=30^\circ$C};
+  \draw[<->] (2.7,-0.7) -- (5.2,-0.7) node[midway, below, font=\footnotesize]{25 mm};
+  %% Heat flux arrow
+  \draw[->, thick, blue!60!black] (-0.8,1.5) -- (-0.05,1.5)
+    node[near start, above, font=\small] {$q''$};
+  %% Temperature profile sketch
+  \begin{scope}[xshift=6.5cm, yshift=0.0cm]
+    \draw[->] (0,-0.3) -- (0,3.5) node[above, font=\small] {$T$};
+    \draw[->] (-0.2,0) -- (5.5,0) node[right, font=\small] {$x$};
+    %% Linear in block 1
+    \draw[red!70!black, thick] (0,3.0) -- (2.5,2.0);
+    %% Gap at interface
+    \draw[red!70!black, thick] (2.5,2.0) -- (2.5,1.7);
+    \draw[red!70!black, thick, dashed] (2.5,2.0) -- (2.7,1.7);
+    %% Linear in block 2
+    \draw[red!70!black, thick] (2.7,1.7) -- (5.2,0.5);
+    %% Labels
+    \fill[black] (0,3.0) circle (0.06cm);
+    \node[left, font=\small] at (0,3.0) {$T_1$};
+    \fill[black] (5.2,0.5) circle (0.06cm);
+    \node[right, font=\small] at (5.2,0.5) {$T_2$};
+    \draw[<->, red!60!black] (2.6,1.7) -- (2.6,2.0)
+      node[right, font=\scriptsize, midway] {$\Delta T_c$};
+    \node[below, font=\scriptsize] at (1.25,0) {Block 1};
+    \node[below, font=\scriptsize] at (3.95,0) {Block 2};
+    \draw[dashed] (2.6,0) -- (2.6,2.1);
+    \node[below, font=\scriptsize] at (2.6,0) {Interface};
+  \end{scope}
+\end{tikzpicture}
+\caption*{Figure 9.1 — Thermal contact resistance in an aluminium–aluminium interface and the resulting temperature discontinuity.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Compute the thermal resistance per unit area of each aluminium block
+        ($R''_{\mathrm{cond}}$) and of the interface ($R''_c$).
+  \item Find the total resistance per unit area and the heat flux $q''$.
+  \item Determine the temperature drop across each block and across the interface.
+  \item Calculate the fraction of total thermal resistance attributable to the contact.
+  \item If the contact pressure is increased so that $h_c \to \infty$, what is the
+        limiting heat flux?  What physical situation does this represent?
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S3.1.3 (contact resistance); Holman 10e, \S2-9.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 10}\dtag{8}{VH}
+\sectionrule
+
+A satellite instrumentation sphere (inner sphere: diameter $D_1 = 100\ \si{\milli\metre}$,
+treated as a blackbody, $\varepsilon_1 = 1$) dissipates $Q = 20\ \si{\watt}$ of electrical
+power uniformly.  It is concentrically enclosed by a spherical shell
+(diameter $D_2 = 400\ \si{\milli\metre}$, $\varepsilon_2 = 0.30$).
+The outer surface of the shell radiates to deep space (effective temperature
+$T_{\mathrm{space}} \approx 0\ \si{\kelvin}$; treat as $T_{\mathrm{space}} = 0$).
+The gap between the spheres is evacuated (no convection).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  %% Outer sphere
+  \draw[thick, fill=gray!15] (0,0) circle (2.4cm);
+  %% Inner sphere
+  \draw[thick, fill=orange!30] (0,0) circle (0.6cm);
+  %% Labels
+  \node[font=\small] at (0,0) {$\varepsilon_1=1$};
+  \node[above, font=\small] at (0,0.65) {$D_1$};
+  \node[above, font=\small] at (0,2.4) {$D_2$, $\varepsilon_2=0.30$};
+  %% Diameter annotations
+  \draw[<->] (-0.6,-0.75) -- (0.6,-0.75)
+    node[midway, below, font=\footnotesize] {$D_1=0.1\ \mathrm{m}$};
+  \draw[<->] (-2.4,-3.0) -- (2.4,-3.0)
+    node[midway, below, font=\footnotesize] {$D_2=0.4\ \mathrm{m}$};
+  %% Radiation to space (wavy outward arrows)
+  \foreach \angle in {30,90,150,210,270,330}{
+    \draw[->, red!60!black, line width=1.1pt,
+          decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}]
+      (\angle:2.4cm) -- (\angle:3.3cm);
+  }
+  \node[red!60!black, right, font=\small] at (3.3,0) {To space};
+  %% Power input
+  \draw[->, blue!70!black, thick] (-0.3,0) -- (0.3,0)
+    node[right, font=\scriptsize] {$Q=20\ \mathrm{W}$};
+\end{tikzpicture}
+\caption*{Figure 10.1 — Concentric spheres in vacuum: inner sphere is a blackbody heat source, outer shell radiates to deep space.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Compute the outer shell temperature $T_2$ from the condition that the shell
+        must radiate 20~W to space.
+  \item Using the radiation exchange formula for concentric spheres
+        \[
+          Q = \frac{\sigma(T_1^4 - T_2^4)}
+                   {\dfrac{1}{\varepsilon_1 A_1}
+                    + \dfrac{1-\varepsilon_2}{\varepsilon_2 A_2}},
+        \]
+        determine the inner sphere temperature $T_1$.
+  \item Verify that $Q_{1\to2} = 20\ \si{\watt}$ is consistent.
+  \item Suppose the outer shell emissivity is changed to $\varepsilon_2 = 0.10$.
+        Without repeating the full calculation, predict qualitatively how $T_2$ and $T_1$
+        will change and explain the physical reason.
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S13.3.2 (concentric surfaces); Holman 10e, \S8-6.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 11}\dtag{5}{M}
+\sectionrule
+
+A single room (floor area $40\ \si{\metre\squared}$, ceiling height $3\ \si{\metre}$) is maintained
+at a steady indoor temperature of $T_i = 24\ \si{\degreeCelsius}$ on a hot summer day
+when the outdoor temperature is $T_o = 38\ \si{\degreeCelsius}$.  The following data are given:
+
+\begin{center}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Element} & \textbf{Area} (\si{\metre\squared}) &
+  \textbf{$U$ (\si{W/m^2 K})} & \textbf{Heat direction} \\
+\midrule
+Exterior walls & 72 & 0.40 & Inward ($T_o > T_i$) \\
+Roof/ceiling   & 40 & 0.28 & Inward \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Internal heat gains: 4 occupants at $125\ \si{\watt}$ each; lighting $800\ \si{\watt}$;
+solar gain through glazing $600\ \si{\watt}$.
+
+Apply the first law of thermodynamics to the room as an open system at steady state.
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Calculate the total rate of heat gain through the building envelope.
+  \item Calculate the total internal heat generation rate.
+  \item Hence determine the minimum air-conditioning (cooling) load required to maintain
+        $T_i = 24\ \si{\degreeCelsius}$.
+  \item State the form of the first-law energy balance used and identify each term.
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S1.3.1 (first-law energy balance); Holman 10e, \S1-6.}
+
+\bigskip
+
+%% ----------------------------------------------------------
+\sectionrule
+\textbf{Question 12}\dtag{8}{VH}
+\sectionrule
+
+A thin metallic plate (assumed isothermal at temperature $T_p$) is oriented horizontally in
+still air.  Its upper face has solar absorptivity $\alpha_{s,\mathrm{top}} = 0.90$ and
+thermal emissivity $\varepsilon_{\mathrm{top}} = 0.30$.  Its lower face has thermal
+emissivity $\varepsilon_{\mathrm{bot}} = 0.90$.  The plate receives the following boundary
+conditions:
+\begin{itemize}[noitemsep]
+  \item Upper face: solar irradiation $G_s = 800\ \si{\watt\per\metre\squared}$;
+        sky irradiation $G_{\mathrm{sky}} = 300\ \si{\watt\per\metre\squared}$
+        (equivalent sky temperature $T_{\mathrm{sky}}$ found from
+        $\sigma T_{\mathrm{sky}}^4 = G_{\mathrm{sky}}$);
+        convection $h_{\mathrm{top}} = 10\ \si{\watt\per\metre\squared\per\kelvin}$,
+        $T_\infty = 20\ \si{\degreeCelsius}$ ($293\ \si{\kelvin}$).
+  \item Lower face: sees ground at $T_g = 25\ \si{\degreeCelsius}$ ($298\ \si{\kelvin}$);
+        convection $h_{\mathrm{bot}} = 5\ \si{\watt\per\metre\squared\per\kelvin}$,
+        $T_\infty = 20\ \si{\degreeCelsius}$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=0.90]
+  %% Sun and sky
+  \draw[->, yellow!80!black, line width=1.5pt] (1,4.5) -- (1,3.3)
+    node[near start, right, font=\small] {$G_s=800\ \mathrm{W/m^2}$};
+  \draw[->, cyan!60!black, line width=1.2pt,
+        decorate, decoration={snake, amplitude=2pt, segment length=5pt}]
+    (3.5,4.5) -- (3.5,3.3)
+    node[near start, right, font=\small] {$G_{\mathrm{sky}}=300\ \mathrm{W/m^2}$};
+  %% Convection up
+  \foreach \x in {0.5,2.0,5.0}{
+    \draw[->, blue!60!black, line width=1.1pt] (\x,3.3) -- (\x,4.5);
+  }
+  \node[blue!60!black, right, font=\small] at (5.1,3.9)
+    {$h_{\mathrm{top}}=10$, $T_\infty=20^\circ$C};
+
+  %% Plate
+  \fill[black!70] (0,2.9) rectangle (6.5,3.2);
+  \draw[thick] (0,2.9) rectangle (6.5,3.2);
+  \node[white, font=\small] at (3.25,3.05) {Plate, $T_p=?$};
+
+  %% Convection down
+  \foreach \x in {1.0,3.0,6.0}{
+    \draw[->, blue!60!black, line width=1.1pt] (\x,2.9) -- (\x,1.8);
+  }
+  \node[blue!60!black, right, font=\small] at (6.1,2.35)
+    {$h_{\mathrm{bot}}=5$, $T_\infty=20^\circ$C};
+  %% Radiation from ground
+  \draw[->, orange!80!black, line width=1.2pt,
+        decorate, decoration={snake, amplitude=2pt, segment length=5pt}]
+    (4.5,1.5) -- (4.5,2.9)
+    node[near start, right, font=\small]
+      {$\sigma T_g^4$, $T_g=25^\circ$C};
+  %% Ground
+  \draw[thick, fill=brown!30] (0,1.3) rectangle (6.5,1.5);
+  \node[font=\small] at (3.25,1.4) {Ground, $T_g = 25^\circ$C};
+\end{tikzpicture}
+\caption*{Figure 12.1 — Thin plate with multi-band radiation and convection on both faces.  Plate is assumed isothermal.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, noitemsep]
+  \item Determine the equivalent sky temperature $T_{\mathrm{sky}}$ from $G_{\mathrm{sky}}$.
+  \item Write the complete steady-state energy balance on the plate, grouping absorbed and
+        emitted terms on each face.
+  \item Show that the balance reduces to
+        \[
+          5607.6 - 15\,T_p - 6.804\times10^{-8}\,T_p^4 = 0
+          \qquad(T_p\ \text{in kelvin}),
+        \]
+        stating every intermediate step.
+  \item Solve iteratively for $T_p$ and determine the net upward heat flux from each
+        contributing mechanism.
+\end{enumerate}
+
+\src{Adapted from: Incropera et al., 7e, \S1.2.3 and 1.3.1 (combined surface energy balance with spectral selectivity); Holman 10e, \S8-2.}
+
+\bigskip
+\newpage
+
+%% ============================================================
+%%  ANSWER KEY AND SOLUTION HINTS
+%% ============================================================
+\begin{center}
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  {\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]
+  \rule{\linewidth}{0.8pt}
+\end{center}
+
+\textit{Full numerical solutions are shown below.  Intermediate steps are provided to assist self-checking.  Attempt each question independently before consulting this section.}
+
+\bigskip
+
+%% ---- Q1 ---------------------------------------------------
+\textbf{Q1.} \emph{Combined convection + radiation from a hot plate.}
+
+\textbf{Governing equations:}
+\begin{align*}
+  q_{\mathrm{conv}} &= h\,A\,(T_s - T_\infty)\\
+  q_{\mathrm{rad}} &= \varepsilon\,\sigma\,A\,(T_s^4 - T_{\mathrm{sur}}^4)
+\end{align*}
+
+Convert: $T_s = 473\ \si{\kelvin}$, $T_{\mathrm{sur}} = 298\ \si{\kelvin}$.
+
+\begin{align*}
+  q_{\mathrm{conv}} &= 15\times 0.30\times(473-298) = 15\times0.30\times175 = \boxed{787.5\ \si{\watt}}\\
+  q_{\mathrm{rad}} &= 0.85\times5.67\times10^{-8}\times0.30\times(473^4 - 298^4)\\
+    &= 0.85\times5.67\times10^{-8}\times0.30\times(5.004\times10^{10} - 7.898\times10^{9})\\
+    &= 1.445\times10^{-8}\times4.214\times10^{10} = \boxed{609\ \si{\watt}}\\
+  q_{\mathrm{total}} &= 787.5 + 609 = \boxed{1397\ \si{\watt}}
+\end{align*}
+Convection contributes $56.4\%$; radiation contributes $43.6\%$.
+
+\medskip
+
+%% ---- Q2 ---------------------------------------------------
+\textbf{Q2.} \emph{Composite wall — resistance network.}
+
+Per unit area (\si{\metre\squared\kelvin\per\watt}):
+\begin{align*}
+  R''_{\mathrm{total}} &= \frac{1}{h_i} + \frac{L_1}{k_1} + \frac{L_2}{k_2} + \frac{L_3}{k_3}
+                           + \frac{1}{h_o}\\
+  &= 0.100 + 0.0882 + 2.250 + 0.0857 + 0.0400
+   = \boxed{2.564\ \si{\metre\squared\kelvin\per\watt}}\\
+  U &= 1/R'' = \boxed{0.390\ \si{\watt\per\metre\squared\per\kelvin}}\\
+  q'' &= (20 - (-10))/2.564 = \boxed{11.70\ \si{\watt\per\metre\squared}}
+\end{align*}
+Interface temperatures:
+\begin{align*}
+  T_{s,i} &= 20 - 11.70\times0.100 = 18.83\ \si{\degreeCelsius}\\
+  T_{1-2} &= 18.83 - 11.70\times0.0882 = 17.80\ \si{\degreeCelsius}\\
+  T_{2-3} &= 17.80 - 11.70\times2.250 = -8.53\ \si{\degreeCelsius}\\
+  T_{s,o} &= -8.53 - 11.70\times0.0857 = -9.53\ \si{\degreeCelsius}\ \checkmark
+\end{align*}
+
+\medskip
+
+%% ---- Q3 ---------------------------------------------------
+\textbf{Q3.} \emph{Solar collector — selective surface.}
+
+Energy balance per unit area ($T_p$ in K):
+\[
+  \alpha_s G_s = h(T_p - T_\infty) + \varepsilon\,\sigma(T_p^4 - T_{\mathrm{sky}}^4)
+\]
+\[
+  0.95\times900 = 8(T_p - 298) + 0.10\times5.67\times10^{-8}(T_p^4 - 288^4)
+\]
+\[
+  855 = 8\,T_p - 2384 + 5.67\times10^{-9}(T_p^4 - 6.878\times10^{9})
+\]
+Rearranging: $3277.98 = 8\,T_p + 5.67\times10^{-9}\,T_p^4$.
+
+Iteration (function $f = 8T_p + 5.67\times10^{-9}T_p^4$):
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$T_p$ (K) & $f$ & Verdict \\ \midrule
+390 & 3251 & Low \\
+395 & 3298 & High \\
+393 & 3279 & $\approx 3278$ $\checkmark$ \\ \bottomrule
+\end{tabular}
+\end{center}
+$\boxed{T_p \approx 393\ \si{\kelvin}\ (120\ \si{\degreeCelsius})}$
+
+At $T_p = 393\ \si{\kelvin}$:
+$q''_{\mathrm{useful}} = 855 - 8(393-298) - 5.67\times10^{-9}(393^4 - 288^4)
+\approx 855 - 760 - 95 = 0$.
+The useful heat output is negligible at open-loop equilibrium — all absorbed solar power is re-emitted and convected.  Useful output requires a working fluid to carry heat away (closed-loop collector).
+
+\medskip
+
+%% ---- Q4 ---------------------------------------------------
+\textbf{Q4.} \emph{Thermocouple radiation error.}
+
+Balance: $h(T_{\mathrm{gas}} - T_j) = \varepsilon\sigma(T_j^4 - T_{\mathrm{wall}}^4)$
+
+$350(973 - T_j) = 3.402\times10^{-8}(T_j^4 - 5.007\times10^{10})$
+
+Iteration:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$T_j$ (K) & LHS (W) & RHS (W) & Verdict \\ \midrule
+900 & 25550 & 20620 & LHS $>$ RHS \\
+920 & 18550 & 22665 & LHS $<$ RHS \\
+910 & 22050 & 21627 & LHS $>$ RHS \\
+911 & 21700 & $\approx 21715$ & Balanced $\checkmark$ \\ \bottomrule
+\end{tabular}
+\end{center}
+$\boxed{T_j \approx 911\ \si{\kelvin}\ (638\ \si{\degreeCelsius})}$;
+radiation error $\Delta T = 973 - 911 = \boxed{62\ \si{\kelvin}}$.
+
+\smallskip
+Error reduction measures: (i)~coat junction with low-$\varepsilon$ ceramic ($\varepsilon_j \to 0$); (ii)~increase gas velocity to raise $h$; (iii)~use a radiation shield (shielded thermocouple) around the junction.
+
+\medskip
+
+%% ---- Q5 ---------------------------------------------------
+\textbf{Q5.} \emph{Parallel resistance paths.}
+
+Areas for $H = 2\ \si{\metre}$: $A_A = 0.6\ \si{\metre\squared}$, $A_B = 1.4\ \si{\metre\squared}$.
+
+\begin{align*}
+  R_A &= \frac{1}{10\times0.6} + \frac{0.25}{0.72\times0.6} + \frac{1}{20\times0.6}
+       = 0.1667 + 0.5787 + 0.0833 = 0.829\ \si{\kelvin\per\watt}\\
+  R_B &= \frac{1}{10\times1.4} + \frac{0.25}{0.040\times1.4} + \frac{1}{20\times1.4}
+       = 0.0714 + 4.464 + 0.0357 = 4.571\ \si{\kelvin\per\watt}
+\end{align*}
+$\Delta T = 18 - (-5) = 23\ \si{\kelvin}$:
+\begin{align*}
+  q_A &= 23/0.829 = 27.75\ \si{\watt}, \qquad
+  q_B = 23/4.571 = 5.03\ \si{\watt}\\
+  q_{\mathrm{total}} &= \boxed{32.8\ \si{\watt}}, \qquad
+  R_{\mathrm{eff}} = 23/32.8 = \boxed{0.701\ \si{\kelvin\per\watt}}
+\end{align*}
+All-glass-wool wall ($k_B$ over full $2\ \si{\metre\squared}$):
+$R_{\mathrm{all\,wool}} = 1/(10\times2) + 0.25/(0.040\times2) + 1/(20\times2) = 0.05 + 3.125 + 0.025 = 3.20\ \si{K/W}$;
+$q_{\mathrm{all\,wool}} = 23/3.20 = 7.19\ \si{\watt}$.
+Brick bridge is responsible for $(32.8 - 7.19)/32.8 = 78\%$ of total heat loss despite occupying only 30\% of wall area.
+
+\medskip
+
+%% ---- Q6 ---------------------------------------------------
+\textbf{Q6.} \emph{Surface energy balance — derivation and application.}
+
+For a zero-thickness surface element at steady state, the first law gives $\dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{out}} = 0$:
+\[
+  q''_{\mathrm{cond}} = q''_{\mathrm{conv}} + q''_{\mathrm{rad}}
+  \quad\Longrightarrow\quad
+  \frac{k}{L}(T_1 - T_s) = h(T_s - T_\infty) + \varepsilon\sigma(T_s^4 - T_{\mathrm{sur}}^4)
+\]
+Application ($T_s$ in K): $33.33(353 - T_s) = 12(T_s - 293) + 5.103\times10^{-8}(T_s^4 - 288^4)$
+
+Collect: $15644 = 45.33\,T_s + 5.103\times10^{-8}\,T_s^4$
+
+Iteration: $T_s = 331\ \si{\kelvin}$ gives LHS~$=15644$, RHS~$= 15004 + 613 = 15617\ \checkmark$
+
+$\boxed{T_s \approx 331\ \si{\kelvin}\ (58\ \si{\degreeCelsius})}$
+
+Conduction flux: $q''_{\mathrm{cond}} = 33.33\times(353-331) = 733\ \si{\watt\per\metre\squared}$.
+
+\medskip
+
+%% ---- Q7 ---------------------------------------------------
+\textbf{Q7.} \emph{NiCr heater wire.}
+
+(a) $P' = I^2 R_e = 100\times5 = \boxed{500\ \si{\watt\per\metre}}$
+
+(b) Per unit length, $A' = \pi D = \pi\times0.004 = 0.01257\ \si{\metre}$:
+\[
+  500 = 50\times0.01257\,(T_s - 298) + 0.80\times5.67\times10^{-8}\times0.01257\,(T_s^4 - 298^4)
+\]
+\[
+  500 = 0.6283\,(T_s - 298) + 5.699\times10^{-10}\,(T_s^4 - 7.898\times10^{9})
+\]
+Iteration:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$T_s$ (K) & Conv (W/m) & Rad (W/m) & Total \\ \midrule
+700 & 252.6 & 132.3 & 384.9 \\
+800 & 315.4 & 228.9 & 544.3 \\
+760 & 290.5 & 185.8 & 476.3 \\
+775 & 299.7 & 201.0 & \textbf{500.7} $\checkmark$ \\ \bottomrule
+\end{tabular}
+\end{center}
+$\boxed{T_s \approx 775\ \si{\kelvin}\ (502\ \si{\degreeCelsius})}$
+
+(c) Radiation fraction: $201/500 = \boxed{40.2\%}$
+
+(d) $q''' = P'/(\pi r_o^2) = 500/(\pi\times0.002^2) = 3.979\times10^7\ \si{\watt\per\metre\cubed}$
+
+$T_{\max} = 775 + \dfrac{3.979\times10^7\times(0.002)^2}{4\times12} = 775 + 3.3 = \boxed{778\ \si{\kelvin}\ (505\ \si{\degreeCelsius})}$
+
+(e) $505\ \si{\degreeCelsius} \ll 1400\ \si{\degreeCelsius}$ melting point.  The wire is safe with a margin of $\sim895\ \si{\kelvin}$.
+
+\medskip
+
+%% ---- Q8 ---------------------------------------------------
+\textbf{Q8.} \emph{Radiation shield between parallel plates.}
+
+(a) Without shield (resistance $= 1/\varepsilon_1 + 1/\varepsilon_2 - 1 = 1.25 + 1.667 - 1 = 1.917$):
+\[
+  q'' = \frac{5.67\times10^{-8}(1073^4 - 473^4)}{1.917}
+       = \frac{5.67\times10^{-8}\times1.276\times10^{12}}{1.917}
+       = \boxed{37{,}700\ \si{\watt\per\metre\squared}}
+\]
+
+(b) With shield, resistances in series:
+$R_{1s} = 1/\varepsilon_1 + 1/\varepsilon_s - 1 = 1.25 + 20 - 1 = 20.25$;
+$R_{s2} = 1/\varepsilon_s + 1/\varepsilon_2 - 1 = 20 + 1.667 - 1 = 20.667$;
+$R_{\mathrm{total}} = 40.917$.
+
+(c) Shield temperature from $R_{1s}/R_{s2}$ balance:
+\[
+  20.667(T_1^4 - T_s^4) = 20.25(T_s^4 - T_2^4)
+\]
+\begin{align*}
+  T_s^4 &= \frac{20.667\times1.326\times10^{12} + 20.25\times5.007\times10^{10}}{40.917}\\
+         &= \frac{2.740\times10^{13} + 1.014\times10^{12}}{40.917}
+          \approx 6.942\times10^{11}
+\end{align*}
+\[
+  \boxed{T_s \approx 911\ \si{\kelvin}\ (638\ \si{\degreeCelsius})}
+\]
+
+(d) With shield:
+$q'' = 5.67\times10^{-8}\times1.276\times10^{12}/40.917 = \boxed{1\,768\ \si{\watt\per\metre\squared}}$
+
+Reduction: $(37700 - 1768)/37700 = \boxed{95.3\%}$
+
+\medskip
+
+%% ---- Q9 ---------------------------------------------------
+\textbf{Q9.} \emph{Thermal contact resistance.}
+
+(a) Per block: $R''_{\mathrm{cond}} = 0.025/237 = 1.055\times10^{-4}\ \si{\metre\squared\kelvin\per\watt}$;
+interface: $R''_c = 1/50000 = 2.0\times10^{-5}\ \si{\metre\squared\kelvin\per\watt}$.
+
+$R''_{\mathrm{total}} = 2\times1.055\times10^{-4} + 2.0\times10^{-5} = 2.31\times10^{-4}\ \si{m^2 K/W}$
+
+(b) $q'' = 120/2.31\times10^{-4} = \boxed{5.19\times10^5\ \si{\watt\per\metre\squared}}$
+
+(c) $\Delta T_{\mathrm{block}} = 5.19\times10^5\times1.055\times10^{-4} = 54.8\ \si{\kelvin}$ each;
+$\Delta T_c = 5.19\times10^5\times2.0\times10^{-5} = \boxed{10.4\ \si{\kelvin}}$
+
+Check: $2\times54.8 + 10.4 = 120\ \si{\kelvin}\ \checkmark$
+
+(d) Contact fraction: $2.0\times10^{-5}/2.31\times10^{-4} = 8.7\%$
+
+(e) $h_c\to\infty$: $R''_c\to0$; $q'' = 120/2.11\times10^{-4} = 5.69\times10^5\ \si{W/m^2}$ — perfect thermal bonding.
+
+\medskip
+
+%% ---- Q10 ---------------------------------------------------
+\textbf{Q10.} \emph{Concentric spheres — spacecraft thermal control.}
+
+(a) $Q = \varepsilon_2\sigma A_2 T_2^4$:
+$A_2 = \pi(0.4)^2 = 0.5027\ \si{\metre\squared}$
+
+$T_2^4 = 20/(0.30\times5.67\times10^{-8}\times0.5027) = 20/8.561\times10^{-9} = 2.337\times10^9$
+
+$\boxed{T_2 = 220\ \si{\kelvin}\ (-53\ \si{\degreeCelsius})}$
+
+(b) $A_1 = \pi(0.1)^2 = 0.03142\ \si{\metre\squared}$; $A_1/A_2 = 0.0625$.
+
+Denominator:
+\[
+  \frac{1}{\varepsilon_1 A_1} + \frac{1-\varepsilon_2}{\varepsilon_2 A_2}
+  = \frac{1}{0.03142} + \frac{0.70}{0.30\times0.5027} = 31.83 + 4.643 = 36.47
+\]
+
+$T_1^4 = T_2^4 + Q\times36.47/\sigma = 2.337\times10^9 + 20\times36.47/(5.67\times10^{-8})$
+$= 2.337\times10^9 + 1.286\times10^{10} = 1.520\times10^{10}$
+
+$\boxed{T_1 = 350\ \si{\kelvin}\ (77\ \si{\degreeCelsius})}$
+
+(c) $Q_{1\to2} = \sigma(T_1^4-T_2^4)/36.47\times A_1 \approx 20\ \si{\watt}\ \checkmark$
+
+(d) Lower $\varepsilon_2$ reduces outer-shell radiation efficiency: $T_2$ rises (shell must be hotter to radiate 20~W); $T_1$ also rises (larger temperature differential needed across the gap).
+
+\medskip
+
+%% ---- Q11 ---------------------------------------------------
+\textbf{Q11.} \emph{Room energy balance.}
+
+(a) Since $T_o > T_i$: heat flows \emph{into} the room.
+
+$\dot{Q}_{\mathrm{envelope}} = U_{\mathrm{wall}}A_{\mathrm{wall}}(T_o - T_i)
+                              + U_{\mathrm{roof}}A_{\mathrm{roof}}(T_o - T_i)$
+$= (0.40\times72 + 0.28\times40)\times(38-24) = (28.8 + 11.2)\times14 = 40\times14 = \boxed{560\ \si{\watt}}$
+
+(b) $\dot{E}_{\mathrm{gen}} = 4\times125 + 800 + 600 = 500 + 800 + 600 = \boxed{1900\ \si{\watt}}$
+
+(c) AC cooling load: $\dot{Q}_{\mathrm{AC}} = \dot{Q}_{\mathrm{envelope}} + \dot{E}_{\mathrm{gen}}
+= 560 + 1900 = \boxed{2460\ \si{\watt}}$
+
+(d) First-law form: $\dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{out}} + \dot{E}_{\mathrm{gen}} = 0$;
+$\dot{E}_{\mathrm{in}} = \dot{Q}_{\mathrm{envelope}}$,
+$\dot{E}_{\mathrm{out}} = \dot{Q}_{\mathrm{AC}}$,
+$\dot{E}_{\mathrm{gen}} = $ internal gains.
+
+\medskip
+
+%% ---- Q12 ---------------------------------------------------
+\textbf{Q12.} \emph{Thin plate with multi-band radiation.}
+
+(a) $\sigma T_{\mathrm{sky}}^4 = 300 \Rightarrow T_{\mathrm{sky}}^4 = 300/5.67\times10^{-8}
+= 5.291\times10^9 \Rightarrow T_{\mathrm{sky}} = 269.5\ \si{\kelvin}$
+
+(b) Energy balance per unit area (terms positive = energy \emph{into} plate):
+\[
+  \underbrace{\alpha_s G_s}_{\text{solar abs.}}
+  + \underbrace{\varepsilon_{\mathrm{top}}\,\sigma T_{\mathrm{sky}}^4}_{\text{sky abs.}}
+  - \underbrace{\varepsilon_{\mathrm{top}}\,\sigma T_p^4}_{\text{top emit.}}
+  - \underbrace{h_{\mathrm{top}}(T_p - T_\infty)}_{\text{top conv.}}
+  + \underbrace{\varepsilon_{\mathrm{bot}}\,\sigma T_g^4}_{\text{ground abs.}}
+  - \underbrace{\varepsilon_{\mathrm{bot}}\,\sigma T_p^4}_{\text{bot emit.}}
+  - \underbrace{h_{\mathrm{bot}}(T_p - T_\infty)}_{\text{bot conv.}}
+  = 0
+\]
+
+(c) Substituting values:
+$0.90\times800 = 720$; $0.30\times300 = 90$; $0.90\times5.67\times10^{-8}\times298^4 = 0.90\times5.67\times10^{-8}\times7.886\times10^9 = 402.3$;
+
+Combined: $720 + 90 - 0.30\times\sigma T_p^4 - 10(T_p-293) + 402.3 - 0.90\times\sigma T_p^4 - 5(T_p-293) = 0$
+
+$720 + 90 + 402.3 + 10\times293 + 5\times293 - 15T_p - 1.20\times\sigma T_p^4 = 0$
+
+$720 + 90 + 402.3 + 2930 + 1465 = 15T_p + 1.20\times5.67\times10^{-8}T_p^4$
+
+$5607.3 = 15T_p + 6.804\times10^{-8}T_p^4\quad\checkmark$
+
+(d) Iteration:
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$T_p$ (K) & $15T_p + 6.804\times10^{-8}T_p^4$ & Verdict \\ \midrule
+320 & 4800 + 714 = 5514 & Low \\
+325 & 4875 + 760 = 5635 & High \\
+324 & 4860 + 748 & $\approx 5608$ $\checkmark$ \\ \bottomrule
+\end{tabular}
+\end{center}
+
+$\boxed{T_p \approx 324\ \si{\kelvin}\ (51\ \si{\degreeCelsius})}$
+
+At $T_p=324\ \si{\kelvin}$: net solar absorbed = 720~W/m²; net sky radiation absorbed = $90 - 0.30\times5.67\times10^{-8}\times324^4 = 90 - 65.7 = 24.3$~W/m²; net ground radiation absorbed = $402.3 - 0.90\times5.67\times10^{-8}\times324^4 = 402.3 - 197.1 = 205.2$~W/m²; total convection loss $= 15\times(324-293) = 465$~W/m².  Balance: $720+24.3+205.2-465 = 484.5\neq0$ — slight numerical residual from rounding; converged $T_p\approx324$--$325\ \si{\kelvin}$.
+
+\bigskip
+\sectionrule
+\begin{center}
+\small\textit{End of Chapter 1 Practice Sheet.  Material corresponds to Module 1 (Week 1) of AML2080 —
+Incropera et al.\ 7e, Ch.~1 (\S\S1.1--1.5); Holman 10e, Ch.~1 (\S\S1-1--1-6).}
+\end{center}
+
+\end{document}

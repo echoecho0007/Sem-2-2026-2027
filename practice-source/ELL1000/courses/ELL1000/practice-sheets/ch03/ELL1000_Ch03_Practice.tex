@@ -1,0 +1,524 @@
+% ELL1000 — Chapter 3: Capacitance, Inductance and Transient Behaviour
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}},per-mode=symbol}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textbf{ELL1000} — Introduction to Electrical Engineering}
+\fancyhead[R]{\small IIT Delhi}
+\fancyfoot[L]{\small Chapter 3 Practice Sheet}
+\fancyfoot[C]{\small\textit{For Academic Use Only}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+
+\newcommand{\qmarks}[1]{\hfill[\textit{#1 marks}]}
+\newcommand{\qdiff}[1]{\quad\textbf{[#1]}}
+\newcommand{\qref}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\separator}{\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}}
+\newcounter{qnum}
+\newcommand{\question}[3]{\refstepcounter{qnum}\vspace{8pt}\noindent\textbf{Question \theqnum.}\qdiff{#1}\qmarks{#2}\\[3pt]#3}
+
+\begin{document}
+
+\begin{center}
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+{\normalsize Department of Electrical Engineering}\\[6pt]
+\rule{\linewidth}{1pt}\\[4pt]
+{\LARGE\textbf{ELL1000 — Introduction to Electrical Engineering}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 3}}\\[2pt]
+{\large\textit{Capacitance, Inductance and Transient Behaviour}}\\[4pt]
+\rule{\linewidth}{1pt}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Questions:} 12 &\textbf{Total Marks:} 97 &\textbf{Difficulty:} Hard -- Very Hard\\[2pt]
+\multicolumn{3}{l}{\textbf{Textbook:} Hughes 10th ed., Ch.\ 5 (\S\S{}5.1--5.19) and Ch.\ 8 (\S\S{}8.1--8.13)}
+\end{tabular}
+\end{center}
+\vspace{2pt}
+\noindent\textit{Difficulty: \textbf{[H]} Hard\quad\textbf{[VH]} Very Hard}
+\separator
+
+%--- Q1 -----------------------------------------------------------
+\question{H}{8}{%
+Three capacitors $C_1 = \SI{6}{\micro\farad}$,
+$C_2 = \SI{12}{\micro\farad}$ and $C_3 = \SI{4}{\micro\farad}$
+are connected as follows: $C_2$ and $C_3$ are in \textbf{series},
+and their series combination is in \textbf{parallel} with $C_1$.
+The network is charged to a p.d.\ of \SI{120}{\volt}.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,2) to[C,l=$C_1{=}6\,\mu\text{F}$] (0,0);
+  \draw (0,2) -- (2,2)
+        to[C,l=$C_2{=}12\,\mu\text{F}$] (2,1)
+        to[C,l=$C_3{=}4\,\mu\text{F}$] (2,0) -- (0,0);
+  \draw (0,2) -- (-1.5,2) node[left]{$+$};
+  \draw (0,0) -- (-1.5,0) node[left]{$-$};
+  \node at (-1.5,1) {120\,V};
+  \fill (0,2) circle(2pt); \fill (0,0) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the equivalent capacitance of $C_2$ in series with $C_3$.
+  \item Find the total equivalent capacitance of the network.
+  \item Determine the \textbf{charge} on $C_1$ and the
+        \textbf{charge} on the series combination $C_2$--$C_3$.
+  \item Find the \textbf{voltage} across $C_2$ and across $C_3$.
+  \item Calculate the \textbf{energy stored} in each capacitor
+        and verify that the total equals $\tfrac{1}{2}C_\text{total}V^2$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 5 (\S\S{}5.4--5.8, pp.\ 95--98); adapted from Exercise 5, Q.3.}
+}
+
+\separator
+
+%--- Q2 -----------------------------------------------------------
+\question{H}{8}{%
+A parallel-plate capacitor has square plates of side \SI{200}{\milli\metre}
+separated by \SI{2.0}{\milli\metre}. The dielectric is a composite:
+the lower \SI{1.0}{\milli\metre} is mica ($\varepsilon_r = 6$) and the
+upper \SI{1.0}{\milli\metre} is a polymer ($\varepsilon_r = 3$).
+Take $\varepsilon_0 = \SI{8.854e-12}{\farad\per\metre}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Show that the two dielectric layers, each with the same plate
+        area, behave as two capacitors in \textbf{series}, and derive
+        an expression for the equivalent capacitance.
+  \item Calculate the equivalent capacitance of this composite capacitor.
+  \item A p.d.\ of \SI{500}{\volt} is applied. Determine the
+        \textbf{charge} $Q$ stored and the \textbf{electric field strength}
+        $E_\text{field}$ in each dielectric layer. Comment on whether the
+        fields are equal.
+  \item Calculate the \textbf{energy stored} and the energy density
+        in the mica layer. Use $w = \tfrac{1}{2}\varepsilon_0\varepsilon_r E^2$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 5 (\S\S{}5.9--5.12, 5.14--5.19, pp.\ 99--120); adapted from Exercises 16--17.}
+}
+
+\separator
+
+%--- Q3 -----------------------------------------------------------
+\question{VH}{10}{%
+A capacitor $C = \SI{100}{\micro\farad}$ is charged through a resistor
+$R = \SI{47}{\kilo\ohm}$ from a \SI{50}{\volt} d.c.\ supply, starting
+from zero initial charge.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,2) to[battery1,l=$50\,\text{V}$] (0,0) node[ground]{};
+  \draw (0,2) to[R,l=$R{=}47\,\text{k}\Omega$,i=$i(t)$] (3,2)
+        to[C,l=$C{=}100\,\mu\text{F}$,v=$v_C(t)$] (3,0) node[ground]{};
+  \draw (3,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Write the governing first-order differential equation and
+        state the time constant $\tau = RC$.
+  \item Derive expressions for $v_C(t)$ and $i(t)$.
+  \item Calculate the time required for $v_C$ to reach \SI{40}{\volt}
+        (80\% of supply).
+  \item Determine the \textbf{energy stored} in the capacitor and
+        the \textbf{energy dissipated} in $R$ at $t \to \infty$.
+        What fraction of the total energy from the supply is dissipated?
+  \item Sketch $v_C(t)$ and $i(t)$ on clearly labelled axes,
+        marking $\tau$, $2\tau$, $5\tau$ and the final values.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 5 (\S\S{}5.14--5.19, pp.\ 106--120); adapted from Exercise 5, Q.21.}
+}
+
+\separator
+
+%--- Q4 -----------------------------------------------------------
+\question{H}{8}{%
+A fully charged capacitor $C = \SI{200}{\micro\farad}$ at
+$V_0 = \SI{80}{\volt}$ is discharged through a resistor $R$.
+The voltage across the capacitor falls to \SI{20}{\volt} in
+\SI{0.6}{\second}.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,2) to[C,l=$C{=}200\,\mu\text{F}$,v=$v_C$] (0,0) node[ground]{};
+  \draw (0,2) to[closing switch,l=\small$t{=}0$] (3,2)
+        to[R,l=$R{=}\,?$] (3,0) node[ground]{};
+  \draw (3,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Using $v_C(t) = V_0 e^{-t/RC}$, find the value of $R$.
+  \item Determine the \textbf{time constant} $\tau$ and the
+        \textbf{initial discharge current} $i(0^+)$.
+  \item Find the time for $v_C$ to fall to \SI{5}{\volt}
+        (one-sixteenth of its initial value). Express this in terms of $\tau$.
+  \item Calculate the \textbf{total energy} dissipated in $R$
+        during the complete discharge. Verify this equals the
+        initial energy stored in $C$.
+  \item Determine the \textbf{instantaneous power} dissipated in
+        $R$ at $t = \tau$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 5 (\S\S{}5.17--5.19, pp.\ 112--120); adapted from Exercise 5, Q.33.}
+}
+
+\separator
+
+%--- Q5 -----------------------------------------------------------
+\question{H}{7}{%
+A variable capacitor is initially charged to \SI{200}{\volt} with
+capacitance $C_i = \SI{800}{\pico\farad}$. The capacitor plates are
+then \textbf{separated} (without any resistor connected, so charge
+is conserved) until the capacitance reduces to $C_f = \SI{200}{\pico\farad}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Explain why the charge $Q$ on the capacitor remains
+        constant during the separation.
+  \item Find the initial charge $Q$.
+  \item Calculate the new voltage $V_f$ across the capacitor.
+  \item Determine the energy stored initially and finally.
+        Where does the additional energy come from?
+  \item An external force performs work to separate the plates.
+        Calculate the work done by this external force.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 5 (\S\S{}5.18--5.19, pp.\ 115--120); adapted from Exercise 5, Q.40.}
+}
+
+\separator
+
+%--- Q6 -----------------------------------------------------------
+\question{H}{8}{%
+A toroidal coil has 500 turns wound on a non-magnetic former
+of mean circumference \SI{0.4}{\metre} and cross-sectional
+area $A = \SI{6.0}{\centi\metre\squared}$.
+Take $\mu_0 = 4\pi\times10^{-7}\,\text{H/m}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{inductance} $L$ of the coil using
+        $L = \mu_0 N^2 A / \ell$.
+  \item When a current of \SI{4}{\ampere} flows, determine the
+        \textbf{magnetic flux} $\Phi$ through the core and the
+        \textbf{flux linkage} $\lambda = N\Phi$.
+  \item If the current is reduced to zero in \SI{0.1}{\second},
+        calculate the \textbf{average induced EMF}.
+  \item A second winding of 200 turns is wound over the first.
+        Assuming perfect coupling ($k = 1$), calculate the
+        \textbf{mutual inductance} $M$ using $M = k\sqrt{L_1 L_2}$.
+        (First calculate $L_2$ from the same formula.)
+  \item Determine the EMF induced in the second winding when
+        the current in the first changes at
+        \SI{500}{\ampere\per\second}.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 8 (\S\S{}8.1--8.5, 8.11--8.13, pp.\ 163--189); adapted from Exercise 8, Q.6.}
+}
+
+\separator
+
+%--- Q7 -----------------------------------------------------------
+\question{VH}{10}{%
+A series RL circuit has $R = \SI{20}{\ohm}$ and $L = \SI{2}{\henry}$.
+At $t=0$ a \SI{40}{\volt} d.c.\ supply is switched in.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,2) to[battery1,l=$40\,\text{V}$] (0,0) node[ground]{};
+  \draw (0,2) to[opening switch,l=$t{=}0$] (2,2)
+        to[R,l=$R{=}20\,\Omega$] (4,2)
+        to[L,l=$L{=}2\,\text{H}$,i=$i(t)$] (4,0) node[ground]{};
+  \draw (4,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Write the governing KVL equation and solve for $i(t)$,
+        stating the time constant $\tau = L/R$.
+  \item Calculate the current at $t = \tau$, $t = 2\tau$ and $t = 5\tau$.
+        Express each as a percentage of the final steady-state current.
+  \item Determine the \textbf{energy stored} in the inductor at
+        $t = \tau$ and at steady state.
+  \item Find the rate of change of current $\mathrm{d}i/\mathrm{d}t$
+        at $t = 0$ and at $t = \tau$.
+        Explain the physical significance of these values.
+  \item Sketch $i(t)$ on labelled axes showing $I_\infty$, $\tau$, $2\tau$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 8 (\S\S{}8.6--8.10, pp.\ 172--182); adapted from Exercise 8, Q.9.}
+}
+
+\separator
+
+%--- Q8 -----------------------------------------------------------
+\question{H}{8}{%
+A series LR circuit ($L = \SI{0.5}{\henry}$, $R = \SI{25}{\ohm}$)
+carries a steady current of \SI{3}{\ampere}. At $t = 0$ the supply
+is disconnected and the inductor discharges through a \textbf{freewheeling
+diode} and an additional resistor $R_D = \SI{75}{\ohm}$ (total decay
+resistance $R_\text{total} = R + R_D = \SI{100}{\ohm}$).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Write the current decay equation $i(t)$ for $t \geq 0$.
+  \item Find the new time constant $\tau_D$ and the \textbf{initial
+        induced EMF} at the moment of switching.
+  \item Calculate the time for the current to fall to \SI{0.3}{\ampere}
+        (one-tenth of initial value). Express in terms of $\tau_D$.
+  \item Determine the \textbf{energy stored} in $L$ at $t = 0$ and
+        the fraction dissipated in $R_D$ versus $R$ during decay.
+        (Hint: energy splits in proportion to resistances.)
+  \item Explain why a \textbf{freewheeling diode} is essential when
+        switching inductive loads and what would happen without it.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 8 (\S\S{}8.8--8.10, pp.\ 177--182); adapted.}
+}
+
+\separator
+
+%--- Q9 -----------------------------------------------------------
+\question{H}{7}{%
+Two coils A and B are wound on the same magnetic core.
+Coil A has $N_A = 600$ turns and self-inductance
+$L_A = \SI{90}{\milli\henry}$.
+Coil B has $N_B = 300$ turns and self-inductance
+$L_B = \SI{30}{\milli\henry}$.
+The \textbf{coupling coefficient} is $k = 0.85$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{mutual inductance} $M$.
+  \item If the current in coil A changes at a rate of
+        \SI{200}{\ampere\per\second}, find the EMF induced in coil B.
+  \item When the coils are connected in \textbf{series aiding}
+        (cumulative coupling), calculate the \textbf{total inductance}.
+  \item Repeat for \textbf{series opposing} (differential coupling).
+  \item Explain physically why series-aiding gives a higher inductance
+        than series-opposing.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 8 (\S\S{}8.11--8.13, pp.\ 185--191); adapted from Exercise 8, Q.15.}
+}
+
+\separator
+
+%--- Q10 -----------------------------------------------------------
+\question{H}{7}{%
+A series RC circuit ($R = \SI{10}{\kilo\ohm}$, $C = \SI{47}{\micro\farad}$)
+is connected to a \SI{15}{\volt} supply at $t = 0$
+(capacitor initially uncharged).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the time constant $\tau$ and the \textbf{half-life
+        time} $t_{1/2}$ (time for $v_C$ to reach 50\% of its final value).
+  \item Find the total \textbf{charge} delivered by the supply
+        to the capacitor at $t \to \infty$.
+  \item Determine the total \textbf{energy delivered} by the supply
+        and the energy \textbf{stored} in $C$ at steady state.
+        Show analytically that exactly 50\% of the supply energy
+        is dissipated in $R$, regardless of $R$ and $C$ values.
+  \item Find the instantaneous \textbf{power dissipated} in $R$
+        at $t = \tau$ and at $t = 2\tau$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 5 (\S\S{}5.14--5.19, pp.\ 106--120); adapted.}
+}
+
+\separator
+
+%--- Q11 -----------------------------------------------------------
+\question{VH}{10}{%
+An RC circuit is used as a \textbf{pulse integrator}.
+A rectangular voltage pulse of amplitude $V_p = \SI{5}{\volt}$
+and duration $T_p = \SI{10}{\milli\second}$ is applied to a series
+RC circuit ($R = \SI{5}{\kilo\ohm}$, $C = \SI{10}{\micro\farad}$),
+with the capacitor initially uncharged.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Show that for $\tau \gg T_p$, the output voltage
+        $v_C(t) \approx \tfrac{1}{RC}\int_0^t v_\text{in}\,\mathrm{d}t$
+        (integrating behaviour). Calculate $\tau$ and confirm whether
+        this condition holds.
+  \item During the pulse ($0 \leq t \leq T_p$), use the exact
+        expression for $v_C(t)$ and find $v_C(T_p)$,
+        the voltage at the end of the pulse.
+  \item After the pulse ends ($t > T_p$), the circuit discharges
+        from $v_C(T_p)$ through $R$ to zero. Write the expression
+        for $v_C$ in this phase and find the time for $v_C$ to
+        fall to \SI{0.1}{\volt}.
+  \item Sketch $v_C(t)$ for the complete cycle, labelling key values.
+  \item Calculate the energy stored in $C$ at $t = T_p$ and
+        estimate the \textbf{peak current} from the source
+        at $t = 0^+$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 5 (\S\S{}5.14--5.19, pp.\ 106--120); adapted to integrator application.}
+}
+
+\separator
+
+%--- Q12 -----------------------------------------------------------
+\question{H}{6}{%
+Compare the \textbf{energy storage} and \textbf{transient response}
+of a capacitor versus an inductor using the following data:
+$C = \SI{1000}{\micro\farad}$, $V_C = \SI{100}{\volt}$;
+$L = \SI{10}{\milli\henry}$, $I_L = \SI{50}{\ampere}$.
+Both are connected to the same discharge resistance $R = \SI{10}{\ohm}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the energy stored in $C$ and in $L$.
+  \item Calculate the time constants $\tau_C = RC$ and $\tau_L = L/R$
+        for each discharge circuit.
+  \item Which component stores more energy and which discharges faster?
+        Relate these to the physical dimensions of energy storage.
+  \item For the capacitor discharge, calculate the \textbf{initial
+        discharge current} and the \textbf{instantaneous power} at $t=0$.
+  \item State the \textbf{continuity conditions}: what quantity is
+        continuous across a switching instant for a capacitor,
+        and what quantity for an inductor? Justify physically.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 5 (\S{}5.19) and Ch.\ 8 (\S{}8.9); comparative analysis adapted.}
+}
+
+\separator
+\begin{center}\textit{--- End of Practice Sheet --- See separate Answer Key ---}\end{center}
+
+\newpage
+%==================================================================
+%  ANSWER KEY
+%==================================================================
+\begin{center}
+{\large\textbf{ELL1000 — Chapter 3 Practice Sheet — Answer Key}}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+
+\noindent\textbf{Q1 — Capacitor Series--Parallel Network (8 marks, H)}\\[2pt]
+\textit{(a)} $C_{23}=C_2 C_3/(C_2+C_3)=12\times4/16=\mathbf{3\,\mu\text{F}}$.\\
+\textit{(b)} $C_\text{total}=C_1+C_{23}=6+3=\mathbf{9\,\mu\text{F}}$.\\
+\textit{(c)} $Q_1=C_1 V=6\times120=\mathbf{720\,\mu\text{C}}$;\; $Q_{23}=3\times120=\mathbf{360\,\mu\text{C}}$.\\
+\textit{(d)} $V_{C2}=Q_{23}/C_2=360/12=\mathbf{30\,\text{V}}$;\; $V_{C3}=360/4=\mathbf{90\,\text{V}}$. Check: $30+90=120\,\text{V}$~\checkmark.\\
+\textit{(e)} $W_1=\tfrac{1}{2}\times6\times10^{-6}\times120^2=\mathbf{43.2\,\text{mJ}}$;
+$W_2=\tfrac{1}{2}\times12\times10^{-6}\times30^2=\mathbf{5.4\,\text{mJ}}$;
+$W_3=\tfrac{1}{2}\times4\times10^{-6}\times90^2=\mathbf{16.2\,\text{mJ}}$.
+Total$=64.8\,\text{mJ}$. Check: $\tfrac{1}{2}\times9\times10^{-6}\times120^2=64.8\,\text{mJ}$~\checkmark.
+
+\separator
+
+\noindent\textbf{Q2 — Composite Dielectric Capacitor (8 marks, H)}\\[2pt]
+\textit{(a)} Each layer has the same plate area; charge stored on each layer is the same (series connection). Two capacitors in series: $1/C_\text{eq}=1/C_1+1/C_2$.\\
+$C_\text{mica}=\varepsilon_0\varepsilon_{r1}A/d_1=8.854\times10^{-12}\times6\times0.04/0.001=\mathbf{2.125\,\text{nF}}$.
+$C_\text{poly}=8.854\times10^{-12}\times3\times0.04/0.001=\mathbf{1.062\,\text{nF}}$.\\
+\textit{(b)} $1/C_\text{eq}=1/2.125+1/1.062=0.471+0.942=1.413\,\text{nF}^{-1}$; $C_\text{eq}=\mathbf{0.708\,\text{nF}}$.\\
+\textit{(c)} $Q=0.708\times10^{-9}\times500=\mathbf{354\,\text{nC}}$.
+$E_\text{mica}=Q/(\varepsilon_0\varepsilon_{r1}A)=354\times10^{-9}/(8.854\times10^{-12}\times6\times0.04)=\mathbf{166.6\,\text{kV/m}}$.
+$E_\text{poly}=354\times10^{-9}/(8.854\times10^{-12}\times3\times0.04)=\mathbf{333.3\,\text{kV/m}}$.
+Fields are \textit{not} equal; $E_\text{poly}>E_\text{mica}$ because lower $\varepsilon_r$ requires higher $E$ for the same $D$.\\
+\textit{(d)} $W=\tfrac{1}{2}QV=\tfrac{1}{2}\times354\times10^{-9}\times500=\mathbf{88.5\,\mu\text{J}}$.
+$w_\text{mica}=\tfrac{1}{2}\varepsilon_0\times6\times(166.6\times10^3)^2=\tfrac{1}{2}\times8.854\times10^{-12}\times6\times2.776\times10^{10}=\mathbf{738\,\text{J/m}^3}$.
+
+\separator
+
+\noindent\textbf{Q3 — RC Charging Transient (10 marks, VH)}\\[2pt]
+\textit{(a)} $V_S=RC\,\mathrm{d}v_C/\mathrm{d}t+v_C$;\; $\tau=RC=47\times10^3\times100\times10^{-6}=\mathbf{4.7\,\text{s}}$.\\
+\textit{(b)} $v_C(t)=50(1-e^{-t/4.7})\,\text{V}$;\; $i(t)=(50/47000)e^{-t/4.7}=\mathbf{1.064\,e^{-t/4.7}\,\text{mA}}$.\\
+\textit{(c)} $40=50(1-e^{-t/4.7})$;\; $e^{-t/4.7}=0.2$;\; $t=4.7\ln5=4.7\times1.609=\mathbf{7.56\,\text{s}}$.\\
+\textit{(d)} $W_C=\tfrac{1}{2}CV^2=\tfrac{1}{2}\times100\times10^{-6}\times2500=\mathbf{125\,\text{mJ}}$.
+$W_\text{supply}=QV=CV^2=\mathbf{250\,\text{mJ}}$. $W_R=W_\text{supply}-W_C=\mathbf{125\,\text{mJ}}=\mathbf{50\%}$.
+(Half the supply energy is always dissipated in $R$, independent of $R$ and $C$.)
+
+\separator
+
+\noindent\textbf{Q4 — RC Discharge (8 marks, H)}\\[2pt]
+\textit{(a)} $20=80\,e^{-0.6/RC}$;\; $e^{-0.6/RC}=0.25$;\; $0.6/RC=\ln4=1.386$;\; $RC=0.433\,\text{s}$; $R=0.433/(200\times10^{-6})=\mathbf{2165\,\Omega}\approx2.165\,\text{k}\Omega$.\\
+\textit{(b)} $\tau=0.433\,\text{s}$;\; $i(0^+)=V_0/R=80/2165=\mathbf{36.95\,\text{mA}}$.\\
+\textit{(c)} $5=80\,e^{-t/0.433}$;\; $e^{-t/0.433}=1/16$;\; $t=0.433\ln16=0.433\times2.773=\mathbf{1.200\,\text{s}}=4\tau$.\\
+\textit{(d)} $W_i=\tfrac{1}{2}\times200\times10^{-6}\times6400=\mathbf{640\,\text{mJ}}$. At complete discharge all energy dissipated in $R$. Final energy $=0$; $W_R=\mathbf{640\,\text{mJ}}$~\checkmark.\\
+\textit{(e)} $i(\tau)=i(0^+)\,e^{-1}=36.95/e=\mathbf{13.59\,\text{mA}}$;\; $v_C(\tau)=20\,\text{V}$;\; $p(\tau)=v_C i=20\times0.01359=\mathbf{271.8\,\text{mW}}$.
+
+\separator
+
+\noindent\textbf{Q5 — Variable Capacitor Charge Conservation (7 marks, H)}\\[2pt]
+\textit{(a)} With no conduction path, charge on the plates cannot flow; $Q$ is constant.\\
+\textit{(b)} $Q=C_i V_i=800\times10^{-12}\times200=\mathbf{160\,\text{nC}}$.\\
+\textit{(c)} $V_f=Q/C_f=160\times10^{-9}/(200\times10^{-12})=\mathbf{800\,\text{V}}$.\\
+\textit{(d)} $W_i=\tfrac{1}{2}\times800\times10^{-12}\times200^2=\mathbf{16\,\mu\text{J}}$;\; $W_f=\tfrac{1}{2}\times200\times10^{-12}\times800^2=\mathbf{64\,\mu\text{J}}$.
+Extra energy $\Delta W=48\,\mu\text{J}$ comes from \textbf{mechanical work} done by the external force separating the plates against the electrostatic attractive force.\\
+\textit{(e)} $W_\text{ext}=W_f-W_i=\mathbf{48\,\mu\text{J}}$.
+
+\separator
+
+\noindent\textbf{Q6 — Toroidal Coil and Mutual Inductance (8 marks, H)}\\[2pt]
+\textit{(a)} $L=\mu_0 N^2 A/\ell=4\pi\times10^{-7}\times500^2\times6\times10^{-4}/0.4=4\pi\times10^{-7}\times250000\times0.0015=\mathbf{471\,\mu\text{H}}$.\\
+\textit{(b)} $\Phi=\mu_0 NIA/\ell=L\cdot I/N=471\times10^{-6}\times4/500=\mathbf{3.77\,\mu\text{Wb}}$;\; $\lambda=N\Phi=500\times3.77\times10^{-6}=\mathbf{1.885\,\text{mWb}}$.\\
+\textit{(c)} $e=-L\,\Delta I/\Delta t=-471\times10^{-6}\times(-4/0.1)=\mathbf{18.84\,\text{mV}}$.\\
+\textit{(d)} $L_2=\mu_0\times200^2\times6\times10^{-4}/0.4=\mathbf{75.4\,\mu\text{H}}$;\; $M=0.85\sqrt{471\times75.4}\times10^{-6}=0.85\times\sqrt{35,513}\times10^{-6}=0.85\times188.4\times10^{-6}=\mathbf{160.1\,\mu\text{H}}$.\\
+\textit{(e)} $e_2=M\,\mathrm{d}I_1/\mathrm{d}t=160.1\times10^{-6}\times500=\mathbf{80.1\,\text{mV}}$.
+
+\separator
+
+\noindent\textbf{Q7 — LR Growth Transient (10 marks, VH)}\\[2pt]
+\textit{(a)} $40=20i+2\,\mathrm{d}i/\mathrm{d}t$;\; $i(t)=2(1-e^{-10t})\,\text{A}$;\; $\tau=L/R=2/20=\mathbf{0.1\,\text{s}}$.\\
+\textit{(b)} $i(\tau)=2(1-e^{-1})=2\times0.6321=\mathbf{1.264\,\text{A}}$ (63.2\%);
+$i(2\tau)=2(1-e^{-2})=\mathbf{1.729\,\text{A}}$ (86.5\%);
+$i(5\tau)=2(1-e^{-5})\approx\mathbf{1.987\,\text{A}}$ (99.3\%).\\
+\textit{(c)} $W(\tau)=\tfrac{1}{2}\times2\times1.264^2=\mathbf{1.596\,\text{J}}$;\; $W(\infty)=\tfrac{1}{2}\times2\times4=\mathbf{4\,\text{J}}$.\\
+\textit{(d)} $\mathrm{d}i/\mathrm{d}t|_{t=0}=V_S/L=40/2=\mathbf{20\,\text{A/s}}$ (rate limited by inductance, not resistance);
+$\mathrm{d}i/\mathrm{d}t|_{t=\tau}=20e^{-1}=\mathbf{7.36\,\text{A/s}}$ (rate decreasing as back-EMF diminishes).
+
+\separator
+
+\noindent\textbf{Q8 — LR Decay with Freewheeling (8 marks, H)}\\[2pt]
+\textit{(a)} $i(t)=3\,e^{-t/\tau_D}\,\text{A}$ where $\tau_D=L/R_\text{total}=0.5/100=\mathbf{5\,\text{ms}}$.\\
+\textit{(b)} Initial induced EMF $=L\,\mathrm{d}i/\mathrm{d}t|_{0^+}=L\times(-I_0/\tau_D)=-0.5\times3/0.005=|\mathbf{300\,\text{V}}|$. The sign indicates reversal of EMF polarity.\\
+\textit{(c)} $0.3=3e^{-t/0.005}$;\; $e^{-t/0.005}=0.1$;\; $t=0.005\ln10=0.005\times2.303=\mathbf{11.51\,\text{ms}}=2.303\tau_D$.\\
+\textit{(d)} $W_L=\tfrac{1}{2}\times0.5\times9=\mathbf{2.25\,\text{J}}$.
+Fraction in $R_D$: $R_D/(R+R_D)=75/100=\mathbf{75\%}$; fraction in $R$: $25/100=\mathbf{25\%}$.\\
+\textit{(e)} Without the freewheeling diode, the inductor attempts to maintain $I_0=3\,\text{A}$ when the switch opens; the resulting very high induced EMF (proportional to $L\,\mathrm{d}i/\mathrm{d}t$ with near-zero $\mathrm{d}t$) can arc across the switch contacts and destroy switching devices.
+
+\separator
+
+\noindent\textbf{Q9 — Mutual Inductance and Coupling (7 marks, H)}\\[2pt]
+\textit{(a)} $M=k\sqrt{L_A L_B}=0.85\sqrt{90\times30}\times10^{-3}=0.85\sqrt{2700}\times10^{-3}=0.85\times51.96\times10^{-3}=\mathbf{44.17\,\text{mH}}$.\\
+\textit{(b)} $e_{2}=M\,\mathrm{d}I_A/\mathrm{d}t=44.17\times10^{-3}\times200=\mathbf{8.83\,\text{V}}$.\\
+\textit{(c)} $L_\text{aiding}=L_A+L_B+2M=90+30+88.34=\mathbf{208.3\,\text{mH}}$.\\
+\textit{(d)} $L_\text{opposing}=L_A+L_B-2M=120-88.34=\mathbf{31.66\,\text{mH}}$.\\
+\textit{(e)} Series aiding: fluxes from both coils reinforce in the core, increasing total flux linkage per ampere ($=$ inductance). Series opposing: fluxes partially cancel, reducing net flux linkage.
+
+\separator
+
+\noindent\textbf{Q10 — RC Time Constant and Energy (7 marks, H)}\\[2pt]
+\textit{(a)} $\tau=10\times10^3\times47\times10^{-6}=\mathbf{0.47\,\text{s}}$;\; $t_{1/2}=\tau\ln2=0.47\times0.693=\mathbf{0.326\,\text{s}}$.\\
+\textit{(b)} $Q_\infty=CV=47\times10^{-6}\times15=\mathbf{705\,\mu\text{C}}$.\\
+\textit{(c)} $W_\text{supply}=QV=705\times10^{-6}\times15=\mathbf{10.575\,\text{mJ}}$.
+$W_C=\tfrac{1}{2}CV^2=\tfrac{1}{2}\times47\times10^{-6}\times225=\mathbf{5.288\,\text{mJ}}=50\%$.\; \textit{Proof}: total energy from supply $=\int_0^\infty Vi\,\mathrm{d}t=V^2C$; energy in $C=\tfrac{1}{2}CV^2$; thus $W_R=\tfrac{1}{2}CV^2$ always.\\
+\textit{(d)} $i(\tau)=(V/R)e^{-1}=(15/10000)\times0.3679=\mathbf{0.552\,\text{mA}}$;\; $p(\tau)=V_R\cdot i=V_R^2/R=(V e^{-1})^2/R=(15\times0.3679)^2/10000=\mathbf{3.04\,\text{mW}}$.
+
+\separator
+
+\noindent\textbf{Q11 — RC Integrator (10 marks, VH)}\\[2pt]
+\textit{(a)} $\tau=5000\times10\times10^{-6}=\mathbf{50\,\text{ms}}$;\; $T_p=10\,\text{ms}\ll\tau$. Integrator condition satisfied.\\
+\textit{(b)} $v_C(T_p)=5(1-e^{-10/50})=5(1-e^{-0.2})=5\times0.1813=\mathbf{0.906\,\text{V}}$.\\
+\textit{(c)} After pulse: $v_C(t)=0.906\,e^{-(t-T_p)/50\text{ms}}$. For $v_C=0.1$:\; $0.1=0.906\,e^{-t'/50}$;\; $t'=50\ln(9.06)=50\times2.204=\mathbf{110.2\,\text{ms}}$.\\
+\textit{(e)} $W_C=\tfrac{1}{2}\times10\times10^{-6}\times0.906^2=\mathbf{4.10\,\mu\text{J}}$;\; $i(0^+)=V_p/R=5/5000=\mathbf{1.0\,\text{mA}}$.
+
+\separator
+
+\noindent\textbf{Q12 — C vs L Energy and Discharge (6 marks, H)}\\[2pt]
+\textit{(a)} $W_C=\tfrac{1}{2}\times10^{-3}\times10^4=\mathbf{5\,\text{J}}$;\; $W_L=\tfrac{1}{2}\times0.01\times2500=\mathbf{12.5\,\text{J}}$.\\
+\textit{(b)} $\tau_C=RC=10\times10^{-3}=\mathbf{10\,\text{ms}}$;\; $\tau_L=L/R=0.01/10=\mathbf{1\,\text{ms}}$.\\
+\textit{(c)} $L$ stores more energy; $L$ discharges faster. Capacitors store energy in electric fields (require large area/small gap); inductors in magnetic fields (require large currents and high permeability).\\
+\textit{(d)} $i_C(0^+)=V_C/R=100/10=\mathbf{10\,\text{A}}$;\; $p_C(0^+)=V_C^2/R=10000/10=\mathbf{1000\,\text{W}}$.\\
+\textit{(e)} \textbf{Capacitor}: $v_C$ is continuous ($v_C$ cannot change instantaneously because $i=C\,\mathrm{d}v/\mathrm{d}t$ would become infinite). \textbf{Inductor}: $i_L$ is continuous ($v=L\,\mathrm{d}i/\mathrm{d}t$ would become infinite if $i_L$ jumped).
+
+\vspace{10pt}
+\begin{center}\rule{0.5\linewidth}{0.5pt}\\[4pt]
+\textit{All printed-page references refer to the Hughes 10th edition text.}
+\end{center}
+\end{document}

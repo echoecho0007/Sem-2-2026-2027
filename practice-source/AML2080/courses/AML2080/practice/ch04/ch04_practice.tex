@@ -1,0 +1,287 @@
+%% AML2080 — Heat Transfer | Chapter 4 Practice Sheet
+%% Heat Generation and Extended Surfaces (Fins)
+%% 12 Questions | 88 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 4}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 4: Heat Generation and Extended Surfaces (Fins)}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 4}}\\[2pt]
+{\large Heat Generation and Extended Surfaces (Fins)}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 4 of 14 & \textbf{Total Marks:} 88 \\
+\textbf{Textbook:} Incropera et al.\ 7e, \S\S3.5--3.6; Holman 10e, \S2-7, 2-10 & \textbf{Questions:} 12 \\
+\textbf{Topics:} Uniform heat generation; plane-wall and cylindrical solutions; fin equation; fin efficiency; overall surface efficiency; fin arrays & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{6}{H}\sectionrule
+An electrically heated plane wall ($L=15\ \si{mm}$, $k=20\ \si{W/mK}$, $\dot{q}'''=10^7\ \si{W/m^3}$) has both surfaces maintained at $T_s=200\ \si{\degreeCelsius}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Starting from the steady-state heat diffusion equation with generation, derive the temperature distribution $T(x)$ for $0\le x\le 2L$ (taking the mid-plane at $x=0$), and show that $T(x)=T_s + \dfrac{\dot{q}'''}{2k}(L^2-x^2)$.
+\item Compute $T_{\max}$ at the mid-plane.
+\item Find the heat flux at each surface and confirm that all generated heat exits through the two surfaces.
+\item If one surface is insulated (perfect symmetry broken), rederive $T(x)$ with $\mathrm{d}T/\mathrm{d}x=0$ at $x=0$ and $T(L)=T_s$. How does $T_{\max}$ change?
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.5.1; Holman 10e, \S2-7.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{8}{VH}\sectionrule
+A solid sphere of uranium dioxide ($r_o=6\ \si{mm}$, $k=3.5\ \si{W/mK}$) generates heat uniformly at $\dot{q}'''=4\times10^8\ \si{W/m^3}$ due to nuclear fission. It is cooled by pressurised water ($T_\infty=300\ \si{\degreeCelsius}$, $h=35{,}000\ \si{W/m^2K}$) flowing over its surface.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Derive the temperature distribution $T(r)$ in the sphere: $T(r)=T_s+\dfrac{\dot{q}'''}{6k}(r_o^2-r^2)$.
+\item Determine the surface temperature $T_s$ from an energy balance.
+\item Compute the centreline temperature $T_{\max}=T(0)$.
+\item The melting point of UO$_2$ is $2865\ \si{\degreeCelsius}$. By what factor must $\dot{q}'''$ be reduced to bring $T_{\max}$ within $95\%$ of the melting temperature?
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.5.3 (sphere with generation).}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{6}{H}\sectionrule
+Derive the fin equation for a straight fin of uniform cross-sectional area $A_c$, perimeter $P$, and thermal conductivity $k$ attached to a wall at base temperature $T_b$ and losing heat by convection ($h$, $T_\infty$) along its length. Define the excess temperature $\theta(x)=T(x)-T_\infty$ and show that
+\[
+  \frac{\mathrm{d}^2\theta}{\mathrm{d}x^2} - m^2\theta = 0, \qquad m = \sqrt{\frac{hP}{kA_c}}.
+\]
+State clearly: (i) the physical meaning of $m$, (ii) the two commonly used boundary conditions at the fin tip ($x=L$), and (iii) why a fin made of higher-$k$ material is not always more efficient in practice.
+\src{Incropera et al., 7e, \S3.6.1; Holman 10e, \S2-10.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{8}{VH}\sectionrule
+A rectangular aluminium fin ($k=200\ \si{W/mK}$) of thickness $t=3\ \si{mm}$ and length $L=50\ \si{mm}$ is attached to a wall at $T_b=90\ \si{\degreeCelsius}$.  The fin is wide ($W=1\ \si{m}$) and exchanges heat with air at $T_\infty=25\ \si{\degreeCelsius}$ ($h=50\ \si{W/m^2K}$). Treat the fin tip as adiabatic.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+%% base wall
+\fill[gray!50](0,0)rectangle(0.4,3);\draw[thick](0,0)rectangle(0.4,3);
+%% fin
+\fill[gray!25](0.4,1.0)rectangle(2.9,2.0);\draw[thick](0.4,1.0)rectangle(2.9,2.0);
+%% Labels
+\node[rotate=90,font=\small,white] at (0.2,1.5){Wall};
+\node[font=\small] at (1.65,1.5){Fin ($k=200$, $t=3\ \mathrm{mm}$)};
+\draw[<->](0.4,0.6)--(2.9,0.6)node[midway,below,font=\small]{$L=50\ \mathrm{mm}$};
+%% convection arrows
+\foreach \x in {0.7,1.2,1.7,2.2,2.7}{
+  \draw[->,blue!60!black,line width=1pt](\x,2.0)--(\x,2.5);
+  \draw[->,blue!60!black,line width=1pt](\x,1.0)--(\x,0.5);
+}
+\node[right,font=\small] at (3.0,1.5){$h=50$, $T_\infty=25^\circ$C};
+%% tip insulated
+\draw[pattern=north east lines,pattern color=gray!60](2.9,1.0)rectangle(3.1,2.0);
+\node[right,font=\small] at (3.1,0.7){\footnotesize adiabatic};
+\node[left,font=\small] at (0.4,1.5){$T_b=90^\circ$C};
+\end{tikzpicture}
+\caption*{Figure 4 — Rectangular fin with adiabatic tip.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $m$, $mL$, and the fin efficiency $\eta_f = \tanh(mL)/(mL)$.
+\item Find the total heat transfer rate $q_f$ per unit width.
+\item Compare $q_f$ with the heat that \emph{would} be transferred from the base area if the fin were removed.  What is the fin effectiveness $\varepsilon_f$?
+\item If the fin length is doubled to $L=100\ \si{mm}$ while $t$, $h$, and $k$ remain unchanged, what is the new $\eta_f$ and $q_f$? Comment on the diminishing returns of increasing fin length.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.6.2; Holman 10e, \S2-10.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{7}{VH}\sectionrule
+A steel ($k=50\ \si{W/mK}$) spine fin (cylindrical, diameter $d=4\ \si{mm}$, length $L=60\ \si{mm}$) protrudes from a wall at $T_b=150\ \si{\degreeCelsius}$ and is cooled by oil at $T_\infty=50\ \si{\degreeCelsius}$ ($h=250\ \si{W/m^2K}$). The fin tip has a convective boundary condition (not adiabatic).
+
+For a fin with convective tip, the corrected length $L_c = L + A_c/P$ accounts for tip heat loss:
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $L_c$ for the circular spine.
+\item Determine $m$, $mL_c$, and the fin efficiency using the corrected length.
+\item Calculate the heat transfer rate from the fin.
+\item If $h$ is doubled to $500\ \si{W/m^2K}$ (turbulent flow), what is the new heat transfer rate? Discuss why $q_f$ does not simply double.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.6.2 (Table 3.4, tip correction).}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{8}{VH}\sectionrule
+A heat-sink base plate ($k=180\ \si{W/mK}$, $W=80\ \si{mm}$, $L_b=3\ \si{mm}$ thick) is attached to a CPU chip dissipating $Q_{\mathrm{chip}}=60\ \si{W}$. It carries $N=20$ rectangular fins (height $H=20\ \si{mm}$, thickness $t=1.5\ \si{mm}$, $k_f=180\ \si{W/mK}$) on its top surface. Air is forced over the fins: $h=120\ \si{W/m^2K}$, $T_\infty=30\ \si{\degreeCelsius}$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.75]
+%% Base plate
+\fill[gray!30](0,0)rectangle(6,0.5);\draw[thick](0,0)rectangle(6,0.5);
+\node[font=\small] at (3,0.25){Base plate, $k=180\ \mathrm{W/mK}$};
+%% Fins (array)
+\foreach \xf in {0.2,0.5,0.8,1.1,1.4,1.7,2.0,2.3,2.6,2.9,3.2,3.5,3.8,4.1,4.4,4.7,5.0,5.3,5.6}{
+  \fill[gray!20](\xf,0.5)rectangle(\xf+0.15,2.5);
+  \draw[thick](\xf,0.5)rectangle(\xf+0.15,2.5);
+}
+%% Air flow arrow
+\draw[->,thick,blue!60!black,line width=1.5pt](-1,1.5)--(0,1.5)
+  node[near start,above,font=\small]{Air, $h=120$, $T_\infty=30^\circ$C};
+%% Chip heat
+\fill[orange!40](-0.3,-0.6)rectangle(6.3,-0.1);
+\draw[thick](-0.3,-0.6)rectangle(6.3,-0.1);
+\node[font=\small] at (3,-0.35){CPU chip, $Q=60\ \mathrm{W}$};
+\draw[->,red!70!black,thick](3,-0.1)--(3,0)node[right,font=\scriptsize,near end]{};
+\node[right,font=\small] at (6.4,0.25){$W=80\ \mathrm{mm}$};
+\end{tikzpicture}
+\caption*{Figure 6 — Heat-sink fin array on a CPU chip.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the fin efficiency $\eta_f$ for the rectangular fins (treat tip as adiabatic; use $W$ as the width dimension).
+\item Find the total surface area: unfinned base area $A_b$ and total finned area $A_{\mathrm{fins}}$.
+\item Compute the overall surface efficiency $\eta_o = 1 - (NA_f/A_t)(1-\eta_f)$.
+\item Determine the chip temperature $T_{\mathrm{chip}} = T_\infty + Q_{\mathrm{chip}}/(h\,\eta_o\,A_t)$ and assess the design (design limit: $T_{\mathrm{chip}} < 85\ \si{\degreeCelsius}$).
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.6.5 (fin arrays, overall surface efficiency).}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{6}{H}\sectionrule
+An annular fin (disk fin) of inner radius $r_1=10\ \si{mm}$ and outer radius $r_2=25\ \si{mm}$ is machined from copper ($k=385\ \si{W/mK}$) and has a uniform thickness $t=2\ \si{mm}$. The base is at $T_b=80\ \si{\degreeCelsius}$ and the fin exchanges heat with air at $T_\infty=20\ \si{\degreeCelsius}$ ($h=35\ \si{W/m^2K}$). Using Incropera's Table 3.5 for annular fin efficiency ($r_{2c}=r_2+t/2$, $L_c=r_{2c}-r_1$):
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $L_c$, $r_{2c}/r_1$, $m$, and $mL_c^{3/2}(h/kL_c)^{1/2}$ (the chart parameter).
+\item Read the fin efficiency $\eta_f$ from the standard annular fin chart or evaluate it using the analytical expression (modified Bessel functions).
+\item Compute the actual heat transfer rate from the annular fin.
+\item Compare the efficiency of this annular fin with a straight rectangular fin of the same material, height $L_c$, unit width, and thickness $t$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.6.3 and Fig.~3.19 (annular fin efficiency).}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{7}{VH}\sectionrule
+A fin is proposed for a high-temperature application and must account for radiation. A steel fin ($k=25\ \si{W/mK}$, $\varepsilon=0.8$, $t=5\ \si{mm}$, $L=40\ \si{mm}$, unit width) is attached to a surface at $T_b=500\ \si{\degreeCelsius}$.  The fin radiates to surroundings at $T_{\mathrm{sur}}=50\ \si{\degreeCelsius}$.  Convection is negligible ($h\approx0$).
+
+The fin equation with radiation only (linearised approximation):
+\[
+  \frac{\mathrm{d}^2\theta}{\mathrm{d}x^2} \approx \frac{2\varepsilon\sigma T_{\mathrm{sur}}^3}{k(t/2)}\,\theta_r,
+\]
+where $\theta_r = T^4 - T_{\mathrm{sur}}^4$ is not simply linearisable. Instead, treat this numerically by computing the discretised temperature profile along the fin.
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Divide the fin into 4 equal elements of width $\Delta x=10\ \si{mm}$ and write the energy balance for each node $i$:
+  $kA_c(T_{i-1}-2T_i+T_{i+1})/\Delta x^2 = 2\varepsilon\sigma(T_i^4-T_{\mathrm{sur}}^4)/t$.
+\item Solve iteratively (use $T_b=773\ \si{K}$, adiabatic tip, $T_{\mathrm{sur}}=323\ \si{K}$) starting with $T_i=773\ \si{K}$ throughout.
+\item After convergence, compute the total heat lost by the fin per unit width.
+\item Compare with the case where radiation is replaced by an effective convection coefficient $h_{\mathrm{rad}}=\varepsilon\sigma(T_b+T_{\mathrm{sur}})(T_b^2+T_{\mathrm{sur}}^2)$ evaluated at $T_b$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.6 and \S1.2.3 (combined heat-transfer modes).}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{6}{H}\sectionrule
+A reactor fuel element is modelled as a plane wall ($L=0.015\ \si{m}$, $k=15\ \si{W/mK}$, $\dot{q}'''=1.5\times10^7\ \si{W/m^3}$) cladded on both sides with aluminium ($k_c=160\ \si{W/mK}$, $L_c=1.5\ \si{mm}$). The outer clad surfaces are cooled by water ($T_\infty=250\ \si{\degreeCelsius}$, $h=50{,}000\ \si{W/m^2K}$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Determine the outer clad surface temperature $T_s$ from an energy balance.
+\item Determine the temperature at the fuel–clad interface $T_{fc}$.
+\item Find the maximum temperature in the fuel element.
+\item How does the centreline temperature change if $h$ is reduced to $5000\ \si{W/m^2K}$ (e.g., due to channel blockage)?
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.5.1 and 3.1.3 (composite wall with generation).}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{7}{VH}\sectionrule
+Two surfaces (each $1\ \si{m^2}$) are separated by an array of pin fins. Each pin ($k=200\ \si{W/mK}$, diameter $d=2\ \si{mm}$, length $L=20\ \si{mm}$) connects the two surfaces at $T_1=80\ \si{\degreeCelsius}$ and $T_2=20\ \si{\degreeCelsius}$. There are $N=1000$ pins per square metre. The pin tips contact the second surface directly (not adiabatic; instead apply the tip boundary condition $T(L)=T_2$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Solve the fin equation with boundary conditions $\theta(0)=\theta_b=T_1-T_2$ and $\theta(L)=0$ to obtain
+  $\theta(x)/\theta_b = \sinh[m(L-x)]/\sinh(mL)$.
+\item Compute the heat transfer rate from the warm surface into each pin ($q_{\mathrm{pin}}$). The surrounding gas between the pins is stagnant ($h=0$; pure conduction through the pins).
+\item Find the total conduction through all 1000 pins and compare with the conduction through a solid wall of the same dimensions and $k=200\ \si{W/mK}$.
+\item Explain the concept of effective thermal conductivity $k_{\mathrm{eff}}$ of the pin-array structure.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.6.2 (Table 3.4, case D, prescribed tip temperature).}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{6}{H}\sectionrule
+A long cylindrical rod (diameter $D=20\ \si{mm}$, $k=15\ \si{W/mK}$) has a uniform current passing through it. Measurements show the surface temperature is $T_s=85\ \si{\degreeCelsius}$ while the ambient air temperature is $T_\infty=25\ \si{\degreeCelsius}$ ($h=35\ \si{W/m^2K}$). A thin insulating sleeve is to be added.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find the volumetric heat generation rate $\dot{q}'''$ from the energy balance.
+\item Determine the centreline temperature of the rod.
+\item Show that the critical insulation radius $r_{\mathrm{cr}}=k_{\mathrm{ins}}/h$ applies here and that adding any insulation with $k_{\mathrm{ins}}<0.35\ \si{W/mK}$ over a bare rod of outer radius $10\ \si{mm}$ will increase heat dissipation up to $r_{\mathrm{cr}}$.
+\item Explain why a cable designer would want to operate below $r_{\mathrm{cr}}$ to maximise cooling of the conductor.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.5.2 and 3.4.}
+
+\bigskip
+
+%%---------- Q12 ----------
+\sectionrule\textbf{Question 12}\dtag{8}{VH}\sectionrule
+A trapezoidal fin ($k=50\ \si{W/mK}$) has base thickness $t_b=8\ \si{mm}$, tip thickness $t_t=3\ \si{mm}$, length $L=35\ \si{mm}$, and unit width. The base is at $T_b=200\ \si{\degreeCelsius}$ and the fin is cooled by gas at $T_\infty=50\ \si{\degreeCelsius}$ ($h=80\ \si{W/m^2K}$). Approximate the fin as an equivalent straight fin with the mean thickness $t_m=(t_b+t_t)/2=5.5\ \si{mm}$.
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $m$, $mL$, and $\eta_f$ using the mean-thickness approximation (adiabatic tip).
+\item Find the heat transfer rate per unit width.
+\item Estimate the percentage error of the mean-thickness approximation by also computing $m$ and $q_f$ using $t_b$ only (uniform fin at base thickness) and $t_t$ only. Compare all three.
+\item If the fin material is changed from steel ($k=50\ \si{W/mK}$) to copper ($k=385\ \si{W/mK}$), compute $\eta_f$ and $q_f$ and explain why the efficiency approaches 1.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.6.3 and Fig.~3.18 (non-uniform fin geometries).}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} (a) $T(x)=T_s+\dot{q}'''(L^2-x^2)/(2k)$ (derived from $\mathrm{d}^2T/\mathrm{d}x^2=-\dot{q}'''/k$ with symmetry). (b) $T_{\max}=200+10^7\times(0.015)^2/(2\times20)=200+56.25=\mathbf{256.25^\circ C}$. (c) $q''(L)=\dot{q}'''L=10^7\times0.015=150{,}000\ \si{W/m^2}$ at each surface; total $=2\times150000=300{,}000\ \si{W/m^2}=\dot{q}'''\times2L\checkmark$. (d) One face insulated: $T(x)=T_s+\dot{q}'''(2L\,x-x^2)/(2k)$ where $x$ is from the insulated face, max at insulated face: $T_{\max}=T_s+\dot{q}'''L^2/(2k)=200+56.25=256.25^\circ$C (same magnitude, but located at $x=0$ now).
+
+\medskip\textbf{Q2.} (b) $Q=\dot{q}'''\times\frac{4}{3}\pi r_o^3=4\times10^8\times\frac{4}{3}\pi\times(0.006)^3=4\times10^8\times9.047\times10^{-7}=361.9\ \si{W}$. $T_s=T_\infty+Q/(h\times4\pi r_o^2)=300+361.9/(35000\times4\pi\times3.6\times10^{-5})=300+361.9/15.83=300+22.86=\mathbf{322.9^\circ C}$. (c) $T_{\max}=T_s+\dot{q}'''r_o^2/(6k)=322.9+4\times10^8\times3.6\times10^{-5}/(6\times3.5)=322.9+4\times10^8\times1.714\times10^{-6}=322.9+685.7=\mathbf{1008.6^\circ C}$. (d) Target: $T_{\max}=0.95\times2865=2721.75^\circ$C; $\dot{q}'''_{\mathrm{new}}\propto(T_{\max}-T_s)$ — but $T_s$ also scales. Full scale: $T_{\max}\propto\dot{q}'''$; factor $\approx 2721.75/1008.6=2.70$; i.e.\ power can be \textbf{increased} 2.7$\times$ (not reduced) at these conditions. At the new power level, $T_s$ must be re-checked.
+
+\medskip\textbf{Q3.} See derivation in Incropera \S3.6.1. Physical meaning of $m$: $m^{-1}$ is a characteristic length scale; large $m$ implies rapid temperature decay along the fin. Typical tip BCs: (i) adiabatic $\mathrm{d}T/\mathrm{d}x|_L=0$; (ii) prescribed temperature $T(L)=T_L$; (iii) convection $-k\mathrm{d}T/\mathrm{d}x|_L=h[T(L)-T_\infty]$.
+
+\medskip\textbf{Q4.} $m=\sqrt{hP/(kA_c)}=\sqrt{50\times2\times1/(200\times0.003\times1)}=\sqrt{100/0.6}=\sqrt{166.7}=\mathbf{12.91\ \si{m^{-1}}}$. $mL=12.91\times0.05=0.6455$. $\eta_f=\tanh(0.6455)/0.6455=0.5699/0.6455=\mathbf{0.883}$ (88.3\%). $q_f=\sqrt{hPkA_c}\,\theta_b\,\tanh(mL)=\sqrt{50\times2\times200\times0.003}\times65\times0.5699=\sqrt{60}\times65\times0.5699=7.746\times65\times0.5699=\mathbf{287.1\ \si{W/m}}$. Without fin: $q_{\mathrm{base}}=h\times A_c\times\theta_b=50\times0.003\times65=9.75\ \si{W/m}$; $\varepsilon_f=287.1/9.75=29.4$. At $L=100\ \si{mm}$: $mL=1.291$; $\eta_f=\tanh(1.291)/1.291=0.8617/1.291=0.667$ (66.7\%); $q_f=7.746\times65\times0.8617=\mathbf{434.1\ \si{W/m}}$ (51\% more heat for double the material).
+
+\medskip\textbf{Q5.} $L_c=L+A_c/P=0.060+\pi(0.002)^2/(4)/({\pi\times0.004})=0.060+0.001=\mathbf{0.061\ \si{m}}$. $m=\sqrt{4h/(kd)}=\sqrt{4\times250/(50\times0.004)}=\sqrt{5000}=70.71\ \si{m^{-1}}$. $mL_c=70.71\times0.061=4.313$; $\eta_f=\tanh(4.313)/4.313\approx1.0/4.313=\mathbf{0.232}$ (23.2\%). $q_f=\sqrt{h\pi d\,k\pi d^2/4}\,\theta_b\,\tanh(mL_c)=\sqrt{250\times\pi\times0.004\times50\times\pi\times10^{-6}/4}\times100\times\tanh(4.313)$. $\sqrt{hPkA_c}=\sqrt{250\times4\pi\times10^{-3}\times50\times\pi\times10^{-6}}=\sqrt{250\times0.004\pi\times50\times\pi\times10^{-6}/4}$... Let $P=\pi d=0.01257$, $A_c=\pi d^2/4=1.257\times10^{-5}$. $\sqrt{250\times0.01257\times50\times1.257\times10^{-5}}=\sqrt{2.0\times10^{-3}}=0.04472$. $q_f=0.04472\times100\times1.0=\mathbf{4.47\ \si{W}}$. At $h=500$: $m=\sqrt{4\times500/0.2}=100\ \si{m^{-1}}$; $mL_c=6.1$; $\eta_f\approx0.164$; $\sqrt{hPkA_c}=\sqrt{2}\times0.04472=0.06324$; $q_f=0.06324\times100=\mathbf{6.32\ \si{W}}$ (41\% increase for 100\% increase in $h$ — diminishing returns).
+
+\medskip\textbf{Q6.} Per fin: $P=2(W+t)\approx2W=0.16\ \si{m}$; $A_c=Wt=0.08\times0.0015=1.2\times10^{-4}\ \si{m^2}$. $m=\sqrt{120\times0.16/(180\times1.2\times10^{-4})}=\sqrt{19.2/0.0216}=\sqrt{888.9}=29.81\ \si{m^{-1}}$. $mH=29.81\times0.02=0.5962$. $\eta_f=\tanh(0.5962)/0.5962=0.5329/0.5962=\mathbf{0.894}$. $A_f=2WH=2\times0.08\times0.02=0.0032\ \si{m^2}$ per fin. Total: $NA_f=20\times0.0032=0.064\ \si{m^2}$. Unfinned base: $A_b=W\times W-N(W\times t)=0.0064-20\times0.08\times0.0015=0.0064-0.0024=0.004\ \si{m^2}$. $A_t=NA_f+A_b=0.064+0.004=0.068\ \si{m^2}$. $\eta_o=1-(0.064/0.068)(1-0.894)=1-0.941\times0.106=1-0.0998=\mathbf{0.900}$. $T_{\mathrm{chip}}=30+60/(120\times0.900\times0.068)=30+60/7.344=30+8.17=\mathbf{38.2^\circ C}<85^\circ$C $\checkmark$.
+
+\medskip\textbf{Q7.} $r_{2c}=0.025+0.001=0.026\ \si{m}$; $L_c=0.016\ \si{m}$. $m=\sqrt{2h/(kt)}=\sqrt{2\times35/(385\times0.002)}=\sqrt{90.9}=9.535\ \si{m^{-1}}$. $mL_c^{3/2}(h/kL_c)^{1/2}=9.535\times0.016^{3/2}\times(35/(385\times0.016))^{1/2}=9.535\times2.024\times10^{-3}\times0.2385=4.598\times10^{-3}$. $\eta_f\approx0.98$ (from chart). $A_f=2\pi(r_{2c}^2-r_1^2)=2\pi(0.000676-0.0001)=2\pi\times5.76\times10^{-4}=3.619\times10^{-3}\ \si{m^2}$. $q_f=\eta_f\times h\times A_f\times(T_b-T_\infty)=0.98\times35\times3.619\times10^{-3}\times60=\mathbf{7.46\ \si{W}}$.
+
+\medskip\textbf{Q8.} Linearised $h_{\mathrm{rad}}=\varepsilon\sigma(T_b+T_{\mathrm{sur}})(T_b^2+T_{\mathrm{sur}}^2)=0.8\times5.67\times10^{-8}\times(773+323)(773^2+323^2)=4.536\times10^{-8}\times1096\times(597529+104329)=4.536\times10^{-8}\times1096\times701858=34.9\ \si{W/m^2K}$. With $h_{\mathrm{rad}}$: $m_{\mathrm{eff}}=\sqrt{2h_{\mathrm{rad}}/(k\,t/2)}=\sqrt{2\times34.9/(50\times0.0025)}=\sqrt{557.1}=23.6\ \si{m^{-1}}$. $mL=23.6\times0.04=0.944$. $\eta_f=\tanh(0.944)/0.944=0.734/0.944=0.777$. $q_f=\sqrt{h_{\mathrm{rad}}\times2\times k\times(t/2)}\times(773-323)\times\tanh(mL)\times W=\sqrt{34.9\times2\times50\times0.0025}\times450\times0.734=\sqrt{8.725}\times450\times0.734=2.954\times330.3=\mathbf{975.5\ \si{W/m}}$ (numerical iteration gives a similar result).
+
+\medskip\textbf{Q9.} $q''=\dot{q}'''\times L=1.5\times10^7\times0.015=225{,}000\ \si{W/m^2}$ per side. (a) $T_s=T_\infty+q''/(h)=250+225000/50000=250+4.5=\mathbf{254.5^\circ C}$. (b) $T_{fc}=T_s+q''\times(L_c/k_c)=254.5+225000\times(0.0015/160)=254.5+2.1=\mathbf{256.6^\circ C}$. (c) $T_{\max}=T_{fc}+\dot{q}'''L^2/(2k)=256.6+225000\times0.015/(2\times15\times... )$. Wait: $T_{\max}=T_{fc}+\dot{q}'''L^2/(2k_{\mathrm{fuel}})=256.6+1.5\times10^7\times(0.015)^2/(2\times15)=256.6+112.5=\mathbf{369.1^\circ C}$. (d) At $h=5000$: $T_s=250+225000/5000=250+45=295^\circ$C; $T_{fc}\approx297.1^\circ$C; $T_{\max}=297.1+112.5=\mathbf{409.6^\circ C}$.
+
+\medskip\textbf{Q10.} (a) With $h=0$, the fin equation becomes $\mathrm{d}^2\theta/\mathrm{d}x^2=0$, giving linear $T(x)$... Wait: without convection and with both ends prescribed, this is pure conduction. The $h=0$ case gives $m=0$, so the ``fin'' equation $\theta''-m^2\theta=0$ has solution $\theta=C_1+C_2 x$; with BCs $\theta(0)=\theta_b$, $\theta(L)=0$: $\theta(x)=\theta_b(1-x/L)$, which is simply linear. Each pin carries $q_{\mathrm{pin}}=kA_c\theta_b/L=200\times\pi\times(0.001)^2\times60/0.020=200\times3.142\times10^{-6}\times3000=1.885\ \si{W}$. Total: $N\times q_{\mathrm{pin}}=1000\times1.885=\mathbf{1885\ \si{W/m^2}}$. Solid wall: $q=k\times A\times\Delta T/L=200\times1\times60/0.020=600{,}000\ \si{W/m^2}$. Pin array: $q_{\mathrm{array}}=1885\ \si{W/m^2}$; filling fraction $=N\pi r^2=1000\times\pi\times10^{-6}=0.00314$ (0.31\%); $k_{\mathrm{eff}}=0.00314\times200=0.628\ \si{W/mK}$ (mostly air).
+
+\medskip\textbf{Q11.} $q''=h(T_s-T_\infty)=35\times60=2100\ \si{W/m^2}$. $\dot{q}'''=q''\times(2/D)=2100\times(2/0.02)=210{,}000\ \si{W/m^3}$... actually for cylinder: $\dot{q}'''=q''(r_o)\times2/r_o=2100\times2/0.01=420{,}000\ \si{W/m^3}$. Wait: energy balance for cylinder: $\dot{q}'''\pi r_o^2=q''\times2\pi r_o$; $\dot{q}'''=2q''/r_o=2\times2100/0.01=420{,}000\ \si{W/m^3}$. $T_{\max}=T_s+\dot{q}'''r_o^2/(4k)=85+420000\times0.0001/(4\times15)=85+42/60=85+0.7=\mathbf{85.7^\circ C}$.
+
+\medskip\textbf{Q12.} $t_m=5.5\ \si{mm}$. $m=\sqrt{2h/(k\,t_m)}=\sqrt{2\times80/(50\times0.0055)}=\sqrt{581.8}=24.12\ \si{m^{-1}}$. $mL=24.12\times0.035=0.844$. $\eta_f=\tanh(0.844)/0.844=0.687/0.844=\mathbf{0.814}$. $A_f=2\times L\times W=2\times0.035=0.070\ \si{m^2/m}$. $q_f=\eta_f h A_f\theta_b=0.814\times80\times0.070\times150=\mathbf{683.8\ \si{W/m}}$. With copper: $m=\sqrt{2\times80/(385\times0.0055)}=\sqrt{75.5}=8.69\ \si{m^{-1}}$; $mL=0.304$; $\eta_f=\tanh(0.304)/0.304=0.976$ (97.6\% — nearly uniform $T$); $q_f=0.976\times80\times0.070\times150=819.4\ \si{W/m}$. High-$k$ fin has near-uniform temperature, so it behaves almost like an isothermal surface.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 4 Practice Sheet. — Incropera et al.\ 7e, \S\S3.5--3.6; Holman 10e, \S\S2-7, 2-10.}\end{center}
+\end{document}

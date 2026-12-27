@@ -1,0 +1,344 @@
+% ELL1000 — Chapter 9: Operational Amplifiers
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{mathptmx}\usepackage{amsmath,amssymb}\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}},per-mode=symbol}
+\usepackage{circuitikz}\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}\usepackage{booktabs}\usepackage{fancyhdr}
+\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textbf{ELL1000} — Introduction to Electrical Engineering}
+\fancyhead[R]{\small IIT Delhi}
+\fancyfoot[L]{\small Chapter 9 Practice Sheet}\fancyfoot[C]{\small\textit{For Academic Use Only}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+\newcommand{\qmarks}[1]{\hfill[\textit{#1 marks}]}
+\newcommand{\qdiff}[1]{\quad\textbf{[#1]}}
+\newcommand{\qref}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\separator}{\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}}
+\newcounter{qnum}
+\newcommand{\question}[3]{\refstepcounter{qnum}\vspace{8pt}\noindent\textbf{Question \theqnum.}\qdiff{#1}\qmarks{#2}\\[3pt]#3}
+\begin{document}
+\begin{center}
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+{\normalsize Department of Electrical Engineering}\\[6pt]
+\rule{\linewidth}{1pt}\\[4pt]
+{\LARGE\textbf{ELL1000 — Introduction to Electrical Engineering}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 9}}\\[2pt]
+{\large\textit{Operational Amplifiers}}\\[4pt]
+\rule{\linewidth}{1pt}
+\end{center}
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Questions:} 11 &\textbf{Total Marks:} 88 &\textbf{Difficulty:} Hard -- Very Hard\\[2pt]
+\multicolumn{3}{l}{\textbf{Textbooks:} Hughes 10th ed., Ch.\ 23 (\S\S{}23.3--23.8); Neamen 2nd ed., Ch.\ 9 (\S\S{}9.1--9.5)}
+\end{tabular}
+\end{center}
+\vspace{2pt}\noindent\textit{Difficulty: \textbf{[H]} Hard\quad\textbf{[VH]} Very Hard}\separator
+
+\question{H}{7}{%
+State the \textbf{ideal op-amp assumptions} and use them to analyse the following \textbf{inverting amplifier}.
+$R_1 = \SI{10}{\kilo\ohm}$, $R_F = \SI{100}{\kilo\ohm}$, supply $\pm\SI{15}{\volt}$.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,0) node[op amp, noinv input up] (op){};
+  \draw (op.+) -- ++(-0.5,0) node[ground]{};
+  \draw (op.-) -- ++(-1,0) coordinate(vinnode)
+        to[R,l=$R_1{=}10\,\text{k}\Omega$] ++(-2,0) node[left]{$v_\text{in}$};
+  \draw (op.-) -- ++(0,1.5)
+        to[R,l=$R_F{=}100\,\text{k}\Omega$] ++(3.5,0)
+        -- (op.out);
+  \draw (op.out) -- ++(0.5,0) node[right]{$v_\text{out}$};
+  \fill (op.-) ++(-1,0) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the \textbf{closed-loop gain} $A_v = -R_F/R_1$. Show all steps using the virtual-short and virtual-open assumptions.
+  \item Calculate $v_\text{out}$ when $v_\text{in} = \SI{+0.8}{\volt}$ and when $v_\text{in} = \SI{-2.5}{\volt}$.
+  \item State the conditions under which the output will \textbf{saturate} and find the input voltage that just saturates the output.
+  \item What is the purpose of connecting a resistor $R_B = R_1\|R_F$ from the non-inverting terminal to ground? Calculate $R_B$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 23 (\S{}23.3, pp.\ 480--483); Neamen 2nd ed., Ch.\ 9 (\S\S{}9.2.1--9.2.3, pp.\ 527--532); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+Analyse the \textbf{non-inverting amplifier} below.
+$R_1 = \SI{5}{\kilo\ohm}$, $R_F = \SI{45}{\kilo\ohm}$. Assume ideal op-amp.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,0) node[op amp, noinv input up] (op){};
+  \draw (op.+) -- ++(-1,0) node[left]{$v_\text{in}$};
+  \draw (op.-) -- ++(-0.5,0) coordinate(nm)
+        to[R,l=$R_1$] ++(-0,0) -- ++(0,-1.2) node[ground]{};
+  \draw (nm) ++(0,0) -- ++(0,1.5)
+        to[R,l=$R_F$] ++(3.5,0) -- (op.out);
+  \draw (op.out) -- ++(0.5,0) node[right]{$v_\text{out}$};
+  \fill (nm) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the closed-loop gain $A_v = 1 + R_F/R_1$.
+  \item Calculate $v_\text{out}$ for $v_\text{in} = \SI{1.5}{\volt}$.
+  \item Show that when $R_F = 0$ and $R_1 = \infty$, the circuit becomes a \textbf{voltage follower} with $A_v = 1$.
+  \item An input signal $v_\text{in} = 2\sin(2\pi \times 1000 t)$ V is applied. The op-amp has a slew rate $SR = \SI{10}{\volt\per\micro\second}$. Determine whether the slew rate limits the output. [$dv_\text{out}/dt|_\text{max} = A_v \omega V_m$]
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 9 (\S\S{}9.4.1--9.4.2, pp.\ 536--537); Hughes Ch.\ 23 (\S{}23.5); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A \textbf{summing amplifier} has three inputs: $R_1 = \SI{10}{\kilo\ohm}$, $R_2 = \SI{20}{\kilo\ohm}$, $R_3 = \SI{40}{\kilo\ohm}$, and feedback $R_F = \SI{40}{\kilo\ohm}$.
+Inputs: $v_1 = \SI{1}{\volt}$, $v_2 = \SI{-2}{\volt}$, $v_3 = \SI{3}{\volt}$.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.85,transform shape]
+  \draw (0,0) node[op amp,noinv input up](op){};
+  \draw (op.+) -- ++(-0.3,0) node[ground]{};
+  % Input 1
+  \draw (op.-) -- ++(-1.0,0) coordinate(sum)
+        to[R,l=$R_1$] ++(-2,0) node[left]{$v_1$};
+  % Input 2
+  \draw (sum) -- ++(0,0.9) to[R,l_=$R_2$] ++(-2,0) node[left]{$v_2$};
+  % Input 3
+  \draw (sum) -- ++(0,-0.9) to[R,l=$R_3$] ++(-2,0) node[left]{$v_3$};
+  % Feedback
+  \draw (sum) -- ++(0,1.9) to[R,l=$R_F$] ++(3.5,0) -- (op.out);
+  \draw (op.out) -- ++(0.5,0) node[right]{$v_\text{out}$};
+  \fill (sum) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the output voltage expression:
+        $v_\text{out} = -R_F\!\left(\dfrac{v_1}{R_1}+\dfrac{v_2}{R_2}+\dfrac{v_3}{R_3}\right)$.
+  \item Calculate $v_\text{out}$ for the given values.
+  \item Show how to design a 4-bit \textbf{digital-to-analogue converter} (DAC) using a summing amplifier with binary-weighted input resistors. Sketch the circuit with $R_F = \SI{10}{\kilo\ohm}$.
+  \item For the given circuit, find the value of $R_B$ (at the non-inverting terminal) to minimise offset due to bias current.
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 9 (\S{}9.3, p.\ 534); Hughes Ch.\ 23 (\S{}23.4); adapted.}
+}
+\separator
+
+\question{VH}{10}{%
+A \textbf{difference amplifier} is used to measure the voltage across a shunt resistor $R_S = \SI{0.1}{\ohm}$ carrying an industrial current, with a common-mode voltage of \SI{200}{\volt} referred to ground.
+$R_1 = R_3 = \SI{10}{\kilo\ohm}$, $R_2 = R_4 = \SI{100}{\kilo\ohm}$.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,0) node[op amp,noinv input up](op){};
+  \draw (op.-) -- ++(-1,0) to[R,l=$R_1$] ++(-2,0) node[left]{$v_1$};
+  \draw (op.+) -- ++(-1,0) to[R,l_=$R_3$] ++(-2,0) node[left]{$v_2$};
+  \draw (op.-) ++(-1,0) coordinate(nm) -- ++(0,1.5) to[R,l=$R_2$] ++(3.5,0) -- (op.out);
+  \draw (op.+) ++(-1,0) -- ++(0,-1.2) to[R,l_=$R_4$] ++(0,-1.2) node[ground]{};
+  \draw (op.out) -- ++(0.5,0) node[right]{$v_\text{out}$};
+  \fill (nm) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Show that for a balanced difference amplifier ($R_2/R_1 = R_4/R_3$):
+        $v_\text{out} = \dfrac{R_2}{R_1}(v_2 - v_1)$.
+  \item Calculate the \textbf{differential gain} $A_d = R_2/R_1$.
+  \item The shunt carries \SI{50}{\ampere}. Find $v_\text{out}$ corresponding to this current.
+  \item For a real op-amp with CMRR$=80\,\text{dB}$, find the \textbf{output error} due to the \SI{200}{\volt} common-mode signal.
+        [CMRR$=20\log_{10}(A_d/A_\text{cm})$; find $A_\text{cm}$; then error$=A_\text{cm}\times V_\text{cm}$.]
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 9 (\S{}9.5.2, pp.\ 540--543); Hughes Ch.\ 23 (\S{}23.8); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+An \textbf{op-amp integrator} has $R = \SI{100}{\kilo\ohm}$, $C = \SI{10}{\nano\farad}$,
+with supply $\pm\SI{12}{\volt}$.
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,0) node[op amp,noinv input up](op){};
+  \draw (op.+) -- ++(-0.3,0) node[ground]{};
+  \draw (op.-) -- ++(-1,0) to[R,l=$R$] ++(-2,0) node[left]{$v_\text{in}$};
+  \draw (op.-) ++(-1,0) coordinate(nm) -- ++(0,1.5) to[C,l=$C$] ++(3.5,0) -- (op.out);
+  \draw (op.out) -- ++(0.5,0) node[right]{$v_\text{out}$};
+  \fill (nm) circle(2pt);
+\end{circuitikz}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the output relationship: $v_\text{out}(t) = -\dfrac{1}{RC}\int_0^t v_\text{in}(\tau)\,\mathrm{d}\tau$.
+  \item Find $v_\text{out}$ when $v_\text{in} = +\SI{2}{\volt}$ (d.c.) is applied for \SI{200}{\micro\second}.
+  \item Determine the time for the output to reach saturation if $v_\text{in} = +\SI{2}{\volt}$ (d.c.)\ is applied from $t=0$ with $v_\text{out}(0)=0$.
+  \item Explain why a \textbf{reset switch} or large parallel resistor across $C$ is essential in a practical integrator.
+  \item State one application of this integrator circuit in instrumentation.
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 9 (\S{}9.5.5, pp.\ 550--552); Hughes Ch.\ 23 (\S{}23.6); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+An \textbf{op-amp differentiator} has $C = \SI{10}{\nano\farad}$ and $R_F = \SI{100}{\kilo\ohm}$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive $v_\text{out}(t) = -R_F C\,\mathrm{d}v_\text{in}/\mathrm{d}t$.
+  \item A triangular wave of amplitude \SI{5}{\volt} and frequency \SI{1}{\kilo\hertz} is applied. Calculate the output amplitude.
+  \item A sinusoidal input $v_\text{in} = V_m\sin(\omega t)$ is applied. Show that the output is a cosine and find the \textbf{frequency-domain gain} $|H(j\omega)| = R_F C\omega$.
+  \item The ideal differentiator is unstable at high frequency. Explain why, and state the standard fix (add series $R_S$ with the capacitor). Calculate $R_S$ to limit the high-frequency gain to 20 at $f = \SI{10}{\kilo\hertz}$.
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 9 (\S{}9.5.6, pp.\ 552--553); adapted.}
+}
+\separator
+
+\question{VH}{10}{%
+A \textbf{non-ideal op-amp} (finite open-loop gain $A_{OL} = 10^5$, input offset voltage $V_{OS} = \SI{2}{\milli\volt}$, input bias current $I_B = \SI{100}{\nano\ampere}$) is used in an inverting amplifier with $R_1 = \SI{1}{\kilo\ohm}$, $R_F = \SI{100}{\kilo\ohm}$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Show that for finite $A_{OL}$, the actual closed-loop gain is:
+        $A_{v,\text{actual}} = \dfrac{-A_{OL}\,R_F/R_1}{A_{OL}+1+R_F/R_1}$.
+        Evaluate for the given parameters.
+  \item Calculate the \textbf{output offset voltage} due to $V_{OS}$:
+        $V_\text{out,OS} = V_{OS}(1 + R_F/R_1)$.
+  \item Calculate the \textbf{output offset} due to bias current flowing through $R_F$:
+        $V_\text{out,IB} \approx I_B R_F$.
+  \item A resistor $R_B = R_1\|R_F$ is added to the non-inverting input. Show that this reduces the bias-current offset to depend only on the \textbf{offset current} $I_{OS} = I_{B+} - I_{B-}$, and recalculate the output offset if $I_{OS} = \SI{20}{\nano\ampere}$.
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 14 (\S\S{}14.1--14.3, pp.\ 872--890); adapted.}
+}
+\separator
+
+\question{H}{7}{%
+An \textbf{instrumentation amplifier} is built from three op-amps using the standard topology: two non-inverting buffers (each with gain set by $R_G$) followed by a difference amplifier stage ($R_1 = R_2 = R_3 = R_4 = \SI{10}{\kilo\ohm}$). The gain-setting resistor is $R_G = \SI{1}{\kilo\ohm}$, and the buffer feedback resistors are $R_b = \SI{10}{\kilo\ohm}$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Show that the differential gain of the first stage is $A_1 = 1 + 2R_b/R_G$.
+  \item Calculate the total differential gain $A_d = A_1 \times (R_2/R_1)$.
+  \item State two advantages of an instrumentation amplifier over a simple difference amplifier.
+  \item For a bridge sensor producing a differential signal of \SI{10}{\milli\volt} with a common-mode signal of \SI{5}{\volt}, calculate the output of the instrumentation amplifier.
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 9 (\S{}9.5.3--9.5.4, pp.\ 543--548); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+An op-amp has open-loop gain $A_{OL} = 10^5$ and unity-gain bandwidth $f_T = \SI{1}{\mega\hertz}$. It is configured as an inverting amplifier with $A_v = -50$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Show that for a single-pole op-amp, $A_{OL}(f) = A_{OL,0}/(1+jf/f_p)$ where $f_p = f_T/A_{OL,0}$.
+        Calculate $f_p$.
+  \item Determine the \textbf{closed-loop bandwidth} using $f_{-3\text{dB}} \approx f_T/(1+R_F/R_1)$. Use $A_v = -50$ so $R_F/R_1 = 50$.
+  \item A signal of frequency \SI{20}{\kilo\hertz} is applied. Calculate the actual closed-loop gain magnitude using the full transfer function.
+  \item State the \textbf{gain--bandwidth product} principle and explain its implication for high-gain amplifier design.
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 14 (\S{}14.4, pp.\ 895--900); adapted.}
+}
+\separator
+
+\question{H}{7}{%
+A \textbf{current-to-voltage converter} (transimpedance amplifier) uses an ideal op-amp with $R_F = \SI{1}{\mega\ohm}$. It is used to amplify the photocurrent from a photodiode.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the output voltage: $v_\text{out} = -I_\text{in} R_F$.
+  \item A photodiode generates \SI{5}{\micro\ampere} in bright light and \SI{0.1}{\micro\ampere} in dim light. Calculate the output voltage range.
+  \item Explain why the inverting input is a \textbf{virtual ground} in this circuit and why this is important for the photodiode (which should see near-zero voltage across it).
+  \item If the op-amp has an offset current $I_{OS} = \SI{10}{\pico\ampere}$, calculate the output offset and state whether it is significant for \SI{0.1}{\micro\ampere} detection.
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 9 (\S{}9.5.1, pp.\ 539--540); adapted.}
+}
+\separator
+
+\question{H}{5}{%
+State and explain the following op-amp characteristics with \textbf{quantitative examples}:
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item \textbf{Common-Mode Rejection Ratio (CMRR)}: an op-amp has $A_d = 10^5$ and $A_\text{cm} = 10$. Calculate CMRR in dB.
+  \item \textbf{Slew Rate}: an op-amp with $SR = \SI{5}{\volt\per\micro\second}$ is configured as a unity-gain buffer. What is the maximum undistorted output amplitude for a \SI{500}{\kilo\hertz} sinusoidal signal?
+  \item \textbf{Input offset voltage}: define it and explain its origin in terms of transistor mismatches in the differential input stage.
+\end{enumerate}
+\qref{Neamen 2nd ed., Ch.\ 14 (\S\S{}14.1--14.6, pp.\ 872--911); Hughes Ch.\ 23 (\S{}23.7); adapted.}
+}
+\separator
+\begin{center}\textit{--- End of Practice Sheet --- See separate Answer Key ---}\end{center}
+\newpage
+\begin{center}
+{\large\textbf{ELL1000 — Chapter 9 Practice Sheet — Answer Key}}\\[4pt]\rule{\linewidth}{0.8pt}
+\end{center}
+
+\noindent\textbf{Q1 — Inverting Amplifier (7 marks, H)}\\[2pt]
+Virtual short: $v_- = v_+ = 0$ (virtual ground). Virtual open: no current into inputs. KCL at $v_-$: $i_1 = i_F$; $(v_\text{in}-0)/R_1 = (0-v_\text{out})/R_F$; $A_v = -R_F/R_1 = \mathbf{-10}$.\\
+$v_\text{out}(0.8\,\text{V}) = -10\times0.8 = \mathbf{-8\,\text{V}}$; $v_\text{out}(-2.5\,\text{V}) = -10\times(-2.5) = +25\,\text{V}$ -- \textbf{saturates} at $+15\,\text{V}$.\\
+Saturation at input$= \pm V_{sat}/|A_v| = \pm15/10 = \pm\mathbf{1.5\,\text{V}}$.\\
+$R_B = R_1\|R_F = 10\|100 = 100/11 = \mathbf{9.09\,\text{k}\Omega}$. Purpose: balances bias current paths, minimising output offset.
+
+\separator
+
+\noindent\textbf{Q2 — Non-inverting Amplifier (8 marks, H)}\\[2pt]
+$v_- = v_\text{out}\times R_1/(R_1+R_F)$ (voltage divider). Virtual short: $v_- = v_+ = v_\text{in}$.
+$v_\text{in} = v_\text{out} R_1/(R_1+R_F)$; $A_v = (R_1+R_F)/R_1 = \mathbf{1+45/5=10}$.\\
+$v_\text{out} = 10\times1.5 = \mathbf{15\,\text{V}}$ (at saturation limit!).\\
+$dv_\text{out}/dt|_\text{max} = A_v\omega V_m = 10\times2\pi\times10^3\times2 = 125.7\,\text{kV/s} = 0.126\,\text{V}/\mu\text{s}$. Since $SR=10\,\text{V}/\mu\text{s} \gg 0.126$: \textbf{slew rate does not limit} the output.
+
+\separator
+
+\noindent\textbf{Q3 — Summing Amplifier and DAC (8 marks, H)}\\[2pt]
+$v_\text{out} = -40(1/10+(-2)/20+3/40) = -40(0.1-0.1+0.075) = -40\times0.075 = \mathbf{-3\,\text{V}}$.\\
+4-bit DAC: use $R_1=10\,\text{k}\Omega$ (MSB), $R_2=20\,\text{k}\Omega$, $R_3=40\,\text{k}\Omega$, $R_4=80\,\text{k}\Omega$ (LSB), $R_F=10\,\text{k}\Omega$. Each bit contributes weight proportional to $R_F/R_k$: $1, 0.5, 0.25, 0.125$.\\
+$R_B = R_1\|R_2\|R_3\|R_F = 1/(1/10+1/20+1/40+1/40) = 1/(0.1+0.05+0.025+0.025) = 1/0.2 = \mathbf{5\,\text{k}\Omega}$.
+
+\separator
+
+\noindent\textbf{Q4 — Difference Amplifier and CMRR (10 marks, VH)}\\[2pt]
+$A_d = R_2/R_1 = 100/10 = \mathbf{10}$.\\
+Shunt voltage: $v_1-v_2 = I\times R_S = 50\times0.1 = 5\,\text{mV}$; $v_\text{out} = A_d\times5\,\text{mV} = 10\times5\text{mV} = \mathbf{50\,\text{mV}}$.\\
+CMRR$=80\,\text{dB}$: $80 = 20\log_{10}(A_d/A_\text{cm})$; $A_d/A_\text{cm} = 10^4$; $A_\text{cm} = 10/10^4 = \mathbf{10^{-3}}$.
+Output error $= A_\text{cm}\times V_\text{cm} = 10^{-3}\times200 = \mathbf{200\,\text{mV}}$ -- 4 times larger than the signal! Demonstrates why high CMRR is critical in industrial measurement.
+
+\separator
+
+\noindent\textbf{Q5 — Integrator (8 marks, H)}\\[2pt]
+$v_\text{out}(200\,\mu\text{s}) = -(1/RC)\times V_\text{in}\times t = -(1/10^{-3})\times2\times200\times10^{-6} = \mathbf{-0.4\,\text{V}}$. [$\tau=RC=10^5\times10\times10^{-9}=1\,\text{ms}$]\\
+Time to saturation: $|v_\text{out}| = 12\,\text{V}$; $t = 12\times RC/|V_\text{in}| = 12\times10^{-3}/2 = \mathbf{6\,\text{ms}}$.\\
+Without reset: any small input offset causes the capacitor to charge until saturation -- the output \textit{drifts} to rail. A parallel resistor (or reset switch) limits this drift.
+
+\separator
+
+\noindent\textbf{Q6 — Differentiator (8 marks, H)}\\[2pt]
+Triangular wave: $dv/dt = 4V_m f = 4\times5\times10^3 = 20000\,\text{V/s}$. $v_\text{out} = -R_F C\times dv/dt = -10^5\times10^{-8}\times20000 = \mathbf{-20\,\text{V}}$... saturates. Actually peak slope: $\Delta V/\Delta T = 10/(0.5\times10^{-3}) = 20000\,\text{V/s}$; $v_\text{out,peak} = R_FC\times20000 = 10^{-3}\times20000 = \mathbf{20\,\text{V}}$ -- exceeds supply, saturates.\\
+Sinusoidal gain: $|H|=R_F C\omega$; output is $-R_FC\omega V_m\cos\omega t$.\\
+Stability fix: $R_S$ limits high-$f$ gain to $R_F/R_S$. At $f=10\,\text{kHz}$: $R_F/R_S = 20$; $R_S = 100\text{k}/20 = \mathbf{5\,\text{k}\Omega}$.
+
+\separator
+
+\noindent\textbf{Q7 — Non-ideal Op-amp Effects (10 marks, VH)}\\[2pt]
+$A_{v,\text{actual}} = -10^5\times100/(10^5+1+100) \approx -10^5\times100/(10^5+101) \approx -10^5\times100/100101 \approx \mathbf{-99.9}$ (virtually equal to $-R_F/R_1=-100$ for large $A_{OL}$).\\
+$V_\text{out,OS} = 2\,\text{mV}\times(1+100) = \mathbf{202\,\text{mV}}$.\\
+$V_\text{out,IB} = 100\times10^{-9}\times10^5 = \mathbf{10\,\text{mV}}$.\\
+With $R_B$: bias current effect reduces to $I_{OS}\times R_F = 20\times10^{-9}\times10^5 = \mathbf{2\,\text{mV}}$.
+
+\separator
+
+\noindent\textbf{Q8 — Instrumentation Amplifier (7 marks, H)}\\[2pt]
+$A_1 = 1+2\times10/1 = \mathbf{21}$.\\
+$A_d = 21\times(10/10) = \mathbf{21}$.\\
+Advantages: (1) Very high input impedance -- does not load the sensor; (2) high CMRR -- gain set by one resistor $R_G$ without affecting CMRR.\\
+$v_\text{out} = A_d\times V_\text{diff} = 21\times10\,\text{mV} = \mathbf{210\,\text{mV}}$ (CM signal rejected).
+
+\separator
+
+\noindent\textbf{Q9 — Gain-Bandwidth Product (8 marks, H)}\\[2pt]
+$f_p = f_T/A_{OL,0} = 10^6/10^5 = \mathbf{10\,\text{Hz}}$ (dominant pole very low).\\
+$f_{-3\text{dB}} \approx f_T/(1+R_F/R_1) = 10^6/(1+50) = 10^6/51 = \mathbf{19.6\,\text{kHz}}$.\\
+At 20\,kHz: $A_\text{cl}(f) = -50/(1+jf/19.6\,\text{kHz})$; $|A| = 50/\sqrt{1+(20/19.6)^2} = 50/\sqrt{2.041} = 50/1.429 = \mathbf{35.0}$ (reduced from 50).\\
+GBW: $A_v\times BW = \text{constant} = f_T$. High gain $\Rightarrow$ narrow bandwidth. For $A_v=1000$, bandwidth$=1\,\text{kHz}$.
+
+\separator
+
+\noindent\textbf{Q10 — Transimpedance Amplifier (7 marks, H)}\\[2pt]
+$v_\text{out} = -I_\text{in}R_F$. Bright: $v_\text{out} = -5\times10^{-6}\times10^6 = \mathbf{-5\,\text{V}}$; Dim: $v_\text{out} = -0.1\times10^{-6}\times10^6 = \mathbf{-0.1\,\text{V}}$. Range: 0.1--5\,V.\\
+Virtual ground: $v_- = 0$; photodiode sees essentially 0\,V across it -- prevents reverse-bias voltage variation that would change diode capacitance and response time.\\
+Offset: $V_\text{out,off} = I_{OS}\times R_F = 10\times10^{-12}\times10^6 = \mathbf{10\,\mu\text{V}}$. Negligible compared to 100\,$\mu\text{V}$ signal from \SI{0.1}{\micro\ampere} current.
+
+\separator
+
+\noindent\textbf{Q11 — Op-amp Characteristics (5 marks, H)}\\[2pt]
+\textit{(a)} CMRR$=20\log_{10}(10^5/10)=20\log_{10}(10^4)=\mathbf{80\,\text{dB}}$.\\
+\textit{(b)} Max amplitude: $V_m = SR/(2\pi f) = 5\times10^6/(2\pi\times5\times10^5) = 5/(3.14) = \mathbf{1.59\,\text{V}}$.\\
+\textit{(c)} Input offset voltage arises from asymmetry in the differential pair transistors (mismatched $V_{BE}$ or $V_{th}$ values due to fabrication tolerances); it is modelled as a small voltage source at the non-inverting input.
+
+\vspace{10pt}\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\end{document}

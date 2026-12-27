@@ -1,0 +1,691 @@
+% ELL1000 — Introduction to Electrical Engineering
+% Chapter 1 Practice Sheet: Electrical Quantities and Circuit Elements
+% IIT Delhi | Department of Electrical Engineering
+% Sources: Hughes, Electrical and Electronic Technology, 10th Ed. (Pearson, 2008)
+%          Neamen, Electronic Circuit Analysis and Design, 2nd Ed. (McGraw-Hill, 2001)
+
+\documentclass[12pt,a4paper]{article}
+
+%------------------------------------------------------------------
+% Packages
+%------------------------------------------------------------------
+\usepackage[a4paper, top=20mm, bottom=22mm, left=20mm, right=20mm]{geometry}
+\usepackage{mathptmx}          % Times-style serif
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}}, per-mode=symbol}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+%------------------------------------------------------------------
+% Page style
+%------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textbf{ELL1000} — Introduction to Electrical Engineering}
+\fancyhead[R]{\small IIT Delhi}
+\fancyfoot[L]{\small Chapter 1 Practice Sheet}
+\fancyfoot[C]{\small\textit{For Academic Use Only}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+
+%------------------------------------------------------------------
+% Custom commands
+%------------------------------------------------------------------
+\newcommand{\qmarks}[1]{\hfill[\textit{#1 marks}]}
+\newcommand{\qdiff}[1]{\quad\textbf{[#1]}}
+\newcommand{\qref}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\separator}{\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}}
+
+\newcounter{qnum}
+\newcommand{\question}[3]{%
+  \refstepcounter{qnum}%
+  \vspace{8pt}%
+  \noindent\textbf{Question \theqnum.}\qdiff{#1}\qmarks{#2}\\[3pt]%
+  #3%
+}
+
+%------------------------------------------------------------------
+% Document
+%------------------------------------------------------------------
+\begin{document}
+
+%--- Title block --------------------------------------------------
+\begin{center}
+  {\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+  {\normalsize Department of Electrical Engineering}\\[6pt]
+  \rule{\linewidth}{1pt}\\[4pt]
+  {\LARGE\textbf{ELL1000 — Introduction to Electrical Engineering}}\\[4pt]
+  {\large\textbf{Practice Sheet — Chapter 1}}\\[2pt]
+  {\large\textit{Electrical Quantities and Circuit Elements}}\\[4pt]
+  \rule{\linewidth}{1pt}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Questions:} 12 \quad &
+\textbf{Total Marks:} 94 \quad &
+\textbf{Difficulty:} Hard -- Very Hard \\[2pt]
+\multicolumn{3}{l}{\textbf{Textbook References:}
+Hughes \S\S{}1.1--1.7, 2.1--2.12 \quad | \quad
+Neamen \S\S{}1.1--1.2}
+\end{tabular}
+\end{center}
+
+\vspace{2pt}
+\noindent\textit{Difficulty key: \textbf{[M]} Medium \quad \textbf{[H]} Hard \quad \textbf{[VH]} Very Hard}
+\separator
+
+%==================================================================
+%  QUESTIONS
+%==================================================================
+
+%--- Q1 -----------------------------------------------------------
+\question{VH}{10}{%
+A coal-fired power station burns coal with a calorific value of
+\SI{29}{\mega\joule\per\kilogram}.
+The energy conversion chain from coal to mechanical shaft output
+at an industrial site involves the following stages and efficiencies:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Stage & Process & Efficiency \\
+\midrule
+1 & Boiler + turbine (thermal $\to$ mechanical) & 35\% \\
+2 & Alternator (mechanical $\to$ electrical)     & 96\% \\
+3 & High-voltage transmission lines               & 97.5\% \\
+4 & Three-phase induction motor at plant          & 85\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Determine the \textbf{overall system efficiency} from coal combustion
+        to mechanical shaft output.
+  \item If the motor delivers \SI{75}{\kilo\watt} of mechanical power
+        continuously, calculate the \textbf{electrical power} drawn
+        from the transmission line and the \textbf{total thermal power}
+        extracted from the burning coal.
+  \item Determine the \textbf{mass of coal consumed per hour} to sustain
+        this mechanical output.
+  \item At what rate (in \si{\kilo\watt}) is heat \textbf{wasted
+        in the boiler and turbine} stage alone?
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 1 (\S{}1.5--1.6, pp.\ 8--9); adapted.}
+}
+
+\separator
+
+%--- Q2 -----------------------------------------------------------
+\question{H}{8}{%
+A technician measures the terminal voltage of a battery at two
+distinct load conditions:
+\[
+  V_1 = \SI{11.4}{\volt} \text{ when } I_1 = \SI{3}{\ampere},\qquad
+  V_2 = \SI{10.2}{\volt} \text{ when } I_2 = \SI{7}{\ampere}.
+\]
+Assume the battery can be modelled as an ideal EMF source $E$ in
+series with a fixed internal resistance $r$.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Write the two terminal-voltage equations and hence determine
+        $E$ and $r$.
+  \item Sketch the \textbf{V--I characteristic} of this battery.
+        Mark $E$, the slope, and both operating points on your sketch.
+  \item Predict the terminal voltage when the load current is
+        \SI{10}{\ampere}.
+  \item Determine the \textbf{short-circuit current} $I_\text{sc}$
+        and the \textbf{open-circuit voltage} $V_\text{oc}$.
+  \item At the \SI{7}{\ampere} operating point, calculate the
+        \textbf{power dissipated internally} and the
+        \textbf{efficiency} of energy transfer to the load.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 2 (\S\S{}2.6--2.8, pp.\ 16--21); adapted.}
+}
+
+\separator
+
+%--- Q3 -----------------------------------------------------------
+\question{H}{8}{%
+The circuit below shows a source of EMF $E = \SI{24}{\volt}$
+with internal resistance $r = \SI{1.5}{\ohm}$ connected to an
+external circuit comprising $R_1 = \SI{4.5}{\ohm}$ in series with
+the parallel combination of $R_2 = \SI{6}{\ohm}$ and
+$R_3 = \SI{12}{\ohm}$.
+
+\begin{center}
+\begin{circuitikz}[american, scale=0.9, transform shape]
+  % Source branch
+  \draw (0,0) to[battery1, l_=$E{=}24\,\text{V}$, i=$I$] (0,3)
+        to[R, l=$r{=}1.5\,\Omega$] (2,3)
+        to[R, l=$R_1{=}4.5\,\Omega$] (4,3)
+        -- (5,3);
+  % R2 branch
+  \draw (5,3) to[R, l=$R_2{=}6\,\Omega$, i=$I_2$] (5,0);
+  % R3 branch
+  \draw (5,3) -- (7,3) to[R, l=$R_3{=}12\,\Omega$, i=$I_3$] (7,0) -- (5,0);
+  % Return wire
+  \draw (5,0) -- (0,0);
+  % Junction dots
+  \fill (5,3) circle (2pt);
+  \fill (5,0) circle (2pt);
+  % Terminal voltage label
+  \draw[<->, gray] (5.2,0.1) -- (5.2,2.9) node[midway, right=2pt]{\small $V_\text{T}$};
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Calculate the equivalent resistance of the parallel
+        combination $R_2 \parallel R_3$, and hence the total
+        circuit resistance.
+  \item Find the source current $I$ and the \textbf{terminal voltage}
+        $V_\text{T}$ of the battery.
+  \item Determine the branch currents $I_2$ and $I_3$.
+  \item Calculate the \textbf{power dissipated} in $R_2$ and in
+        the internal resistance $r$.
+  \item Find the \textbf{efficiency} of power transfer from the
+        source to the entire external circuit.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 2--3 (\S\S{}2.8--2.9, 3.1--3.2, pp.\ 20--41); adapted.}
+}
+
+\separator
+
+%--- Q4 -----------------------------------------------------------
+\question{H}{8}{%
+A copper conductor of length $L = \SI{400}{\metre}$ and
+cross-sectional area $A = \SI{2.0}{\milli\metre\squared}$ carries
+a steady current of $I = \SI{20}{\ampere}$.
+Given: resistivity of copper at \SI{20}{\celsius},
+$\rho_{20} = \SI{1.72e-8}{\ohm\metre}$;
+temperature coefficient,
+$\alpha_{20} = \SI{4.0e-3}{\per\celsius}$.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Calculate the resistance $R_{20}$ of the conductor at
+        \SI{20}{\celsius}.
+  \item Determine the \textbf{voltage drop} along the conductor
+        and the \textbf{power dissipated} at \SI{20}{\celsius}.
+  \item When the conductor reaches a steady operating temperature
+        of \SI{75}{\celsius} due to current flow, calculate the
+        new resistance $R_{75}$ using the linear approximation
+        $R_T = R_{20}[1 + \alpha_{20}(T - 20)]$.
+  \item Find the new power dissipation at \SI{75}{\celsius}
+        (assume the same current of \SI{20}{\ampere}) and express
+        the percentage increase in power compared with part~(b).
+  \item \textit{Briefly} explain the physical reason why resistance
+        increases with temperature in a metallic conductor.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 2--3 (\S{}2.11, \S\S{}3.6--3.8, pp.\ 25--56); adapted.}
+}
+
+\separator
+
+%--- Q5 -----------------------------------------------------------
+\question{H}{7}{%
+An 8-cell portable battery pack is configured as two \textbf{parallel}
+strings, each string containing \textbf{four cells in series}.
+Each cell has EMF $\mathcal{E}_0 = \SI{1.5}{\volt}$ and
+internal resistance $r_0 = \SI{0.5}{\ohm}$.
+The pack is connected to an external load resistance
+$R = \SI{11}{\ohm}$.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Derive the \textbf{equivalent EMF} and
+        \textbf{equivalent internal resistance} of the complete pack.
+        Show reasoning from first principles.
+  \item Calculate the total current $I$ drawn from the pack
+        and the terminal voltage $V_\text{T}$.
+  \item Find the current supplied by \textbf{each} string.
+  \item Determine the \textbf{power delivered to the load} and
+        the \textbf{efficiency} of the pack.
+  \item Each cell has a rated capacity of \SI{1}{\ampere\hour}.
+        Calculate the \textbf{total energy stored} in the fully charged
+        pack in both watt-hours and joules.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 2 (\S\S{}2.6--2.9, pp.\ 16--21); adapted.}
+}
+
+\separator
+
+%--- Q6 -----------------------------------------------------------
+\question{VH}{10}{%
+Starting from first principles, \textbf{derive the condition for
+maximum power transfer} from a source of EMF $E$ with
+internal resistance $r$ to a variable external resistance $R$.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Write the expression for power delivered to $R$ as a function
+        of $R$, differentiate with respect to $R$, and hence show that
+        maximum power transfer occurs when $R = r$.
+  \item Show that the \textbf{efficiency of energy transfer at
+        the maximum-power condition is exactly 50\%}, regardless
+        of the values of $E$ and $r$.
+  \item A car battery has $E = \SI{12.6}{\volt}$ and
+        $r = \SI{0.045}{\ohm}$.
+        Calculate the \textbf{maximum power} that this battery
+        can deliver to a matched external load, and the corresponding
+        terminal voltage.
+  \item Explain clearly, with a \textbf{quantitative example},
+        why operating at the maximum-power condition is impractical
+        for a national power distribution system.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.11, p.\ 88); adapted from maximum-power-transfer theorem.}
+}
+
+\separator
+
+%--- Q7 -----------------------------------------------------------
+\question{H}{8}{%
+Two batteries, each of EMF $E = \SI{12}{\volt}$ but with
+\textbf{different internal resistances} $r_1 = \SI{0.10}{\ohm}$
+and $r_2 = \SI{0.40}{\ohm}$, are connected in \textbf{parallel}
+and together supply a load resistance $R_L = \SI{2.5}{\ohm}$.
+
+\begin{center}
+\begin{circuitikz}[american, scale=0.85, transform shape]
+  % Battery 1 branch (top)
+  \draw (0,2) to[battery1, l=$E$, i>=$I_1$] (1.8,2)
+        to[R, l=$r_1{=}0.1\,\Omega$] (4,2) -- (5,2);
+  % Battery 2 branch (bottom)
+  \draw (0,0) to[battery1, l_=$E$, i<=$I_2$] (1.8,0)
+        to[R, l_=$r_2{=}0.4\,\Omega$] (4,0) -- (5,0);
+  % Left rail
+  \draw (0,2) -- (0,0);
+  % Load
+  \draw (5,2) to[R, l=$R_L{=}2.5\,\Omega$, i=$I$] (5,0);
+  % Junction dots
+  \fill (5,2) circle (2pt);
+  \fill (5,0) circle (2pt);
+  \fill (0,2) circle (2pt);
+  \fill (0,0) circle (2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Show that the equivalent internal resistance of two
+        batteries of \textit{equal} EMF in parallel is
+        $r_\text{eq} = r_1 r_2/(r_1+r_2)$.
+  \item Using $r_\text{eq}$, determine the total load current $I$
+        and the terminal voltage $V_T$ across $R_L$.
+  \item Find the individual battery currents $I_1$ and $I_2$
+        using $I_k = (E - V_T)/r_k$.
+        Verify that $I_1 + I_2 = I$.
+  \item Calculate the power delivered by each battery and the
+        total power dissipated in both internal resistances.
+        Hence verify the overall power balance.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 2 (\S{}2.6--2.9, pp.\ 16--21); adapted.}
+}
+
+\separator
+
+%--- Q8 -----------------------------------------------------------
+\question{H}{7}{%
+An electric kettle contains \SI{1.5}{\kilogram} of water at an
+initial temperature of \SI{18}{\celsius}.
+The kettle is rated at \SI{230}{\volt}, \SI{8}{\ampere} and operates
+for \SI{320}{\second}.
+Take the specific heat capacity of water as
+\SI{4185}{\joule\per\kilogram\per\kelvin}.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Calculate the \textbf{electrical energy consumed} during
+        the 320~s operating period.
+  \item Determine the \textbf{heat energy} required to raise the
+        water from \SI{18}{\celsius} to \SI{100}{\celsius}.
+  \item Find the \textbf{efficiency} of the kettle and identify
+        at least two physical mechanisms responsible for the losses.
+  \item Calculate the \textbf{total electric charge} transferred
+        through the heating element during operation.
+  \item If the supply voltage drops to \SI{210}{\volt} while the
+        element resistance remains unchanged, find the new current
+        and state how the heating time to reach \SI{100}{\celsius}
+        would change.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 1--2 (\S{}1.5, \S\S{}2.6--2.9, pp.\ 8--21); adapted.}
+}
+
+\separator
+
+%--- Q9 -----------------------------------------------------------
+\question{M}{6}{%
+The current--voltage ($I$--$V$) characteristic of a semiconductor
+device is experimentally found to follow:
+\[
+  I = 0.5\,V^2 - 0.2\,V \quad (V \geq 0),
+\]
+where $I$ is in amperes and $V$ in volts.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Demonstrate with two calculations at different voltages
+        that \textbf{Ohm's law is not satisfied} by this device.
+  \item At $V = \SI{2}{\volt}$, determine the
+        \textbf{static (d.c.) resistance} $R_s = V/I$ and the
+        \textbf{dynamic (incremental) resistance}
+        $r_d = \mathrm{d}V/\mathrm{d}I$.
+  \item The device is connected in series with a linear resistor
+        $R = \SI{3}{\ohm}$ and a \SI{4}{\volt} ideal voltage source.
+        Apply KVL to obtain a quadratic equation for the device voltage $V_D$,
+        and solve for the operating-point voltage.
+  \item Calculate the \textbf{power dissipated in the device} at
+        the operating point.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 2 (\S{}2.8--2.9, pp.\ 20--22); adapted.}
+}
+
+\separator
+
+%--- Q10 -----------------------------------------------------------
+\question{H}{7}{%
+A current waveform in a circuit is defined as:
+\[
+  i(t) =
+  \begin{cases}
+    4\,\text{A}, & 0 \leq t < 2\,\text{s} \\
+   -1.5\,\text{A}, & 2\,\text{s} \leq t \leq 6\,\text{s}
+  \end{cases}
+\]
+A \SI{12}{\volt} EMF source (ideal, zero internal resistance) drives
+this current. Positive current flows \emph{from} the source
+into the external circuit; negative current indicates reversal
+(the external circuit returns energy to the source).
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Sketch $i(t)$ over $0 \leq t \leq 6$~s.
+        On the same axes, shade the region representing
+        charge delivered to the external circuit.
+  \item Calculate the \textbf{net charge transferred} from the
+        source to the external circuit over the full 6~s interval.
+  \item Determine the \textbf{energy delivered by the source}
+        during $0 \leq t < 2$~s, and the energy \textbf{returned
+        to the source} during $2~\text{s} \leq t \leq 6$~s.
+  \item Find the \textbf{net energy} delivered to the external
+        circuit over the entire 6~s period.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 2 (\S\S{}2.3--2.6, pp.\ 15--17); adapted.}
+}
+
+\separator
+
+%--- Q11 -----------------------------------------------------------
+\question{VH}{10}{%
+An electric motor drives a \textbf{hoist} that lifts a load
+of mass $m = \SI{600}{\kilo\gram}$ vertically through a height
+of $h = \SI{20}{\metre}$ in $t = \SI{30}{\second}$ at constant speed.
+The motor is supplied from a \SI{230}{\volt} d.c. source.
+Take $g = \SI{9.81}{\metre\per\second\squared}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  % Motor block
+  \draw[thick] (0,0) rectangle (2,1.5);
+  \node at (1,0.75) {\textbf{Motor}};
+  % Shaft arrow
+  \draw[->, thick] (2,0.75) -- (3.2,0.75) node[above, midway]{\small shaft};
+  % Pulley
+  \draw[thick] (3.5,0.75) circle (0.3);
+  % Rope and load
+  \draw[thick] (3.5,0.45) -- (3.5,-0.8);
+  \draw[thick] (3.0,-0.8) rectangle (4.0,-1.6);
+  \node at (3.5,-1.2) {\small $m$};
+  % Supply arrow
+  \draw[->, thick] (-1.5,0.75) -- (0,0.75) node[above, midway]{\small $V_s, I$};
+  % Labels
+  \node[below] at (3.5,-1.7) {\small Load};
+  \draw[<->] (4.2, -1.6) -- (4.2, 0.4) node[midway, right]{\small $h$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Calculate the \textbf{gravitational potential energy}
+        gained by the load.
+  \item Determine the \textbf{useful mechanical output power}
+        of the motor.
+  \item If the motor operates at an overall efficiency of
+        $\eta = 78\%$, find the \textbf{electrical input power}
+        and the \textbf{supply current} from the \SI{230}{\volt} source.
+  \item Determine the \textbf{rate of heat dissipation}
+        (losses) within the motor.
+  \item The motor shaft rotates at \SI{1440}{r/min}.
+        Calculate the \textbf{useful torque} available at the shaft
+        using $P = T \omega$ where $\omega = 2\pi N_r/60$.
+  \item If the motor is operated continuously for \SI{4}{\hour}
+        at this load, calculate the \textbf{total electrical energy
+        consumed} in kilowatt-hours and the \textbf{energy wasted
+        as heat} in megajoules.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 1--2 (\S\S{}1.3--1.6, pp.\ 6--9); adapted.}
+}
+
+\separator
+
+%--- Q12 -----------------------------------------------------------
+\question{H}{5}{%
+A battery of EMF $E = \SI{9}{\volt}$ supplies a load.
+When the load current is \SI{2}{\ampere}, the terminal voltage
+measures \SI{7.8}{\volt}.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item Using the model $V_T = E - Ir$, determine the
+        \textbf{internal resistance} $r$ of the battery.
+  \item Calculate the \textbf{power dissipated internally}
+        and the \textbf{energy wasted} inside the battery
+        in a 30-minute discharge at this current.
+  \item Find the \textbf{short-circuit current} $I_\text{sc}$
+        and explain why a real battery can sustain this current
+        for only a brief period.
+  \item Determine the \textbf{load resistance} and the
+        \textbf{efficiency} of energy transfer at the
+        \SI{2}{\ampere} operating condition.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 2 (\S\S{}2.6--2.9, pp.\ 16--21); adapted.}
+}
+
+\separator
+\vspace{4pt}
+\begin{center}
+  \textit{--- End of Practice Sheet --- See separate Answer Key ---}
+\end{center}
+
+\newpage
+%==================================================================
+%  ANSWER KEY AND SOLUTION HINTS
+%==================================================================
+\begin{center}
+  {\large\textbf{ELL1000 — Chapter 1 Practice Sheet}}\\[2pt]
+  {\large\textbf{Answer Key and Solution Hints}}\\[4pt]
+  \rule{\linewidth}{0.8pt}
+\end{center}
+
+\vspace{6pt}
+
+\noindent\textbf{Q1 — Multi-stage Efficiency (10 marks, VH)}\\[3pt]
+\textit{(a)} Overall efficiency:
+\[
+  \eta_\text{overall} = 0.35 \times 0.96 \times 0.975 \times 0.85
+  = \mathbf{0.2784} \approx 27.84\%.
+\]
+\textit{(b)} Motor input from grid:
+\(P_\text{motor,in} = 75/0.85 = 88.24\,\text{kW}.\)
+Power from transmission line:
+\(P_\text{trans} = 88.24/0.975 = 90.5\,\text{kW}.\)
+Total thermal power from coal:
+\(P_\text{thermal} = 75/0.2784 = \mathbf{269.4\,\text{kW}}.\)
+\textit{(c)} Mass of coal per hour:
+\[
+  \dot{m} = \frac{P_\text{thermal} \times 3600\,\text{s}}{\text{CV}}
+  = \frac{269\,400 \times 3600}{29 \times 10^6}
+  = \mathbf{33.42\,\text{kg/h}}.
+\]
+\textit{(d)} Heat wasted in Stage 1 alone:
+\(P_\text{wasted,1} = P_\text{thermal}(1-0.35) = 269.4\times0.65 = \mathbf{175.1\,\text{kW}}.\)
+
+\separator
+
+\noindent\textbf{Q2 — Internal Resistance Determination (8 marks, H)}\\[3pt]
+\textit{(a)} From $V_T = E - Ir$:\quad
+$11.4 = E - 3r$ and $10.2 = E - 7r$.
+Subtracting: $1.2 = 4r \Rightarrow r = \mathbf{0.30\,\Omega}$;\quad
+$E = 11.4 + 0.9 = \mathbf{12.3\,\text{V}}$.\\
+\textit{(b)} V--I characteristic: straight line from $(0,\,12.3\,\text{V})$ with slope $-0.3\,\text{V/A}$.\\
+\textit{(c)} At $I=10\,\text{A}$:\; $V_T = 12.3 - 10\times0.3 = \mathbf{9.3\,\text{V}}$.\\
+\textit{(d)} $V_\text{oc} = E = \mathbf{12.3\,\text{V}}$;\quad $I_\text{sc} = 12.3/0.3 = \mathbf{41\,\text{A}}$.\\
+\textit{(e)} At $I_2=7\,\text{A}$:\; $P_\text{internal}=7^2\times0.3=\mathbf{14.7\,\text{W}}$;\;
+$\eta=V_T/E=10.2/12.3=\mathbf{82.9\%}$.
+
+\separator
+
+\noindent\textbf{Q3 — Series--Parallel Circuit with Internal Resistance (8 marks, H)}\\[3pt]
+$R_2\|R_3 = (6\times12)/(6+12)=\mathbf{4\,\Omega}$.\quad
+$R_\text{ext}=4.5+4=8.5\,\Omega$.\quad
+$R_\text{total}=10\,\Omega$.\\
+\textit{(b)} $I=24/10=\mathbf{2.4\,\text{A}}$;\quad $V_T=24-2.4\times1.5=\mathbf{20.4\,\text{V}}$.\\
+\textit{(c)} $V_{23}=2.4\times4=9.6\,\text{V}$;\;
+$I_2=9.6/6=\mathbf{1.6\,\text{A}}$;\; $I_3=9.6/12=\mathbf{0.8\,\text{A}}$.\\
+\textit{(d)} $P_{R2}=1.6^2\times6=\mathbf{15.36\,\text{W}}$;\;
+$P_r=2.4^2\times1.5=\mathbf{8.64\,\text{W}}$.\\
+\textit{(e)} $P_\text{total}=24\times2.4=57.6\,\text{W}$;\;
+$P_\text{ext}=2.4^2\times8.5=48.96\,\text{W}$;\;
+$\eta=48.96/57.6=\mathbf{85.0\%}$.
+
+\separator
+
+\noindent\textbf{Q4 — Resistivity and Temperature (8 marks, H)}\\[3pt]
+\textit{(a)} $R_{20}=\rho L/A=(1.72\times10^{-8}\times400)/(2.0\times10^{-6})=\mathbf{3.44\,\Omega}$.\\
+\textit{(b)} $V_\text{drop}=20\times3.44=\mathbf{68.8\,\text{V}}$;\;
+$P_{20}=20^2\times3.44=\mathbf{1376\,\text{W}}$.\\
+\textit{(c)} $R_{75}=3.44\bigl[1+4.0\times10^{-3}\times55\bigr]=3.44\times1.22=\mathbf{4.197\,\Omega}$.\\
+\textit{(d)} $P_{75}=400\times4.197=\mathbf{1678.7\,\text{W}}$;\;
+increase $=(1678.7-1376)/1376\times100=\mathbf{22.0\%}$.\\
+\textit{(e)} Higher temperature increases lattice vibrations in the metal, increasing the probability of electron collisions and reducing carrier mobility, hence raising resistance.
+
+\separator
+
+\noindent\textbf{Q5 — Series--Parallel Battery Pack (7 marks, H)}\\[3pt]
+Each string (4 series cells): $\mathcal{E}_\text{str}=4\times1.5=\mathbf{6\,\text{V}}$;\;
+$r_\text{str}=4\times0.5=\mathbf{2\,\Omega}$.\\
+Two strings in parallel: $\mathcal{E}=\mathbf{6\,\text{V}}$;\;
+$r_\text{eq}=2/2=\mathbf{1\,\Omega}$.\\
+\textit{(b)} $I=6/(11+1)=\mathbf{0.5\,\text{A}}$;\;
+$V_T=0.5\times11=\mathbf{5.5\,\text{V}}$.\\
+\textit{(c)} Each string supplies $I/2=\mathbf{0.25\,\text{A}}$ (identical strings).\\
+\textit{(d)} $P_\text{load}=0.5^2\times11=\mathbf{2.75\,\text{W}}$;\;
+$P_\text{total}=6\times0.5=3\,\text{W}$;\;
+$\eta=2.75/3=\mathbf{91.7\%}$.\\
+\textit{(e)} Each cell: $1\,\text{Ah}$; in series $\Rightarrow$ string capacity $=1\,\text{Ah}$;
+two in parallel $\Rightarrow$ total $2\,\text{Ah}$.
+$W=6\times2=\mathbf{12\,\text{Wh}}=12\times3600=\mathbf{43\,200\,\text{J}}$.
+
+\separator
+
+\noindent\textbf{Q6 — Maximum Power Transfer (10 marks, VH)}\\[3pt]
+\textit{(a)} $P_R=E^2R/(R+r)^2$.\; Set $\mathrm{d}P_R/\mathrm{d}R=0$:
+$E^2[(R+r)^2-2R(R+r)]/(R+r)^4=0
+\Rightarrow (r-R)=0 \Rightarrow \mathbf{R=r}$.\\
+\textit{(b)} At $R=r$: $I=E/(2r)$;\;
+$P_R=E^2/(4r)$;\; $P_\text{total}=E^2/(2r)$;\;
+$\eta=50\%$ \textit{(independent of $E$ and $r$)}.\\
+\textit{(c)} $P_\text{max}=12.6^2/(4\times0.045)=158.76/0.18=\mathbf{882\,\text{W}}$;\;
+$V_T=E/2=\mathbf{6.3\,\text{V}}$.\\
+\textit{(d)} Example: at 50\% efficiency, a \SI{1}{\giga\watt} generating station
+would waste \SI{500}{\mega\watt} as heat in internal resistance—economically
+and physically catastrophic. Distribution requires $R\gg r$ for high efficiency.
+
+\separator
+
+\noindent\textbf{Q7 — Parallel Batteries (8 marks, H)}\\[3pt]
+\textit{(a)} For equal-EMF sources in parallel: by symmetry of the terminal-voltage equation, the equivalent model has the same EMF and $r_\text{eq}=r_1r_2/(r_1+r_2)$.\\
+\textit{(b)} $r_\text{eq}=0.1\times0.4/0.5=\mathbf{0.08\,\Omega}$;\;
+$I=12/(2.5+0.08)=12/2.58=\mathbf{4.651\,\text{A}}$;\;
+$V_T=4.651\times2.5=\mathbf{11.628\,\text{V}}$.\\
+\textit{(c)} $I_1=(12-11.628)/0.1=\mathbf{3.72\,\text{A}}$;\;
+$I_2=(12-11.628)/0.4=\mathbf{0.930\,\text{A}}$;\;
+$I_1+I_2=4.65\approx 4.651\,\text{A}$~\checkmark\\
+\textit{(d)} $P_1=12\times3.72=44.64\,\text{W}$;\; $P_2=12\times0.930=11.16\,\text{W}$.
+$P_\text{int,1}=3.72^2\times0.1=1.384\,\text{W}$;\;
+$P_\text{int,2}=0.930^2\times0.4=0.346\,\text{W}$.
+$P_\text{load}=4.651^2\times2.5=54.06\,\text{W}$.
+Balance: $44.64+11.16=55.80\,\text{W}$;\;
+$54.06+1.384+0.346=55.79\,\text{W}$~\checkmark.
+
+\separator
+
+\noindent\textbf{Q8 — Kettle Energy Balance (7 marks, H)}\\[3pt]
+\textit{(a)} $P=230\times8=1840\,\text{W}$;\; $W_e=1840\times320=\mathbf{588\,800\,\text{J}}$.\\
+\textit{(b)} $W_h=1.5\times4185\times82=\mathbf{515\,205\,\text{J}}$.\\
+\textit{(c)} $\eta=515\,205/588\,800=\mathbf{87.5\%}$. Losses: heat radiation from surfaces; steam evaporation; thermal mass of heating element.\\
+\textit{(d)} $Q=8\times320=\mathbf{2560\,\text{C}}$.\\
+\textit{(e)} Element resistance $R_e=V/I=230/8=28.75\,\Omega$;\;
+at 210\,V: $I'=210/28.75=\mathbf{7.30\,\text{A}}$;\;
+$P'=210\times7.30=1533\,\text{W}$. Heating time increases:
+$t'=W_h/P'=515\,205/1533=\mathbf{336.1\,\text{s}}$ (vs.\ 280.0\,s ideal).
+
+\separator
+
+\noindent\textbf{Q9 — Non-linear V-I Characteristic (6 marks, M)}\\[3pt]
+\textit{(a)} At $V=1$\,V: $I=0.3$\,A, $R_s=3.33\,\Omega$;
+at $V=2$\,V: $I=1.6$\,A, $R_s=1.25\,\Omega$. $R_s$ varies $\Rightarrow$ non-ohmic.\\
+\textit{(b)} $I(2)=0.5(4)-0.4=1.6$\,A;\; $R_s=2/1.6=\mathbf{1.25\,\Omega}$.
+$\mathrm{d}I/\mathrm{d}V=V-0.2$;\; at $V=2$:\; $=1.8$\,S;\;
+$r_d=1/1.8=\mathbf{0.556\,\Omega}$.\\
+\textit{(c)} KVL: $V_D+I\cdot3=4\Rightarrow I=(4-V_D)/3$.
+Substituting: $(4-V_D)/3=0.5V_D^2-0.2V_D$
+$\Rightarrow 1.5V_D^2+0.4V_D-4=0$.
+$V_D=(-0.4+\sqrt{0.16+24})/3=(-0.4+4.916)/3\approx\mathbf{1.505\,\text{V}}$.\\
+\textit{(d)} $I=(4-1.505)/3=0.832$\,A;\; $P_D=1.505\times0.832=\mathbf{1.252\,\text{W}}$.
+
+\separator
+
+\noindent\textbf{Q10 — Time-varying Current and Energy (7 marks, H)}\\[3pt]
+\textit{(b)} $Q=4\times2+(-1.5)\times4=8-6=\mathbf{2\,\text{C}}$ (net delivered to external circuit).\\
+\textit{(c)} $W_\text{delivered}=12\times4\times2=\mathbf{96\,\text{J}}$;\;
+$W_\text{returned}=12\times1.5\times4=\mathbf{72\,\text{J}}$.\\
+\textit{(d)} Net energy to external circuit: $96-72=\mathbf{24\,\text{J}}$.
+
+\separator
+
+\noindent\textbf{Q11 — Motor Hoist (10 marks, VH)}\\[3pt]
+\textit{(a)} $W=mgh=600\times9.81\times20=\mathbf{117\,720\,\text{J}}$.\\
+\textit{(b)} $P_\text{out}=W/t=117\,720/30=\mathbf{3924\,\text{W}}\approx3.924\,\text{kW}$.\\
+\textit{(c)} $P_\text{in}=3924/0.78=\mathbf{5031\,\text{W}}$;\; $I=5031/230=\mathbf{21.87\,\text{A}}$.\\
+\textit{(d)} $P_\text{loss}=5031-3924=\mathbf{1107\,\text{W}}$.\\
+\textit{(e)} $\omega=2\pi\times1440/60=\mathbf{150.80\,\text{rad/s}}$;\;
+$T=P_\text{out}/\omega=3924/150.80=\mathbf{26.02\,\text{N\,m}}$.\\
+\textit{(f)} $W_e=P_\text{in}\times4\,\text{h}=5.031\times4=\mathbf{20.12\,\text{kWh}}$;\;
+$W_\text{heat}=P_\text{loss}\times4\times3600=1107\times14\,400=\mathbf{15.94\,\text{MJ}}$.
+
+\separator
+
+\noindent\textbf{Q12 — EMF vs Terminal Voltage (5 marks, H)}\\[3pt]
+\textit{(a)} $r=(E-V_T)/I=(9-7.8)/2=\mathbf{0.60\,\Omega}$.\\
+\textit{(b)} $P_\text{int}=2^2\times0.6=\mathbf{2.4\,\text{W}}$;\;
+$W_\text{int}=2.4\times1800=\mathbf{4320\,\text{J}}=4.32\,\text{kJ}$.\\
+\textit{(c)} $I_\text{sc}=9/0.6=\mathbf{15\,\text{A}}$.
+A real battery sustains this only briefly because the high current causes rapid temperature rise in the internal resistance, further increasing $r$ and reducing $I_\text{sc}$; electrode polarisation also reduces the effective EMF.\\
+\textit{(d)} $R_L=V_T/I=7.8/2=\mathbf{3.9\,\Omega}$;\;
+$\eta=P_L/P_\text{total}=V_T/E=7.8/9=\mathbf{86.7\%}$.
+
+\vspace{10pt}
+\begin{center}
+  \rule{0.5\linewidth}{0.5pt}\\[4pt]
+  \textit{Textbook reference pages are printed-page numbers, not PDF viewer page numbers.}\\
+  \textit{Verify all results with the prescribed Hughes and Neamen textbooks.}
+\end{center}
+
+\end{document}

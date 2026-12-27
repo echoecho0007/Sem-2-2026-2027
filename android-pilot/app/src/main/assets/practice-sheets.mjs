@@ -9,23 +9,24 @@ export function collectionFor(course,catalog=practiceSheets){
  const files=new Set();
  return entries.map((x,i)=>{
   if(x.number!==(source[i].number??i+1)||!Number.isInteger(x.pages)||x.pages<1||
-    !Number.isInteger(x.questions)||x.questions<1||!Number.isFinite(x.marks)||x.marks<=0||
+    !Number.isInteger(x.questions)||x.questions<1||(x.marks!==null&&(!Number.isFinite(x.marks)||x.marks<=0))||
     typeof x.file!=='string'||!x.file.startsWith('courses/'+course.code+'/practice-sheets/')||
     !/^courses\/[A-Z0-9]+\/practice-sheets\/[A-Za-z0-9._-]+\.pdf$/.test(x.file)||
     !/^[a-f0-9]{64}$/.test(x.sha256)||files.has(x.file))
    throw Error('Invalid Practice Sheets chapter metadata: '+course.code+' '+(i+1));
-  files.add(x.file);return Object.freeze({...x,title:source[i].title,id:course.code+'-practice-'+x.number});
+  files.add(x.file);return Object.freeze({...x,title:x.useSourceTitle?x.sourceTitle:source[i].title,notesTitle:source[i].title,id:course.code+'-practice-'+x.number});
  });
 }
-export function openPracticeIndex(root,{course,title,modules,e,button,get,openChapter,openPersonal,openProblems,collection}){
+export function openPracticeIndex(root,{course,title,modules,e,button,get,openChapter,openPersonal,openProblems,openComplete,collection}){
  const items=collection;
  const source=course.notes?notesIndexAdapter(course):null;
- const chapters=items.map((m,i)=>({...m,concepts:source?.chapters[i]?.concepts??[]}));
+ const chapters=items.map((m,i)=>({...m,concepts:m.useSourceTitle?[]:source?.chapters[i]?.concepts??[]}));
  studioLibrary(root,{course:{code:course.code,title,chapters},title,modules,sections:()=>[],
   get:(k,d)=>k==='reading:chapter'?get('practice-sheets:last',null):d,e,button,openChapter,
   done:[],marks:[],documentIndex:true,referenceIndex:false,
-  meta:c=>({description:[c.questions+' questions',c.marks+' marks',c.pages+' PDF page'+(c.pages===1?'':'s')].join(' · ')})});
+  meta:c=>({description:[c.questions+' questions',c.marks===null?null:c.marks+' marks'+(c.declaredMarks!==undefined&&c.declaredMarks!==c.marks?' (sum)':''),c.pages+' PDF page'+(c.pages===1?'':'s')].filter(Boolean).join(' · ')})});
  root.querySelector('.ci-head small').textContent=course.code+' / PRACTICE SHEETS';
+ if(openComplete){const complete=button('Original complete PDF ›',openComplete,root);complete.className='ci-resume practice-personal';}
  const personal=button('Personal Practice Sheets library ›',openPersonal,root);personal.className='ci-resume practice-personal';
  const problems=button('Practice problems & mock exams ›',openProblems,root);problems.className='ci-resume practice-personal';
 }
@@ -33,7 +34,7 @@ export async function mountPracticePdf(root,{entry,e,button,get,put,goIndex,regi
  root.classList.add('practice-pdf');
  const header=e('div',undefined,root);header.className='practice-pdf-head';
  const back=button('‹',goIndex,header);back.setAttribute('aria-label','Back to chapters');
- const heading=e('div',undefined,header);e('small','Chapter '+entry.number+' · Practice Sheets',heading);e('h1',entry.title,heading);
+ const heading=e('div',undefined,header);e('small',entry.number===0?'Complete collection · Practice Sheets':'Chapter '+entry.number+' · Practice Sheets',heading);e('h1',entry.sourceTitle??entry.title,heading);
  const toolbar=e('div',undefined,root);toolbar.className='practice-pdf-toolbar';
  const minus=button('−',()=>zoomTo(zoom/1.25),toolbar);minus.setAttribute('aria-label','Zoom out');
  const fit=button('Fit width',()=>zoomTo(1),toolbar);fit.setAttribute('aria-label','Fit width');

@@ -1,0 +1,283 @@
+%% AML2080 — Heat Transfer | Chapter 13 Practice Sheet
+%% Radiation I — Processes, Properties and Laws
+%% 13 Questions | 95 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 13}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 13: Radiation I — Processes, Properties and Laws}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 13}}\\[2pt]
+{\large Radiation I: Processes, Properties and Laws}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 13 of 14 & \textbf{Total Marks:} 95 \\
+\textbf{Textbook:} Incropera et al.\ 7e, Ch.~12; Holman 10e, \S\S8-1 to 8-6 & \textbf{Questions:} 13 \\
+\textbf{Topics:} Radiation quantities; blackbody radiation; Planck's law; Wien's law; Stefan--Boltzmann law; emissivity; absorptivity; Kirchhoff's law; grey surface; diffuse-grey model; selective surfaces; band-emission fractions & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.\\
+\textbf{Constants:} $\sigma=5.670\times10^{-8}\ \si{W/m^2 K^4}$; $C_1=3.742\times10^8\ \si{W\,\mu m^4/m^2}$; $C_2=1.439\times10^4\ \si{\mu m\,K}$.\\
+$E_{b}(\lambda,T)=C_1\lambda^{-5}/[\exp(C_2/(\lambda T))-1]$;\quad $E_b(T)=\sigma T^4$.
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{6}{M}\sectionrule
+Establish the basic radiation quantities for a surface element.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Define and distinguish: emissive power $E$, irradiation $G$, radiosity $J$, and absorptivity $\alpha$.
+\item For a surface with $\varepsilon=0.8$, $\alpha=0.9$, $T_s=500\ \si{K}$, and $G=5000\ \si{W/m^2}$: compute the emitted power, absorbed irradiation, and net radiative heat flux from the surface.
+\item Show that for a grey, diffuse surface $\varepsilon=\alpha$ (Kirchhoff's law at equal temperatures) and explain the conditions under which this holds in practice.
+\item Why is it physically impossible for $\alpha>1$ or $\varepsilon>1$ for any real surface?
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.1 and 12.6--12.7; Holman 10e, \S8-1.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{7}{H}\sectionrule
+Blackbody radiation and Planck's law. The sun (approximated as a blackbody at $T_s=5800\ \si{K}$) and a room-temperature surface ($T=300\ \si{K}$) are compared.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find the wavelength of maximum emission $\lambda_{\max}$ from Wien's law: $\lambda_{\max}T=2898\ \si{\mu m\,K}$.
+\item Compute the total emissive powers $E_b$ of both surfaces.
+\item The fraction of blackbody emission below $\lambda=5\ \si{\mu m}$ at $T=5800\ \si{K}$: use $\lambda T=29000\ \si{\mu m\,K}$ and interpolate from Table~12.1 (Incropera) to find $F(0\to\lambda T)$. What fraction lies in the visible range ($0.4$--$0.7\ \si{\mu m}$)?
+\item Calculate the fraction of solar emission in the ultraviolet ($\lambda<0.4\ \si{\mu m}$), visible ($0.4$--$0.7\ \si{\mu m}$), and near-infrared ($0.7$--$3\ \si{\mu m}$) bands.
+\end{enumerate}
+\textit{Reference values from Table 12.1 (Incropera 7e):} $F(0\to1200)=0.0021$; $F(0\to2000)=0.0667$; $F(0\to2898)=0.250$; $F(0\to4058)=0.491$; $F(0\to10000)=0.914$.
+\src{Incropera et al., 7e, \S12.4; Holman 10e, \S8-2.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{7}{VH}\sectionrule
+Band-fraction calculations. A surface at $T=1000\ \si{K}$ emits as a greybody with $\varepsilon=0.8$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Using fractional functions from Incropera Table 12.1, find the fraction of total blackbody emission in the bands $0$--$2\ \si{\mu m}$, $2$--$8\ \si{\mu m}$, and $8$--$\infty\ \si{\mu m}$.
+  [$\lambda T$ values: $2000$, $8000$; $F(0\to2000)=0.0667$; $F(0\to8000)=0.856$]
+\item For a surface with \emph{spectrally selective} emissivity: $\varepsilon_\lambda=0.9$ for $0\le\lambda\le2\ \si{\mu m}$ and $\varepsilon_\lambda=0.3$ for $\lambda>2\ \si{\mu m}$, find the total hemispherical emissivity $\varepsilon$ at $T=1000\ \si{K}$.
+\item Compute the actual emissive power.
+\item How does this selective emissivity benefit a solar collector absorber operating at 1000 K?
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.5--12.6 (spectral emissivity and band emission).}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{8}{VH}\sectionrule
+Kirchhoff's law and selective surfaces. A surface has the following spectral absorptivity:
+\[
+  \alpha_\lambda = \begin{cases}0.95 & 0 \le \lambda \le 1.5\ \si{\mu m}\\0.05 & \lambda > 1.5\ \si{\mu m}\end{cases}
+\]
+It is irradiated simultaneously by: (i) solar radiation (blackbody at 5800 K) with $G_s=1000\ \si{W/m^2}$, and (ii) atmospheric radiation (blackbody at 250 K) with $G_{\mathrm{atm}}=250\ \si{W/m^2}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find the total solar absorptivity $\alpha_s$ (weighted average over the solar spectrum).
+  [$F(0\to1.5\times5800)=F(0\to8700)\approx0.886$; use Incropera Table 12.1]
+\item Find the total absorptivity $\alpha_{\mathrm{atm}}$ for atmospheric radiation (at 250 K).
+  [$\lambda_{\mathrm{max}}T=2898\ \si{\mu m\,K}$; most emission is at $\lambda>10\ \si{\mu m}$ at 250 K]
+\item Assuming Kirchhoff's law, find the total hemispherical emissivity $\varepsilon$ of this surface at a surface temperature of $T_s=350\ \si{K}$.
+\item Determine the net radiation heat flux if only radiation is considered (no convection), setting up the energy balance.
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.7 (Kirchhoff's law, selective surfaces); Holman 10e, \S8-6.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{7}{H}\sectionrule
+Derive the Stefan--Boltzmann law by integrating Planck's spectral distribution over all wavelengths:
+\[
+  E_b(T) = \int_0^\infty E_{b,\lambda}(\lambda,T)\,\mathrm{d}\lambda = \sigma T^4,
+  \qquad \sigma = \frac{2\pi^5 k_B^4}{15 h^3 c^2}.
+\]
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show the substitution $x = C_2/(\lambda T)$ that transforms the integral into the form $\int_0^\infty x^3/(e^x-1)\,\mathrm{d}x = \pi^4/15$.
+\item State Wien's displacement law and show it follows from differentiating Planck's law with respect to $\lambda$.
+\item At what temperature does a blackbody emit equal power in the visible range ($0.4$--$0.7\ \si{\mu m}$) as in the near-IR ($0.7$--$1.0\ \si{\mu m}$)? (Use Table 12.1 to solve iteratively.)
+\item Calculate how the emissive power of the sun ($T=5800\ \si{K}$) compares to that of a tungsten filament ($T=3000\ \si{K}$). Express as a ratio.
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.4 (derivation of Planck, Wien and Stefan--Boltzmann); Holman 10e, \S8-2.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{7}{VH}\sectionrule
+A tungsten incandescent lamp ($T=3000\ \si{K}$, $\varepsilon=0.45$ approximately constant) has a power consumption of $60\ \si{W}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find the total emissive power and the fraction in the visible range ($0.4$--$0.7\ \si{\mu m}$). Use Table 12.1: $F(0\to1200)=0.0021$; $F(0\to2100)=0.0772$ at $\lambda T=3000\times0.7=2100$.
+\item What fraction of electrical power is converted to visible light? This is the \emph{luminous efficiency}.
+\item Compare with an ideal blackbody at 3000 K in terms of luminous efficiency.
+\item At what temperature would a blackbody emit the maximum fraction of power in the visible spectrum?
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.4 (spectral emission); Holman 10e, \S8-2.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{7}{H}\sectionrule
+Radiation intensity. A diffuse emitter has intensity $I_{e,\lambda}=5000\ \si{W/m^2\,\mu m\,sr}$ at $\lambda=5\ \si{\mu m}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Define intensity $I_{e,\lambda}$ precisely and show that for a diffuse surface $E_\lambda=\pi I_{e,\lambda}$.
+\item Compute the spectral emissive power at $\lambda=5\ \si{\mu m}$.
+\item A detector of area $A_d=1\ \si{cm^2}$ is placed $r=1\ \si{m}$ from the emitting surface and subtends a solid angle $\omega=A_d/r^2$. Find the spectral radiant power intercepted by the detector from a surface element $\mathrm{d}A_s=1\ \si{cm^2}$ at normal incidence.
+\item Repeat for an angle $\theta=60^\circ$ from the normal. What does this imply about off-normal observation of a diffuse surface?
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.1--12.3 (radiation intensity and solid angle).}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{7}{VH}\sectionrule
+A flat surface has spectral reflectivity: $\rho_\lambda=0.1$ for $0\le\lambda\le3\ \si{\mu m}$ and $\rho_\lambda=0.9$ for $\lambda>3\ \si{\mu m}$. The surface is opaque.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find the total hemispherical reflectivity when irradiated by a blackbody at $T=5000\ \si{K}$.
+  [Use $F(0\to3\times5000)=F(0\to15000)\approx0.969$ from Table 12.1]
+\item Find the total hemispherical reflectivity when irradiated by a blackbody at $T=300\ \si{K}$.
+\item Determine the total absorptivity in each case.
+\item Explain how this spectral selectivity can be exploited in a solar selective absorber coating and in a heat mirror (for thermal insulation).
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.5--12.7 (spectral reflectivity, absorptivity, selective surfaces).}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{7}{H}\sectionrule
+A surface at $T_s=800\ \si{K}$ has total emissivity $\varepsilon=0.65$ and total absorptivity $\alpha=0.80$ (the surface is not grey: $\alpha\neq\varepsilon$ because the irradiation spectrum is different from emission spectrum).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item It is irradiated by $G=10{,}000\ \si{W/m^2}$ from a source at $T_G=4000\ \si{K}$.  Compute the radiosity $J$ and net radiation heat flux $q''_{\mathrm{rad}}$.
+\item Repeat for $G=10{,}000\ \si{W/m^2}$ from a source at $T_G=800\ \si{K}$ (same temperature as surface). How does the result change? Is this consistent with equilibrium?
+\item Show that at equilibrium ($T_G=T_s$), the net heat flux is zero regardless of $\alpha$ or $\varepsilon$ if the surface is in a large isothermal enclosure.
+\item When is it valid to treat a surface as grey ($\alpha=\varepsilon$)?
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.7 (Kirchhoff's law and grey approximation).}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{7}{VH}\sectionrule
+An infrared thermometer (pyrometer) measures the surface temperature of a hot metal ($\varepsilon=0.3$). The pyrometer reads $T_{\mathrm{read}}=900\ \si{K}$ assuming the surface is a blackbody.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show that the pyrometer measures radiance proportional to $\varepsilon\sigma T_s^4$ (or equivalently $\varepsilon E_b$), and equates this to $\sigma T_{\mathrm{read}}^4$.
+\item Find the actual surface temperature $T_s$.
+\item If instead the pyrometer operates only at wavelength $\lambda=0.65\ \si{\mu m}$ (single-wavelength pyrometer), and $\varepsilon_\lambda=0.35$ at that wavelength, derive the correction: $\exp(C_2/(\lambda T_{\mathrm{read}}))-1 = (1/\varepsilon_\lambda)[\exp(C_2/(\lambda T_s))-1]$ and find $T_s$ for $T_{\mathrm{read}}=900\ \si{K}$.
+\item Compare the corrections for total-radiation vs.\ single-wavelength pyrometers and state which is more sensitive to $\varepsilon$ uncertainty.
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.5 (emissivity and pyrometry); Holman 10e, \S8-3.}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{7}{H}\sectionrule
+A flat plate solar collector has a selective absorber coating with the following properties:
+\begin{itemize}[noitemsep]
+\item Solar absorptivity $\alpha_s=0.95$ (for solar spectrum, $T_{\mathrm{sun}}\approx5800\ \si{K}$).
+\item Thermal emissivity $\varepsilon=0.08$ (for thermal IR at collector temperature).
+\end{itemize}
+Solar irradiation: $G_s=900\ \si{W/m^2}$. Ambient: $T_\infty=25\ \si{\degreeCelsius}$, $h=5\ \si{W/m^2K}$. Sky at $T_{\mathrm{sky}}=10\ \si{\degreeCelsius}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Write the energy balance and solve for the equilibrium absorber temperature $T_p$.
+\item Compare with a black-painted absorber ($\alpha_s=0.95$, $\varepsilon=0.95$). What is the equilibrium temperature?
+\item Compute the radiative heat loss per unit area for both cases at the equilibrium temperatures.
+\item Explain the importance of the selectivity ratio $\alpha_s/\varepsilon$ for solar collector design.
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.7 and \S1.3 (selective surfaces in solar applications); Holman 10e, \S8-14.}
+
+\bigskip
+
+%%---------- Q12 ----------
+\sectionrule\textbf{Question 12}\dtag{7}{VH}\sectionrule
+Radiation thermometry and emissivity correction. A furnace wall (actual temperature $T_w=1200\ \si{K}$) has emissivity $\varepsilon=0.5$. A total-radiation pyrometer views the wall and measures an apparent temperature $T_{\mathrm{app}}$ based on the assumption that the wall is a blackbody.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find $T_{\mathrm{app}}$.
+\item If the pyrometer also sees background radiation at $T_{\mathrm{bg}}=600\ \si{K}$ reflected from the wall (reflected fraction $\rho=1-\varepsilon=0.5$), write the corrected apparent emissive power equation.
+\item Solve for $T_{\mathrm{app}}$ including the background reflection effect.
+\item Determine the actual wall temperature correction required. What must be measured or known to apply this correction?
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.5 (emissivity measurement and pyrometry).}
+
+\bigskip
+
+%%---------- Q13 ----------
+\sectionrule\textbf{Question 13}\dtag{9}{VH}\sectionrule
+A space radiator panel (spacecraft thermal control, $A=2\ \si{m^2}$) must reject $Q=1000\ \si{W}$ of waste heat to deep space ($T_{\mathrm{space}}\approx0\ \si{K}$). The panel is thin and isothermal at $T_p$. Surface emissivity: $\varepsilon=0.85$ (both faces, but only one face radiates to space; the other face is insulated).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\fill[gray!25](-3,-0.15)rectangle(3,0.15);\draw[thick](-3,-0.15)rectangle(3,0.15);
+\node[font=\small] at (0,0){Panel, $T_p$, $\varepsilon=0.85$};
+%% Radiation arrows to space
+\foreach \x in {-2.5,-1.5,-0.5,0.5,1.5,2.5}{
+  \draw[->,red!60!black,line width=1pt,decorate,decoration={snake,amplitude=2pt,segment length=5pt}]
+    (\x,0.15)--(\x,1.0);
+}
+\node[above,font=\small] at (0,1.0){To deep space ($T\approx0\ \si{K}$)};
+%% Insulated bottom
+\draw[pattern=north east lines,pattern color=gray!50](-3,-0.5)rectangle(3,-0.15);
+\node[below,font=\small] at (0,-0.5){Insulated back face};
+%% Solar
+\draw[->,yellow!80!black,line width=1.5pt](2.5,1.5)--(2.5,0.15)node[near start,right,font=\small]{Solar $G_s$};
+\end{tikzpicture}
+\caption*{Figure 13 — Space radiator panel: one face radiates to space, one face insulated. Solar irradiation on the radiating face.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find $T_p$ if no solar irradiation strikes the panel ($G_s=0$).
+\item Repeat for a panel facing the sun: $G_s=1360\ \si{W/m^2}$ (solar constant), solar absorptivity $\alpha_s=0.15$ (white thermal-control coating).
+\item If $T_p$ exceeds $400\ \si{K}$ under solar loading, the electronics will overheat. Is this panel design safe?
+\item What minimum area is required for case (b) to maintain $T_p<400\ \si{K}$?
+\end{enumerate}
+\src{Incropera et al., 7e, \S12.7 and \S1.3 (spacecraft radiators and selective surfaces); Holman 10e, \S8-14.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} $E=\varepsilon\sigma T_s^4=0.8\times5.67\times10^{-8}\times500^4=0.8\times5.67\times10^{-8}\times6.25\times10^{10}=2835\ \si{W/m^2}$. Absorbed $=\alpha G=0.9\times5000=4500\ \si{W/m^2}$. Radiosity $J=E+\rho G=2835+(1-0.9)\times5000=2835+500=3335\ \si{W/m^2}$. Net flux: $q''=J-G=3335-5000=\mathbf{-1665\ \si{W/m^2}}$ (net absorption, surface gains heat).
+
+\medskip\textbf{Q2.} Sun: $\lambda_{\max}=2898/5800=\mathbf{0.500\ \si{\mu m}}$; $E_b=5.67\times10^{-8}\times5800^4=5.67\times10^{-8}\times1.132\times10^{15}=\mathbf{6.42\times10^7\ \si{W/m^2}}$. Room (300 K): $\lambda_{\max}=9.66\ \si{\mu m}$; $E_b=5.67\times10^{-8}\times300^4=\mathbf{459.3\ \si{W/m^2}}$. At $T=5800\ \si{K}$: $\lambda T=0.4\times5800=2320$; $F(0\to2320)\approx0.125$. $\lambda T=0.7\times5800=4060$; $F(0\to4060)\approx0.491$. Visible fraction$=0.491-0.125=\mathbf{0.366}$ (36.6\%). UV ($<0.4\ \si{\mu m}$): $F(0\to2320)=0.125$ (12.5\%). Visible: 36.6\%. Near-IR ($0.7$--$3\ \si{\mu m}$): $F(0\to3\times5800)=F(0\to17400)\approx0.979$; fraction$=0.979-0.491=0.488$ (48.8\%).
+
+\medskip\textbf{Q3.} At $T=1000\ \si{K}$: $F(0\to2000)=0.0667$ (0--2 $\si{\mu m}$); $F(0\to8000)=0.856$ (0--8 $\si{\mu m}$); bands: 0--2: 0.0667; 2--8: $0.856-0.0667=0.789$; 8--$\infty$: $1-0.856=0.144$. Total emissivity: $\varepsilon=0.9\times0.0667+0.3\times(1-0.0667)=0.0600+0.280=\mathbf{0.340}$. $E=0.340\times5.67\times10^{-8}\times10^{12}=0.340\times56700=\mathbf{19{,}278\ \si{W/m^2}}$.
+
+\medskip\textbf{Q4.} Solar ($T=5800\ \si{K}$): $\lambda T=1.5\times5800=8700$; $F(0\to8700)\approx0.886$. $\alpha_s=0.95\times0.886+0.05\times(1-0.886)=0.842+0.0057=\mathbf{0.848}$. Atm radiation ($T=250\ \si{K}$): $\lambda_{\max}=11.6\ \si{\mu m}$; essentially all emission at $\lambda>3\ \si{\mu m}$; $F(0\to1.5\times250)=F(0\to375)\approx0.000$; $\alpha_{\mathrm{atm}}=0.95\times0+0.05\times1=\mathbf{0.05}$. Emissivity at $T_s=350\ \si{K}$ ($\lambda_{\max}=8.3\ \si{\mu m}$; most emission at $\lambda>3\ \si{\mu m}$): $\varepsilon=\alpha_s(\text{at }350\ \si{K})$... actually $\varepsilon$ at $350\ \si{K}$: $F(0\to1.5\times350)=F(0\to525)\approx0.000$; $\varepsilon=0.05$. Net flux: $q''_{\mathrm{net}}=\alpha_s G_s+\alpha_{\mathrm{atm}}G_{\mathrm{atm}}-\varepsilon\sigma T_s^4=0.848\times1000+0.05\times250-0.05\times5.67\times10^{-8}\times350^4=848+12.5-0.05\times8.459\times10^8\times10^{-8}=860.5-\mathbf{848+12.5-42.3=830.2\ \si{W/m^2}}$...Let me recalculate: $E_s=\varepsilon\sigma T_s^4=0.05\times5.67\times10^{-8}\times350^4=0.05\times5.67\times10^{-8}\times1.5\times10^{10}=42.5\ \si{W/m^2}$; net flux$=848+12.5-42.5=\mathbf{818\ \si{W/m^2}}$ (absorbed exceeds emitted — surface heats up until equilibrium).
+
+\medskip\textbf{Q5.} (c) From Table 12.1 for equal visible and near-IR fractions: $F(0.4T)-F_{\text{base}}=F(0.7T)-F(0.4T)$... iterative. Roughly $T\approx6500\ \si{K}$ maximises visible fraction. (d) Ratio: $E_b(5800)/E_b(3000)=(5800/3000)^4=(1.933)^4=13.95$.
+
+\medskip\textbf{Q6.} At $T=3000\ \si{K}$: $E_b=5.67\times10^{-8}\times3000^4=4.593\times10^6\ \si{W/m^2}$; $E=\varepsilon E_b=0.45\times4.593\times10^6=2.067\times10^6\ \si{W/m^2}$. Visible fraction at 3000 K: $F(0\to0.4\times3000)=F(0\to1200)=0.0021$; $F(0\to0.7\times3000)=F(0\to2100)=0.0772$; visible fraction$=0.0772-0.0021=0.0751$ (7.51\%). Luminous efficiency$=\varepsilon\times0.0751=0.45\times0.0751=0.0338=3.38\%$. For blackbody at 3000 K: 7.51\%. Practical lamp efficiency$\approx5\%$ including this and other losses. Maximum visible fraction at $T\approx6500\ \si{K}$ (impractical for filament lamps).
+
+\medskip\textbf{Q7.} (b) $E_\lambda=\pi I_{e,\lambda}=\pi\times5000=\mathbf{15{,}708\ \si{W/m^2\,\mu m}}$. (c) At normal incidence: $\mathrm{d}P=I_{e,\lambda}\cos(0)\mathrm{d}A_s\,\mathrm{d}\omega\,\mathrm{d}\lambda=5000\times10^{-4}\times10^{-4}\times\mathrm{d}\lambda=5\times10^{-5}\mathrm{d}\lambda$ (W/µm) over bandwidth $\mathrm{d}\lambda$. (d) At $\theta=60^\circ$: $\cos60=0.5$; power halved.
+
+\medskip\textbf{Q8.} At $T=5000\ \si{K}$: $F(0\to3\times5000)=F(0\to15000)\approx0.969$. $\rho=0.1\times0.969+0.9\times0.031=0.0969+0.0279=\mathbf{0.1248}$; $\alpha=1-0.1248=\mathbf{0.875}$. At $T=300\ \si{K}$: $F(0\to3\times300)=F(0\to900)\approx0.000$; $\rho=0.1\times0+0.9\times1=\mathbf{0.9}$; $\alpha=0.1$.
+
+\medskip\textbf{Q9.} $E=\varepsilon\sigma T_s^4=0.65\times5.67\times10^{-8}\times800^4=0.65\times5.67\times10^{-8}\times4.096\times10^{11}=\mathbf{15{,}097\ \si{W/m^2}}$. $J=E+\rho G=15097+(1-0.80)\times10000=15097+2000=\mathbf{17{,}097\ \si{W/m^2}}$. $q''=J-G=17097-10000=\mathbf{7097\ \si{W/m^2}}$ (surface loses net). At $T_G=800\ \si{K}$: same surface temperature; $G=10000$; absorbed $=0.80\times10000=8000$; emitted$=15097$; $q''=15097-0.80\times10000-0.20\times10000=15097-10000=5097$... Actually for equilibrium in large isothermal enclosure, $G=\sigma T^4$ and $J=G$ so $q''=0$. The fact that $\alpha\neq\varepsilon$ at the same temperature appears to violate equilibrium — but Kirchhoff's law ensures $\alpha(\lambda)=\varepsilon(\lambda)$ at every $\lambda$; the discrepancy arises from using spectral values weighted at different source temperatures.
+
+\medskip\textbf{Q10.} (a) Pyrometer reads $\sigma T_{\mathrm{read}}^4=\varepsilon\sigma T_s^4$; $T_{\mathrm{read}}^4=0.3\times T_s^4$; $T_{\mathrm{read}}=T_s\times0.3^{0.25}=T_s\times0.7401$. At $T_{\mathrm{read}}=900$: $T_s=900/0.7401=\mathbf{1216\ \si{K}}$. (c) Single-wavelength: $\ln(\varepsilon_\lambda\exp(C_2/\lambda T_{\mathrm{read}})/(\varepsilon_\lambda-\text{...}))$ correction gives smaller error than total radiation correction.
+
+\medskip\textbf{Q11.} Selective absorber: $855=5(T_p-298)+0.08\times5.67\times10^{-8}(T_p^4-283^4)$. At $T_p=350\ \si{K}$: RHS$=260+0.08\times5.67\times10^{-8}\times(1.500\times10^{10}-6.411\times10^9)=260+0.08\times5.67\times10^{-8}\times8.59\times10^9=260+38.9=298.9$ (too low). At $T_p=420\ \si{K}$: RHS$=610+0.08\times5.67\times10^{-8}\times(3.111\times10^{10}-6.411\times10^9)=610+0.08\times5.67\times10^{-8}\times2.470\times10^{10}=610+111.9=721.9$ (too low). At $T_p=460\ \si{K}$: RHS$=810+180.9=990.9\approx855$... Actually $\alpha_s G_s=0.95\times900=855$, and with low $\varepsilon=0.08$, temperature is high. Try $T_p=450\ \si{K}$: RHS$=760+0.08\times5.67\times10^{-8}\times2.864\times10^{10}=760+129.9=889.9$. At $T_p=445$: $735+127=862\approx855$. $\boxed{T_p\approx445\ \si{K}=172^\circ C}$.
+
+\medskip\textbf{Q12.} $T_{\mathrm{app}}^4=\varepsilon T_w^4=0.5\times1200^4=0.5\times2.0736\times10^{12}=1.0368\times10^{12}$; $T_{\mathrm{app}}=\mathbf{1009\ \si{K}}$. With background: apparent$=\varepsilon\sigma T_w^4+\rho\sigma T_{\mathrm{bg}}^4=0.5\times\sigma\times1200^4+0.5\times\sigma\times600^4=\sigma(0.5\times2.0736\times10^{12}+0.5\times1.296\times10^{11})=\sigma\times1.1016\times10^{12}$; $T_{\mathrm{app}}=(1.1016\times10^{12})^{0.25}=\mathbf{1024\ \si{K}}$.
+
+\medskip\textbf{Q13.} (a) $Q=\varepsilon\sigma A T_p^4$; $1000=0.85\times5.67\times10^{-8}\times2\times T_p^4$; $T_p^4=1000/(9.639\times10^{-8})=1.038\times10^{10}$; $T_p=\mathbf{319\ \si{K}}=46^\circ$C. (b) With solar: energy balance$=Q+\alpha_s G_s A=\varepsilon\sigma A T_p^4$; $1000+0.15\times1360\times2=1000+408=1408$; $T_p^4=1408/9.639\times10^{-8}=1.461\times10^{10}$; $T_p=\mathbf{348\ \si{K}}=75^\circ$C $<400\ \si{K}$ $\checkmark$ (safe). (d) Minimum area: $Q+\alpha_s G_s A=\varepsilon\sigma A\times400^4$; $1000=A(\varepsilon\sigma\times400^4-\alpha_s\times1360)=A(0.85\times5.67\times10^{-8}\times2.56\times10^{10}-204)=A(1232.2-204)=A\times1028.2$; $A=\mathbf{0.973\ \si{m^2}}$.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 13. — Incropera et al.\ 7e, Ch.~12; Holman 10e, \S\S8-1 to 8-6.}\end{center}
+\end{document}

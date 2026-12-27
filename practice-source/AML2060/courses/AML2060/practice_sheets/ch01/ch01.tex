@@ -1,0 +1,582 @@
+\input{../preamble}
+\def\chaptitle{Chapter 1 --- Measurement Systems \& Characteristics}
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+  {\normalsize Department of Applied Mechanics}\\[6pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  {\large\textbf{AML2060 --- Experimental Methods}}\\[2pt]
+  {\normalsize\textbf{Practice Problem Set --- Chapter 1}}\\[2pt]
+  {\normalsize Measurement Systems and Characteristics}\\[4pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  \begin{tabular}{@{}lll@{}}
+    Questions: 12 & Total Marks: 60 & Maximum Time: 2.5 hours\\
+  \end{tabular}\\[2pt]
+  \textit{Source: Figliola \& Beasley, 5th ed., \S\S\,1--3;\quad
+          Holman, 8th ed., Ch.\,1--2}
+\end{center}
+
+\vspace{6pt}
+\noindent\textit{Levels: Foundational / Advanced / Challenging / Exceptional.
+Attempt all questions. Draw neat labelled diagrams wherever applicable.}
+\vspace{4pt}
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+A mercury-in-glass thermometer is used to monitor the temperature of a
+chemical bath.
+\begin{parts}
+  \item Draw a generalised measurement system block diagram identifying the
+        three functional stages: sensor/transducer, signal conditioning, and
+        data presentation.
+  \item For each stage, identify the specific sub-element present in this
+        thermometer and state its physical operating principle.
+  \item Explain how a mercury thermometer satisfies the generalised model
+        despite having no electronic signal-conditioning stage.
+\end{parts}
+
+\soln
+(a) Block diagram:
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,
+  blk/.style={draw,rectangle,minimum width=2.8cm,minimum height=0.8cm,
+              align=center,font=\small},
+  arr/.style={-{Stealth[length=6pt]},thick}]
+  \node[blk](S){Sensor /\\Transducer};
+  \node[blk,right=1.0cm of S](C){Signal\\Conditioning};
+  \node[blk,right=1.0cm of C](D){Data Presentation\\/ Storage};
+  \draw[arr](S)--(C); \draw[arr](C)--(D);
+  \draw[arr]($ (S.west)+(-1.2cm,0) $) node[left,font=\small,align=right]{Physical\\input} -- (S.west);
+  \draw[arr](D.east) -- ++(1.0cm,0) node[right,font=\small,align=left]{Indicated\\output};
+\end{tikzpicture}
+\end{center}
+
+(b) Sensor: glass bulb containing mercury --- thermal expansion converts
+temperature to a change in mercury column height (thermometric transduction).
+Signal conditioning: the capillary tube provides \emph{mechanical} amplification
+of the displacement and the uniform bore provides physical linearisation;
+no electronics required.
+Data presentation: the graduated scale etched on the glass stem is the
+display stage read by the observer.
+
+(c) The generalised model is \emph{functional}, not electronic. Each physical
+transduction step maps onto one functional stage: thermal $\to$ mechanical
+(sensor), geometry amplifies and linearises (conditioning), scale communicates
+the result (display). The model therefore encompasses purely mechanical and
+pneumatic instruments equally.
+
+%--------------------------------------------------------------
+\Q{5}{Foundational}
+A pressure transducer has the following manufacturer specifications for a
+full-scale (FS) range of 0 to 500\,kPa:
+accuracy $\pm0.50\%$ FS, repeatability $\pm0.15\%$ FS,
+hysteresis $\pm0.20\%$ FS, linearity $\pm0.10\%$ FS,
+temperature zero-drift $\pm0.08\%$ FS per $^\circ$C.
+\begin{parts}
+  \item Calculate the absolute error in kPa for each specified parameter.
+  \item Determine the worst-case combined error assuming all errors act
+        simultaneously and in the same direction.
+  \item Calculate the root-sum-of-squares (RSS) combined error.
+  \item State which method is more physically realistic and when each is
+        appropriately applied.
+  \item The ambient temperature rises by $8\,^\circ$C during the measurement.
+        Calculate the additional drift and add it to the RSS result via RSS.
+\end{parts}
+
+\soln
+FS $= 500$\,kPa.
+
+(a) Accuracy: $0.0050\times500=\pm2.50$\,kPa;
+    repeatability: $\pm0.75$\,kPa;
+    hysteresis: $\pm1.00$\,kPa;
+    linearity: $\pm0.50$\,kPa.
+
+(b) Worst-case: $2.50+0.75+1.00+0.50=\pm4.75$\,kPa\;$(0.95\%\,\text{FS})$.
+
+(c) RSS: $\sqrt{2.50^2+0.75^2+1.00^2+0.50^2}
+         =\sqrt{6.25+0.5625+1.00+0.25}=\sqrt{8.0625}\approx\pm2.84$\,kPa.
+
+(d) RSS is realistic when errors are statistically independent and random.
+Worst-case applies when errors are correlated, systematic, or the application
+is safety-critical (conservative bound required).
+
+(e) Drift: $0.0008\times500\times8=3.20$\,kPa.
+Combined: $\sqrt{2.84^2+3.20^2}=\sqrt{8.07+10.24}=\sqrt{18.31}\approx\pm4.28$\,kPa.
+
+%--------------------------------------------------------------
+\Q{7}{Advanced}
+A force sensor is calibrated against dead-weight standards:
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+Applied force $F$ (N) & 0 & 100 & 200 & 300 & 400 & 500\\
+\midrule
+Sensor output $V$ (mV) & 1.4 & 20.9 & 40.8 & 61.1 & 80.5 & 100.3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Derive the least-squares best-fit line $V = mF + c$ using the
+        normal equations. Show all intermediate sums.
+  \item State the sensitivity (mV/N) and interpret the zero-offset physically.
+  \item Compute the residual at each calibration point.
+  \item Express the non-linearity as the maximum absolute residual as
+        \% of full-scale output.
+\end{parts}
+
+\soln
+$n=6$, $\sum F_i=1500$, $\sum V_i=305.0$,
+$\sum F_i^2=550\,000$, $\sum F_iV_i=103\,890$.
+
+(a)
+\[m=\frac{n\sum F_iV_i-\sum F_i\sum V_i}{n\sum F_i^2-(\sum F_i)^2}
+  =\frac{6(103\,890)-1500(305)}{6(550\,000)-1500^2}
+  =\frac{165\,840}{1\,050\,000}=0.1980\;\text{mV/N}\]
+\[c=\frac{\sum V_i-m\sum F_i}{n}=\frac{305.0-297.0}{6}=1.333\;\text{mV}\]
+
+(b) Sensitivity $m=0.198$\,mV/N. Zero-offset $c=1.33$\,mV is a residual
+electrical bridge offset; it must be zeroed before measurement begins.
+
+(c) Predicted $\hat V=0.198F+1.333$. Residuals:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$F$ (N) & $\hat V$ (mV) & $V$ (mV) & Residual (mV)\\
+\midrule
+0   & 1.33  & 1.4   & $+0.07$\\
+100 & 21.13 & 20.9  & $-0.23$\\
+200 & 40.93 & 40.8  & $-0.13$\\
+300 & 60.73 & 61.1  & $+0.37$\\
+400 & 80.53 & 80.5  & $-0.03$\\
+500 & 100.33& 100.3 & $-0.03$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(d) Max residual $=0.37$\,mV; FSO $=100.3$\,mV.
+Non-linearity $=0.37/100.3\times100\approx\mathbf{0.37\%}$ FS.
+
+%--------------------------------------------------------------
+\Q{6}{Advanced}
+A displacement measurement chain comprises:
+(i) an LVDT with sensitivity $3.5$\,mV/mm at carrier excitation;
+(ii) a demodulator and amplifier with gain $G=400$;
+(iii) a 14-bit ADC with bipolar full-scale range $\pm10$\,V.
+\begin{parts}
+  \item Calculate the overall system sensitivity in V/mm.
+  \item Determine the ADC resolution (1 LSB) in volts.
+  \item Calculate the minimum detectable displacement corresponding to 1 LSB.
+  \item The LVDT's mechanical resolution is $0.5\,\mu$m. Identify the
+        resolution-limiting element and justify numerically.
+  \item State two practical factors that limit actual resolution below the
+        calculated digital resolution.
+\end{parts}
+
+\soln
+(a) After amplifier: $3.5\times400=1400$\,mV/mm$=1.4$\,V/mm.
+
+(b) Total ADC range $=20$\,V; $2^{14}=16\,384$ counts.
+1\,LSB $=20/16\,384\approx1.221$\,mV.
+
+(c) Min displacement $=1.221\,\text{mV}/1400\,\text{mV per mm}
+=8.72\times10^{-4}$\,mm$=0.872\,\mu$m.
+
+(d) LVDT mechanical resolution $0.5\,\mu$m $<0.872\,\mu$m (ADC limit).
+The \textbf{ADC is the limiting element} because its quantisation step is
+coarser than the sensor's mechanical resolution.
+
+(e) Noise floor of the amplifier (adds dither below LSB level);
+temperature drift of the LVDT carrier oscillator shifts the zero point.
+(Accept any two justified factors: e.g.\ vibration, electromagnetic interference.)
+
+%--------------------------------------------------------------
+\Q{6}{Advanced}
+Power dissipated in a resistor is $P=V^2/R$,
+where $V=24.0\pm0.2$\,V and $R=120\pm1.5\,\Omega$ (both systematic).
+\begin{parts}
+  \item Derive expressions for the two partial-derivative sensitivity
+        coefficients $\partial P/\partial V$ and $\partial P/\partial R$.
+  \item Calculate $P$ and the RSS uncertainty $\delta P_{\text{RSS}}$.
+  \item Calculate the worst-case uncertainty $\delta P_{\text{WC}}$.
+  \item Express the result as $P\pm\delta P$ with the percentage uncertainty.
+  \item Identify the dominant variable and propose a specific re-instrumentation
+        step to reduce total uncertainty by at least 50\%.
+\end{parts}
+
+\soln
+(a) $\partial P/\partial V=2V/R$;\quad $\partial P/\partial R=-V^2/R^2$.
+
+(b) $P=24^2/120=4.800$\,W.
+Term~1: $(2\times24/120)\times0.2=0.400\times0.2=0.0800$\,W.
+Term~2: $(576/14400)\times1.5=0.04\times1.5=0.0600$\,W.
+\[\delta P_{\text{RSS}}=\sqrt{0.08^2+0.06^2}=\sqrt{0.0100}=0.100\;\text{W}\]
+
+(c) $\delta P_{\text{WC}}=0.080+0.060=0.140$\,W.
+
+(d) $P=4.80\pm0.10$\,W\;(RSS), percentage uncertainty $=2.1\%$.
+
+(e) Voltage term $(0.080$\,W$)>$ resistance term $(0.060$\,W$)$; voltage dominates.
+Upgrade to a 5\textonehalf-digit DMM: $\delta V\to0.02$\,V gives voltage term
+$0.008$\,W, dropping $\delta P_{\text{RSS}}$ to $\approx0.062$\,W\;($>$50\% reduction).
+
+%--------------------------------------------------------------
+\Q{6}{Advanced}
+A Wheatstone bridge has Th\'{e}venin open-circuit voltage $V_s=8$\,mV and
+source resistance $R_s=2400\,\Omega$. A galvanometer with resistance
+$R_m=600\,\Omega$ is connected across the bridge output.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+  % nodes
+  \node[circle,fill=black,inner sep=1.5pt,label=left:{\small A}] (A) at (0,0.8){};
+  \node[circle,fill=black,inner sep=1.5pt,label=right:{\small B}] (B) at (5,0.8){};
+  \node[circle,fill=black,inner sep=1.5pt,label=left:{\small A$'$}] (Ap) at (0,-0.8){};
+  \node[circle,fill=black,inner sep=1.5pt,label=right:{\small B$'$}] (Bp) at (5,-0.8){};
+  % Vs (left vertical branch)
+  \draw (A) -- (Ap)
+    node[midway,draw,fill=white,minimum width=1.0cm,minimum height=1.2cm,
+         align=center,font=\small]{$V_s$\\8\,mV};
+  % Rs (top horizontal branch)
+  \draw (A) -- (1.0,0.8);
+  \draw[fill=white] (1.0,0.4) rectangle (3.4,1.2)
+    node[midway,font=\small]{$R_s=2400\,\Omega$};
+  \draw (3.4,0.8) -- (B);
+  % bottom wire
+  \draw (Ap) -- (Bp);
+  % Rm (right vertical branch / meter)
+  \draw (B) -- (Bp)
+    node[midway,draw,fill=white,minimum width=1.0cm,minimum height=1.2cm,
+         align=center,font=\small]{$R_m$\\600\,$\Omega$};
+\end{tikzpicture}
+\end{center}
+\figlabel{Wheatstone bridge loading circuit}
+
+\begin{parts}
+  \item Derive the formula for the measured voltage $V_m$ in terms of
+        $V_s$, $R_s$, and $R_m$.
+  \item Calculate $V_m$ and the loading error as \% of $V_s$.
+  \item Derive the minimum galvanometer resistance required to keep the
+        loading error below $1\%$.
+  \item Suggest a practical instrument that eliminates loading error and
+        justify your choice.
+\end{parts}
+
+\soln
+(a) $V_m=V_s\dfrac{R_m}{R_s+R_m}$.
+
+(b) $V_m=8\times\dfrac{600}{3000}=1.6$\,mV.
+Loading error $=(8-1.6)/8\times100=80\%$ --- severe loading.
+
+(c) For $<1\%$: $R_s/(R_s+R_m)<0.01\Rightarrow
+R_m>R_s\times99=2400\times99=237\,600\,\Omega\approx238$\,k$\Omega$.
+
+(d) An op-amp instrumentation amplifier with input impedance $>10$\,M$\Omega$
+draws negligible current so $V_m\to V_s$ irrespective of $R_s$.
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+A thermocouple (first-order system, time constant $\tau=6$\,s) is suddenly
+immersed in a bath at $T_f=180\,^\circ$C from an initial temperature of
+$T_0=25\,^\circ$C.
+\begin{parts}
+  \item Write the governing ODE and its solution $T(t)$.
+  \item Tabulate $T$ at $t=6$\,s, $12$\,s, $18$\,s, and $30$\,s.
+  \item Sketch the step response, marking $\tau$, $2\tau$, $3\tau$, $5\tau$
+        and the asymptote. Show the initial tangent and where it reaches $T_f$.
+  \item Calculate the time required for the reading to settle within
+        $1\%$ of the final value.
+  \item At $t=30$\,s the thermocouple is transferred to ice water
+        ($0\,^\circ$C). Write the new solution for $t>30$\,s and calculate
+        $T$ at $t=36$\,s.
+\end{parts}
+
+\soln
+(a) Energy balance: $\tau\,dT/dt+(T-T_f)=0$, $T(0)=T_0$.
+\[T(t)=T_f+(T_0-T_f)e^{-t/\tau}=180-155\,e^{-t/6}\]
+
+(b)
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$t$\,(s) & $e^{-t/6}$ & $T$\,($^\circ$C) \\
+\midrule
+6  & 0.3679 & 123.0 \\
+12 & 0.1353 & 159.0 \\
+18 & 0.0498 & 172.3 \\
+30 & 0.0067 & 179.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(c) The initial tangent has slope $155/6=25.8\,^\circ$C/s and reaches $T_f=180\,^\circ$C
+exactly at $t=\tau=6$\,s. The response reaches $>99\%$ of final value by $t=5\tau=30$\,s.
+
+(d) $e^{-t/\tau}=0.01\Rightarrow t=\tau\ln100=6\times4.605\approx\mathbf{27.6}$\,s.
+
+(e) At $t=30$\,s, $T_1\approx179.0\,^\circ$C. New step to $T_{f2}=0\,^\circ$C:
+$T(t)=179.0\,e^{-(t-30)/6}$, $t>30$\,s.
+At $t=36$\,s: $T=179.0\times e^{-1}=179.0\times0.3679\approx\mathbf{65.8\,^\circ\text{C}}$.
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+A pressure transducer is modelled as a second-order system with
+$\omega_n=8000$\,rad/s and $\zeta=0.5$. A step input of $\Delta P=200$\,kPa is
+applied at $t=0$.
+\begin{parts}
+  \item Classify the response type and write the standard second-order ODE.
+  \item Calculate: (i) the damped natural frequency $\omega_d$,
+        (ii) the period of damped oscillation $T_d$,
+        (iii) the percentage overshoot.
+  \item Calculate the peak time $t_p$ and 2\% settling time $t_s$.
+  \item Sketch the step response labelling $\Delta P_{\text{ss}}$, overshoot,
+        $t_p$, and $t_s$.
+  \item Explain why $\zeta=0.65$--$0.70$ is recommended for precision
+        measuring instruments rather than $\zeta=1$.
+\end{parts}
+
+\soln
+(a) $\zeta=0.5<1$: \textbf{underdamped}.
+$\ddot{x}+2\zeta\omega_n\dot{x}+\omega_n^2 x=\omega_n^2\Delta P$.
+
+(b)(i) $\omega_d=\omega_n\sqrt{1-\zeta^2}=8000\sqrt{0.75}=6928$\,rad/s.
+(ii) $T_d=2\pi/6928=9.07\times10^{-4}$\,s\,$\approx0.907$\,ms.
+(iii) PO $=100\exp(-\zeta\pi/\sqrt{1-\zeta^2})=100\exp(-1.814)\approx\mathbf{16.3\%}$.
+
+(c) $t_p=\pi/\omega_d=\pi/6928\approx0.453$\,ms.
+$t_s\approx4/(\zeta\omega_n)=4/4000=1.0$\,ms\,(2\% criterion).
+
+(d) Sketch: step rises, overshoots by 16.3\%, oscillates at $\omega_d$, decays to $\Delta P$.
+
+(e) $\zeta=0.65$--$0.70$ gives PO of only 5--8\% and achieves a shorter settling time
+than $\zeta=1$ (critically damped, no overshoot but sluggish). This range also
+maximises the flat Bode amplitude ratio ($\pm5\%$ bandwidth), giving the widest
+useful frequency range --- hence it is the optimal choice for a measuring instrument.
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+Twelve repeated micrometer measurements of a shaft diameter give (mm):\\
+25.013, 25.009, 25.016, 25.011, 25.014, 25.008,
+25.015, 25.012, 25.010, 25.017, 25.013, 25.011.
+\begin{parts}
+  \item Calculate the sample mean $\bar x$ and sample standard deviation $s$.
+  \item Determine the standard error of the mean $s_{\bar x}$.
+  \item Construct a 95\% confidence interval using $t_{11,\,0.025}=2.201$.
+  \item The drawing specifies $25.010^{+0.010}_{-0.000}$\,mm. Does the
+        measurement confirm the shaft is within tolerance? Justify.
+  \item Name two independent sources of systematic error and state how
+        calibration mitigates each.
+\end{parts}
+
+\soln
+(a) $n=12$; $\sum x_i=300.149$\,mm; $\bar x=25.01242$\,mm.
+Deviations $d_i=x_i-\bar x$ ($\times10^{-3}$\,mm):
+$+0.76, -3.24, +3.76, -1.24, +1.76, -4.24, +2.76, -0.24, -2.24, +4.76, +0.76, -1.24$.
+$\sum d_i^2=85.28\times10^{-6}$\,mm$^2$; $s=\sqrt{85.28\times10^{-6}/11}=2.78\times10^{-3}$\,mm.
+
+(b) $s_{\bar x}=s/\sqrt{12}=2.78/3.464\times10^{-3}=0.803\times10^{-3}$\,mm.
+
+(c) CI: $25.01242\pm2.201\times0.000803
+=(25.0106,\;25.0142)$\,mm.
+
+(d) Tolerance: 25.010 to 25.020\,mm. Lower CI $=25.0106>25.010$;
+upper CI $=25.0142<25.020$. The \emph{entire} 95\% CI lies within tolerance,
+so the shaft is confirmed within specification.
+
+(e) (i) Micrometer anvil wear: zero calibration with a certified gauge block removes
+the offset. (ii) Thermal expansion of shaft: measuring at the standard reference
+temperature (20\,$^\circ$C) or applying a thermal expansion correction eliminates
+this systematic effect.
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+An accelerometer is modelled as a second-order system with
+$\omega_n=15\,000$\,rad/s, $\zeta=0.65$, and amplitude ratio
+\[M(\omega)=\bigl[(1-r^2)^2+(2\zeta r)^2\bigr]^{-1/2},\quad r=\omega/\omega_n.\]
+\begin{parts}
+  \item Tabulate $M(r)$ for $r=0.1,\,0.3,\,0.5,\,0.7,\,0.9$.
+  \item Show whether a resonant peak above unity exists for $\zeta=0.65$.
+  \item Determine the bandwidth over which $M$ stays within $\pm5\%$ of unity,
+        using your table with linear interpolation.
+  \item Calculate the phase angle $\phi$ at $r=0.5$ and $r=1.0$.
+  \item Sketch $M$ versus $r$ for $0\le r\le1.5$ and mark the bandwidth.
+\end{parts}
+
+\soln
+(a)
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$r$ & $(1-r^2)^2$ & $(2\zeta r)^2$ & Denom & $M$\\
+\midrule
+0.1 & 0.9801 & 0.0169 & 0.9970 & 1.001\\
+0.3 & 0.8281 & 0.1521 & 0.9802 & 1.010\\
+0.5 & 0.5625 & 0.4225 & 0.9850 & 1.008\\
+0.7 & 0.1681 & 0.8281 & 0.9962 & 1.002\\
+0.9 & 0.0001 & 1.3689 & 1.3690 & 0.854\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(b) Resonant peak exists only if $\zeta<1/\sqrt{2}\approx0.707$.
+Here $\zeta=0.65<0.707$, so a peak \emph{does} exist in principle at
+$r^*=\sqrt{1-2\times0.65^2}=\sqrt{0.155}=0.394$,
+but $M(r^*)=1/\sqrt{(1-0.155)^2+(0.845)^2}\approx0.99<1$;
+the peak is below unity, so for practical purposes no overshoot above unity occurs.
+
+(c) From the table, $M$ stays within $\pm5\%$ (i.e.\ $0.95$--$1.05$)
+for $r$ up to approximately $0.80$ (interpolating between $r=0.7$ and $r=0.9$
+where $M$ drops to $0.95$ near $r\approx0.80$).
+Bandwidth $\approx0.80\omega_n=0.80\times15\,000=\mathbf{12\,000}$\,rad/s\;($\approx1910$\,Hz).
+
+(d) $\phi=\arctan\!\bigl[2\zeta r/(1-r^2)\bigr]$.
+At $r=0.5$: $\phi=\arctan(0.65/0.75)=\arctan(0.867)=40.9^\circ$.
+At $r=1.0$: $\phi=\arctan(1.30/0)\to90^\circ$.
+
+%--------------------------------------------------------------
+\Q{7}{Exceptional}
+A rectangular aluminium block is measured to determine its density.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Quantity & Value & Standard uncertainty $u_i$ & Instrument\\
+\midrule
+Mass $m$   & 1.2500\,kg & $0.0005$\,kg & 2\,mg resolution balance\\
+Length $L$ & 120.00\,mm & $0.025$\,mm  & Calibrated vernier\\
+Width  $W$ & 80.00\,mm  & $0.025$\,mm  & Calibrated vernier\\
+Height $H$ & 65.00\,mm  & $0.025$\,mm  & Calibrated vernier\\
+\bottomrule
+\end{tabular}
+\end{center}
+Density $\rho=m/(LWH)$.
+\begin{parts}
+  \item Calculate $\rho$ in kg/m$^3$.
+  \item Derive expressions for all four sensitivity coefficients
+        $c_i=\partial\rho/\partial q_i$.
+  \item Compile a complete uncertainty budget table: quantity, $c_i$,
+        $u_i$, $|c_i u_i|$, and percentage contribution.
+  \item Calculate the combined standard uncertainty $u_c(\rho)$.
+  \item Report the result as $\rho\pm U_{95}$ (expanded, $k=2$).
+  \item Identify the dominant contributor and specify the measurement upgrade
+        that reduces $u_c(\rho)$ by at least 40\%.
+\end{parts}
+
+\soln
+(a) $V=0.12000\times0.08000\times0.06500=6.240\times10^{-4}$\,m$^3$.
+$\rho=1.2500/6.240\times10^{-4}=\mathbf{2003.2}$\,kg/m$^3$.
+
+(b) $c_m=1/V=1603.0$\,m$^{-3}$;\;
+$c_L=-\rho/L=-16693$\,m$^{-1}$;\;
+$c_W=-\rho/W=-25040$\,m$^{-1}$;\;
+$c_H=-\rho/H=-30818$\,m$^{-1}$.
+
+(c) Budget:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$q_i$ & $c_i$ & $u_i$ & $|c_iu_i|$ (kg/m$^3$) & \%\\
+\midrule
+$m$ & 1603.0\,kg$^{-1}$m$^{-3}$ & 0.0005\,kg & 0.80 & 24.1\\
+$L$ & 16693\,m$^{-1}$ & $2.5\times10^{-5}$\,m & 0.42 & 12.6\\
+$W$ & 25040\,m$^{-1}$ & $2.5\times10^{-5}$\,m & 0.63 & 18.9\\
+$H$ & 30818\,m$^{-1}$ & $2.5\times10^{-5}$\,m & 0.77 & 23.1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(d) $u_c=\sqrt{0.80^2+0.42^2+0.63^2+0.77^2}
+=\sqrt{0.640+0.176+0.397+0.593}=\sqrt{1.806}\approx\mathbf{1.344}$\,kg/m$^3$.
+
+(e) $U_{95}=2\times1.344=2.69$\,kg/m$^3$.
+$\boxed{\rho=2003.2\pm2.7\;\text{kg/m}^3\;(k=2,\;95\%)}$.
+
+(f) Mass ($0.80$) and height ($0.77$) dominate.
+Upgrading to an analytical balance with $u_m=0.00005$\,kg and a digital
+micrometer ($u_{L,W,H}=5\,\mu$m) reduces contributions to
+$0.08$, $0.08$, $0.13$, $0.15$\,kg/m$^3$, giving
+$u_c\approx0.22$\,kg/m$^3$ --- an 84\% reduction.
+
+%--------------------------------------------------------------
+\Q{8}{Exceptional}
+You are designing a system to monitor instantaneous torque on a rotating marine
+propeller shaft (range 0--20\,000\,N$\cdot$m; speed 50--400\,RPM; required
+accuracy $<\pm0.5\%$ FS; bandwidth DC--500\,Hz; environment: salt spray,
+vibration, $-5$ to $+55\,^\circ$C).
+
+\smallskip
+\begin{tabular}{lll}
+\toprule
+ & System A & System B\\
+\midrule
+Technology        & Strain-gauge torque flange    & Magnetostrictive sensor\\
+FS range          & 25\,000\,N$\cdot$m            & 25\,000\,N$\cdot$m\\
+Accuracy          & $\pm0.3\%$ FS                 & $\pm0.5\%$ FS\\
+Bandwidth         & DC--2\,kHz                    & DC--1\,kHz\\
+Signal transfer   & Slip rings / telemetry        & Non-contact inductive\\
+IP rating         & IP65                          & IP67\\
+Temp.\ range      & $-20$ to $+80\,^\circ$C       & $-10$ to $+60\,^\circ$C\\
+\bottomrule
+\end{tabular}
+
+\begin{parts}
+  \item Calculate the absolute accuracy of each system in N$\cdot$m.
+  \item At 400\,RPM, determine the shaft fundamental frequency and
+        third torsional harmonic. Assess adequacy of each system's bandwidth.
+  \item Draw a complete measurement chain block diagram for the recommended
+        system.
+  \item Write a justified recommendation covering accuracy, bandwidth,
+        environmental robustness, signal path, and long-term maintenance
+        (minimum 80 words).
+  \item Identify two common-mode interference sources on a rotating shaft
+        and state the signal-conditioning technique used to reject each.
+\end{parts}
+
+\soln
+(a) FS $=25\,000$\,N$\cdot$m.
+System A: $0.003\times25\,000=\pm75$\,N$\cdot$m.
+System B: $0.005\times25\,000=\pm125$\,N$\cdot$m.
+Required: $0.005\times20\,000=\pm100$\,N$\cdot$m; both meet specification.
+
+(b) $f_1=400/60=6.67$\,Hz; third harmonic $=20$\,Hz.
+Both systems (bandwidth $\geq1$\,kHz) easily accommodate all harmonics up
+to 500\,Hz. Bandwidth is \emph{not} a discriminating factor here.
+
+(c)
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,
+  blk/.style={draw,rectangle,rounded corners=1pt,
+              minimum width=2.0cm,minimum height=0.75cm,
+              align=center,font=\small},
+  arr/.style={-{Stealth[length=5pt]},thick}]
+  \node[blk](T){Propeller\\shaft};
+  \node[blk,right=0.5cm of T](S){Magnetostric-\\tive sensor};
+  \node[blk,right=0.5cm of S](I){Non-contact\\inductive\\coupler};
+  \node[blk,right=0.5cm of I](C){Signal cond.\\(demod, amp,\\filter)};
+  \node[blk,right=0.5cm of C](A){14-bit ADC\\$f_s\!\geq\!2$\,kHz};
+  \node[blk,right=0.5cm of A](D){Data logger\\/ SCADA};
+  \draw[arr](T)--(S); \draw[arr](S)--(I);
+  \draw[arr](I)--(C); \draw[arr](C)--(A); \draw[arr](A)--(D);
+\end{tikzpicture}
+\end{center}
+
+(d) \textit{Recommendation --- System B (magnetostrictive, non-contact):}
+The non-contact inductive coupling eliminates slip rings, which corrode in
+salt spray causing drift and intermittent signal loss. System B's IP67
+rating provides superior ingress protection; both temperature ranges cover
+the required $-5$ to $+55\,^\circ$C. While System A offers marginally
+better accuracy ($\pm75$ vs $\pm125$\,N$\cdot$m), both meet the
+$\pm100$\,N$\cdot$m requirement. Both have adequate bandwidth.
+Elimination of slip-ring maintenance reduces vessel downtime --- a critical
+operational advantage for a marine application.
+
+(e) (i) \emph{Drive motor electromagnetic induction:} a fully active
+Wheatstone bridge on the sensor cancels common-mode inductive pickup;
+the instrumentation amplifier (CMRR $>120$\,dB) rejects residual.
+(ii) \emph{Ground-loop voltages between shaft and frame:}
+galvanic isolation (transformer or optocoupler) in the signal path breaks
+the ground loop so its potential difference appears as common mode and
+is rejected.
+
+\end{document}

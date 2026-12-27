@@ -1,0 +1,469 @@
+\input{../preamble}
+\def\chaptitle{Module 11 --- Analog-to-Digital Converters and Data Acquisition Systems}
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+  {\normalsize Department of Applied Mechanics}\\[6pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  {\large\textbf{AML2060 --- Experimental Measurements}}\\[2pt]
+  {\normalsize\textbf{Practice Problem Set --- Module 11}}\\[2pt]
+  {\normalsize Analog-to-Digital Converters and Data Acquisition Systems}\\[4pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  \begin{tabular}{@{}lll@{}}
+    Questions: 12 & Total Marks: 64 & Maximum Time: 2.5 hours\\
+  \end{tabular}\\[2pt]
+  \textit{Source: Holman 7e, Ch.\,14;\quad Nakra \& Chaudhry 4e, Chs.\,5--6, 20;\quad
+          Doebelin \& Manik, Ch.\,4}
+\end{center}
+
+\vspace{4pt}
+\noindent\textit{Levels: Foundational / Advanced / Challenging / Exceptional.}
+\vspace{4pt}
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+ADC resolution and quantisation.
+\begin{parts}
+  \item Define the resolution of an ADC in terms of number of bits $n$
+        and full-scale range $V_{\rm FS}$. Write the formula for 1 LSB.
+  \item A 12-bit ADC has $V_{\rm FS}=10$\,V (unipolar, 0 to 10\,V).
+        Calculate: (i) number of quantisation levels; (ii) 1 LSB voltage;
+        (iii) the maximum quantisation error as a fraction of full scale.
+  \item Repeat for a 16-bit ADC with the same range.
+  \item State why increasing $n$ from 12 to 16 bits provides diminishing
+        practical returns in a noisy laboratory environment (noise floor argument).
+\end{parts}
+
+\soln
+(a) $2^n$ levels; 1 LSB $=V_{\rm FS}/2^n$.
+Maximum quantisation error $=\pm0.5$\,LSB.
+
+(b) 12-bit: (i) $2^{12}=4096$ levels; (ii) 1 LSB $=10/4096=\mathbf{2.441}$\,mV;
+(iii) $\pm1.221$\,mV$=\pm0.012\%$ FS.
+
+(c) 16-bit: $2^{16}=65536$ levels; 1 LSB $=10/65536=\mathbf{0.1526}$\,mV;
+$\pm0.0763$\,mV$=\pm0.00076\%$ FS.
+
+(d) Johnson noise in a $10\;\text{k}\Omega$ source resistance over 10\,kHz bandwidth:
+$e_n=\sqrt{4kTRB}=\sqrt{4\times1.38\times10^{-23}\times300\times10^4\times10^4}=1.29\;\mu$V rms.
+At 12-bit (LSB $=2.44$\,mV), noise is $1290\;\mu$V / $2440\;\mu$V = negligible.
+At 16-bit (LSB $=0.153$\,mV$=153\;\mu$V), noise floor $=1.29\;\mu$V is still much smaller.
+However, typical laboratory cable and amplifier noise is $\sim50$--$100\;\mu$V,
+comparable to the 16-bit LSB; using more bits cannot reduce the effective resolution
+below the noise floor, so the extra bits are meaningless.
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+Sampling theorem and aliasing.
+\begin{parts}
+  \item State the Nyquist-Shannon sampling theorem.
+  \item A vibration signal contains frequency components up to $f_{\rm max}=800$\,Hz.
+        State the minimum sampling frequency $f_s$ and the minimum recommended
+        practical sampling frequency.
+  \item If sampled at $f_s=1000$\,Hz, determine the alias frequency of a
+        1200\,Hz component.
+  \item Explain qualitatively what \emph{aliasing} is using a diagram,
+        and state how it is prevented in a data acquisition system.
+\end{parts}
+
+\soln
+(a) Nyquist-Shannon theorem: a continuous signal can be perfectly reconstructed
+from its samples if and only if the sampling frequency $f_s>2f_{\rm max}$
+(where $f_{\rm max}$ is the highest frequency component). The Nyquist frequency
+is $f_N=f_s/2$.
+
+(b) Minimum $f_s>2\times800=1600$\,Hz (theoretical).
+Practical minimum: $f_s\geq2.5$--$5\times f_{\rm max}=2000$--$4000$\,Hz to allow
+for practical anti-aliasing filter roll-off.
+
+(c) At $f_s=1000$\,Hz: Nyquist $=500$\,Hz. A 1200\,Hz component aliases to:
+$f_{\rm alias}=|f_{\rm signal}-f_s|=|1200-1000|=\mathbf{200}$\,Hz.
+(The 1200\,Hz signal appears as a spurious 200\,Hz component in the sampled data.)
+
+(d) Aliasing: when a frequency component above Nyquist is sampled, it folds back
+and appears as a lower false frequency. Prevention: install an anti-aliasing filter
+(low-pass, cut-off at $f_N=f_s/2$) before the ADC input to attenuate all
+components above Nyquist before sampling.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Anti-aliasing filter design.
+\begin{parts}
+  \item A DAQ system samples at $f_s=5000$\,Hz. The signal of interest extends
+        to $f_{\rm max}=1000$\,Hz. Design a first-order RC low-pass anti-aliasing
+        filter with $-3$\,dB point at $f_c=1500$\,Hz.
+        Calculate the required $RC$ product.
+  \item At the Nyquist frequency ($f_N=2500$\,Hz), calculate the
+        attenuation of this first-order filter in dB.
+  \item State why a first-order filter may be inadequate and specify
+        the minimum order filter needed to achieve $>40$\,dB attenuation
+        at $f_N$.
+  \item For the signal at 1000\,Hz, calculate the magnitude error
+        introduced by the filter. Is it significant?
+\end{parts}
+
+\soln
+(a) $f_c=1/(2\pi RC)$; $RC=1/(2\pi\times1500)=1/(9425)=\mathbf{1.061\times10^{-4}}$\,s.
+Using $R=10\;\text{k}\Omega$: $C=1.061\times10^{-4}/10000=10.6$\,nF.
+
+(b) At $f_N=2500$\,Hz: attenuation $=20\log_{10}(1/\sqrt{1+(f_N/f_c)^2})
+=20\log_{10}(1/\sqrt{1+(2500/1500)^2})=20\log_{10}(1/\sqrt{1+2.778})
+=20\log_{10}(1/1.943)=20\times(-0.288)=\mathbf{-5.76}$\,dB.
+Inadequate --- only 5.76\,dB attenuation at Nyquist.
+
+(c) $n$th-order Butterworth at Nyquist: attenuation $=10n\log_{10}(1+(f_N/f_c)^{2n})
+=10n\log_{10}(1+2.778^n)>40$\,dB.
+$n=1$: 5.76\,dB; $n=2$: $20\log(1+2.778^2)^{0.5}$...
+Exact: for $n$th order, attenuation at $f_N$ $=20n\log_{10}\sqrt{1+(f_N/f_c)^2}$:
+$n=4$: $4\times5.76=23.0$\,dB --- still$<40$;
+$n=7$: $7\times5.76=40.3$\,dB. Minimum order: \textbf{7th-order} first-order approximation.
+More precisely, for a Butterworth: use $n\geq\lceil40/(20\log_{10}(f_N/f_c))\rceil$... $=\lceil40/5.76\rceil=7$. Use a 7th-order (or more practically, a 4th-order with $f_c$ set lower, e.g.\ 1000\,Hz, giving more attenuation per pole).
+
+(d) At 1000\,Hz: $M=1/\sqrt{1+(1000/1500)^2}=1/\sqrt{1+0.444}=1/1.202=0.832$.
+Amplitude error $=1-0.832=16.8\%$. Significant! The filter cut-off must be raised
+(or a steeper-roll filter used) to avoid attenuating the signal of interest.
+Practical solution: set $f_c=f_{\rm max}=1000$\,Hz and use a 4th-order filter.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+ADC types and selection.
+\begin{parts}
+  \item Describe the operating principle of three ADC architectures:
+        (i) successive approximation register (SAR);
+        (ii) flash (parallel) ADC;
+        (iii) sigma-delta ($\Sigma\Delta$) ADC.
+  \item Compare all three in terms of resolution, speed, and cost.
+  \item A data acquisition system must sample a 12-channel strain gauge
+        bridge at 1\,kS/s per channel with 16-bit resolution.
+        Calculate the total data rate (bits/second) and select the most
+        appropriate ADC architecture.
+  \item State the purpose of a sample-and-hold (S\&H) circuit preceding
+        the ADC and explain what aperture error means.
+\end{parts}
+
+\soln
+(a)(i) SAR: starts with MSB; compares DAC output to input using a comparator;
+sets each bit in turn from MSB to LSB --- requires $n$ clock cycles for $n$-bit
+result. Moderate speed, low power.
+(ii) Flash: $2^n-1$ comparators compare the input simultaneously to all reference
+levels; result decoded in one clock cycle. Extremely fast but requires $2^n$ components
+(impractical for $n>8$--$10$).
+(iii) $\Sigma\Delta$: oversamples at much higher rate than Nyquist; a 1-bit ADC
+generates a bitstream; digital decimation filter extracts high-resolution output
+at a lower rate. Extremely high resolution (20--24 bits) but limited bandwidth.
+
+(b)
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+ & SAR & Flash & $\Sigma\Delta$\\
+\midrule
+Resolution & 8--18\,bit & 6--10\,bit & 16--24\,bit\\
+Speed & Medium ($\mu$s) & Very high (ns) & Low--medium (kHz)\\
+Cost & Low & High & Low--medium\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(c) Total data rate $=12\times1000\times16=\mathbf{192\,000}$\,bits/s $=192$\,kbps.
+16-bit at 1\,kS/s per channel: low-to-medium bandwidth, high resolution.
+Best choice: \textbf{$\Sigma\Delta$ ADC} with multiplexed inputs or dedicated 16-bit SAR ADCs per channel
+(SAR at 1\,kS/s is well within SAR capability; $\Sigma\Delta$ also works at 1\,kS/s with high resolution).
+Practical choice: 16-bit SAR ADC with 12-channel multiplexer (cost-effective, accurate for DC to 500\,Hz signals).
+
+(d) The S\&H captures and holds the input voltage constant while the ADC performs
+its conversion (which takes finite time). Without S\&H, a rapidly changing input
+would change value during conversion, introducing an error.
+Aperture error: the uncertainty in the moment of sampling (aperture jitter $\Delta t$)
+causes an amplitude uncertainty $\Delta V=(\Delta V/\Delta t)\Delta t=2\pi f_{\rm max}V_{\rm pk}\Delta t$.
+For 1\,kHz signal at 5\,V peak, 1\,ns jitter: $\Delta V=2\pi\times1000\times5\times10^{-9}=31.4\;\mu$V.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Multiplexing and data acquisition system design.
+\begin{parts}
+  \item Explain the purpose of a multiplexer (MUX) in a multi-channel
+        DAQ system. Draw the architecture showing MUX, S\&H, amplifier, ADC.
+  \item A 16-channel MUX samples each channel at $f_{\rm ch}=200$\,Hz.
+        Calculate the minimum MUX switching rate and ADC sampling rate.
+  \item Each channel has a signal bandwidth of $80$\,Hz. State whether the
+        per-channel sampling rate satisfies the Nyquist criterion.
+  \item State the \emph{crosstalk} problem in multiplexed systems and
+        describe two circuit-level techniques to minimise it.
+\end{parts}
+
+\soln
+(a) The MUX sequentially connects each input channel to a single shared
+amplifier/ADC combination, reducing hardware cost compared to a dedicated ADC
+per channel.
+
+Block diagram: Channels (1-16) $\to$ MUX $\to$ Instrumentation amplifier $\to$ S\&H $\to$ ADC $\to$ Digital buffer.
+
+(b) MUX switching rate $=N\times f_{\rm ch}=16\times200=\mathbf{3200}$\,switches/s.
+ADC must complete one conversion per channel: minimum ADC sample rate $=\mathbf{3200}$\,S/s.
+(In practice, multiply by $1.5$--$2\times$ for settling time margin: $4800$--$6400$\,S/s.)
+
+(c) Per-channel Nyquist requirement: $f_{\rm ch}>2f_{\rm BW}=2\times80=160$\,Hz.
+$f_{\rm ch}=200>160$: Nyquist is \textbf{just satisfied} (1.25$\times$ oversampling --- minimal margin;
+recommended minimum $2\times$ oversampling would require $f_{\rm ch}=320$\,Hz).
+
+(d) Crosstalk: charge injection from the switching MUX transistor or incomplete
+settling from the previous channel contaminates the current channel reading.
+Techniques: (i) Allow adequate settling time after each switch (multiply switching
+interval by $5\tau$ of the channel source impedance-amplifier input capacitance
+RC circuit before triggering the ADC); (ii) use a low-on-resistance MUX with
+break-before-make switching to prevent momentary short-circuit between channels.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Digital signal processing: sampling and reconstruction.
+\begin{parts}
+  \item A signal $x(t)=3\sin(2\pi\times50t)+\sin(2\pi\times200t)$ is
+        sampled at $f_s=250$\,Hz.
+        (i) State whether aliasing occurs.
+        (ii) Calculate the alias frequencies of any aliased components.
+  \item Show using a frequency-domain sketch where the aliased component
+        appears relative to the original spectrum.
+  \item The same signal is to be reconstructed with $<1\%$ amplitude error
+        at both frequency components. What minimum sampling rate is required
+        and what filter order (Butterworth) is needed as an anti-aliasing
+        filter with $f_c=210$\,Hz?
+  \item State the effect of the digital reconstruction filter (DAC low-pass
+        filter) on the reconstructed signal and state its cut-off requirement.
+\end{parts}
+
+\soln
+(a) $f_N=f_s/2=125$\,Hz. Components: 50\,Hz $<125$\,Hz (OK); 200\,Hz $>125$\,Hz (aliased).
+(i) Yes, aliasing occurs for the 200\,Hz component.
+(ii) Alias frequency $=|f_s-f|=|250-200|=\mathbf{50}$\,Hz.
+The 200\,Hz component aliases exactly on top of the 50\,Hz component, corrupting the measurement.
+
+(b) Spectrum: original peaks at 50\,Hz and 200\,Hz. After sampling at 250\,Hz,
+the 200\,Hz component is reflected to 50\,Hz (and 300\,Hz, 450\,Hz, etc. --- only
+the first alias within 0--125\,Hz matters). The 50\,Hz peak is artificially amplified.
+
+(c) To avoid aliasing of 200\,Hz, need $f_s>400$\,Hz.
+For $<1\%$ amplitude error at 200\,Hz through the anti-aliasing filter
+($f_c=210$\,Hz, $f_{\rm sig}=200$\,Hz):
+$M=1/\sqrt{1+(200/210)^{2n}}>0.99$; $(200/210)^{2n}<1/0.99^2-1=0.0203$;
+$2n\ln(200/210)>-\ln(0.0203)$... $n<\ln(0.0203)/(2\ln(200/210))=(-3.900)/(2\times(-0.0488))=39.9$;
+this gives maximum order, not minimum. For the anti-aliasing purpose (attenuation
+at $f_N=f_s/2$): with $f_s=500$\,Hz, $f_N=250$\,Hz, $f_c=210$\,Hz:
+$>60$\,dB attenuation at $f_N$: $n\geq60/(20\log_{10}(250/210))=60/(20\times0.0750)=60/1.50=40$.
+Use $f_s=10\times200=2000$\,Hz and a 4th-order Butterworth at $f_c=250$\,Hz.
+
+(d) The reconstruction filter (DAC output filter) removes high-frequency staircase
+components introduced by the sample-and-hold process. Its cut-off must be
+$f_c\geq f_{\rm max}$ (pass all signal content) but $f_c<f_s-f_{\rm max}$ (remove imaging
+at $f_s\pm f_{\rm sig}$). Typically, $f_c\approx0.4f_s$--$0.45f_s$.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Complete DAQ system design for vibration measurement.
+
+You are designing a DAQ system to record the vibration of a rotating machine bearing.
+The vibration spectrum is known to extend from 10\,Hz to 5\,kHz.
+Required dynamic range: 80\,dB; amplitude accuracy: $\pm1\%$.
+\begin{parts}
+  \item Determine the required ADC resolution (number of bits) for 80\,dB
+        dynamic range (use: dynamic range $\approx6.02n+1.76$\,dB for $n$ bits).
+  \item Determine the minimum sampling rate and anti-aliasing filter
+        specification.
+  \item Specify the signal conditioning chain for a piezoelectric accelerometer
+        with charge sensitivity $5$\,pC/g and expected peak acceleration $20g$.
+        List each stage and its purpose.
+  \item Calculate the total data storage requirement for 10\,minutes of
+        continuous recording using the specified ADC, assuming the system
+        samples at $f_s=15$\,kS/s.
+  \item Identify the two most critical sources of measurement error
+        in this system and state how each is controlled.
+\end{parts}
+
+\soln
+(a) $6.02n+1.76\geq80$; $n\geq(80-1.76)/6.02=78.24/6.02=13.0$.
+Minimum \textbf{14 bits}; use 16-bit ADC for margin ($96.3$\,dB dynamic range).
+
+(b) Minimum $f_s>2\times5000=10\,000$\,Hz.
+Practical: $f_s=15$\,kS/s (3$\times$ oversampling).
+Anti-aliasing filter: low-pass Butterworth, $f_c=5500$\,Hz (just above signal band),
+attenuation $>80$\,dB at $f_N=7500$\,Hz.
+Required order: $80/(20\log_{10}(7500/5500))=80/(20\times0.136)=80/2.72=29.4$.
+Use 4th-order active filter at $f_c=5\,000$\,Hz (providing adequate practical attenuation):
+$4\times20\log_{10}(7500/5000)=4\times20\times0.176=14.1$\,dB --- insufficient.
+Use 10th-order for 35\,dB; in practice specify a 6th-order Butterworth at $f_c=4$\,kHz
+providing $6\times20\log_{10}(7.5/4)=6\times20\times0.273=32.8$\,dB at 7.5\,kHz.
+To achieve $>60$\,dB, choose $f_c=3$\,kHz, 10th-order active filter.
+
+(c) Signal conditioning chain:
+\begin{enumerate}[label=(\roman*),leftmargin=1.6em,itemsep=1pt]
+  \item Charge amplifier: converts charge $q=5\,\text{pC/g}\times20g=100$\,pC peak to voltage.
+        $C_f=100$\,pF gives $V_{\rm out}=1$\,V peak; sets low-frequency response.
+  \item Instrumentation amplifier: gain $G=5$ to bring peak to $5$\,V (ADC full scale). CMRR $>120$\,dB.
+  \item Anti-aliasing filter: 6th-order Butterworth, $f_c=4$\,kHz; rejects aliased components.
+  \item Sample-and-hold + 16-bit ADC: $f_s=15$\,kS/s; captures the filtered signal.
+  \item Data buffer and storage: FIFO buffer with real-time streaming to SSD.
+\end{enumerate}
+
+(d) Data rate: $f_s\times\text{bits}=15000\times16=240\,000$\,bits/s$=240$\,kbits/s.
+10 minutes: $240\times10^3\times600=144\times10^6$\,bits$=18$\,MB.
+(Manageable with standard SSD storage.)
+
+(e) Critical errors:
+(i) Anti-aliasing filter magnitude error at 5\,kHz: the filter attenuates the signal
+near cut-off. Control: calibrate the system's frequency response up to 5\,kHz;
+apply a frequency-domain correction in post-processing.
+(ii) Accelerometer resonance: the accelerometer natural frequency must be $>5\,f_{\rm max}=25$\,kHz
+to avoid resonant amplification within the measurement band. Control: select
+an accelerometer with $f_n>50$\,kHz and verify its flat response up to 5\,kHz
+using a known vibration reference.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Digital filtering: moving average and its frequency response.
+\begin{parts}
+  \item Define the $N$-point moving average digital filter and write its
+        transfer function $H(z)$ and impulse response.
+  \item Show that the frequency response magnitude is:
+        $|H(e^{j\omega T})|=\dfrac{1}{N}\left|\dfrac{\sin(N\omega T/2)}{\sin(\omega T/2)}\right|$,
+        where $T=1/f_s$ is the sampling period.
+  \item For $N=5$ and $f_s=1000$\,Hz, calculate $|H|$ at $f=0$, $100$,
+        $200$, and $500$\,Hz.
+  \item State two limitations of the moving average filter for measurement
+        signal processing and name a preferred alternative.
+\end{parts}
+
+\soln
+(a) $y[k]=(1/N)\sum_{i=0}^{N-1}x[k-i]$.
+Transfer function: $H(z)=(1/N)(1+z^{-1}+z^{-2}+\cdots+z^{-(N-1)})
+=(1/N)\dfrac{1-z^{-N}}{1-z^{-1}}$.
+Impulse response: rectangular window of length $N$, each coefficient $=1/N$.
+
+(b) Substitute $z=e^{j\omega T}$:
+$H=\dfrac{1}{N}\dfrac{1-e^{-jN\omega T}}{1-e^{-j\omega T}}
+=\dfrac{1}{N}\dfrac{e^{-jN\omega T/2}(e^{jN\omega T/2}-e^{-jN\omega T/2})}{e^{-j\omega T/2}(e^{j\omega T/2}-e^{-j\omega T/2})}
+=\dfrac{e^{-j(N-1)\omega T/2}}{N}\dfrac{\sin(N\omega T/2)}{\sin(\omega T/2)}$.
+Taking magnitude: $|H|=\dfrac{1}{N}\left|\dfrac{\sin(N\omega T/2)}{\sin(\omega T/2)}\right|$. \checkmark
+
+(c) $N=5$; $T=0.001$\,s; $\omega T=2\pi f/1000$.
+$f=0$: L'H\^opital's rule $\to|H|=\mathbf{1}$.
+$f=100$\,Hz: $\omega T/2=\pi\times0.1$; $\sin(5\times0.1\pi)/\sin(0.1\pi)=\sin(0.5\pi)/\sin(0.1\pi)=1/0.309=3.236$; $|H|=3.236/5=\mathbf{0.647}$.
+$f=200$\,Hz: $\omega T/2=0.2\pi$; $\sin\pi/\sin0.2\pi=0/0.588=0$; $|H|=\mathbf{0}$ (null at $f=N/T\cdot1/N=200$\,Hz). \checkmark
+$f=500$\,Hz (Nyquist): $\omega T/2=0.5\pi$; $\sin(2.5\pi)/\sin(0.5\pi)=\sin(0.5\pi)/1=1$; $|H|=1/5=\mathbf{0.2}$.
+
+(d) Limitations: (i) Poor frequency selectivity --- the sidelobes (e.g.\ 0.2 at Nyquist)
+pass significant high-frequency noise; it is a poor low-pass filter.
+(ii) Cannot be precisely tuned to a specific cut-off frequency.
+Preferred alternative: Kaiser-window FIR filter or IIR (Butterworth/Chebyshev) digital filter,
+which provide sharper roll-off and controllable cut-off frequency.
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+Grounding, shielding and noise rejection.
+\begin{parts}
+  \item Distinguish between single-point grounding and multi-point grounding.
+        State when each is used (frequency criterion).
+  \item Explain how a \emph{ground loop} is formed and calculate its effect:
+        a 50\,Hz ground loop in a 1\,m$^2$ area exposed to Earth's magnetic
+        field ($B=50\;\mu$T) induces an EMF $V=\omega BA$.
+        Calculate $V$ and state whether a 16-bit ADC with 1\,LSB$=0.15$\,mV
+        would be affected.
+  \item Describe three shielding strategies for measurement cables:
+        (i) electrostatic shielding; (ii) magnetic shielding; (iii) optical isolation.
+        State what type of interference each addresses.
+  \item State the CMRR requirement for an instrumentation amplifier in a
+        50\,Hz environment where common-mode interference is 1\,V and the
+        differential signal is 1\,mV. Calculate the minimum required CMRR in dB.
+\end{parts}
+
+\soln
+(a) Single-point: all grounds connected to one point (star ground); prevents ground
+loops; preferred for DC to $\approx1$\,MHz. Multi-point: each component grounded to
+the nearest ground plane; minimises ground inductance; preferred above 10\,MHz where
+single-point ground wire impedance is significant.
+
+(b) $V=\omega BA=2\pi\times50\times50\times10^{-6}\times1=\mathbf{15.7\;\text{mV}}$.
+1 LSB$=0.15$\,mV; $15.7$\,mV$/0.15$\,mV $=105$ LSBs of interference --- \textbf{significant error} in a 16-bit system.
+Ground loops must be broken (galvanic isolation) for high-resolution measurement.
+
+(c)(i) Electrostatic shielding: a grounded conductive shield around the cable
+intercepts electric field lines from external sources; charge distributes on the
+outer shield surface and returns through the shield ground. Addresses capacitively
+coupled electric field interference.
+(ii) Magnetic shielding: a high-permeability material (mumetal) around the cable
+diverts magnetic flux through the shield instead of the enclosed area. Addresses
+magnetically induced interference (transformer and motor fields).
+(iii) Optical isolation: signals are converted to light pulses (optocoupler) crossing
+a galvanic barrier; the return current path is broken. Addresses ground loop voltages
+and high common-mode voltage isolation.
+
+(d) CMRR$=V_{\rm cm}/V_{\rm dm,error}$. For the error to be $<10\%$ of the differential signal ($<0.1$\,mV):
+$V_{\rm dm,error}=V_{\rm cm}/\text{CMRR}<0.1$\,mV.
+CMRR$>V_{\rm cm}/V_{\rm dm,error}=1\,000$\,mV$/0.1$\,mV$=10\,000=80$\,dB.
+\textbf{Minimum CMRR required: 80\,dB.}
+
+%--------------------------------------------------------------
+\Q{8}{Exceptional}
+Complete data acquisition system specification and validation.
+
+An IIT Delhi experimental setup records signals from 24 sensors simultaneously:
+8 Type K thermocouples ($\pm1$\,mV, DC--10\,Hz), 8 strain gauge bridges
+($\pm10$\,mV, DC--500\,Hz), and 8 accelerometers ($\pm5$\,V, 1\,Hz--5\,kHz).
+All data must be recorded synchronously for 2\,hours.
+\begin{parts}
+  \item Specify the sampling rate and ADC resolution for each sensor group.
+        Justify each choice.
+  \item Calculate the total data storage requirement in GB.
+  \item Design the multiplexing strategy: can a single ADC with a 24-channel
+        MUX be used? If not, propose a practical architecture.
+  \item Specify the signal conditioning requirements for each group
+        (gain, filter, isolation).
+  \item Identify the dominant source of timing error in a multiplexed
+        system and propose a solution.
+\end{parts}
+
+\soln
+(a) Specifications:
+Thermocouples (DC--10\,Hz): $f_s=100$\,S/s per channel (10$\times$ oversampling);
+16-bit (96\,dB dynamic range; 1 LSB$=30\;\mu$V at $\pm1$\,mV FS after amplification).
+Strain bridges (DC--500\,Hz): $f_s=2000$\,S/s; 16-bit (SNR adequate, $<0.1\%$ FS resolution).
+Accelerometers (1--5000\,Hz): $f_s=15\,000$\,S/s; 24-bit preferred (high dynamic range
+for capturing both low and high frequency content); minimum 16-bit.
+
+(b) Data rate per channel (16-bit):
+Thermocouples: $8\times100\times16=12\,800$\,bits/s.
+Strain: $8\times2000\times16=256\,000$\,bits/s.
+Accelerometers: $8\times15000\times24=2\,880\,000$\,bits/s.
+Total: $(12800+256000+2880000)$\,bps$=3.149$\,Mbits/s.
+Over 2\,hours ($7200$\,s): $3.149\times10^6\times7200=22.67\times10^9$\,bits$=22.67$\,Gbits$=\mathbf{2.83}$\,GB.
+
+(c) Single 24-channel MUX with one ADC: MUX switching rate must be:
+$\max(8\times100, 8\times2000, 8\times15000)=120\,000$ switches/s.
+But thermocouples need 100\,S/s, so MUX dwelling unnecessarily long on each
+strain and accelerometer channel. More critically, the accelerometer channels need
+the ADC to run at 15\,kS/s per channel; with 8 channels, total ADC rate $=120$\,kS/s.
+A single 24-bit ADC at 120\,kS/s is feasible, but cross-talk and settling time
+between the $\pm5$\,V accelerometer and $\pm1$\,mV thermocouple channels (a 5000$\times$
+voltage range change) would require excessive settling time.
+\textbf{Proposed architecture}: three separate ADC modules, one per sensor group,
+each with its own MUX and amplifier; synchronised by a common clock/trigger.
+
+(d) Signal conditioning:
+Thermocouples: INA128 instrumentation amp $G=2000$ (1\,mV$\to$2\,V), cold junction
+compensation, 2nd-order low-pass 15\,Hz, galvanic isolation (optocoupler).
+Strain bridges: INA128 $G=500$ (10\,mV$\to$5\,V), 4th-order LP 600\,Hz, isolated power.
+Accelerometers: charge amplifier, $G=1$ (already $\pm5$\,V), 6th-order LP 5.5\,kHz,
+no isolation required (already floating).
+
+(e) Dominant timing error in a multiplexed system: \emph{inter-channel skew} --- channels
+are sampled at slightly different times (sequential switching). At 5\,kHz (accelerometer),
+one switch cycle $=1/(8\times15000)=8.3\;\mu$s delay between channels. At 5\,kHz:
+phase error $=2\pi\times5000\times8.3\times10^{-6}=0.26$\,rad$=14.9^\circ$ --- significant
+for phase-sensitive cross-correlation between channels.
+Solution: use simultaneous sample-and-hold (SSH) on all channels in each group,
+so all S\&H capacitors latch simultaneously at the common trigger pulse; the ADC
+then converts each channel sequentially from the latched values. All channels
+are effectively sampled at the identical instant.
+
+\end{document}

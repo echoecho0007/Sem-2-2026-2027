@@ -1,0 +1,230 @@
+% PYL1002 — Waves and Oscillations | Chapter 5 Practice Sheet
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{mathptmx}\usepackage{helvet}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}\usepackage{graphicx}\usepackage{booktabs}\usepackage{enumitem}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage{array}\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 5 Practice Sheet}}
+\lfoot{\small IIT Delhi}\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\newcounter{qnum}\setcounter{qnum}{0}
+\newcommand{\qspace}{\vspace{10pt}}
+\begin{document}
+
+\begin{center}
+{\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 5}}\\[4pt]
+{\large\textit{Longitudinal Waves and Sound}}\\[6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\small Department of Physics,\quad Indian Institute of Technology Delhi\\
+Ref: D.~Morin, \textit{Waves} Ch.~5 §§5.1--5.3;\;
+F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3}}\\[3pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+\smallskip\noindent\textbf{Instructions.} Attempt all questions. Show all working.
+\bigskip
+
+%── Q1 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure below contrasts transverse and longitudinal displacements for a propagating wave.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch5_q1_long_vs_trans.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the longitudinal wave equation for a 1D elastic rod of Young's modulus $E$ and mass density $\rho$: $\partial^2\psi/\partial t^2 = (E/\rho)\,\partial^2\psi/\partial x^2$, starting from the strain-stress relation and Newton's second law for a volume element.
+\item Identify the wave speed $v_L = \sqrt{E/\rho}$ and compare with the transverse speed on a string $v_T = \sqrt{T/\mu}$. What quantity in the longitudinal case plays the role of tension?
+\item For a steel rod with $E = 200\,\mathrm{GPa}$ and $\rho = 7900\,\mathrm{kg\,m^{-3}}$, calculate the longitudinal wave speed and compare with the speed of sound in air at $20\,°C$ ($v_s = 343\,\mathrm{m\,s^{-1}}$).
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S5.1]}
+\qspace
+
+%── Q2 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Sound waves in an ideal gas satisfy $\partial^2\psi/\partial t^2 = (\gamma p_0/\rho_0)\,\partial^2\psi/\partial x^2$ where $\psi$ is the particle displacement.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the relation between displacement $\psi(x,t)$ and excess pressure $p'(x,t)$ for a plane sound wave: $p' = -\rho_0 v_s^2\,\partial\psi/\partial x$ where $v_s = \sqrt{\gamma p_0/\rho_0}$.
+\item Show that for a right-travelling wave $\psi = A\cos(kx-\omega t)$, the pressure and displacement waves are $90°$ out of phase: $p' = \rho_0 v_s\,\omega A\sin(kx-\omega t)$.
+\item The acoustic impedance is defined as $Z_a = \rho_0 v_s$. Show that the acoustic intensity (power per unit area) is $I = p_0^2/(2Z_a)$ where $p_0 = \rho_0 v_s\omega A$ is the pressure amplitude.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S5.2]}
+\qspace
+
+%── Q3 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure below shows the pressure mode patterns for open–open and closed–open pipes.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch5_q3_pipe_modes.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item For an open–open pipe of length $L$: (i)~state the boundary conditions on displacement and pressure at both ends; (ii)~show that the allowed frequencies form the complete harmonic series $f_n = nv_s/(2L)$, $n=1,2,3,\ldots$
+\item For a closed–open pipe: show that only odd harmonics appear, $f_n = (2n-1)v_s/(4L)$.
+\item A recorder has an effective pipe length of $L = 0.28\,\mathrm{m}$ and operates as an open–open pipe. Find the fundamental frequency and the next three harmonics at $20\,°C$. The player opens one hole to shorten the effective length to $0.21\,\mathrm{m}$; by how many semitones does the pitch rise?
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S5.2--5.3; Crawford acoustics]}
+\qspace
+
+%── Q4 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure below shows the displacement and pressure waves for a travelling sound wave.
+
+\begin{center}
+\includegraphics[width=0.70\linewidth]{../figures/ch5_q4_pressure_displacement.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Verify algebraically that if $\psi = A\sin(kx-\omega t)$, then $p' = -\rho_0 v_s^2\partial\psi/\partial x = -\rho_0 v_s^2 Ak\cos(kx-\omega t)$. The two are $90°$ out of phase: confirm from the graph.
+\item At a displacement node, what is the pressure? At a pressure node, what is the displacement? Use these facts to explain which end of a closed pipe is a pressure antinode.
+\item The human threshold of hearing has an intensity $I_0 = 10^{-12}\,\mathrm{W\,m^{-2}}$. Calculate the corresponding displacement amplitude at $1\,\mathrm{kHz}$ in air. [$\rho_0 = 1.2\,\mathrm{kg\,m^{-3}}$, $v_s = 343\,\mathrm{m\,s^{-1}}$.]
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S5.2]}
+\qspace
+
+%── Q5 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The speed of sound in an ideal gas depends on temperature as shown below.
+
+\begin{center}
+\includegraphics[width=0.60\linewidth]{../figures/ch5_q5_sound_speed.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show from the ideal gas law and $v_s = \sqrt{\gamma p/\rho}$ that $v_s \propto \sqrt{T}$ where $T$ is absolute temperature.
+\item A flute is tuned to $A_4 = 440\,\mathrm{Hz}$ at $20\,°C$. If the room temperature rises to $30\,°C$, by how many cents does the pitch change? [$100\,\mathrm{cents} = 1$ semitone.]
+\item Sound travels from air ($v_1 = 343\,\mathrm{m\,s^{-1}}$, $Z_1 = 413\,\mathrm{Pa\,s\,m^{-1}}$) into water ($v_2 = 1480\,\mathrm{m\,s^{-1}}$, $Z_2 = 1.48\times10^6\,\mathrm{Pa\,s\,m^{-1}}$) at normal incidence. Calculate the pressure reflection coefficient and the fraction of intensity transmitted.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S5.2; Crawford acoustics]}
+\qspace
+
+%── Q6 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The speed of sound in a gas is derived from thermodynamic considerations. Newton's (isothermal) formula gives $v_N = \sqrt{p_0/\rho_0}$; Laplace's (adiabatic) correction gives $v_L = \sqrt{\gamma p_0/\rho_0}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Explain physically why the adiabatic speed is larger than the isothermal speed. Show that the ratio is $v_L/v_N = \sqrt{\gamma}$.
+\item For dry air at $0\,°C$: $p_0 = 1.013\times10^5\,\mathrm{Pa}$, $\rho_0 = 1.293\,\mathrm{kg\,m^{-3}}$, $\gamma = 1.4$. Calculate both $v_N$ and $v_L$ and compare with the measured value $v_s = 331\,\mathrm{m\,s^{-1}}$.
+\item Sound waves are longitudinal, not transverse, in a gas. Explain why transverse waves cannot propagate in a fluid, and state what property of a solid allows transverse waves to propagate.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S5.2]}
+\qspace
+
+%── Q7 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two sound waves of slightly different frequencies $f_1 = 440\,\mathrm{Hz}$ and $f_2 = 444\,\mathrm{Hz}$ are played simultaneously.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the superposition $p_1 + p_2 = 2p_0\cos(2\pi\Delta f\, t/2)\cos(2\pi\bar f\, t)$ where $\Delta f = f_2 - f_1$ and $\bar f = (f_1+f_2)/2$.
+\item Calculate the beat frequency heard and explain why it equals $|f_2-f_1|$, not $|f_2-f_1|/2$.
+\item A piano tuner hears 3 beats per second between a struck piano key and a tuning fork of $440\,\mathrm{Hz}$. The key is then tightened (increasing tension). If the beats decrease to 2 per second, what was the original frequency of the piano key, and in which direction is the tuning moving?
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Hard $\cdot$ Ref: Morin \S5.2; Crawford Ch.3]}
+\qspace
+
+%── Q8 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The acoustic intensity level (sound level) is $L = 10\log_{10}(I/I_0)$ decibels, with $I_0 = 10^{-12}\,\mathrm{W\,m^{-2}}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item A single loudspeaker produces 60 dB at a distance of 2 m. What level (in dB) does it produce at 10 m? (Assume spherical spreading, $I\propto 1/r^2$.)
+\item Two identical loudspeakers produce 60 dB each at the same point. What is the combined level if they are (i)~incoherent sources; (ii)~coherent and in phase?
+\item The pain threshold is 120 dB. If a jet engine at 10 m produces 140 dB, how far must you stand to reduce exposure to 90 dB?
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Hard $\cdot$ Ref: Morin \S5.2--5.3; Crawford acoustics]}
+\qspace
+
+%── Q9 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+An organ pipe of length $L = 0.60\,\mathrm{m}$ open at both ends is sounded at $20\,°C$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Find the fundamental frequency and the first four overtones. Which of these are harmonics of the fundamental?
+\item Show that if the pipe is now closed at one end, the fundamental drops by an octave (factor of 2 in frequency) and all even harmonics disappear.
+\item The pipe is sounded simultaneously in its open and closed configurations (imagining a switch). Two tone frequencies are audible at 286 Hz and 858 Hz. Using these, determine $v_s$ at the actual temperature and hence find the temperature. What accounts for the 286 Hz tone?
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S5.2--5.3]}
+\qspace
+
+%── Q10 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A longitudinal standing wave in a gas column has nodes at $x = 0$, $L/2$, $L$ and antinodes at $x = L/4$, $3L/4$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Identify which mode ($n=?$) this describes for a pipe open at both ends. Write $\psi(x,t)$ and $p'(x,t)$ explicitly.
+\item Show that the total energy per unit area is $E = \frac{1}{4}\rho_0 v_s^2 k^2 A^2 L$, where $A$ is the displacement amplitude.
+\item For air ($\rho_0 = 1.2\,\mathrm{kg\,m^{-3}}$, $v_s = 343\,\mathrm{m\,s^{-1}}$) with $L = 0.5\,\mathrm{m}$, $A = 1\,\mu\mathrm{m}$ and $f = 686\,\mathrm{Hz}$, calculate the total acoustic energy stored in the pipe cross-section.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S5.2--5.3]}
+\qspace
+
+\newpage
+\section*{Answer Key — Chapter 5}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint}\\
+\midrule
+1(a) & Stress $\sigma=E\partial\psi/\partial x$; net force on element $=(\sigma(x+dx)-\sigma(x))\cdot S=ES\partial^2\psi/\partial x^2 dx$; mass $=\rho S dx$; Newton gives wave eq.\\
+1(b) & $v_L=\sqrt{E/\rho}$; $E\to T$, $\rho\to\mu/S$; for steel: $v_L=\sqrt{200\times10^9/7900}\approx5030$ m/s $\gg v_s$.\\
+1(c) & $v_L\approx5030$ m/s; $v_s=343$ m/s; ratio $\approx14.7$; steel transmits sound much faster.\\
+\midrule
+2(a) & Excess pressure $p'=-B\partial\psi/\partial x$ where $B=\gamma p_0$ (bulk modulus); $v_s=\sqrt{B/\rho_0}$; hence $p'=-\rho_0 v_s^2\partial\psi/\partial x$.\\
+2(b) & $\partial\psi/\partial x=Ak\cos(kx-\omega t)$; $p'=-\rho_0 v_s^2 Ak\cos(kx-\omega t)=\rho_0 v_s\omega A\cos(kx-\omega t)$... actually sin: displacement $\sin$, pressure $\cos$ = 90° phase shift. \checkmark\\
+2(c) & $I=\frac{1}{2}p_0^2/Z_a=\frac{1}{2}\frac{(\rho_0 v_s\omega A)^2}{\rho_0 v_s}=\frac{1}{2}\rho_0 v_s\omega^2 A^2$; also $=p_0^2/(2Z_a)$. \checkmark\\
+\midrule
+3(a) & Open end: $p'=0$ (displacement antinode, pressure node); closed: $\partial\psi/\partial x=0$ (displacement node, pressure antinode). Open-open: $f_n=nv_s/(2L)$.\\
+3(b) & Closed-open: $k_n=(2n-1)\pi/(2L)$; only odd harmonics.\\
+3(c) & $f_1=343/(2\times0.28)\approx613$ Hz; next: 1226, 1838, 2451 Hz. Shorter: $f_1'=343/(2\times0.21)\approx817$ Hz; ratio $817/613\approx1.333$; semitones: $12\log_2(1.333)\approx5$ semitones.\\
+\midrule
+4(a) & $p'=-\rho_0 v_s^2 Ak\cos(kx-\omega t)$; displacement $\propto\sin$, pressure $\propto\cos$; 90° confirmed from graph.\\
+4(b) & Displacement node ($\psi=0$): $\partial\psi/\partial x$ maximum $\to p'$ maximum. Pressure node: $\partial\psi/\partial x=0\to\psi$ maximum. Closed end: $\psi=0$ (node), so $p'$ maximum (antinode). \checkmark\\
+4(c) & $I=p_0^2/(2Z_a)$; $p_0=\sqrt{2IZ_a}=\sqrt{2\times10^{-12}\times413}\approx2.87\times10^{-5}$ Pa; $A=p_0/(\rho_0 v_s\omega)=2.87\times10^{-5}/(1.2\times343\times2\pi\times10^3)\approx1.1\times10^{-11}$ m $\approx0.011$ nm.\\
+\midrule
+5(a) & $p_0=\rho_0 RT/M$; $v_s=\sqrt{\gamma RT/M}\propto\sqrt{T}$.\\
+5(b) & $v_s\propto\sqrt{T}$; $\Delta v_s/v_s=\Delta T/(2T)=10/(2\times293)\approx1.71\%$; $\Delta f\approx1.71\%\times440\approx7.5$ Hz; cents$=100\times12\times\log_2(447.5/440)\approx29$ cents.\\
+5(c) & $R=(Z_2-Z_1)/(Z_2+Z_1)\approx(1.48\times10^6-413)/(1.48\times10^6+413)\approx0.9994$; $\mathcal{T}=1-\mathcal{R}^2\approx0.00112$ (only 0.11\% of intensity transmitted; almost total reflection).\\
+\midrule
+6(a) & Adiabatic: no heat exchange; compression heats gas → higher restoring pressure → higher speed. $v_L/v_N=\sqrt{\gamma p_0/\rho_0}/\sqrt{p_0/\rho_0}=\sqrt{\gamma}$.\\
+6(b) & $v_N=\sqrt{1.013\times10^5/1.293}=279.8$ m/s; $v_L=\sqrt{1.4}\times v_N=331.3$ m/s $\approx$ measured $331$ m/s. \checkmark\\
+6(c) & Fluids have zero shear modulus → no restoring force for transverse displacement. Solids have shear modulus $G\neq0$ → transverse (shear) waves possible.\\
+\midrule
+7(a) & $p=p_0[\cos(2\pi f_1 t)+\cos(2\pi f_2 t)]=2p_0\cos(2\pi\Delta f\cdot t/2)\cos(2\pi\bar f\cdot t)$ (sum-to-product).\\
+7(b) & Intensity envelope $\propto\cos^2(\pi\Delta f\cdot t)$; oscillates at $2\times(\Delta f/2)=\Delta f$; beats at $f_b=|f_2-f_1|=4$ Hz.\\
+7(c) & Original: $440\pm3$ Hz = 437 or 443 Hz. Tightening increases tension $\to$ increases frequency. If beats decrease to 2 Hz after tightening: frequency moved toward 440 Hz, so original was 443 Hz (since moving from 443 toward 440 reduces beats; but wait: 443+$\epsilon$ would increase beats... original was 437 Hz? Tightening 437 Hz increases it toward 440 Hz, reducing beats from 3 to 2). Answer: original frequency $=437$ Hz.\\
+\midrule
+8(a) & $I\propto1/r^2$; $L=10\log_{10}(I/I_0)$; $\Delta L=-20\log_{10}(10/2)=-20\log_{10}5\approx-14$ dB; $L=46$ dB.\\
+8(b) & (i) Incoherent: intensities add; $L=60+10\log_{10}2\approx63$ dB. (ii) Coherent in-phase: amplitudes add; $I\propto4$; $L=60+6=66$ dB.\\
+8(c) & 140 dB at 10 m; $I=10^{14}I_0$. Need $I_r=10^9 I_0$ (90 dB); $r^2/10^2=I/I_r=10^5$; $r=10^{5/2}\times10\approx3162$ m.\\
+\midrule
+9(a) & $f_1=343/(2\times0.60)\approx286$ Hz; overtones: 571, 857, 1143, 1429 Hz; all are harmonics ($n=1,2,3,4,5$).\\
+9(b) & Closed: $f_1'=v_s/(4L)=v_s/(2.4)$; open: $f_1=v_s/(2L)=v_s/1.2$; ratio$=2$ → octave lower. Even harmonics absent.\\
+9(c) & 286 Hz = fundamental of open pipe → $v_s=286\times2\times0.60=343.2$ m/s; 858 Hz = third harmonic of open (or first odd harmonic of closed: $(3)v_s/(4\times0.60)=858$ Hz \checkmark). Temperature: $T=(v_s/331)^2\times273\approx293$ K = 20°C.\\
+\midrule
+10(a) & Two displacement nodes at $L/4,3L/4$; two antinodes at $L/4,3L/4$... wait: nodes at 0, $L/2$, $L$ = three nodes; this is $n=2$ mode. $\psi=A\sin(2\pi x/L)\cos(2\omega_1 t)$; $p'=\rho_0 v_s^2(2\pi/L)A\cos(2\pi x/L)\cos(2\omega_1 t)$.\\
+10(b) & $E=\int_0^L\frac{1}{2}\rho_0\omega^2 A^2\cos^2(kx)dx+\int_0^L\frac{1}{2}\rho_0 v_s^2 k^2 A^2\sin^2(kx)dx=\frac{1}{4}\rho_0\omega^2 A^2 L=\frac{1}{4}\rho_0 v_s^2 k^2 A^2 L$.\\
+10(c) & $k=2\pi f/v_s=2\pi\times686/343=4\pi$ rad/m; $E=\frac{1}{4}\times1.2\times343^2\times(4\pi)^2\times(10^{-6})^2\times0.5\approx2.74\times10^{-6}$ J/m$^2$.\\
+\bottomrule
+\end{tabular}
+
+\bigskip\noindent\textbf{Difficulty:} Hard: Q1,Q3,Q4,Q5,Q6,Q7,Q8 (7 qs); Very Hard: Q2,Q9,Q10 (3 qs). \textbf{Total:} 10 questions, 55 marks.
+\bigskip\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{Primary ref: D.~Morin, \textit{Waves}, Ch.~5. No official IIT Delhi endorsement.}}
+\end{document}

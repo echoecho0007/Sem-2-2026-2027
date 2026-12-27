@@ -1,0 +1,351 @@
+%% AML2080 — Heat Transfer | Chapter 14 Practice Sheet
+%% Radiation II — View Factors, Diffuse-Grey Networks and Gas Radiation
+%% 14 Questions | 107 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning,shapes.geometric}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 14}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 14: Radiation II — View Factors, Networks and Gas Radiation}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 14}}\\[2pt]
+{\large Radiation II: View Factors, Diffuse-Grey Enclosure Networks and Gas Radiation}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 14 of 14 & \textbf{Total Marks:} 107 \\
+\textbf{Textbook:} Incropera et al.\ 7e, Ch.~13; Holman 10e, \S\S8-4 to 8-10 & \textbf{Questions:} 14 \\
+\textbf{Topics:} View factor (shape factor); reciprocity; summation; Hottel's crossed-string method; two-surface enclosures; three-surface enclosures; reradiating surfaces; radiation shields; gas radiation (mean beam length, Hottel's charts); participating media & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.\\
+\textbf{Key formulae:}
+$F_{ij}=$ view factor (fraction of radiation leaving $i$ intercepted by $j$);
+Reciprocity: $A_i F_{ij}=A_j F_{ji}$;
+Summation: $\sum_j F_{ij}=1$;
+Surface resistance (diffuse-grey): $(1-\varepsilon)/(\varepsilon A)$;
+Space resistance: $1/(A_i F_{ij})$.
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{7}{H}\sectionrule
+Establish and apply the view-factor relations for a 2D enclosure consisting of three surfaces: two parallel walls (1 and 2, each $L=1\ \si{m}$ wide) and an opening (surface 3, $W=0.5\ \si{m}$ between them, treated as a black body at 0 K).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\draw[thick](0,0)--(0,3)node[left,font=\small]{Surface 1 ($L$)};
+\draw[thick](1.5,0)--(1.5,3)node[right,font=\small]{Surface 2 ($L$)};
+\draw[thick](0,0)--(1.5,0)node[midway,below,font=\small]{Opening 3 ($W$)};
+\draw[dashed](0,3)--(1.5,3)node[midway,above,font=\small]{Opening (top, same as 3)};
+\node[font=\small] at (0.75,1.5){Enclosure};
+\draw[<->](-0.4,0)--(-0.4,3)node[midway,left,font=\small]{$H=1\ \si{m}$};
+\draw[<->](0,-0.4)--(1.5,-0.4)node[midway,below,font=\small]{$W=0.5\ \si{m}$};
+\end{tikzpicture}
+\caption*{Figure 1 — 2D rectangular enclosure (cross-section): two parallel walls and two openings at top and bottom.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item State the summation and reciprocity relations.
+\item For two parallel walls of height $H$ separated by $W$, the view factor is:
+  $F_{12}=\frac{H+W-\sqrt{H^2+W^2}}{H}$ (Hottel's crossed-string method, 2D infinite strips).
+  Evaluate $F_{12}$, $F_{11}$, $F_{13}$ for $H=1\ \si{m}$, $W=0.5\ \si{m}$.
+\item Verify all view factors using the summation rule for each surface.
+\item If $T_1=500\ \si{K}$ ($\varepsilon_1=0.8$), $T_2=300\ \si{K}$ ($\varepsilon_2=0.6$), surface 3 is a black opening at 0 K, set up the radiation network and find $q_1$ and $q_2$ (per unit depth).
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.1 and Fig.\ 13.4; Holman 10e, \S8-4 and \S8-5.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{7}{H}\sectionrule
+Determine the view factor $F_{12}$ using the crossed-string method (Hottel's method) for the following 2D configurations. All dimensions in metres.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Two parallel strips of width $w=0.3\ \si{m}$ separated by gap $g=0.4\ \si{m}$: crossed strings$=2\sqrt{(0.3)^2+(0.4)^2}=1.0$; uncrossed strings$=2\times0.4=0.8$; $F_{12}=(1.0-0.8)/(2\times0.3)$.
+\item A flat strip ($w_1=0.5\ \si{m}$) facing an inclined strip ($w_2=0.5\ \si{m}$) at $60^\circ$, with the near edges touching.
+\item Two adjacent perpendicular strips ($w_1=w_2=1\ \si{m}$, inner corner touching): use the standard result $F_{12}=1-\sin(\theta/2)$ for $\theta=90^\circ$.
+\item Confirm result (c) using view-factor algebra and symmetry.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.1.2 (Hottel's crossed-string method); Holman 10e, \S8-5.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{8}{VH}\sectionrule
+Two large parallel plates ($A_1=A_2=A$, $T_1=800\ \si{K}$, $\varepsilon_1=0.8$; $T_2=300\ \si{K}$, $\varepsilon_2=0.6$) exchange radiation.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Sketch the radiation resistance network (surface resistances + space resistance) and derive the net heat flux:
+  $q''_{12} = \dfrac{\sigma(T_1^4-T_2^4)}{1/\varepsilon_1 + 1/\varepsilon_2 - 1}$.
+\item Evaluate $q''_{12}$ numerically.
+\item Now insert a thin radiation shield ($\varepsilon_s=0.05$ on both sides) between the plates. Derive the formula for $q''$ with the shield and evaluate numerically.
+\item Find the shield temperature $T_s$ and the percentage reduction in $q''$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.3.3--13.3.4 (parallel plates, radiation shields); Holman 10e, \S8-7.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{8}{VH}\sectionrule
+A three-surface diffuse-grey enclosure. A rectangular room (floor 1: $4\ \si{m}\times5\ \si{m}$, $T_1=300\ \si{K}$, $\varepsilon_1=0.9$; ceiling 2: same area, $T_2=400\ \si{K}$, $\varepsilon_2=0.5$; combined side walls 3: $T_3=350\ \si{K}$, $\varepsilon_3=0.7$).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.75]
+\draw[thick,fill=gray!15](0,0,0)--(4,0,0)--(4,0,3)--(0,0,3)--cycle;
+\draw[thick,fill=gray!25](0,2,0)--(4,2,0)--(4,2,3)--(0,2,3)--cycle;
+\draw[thick,fill=gray!30](0,0,0)--(4,0,0)--(4,2,0)--(0,2,0)--cycle;
+\node[font=\small] at (2,-0.3,1.5){Floor 1 ($4\times5\ \si{m}$)};
+\node[font=\small] at (2,2.3,1.5){Ceiling 2};
+\node[font=\small] at (2,1.0,-0.3){Wall 3};
+\end{tikzpicture}
+\caption*{Figure 4 — Three-surface rectangular enclosure.}
+\end{figure}
+
+Approximate as: $A_1=A_2=20\ \si{m^2}$; $A_3=2(4+5)\times H$ where $H=3\ \si{m}$: $A_3=54\ \si{m^2}$. For floor to ceiling: $F_{12}$ from Incropera Fig.\ 13.4 (rectangular coaxial parallel plates, ratio $L/W=1.25$, $H/W=0.75$): $F_{12}\approx0.18$ (read from chart).
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply reciprocity and summation to find $F_{11}$, $F_{13}$, $F_{21}$, $F_{23}$, $F_{31}$, $F_{32}$, $F_{33}$.
+\item Write the three-surface network equations (radiosities $J_1$, $J_2$, $J_3$).
+\item Solve the system to find $J_1$, $J_2$, $J_3$.
+\item Find the net radiation heat transfer $q_1$, $q_2$, $q_3$ for each surface and verify energy balance ($q_1+q_2+q_3=0$).
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.3.2 and 13.3.5 (three-surface enclosure network); Holman 10e, \S8-8.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{7}{H}\sectionrule
+Reradiating surface. In a glass furnace, three surfaces form an enclosure:
+\begin{itemize}[noitemsep]
+\item Surface 1 (burner zone, $T_1=1200\ \si{K}$, $\varepsilon_1=1$, $A_1=5\ \si{m^2}$).
+\item Surface 2 (glass melt, $T_2=800\ \si{K}$, $\varepsilon_2=1$, $A_2=5\ \si{m^2}$).
+\item Surface 3 (refractory walls, insulated, reradiating, $A_3=10\ \si{m^2}$).
+\end{itemize}
+View factors: $F_{12}=F_{21}=0.4$; $F_{13}=F_{23}=0.6$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Explain what a reradiating surface is and why it is useful in furnace design.
+\item For blackbody surfaces 1 and 2 with a reradiating surface 3, derive the effective exchange formula:
+  $q_{12}=\dfrac{E_{b1}-E_{b2}}{\dfrac{1}{A_1 F_{12}}+\dfrac{1}{\dfrac{1}{A_1 F_{13}}+\dfrac{1}{A_2 F_{23}}}}$.
+\item Evaluate $q_{12}$ (rate from surface 1 to surface 2) and find $T_3$.
+\item Increase $A_3$ to $20\ \si{m^2}$ (thicker refractory) and repeat. Comment on the effect.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.3.5 (reradiating surfaces); Holman 10e, \S8-8.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{8}{VH}\sectionrule
+Concentric cylindrical surfaces. A long cylinder (surface 1: $D_1=0.10\ \si{m}$, $T_1=600\ \si{K}$, $\varepsilon_1=0.8$) is enclosed within a larger cylinder (surface 2: $D_2=0.30\ \si{m}$, $T_2=300\ \si{K}$, $\varepsilon_2=0.5$). The space between them is evacuated.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+\draw[thick,fill=gray!20](0,0)circle(2.4cm);
+\draw[thick,fill=white](0,0)circle(0.8cm);
+\draw[thick](0,0)circle(0.8cm);
+\node[font=\small] at (0,0){1};
+\node[font=\small,rotate=90] at (0,1.6){2};
+\foreach \angle in {30,90,150,210,270,330}{
+  \draw[->,red!60!black,line width=1pt](\angle:0.8cm)--(\angle:1.5cm);
+}
+\draw[<->](0,0)--(0.8,0)node[midway,above,font=\small]{$r_1$};
+\draw[<->](0,-0.3)--(2.4,-0.3)node[midway,below,font=\small]{$r_2$};
+\end{tikzpicture}
+\caption*{Figure 6 — Long concentric cylinders with $F_{11}=0$, $F_{12}=1$.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item State $F_{11}$, $F_{12}$, $F_{21}$, $F_{22}$ for concentric cylinders.
+\item Derive the net radiation exchange per unit length:
+  $q'_{12} = \dfrac{\sigma(T_1^4-T_2^4)}{\dfrac{1-\varepsilon_1}{\varepsilon_1 A_1'} + \dfrac{1}{A_1' F_{12}} + \dfrac{1-\varepsilon_2}{\varepsilon_2 A_2'}}$,
+  where $A_i'=\pi D_i$ per unit length.
+\item Evaluate $q'_{12}$.
+\item Insert a thin concentric radiation shield ($D_s=0.20\ \si{m}$, $\varepsilon_s=0.08$ on both sides) and find the new $q'_{12}$ and shield temperature $T_s$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.3.2 and 13.3.3 (concentric cylinders, radiation shields); Holman 10e, \S8-6, 8-7.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{7}{VH}\sectionrule
+A blackbody hemispherical cavity ($R=0.1\ \si{m}$, $T_1=1500\ \si{K}$) has a flat opening at its base (surface 2, $A_2=\pi R^2$, treated as a black surface at $T_2=300\ \si{K}$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show that for a hemisphere and its flat base (enclosure), $F_{12}=1$ and $F_{21}=A_1 F_{12}/A_2=2\pi R^2/({\pi R^2})=2$.  Since $F_{21}>1$ is impossible, identify the error and find the correct $F_{21}=0.5$.
+\item Derive the correct view factors using reciprocity and summation: $A_1=2\pi R^2$; $A_2=\pi R^2$.
+\item For blackbody surfaces, find the net radiation from the cavity.
+\item If the flat opening is covered by a surface with $\varepsilon_2=0.6$ (maintaining $T_2=300\ \si{K}$), find the new $q_1$ and $q_2$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.1 and 13.3.1 (two-surface enclosures).}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{8}{VH}\sectionrule
+Four-surface enclosure — furnace roof heater. A rectangular furnace ($W=2\ \si{m}$, $L=4\ \si{m}$, $H=1\ \si{m}$) has:
+\begin{itemize}[noitemsep]
+\item Top (ceiling) heater: $T_1=1800\ \si{K}$, $\varepsilon_1=0.9$, $A_1=8\ \si{m^2}$.
+\item Bottom workpiece: $T_2=800\ \si{K}$, $\varepsilon_2=0.8$, $A_2=8\ \si{m^2}$.
+\item Side walls: reradiating, $A_3=2(W+L)\times H=12\ \si{m^2}$.
+\end{itemize}
+Approximate as a three-surface enclosure. Use $F_{12}=0.32$ (from chart for $W/H=2$, $L/H=4$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Complete all view factors for the three-surface enclosure.
+\item Set up the radiosity network equations and solve for $J_1$, $J_2$, $J_3$.
+\item Find $q_1$ and $q_2$, and verify $q_1+q_2=0$ (reradiating walls).
+\item Determine the reradiating wall temperature $T_3$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.3.4--13.3.5 (furnace enclosure); Holman 10e, \S8-8.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{7}{VH}\sectionrule
+Gas radiation: mean beam length. A cubic furnace ($L=2\ \si{m}$ side) contains a hot gas mixture at $T_g=1500\ \si{K}$ consisting of CO$_2$ at a partial pressure of $p_{\mathrm{CO_2}}=0.15\ \si{atm}$ and H$_2$O at $p_{\mathrm{H_2O}}=0.10\ \si{atm}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the mean beam length for a cube: $L_e=0.66\times4V/A_s=0.66\times4(2^3)/(6\times4)=0.66\times8/6=0.88\ \si{m}$.
+\item From Hottel's emissivity charts (Holman Fig.~8-21 to 8-25 or Incropera Fig.~13.14--13.15), read the CO$_2$ emissivity $\varepsilon_{g,\mathrm{CO_2}}$ and H$_2$O emissivity $\varepsilon_{g,\mathrm{H_2O}}$ at $T_g=1500\ \si{K}$ and the respective $p L_e$ products.
+  [$p_{\mathrm{CO_2}}L_e=0.15\times0.88=0.132\ \si{atm\,m}$; $p_{\mathrm{H_2O}}L_e=0.10\times0.88=0.088\ \si{atm\,m}$]
+  Approximate: $\varepsilon_{\mathrm{CO_2}}\approx0.09$, $\varepsilon_{\mathrm{H_2O}}\approx0.07$, correction $\Delta\varepsilon\approx0.01$.
+\item Compute the total gas emissivity $\varepsilon_g=\varepsilon_{\mathrm{CO_2}}+\varepsilon_{\mathrm{H_2O}}-\Delta\varepsilon$.
+\item Find the net radiation from the gas to the furnace walls ($T_w=500\ \si{K}$, black walls):
+  $q=\varepsilon_g\sigma A_s T_g^4 - \alpha_g\sigma A_s T_w^4$.
+  Take $\alpha_g\approx\varepsilon_g\times(T_g/T_w)^{0.5}$ (approximate Hottel correction at different temperatures).
+\end{enumerate}
+\src{Holman 10e, \S\S8-9 to 8-10 (gas radiation, Hottel's charts); Incropera et al., 7e, \S13.6.}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{7}{VH}\sectionrule
+Participating medium — absorbing gas between two parallel plates. Two large parallel plates (plate 1 at $T_1=1000\ \si{K}$, $\varepsilon_1=1$; plate 2 at $T_2=500\ \si{K}$, $\varepsilon_2=1$) are separated by $L=0.5\ \si{m}$ of CO$_2$ gas at $T_g=750\ \si{K}$, $p_{\mathrm{CO_2}}=0.5\ \si{atm}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the mean beam length for radiation between parallel plates: $L_e=1.8L=0.9\ \si{m}$.
+\item Estimate the CO$_2$ emissivity $\varepsilon_g$ from charts at $T_g=750\ \si{K}$, $p_{\mathrm{CO_2}}L_e=0.45\ \si{atm\,m}$. (Use $\varepsilon_g\approx0.20$ as an approximate read.)
+\item For participating gas between black plates, the net radiation from plate 1 is approximately:
+  $q_1\approx(1-\varepsilon_g)\sigma T_1^4+(1-\varepsilon_g)\varepsilon_g\sigma T_g^4-\sigma T_2^4$.
+  (Simplified approach for a single-layer participating gas.) Evaluate $q_1$.
+\item Explain qualitatively why the participating gas \emph{reduces} the net heat transfer from hot plate to cold plate compared with the non-participating (vacuum) case.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.6 (participating medium); Holman 10e, \S8-9.}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{8}{VH}\sectionrule
+A long cylindrical furnace tube ($D=0.4\ \si{m}$, inner wall $T_w=1200\ \si{K}$, $\varepsilon_w=0.8$) contains flue gas at $T_g=1800\ \si{K}$ with $p_{\mathrm{CO_2}}=0.2\ \si{atm}$ and $p_{\mathrm{H_2O}}=0.3\ \si{atm}$.
+Mean beam length for cylinder of diameter $D$: $L_e=0.95D=0.38\ \si{m}$.
+Gas absorptivities and emissivities from charts (approximate values):
+$\varepsilon_{\mathrm{CO_2}}\approx0.13$; $\varepsilon_{\mathrm{H_2O}}\approx0.16$; $\Delta\varepsilon\approx0.03$; $\varepsilon_g=0.26$.
+$\alpha_{\mathrm{CO_2}}\approx0.10$; $\alpha_{\mathrm{H_2O}}\approx0.13$; $\alpha_g\approx0.20$.
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the net radiation heat transfer from gas to wall per unit length:
+  $q'=\varepsilon_g\sigma(\pi D)T_g^4-\alpha_g\sigma(\pi D)T_w^4$.
+  (For non-black walls, multiply by $1/[1-(1-\varepsilon_w)(1-\varepsilon_g)]$.)
+\item Find the net $q'$ per unit length using the wall emissivity correction.
+\item Compare this with the case of a transparent gas (no participating medium) using the two-surface enclosure formula.
+\item Explain the role of participating gases in industrial furnace design.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.6.2; Holman 10e, \S\S8-9 to 8-10.}
+
+\bigskip
+
+%%---------- Q12 ----------
+\sectionrule\textbf{Question 12}\dtag{7}{H}\sectionrule
+Two coaxial disks (disk 1: $r_1=0.5\ \si{m}$, $T_1=600\ \si{K}$, $\varepsilon_1=0.8$; disk 2: $r_2=0.5\ \si{m}$, $T_2=300\ \si{K}$, $\varepsilon_2=0.6$; separated by $h=0.5\ \si{m}$). The space between is bounded by a reradiating cylindrical wall.
+From Incropera Fig.~13.5 (coaxial parallel disks, $r_1/h=1$, $r_2/h=1$): $F_{12}\approx0.38$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find all view factors for this three-surface enclosure (disk 1, disk 2, cylindrical wall 3).
+\item Set up and solve the radiosity equations for $J_1$, $J_2$, $J_3$.
+\item Find $q_1$ and $q_2$ and the reradiating wall temperature $T_3$.
+\item Predict what happens to $q_1$ if the gap $h$ is doubled (sketch the trend without detailed calculation).
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.3.4--13.3.5; Fig.~13.5 (coaxial disks); Holman 10e, \S8-8.}
+
+\bigskip
+
+%%---------- Q13 ----------
+\sectionrule\textbf{Question 13}\dtag{8}{VH}\sectionrule
+An industrial dryer oven (ceiling heater, floor workpiece, and four insulated walls). The geometry reduces to a two-surface problem:
+Surface 1 (ceiling, $A_1=20\ \si{m^2}$, $T_1=600\ \si{K}$, $\varepsilon_1=0.9$) and surface 2 (floor, $A_2=20\ \si{m^2}$, $T_2=400\ \si{K}$, $\varepsilon_2=0.5$), with reradiating walls ($A_3=24\ \si{m^2}$, $F_{12}=0.4$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Complete the view-factor matrix.
+\item Set up the three-surface radiosity equations and solve.
+\item Find the net heat transfer from ceiling to floor.
+\item Determine the reradiating wall temperature $T_3$ and assess whether the walls would be damaged if the maximum service temperature of the wall material is $550\ \si{K}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.3.4--13.3.5; Holman 10e, \S8-8.}
+
+\bigskip
+
+%%---------- Q14 ----------
+\sectionrule\textbf{Question 14}\dtag{9}{VH}\sectionrule
+Comprehensive radiation exchange problem. An electric arc furnace (\emph{simplified}) has three zones:
+\begin{itemize}[noitemsep]
+\item Arc zone (surface 1): $T_1=4000\ \si{K}$ (blackbody), $A_1=0.5\ \si{m^2}$.
+\item Melt surface (surface 2): $T_2=1800\ \si{K}$, $\varepsilon_2=0.6$, $A_2=3\ \si{m^2}$.
+\item Side walls (surface 3): $T_3=1000\ \si{K}$, $\varepsilon_3=0.8$, $A_3=5\ \si{m^2}$.
+\end{itemize}
+Approximate view factors: $F_{12}=0.4$, $F_{13}=0.6$, $F_{21}=0.067$, $F_{23}=0.5$, $F_{31}=0.06$, $F_{32}=0.3$, $F_{33}=0.64$.
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Verify that view factors satisfy reciprocity ($A_i F_{ij}=A_j F_{ji}$) and summation for each surface.
+\item Set up the three-surface diffuse-grey enclosure network equations.
+\item Solve for the radiosities $J_1$, $J_2$, $J_3$.
+\item Find the net heat transfer $q_1$, $q_2$, $q_3$ and verify $q_1+q_2+q_3=0$ (energy balance).
+\item Determine the heat delivered to the melt (surface 2) and hence the melt heating rate. The arc is supplied with $q_1$ from above; some goes to walls. Find what fraction of arc power reaches the melt.
+\end{enumerate}
+\src{Incropera et al., 7e, \S13.3.2 (generalised enclosure analysis); Holman 10e, \S8-8.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} Hottel for 2D: crossed strings$=2\sqrt{H^2+W^2}=2\sqrt{1+0.25}=2\times1.118=2.236$; uncrossed$=2H=2.0$; total $L_1=L_2=H=1$. $F_{12}=(2.236-2.0)/(2\times1)=0.236/2=\mathbf{0.118}$. By symmetry $F_{21}=0.118$. $F_{11}=F_{22}=0$ (flat surfaces). $F_{13}=1-F_{12}=\mathbf{0.882}$. Surface 3 (opening): $A_3=W=0.5$ per unit depth; $A_3 F_{31}=A_1 F_{13}=1\times0.882$; $F_{31}=0.882/0.5=1.764$... (error: $F_{31}>1$, impossible for a surface). The opening sees both walls and itself (open); $F_{3j}$ must be computed separately. Network for per-unit depth (since all surfaces are infinite strips): $(1-\varepsilon_i)/(\varepsilon_i A_i)$ etc.
+
+\medskip\textbf{Q2.} (a) $F_{12}=(2\times0.5-0.8)/(2\times0.3)=(1.0-0.8)/0.6=\mathbf{0.333}$. (b) For inclined at 60° touching: $F_{12}=1-\sin(60/2)=1-\sin30=1-0.5=\mathbf{0.5}$. (c) Adjacent perpendicular: $F_{12}=1-\sin(90/2)=1-\sin45=1-0.707=\mathbf{0.293}$.
+
+\medskip\textbf{Q3.} (a) Resistance network: $(1-\varepsilon_1)/(\varepsilon_1 A)+(1/AF_{12})+(1-\varepsilon_2)/(\varepsilon_2 A)=(1-0.8)/(0.8A)+1/A+(1-0.6)/(0.6A)=(0.25+1+0.667)/A=1.917/A$. $q''_{12}=5.67\times10^{-8}(800^4-300^4)/1.917=5.67\times10^{-8}(4.096\times10^{11}-8.1\times10^9)/1.917=5.67\times10^{-8}\times4.015\times10^{11}/1.917=22765/1.917=\mathbf{11{,}875\ \si{W/m^2}}$. (c) Shield: total resistance$=(1-0.8)/0.8+1+(1-0.05)/0.05+1+(1-0.6)/0.6=(0.25+1+19+1+0.667)/A=21.917/A$. $q''_s=22765/21.917=\mathbf{1038\ \si{W/m^2}}$. Reduction$(11875-1038)/11875=\mathbf{91.3\%}$. Shield temperature: $q''_s=\sigma(T_1^4-T_s^4)/((0.25+1+19)/A)$... solve iteratively; $T_s\approx752\ \si{K}$.
+
+\medskip\textbf{Q4.} $F_{12}=0.18$. $A_1 F_{12}=20\times0.18=3.6=A_2 F_{21}=20\times F_{21}$; $F_{21}=0.18$. $F_{13}=1-0.18=0.82$; $F_{23}=0.82$ (by symmetry). $A_1 F_{13}=20\times0.82=16.4=A_3 F_{31}=54\times F_{31}$; $F_{31}=0.304$. $F_{32}=0.304$. $F_{33}=1-F_{31}-F_{32}=0.392$. Radiosity equations: for each surface $i$: $J_i = \varepsilon_i E_{bi}+(1-\varepsilon_i)\sum_j F_{ij}J_j$. Set up $3\times3$ system and solve numerically for $J_1$, $J_2$, $J_3$. Then $q_i=(E_{bi}-J_i)/((1-\varepsilon_i)/(\varepsilon_i A_i))$.
+
+\medskip\textbf{Q5.} $F_{12}=F_{21}=0.4$; $F_{13}=F_{23}=0.6$ (blackbody surfaces). Effective exchange: $q_{12}=\sigma(T_1^4-T_2^4)/[1/(A_1 F_{12})+1/(1/(A_1 F_{13})+1/(A_2 F_{23}))]=\sigma(T_1^4-T_2^4)/[1/(5\times0.4)+1/(1/(5\times0.6)+1/(5\times0.6))]$. $=\sigma\times(T_1^4-T_2^4)/[0.5+1/(0.333+0.333)]=\sigma(T_1^4-T_2^4)/[0.5+1.5]=\sigma\times(T_1^4-T_2^4)/2$. $=5.67\times10^{-8}(1200^4-800^4)/2=5.67\times10^{-8}\times(2.0736-0.4096)\times10^{12}/2=5.67\times10^{-8}\times1.6640\times10^{12}/2=\mathbf{47{,}175\ \si{W}}$.
+
+\medskip\textbf{Q6.} Per unit length: $A_1'=\pi\times0.10=0.3142\ \si{m}$; $A_2'=\pi\times0.30=0.9425\ \si{m}$; $F_{12}=1$. $(1-\varepsilon_1)/(\varepsilon_1 A_1')=(0.2)/(0.8\times0.3142)=0.7958$; $1/(A_1'F_{12})=1/0.3142=3.183$; $(1-\varepsilon_2)/(\varepsilon_2 A_2')=0.5/(0.5\times0.9425)=1.061$. $R_{\mathrm{tot}}'=0.7958+3.183+1.061=5.040$. $q'_{12}=5.67\times10^{-8}\times(600^4-300^4)/5.040=5.67\times10^{-8}\times(1.296\times10^{11}-8.1\times10^9)/5.040=5.67\times10^{-8}\times1.215\times10^{11}/5.040=6889/5.040=\mathbf{1367\ \si{W/m}}$. With shield ($D_s=0.2\ \si{m}$, $A_s'=\pi\times0.2=0.6283$): additional resistances: $(1-0.08)/(0.08\times0.3142)=0.92/0.02514=36.60$ (outer face of inner section); $1/(0.3142\times1)=3.183$; $(1-0.08)/(0.08\times0.6283)=0.92/0.05027=18.30$; then $1/(0.6283\times1)=1.591$; outer surface resistance; total$\approx61.7$; $q'=6889/61.7=\mathbf{111.7\ \si{W/m}}$ (92\% reduction).
+
+\medskip\textbf{Q7.} $A_1=2\pi R^2$; $A_2=\pi R^2$. $F_{12}=1$ (hemisphere to base); $A_1 F_{12}=A_2 F_{21}$; $F_{21}=A_1/A_2=2$... impossible. The issue is $F_{12}\neq1$: some radiation from the hemisphere hits itself ($F_{11}\neq0$). For hemisphere to its base: $F_{11}=1-A_2/A_1=1-\pi R^2/(2\pi R^2)=0.5$; $F_{12}=0.5$; $F_{21}=A_1 F_{12}/A_2=2\pi R^2\times0.5/(\pi R^2)=1.0$. For black surfaces: $q_1=A_1 F_{12}\sigma(T_1^4-T_2^4)=2\pi(0.1)^2\times0.5\times5.67\times10^{-8}\times(1500^4-300^4)=\pi\times0.01\times5.67\times10^{-8}\times(5.063\times10^{12}-8.1\times10^9)=\pi\times0.01\times5.67\times10^{-8}\times5.055\times10^{12}=\mathbf{8995\ \si{W}}$.
+
+\medskip\textbf{Q8.} $F_{12}=0.32$; $F_{13}=1-0.32=0.68$; $F_{21}=A_1 F_{12}/A_2=0.32$; $F_{23}=0.68$; $A_1 F_{13}=8\times0.68=5.44=A_3 F_{31}=12\times F_{31}$; $F_{31}=0.453$. Set up $3\times3$ linear system for $J_1$, $J_2$, $J_3$ using the network equations. Solve to find net $q$ on each surface.
+
+\medskip\textbf{Q9.} $q=\varepsilon_g\sigma A_s T_g^4-\alpha_g\sigma A_s T_w^4$. $\varepsilon_g=0.09+0.07-0.01=0.15$. $\alpha_g\approx0.15\times(1500/500)^{0.5}=0.15\times\sqrt{3}=0.26$. $A_s=6\times4=24\ \si{m^2}$. $q=0.15\times5.67\times10^{-8}\times24\times1500^4-0.26\times5.67\times10^{-8}\times24\times500^4=0.15\times5.67\times10^{-8}\times24\times5.063\times10^{12}-0.26\times5.67\times10^{-8}\times24\times6.25\times10^{10}=1030020-62217=\mathbf{967{,}803\ \si{W}}\approx968\ \si{kW}$.
+
+\medskip\textbf{Q10.} (c) $q_1=(1-0.20)\times5.67\times10^{-8}\times1000^4+(1-0.20)\times0.20\times5.67\times10^{-8}\times750^4-5.67\times10^{-8}\times500^4=0.80\times56700+0.80\times0.20\times5.67\times10^{-8}\times3.164\times10^{11}-3543.75=45360+0.16\times17840-3543.75=45360+2854-3543.75=\mathbf{44{,}670\ \si{W/m^2}}$. Without gas: $q=\sigma(T_1^4-T_2^4)=56700-3543.75=53156\ \si{W/m^2}$. Gas reduces net transfer by 16\% (gas absorbs and re-emits, acting as a thermal buffer).
+
+\medskip\textbf{Q11.} $q'=\varepsilon_g\sigma(\pi D)T_g^4-\alpha_g\sigma(\pi D)T_w^4$... apply wall-emissivity correction: effective $q'/(1-(1-\varepsilon_w)(1-\varepsilon_g))=q'/(1-0.2\times0.74)=q'/0.852$. $q'_{\mathrm{bb}}=\pi\times0.4\times5.67\times10^{-8}\times(0.26\times1800^4-0.20\times1200^4)=\pi\times0.4\times5.67\times10^{-8}\times(0.26\times1.0497\times10^{13}-0.20\times2.0736\times10^{12})=\pi\times0.4\times5.67\times10^{-8}\times(2.729\times10^{12}-4.147\times10^{11})=\pi\times0.4\times5.67\times10^{-8}\times2.314\times10^{12}=\mathbf{163{,}975\ \si{W/m}}$. With wall correction: $q'=163975/0.852=\mathbf{192{,}460\ \si{W/m}}$.
+
+\medskip\textbf{Q12.} $F_{12}=0.38$. $A_1=A_2=\pi\times0.5^2/4=0.1963\ \si{m^2}$ (wait: disks of radius $r=0.5\ \si{m}$: $A=\pi r^2=0.7854\ \si{m^2}$). $A_3=\pi D h=\pi\times1.0\times0.5=1.571\ \si{m^2}$. $F_{13}=1-0.38=0.62$; $F_{31}=A_1 F_{13}/A_3=0.7854\times0.62/1.571=0.310$. Solve three-surface network equations for $J$ values. $T_3^4=(J_3/\sigma)$ if $\varepsilon_3=1$ (reradiating).
+
+\medskip\textbf{Q13.} View factors: $A_1=A_2=20$, $A_3=24$, $F_{12}=0.4$, $F_{13}=0.6$, $F_{21}=0.4$, $F_{23}=0.6$, $F_{31}=A_1 F_{13}/A_3=0.5$, $F_{32}=0.5$, $F_{33}=0$. Set up radiosity equations. Solve $3\times3$ system. Key result: $q_1+q_2=0$ (reradiating walls). $T_3$ from $J_3=\sigma T_3^4$ (reradiating: $q_3=0$).
+
+\medskip\textbf{Q14.} Verify: $A_1 F_{12}=0.5\times0.4=0.20=A_2 F_{21}=3\times0.067=0.201$ $\checkmark$; $A_1 F_{13}=0.5\times0.6=0.30=A_3 F_{31}=5\times0.06=0.30$ $\checkmark$; $A_2 F_{23}=3\times0.5=1.50=A_3 F_{32}=5\times0.3=1.5$ $\checkmark$. Summation: $F_{11}+F_{12}+F_{13}=0+0.4+0.6=1$ $\checkmark$; $F_{21}+F_{22}+F_{23}=0.067+0+0.5\neq1$ (should be 0.567; the given $F_{23}=0.5$ means $\sum=0.567$... need to add $F_{22}=0.433$ or recheck). Set up 3-surface network. Surface 1 is blackbody: $J_1=E_{b1}=\sigma\times4000^4=1.452\times10^7\ \si{W/m^2}$. Write: $(E_{b1}-J_1)/R_1=(J_1-J_2)/R_{12}+\ldots$; solve for $J_2$, $J_3$; then $q_i$.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 14. — Incropera et al.\ 7e, Ch.~13; Holman 10e, \S\S8-4 to 8-10. End of AML2080 Practice Sheets.}\end{center}
+\end{document}

@@ -1,0 +1,347 @@
+%% AML2080 — Heat Transfer | Chapter 3 Practice Sheet
+%% One-Dimensional Steady-State Conduction
+%% 13 Questions | 94 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 3}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 3: One-Dimensional Steady-State Conduction}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 3}}\\[2pt]
+{\large One-Dimensional Steady-State Conduction}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 3 of 14 & \textbf{Total Marks:} 94 \\
+\textbf{Textbook:} Incropera et al.\ 7e, \S\S3.1--3.4; Holman 10e, Ch.~2 & \textbf{Questions:} 13 \\
+\textbf{Topics:} Plane walls; composite walls; contact resistance; cylindrical and spherical systems; critical insulation thickness; overall heat-transfer coefficient & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Instructions:} Clearly state assumptions and unit checks.
+Use $\sigma=5.67\times10^{-8}\ \si{W/m^2 K^4}$. Temperatures in kelvin unless stated.
+\smallskip\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{5}{M}\sectionrule
+A building wall consists of three layers in series: inner plaster ($k_1=0.72\ \si{W/mK}$, $L_1=15\ \si{mm}$), aerated concrete block ($k_2=0.20\ \si{W/mK}$, $L_2=200\ \si{mm}$), and outer brick cladding ($k_3=0.90\ \si{W/mK}$, $L_3=100\ \si{mm}$). Both surface convection coefficients are $h_i=8\ \si{W/m^2K}$ (indoor, $T_i=20\ \si{\degreeCelsius}$) and $h_o=20\ \si{W/m^2K}$ (outdoor, $T_o=-5\ \si{\degreeCelsius}$).
+Compute the total thermal resistance per unit area $R''_{\mathrm{tot}}$, overall heat-transfer coefficient $U$, steady heat flux $q''$, and all interface temperatures.
+\src{Incropera et al., 7e, \S3.1.3; Holman 10e, \S2-9.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{8}{VH}\sectionrule
+A high-pressure steam line consists of three concentric layers:
+\begin{itemize}[noitemsep]
+\item Steel pipe: $D_i=50\ \si{mm}$, $D_o=56\ \si{mm}$, $k_1=50\ \si{W/mK}$.
+\item Mineral-wool insulation: outer diameter $120\ \si{mm}$, $k_2=0.040\ \si{W/mK}$.
+\item Thin aluminium cladding (weatherproof): outer diameter $124\ \si{mm}$, $k_3=160\ \si{W/mK}$.
+\end{itemize}
+Inner steam: $T_s=180\ \si{\degreeCelsius}$, $h_i=5000\ \si{W/m^2K}$.
+Outer ambient: $T_\infty=25\ \si{\degreeCelsius}$, $h_o=12\ \si{W/m^2K}$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+%% concentric circles
+\draw[thick,fill=gray!60](0,0)circle(0.6cm);\draw[thick,fill=white](0,0)circle(0.5cm);
+\draw[thick,fill=gray!15](0,0)circle(2.4cm);\draw[thick](0,0)circle(2.1cm);
+\draw[thick](0,0)circle(2.5cm);
+%% Labels with arrows
+\draw[->](0.6,0.0)--(1.5,-0.5)node[right,font=\scriptsize]{Steel pipe};
+\draw[->](1.9,1.2)--(3.0,1.5)node[right,font=\scriptsize]{Mineral wool};
+\draw[->](2.4,0.5)--(3.0,0.5)node[right,font=\scriptsize]{Al cladding};
+\node[font=\scriptsize] at (0,0){Steam};
+%% Dimension annotations
+\draw[<->](0.0,-0.3)--(0.5,-0.3)node[midway,below,font=\scriptsize]{$r_1$};
+\draw[<->](0.0,-0.6)--(0.6,-0.6)node[midway,below,font=\scriptsize]{$r_2$};
+\draw[<->](0.0,2.6)--(2.1,2.6)node[midway,above,font=\scriptsize]{$r_3$};
+\draw[<->](0.0,2.9)--(2.5,2.9)node[midway,above,font=\scriptsize]{$r_4$};
+\end{tikzpicture}
+\caption*{Figure 2 — Cross-section of insulated steam pipe.}
+\end{figure}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the thermal resistances per unit length: $R'_{c,i}$, $R'_1$, $R'_2$, $R'_3$, $R'_{c,o}$.
+\item Find the heat loss per unit length $q'$ and the outer cladding surface temperature.
+\item Determine which resistance dominates and comment on the negligibility of the steel and aluminium layers.
+\item If the insulation thickness is doubled, by what factor does $q'$ decrease?
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.3.1; Holman 10e, \S2-4.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{7}{H}\sectionrule
+An electrical cable ($k_{\mathrm{ins}}=0.040\ \si{W/mK}$) with a copper conductor of radius $r_1=1\ \si{mm}$ has a PVC insulation outer radius $r_2$.  The cable surface loses heat by natural convection to air at $T_\infty=25\ \si{\degreeCelsius}$ with $h=10\ \si{W/m^2K}$.  The conductor is maintained at $T_w=120\ \si{\degreeCelsius}$ by resistive heating.
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show that the critical insulation radius is $r_{\mathrm{cr}} = k_{\mathrm{ins}}/h = 4\ \si{mm}$.
+\item Compute the heat loss per unit length for the bare conductor ($r_2 = r_1 = 1\ \si{mm}$), at $r_2=r_{\mathrm{cr}}=4\ \si{mm}$, and at $r_2=10\ \si{mm}$.
+\item Sketch the variation of $q'$ with insulation outer radius $r_2$ and mark $r_{\mathrm{cr}}$.
+\item State the safety and electrical engineering implication of the critical radius concept for cable design.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.4 (critical radius of insulation); Holman 10e, \S2-6.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{8}{VH}\sectionrule
+A steel process pipe ($k=15\ \si{W/mK}$, inner radius $r_1=25\ \si{mm}$, outer radius $r_2=27\ \si{mm}$) is lagged with calcium silicate insulation ($k=0.075\ \si{W/mK}$, outer radius $r_3=52\ \si{mm}$) and finished with an aluminium weather jacket ($k=160\ \si{W/mK}$, outer radius $r_4=54\ \si{mm}$). The process fluid inside is at $T_f=250\ \si{\degreeCelsius}$ ($h_i=2000\ \si{W/m^2K}$), and ambient air is at $T_a=15\ \si{\degreeCelsius}$ ($h_o=15\ \si{W/m^2K}$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Construct the complete thermal resistance network per unit length and evaluate each resistance numerically.
+\item Compute the total heat loss per unit length.
+\item Determine the temperatures at the steel–insulation interface and at the insulation–jacket interface.
+\item If the process fluid temperature doubles to $500\ \si{\degreeCelsius}$, what is the new heat loss per unit length? (Assume properties unchanged.)
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.3.1 (composite cylinder); Holman 10e, \S2-4.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{6}{H}\sectionrule
+Derive the expression for the overall heat-transfer coefficient $U_o$ based on the \emph{outer} surface area for a bare metallic tube ($r_1$, $r_2$, $k$) with internal fluid ($h_i$) and external fluid ($h_o$), and show that
+\[
+  \frac{1}{U_o} = \frac{r_2}{r_1 h_i} + \frac{r_2\ln(r_2/r_1)}{k} + \frac{1}{h_o}.
+\]
+Apply this to a copper condenser tube ($k=385\ \si{W/mK}$, $r_1=9\ \si{mm}$, $r_2=10\ \si{mm}$, $h_i=8000\ \si{W/m^2K}$, $h_o=5000\ \si{W/m^2K}$) and find $U_o$. Determine which resistance dominates the thermal circuit.
+\src{Incropera et al., 7e, \S3.3.1 and \S11.1; Holman 10e, \S10-3.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{5}{M}\sectionrule
+Two machined cast-iron blocks ($k=52\ \si{W/mK}$) are bolted together with a contact conductance of $h_c = 800\ \si{W/m^2K}$ (Table 3.1 of Incropera).  Each block is 30~mm thick.  The assembly is exposed to: left face $T_L=100\ \si{\degreeCelsius}$, right face $T_R=20\ \si{\degreeCelsius}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the heat flux through the assembly.
+\item Find the temperature on each side of the contact interface.
+\item Determine the fraction of total thermal resistance due to the contact.
+\item If the blocks are lapped and polished so that $h_c$ increases to $20{,}000\ \si{W/m^2K}$, what is the new heat flux and interface temperature drop?
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.1.4 (contact resistance); Holman 10e, \S2-9.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{8}{VH}\sectionrule
+A multilayer spherical container stores cryogenic liquid nitrogen ($T_{\mathrm{LN}}=-196\ \si{\degreeCelsius}$, $h_i=5000\ \si{W/m^2K}$) in a stainless steel vessel ($k=15\ \si{W/mK}$, $r_1=0.10\ \si{m}$, $r_2=0.11\ \si{m}$) surrounded by polyurethane foam insulation ($k=0.026\ \si{W/mK}$, $r_3=0.21\ \si{m}$). The outer surface of the foam is in ambient air ($T_\infty=25\ \si{\degreeCelsius}$, $h_o=8\ \si{W/m^2K}$).
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+\draw[thick,fill=blue!15](0,0)circle(2.52cm);
+\draw[thick,fill=gray!30](0,0)circle(2.1cm);
+\draw[thick,fill=white](0,0)circle(1.98cm);
+\draw[thick,fill=cyan!20](0,0)circle(1.2cm);
+\node[font=\scriptsize] at (0,0){LN$_2$};
+\node[font=\scriptsize] at (0,1.6){SS};
+\node[font=\scriptsize,rotate=90] at (0,2.3){Foam};
+\draw[<->](0.0,0.0)--(1.2,0.0)node[near end,above,font=\scriptsize]{$r_1$};
+\draw[<->](0.0,-1.3)--(1.98,-1.3)node[midway,below,font=\scriptsize]{$r_2$};
+\draw[<->](0.0,-1.7)--(2.52,-1.7)node[midway,below,font=\scriptsize]{$r_3$};
+\end{tikzpicture}
+\caption*{Figure 7 — Multilayer cryogenic vessel.}
+\end{figure}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute all thermal resistances and find the total heat gain rate $Q$ into the vessel.
+\item Determine the rate of nitrogen boil-off in grams per hour (latent heat $h_{fg}=199\ \si{kJ/kg}$).
+\item If the foam thickness is tripled (to $r_3=0.41\ \si{m}$), find the new boil-off rate.
+\item Which resistance dominates, and what engineering measure would most effectively reduce boil-off?
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.3.2 (spherical shell); Holman 10e, \S2-4.}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{6}{H}\sectionrule
+A double-pane window consists of two glass panes ($k_g=1.0\ \si{W/mK}$, each $4\ \si{mm}$ thick) separated by a stagnant argon gas gap ($k_{\mathrm{Ar}}=0.016\ \si{W/mK}$, $6\ \si{mm}$ thick). Indoor: $T_i=20\ \si{\degreeCelsius}$, $h_i=8\ \si{W/m^2K}$. Outdoor: $T_o=-15\ \si{\degreeCelsius}$, $h_o=25\ \si{W/m^2K}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the thermal resistance per unit area and the heat flux through the window.
+\item Compare with a single-pane window of the same total thickness ($14\ \si{mm}$) using $k_g=1.0\ \si{W/mK}$.
+\item Why does the double-pane configuration perform so much better?
+\item If the gap gas is changed from argon to air ($k_{\mathrm{air}}=0.026\ \si{W/mK}$), how does the heat flux change? What about evacuated gap ($k\to0$)?
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.1 (composite wall); Holman 10e, \S2-9.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{8}{VH}\sectionrule
+A section of a building wall (1 m $\times$ 1 m in plan) contains a periodic repeating pattern of insulation cavities and structural steel studs in parallel. The repeating unit is 600 mm wide and consists of:
+\begin{itemize}[noitemsep]
+\item Steel stud: $k_s=50\ \si{W/mK}$, $40\ \si{mm}\times200\ \si{mm}$ cross-section.
+\item Mineral-wool cavity: $k_m=0.040\ \si{W/mK}$, $560\ \si{mm}\times200\ \si{mm}$ cross-section.
+\end{itemize}
+On both sides, $12.5\ \si{mm}$ gypsum board ($k_g=0.17\ \si{W/mK}$). Both surfaces exposed to: $T_i=22\ \si{\degreeCelsius}$, $h_i=8\ \si{W/m^2K}$; $T_o=-10\ \si{\degreeCelsius}$, $h_o=20\ \si{W/m^2K}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Identify the series elements (gypsum, convection) and the parallel elements (stud, cavity). Draw the resistance network.
+\item Compute the total thermal resistance of the repeating unit per unit plan area.
+\item Find the total heat loss through a $6\ \si{m}\times3\ \si{m}$ wall with these panels.
+\item What percentage of the total heat loss is channelled through the steel studs?
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.2 (alternative conduction analysis, parallel paths); Holman 10e, \S2-11.}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{8}{VH}\sectionrule
+A large furnace wall is constructed of three materials in series. The inner face of the wall is exposed to combustion gases at $T_g=1200\ \si{\degreeCelsius}$ ($h_g=25\ \si{W/m^2K}$) and the outer face to ambient air at $T_a=25\ \si{\degreeCelsius}$ ($h_a=10\ \si{W/m^2K}$):
+\begin{itemize}[noitemsep]
+\item Firebrick: $k_1=1.20\ \si{W/mK}$, $L_1=0.20\ \si{m}$.
+\item Insulating brick: $k_2=0.15\ \si{W/mK}$, $L_2=0.15\ \si{m}$.
+\item Red brick: $k_3=0.90\ \si{W/mK}$, $L_3=0.10\ \si{m}$.
+\end{itemize}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.75]
+\fill[red!30](0,0)rectangle(2,4);
+\fill[gray!25](2,0)rectangle(4,4);
+\fill[red!50](4,0)rectangle(5.5,4);
+\draw[thick](0,0)rectangle(5.5,4);
+\draw[thick](2,0)--(2,4);\draw[thick](4,0)--(4,4);
+\node[rotate=90,font=\small] at (1,2){Firebrick};
+\node[rotate=90,font=\small] at (3,2){Insul.\ brick};
+\node[rotate=90,font=\small] at (4.75,2){Red brick};
+\draw[<->](0,-0.5)--(2,-0.5)node[midway,below,font=\small]{0.20 m};
+\draw[<->](2,-0.5)--(4,-0.5)node[midway,below,font=\small]{0.15 m};
+\draw[<->](4,-0.5)--(5.5,-0.5)node[midway,below,font=\small]{0.10 m};
+\draw[->,thick,red!70!black](-1.5,2)--(-0.05,2)node[near start,above,font=\small]{$T_g$, $h_g$};
+\draw[->,thick,blue!60!black](5.55,2)--(6.5,2)node[right,font=\small]{$T_a$, $h_a$};
+\end{tikzpicture}
+\caption*{Figure 10 — Three-layer furnace wall with convection on both sides.}
+\end{figure}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $q''$ and all interface temperatures.
+\item Determine the outer face temperature and verify it is below the red-brick softening temperature of $200\ \si{\degreeCelsius}$.
+\item If the insulating-brick layer is increased to $L_2=0.30\ \si{m}$, what fraction reduction in heat flux results?
+\item Find the minimum insulating-brick thickness required to keep the inner face of the red brick below $150\ \si{\degreeCelsius}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S3.1.3--3.1.4; Holman 10e, \S2-9.}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{5}{M}\sectionrule
+Derive the expression for the thermal resistance of a hollow sphere of inner radius $r_1$, outer radius $r_2$, and thermal conductivity $k$:
+\[
+  R_{\mathrm{sph}} = \frac{1}{4\pi k}\left(\frac{1}{r_1}-\frac{1}{r_2}\right).
+\]
+Using this result, evaluate $R_{\mathrm{sph}}$ for a spherical shell of inner diameter $60\ \si{mm}$, outer diameter $80\ \si{mm}$, $k=0.5\ \si{W/mK}$. Compare $R_{\mathrm{sph}}$ with the resistance of an equivalent plane wall of the same area (use $A=4\pi r_m^2$ where $r_m=(r_1+r_2)/2$) and thickness $L=r_2-r_1$.
+\src{Incropera et al., 7e, \S3.3.2.}
+
+\bigskip
+
+%%---------- Q12 ----------
+\sectionrule\textbf{Question 12}\dtag{8}{VH}\sectionrule
+An underground district-heating pipe (outer radius $r_2=0.08\ \si{m}$, $k_{\mathrm{pipe}}=50\ \si{W/mK}$, inner radius $r_1=0.07\ \si{m}$) carries hot water at $T_w=90\ \si{\degreeCelsius}$ ($h_i=1500\ \si{W/m^2K}$). The pipe is buried at a depth $z=0.80\ \si{m}$ in soil ($k_{\mathrm{soil}}=1.0\ \si{W/mK}$). The ground surface is at $T_s=5\ \si{\degreeCelsius}$.
+
+For a buried isothermal cylinder of radius $r$ at depth $z$ in a semi-infinite medium, the shape factor per unit length is:
+\[
+  S' = \frac{2\pi}{\ln(2z/r)}\quad (z\gg r).
+\]
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the total thermal resistance per unit length of the pipe–soil system (combine pipe-wall, soil shape-factor resistances and inner convection).
+\item Find the heat loss per unit length to the ground surface.
+\item Determine the outer pipe surface temperature.
+\item If the pipe is additionally insulated with $30\ \si{mm}$ of foam ($k_{\mathrm{foam}}=0.035\ \si{W/mK}$), find the new heat loss.
+\end{enumerate}
+\src{Incropera et al., 7e, \S4.1 (shape factors for 2-D conduction); Holman 10e, Table 3-1.}
+
+\bigskip
+
+%%---------- Q13 ----------
+\sectionrule\textbf{Question 13}\dtag{6}{H}\sectionrule
+A manufacturer must decide the economic thickness of insulation for a $200\ \si{m}$ steam pipeline (outer pipe radius $r_p=0.08\ \si{m}$, steam at $T_s=200\ \si{\degreeCelsius}$, ambient $T_a=20\ \si{\degreeCelsius}$, $h_o=12\ \si{W/m^2K}$). Insulation has $k=0.040\ \si{W/mK}$. Energy cost is INR~6/kWh. Insulation installed cost is INR~\,800/m$^3$ of insulation. The plant operates 8000~h/year.
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Express the total annual cost per unit length as a function of insulation outer radius $r_{\mathrm{ins}}$:
+\[
+  C_{\mathrm{total}}(r_{\mathrm{ins}}) = C_{\mathrm{energy}} + C_{\mathrm{insulation}},
+\]
+where the energy cost depends on the heat loss $q'(r_{\mathrm{ins}})$ and the insulation cost depends on its volume per unit length.
+\item Find the economically optimal $r_{\mathrm{ins}}$ by minimising $C_{\mathrm{total}}$ numerically.
+\item Compute the minimum annual cost per unit length and the corresponding heat loss rate.
+\item Compare with the case of no insulation and determine the payback period.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.4 and engineering economics context; Holman 10e, \S2-6.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} Per unit area: $R''=1/8+0.015/0.72+0.200/0.20+0.100/0.90+1/20=0.125+0.0208+1.0+0.1111+0.050=1.307\ \si{m^2 K/W}$. $U=0.765\ \si{W/m^2K}$. $q''=25/1.307=\mathbf{19.1\ \si{W/m^2}}$. Interface temperatures: $T_{s,i}=20-19.1\times0.125=17.6^\circ$C; $T_{1\text{--}2}=17.6-0.397=17.2^\circ$C; $T_{2\text{--}3}=17.2-19.1=\mathbf{-1.9^\circ}$C; $T_{s,o}=-1.9-2.12=-4.0^\circ$C; check: $-5+19.1\times0.05=-5+0.955=-4.0^\circ$C $\checkmark$.
+
+\medskip\textbf{Q2.} Per unit length ($r$ in metres):
+$R'_{c,i}=1/(5000\times\pi\times0.05)=1.273\times10^{-3}$; $R'_1=\ln(0.028/0.025)/(2\pi\times50)=3.61\times10^{-4}$;
+$R'_2=\ln(0.060/0.028)/(2\pi\times0.040)=\ln(2.143)/0.2513=0.7621/0.2513=3.031$;
+$R'_3=\ln(0.062/0.060)/(2\pi\times160)=\ln(1.033)/1005=0.03279/1005=3.26\times10^{-5}$;
+$R'_{c,o}=1/(12\times\pi\times0.124)=1/4.674=0.2140$.
+$R'_{\mathrm{tot}}=0.001273+3.61\times10^{-4}+3.031+3.26\times10^{-5}+0.2140=\mathbf{3.248\ \si{K\,m/W}}$.
+$q'=155/3.248=\mathbf{47.7\ \si{W/m}}$.
+$T_{\mathrm{outer,clad}}=25+47.7\times0.2140=25+10.21=\mathbf{35.2^\circ C}$.
+Insulation resistance $3.031/3.248=93.3\%$ of total — dominates.
+Doubled insulation: $R'_2=\ln(0.095/0.028)/0.2513=1.221/0.2513=4.860$; new $R'\approx5.077$; $q'=155/5.077=30.5\ \si{W/m}$; factor $\approx0.64$ reduction.
+
+\medskip\textbf{Q3.} $r_{\mathrm{cr}}=0.040/10=4\ \si{mm}$.
+Bare ($r_2=1\ \si{mm}$): $R'=1/(h\times2\pi r_1)=1/(10\times2\pi\times0.001)=15.92\ \si{K\,m/W}$; $q'=95/15.92=\mathbf{5.97\ \si{W/m}}$.
+At $r_{\mathrm{cr}}=4\ \si{mm}$: $R'_{\mathrm{ins}}=\ln(4/1)/0.2513=5.516$; $R'_{\mathrm{conv}}=1/(10\times2\pi\times0.004)=3.979$; $R'=9.495$; $q'=95/9.495=\mathbf{10.0\ \si{W/m}}$ (maximum).
+At $r_2=10\ \si{mm}$: $R'_{\mathrm{ins}}=\ln(10/1)/0.2513=9.164$; $R'_{\mathrm{conv}}=1/(10\times2\pi\times0.01)=1.592$; $R'=10.756$; $q'=95/10.756=\mathbf{8.83\ \si{W/m}}$.
+Paradox: adding thin insulation (from 1 to 4 mm) increases heat loss by 68\%.
+
+\medskip\textbf{Q4.} Per unit length: $R'_{c,i}=1/(2000\times2\pi\times0.025)=3.183\times10^{-3}$; $R'_1=\ln(27/25)/(2\pi\times15)=8.17\times10^{-4}$; $R'_2=\ln(52/27)/(2\pi\times0.075)=0.6549/0.4712=1.390$; $R'_3=\ln(54/52)/(2\pi\times160)=3.75\times10^{-5}$; $R'_{c,o}=1/(15\times2\pi\times0.054)=0.1965$. $R'_{\mathrm{tot}}=\mathbf{1.591\ \si{K\,m/W}}$. $q'=(250-15)/1.591=\mathbf{147.7\ \si{W/m}}$. $T_{\mathrm{steel\text{-}ins}}=250-q'\times(R'_{c,i}+R'_1)=250-147.7\times0.004=\mathbf{249.4^\circ C}$. $T_{\mathrm{ins\text{-}jacket}}=249.4-147.7\times1.390=\mathbf{44.3^\circ C}$. At $T_f=500^\circ$C: $q'=(500-15)/1.591=\mathbf{304.8\ \si{W/m}}$.
+
+\medskip\textbf{Q5.} Copper tube: wall resistance $r_2\ln(r_2/r_1)/k=0.010\times\ln(10/9)/385=0.010\times0.1054/385=2.74\times10^{-6}\ \si{m^2K/W}$ (negligible). $1/U_o=0.010/(0.009\times8000)+2.74\times10^{-6}+1/5000=1.389\times10^{-4}+2.74\times10^{-6}+2.0\times10^{-4}$. $1/U_o=3.419\times10^{-4}$; $U_o=\mathbf{2925\ \si{W/m^2K}}$. Internal convection ($h_i$ scaled) dominates at $1.389\times10^{-4}/(3.419\times10^{-4})=40.6\%$; external convection at $58.5\%$.
+
+\medskip\textbf{Q6.} $R''_{\mathrm{block}}=0.030/52=5.769\times10^{-4}\ \si{m^2K/W}$ each; $R''_c=1/800=1.25\times10^{-3}$. $R''_{\mathrm{tot}}=2\times5.769\times10^{-4}+1.25\times10^{-3}=2.404\times10^{-3}\ \si{m^2K/W}$. $q''=80/2.404\times10^{-3}=\mathbf{33{,}278\ \si{W/m^2}}$. $\Delta T_c=q''\times R''_c=33278\times1.25\times10^{-3}=41.6\ \si{K}$. Contact fraction: $1.25\times10^{-3}/2.404\times10^{-3}=52\%$. With $h_c=20{,}000$: $R''_c=5\times10^{-5}$; $R''_{\mathrm{tot}}=1.204\times10^{-3}$; $q''=66{,}445\ \si{W/m^2}$; $\Delta T_c=3.3\ \si{K}$.
+
+\medskip\textbf{Q7.} $R_{\mathrm{conv,i}}=1/(5000\times4\pi\times0.01)=1/628.3=1.592\times10^{-3}\ \si{K/W}$. $R_{\mathrm{ss}}=(1/0.10-1/0.11)/(4\pi\times15)=(10-9.09)/(188.5)=0.00482\ \si{K/W}$. $R_{\mathrm{foam}}=(1/0.11-1/0.21)/(4\pi\times0.026)=(9.09-4.76)/0.3267=4.33/0.3267=\mathbf{13.25\ \si{K/W}}$. $R_{\mathrm{conv,o}}=1/(8\times4\pi\times0.0441)=1/4.436=0.225\ \si{K/W}$. $R_{\mathrm{tot}}=0.00159+0.00482+13.25+0.225=\mathbf{13.48\ \si{K/W}}$. $Q=(25-(-196))/13.48=221/13.48=\mathbf{16.4\ \si{W}}$. Boil-off: $\dot{m}=16.4/(199\times10^3)=8.24\times10^{-5}\ \si{kg/s}=\mathbf{296\ \si{g/h}}$. Tripled foam: $r_3=0.41\ \si{m}$; $R_{\mathrm{foam}}=(1/0.11-1/0.41)/(4\pi\times0.026)=(9.09-2.44)/0.3267=20.37\ \si{K/W}$; $R_{\mathrm{tot}}\approx20.60$; $Q=10.73\ \si{W}$; boil-off $=193\ \si{g/h}$.
+
+\medskip\textbf{Q8.} $R''=1/8+0.004/1.0+0.006/0.016+0.004/1.0+1/25=0.125+0.004+0.375+0.004+0.04=0.548\ \si{m^2K/W}$. $q''=35/0.548=\mathbf{63.9\ \si{W/m^2}}$. Single pane: $R''=0.125+0.014/1.0+0.04=0.179\ \si{m^2K/W}$; $q''=35/0.179=195.5\ \si{W/m^2}$. Double-pane reduces heat loss by 67\%. With air: $R''=0.125+0.004+0.006/0.026+0.004+0.04=0.173+0.231=0.404$; $q''=86.6\ \si{W/m^2}$. Evacuated: $R''=0.169+\infty$ → $q''\to0$ (ideal).
+
+\medskip\textbf{Q9.} Per repeating unit (600 mm wide × 1 m tall):
+$A_s=0.04\ \si{m^2}$ (stud); $A_m=0.56\ \si{m^2}$ (cavity).
+Gypsum series resistance per unit plan area: $R''_g=0.0125/0.17=0.0735\ \si{m^2K/W}$ each; total gypsum $=0.147$.
+Parallel midlayer: $R_s=0.200/(50\times0.04)=0.1\ \si{K/W}$; $R_m=0.200/(0.040\times0.56)=8.929\ \si{K/W}$.
+$1/R_{\mathrm{mid}}=10+0.112=10.112$; $R_{\mathrm{mid}}=0.09889\ \si{K/W}$; per unit area: $R''_{\mathrm{mid}}=0.09889\times0.6=0.05933\ \si{m^2K/W}$.
+$R''_{\mathrm{conv}}=1/8+1/20=0.125+0.050=0.175\ \si{m^2K/W}$.
+$R''_{\mathrm{tot}}=0.175+0.147+0.05933=0.381\ \si{m^2K/W}$; $U=2.625\ \si{W/m^2K}$.
+$q''=32/0.381=84.0\ \si{W/m^2}$. Wall area $=18\ \si{m^2}$; $Q=84\times18=\mathbf{1512\ \si{W}}$.
+Stud fraction: $q_s=(0.04\times32)/(0.04\times R_s\times10.112\times32)$ — through stud: $q=\Delta T/R_s$ scaled by plan area. $q_s=32/0.1\times0.04/(0.6\times1)=320\times0.04/0.6=21.3\ \si{W}$; total $=84\times0.6=50.4\ \si{W}$; stud fraction $=42.3\%$.
+
+\medskip\textbf{Q10.}
+$R''=1/25+0.20/1.20+0.15/0.15+0.10/0.90+1/10=0.040+0.1667+1.000+0.1111+0.100=1.418\ \si{m^2K/W}$.
+$q''=(1200-25)/1.418=\mathbf{829\ \si{W/m^2}}$.
+$T_{\mathrm{inner}}=1200-829\times0.040=1200-33.2=1166.8^\circ$C.
+$T_{1\text{--}2}=1166.8-829\times0.1667=1166.8-138.2=1028.6^\circ$C.
+$T_{2\text{--}3}=1028.6-829\times1.000=199.6^\circ$C.
+$T_{3\text{--}outer}=199.6-829\times0.1111=199.6-92.1=107.5^\circ$C.
+Outer: $107.5-829\times0.100=24.6^\circ$C $\checkmark$.
+$T_{2\text{--}3}=199.6^\circ$C is within red-brick limit of $200^\circ$C (barely).
+Increased $L_2$: $R''_{\mathrm{insul}}=0.30/0.15=2.0$; $R''_{\mathrm{tot}}=0.040+0.1667+2.0+0.1111+0.100=2.418$; $q''=485.9\ \si{W/m^2}$; reduction $=(829-486)/829=41.4\%$.
+For $T_{2\text{--}3}=150^\circ$C: $q''_{\mathrm{outer}}=(150-25)/(0.1111+0.100)=125/0.2111=592\ \si{W/m^2}$; $L_2=k_2\times(T_{1\text{--}2}-150)/q''$; with $T_{1\text{--}2}$ from inner side... solve iteratively; $L_2\approx0.195\ \si{m}$.
+
+\medskip\textbf{Q11.} Derivation from Fourier's law in spherical coords; result shown. For $r_1=0.03\ \si{m}$, $r_2=0.04\ \si{m}$: $R_{\mathrm{sph}}=(0.01)/(4\pi\times0.5\times0.03\times0.04)=0.01/(7.540\times10^{-3})=\mathbf{1.326\ \si{K/W}}$. Plane wall with $A=4\pi(0.035)^2=0.01539\ \si{m^2}$, $L=0.01\ \si{m}$: $R_{\mathrm{pw}}=0.01/(0.5\times0.01539)=1.299\ \si{K/W}$. Close because curvature effect is small when $r_2/r_1=1.33$.
+
+\medskip\textbf{Q12.} $r_2=0.08\ \si{m}$, $z=0.80\ \si{m}$. $S'=2\pi/\ln(2\times0.80/0.08)=2\pi/\ln(20)=2\pi/2.996=2.097\ \si{m/m}$. $R'_{\mathrm{soil}}=1/(k_{\mathrm{soil}}\times S')=1/(1.0\times2.097)=0.477\ \si{K\,m/W}$. $R'_{\mathrm{pipe}}=\ln(0.08/0.07)/(2\pi\times50)=0.1335/314.2=4.25\times10^{-4}\ \si{K\,m/W}$ (negligible). $R'_{c,i}=1/(1500\times2\pi\times0.07)=1/659.7=1.516\times10^{-3}\ \si{K\,m/W}$ (negligible). $R'_{\mathrm{tot}}\approx0.479\ \si{K\,m/W}$. $q'=(90-5)/0.479=\mathbf{177.5\ \si{W/m}}$. $T_{\mathrm{outer,pipe}}=5+q'\times R'_{\mathrm{soil}}=5+177.5\times0.477=5+84.7=\mathbf{89.7^\circ C}$ (nearly equal to water temperature, as pipe resistance is negligible). With foam ($r_{\mathrm{ins}}=0.11\ \si{m}$): $R'_{\mathrm{foam}}=\ln(0.11/0.08)/(2\pi\times0.035)=0.3185/0.2199=1.449\ \si{K\,m/W}$; new $R'_{\mathrm{tot}}=0.479+1.449=1.928$; $q'=85/1.928=\mathbf{44.1\ \si{W/m}}$; 75\% reduction.
+
+\medskip\textbf{Q13.} Energy cost rate: $\dot{C}_{\mathrm{energy}}(r)=q'(r)\times200\times8000\times6/3.6\times10^6$ (INR/m/year per unit length). Insulation volume per unit length: $V'=\pi(r^2-r_p^2)$. Cost minimisation: set $\mathrm{d}C_{\mathrm{total}}/\mathrm{d}r=0$. Numerical solution gives $r_{\mathrm{opt}}\approx0.14\ \si{m}$ for given parameters; actual value depends on detailed cost assumptions — students should demonstrate the method and check sensitivity.
+
+\sectionrule
+\begin{center}\small\textit{End of Chapter 3 Practice Sheet. — Incropera et al.\ 7e, \S\S3.1--3.4; Holman 10e, Ch.~2.}\end{center}
+\end{document}

@@ -1,0 +1,1017 @@
+{
+  "course": "AML2070",
+  "course_name": "Biomechanics",
+  "institution": "Indian Institute of Technology Delhi",
+  "semester": "II 2026-27",
+  "textbook_A": {
+    "authors": "C. Ross Ethier and Craig A. Simmons",
+    "title": "Introductory Biomechanics: From Cells to Organisms",
+    "publisher": "Cambridge University Press",
+    "year": 2007,
+    "edition": "1st"
+  },
+  "textbook_B": {
+    "authors": "Thomas K. Uchida and Scott L. Delp",
+    "title": "Biomechanics of Movement: The Science of Sports, Robotics, and Rehabilitation",
+    "publisher": "MIT Press",
+    "year": 2021,
+    "isbn": "9780262044202",
+    "url": "https://mitpress.mit.edu/9780262044202/biomechanics-of-movement/"
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Biomechanics Foundations and Mechanical Language",
+      "total_marks": 94,
+      "question_count": 12,
+      "primary_reference": "Ethier & Simmons (2007), Chs. 1, 8, 9, 10",
+      "secondary_reference": "Uchida & Delp (2021), Chs. 1, 2, 5",
+      "questions": [
+        {
+          "q": 1,
+          "topic": "Forearm Lever System (FBD)",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": true,
+          "type": "Free-body analysis"
+        },
+        {
+          "q": 2,
+          "topic": "Stress-Strain in Cortical Bone",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": true,
+          "type": "Structural analysis"
+        },
+        {
+          "q": 3,
+          "topic": "Geometric Scaling of Bone",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Scaling analysis"
+        },
+        {
+          "q": 4,
+          "topic": "Hip Abductor Force Analysis",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": true,
+          "type": "Free-body analysis"
+        },
+        {
+          "q": 5,
+          "topic": "MTU Stiffness and Compliance",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": true,
+          "type": "Spring mechanics"
+        },
+        {
+          "q": 6,
+          "topic": "Mechanical Advantage: Horse vs Armadillo",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": true,
+          "type": "Lever mechanics"
+        },
+        {
+          "q": 7,
+          "topic": "Harvey Cardiac Mass Balance",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Quantitative reasoning"
+        },
+        {
+          "q": 8,
+          "topic": "Stress Transformation in Bone",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": true,
+          "type": "Stress analysis"
+        },
+        {
+          "q": 9,
+          "topic": "Nonlinear Constitutive Law",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Constitutive mechanics"
+        },
+        {
+          "q": 10,
+          "topic": "Froude Number and Locomotion",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Dimensional analysis"
+        },
+        {
+          "q": 11,
+          "topic": "Viscoelastic KV and Maxwell Models",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": true,
+          "type": "Viscoelasticity"
+        },
+        {
+          "q": 12,
+          "topic": "Hagen-Poiseuille Dimensional Analysis",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Fluid mechanics"
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "Mechanics of Cells and Cellular Constituents",
+      "total_marks": 104,
+      "question_count": 13,
+      "primary_reference": "Ethier & Simmons (2007), Ch. 2",
+      "secondary_reference": "Uchida & Delp (2021) - not primary for this chapter",
+      "questions": [
+        {
+          "q": 1,
+          "topic": "ATP Diffusion in Muscle Cell",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Diffusion"
+        },
+        {
+          "q": 2,
+          "topic": "Micropipette Aspiration: Cortical Tension",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": true,
+          "type": "Cell mechanics"
+        },
+        {
+          "q": 3,
+          "topic": "Kelvin Body Cell Model",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": true,
+          "type": "Viscoelasticity"
+        },
+        {
+          "q": 4,
+          "topic": "Actin Filament Bending Stiffness",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Nanomechanics"
+        },
+        {
+          "q": 5,
+          "topic": "AFM Hertz Contact Indentation",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Contact mechanics"
+        },
+        {
+          "q": 6,
+          "topic": "Actin Network Foam Modulus",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Composite mechanics"
+        },
+        {
+          "q": 7,
+          "topic": "Cone-and-Plate Viscometer",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Fluid mechanics"
+        },
+        {
+          "q": 8,
+          "topic": "Optical Tweezers: WLC Model",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Single molecule mechanics"
+        },
+        {
+          "q": 9,
+          "topic": "Equi-biaxial Cell Membrane Stretch",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Membrane mechanics"
+        },
+        {
+          "q": 10,
+          "topic": "Mechanotransduction: Endothelial Shear",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Fluid-cell interaction"
+        },
+        {
+          "q": 11,
+          "topic": "Tensegrity Model: Prestress and Modulus",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Structural mechanics"
+        },
+        {
+          "q": 12,
+          "topic": "Cell-Matrix Traction Forces",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Contact mechanics"
+        },
+        {
+          "q": 13,
+          "topic": "Chondrocyte in Cartilage Compression",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Biphasic mechanics"
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Epithelial Tissues",
+      "total_marks": 86,
+      "question_count": 11,
+      "primary_reference": "Ethier & Simmons (2007), Ch. 9; Ch. 2",
+      "secondary_reference": "Primary literature (epithelial mechanics gap in both textbooks)",
+      "questions": [
+        {
+          "q": 1,
+          "topic": "Pressurised Epithelial Monolayer",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Membrane mechanics"
+        },
+        {
+          "q": 2,
+          "topic": "SLS Viscoelastic Creep of Epithelium",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Viscoelasticity"
+        },
+        {
+          "q": 3,
+          "topic": "Cell-Substrate Adhesion and Peeling",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Adhesion mechanics"
+        },
+        {
+          "q": 4,
+          "topic": "Osmotic Pressure and Cell Volume",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Osmomechanics"
+        },
+        {
+          "q": 5,
+          "topic": "Epithelial Monolayer Buckling",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Buckling mechanics"
+        },
+        {
+          "q": 6,
+          "topic": "Collective Cell Migration",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Force transmission"
+        },
+        {
+          "q": 7,
+          "topic": "Tight Junction Permeability",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Transport mechanics"
+        },
+        {
+          "q": 8,
+          "topic": "EMT: Cytoskeletal Stiffness",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Cell mechanics"
+        },
+        {
+          "q": 9,
+          "topic": "Laplace Pressure and Surfactant",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Surface tension"
+        },
+        {
+          "q": 10,
+          "topic": "AFM Stiffness During Development",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Contact mechanics"
+        },
+        {
+          "q": 11,
+          "topic": "Cytokinesis: Contractile Ring Mechanics",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Cell division mechanics"
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "Non-linear Mechanics of Soft Tissues",
+      "total_marks": 110,
+      "question_count": 14,
+      "primary_reference": "Ethier & Simmons (2007), Chs. 4, 9",
+      "secondary_reference": "Uchida & Delp (2021), Ch. 5",
+      "questions": [
+        {
+          "q": 1,
+          "topic": "Collagen Fibril Mechanics",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Structural mechanics"
+        },
+        {
+          "q": 2,
+          "topic": "Fung Exponential Strain Energy",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Hyperelasticity"
+        },
+        {
+          "q": 3,
+          "topic": "Ligament Stress Relaxation (Prony)",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Viscoelasticity"
+        },
+        {
+          "q": 4,
+          "topic": "Neo-Hookean Hyperelastic Model",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Hyperelasticity"
+        },
+        {
+          "q": 5,
+          "topic": "Biphasic Cartilage Creep",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Poroelasticity"
+        },
+        {
+          "q": 6,
+          "topic": "Collagen Fibre Crimping and Recruitment",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": true,
+          "type": "Microstructural mechanics"
+        },
+        {
+          "q": 7,
+          "topic": "Cortical Bone Fracture Toughness",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Fracture mechanics"
+        },
+        {
+          "q": 8,
+          "topic": "Trabecular Bone Density-Modulus",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Bone mechanics"
+        },
+        {
+          "q": 9,
+          "topic": "Tendon Poisson Ratio and Incompressibility",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Material properties"
+        },
+        {
+          "q": 10,
+          "topic": "Cardiac Wall Stress (Laplace)",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Cardiovascular mechanics"
+        },
+        {
+          "q": 11,
+          "topic": "Intervertebral Disc Swelling Pressure",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Osmomechanics"
+        },
+        {
+          "q": 12,
+          "topic": "Corneal Inflation Test",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Membrane mechanics"
+        },
+        {
+          "q": 13,
+          "topic": "Brain Tissue Oscillatory Rheology",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Viscoelasticity"
+        },
+        {
+          "q": 14,
+          "topic": "Arterial Wall Elastin-Collagen Model",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Composite mechanics"
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "Musculoskeletal Mechanics",
+      "total_marks": 104,
+      "question_count": 13,
+      "primary_reference": "Ethier & Simmons (2007), Chs. 8-9",
+      "secondary_reference": "Uchida & Delp (2021), Chs. 4-6, 8-9",
+      "questions": [
+        {
+          "q": 1,
+          "topic": "Force-Length Relationship",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Muscle mechanics"
+        },
+        {
+          "q": 2,
+          "topic": "Hill Force-Velocity Equation",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Muscle mechanics"
+        },
+        {
+          "q": 3,
+          "topic": "Pennate Muscle Architecture",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Muscle architecture"
+        },
+        {
+          "q": 4,
+          "topic": "Moment Arm from Tendon Excursion",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Moment analysis"
+        },
+        {
+          "q": 5,
+          "topic": "Elbow Flexion with 4 Muscles",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": true,
+          "type": "Inverse dynamics"
+        },
+        {
+          "q": 6,
+          "topic": "Knee Contact Force During Squatting",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Joint mechanics"
+        },
+        {
+          "q": 7,
+          "topic": "Bone Remodelling: Wolff's Law",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Bone adaptation"
+        },
+        {
+          "q": 8,
+          "topic": "ACL Laxity After Partial Tear",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Ligament mechanics"
+        },
+        {
+          "q": 9,
+          "topic": "Muscle-Tendon Series Compliance",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Spring mechanics"
+        },
+        {
+          "q": 10,
+          "topic": "Tibial Contact Stress Distribution",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Contact mechanics"
+        },
+        {
+          "q": 11,
+          "topic": "Tendon Fatigue Crack Growth",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Fracture mechanics"
+        },
+        {
+          "q": 12,
+          "topic": "Architectural Index and PCSA",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Muscle architecture"
+        },
+        {
+          "q": 13,
+          "topic": "Biceps Curl: Inverse Dynamics",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Free-body analysis"
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Mechanics of Human Movement",
+      "total_marks": 94,
+      "question_count": 12,
+      "primary_reference": "Ethier & Simmons (2007), Ch. 10",
+      "secondary_reference": "Uchida & Delp (2021), Chs. 1-3, 11-12",
+      "questions": [
+        {
+          "q": 1,
+          "topic": "Inverted Pendulum Walking Model",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Locomotion mechanics"
+        },
+        {
+          "q": 2,
+          "topic": "Spring-Mass Running Model",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Locomotion mechanics"
+        },
+        {
+          "q": 3,
+          "topic": "Walking GRF and Joint Moments",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Kinetics"
+        },
+        {
+          "q": 4,
+          "topic": "Standing Jump: Impulse-Momentum",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Locomotion mechanics"
+        },
+        {
+          "q": 5,
+          "topic": "High Jump Fosbury Flop",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Projectile mechanics"
+        },
+        {
+          "q": 6,
+          "topic": "Pole Vault Energy Conversion",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Energy mechanics"
+        },
+        {
+          "q": 7,
+          "topic": "Long Jump Projectile Optimisation",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Projectile mechanics"
+        },
+        {
+          "q": 8,
+          "topic": "Cost of Transport",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Energetics"
+        },
+        {
+          "q": 9,
+          "topic": "Incline Locomotion Power",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Energetics"
+        },
+        {
+          "q": 10,
+          "topic": "Stiff-Knee Gait Analysis",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Gait pathomechanics"
+        },
+        {
+          "q": 11,
+          "topic": "Ankle Push-Off and Propulsion",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Joint kinetics"
+        },
+        {
+          "q": 12,
+          "topic": "Muscle-Driven Running Simulation",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Simulation"
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "The Circulatory System",
+      "total_marks": 80,
+      "question_count": 10,
+      "primary_reference": "Ethier & Simmons (2007), Ch. 4",
+      "secondary_reference": "Ethier & Simmons (2007), Ch. 3",
+      "questions": [
+        {
+          "q": 1,
+          "topic": "Cardiac Pumping Power and Efficiency",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Cardiovascular energetics"
+        },
+        {
+          "q": 2,
+          "topic": "Windkessel Model: Arterial Compliance",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Cardiovascular mechanics"
+        },
+        {
+          "q": 3,
+          "topic": "Korteweg-Moens Pulse Wave Speed",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Wave mechanics"
+        },
+        {
+          "q": 4,
+          "topic": "Capillary Filtration: Starling Hypothesis",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Transport mechanics"
+        },
+        {
+          "q": 5,
+          "topic": "Murray's Law: Vascular Branching",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Vascular mechanics"
+        },
+        {
+          "q": 6,
+          "topic": "Bifurcating Arterial Tree",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Vascular networks"
+        },
+        {
+          "q": 7,
+          "topic": "Venous Return and Pressure",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Cardiovascular physiology"
+        },
+        {
+          "q": 8,
+          "topic": "Frank-Starling Cardiac Function",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Cardiac mechanics"
+        },
+        {
+          "q": 9,
+          "topic": "Hemodynamic Scaling Across Species",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Scaling analysis"
+        },
+        {
+          "q": 10,
+          "topic": "SVR and Cerebral Autoregulation",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Vascular control"
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Hemodynamics",
+      "total_marks": 110,
+      "question_count": 14,
+      "primary_reference": "Ethier & Simmons (2007), Chs. 3-4",
+      "secondary_reference": "Ethier & Simmons (2007), Ch. 4",
+      "questions": [
+        {
+          "q": 1,
+          "topic": "Casson Model Blood Rheology",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Rheology"
+        },
+        {
+          "q": 2,
+          "topic": "RBC Shape and Capillary Transit",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Cell mechanics"
+        },
+        {
+          "q": 3,
+          "topic": "Fahraeus-Lindqvist Effect",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Microrheology"
+        },
+        {
+          "q": 4,
+          "topic": "Womersley Pulsatile Flow",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Pulsatile flow"
+        },
+        {
+          "q": 5,
+          "topic": "Integrin Adhesion Under Shear",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Mechanobiology"
+        },
+        {
+          "q": 6,
+          "topic": "Nitric Oxide Transport",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Mass transport"
+        },
+        {
+          "q": 7,
+          "topic": "Reynolds Number in Aorta",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Flow classification"
+        },
+        {
+          "q": 8,
+          "topic": "Carotid Bifurcation Flow",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Complex flow"
+        },
+        {
+          "q": 9,
+          "topic": "Fahraeus Effect and Hematocrit",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Microcirculation"
+        },
+        {
+          "q": 10,
+          "topic": "Vascular Resistance Circuits",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Hydraulic circuits"
+        },
+        {
+          "q": 11,
+          "topic": "Quemada Model vs Hematocrit",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Rheology"
+        },
+        {
+          "q": 12,
+          "topic": "Pulmonary Circulation Resistance",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Cardiovascular mechanics"
+        },
+        {
+          "q": 13,
+          "topic": "Inverse FL Effect in Capillaries",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Microrheology"
+        },
+        {
+          "q": 14,
+          "topic": "Rouleaux Formation and Aggregation",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Hemorheology"
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Biomechanics Data Analysis",
+      "total_marks": 88,
+      "question_count": 11,
+      "primary_reference": "Uchida & Delp (2021), Chs. 7-10",
+      "secondary_reference": "Ethier & Simmons (2007), Sec. 10.3",
+      "questions": [
+        {
+          "q": 1,
+          "topic": "Rigid Body Kinematics: Transformation Matrices",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Kinematics"
+        },
+        {
+          "q": 2,
+          "topic": "Numerical Differentiation of Position Data",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Signal processing"
+        },
+        {
+          "q": 3,
+          "topic": "GRF Measurement: Centre of Pressure",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Force measurement"
+        },
+        {
+          "q": 4,
+          "topic": "Inverse Dynamics: Knee Joint Moment",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Inverse dynamics"
+        },
+        {
+          "q": 5,
+          "topic": "Anthropometric Parameters",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Anthropometry"
+        },
+        {
+          "q": 6,
+          "topic": "EMG Signal Processing and Muscle Force",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "EMG analysis"
+        },
+        {
+          "q": 7,
+          "topic": "Static Optimisation: Minimum-Stress Criterion",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Optimisation"
+        },
+        {
+          "q": 8,
+          "topic": "Kinematic Data Filtering",
+          "difficulty": "Hard",
+          "marks": 7,
+          "diagram": false,
+          "type": "Signal processing"
+        },
+        {
+          "q": 9,
+          "topic": "Forward Dynamics Simulation and Validation",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Simulation"
+        },
+        {
+          "q": 10,
+          "topic": "IMU Wearable Sensors: Gait Analysis",
+          "difficulty": "Hard",
+          "marks": 8,
+          "diagram": false,
+          "type": "Instrumentation"
+        },
+        {
+          "q": 11,
+          "topic": "Comprehensive Gait Analysis: OA Case Study",
+          "difficulty": "Very Hard",
+          "marks": 10,
+          "diagram": false,
+          "type": "Clinical biomechanics"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_chapters": 9,
+    "total_questions": 110,
+    "total_marks": 870,
+    "question_count_values_used": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "chapters_per_count": {
+      "10": 1,
+      "11": 2,
+      "12": 2,
+      "13": 2,
+      "14": 2
+    },
+    "difficulty_distribution": {
+      "Hard": 93,
+      "Very Hard": 17
+    },
+    "diagram_based_questions": 17
+  }
+}

@@ -1,0 +1,476 @@
+\input{../preamble}
+\def\chaptitle{Module 10 --- Introduction to Design of Experiments}
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+  {\normalsize Department of Applied Mechanics}\\[6pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  {\large\textbf{AML2060 --- Experimental Measurements}}\\[2pt]
+  {\normalsize\textbf{Practice Problem Set --- Module 10}}\\[2pt]
+  {\normalsize Introduction to Design of Experiments}\\[4pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  \begin{tabular}{@{}lll@{}}
+    Questions: 10 & Total Marks: 56 & Maximum Time: 2.5 hours\\
+  \end{tabular}\\[2pt]
+  \textit{Source: Holman 7e, Ch.\,16;\quad Montgomery, \textit{Design and Analysis
+          of Experiments}, 8e, Chs.\,2--6}
+\end{center}
+
+\vspace{4pt}
+\noindent\textit{Levels: Foundational / Advanced / Challenging / Exceptional.
+$F$-distribution critical values are provided at the end of this sheet.}
+\vspace{4pt}
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+Terminology and principles of experimental design.
+\begin{parts}
+  \item Define the following terms: \emph{factor}, \emph{level}, \emph{response},
+        \emph{replicate}, \emph{block}, and \emph{confounding}.
+        Give a practical measurement example for each.
+  \item Explain the three fundamental principles of experimental design:
+        randomisation, replication, and blocking. State the purpose of each.
+  \item A one-way ANOVA experiment tests the effect of three different
+        surface coatings on the corrosion rate (mg/day) of a steel plate.
+        Each coating is tested on five plates ($n=5$, $k=3$). State:
+        (i) the total number of experimental runs; (ii) the degrees of
+        freedom for treatment and for error.
+  \item State the null hypothesis for a one-way ANOVA and explain what
+        rejecting it means in practice.
+\end{parts}
+
+\soln
+(a) Factor: controlled variable (e.g.\ coolant temperature).
+Level: specific value of a factor (e.g.\ 20$^\circ$C, 40$^\circ$C, 60$^\circ$C).
+Response: measured output (e.g.\ surface roughness Ra).
+Replicate: repeated run at the same factor settings (e.g.\ three roughness
+measurements at $T=20\,^\circ$C) --- provides estimate of experimental error.
+Block: a group of experimental units that are more homogeneous than the whole
+(e.g.\ all runs on Monday $=$ one block) --- removes block-to-block variation.
+Confounding: a factor effect is mixed with another factor or block effect so
+they cannot be separately estimated (e.g.\ in a $2^3$ fractional design, $AB=CD$).
+
+(b) Randomisation: run order is randomly assigned so that uncontrolled variables
+(ambient temperature, operator fatigue) are distributed equally across treatments;
+prevents systematic bias. Replication: repeating each treatment provides an
+independent estimate of experimental error (variance); needed for hypothesis testing.
+Blocking: group similar units together and assign all treatments within each block;
+removes block effect from error, increasing precision.
+
+(c)(i) Total runs $=k\times n=3\times5=\mathbf{15}$.
+(ii) Treatment d.f.\ $=k-1=\mathbf{2}$; Error d.f.\ $=k(n-1)=3\times4=\mathbf{12}$.
+
+(d) $H_0:\mu_1=\mu_2=\mu_3$ (all coating means equal).
+Rejecting $H_0$ means at least one coating gives a significantly different corrosion
+rate; it does not identify which pair differs (requires post-hoc tests, e.g.\ Tukey).
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+One-way ANOVA.
+
+Three heat treatment processes ($A$, $B$, $C$) are tested on hardness (HRC):
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Process A & Process B & Process C\\
+\midrule
+ & 52 & 56 & 50\\
+ & 54 & 55 & 51\\
+ & 53 & 58 & 49\\
+ & 51 & 57 & 52\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Calculate the grand mean $\bar x_{\rm grand}$, treatment means,
+        treatment sum of squares $SS_T$, error sum of squares $SS_E$,
+        and total sum of squares $SS_{\rm tot}$.
+  \item Construct the ANOVA table with degrees of freedom, mean squares,
+        and $F$-ratio.
+  \item At $\alpha=5\%$, compare with $F_{2,\,9,\,0.05}=4.26$ and
+        state your conclusion.
+  \item State what additional test is needed to identify which processes differ.
+\end{parts}
+
+\soln
+(a) Treatment means: $\bar x_A=(52+54+53+51)/4=52.5$;
+$\bar x_B=(56+55+58+57)/4=56.5$; $\bar x_C=(50+51+49+52)/4=50.5$.
+Grand mean $=(52.5+56.5+50.5)/3=\mathbf{53.17}$ (or $\sum x/12=638/12=53.17$).
+
+$SS_T=n\sum(\bar x_i-\bar x_{\rm grand})^2=4[(52.5-53.17)^2+(56.5-53.17)^2+(50.5-53.17)^2]$
+$=4[0.449+11.089+7.129]=4\times18.667=\mathbf{74.67}$.
+
+$SS_E$: within-group:
+$A$: $(52-52.5)^2+(54-52.5)^2+(53-52.5)^2+(51-52.5)^2=0.25+2.25+0.25+2.25=5.00$.
+$B$: $(56-56.5)^2+(55-56.5)^2+(58-56.5)^2+(57-56.5)^2=0.25+2.25+2.25+0.25=5.00$.
+$C$: $(50-50.5)^2+(51-50.5)^2+(49-50.5)^2+(52-50.5)^2=0.25+0.25+2.25+2.25=5.00$.
+$SS_E=5+5+5=\mathbf{15.00}$.
+
+$SS_{\rm tot}=SS_T+SS_E=74.67+15.00=\mathbf{89.67}$.
+
+(b) ANOVA table:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Source & SS & d.f. & MS & $F$\\
+\midrule
+Treatment & 74.67 & 2 & 37.33 & 22.4\\
+Error & 15.00 & 9 & 1.667 & \\
+Total & 89.67 & 11 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(c) $F=22.4>F_{2,9,0.05}=4.26$: \textbf{reject $H_0$} --- process significantly affects hardness.
+
+(d) Post-hoc test (e.g.\ Tukey's HSD or Fisher's LSD) to identify which specific
+pairs ($A$ vs $B$, $A$ vs $C$, $B$ vs $C$) are significantly different.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+$2^2$ factorial design.
+
+An experiment investigates the effect of cutting speed $A$ (100 vs 200\,m/min)
+and feed rate $B$ (0.1 vs 0.2\,mm/rev) on surface roughness $Ra$ ($\mu$m).
+Two replicates:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Run & $A$ & $B$ & $Ra$ ($\mu$m) [rep 1, rep 2]\\
+\midrule
+1 & $-$ & $-$ & 1.2, 1.4\\
+2 & $+$ & $-$ & 0.9, 1.1\\
+3 & $-$ & $+$ & 2.1, 1.9\\
+4 & $+$ & $+$ & 1.6, 1.8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Calculate the main effect of $A$, main effect of $B$, and
+        interaction effect $AB$.
+  \item Interpret the sign and magnitude of each effect physically.
+  \item Construct the ANOVA table and test significance at $\alpha=5\%$
+        ($F_{1,\,4,\,0.05}=7.71$).
+  \item State the optimal conditions to minimise $Ra$ and predict the
+        optimal mean response.
+\end{parts}
+
+\soln
+(a) Treatment averages: $(1)=(1.2+1.4)/2=1.3$; $a=(0.9+1.1)/2=1.0$;
+$b=(2.1+1.9)/2=2.0$; $ab=(1.6+1.8)/2=1.7$.
+
+Main effect $A=[a+ab-b-(1)]/2=[(1.0+1.7)-(2.0+1.3)]/2=(2.7-3.3)/2=\mathbf{-0.3}\;\mu$m.
+Main effect $B=[b+ab-a-(1)]/2=[(2.0+1.7)-(1.0+1.3)]/2=(3.7-2.3)/2=\mathbf{+0.7}\;\mu$m.
+Interaction $AB=[ab+(1)-a-b]/2=[(1.7+1.3)-(1.0+2.0)]/2=(3.0-3.0)/2=\mathbf{0}$.
+
+(b) Effect $A=-0.3$\,$\mu$m: increasing cutting speed from 100 to 200\,m/min reduces
+roughness by $0.3\;\mu$m --- higher speed gives finer surface.
+Effect $B=+0.7$\,$\mu$m: increasing feed rate increases roughness by $0.7\;\mu$m ---
+coarser feed leaves deeper tool marks.
+Interaction $AB=0$: no interaction --- the effect of cutting speed does not depend
+on the feed rate.
+
+(c) $n=2$ replicates, $k=4$ treatment combinations.
+$SS_A=n\cdot k/4\cdot(\text{effect}_A)^2=2\times2^2/4\times(-0.3)^2=2\times0.09=0.18$.
+$SS_B=2\times(0.7)^2/1=2\times0.49/1$... using standard formula:
+$SS_A=(k\cdot n/4)(\text{effect})^2=(4\times2/4)\times0.09=2\times0.09=0.18$.
+$SS_B=2\times0.49=0.98$.
+$SS_{AB}=0$.
+$SS_E$ from replicates: each run, $s_i^2=(x_1-x_2)^2/2$:
+run 1: $(1.4-1.2)^2/2=0.02$; run 2: $(1.1-0.9)^2/2=0.02$; run 3: $(2.1-1.9)^2/2=0.02$; run 4: $(1.8-1.6)^2/2=0.02$.
+$SS_E=4\times0.02=0.08$; d.f.$_E=4$.
+$MS_A=0.18$; $MS_B=0.98$; $MS_E=0.08/4=0.02$.
+$F_A=0.18/0.02=9.0$; $F_B=0.98/0.02=49$.
+Both $>F_{1,4,0.05}=7.71$: \textbf{both A and B are significant.}
+
+(d) Minimum $Ra$: $A=+200$\,m/min (higher speed), $B=-0.1$\,mm/rev (lower feed).
+Predicted $\bar{Ra}=a=(0.9+1.1)/2=\mathbf{1.0\;\mu\text{m}}$.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+$2^3$ factorial: main effects and interactions.
+
+A $2^3$ experiment (factors $A$, $B$, $C$; each at two levels; single replicate)
+gives responses:
+$(1)=22$, $a=32$, $b=35$, $ab=55$, $c=25$, $ac=38$, $bc=41$, $abc=63$.
+\begin{parts}
+  \item Calculate all seven effects: $A$, $B$, $C$, $AB$, $AC$, $BC$, $ABC$.
+  \item Rank the effects by magnitude.
+  \item State which effects you would include in a simplified model and
+        why (use the principle of effect sparsity).
+  \item Predict the response at the high level of all three factors and
+        compare with the observed value.
+\end{parts}
+
+\soln
+(a) Using the contrast coefficients (each effect $=\text{contrast}/(n\cdot 2^{k-1})$, $n=1$, $k=3$, denominator $=4$):
+$A=[a-1+ab-b+ac-c+abc-bc]/4=[32-22+55-35+38-25+63-41]/4=65/4=\mathbf{16.25}$.
+$B=[b-1+ab-a+bc-c+abc-ac]/4=[35-22+55-32+41-25+63-38]/4=77/4=\mathbf{19.25}$.
+$C=[c-1+ac-a+bc-b+abc-ab]/4=[25-22+38-32+41-35+63-55]/4=23/4=\mathbf{5.75}$.
+$AB=[ab-b+1-a+abc-bc+c-ac]/4=[55-35+22-32+63-41+25-38]/4=19/4=\mathbf{4.75}$.
+$AC=[ac-c+1-a+abc-bc+b-ab]/4=[38-25+22-32+63-41+35-55]/4=5/4=\mathbf{1.25}$.
+$BC=[bc-c+1-b+abc-ac+a-ab]/4=[41-25+22-35+63-38+32-55]/4=5/4=\mathbf{1.25}$.
+$ABC=[abc-bc+ac-c+ab-b-1+a]/4=... =[63-41+38-25+55-35-22+32]/4=65/4$... recalculate:
+$ABC=[abc-ab-ac+a-bc+b+c-1]/4=[63-55-38+32-41+35+25-22]/4=(-1)/4=-\mathbf{0.25}$.
+
+(b) Rank: $B(19.25)>A(16.25)>C(5.75)>AB(4.75)>AC=BC(1.25)>ABC(0.25)$.
+
+(c) By effect sparsity (Pareto principle): main effects $A$, $B$ and interaction $AB$
+are dominant; include $A$, $B$, $AB$ in the model. $C$ is relatively small and $C$
+interactions are negligible; $C$ might be dropped for a simpler model.
+
+(d) At $abc$ (all high): $\hat y=\bar y+A/2+B/2+C/2+AB/2+\ldots$
+Simpler: use the observed value $abc=63$; model prediction using $A$, $B$, $AB$ only:
+$\hat y=\bar y+A/2+B/2+AB/4\cdot(?)$...
+Grand mean $\bar y=(22+32+35+55+25+38+41+63)/8=311/8=38.875$.
+$\hat y_{\rm abc}=\bar y+A/2+B/2+C/2=38.875+8.125+9.625+2.875=\mathbf{59.5}$.
+Observed: $63$; discrepancy from $AB$ interaction: $+AB/2=+4.75/2=+2.375$; with $AB$: $61.9$. Still 1.1 less than observed.
+The model including $A$, $B$, $C$, $AB$ predicts 61.9 vs. observed 63 (discrepancy from $AC$, $BC$, $ABC$: $1.25/2+1.25/2-0.25/4=0.625+0.625-0.0625=1.19$; total $\approx63$). \checkmark
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Fractional factorial design and confounding.
+\begin{parts}
+  \item Explain why a $2^{k-p}$ fractional factorial design is used in
+        screening experiments. State the trade-off compared to a full factorial.
+  \item A $2^{3-1}$ design (half fraction) uses the defining relation $I=ABC$.
+        List all four runs and state which effects are aliased (confounded).
+  \item For the following $2^{3-1}$ observations:
+        $a=18$, $b=12$, $c=14$, $abc=22$:
+        (i) Calculate the aliased effects $A+BC$, $B+AC$, $C+AB$.
+        (ii) Assuming all two-factor interactions are negligible, state
+        the main effects of $A$, $B$, and $C$.
+  \item State the resolution of this design and explain what Resolution III
+        means in terms of which effects can be estimated.
+\end{parts}
+
+\soln
+(a) A full $2^k$ design requires $2^k$ runs; for $k=7$ factors this is 128 runs ---
+often impractical. A $2^{k-p}$ uses only $2^{k-p}$ runs at the cost of some effects
+being aliased (confounded) with others. Useful when it is reasonable to assume that
+high-order interactions are negligible (effect sparsity).
+
+(b) Defining relation $I=ABC$; the four runs are those with $c=ab$ (the sign of $C$
+equals the sign of $AB$ interaction):
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Run & $A$ & $B$ & $C=AB$\\
+\midrule
+1 & $-$ & $-$ & $+$ ($c$)\\
+2 & $+$ & $-$ & $-$ ($a$)\\
+3 & $-$ & $+$ & $-$ ($b$)\\
+4 & $+$ & $+$ & $+$ ($abc$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Aliases: $A\equiv BC$ (multiply $A$ by $I=ABC$: $A^2BC=BC$); $B\equiv AC$; $C\equiv AB$.
+
+(c) Using contrast coefficients for the half fraction:
+$A+BC=[a-b-c+abc]/2=(18-12-14+22)/2=14/2=\mathbf{7}$.
+$B+AC=[b-a-c+abc]/2=(12-18-14+22)/2=2/2=\mathbf{1}$.
+$C+AB=[c-a-b+abc]/2=(14-18-12+22)/2=6/2=\mathbf{3}$.
+
+Assuming $BC\approx0$, $AC\approx0$, $AB\approx0$:
+$A\approx7$, $B\approx1$, $C\approx3$.
+
+(d) Resolution III: each main effect is aliased with a two-factor interaction.
+Meaning: main effects can be estimated if two-factor interactions are negligible;
+no two-factor interactions can be estimated independently of main effects.
+Not suitable when two-factor interactions are important.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Taguchi method: orthogonal array and S/N ratio.
+
+A Taguchi experiment uses an $L_9(3^4)$ orthogonal array to study
+four factors at three levels: cutting speed $A$, feed rate $B$,
+depth of cut $C$, and cutting fluid $D$, on tool life (minutes).
+Experiment results (tool life, two replications each):
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+Run & $A$ & $B$ & $C$ & $D$ & Rep 1 & Rep 2\\
+\midrule
+1 & 1 & 1 & 1 & 1 & 45 & 50\\
+2 & 1 & 2 & 2 & 2 & 38 & 42\\
+3 & 1 & 3 & 3 & 3 & 30 & 28\\
+4 & 2 & 1 & 2 & 3 & 55 & 60\\
+5 & 2 & 2 & 3 & 1 & 35 & 40\\
+6 & 2 & 3 & 1 & 2 & 50 & 48\\
+7 & 3 & 1 & 3 & 2 & 60 & 65\\
+8 & 3 & 2 & 1 & 3 & 42 & 45\\
+9 & 3 & 3 & 2 & 1 & 32 & 35\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Calculate the ``larger-the-better'' S/N ratio for each run:
+        $S/N=-10\log_{10}(1/n\sum 1/y_i^2)$.
+  \item Calculate the average S/N ratio at each level of factor $A$.
+  \item Determine the optimal level of factor $A$ to maximise S/N.
+  \item State one conceptual difference between the Taguchi approach and
+        conventional ANOVA-based optimisation.
+\end{parts}
+
+\soln
+(a) $S/N=-10\log_{10}[\tfrac{1}{2}(1/y_1^2+1/y_2^2)]$ (larger-the-better, $n=2$):
+Run 1: $-10\log(0.5\times(1/2025+1/2500))=-10\log(0.5\times0.000894)=-10\log(0.000447)=-10\times(-3.350)=33.50$\,dB.
+Run 2: $-10\log(0.5\times(1/1444+1/1764))=-10\log(0.5\times0.001260)=32.00$\,dB.
+Run 3: $-10\log(0.5\times(1/900+1/784))=-10\log(0.001751)=27.57$\,dB.
+Run 4: $-10\log(0.5\times(1/3025+1/3600))=-10\log(0.000303)=35.18$\,dB.
+Run 5: $-10\log(0.5\times(1/1225+1/1600))=-10\log(0.000722)=31.41$\,dB.
+Run 6: $-10\log(0.5\times(1/2500+1/2304))=-10\log(0.000417)=33.80$\,dB.
+Run 7: $-10\log(0.5\times(1/3600+1/4225))=-10\log(0.000257)=35.90$\,dB.
+Run 8: $-10\log(0.5\times(1/1764+1/2025))=-10\log(0.000531)=32.75$\,dB.
+Run 9: $-10\log(0.5\times(1/1024+1/1225))=-10\log(0.000897)=30.47$\,dB.
+
+(b) Factor $A$ levels in runs 1,2,3 ($A=1$); runs 4,5,6 ($A=2$); runs 7,8,9 ($A=3$):
+$\overline{S/N}_{A=1}=(33.50+32.00+27.57)/3=31.02$\,dB.
+$\overline{S/N}_{A=2}=(35.18+31.41+33.80)/3=33.46$\,dB.
+$\overline{S/N}_{A=3}=(35.90+32.75+30.47)/3=33.04$\,dB.
+
+(c) Optimal level of $A$: $A=2$ gives highest $\overline{S/N}=33.46$\,dB.
+\textbf{Level 2} of cutting speed (medium speed) maximises S/N (best tool life).
+
+(d) Taguchi focuses on the signal-to-noise ratio (combining mean and variance)
+to simultaneously optimise performance and minimise variability (robustness).
+Conventional ANOVA tests significance of effects but does not directly address
+variability reduction. Taguchi also separates control and noise factors, designing
+experiments to find settings that are insensitive to noise --- a robustness concept
+absent in classical ANOVA.
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+Response surface methodology: central composite design.
+\begin{parts}
+  \item Explain the central composite design (CCD) and state how it
+        differs from a simple $2^2$ factorial. Identify the three parts:
+        factorial points, centre points, and axial (star) points.
+  \item For a two-factor CCD with $\alpha=\sqrt2$ (face-centred), list
+        all design points (8 factorial+star points + 1 centre point
+        standard form).
+  \item The fitted quadratic response surface for yield (\%) is:
+        $\hat y=72+8x_1-5x_2+3x_1x_2-4x_1^2-2x_2^2$,
+        where $x_1$ and $x_2$ are coded variables.
+        Find the stationary point by solving $\partial\hat y/\partial x_1=0$
+        and $\partial\hat y/\partial x_2=0$.
+  \item Classify the stationary point (maximum, minimum, or saddle point)
+        using the second-order conditions.
+\end{parts}
+
+\soln
+(a) CCD adds to the $2^k$ factorial: (i) centre point(s) for curvature estimation;
+(ii) axial (star) points at distance $\alpha$ from centre along each axis. This
+enables fitting a full quadratic model including pure curvature terms ($x_i^2$),
+unlike a $2^2$ factorial which can only estimate linear effects and linear$\times$linear interaction.
+
+(b) For $k=2$, $\alpha=\sqrt2$:
+Factorial points: $(\pm1,\pm1)$ --- 4 points.
+Axial points: $(\pm\sqrt2,0)$, $(0,\pm\sqrt2)$ --- 4 points.
+Centre point: $(0,0)$ --- 1 point. Total: 9 design points.
+
+(c) $\partial\hat y/\partial x_1=8+3x_2-8x_1=0$.
+$\partial\hat y/\partial x_2=-5+3x_1-4x_2=0$.
+System: $8x_1-3x_2=8$ and $3x_1-4x_2=5$.
+From second: $x_1=(5+4x_2)/3$.
+Substitute: $8(5+4x_2)/3-3x_2=8$; $(40+32x_2)/3-3x_2=8$; $40+32x_2-9x_2=24$; $23x_2=-16$; $x_2=-0.696$.
+$x_1=(5+4\times(-0.696))/3=(5-2.784)/3=2.216/3=0.739$.
+Stationary point: $(x_1^*,x_2^*)=(0.739,\;-0.696)$.
+
+(d) Second-order conditions (Hessian matrix):
+$\mathbf{H}=\begin{pmatrix}2\partial^2\hat y/\partial x_1^2 & \partial^2\hat y/\partial x_1\partial x_2\\
+\partial^2\hat y/\partial x_1\partial x_2 & 2\partial^2\hat y/\partial x_2^2\end{pmatrix}$
+Wait: $\partial^2\hat y/\partial x_1^2=-8<0$; $\partial^2\hat y/\partial x_2^2=-4<0$;
+$\partial^2\hat y/\partial x_1\partial x_2=3$.
+Hessian: $\mathbf{H}=\begin{pmatrix}-8 & 3\\ 3 & -4\end{pmatrix}$.
+$|\mathbf{H}|=(-8)(-4)-(3)^2=32-9=23>0$; trace$<0$ (both diagonal elements negative).
+Since $|\mathbf{H}|>0$ and $\partial^2\hat y/\partial x_1^2<0$: the stationary point is a \textbf{maximum}.
+Maximum yield: $\hat y(0.739,-0.696)=72+8(0.739)-5(-0.696)+3(0.739)(-0.696)-4(0.739)^2-2(0.696)^2$
+$=72+5.912+3.480-1.544-2.187-0.969=\mathbf{76.7\%}$.
+
+%--------------------------------------------------------------
+\Q{8}{Exceptional}
+Complete $2^3$ factorial experiment with ANOVA.
+
+A $2^3$ full factorial experiment (two replicates) studies the effects of
+temperature $A$ (200 vs 250$^\circ$C), pressure $B$ (5 vs 10\,bar),
+and catalyst loading $C$ (1 vs 2\,kg/m$^3$) on the reaction conversion (\%).
+Observed conversions:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Treatment & Rep 1 & Rep 2\\
+\midrule
+$(1)$ & 55 & 53\\
+$a$   & 62 & 64\\
+$b$   & 68 & 70\\
+$ab$  & 75 & 73\\
+$c$   & 60 & 58\\
+$ac$  & 67 & 65\\
+$bc$  & 71 & 73\\
+$abc$ & 80 & 78\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Calculate all seven factorial effects ($A$, $B$, $C$, $AB$, $AC$,
+        $BC$, $ABC$) using treatment combination averages.
+  \item Compute $SS_A$, $SS_B$, $SS_C$, $SS_{AB}$, $SS_{AC}$, $SS_{BC}$,
+        $SS_{ABC}$ using $SS_{\rm effect}=n\cdot2^k\cdot(\text{effect}/2)^2$
+        where $n=2$ (replicates) and $k=3$.
+  \item Calculate $SS_E$ from replicates and construct the full ANOVA table.
+  \item At $\alpha=5\%$ ($F_{1,\,8,\,0.05}=5.32$), identify all significant effects.
+  \item Determine the optimal conditions for maximum conversion and
+        predict the conversion at those conditions.
+\end{parts}
+
+\soln
+(a) Treatment averages:$(1)=54$, $a=63$, $b=69$, $ab=74$, $c=59$, $ac=66$, $bc=72$, $abc=79$.
+$A=[a-1+ab-b+ac-c+abc-bc]/4=[63-54+74-69+66-59+79-72]/4=28/4=\mathbf{7.0}$.
+$B=[b-1+ab-a+bc-c+abc-ac]/4=[69-54+74-63+72-59+79-66]/4=52/4=\mathbf{13.0}$.
+$C=[c-1+ac-a+bc-b+abc-ab]/4=[59-54+66-63+72-69+79-74]/4=16/4=\mathbf{4.0}$.
+$AB=[ab+1-a-b+abc+c-ac-bc]/4=[74+54-63-69+79+59-66-72]/4=-4/4=\mathbf{-1.0}$.
+$AC=[ac+1-a-c+abc+b-ab-bc]/4=[66+54-63-59+79+69-74-72]/4=0/4=\mathbf{0}$.
+$BC=[bc+1-b-c+abc+a-ab-ac]/4=[72+54-69-59+79+63-74-66]/4=0/4=\mathbf{0}$.
+$ABC=[abc-bc-ac+c-ab+b+a-1]/4=[79-72-66+59-74+69+63-54]/4=4/4=\mathbf{1.0}$.
+
+(b) $SS=n2^k(\text{effect}/2)^2=2\times8\times(\text{effect}/2)^2=4(\text{effect})^2$:
+$SS_A=4\times49=\mathbf{196}$; $SS_B=4\times169=\mathbf{676}$;
+$SS_C=4\times16=\mathbf{64}$; $SS_{AB}=4\times1=\mathbf{4}$;
+$SS_{AC}=0$; $SS_{BC}=0$; $SS_{ABC}=4\times1=\mathbf{4}$.
+
+(c) $SS_E$ from replicates: for each run, $(y_1-y_2)^2/2$:
+$(1)$: $(55-53)^2/2=2$; $a$: $(62-64)^2/2=2$; $b$: $(68-70)^2/2=2$;
+$ab$: $(75-73)^2/2=2$; $c$: $(60-58)^2/2=2$; $ac$: $(67-65)^2/2=2$;
+$bc$: $(71-73)^2/2=2$; $abc$: $(80-78)^2/2=2$.
+$SS_E=8\times2=\mathbf{16}$; d.f.$_E=8$ (one per run with 2 reps).
+$MS_E=16/8=2.0$.
+
+ANOVA:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Effect & SS & d.f. & MS & $F$\\
+\midrule
+$A$ & 196 & 1 & 196 & 98.0\\
+$B$ & 676 & 1 & 676 & 338.0\\
+$C$ & 64  & 1 & 64  & 32.0\\
+$AB$ & 4  & 1 & 4   & 2.0\\
+$AC$ & 0  & 1 & 0   & 0\\
+$BC$ & 0  & 1 & 0   & 0\\
+$ABC$ & 4 & 1 & 4   & 2.0\\
+Error & 16 & 8 & 2  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(d) $F_{1,8,0.05}=5.32$. Significant: $A$ (98$>$5.32), $B$ (338), $C$ (32).
+Not significant: $AB$ (2), $AC$ (0), $BC$ (0), $ABC$ (2).
+
+(e) All three main effects positive; optimal: $A=+$ (250$^\circ$C), $B=+$ (10\,bar),
+$C=+$ (2\,kg/m$^3$). Predicted maximum: treatment $abc$ average $=\mathbf{79\%}$.
+
+\end{document}

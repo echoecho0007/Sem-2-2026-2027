@@ -1,0 +1,430 @@
+%% AML2080 — Heat Transfer | Chapter 2 Practice Sheet
+%% Fourier's Law and the Heat Diffusion Equation
+%% 11 Questions | 79 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathmorphing,patterns,calc,positioning,shapes.geometric}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 2}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 2: Fourier's Law and the Heat Diffusion Equation}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 2}}\\[2pt]
+{\large Fourier's Law and the Heat Diffusion Equation}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 2 of 14 & \textbf{Total Marks:} 79 \\
+\textbf{Textbook:} Incropera et al.\ 7e, Ch.~2; Holman 10e, Ch.~1--2 & \textbf{Questions:} 11 \\
+\textbf{Topics:} Fourier's law; thermal conductivity; heat diffusion equation derivation; boundary and initial conditions; thermal diffusivity & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Instructions:} Clearly state governing equations, assumptions and unit checks.
+Use $\sigma=5.67\times10^{-8}\ \si{W/m^2 K^4}$. Temperatures in kelvin unless stated.
+\smallskip\textbf{Difficulty key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{7}{H}\sectionrule
+A plane wall of thickness $L = 0.08\ \si{m}$ is made of a material whose thermal conductivity varies with temperature as
+$k(T) = \dfrac{2.0}{(1+0.002\,T)^2}$~\si{W/mK}, where $T$ is in \si{\degreeCelsius}.
+The inner face is maintained at $T_1 = 400\ \si{\degreeCelsius}$ and the outer face at $T_2 = 50\ \si{\degreeCelsius}$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\fill[gray!20](0,0)rectangle(3,3.5);
+\draw[thick](0,0)rectangle(3,3.5);
+\node[rotate=90,font=\small] at (1.5,1.75){$k(T)=2.0/(1+0.002T)^2$};
+\draw[<->](0,-0.5)--(3,-0.5)node[midway,below,font=\small]{$L=0.08\ \mathrm{m}$};
+\node[left,font=\small] at (0,1.75){$T_1=400^\circ$C};
+\node[right,font=\small] at (3,1.75){$T_2=50^\circ$C};
+\draw[->,thick,red!70!black](3.4,1.75)--(4.4,1.75)node[right,font=\small]{$q''$};
+\end{tikzpicture}
+\caption*{Figure 1 — Plane wall with temperature-dependent conductivity.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show that for steady 1-D conduction with temperature-dependent $k$, the heat flux is $q'' = \dfrac{1}{L}\displaystyle\int_{T_2}^{T_1}k(T)\,\mathrm{d}T$.
+\item Evaluate this integral exactly using the substitution $u=1+0.002T$.
+\item Compute $q''$ and compare with the approximate result obtained by evaluating $k$ at the arithmetic mean temperature $\bar{T}=(T_1+T_2)/2$. Quantify the percentage error of the approximation.
+\end{enumerate}
+\src{Incropera et al., 7e, \S2.2.1; concept from Problems 2.3--2.5.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{10}{VH}\sectionrule
+Starting from an energy balance on a differential Cartesian control volume $\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$ within a solid undergoing transient heat conduction with uniform volumetric generation $\dot{q}'''$:
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Derive the general heat diffusion equation
+\[
+  \rho c_p\frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\!\left(k\frac{\partial T}{\partial x}\right)
+  +\frac{\partial}{\partial y}\!\left(k\frac{\partial T}{\partial y}\right)
+  +\frac{\partial}{\partial z}\!\left(k\frac{\partial T}{\partial z}\right)+\dot{q}''',
+\]
+clearly identifying the physical meaning of every term.
+\item Reduce to the form applicable to: (i) steady-state, constant $k$, no generation; (ii) constant $k$, no generation, 1-D transient; (iii) constant $k$, generation, steady-state 1-D.
+\item For case (iii) with boundary conditions $T(0)=T_1$, $T(L)=T_2$, derive the temperature distribution $T(x)$ and show that the position of maximum temperature is
+\[
+  x^* = \frac{L}{2} + \frac{k(T_1-T_2)}{\dot{q}'''L}.
+\]
+\item Numerically evaluate $T_{\max}$ for: $L=0.02\ \si{m}$, $k=15\ \si{W/mK}$, $\dot{q}'''=10^7\ \si{W/m^3}$, $T_1=T_2=100\ \si{\degreeCelsius}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S2.3--2.4 and 3.5; Holman 10e, \S2-7.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{8}{VH}\sectionrule
+Derive the heat diffusion equation in cylindrical coordinates $(r,\phi,z)$ for a material with constant properties. Apply it to find the governing ordinary differential equation for the temperature $T(r)$ in a long solid cylinder of radius $r_o$ with uniform volumetric heat generation $\dot{q}'''$ and a constant surface temperature $T_s$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+%% Cylinder cross-section
+\draw[thick,fill=orange!20](0,0)circle(1.8cm);
+\draw[->,thick,red!70!black](0.6,0.6)--+(0.9,0.9)node[right,font=\small]{$q_r$};
+\draw[->,thick,red!70!black](-0.6,0.6)--+(-0.9,0.9);
+\draw[->,thick,red!70!black](0.85,0)--+(1.0,0);
+\draw[->,thick,red!70!black](-0.85,0)--+(-1.0,0);
+\node[font=\small] at (0,0){$\dot{q}'''$};
+\draw[<->](0,-2.4)--(1.8,-2.4)node[midway,below,font=\small]{$r_o$};
+\node[above,font=\small] at (0,1.9){$T_s=\text{const}$};
+%% differential element
+\begin{scope}[xshift=5cm]
+\draw[thick,fill=gray!15](60:1.0cm)arc(60:90:1.0cm)--(0,0)--cycle;
+\draw[thick,fill=gray!15](60:1.4cm)arc(60:90:1.4cm)--(90:1.4cm)--cycle;
+\path(75:1.2cm)node[font=\scriptsize]{$\mathrm{d}V$};
+\draw[<->](60:1.0cm)arc(60:90:1.0cm)node[near start,right,font=\scriptsize]{$r\,\mathrm{d}\phi$};
+\draw[<->](1.0,0)--(1.4,0)node[midway,below,font=\scriptsize]{$\mathrm{d}r$};
+\node[right,font=\scriptsize] at (1.5,0.3){Control volume};
+\end{scope}
+\end{tikzpicture}
+\caption*{Figure 3 — Solid cylinder with generation and cylindrical differential element.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Derive: $\dfrac{1}{r}\dfrac{\mathrm{d}}{\mathrm{d}r}\!\left(r\dfrac{\mathrm{d}T}{\mathrm{d}r}\right)+\dfrac{\dot{q}'''}{k}=0$.
+\item Solve to obtain $T(r)=T_s+\dfrac{\dot{q}'''}{4k}(r_o^2-r^2)$.
+\item Evaluate $T_{\max}$ (at $r=0$) for: $r_o=0.015\ \si{m}$, $k=50\ \si{W/mK}$, $\dot{q}'''=5\times10^7\ \si{W/m^3}$, $T_s=350\ \si{\degreeCelsius}$.
+\item Find the heat flux at the surface and verify with an overall energy balance.
+\end{enumerate}
+\src{Incropera et al., 7e, \S2.3 (cylindrical coordinates); 3.5.2 (cylinder with generation).}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{5}{M}\sectionrule
+For each of the following physical situations, write the correct mathematical boundary condition in terms of temperature $T$, its normal derivative $\partial T/\partial n$, and the given parameters:
+
+\begin{enumerate}[label=(\roman*),noitemsep]
+\item An insulated surface at $x = L$.
+\item A surface at $x = 0$ exposed to a prescribed constant heat flux $q''_s$ directed \emph{into} the solid.
+\item A surface at $r = r_o$ losing heat by convection to fluid at $T_\infty$ with coefficient $h$.
+\item A perfect thermal contact between two materials at $x = \xi$: material~1 ($k_1$) for $x<\xi$, material~2 ($k_2$) for $x>\xi$.
+\item A surface at $y = 0$ losing heat by radiation to a large enclosure at $T_{\mathrm{sur}}$, surface emissivity $\varepsilon$.
+\end{enumerate}
+
+For each case, state whether it is a Dirichlet, Neumann, or Robin (mixed) boundary condition.
+\src{Incropera et al., 7e, \S2.4; Holman 10e, \S2-2.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{8}{VH}\sectionrule
+A two-layer plane wall has the following properties:
+\begin{itemize}[noitemsep]
+\item Layer 1 ($0\le x\le L_1=0.03\ \si{m}$): $k_1=1.5\ \si{W/mK}$, uniform heat generation $\dot{q}'''_1=2\times10^5\ \si{W/m^3}$.
+\item Layer 2 ($L_1\le x\le L_1+L_2=0.09\ \si{m}$): $k_2=0.5\ \si{W/mK}$, no generation.
+\end{itemize}
+Boundary conditions: $T_1(0)=100\ \si{\degreeCelsius}$; outer face of Layer 2 is perfectly insulated.
+Layers are in perfect thermal contact at $x=L_1$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\fill[orange!20](0,0)rectangle(2,3);\fill[gray!20](2,0)rectangle(5,3);
+\draw[thick](0,0)rectangle(5,3);\draw[thick](2,0)--(2,3);
+%% Labels
+\node[rotate=90,font=\small] at (1,1.5){Layer 1 ($k_1$, $\dot{q}_1'''$)};
+\node[rotate=90,font=\small] at (3.5,1.5){Layer 2 ($k_2$, no gen.)};
+\draw[<->](0,-0.5)--(2,-0.5)node[midway,below,font=\small]{$L_1=0.03\ \mathrm{m}$};
+\draw[<->](2,-0.5)--(5,-0.5)node[midway,below,font=\small]{$L_2=0.06\ \mathrm{m}$};
+\node[left,font=\small] at (0,1.5){$T=100^\circ$C};
+%% Insulated right face
+\draw[pattern=north east lines,pattern color=gray!60](5,0)rectangle(5.3,3);
+\node[right,font=\small] at (5.3,1.5){Insulated};
+\end{tikzpicture}
+\caption*{Figure 5 — Two-layer wall with heat generation in Layer 1 and insulated outer face.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Write the governing ODEs and all boundary/interface conditions.
+\item Show that the insulated outer face requires $\mathrm{d}T_2/\mathrm{d}x=0$, implying $T_2$ is uniform, and find this temperature.
+\item Find $T_1(x)$ across Layer~1 and determine the maximum temperature in the system.
+\item Sketch the complete temperature distribution, labelling all key values.
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S2.3--2.4 and 3.1 (composite wall with generation).}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{6}{H}\sectionrule
+In a 2-D steady-state conduction problem, a proposed temperature distribution is
+$T(x,y) = 100 - 50x^2 + 20y^2$~\si{\degreeCelsius}, with $x$, $y$ in metres, in a material with $k = 10\ \si{W/mK}$.
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Test whether this distribution satisfies the 2-D Laplace equation (zero generation, steady state). What is the volumetric heat generation rate $\dot{q}'''$ required for $T(x,y)$ to be a valid steady-state solution?
+\item Compute the heat flux vector $\bm{q}''=(q_x'',\,q_y'')$ at the point $(x,y)=(1\ \si{m},\;2\ \si{m})$.
+\item Determine the magnitude and direction of the net heat flux at that point.
+\item At the same point, what angle does the heat flux vector make with the $x$-axis?
+\end{enumerate}
+\src{Incropera et al., 7e, \S2.1 and 2.3 (multidimensional Fourier's law and Poisson equation).}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{8}{VH}\sectionrule
+A large concrete wall (thickness $L = 0.30\ \si{m}$, $k = 1.0\ \si{W/mK}$, $\rho=2200\ \si{kg/m^3}$, $c_p=880\ \si{J/kgK}$) is initially at a uniform temperature $T_i=15\ \si{\degreeCelsius}$.
+At $t=0$, one face is subjected to a sudden constant heat flux $q''_s=600\ \si{W/m^2}$ while the other face remains at $T=15\ \si{\degreeCelsius}$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.90]
+\fill[gray!25](0,0)rectangle(4,3);
+\draw[thick](0,0)rectangle(4,3);
+%% heat flux arrow
+\draw[->,thick,red!80!black,line width=1.5pt](-1.5,1.5)--(-0.05,1.5)
+  node[near start,above,font=\small]{$q''_s=600\ \mathrm{W/m^2}$};
+%% cold side
+\node[right,font=\small] at (4.1,1.5){$T=15^\circ$C (fixed)};
+%% Time label
+\node[below,font=\small] at (2,-0.3){$L=0.30\ \mathrm{m}$,\quad $\alpha=k/\rho c_p$};
+%% Penetration depth
+\draw[dashed,blue!60!black,thick](1.2,0)--(1.2,3);
+\node[above,blue!60!black,font=\scriptsize] at (1.2,3.1){$\delta(t)=2\sqrt{\alpha t}$};
+\end{tikzpicture}
+\caption*{Figure 7 — Concrete wall with sudden heat flux on the left and fixed temperature on the right.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Write the governing PDE, initial condition, and both boundary conditions for $T(x,t)$.
+\item Calculate the thermal diffusivity $\alpha$ and interpret its physical meaning.
+\item Using the thermal penetration depth concept $\delta(t)=2\sqrt{\alpha t}$, estimate the time $t^*$ at which the thermal disturbance first reaches the cold face.
+\item At $t=t^*/4$, estimate the surface temperature $T(0,t)$ using the semi-infinite solid solution: $T(0,t)-T_i = 2q''_s\sqrt{\alpha t/\pi}\,/k$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S2.3--2.4 and 5.7 (semi-infinite solid); Holman 10e, \S4-3.}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{6}{H}\sectionrule
+In a guarded hot-plate apparatus (Figure~8), a thin disk sample ($t = 2.0\ \si{mm}$) of an unknown ceramic is sandwiched between two stainless steel guard blocks ($k_{\mathrm{ss}}=15.0\ \si{W/mK}$).
+Under steady conditions, thermocouples record the following readings:
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Location & Distance from interface & Temperature \\\midrule
+Upper guard block & 10 mm above upper surface & $98.0\ \si{\degreeCelsius}$\\
+Upper sample surface & — & $70.0\ \si{\degreeCelsius}$\\
+Lower sample surface & — & $30.0\ \si{\degreeCelsius}$\\
+Lower guard block & 10 mm below lower surface & $2.0\ \si{\degreeCelsius}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the heat flux $q''$ from the temperature gradient in the upper guard block.
+\item Find the thermal conductivity $k_{\mathrm{sample}}$ of the ceramic.
+\item Verify the result using the temperature gradient in the lower guard block.
+\item If contact resistance $R''_c = 5\times10^{-4}\ \si{m^2 K/W}$ is present at both sample surfaces, correct the sample conductivity calculation.
+\end{enumerate}
+\src{Incropera et al., 7e, \S2.2.2 (thermal conductivity measurement); Holman 10e, \S1-2.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{5}{M}\sectionrule
+Thermal diffusivity governs the speed at which a thermal disturbance propagates.
+Using $\alpha = k/(\rho c_p)$ and the penetration depth $\delta = 2\sqrt{\alpha t}$, complete the following for the four materials listed:
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Material & $k$ (W/mK) & $\rho$ (kg/m$^3$) & $c_p$ (J/kgK) & $\alpha$ (m$^2$/s)\\\midrule
+Copper & 401 & 8933 & 385 & ?\\
+Stainless steel 316 & 13.4 & 8000 & 502 & ?\\
+Concrete (normal) & 1.0 & 2200 & 880 & ?\\
+Hardwood (oak) & 0.17 & 720 & 1255 & ?\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Complete the table by calculating $\alpha$ for each material.
+\item Find $\delta$ after $t=1\ \si{hour}$ of heating for each material.
+\item Determine the time required for $\delta=0.10\ \si{m}$ in each material.
+\item Explain why a wooden handle on a metal pot feels less hot than the metal body, using the concept of thermal effusivity $e = \sqrt{k\rho c_p}$.
+\end{enumerate}
+\src{Incropera et al., 7e, Table A.1; \S\S2.2.3--2.2.5; Holman 10e, \S1-2.}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{8}{VH}\sectionrule
+A thick-walled hollow sphere ($r_1=0.05\ \si{m}$, $r_2=0.10\ \si{m}$, $k=1.0\ \si{W/mK}$) has inner surface maintained at $T_1=200\ \si{\degreeCelsius}$ and outer surface at $T_2=20\ \si{\degreeCelsius}$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+\draw[thick,fill=gray!20](0,0)circle(2.4cm);
+\draw[thick,fill=white](0,0)circle(1.2cm);
+\draw[dashed](0,0)--(2.4,0);
+\draw[<->](0,0)--(1.2,0)node[midway,above,font=\small]{$r_1$};
+\draw[<->](0,0)--(0,-2.4)node[midway,right,font=\small]{$r_2$};
+\node[font=\small] at (0,0.0){\small cavity};
+\node[font=\small,above] at (1.3,0.7){\small $T_1=200^\circ$C};
+\node[font=\small,right] at (2.1,1.0){\small $T_2=20^\circ$C};
+\foreach \angle in {30,60,90,120,150,210,240,270,300,330}{
+  \draw[->,red!60!black,line width=1pt](\angle:1.2cm)--(\angle:1.9cm);
+}
+\end{tikzpicture}
+\caption*{Figure 10 — Hollow sphere: heat flows radially outward.}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Starting from the spherical-coordinate form of the diffusion equation, derive the governing ODE for $T(r)$ and solve to get $T(r)=A+B/r$ with appropriate constants.
+\item Apply boundary conditions to find the complete $T(r)$ expression in terms of $r_1$, $r_2$, $T_1$, $T_2$.
+\item Compute the total heat transfer rate $Q$ and the thermal resistance of the sphere $R_{\mathrm{sph}}$.
+\item Determine the heat fluxes $q''(r_1)$ and $q''(r_2)$ and verify that energy is conserved.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.3.2 (spherical shell); derivation from \S2.3.}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{8}{VH}\sectionrule
+A long solid cylinder ($r_o=0.015\ \si{m}$, $k=50\ \si{W/mK}$) represents a nuclear fuel rod generating $\dot{q}'''=5\times10^7\ \si{W/m^3}$ uniformly. Its outer surface is at $T_s=350\ \si{\degreeCelsius}$.
+
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Using the result from Question 3, compute $T_{\max}$ at the centreline.
+\item Find the radial position $r_{0.9}$ where $T=T_s+0.9(T_{\max}-T_s)$ and interpret physically.
+\item The fuel rod is cooled by pressurised water ($h=20{,}000\ \si{W/m^2 K}$, $T_\infty=300\ \si{\degreeCelsius}$). Find the actual surface temperature $T_s$ from an energy balance and recompute $T_{\max}$.
+\item At the revised $T_{\max}$, comment on whether the UO$_2$ fuel is at risk (melting point $\approx 2865\ \si{\degreeCelsius}$). The fuel rod in this problem is metallic; UO$_2$ analysis is for context only.
+\end{enumerate}
+\src{Incropera et al., 7e, \S3.5.2; Holman 10e, \S2-7.}
+
+\bigskip
+\newpage
+
+%% ======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} \emph{Temperature-dependent $k$.}
+
+(a) From steady-state Fourier's law: $k\,\mathrm{d}T/\mathrm{d}x = -q''$ (constant). Separate and integrate from $x=0$ to $L$; yields $q''L = \int_{T_2}^{T_1}k(T)\,\mathrm{d}T$.
+
+(b) Let $u=1+0.002T$, $\mathrm{d}T=\mathrm{d}u/0.002$:
+\[ \int_{T_2=50}^{T_1=400}\!\frac{2}{(1+0.002T)^2}\,\mathrm{d}T = 1000\!\int_{1.1}^{1.8}\!\frac{\mathrm{d}u}{u^2} = 1000\!\left[-\frac{1}{u}\right]_{1.1}^{1.8} = 1000\!\left(\frac{1}{1.1}-\frac{1}{1.8}\right)=1000\times0.3535=353.5\]
+$\boxed{q'' = 353.5/0.08 = 4419\ \si{W/m^2}}$
+
+(c) $\bar{T}=225\ \si{\degreeCelsius}$; $k(\bar{T})=2/(1.45)^2=0.9513\ \si{W/mK}$;
+$q''_{\mathrm{mean}}=0.9513\times350/0.08=4162\ \si{W/m^2}$.
+Error $=(4419-4162)/4419=\mathbf{5.8\%}$ — significant for non-linear $k(T)$.
+
+\medskip\textbf{Q2.} \emph{Heat diffusion equation.}
+
+(a) Energy balance: $\dot{E}_{\mathrm{in}}-\dot{E}_{\mathrm{out}}+\dot{E}_{\mathrm{gen}}=\dot{E}_{\mathrm{st}}$; expand each face of the control volume and divide by $\mathrm{d}V\,\mathrm{d}t$.
+
+(c) Integrating $\mathrm{d}^2T/\mathrm{d}x^2=-\dot{q}'''/k$ twice:
+$T(x) = T_1+(T_2-T_1)\dfrac{x}{L}+\dfrac{\dot{q}'''}{2k}\left(\dfrac{x^2}{L}-x\right)$;
+max at $x^*$ from $\mathrm{d}T/\mathrm{d}x=0$.
+
+(d) $T_1=T_2=100\ \si{\degreeCelsius}$, $x^*=L/2$:
+$T_{\max}=100+\dot{q}'''L^2/(8k)=100+10^7\times0.0004/(8\times15)=100+33.3=\boxed{133.3\ \si{\degreeCelsius}}$
+
+\medskip\textbf{Q3.} \emph{Cylinder with generation.}
+
+(b) Integrate twice: $T(r)=T_s+\dfrac{\dot{q}'''}{4k}(r_o^2-r^2)$.
+
+(c) $T_{\max}=350+\dfrac{5\times10^7}{4\times50}(0.015)^2=350+5\times10^7\times2.25\times10^{-4}/200=350+56.25=\boxed{406.25\ \si{\degreeCelsius}}$
+
+(d) $q''(r_o)=\dot{q}'''r_o/2=5\times10^7\times0.015/2=375{,}000\ \si{W/m^2}$.
+Check: $Q'=\dot{q}'''\pi r_o^2=5\times10^7\times\pi\times0.000225=35{,}343\ \si{W/m}$; $q''(r_o)\times2\pi r_o=375000\times0.09425=35{,}344\ \si{W/m}\ \checkmark$
+
+\medskip\textbf{Q4.} Boundary conditions:
+(i) $\partial T/\partial x|_{x=L}=0$ (Neumann, homogeneous);
+(ii) $-k\,\partial T/\partial x|_{x=0}=-q''_s$ (Neumann, non-homogeneous; heat into solid requires $-k\partial T/\partial n = -q''_s$, sign convention depends on outward normal);
+(iii) $-k\,\partial T/\partial r|_{r=r_o}=h(T-T_\infty)$ (Robin);
+(iv) $T_1(\xi^-)=T_2(\xi^+)$ and $k_1\partial T_1/\partial x|_{\xi^-}=k_2\partial T_2/\partial x|_{\xi^+}$ (interface conditions);
+(v) $-k\,\partial T/\partial y|_{y=0}=\varepsilon\sigma(T^4-T_{\mathrm{sur}}^4)$ (Robin, nonlinear).
+
+\medskip\textbf{Q5.} \emph{Two-layer wall.}
+
+Layer 2 ODE: $\mathrm{d}^2T_2/\mathrm{d}x^2=0$. Insulated face: $\mathrm{d}T_2/\mathrm{d}x|_{L_1+L_2}=0$. So $T_2=\text{const}$.
+Interface: flux continuity. Layer 1: $\mathrm{d}T_1/\mathrm{d}x|_{L_1}=0$ (from $k_1\mathrm{d}T_1/\mathrm{d}x=k_2\times0=0$).
+$T_1(x)=-\dfrac{\dot{q}'''_1}{2k_1}x^2+C_1 x+100$; $\mathrm{d}T_1/\mathrm{d}x|_{0.03}=0\Rightarrow C_1=\dot{q}'''_1 L_1/k_1=4000$.
+$T_1(0.03)=-66667\times0.0009+4000\times0.03+100=-60+120+100=\boxed{160\ \si{\degreeCelsius}}$.
+$T_{\max}$ occurs at $x=L_1=0.03\ \si{m}$: $T_{\max}=160\ \si{\degreeCelsius}$.
+
+\medskip\textbf{Q6.} \emph{2-D Laplace check.}
+$\partial^2T/\partial x^2=-100$; $\partial^2T/\partial y^2=+40$; sum $=-60\neq0$.
+$\dot{q}'''=-k\nabla^2T=-10\times(-60)=\mathbf{600\ \si{W/m^3}}$.
+$q_x''=-k(-100x)=1000x=1000\ \si{W/m^2}$ at $x=1$;
+$q_y''=-k(40y)=-800\ \si{W/m^2}$ at $y=2$.
+$|\bm{q}''|=\sqrt{1000^2+800^2}=\mathbf{1281\ \si{W/m^2}}$; angle $\theta=\arctan(-800/1000)=-38.7°$ from $x$-axis.
+
+\medskip\textbf{Q7.} \emph{Thermal penetration in concrete.}
+$\alpha=1.0/(2200\times880)=5.165\times10^{-7}\ \si{m^2/s}$.
+$\delta=L=0.30\ \si{m}$: $t^*=(0.15)^2/\alpha=0.0225/5.165\times10^{-7}=\boxed{43{,}564\ \si{s}\approx12.1\ \si{h}}$.
+At $t=t^*/4=10{,}891\ \si{s}$: $T(0,t)-15=2\times600\times\sqrt{5.165\times10^{-7}\times10891/\pi}/1.0$
+$=1200\times\sqrt{1.787\times10^{-3}/\pi}=1200\times\sqrt{5.688\times10^{-4}}=1200\times0.02385=28.6\ \si{\degreeCelsius}$;
+$T(0)=43.6\ \si{\degreeCelsius}$.
+
+\medskip\textbf{Q8.} \emph{Guarded hot-plate.}
+$q''=15.0\times(98-70)/0.010=\mathbf{42{,}000\ \si{W/m^2}}$.
+$k_{\mathrm{sample}}=q''\times t/(T_{\mathrm{top}}-T_{\mathrm{bot}})=42000\times0.002/40=\mathbf{2.10\ \si{W/mK}}$.
+Lower guard: $q''=15\times(30-2)/0.010=42{,}000\ \si{W/m^2}\ \checkmark$.
+With contact resistance: effective $t/k$ changes: $t/k_{\mathrm{eff}}=(T_{\mathrm{top}}-T_{\mathrm{bot}})/q''-2R''_c=40/42000-10^{-3}=9.524\times10^{-4}-10^{-3}=-4.76\times10^{-5}$... contact resistances are smaller than the sample, so the sample $k$ correction is negligible here (contact $\Delta T=q''\times R''_c=42000\times5\times10^{-4}=21\ \si{\degreeCelsius}$ each --- quite significant in this case; actual $T$ drop across sample $=40-2\times21=-2\ \si{\degreeCelsius}$, which is non-physical). This shows thermocouples must be placed directly on sample surfaces to avoid contact-resistance errors in the measurement.
+
+\medskip\textbf{Q9.} \emph{Thermal diffusivity comparison.}
+Cu: $\alpha=401/(8933\times385)=1.165\times10^{-4}\ \si{m^2/s}$; $\delta(1\,\mathrm{h})=2\sqrt{1.165\times10^{-4}\times3600}=1.296\ \si{m}$.
+SS: $\alpha=13.4/(8000\times502)=3.337\times10^{-6}\ \si{m^2/s}$; $\delta=0.219\ \si{m}$.
+Concrete: $\alpha=5.165\times10^{-7}\ \si{m^2/s}$; $\delta=0.0862\ \si{m}$.
+Oak: $\alpha=0.17/(720\times1255)=1.880\times10^{-7}\ \si{m^2/s}$; $\delta=0.0520\ \si{m}$.
+Time for $\delta=0.10\ \si{m}$: $t=(0.05)^2/\alpha$.
+Cu: 21.5~s; SS: 749~s; Concrete: 4840~s (1.34~h); Oak: 13{,}297~s (3.69~h).
+
+\medskip\textbf{Q10.} \emph{Hollow sphere.}
+$R_{\mathrm{sph}}=(r_2-r_1)/(4\pi k r_1 r_2)=(0.05)/(4\pi\times1.0\times0.05\times0.10)=0.05/0.06283=\boxed{0.796\ \si{K/W}}$;
+$Q=(T_1-T_2)/R=(180)/0.796=\boxed{226.1\ \si{W}}$.
+$q''(r_1)=Q/(4\pi r_1^2)=226.1/(4\pi\times0.0025)=\boxed{7196\ \si{W/m^2}}$;
+$q''(r_2)=226.1/(4\pi\times0.01)=\boxed{1799\ \si{W/m^2}}$.
+
+\medskip\textbf{Q11.} \emph{Nuclear fuel rod.}
+(a) $T_{\max}=350+\dot{q}'''r_o^2/(4k)=350+5\times10^7\times(0.015)^2/(4\times50)=350+56.25=\boxed{406.25\ \si{\degreeCelsius}}$.
+(c) Energy balance: $q'=\dot{q}'''\pi r_o^2=5\times10^7\times\pi\times2.25\times10^{-4}=35{,}343\ \si{W/m}$.
+$T_s=T_\infty+q'/(h\times2\pi r_o)=300+35343/(20000\times2\pi\times0.015)=300+35343/1884.96=300+18.75=\boxed{318.75\ \si{\degreeCelsius}}$.
+$T_{\max}=318.75+56.25=\boxed{375\ \si{\degreeCelsius}}$ (well below metallic melting points).
+
+\sectionrule
+\begin{center}\small\textit{End of Chapter 2 Practice Sheet. — Incropera et al.\ 7e, Ch.~2; Holman 10e, Ch.~1--2.}\end{center}
+\end{document}

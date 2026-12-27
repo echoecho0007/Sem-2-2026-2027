@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {launch} from './qa-helpers.mjs';
-import {practiceSheets} from '../browser-stage/practice-sheets-registry.mjs';
+import {practiceSheets,practiceComplete} from '../browser-stage/practice-sheets-registry.mjs';
 const expected=['AML2050','AML2060','AML2070','AML2080','ELL1000','PYL1002'];
 const codes=Object.keys(practiceSheets);if(process.env.AH_FINAL_RELEASE==='1')assert.deepEqual([...codes].sort(),expected);
 if(!codes.length){console.log('No actual imported Practice Sheets available; actual-PDF validation deferred.');process.exit(0)}
@@ -12,7 +12,7 @@ try{
  for(const code of codes){
   await q.open(code);await q.nav('Notes');await page.locator('main .ci-row').first().waitFor();
   const titles=await page.locator('main .ci-title').allTextContents();
-  await q.nav('Practice sheets');await page.locator('main .ci-row').first().waitFor();assert.deepEqual(await page.locator('main .ci-title').allTextContents(),titles);
+  await q.nav('Practice sheets');await page.locator('main .ci-row').first().waitFor();assert.deepEqual(await page.locator('main .ci-title').allTextContents(),practiceSheets[code].map((m,i)=>m.useSourceTitle?m.sourceTitle:titles[i]));
   for(const [i,m] of practiceSheets[code].entries()){
    await page.locator('main .ci-row').nth(i).click();await page.locator('.practice-original-page[data-rendered=true]').first().waitFor({timeout:20000});
    assert.equal(await page.locator('.practice-page-slot').count(),m.pages);
@@ -25,6 +25,12 @@ try{
    if(i===0)await page.screenshot({path:'qa-screenshots/practice-sheets/imported/'+code+'-light.png'});
    await page.emulateMedia({colorScheme:'dark'});await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
    await page.evaluate(()=>window.academicBack());await page.locator('main .ci-row').first().waitFor();total++;
+  }
+  if(practiceComplete[code]){
+   await page.getByRole('button',{name:'Original complete PDF ›',exact:true}).click();
+   await page.locator('.practice-original-page[data-rendered=true]').first().waitFor({timeout:20000});
+   assert.equal(await page.locator('.practice-page-slot').count(),practiceComplete[code].pages);
+   await page.evaluate(()=>window.academicBack());await page.locator('main .ci-row').first().waitFor();
   }
   console.log('PASS '+code+' '+practiceSheets[code].length+' real chapter PDFs');
  }

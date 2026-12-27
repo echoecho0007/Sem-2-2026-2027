@@ -1,0 +1,413 @@
+\input{../preamble}
+\def\chaptitle{Module 7 --- Measurement Devices, Transducers and Intermediate Elements}
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+  {\normalsize Department of Applied Mechanics}\\[6pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  {\large\textbf{AML2060 --- Experimental Measurements}}\\[2pt]
+  {\normalsize\textbf{Practice Problem Set --- Module 7}}\\[2pt]
+  {\normalsize Measurement Devices, Transducers and Intermediate Elements}\\[4pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  \begin{tabular}{@{}lll@{}}
+    Questions: 12 & Total Marks: 64 & Maximum Time: 2.5 hours\\
+  \end{tabular}\\[2pt]
+  \textit{Source: Nakra \& Chaudhry 4e, Chs.\,4--5;\quad Holman 7e, Ch.\,4;\quad
+          Doebelin \& Manik, Ch.\,2}
+\end{center}
+
+\vspace{4pt}
+\noindent\textit{Levels: Foundational / Advanced / Challenging / Exceptional.}
+\vspace{4pt}
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+Generalised measurement system and transducer classification.
+\begin{parts}
+  \item Draw and label the generalised measurement system with five
+        functional stages: measurand, sensor/transducer, signal conditioner,
+        data presenter, and observer/controller.
+  \item Distinguish \emph{active} (self-generating) transducers from
+        \emph{passive} (modulating) transducers. Give two examples of each.
+  \item Classify each of the following as active or passive:
+        (i) thermocouple; (ii) strain gauge; (iii) piezoelectric accelerometer;
+        (iv) capacitive displacement sensor; (v) LVDT.
+  \item State the \emph{loading effect} problem in measurement systems and
+        explain how it is quantified.
+\end{parts}
+
+\soln
+(a) Block diagram: measurand $\to$ sensor/transducer $\to$ signal conditioner
+(amplifier, filter, A/D) $\to$ data presenter (display/recorder) $\to$ observer/controller.
+Feedback or control output may return from controller to process.
+
+(b) Active (self-generating): generate output EMF or charge directly from energy
+in the measurand; require no external power.
+Examples: thermocouple (Seebeck EMF), piezoelectric crystal (charge on deformation).
+Passive (modulating): modulate an externally supplied excitation; require power.
+Examples: strain gauge (resistance change), RTD (resistance change), LVDT (inductance change).
+
+(c) (i) Thermocouple: \textbf{active}; (ii) Strain gauge: \textbf{passive};
+(iii) Piezoelectric: \textbf{active}; (iv) Capacitive: \textbf{passive};
+(v) LVDT: \textbf{passive}.
+
+(d) Loading effect: drawing energy from the measured system alters the quantity
+being measured. Quantified as:
+$\text{Loading error}=\dfrac{V_s-V_m}{V_s}\times100\%=\dfrac{R_s}{R_s+R_i}\times100\%$
+where $R_s$ is source impedance and $R_i$ is instrument input impedance.
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+Resistive transducers: potentiometer and strain gauge.
+\begin{parts}
+  \item A linear potentiometer (total resistance $R_T=5\;\text{k}\Omega$,
+        total travel $L_T=100$\,mm) is excited at $V_s=10$\,V.
+        Calculate the sensitivity (V/mm) and the output at $x=35$\,mm.
+  \item Show that when a load resistance $R_L$ is connected across the
+        potentiometer output, the actual output is:
+        $V_o=V_s\dfrac{(x/L_T)R_L/R_T}{(x/L_T)(1-x/L_T)+R_L/R_T}$.
+        Calculate $V_o$ at $x=50$\,mm if $R_L=5\;\text{k}\Omega$.
+  \item Compare this with the unloaded output and calculate the loading error.
+  \item State the minimum $R_L/R_T$ ratio to keep loading error below $1\%$.
+\end{parts}
+
+\soln
+(a) Sensitivity $=V_s/L_T=10/100=\mathbf{0.1}$\,V/mm.
+At $x=35$: $V_o=V_s x/L_T=10\times35/100=\mathbf{3.5}$\,V.
+
+(b) At $x=50$\,mm ($x/L_T=0.5$), $R_L/R_T=5000/5000=1$:
+$V_o=10\times\dfrac{0.5\times1}{0.5\times0.5+1}=10\times\dfrac{0.5}{0.25+1}=10\times\dfrac{0.5}{1.25}=\mathbf{4.0}$\,V.
+
+(c) Unloaded: $V_{o,\rm unloaded}=10\times0.5=5.0$\,V.
+Loading error $=(5.0-4.0)/5.0\times100=\mathbf{20\%}$ --- severe.
+
+(d) The maximum loading error occurs at $x/L_T=0.5$.
+Error $<1\%$: $5.0-V_o<0.05$; $V_o>4.95$\,V.
+$10\times\dfrac{0.5R_L/R_T}{0.25+R_L/R_T}>4.95$;
+$5R_L/R_T>4.95(0.25+R_L/R_T)$;
+$5R_L/R_T-4.95R_L/R_T>4.95\times0.25$;
+$0.05R_L/R_T>1.2375$; $R_L/R_T>\mathbf{24.75}$.
+Thus $R_L>24.75R_T=123.75\;\text{k}\Omega$.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Inductive transducers: mutual inductance and LVDT.
+\begin{parts}
+  \item Describe the construction of an LVDT (Linear Variable Differential
+        Transformer). Draw its cross-section and electrical circuit.
+  \item Show qualitatively why the differential output voltage $V_{S1}-V_{S2}$
+        is zero at the null position and proportional to displacement $x$
+        away from null.
+  \item An LVDT is excited at $V_p=5$\,V (rms), $f=5$\,kHz. Its sensitivity
+        is $3.5$\,mV/V/mm. Calculate the output voltage for core displacement
+        of $2.5$\,mm.
+  \item State two advantages of an LVDT over a resistive potentiometer for
+        displacement measurement in an industrial environment.
+  \item Explain what \emph{null voltage} is in a practical LVDT and how
+        it is caused.
+\end{parts}
+
+\soln
+(a) Construction: central primary coil excited by AC; two identical secondary coils
+wound in opposite senses symmetrically above and below the primary; movable ferromagnetic
+core slides axially. Output: difference of secondary voltages $(V_{S1}-V_{S2})$.
+
+(b) At null: core links equally with $S_1$ and $S_2$; $V_{S1}=V_{S2}$;
+$V_{\rm out}=V_{S1}-V_{S2}=0$. If core moves by $+x$: increased coupling to $S_1$,
+decreased to $S_2$; $V_{S1}>V_{S2}$; $V_{\rm out}>0$, proportional to $x$.
+Phase reverses for $-x$.
+
+(c) Sensitivity (absolute): $3.5\times10^{-3}\times V_p=3.5\times10^{-3}\times5=0.0175$\,V/mm.
+Output: $0.0175\times2.5=\mathbf{43.75}$\,mV (rms).
+
+(d) Advantages: (i) infinite mechanical resolution (no sliding contact);
+(ii) no friction or wear, hence long service life in continuous-motion applications.
+(Also: excellent linearity, insensitive to side forces.)
+
+(e) Null voltage: a small residual output ($\approx0.1$--$1\%$ of full range) exists
+at the null position due to: unequal secondary coil winding (imperfect geometry),
+harmonics in the excitation signal, and capacitive coupling. It is out of phase
+with the main output and can be nulled electrically.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Capacitive transducers.
+\begin{parts}
+  \item Write the capacitance of a parallel-plate capacitor with area $A$,
+        gap $d$, and permittivity $\varepsilon_0\varepsilon_r$.
+        A variable-gap sensor has $A=20\;\text{cm}^2$, $d_0=1$\,mm, air gap
+        ($\varepsilon_r=1$). Calculate $C_0$.
+  \item A displacement $\delta d=0.1$\,mm changes the gap. Show that
+        $\Delta C/C_0\approx-\delta d/d_0$ for $\delta d\ll d_0$.
+        Calculate $\Delta C$.
+  \item State two non-linearities in the gap-varying type and one linearisation
+        method.
+  \item Describe the variable-area type of capacitive transducer and state
+        one advantage it has over the variable-gap type.
+\end{parts}
+
+\soln
+(a) $C=\varepsilon_0\varepsilon_r A/d$.
+$C_0=8.854\times10^{-12}\times1\times20\times10^{-4}/(1\times10^{-3})
+=8.854\times10^{-12}\times2=\mathbf{17.71}$\,pF.
+
+(b) $C=C_0d_0/(d_0+\delta d)\approx C_0(1-\delta d/d_0)$ for small $\delta d$.
+$\Delta C\approx-C_0\delta d/d_0=-17.71\times0.1/1=-\mathbf{1.771}$\,pF. \checkmark
+(Exact: $\Delta C=-17.71\times0.1/1.1=-1.610$\,pF; linearisation error$\approx9\%$.)
+
+(c) Non-linearities: (i) the inverse relationship $C\propto1/d$ gives a curved
+sensitivity; (ii) fringe effects at plate edges increase with gap.
+Linearisation: use a push-pull differential pair of capacitors:
+$C_1=C_0/(1-x)$ and $C_2=C_0/(1+x)$; the ratio $(C_1-C_2)/(C_1+C_2)=x$ --- linear.
+
+(d) Variable-area type: two plates slide past each other, changing overlap area $A$.
+$C=\varepsilon_0 A/d$; output is linear in displacement.
+Advantage: inherently linear (no $1/d$ non-linearity); can measure large displacements.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Piezoelectric transducers.
+\begin{parts}
+  \item Explain the piezoelectric effect and distinguish between the
+        direct effect (charge on applied force) and converse effect (strain
+        on applied voltage).
+  \item A quartz crystal ($d_{11}=2.3\;\text{pC/N}$, area $A=400\;\text{mm}^2$,
+        thickness $t=5$\,mm, $Y=80$\,GPa) is used as a force sensor.
+        A force $F=500$\,N is applied. Calculate:
+        (i) the charge $q$ generated;
+        (ii) the open-circuit voltage if sensor capacitance is 50\,pF.
+  \item State two limitations of piezoelectric sensors for static measurements.
+  \item Describe how a charge amplifier overcomes one of these limitations.
+\end{parts}
+
+\soln
+(a) Direct piezoelectric effect: an applied mechanical stress produces a surface
+charge $q=d F$ proportional to the force. Converse effect: an applied electric
+field produces a mechanical strain. The direct effect is used in sensors;
+the converse in actuators (ultrasonic transducers, inkjet printheads).
+
+(b)(i) $q=d_{11}\times F=2.3\times10^{-12}\times500=\mathbf{1.15}$\,nC.
+(ii) $V=q/C=1.15\times10^{-9}/(50\times10^{-12})=\mathbf{23}$\,V.
+
+(c) Limitations: (i) charge leaks through finite amplifier input resistance,
+so output drifts toward zero under a constant static force --- cannot measure
+DC or slowly varying forces. (ii) The cable capacitance adds to the sensor
+capacitance, reducing sensitivity $V=q/(C_s+C_{\rm cable})$ and requiring
+calibration for each cable length.
+
+(d) Charge amplifier: uses a high-gain op-amp with a feedback capacitor $C_f$.
+Virtual earth at the amplifier input means the cable capacitance does not affect
+the output; $V_o=-q/C_f$ regardless of cable length. The cable capacitance limitation
+is eliminated. (The drift limitation remains; only AC or transient measurements
+are reliable.)
+
+%--------------------------------------------------------------
+\Q{6}{Advanced}
+Wheatstone bridge as an intermediate element.
+\begin{parts}
+  \item Draw a Wheatstone bridge with arms $R_1$, $R_2$, $R_3$, $R_4$,
+        supply $V_{\rm ex}$, and output $V_o$. Derive the balance condition.
+  \item Show that for small changes from balance, the output is:
+        $V_o\approx\dfrac{V_{\rm ex}}{4}\left(\dfrac{\Delta R_1}{R}-\dfrac{\Delta R_2}{R}
+        +\dfrac{\Delta R_3}{R}-\dfrac{\Delta R_4}{R}\right)$.
+  \item An engineer uses a full-bridge configuration with two gauges in
+        tension ($+\varepsilon$, arms 1 and 3) and two in compression
+        ($-\varepsilon$, arms 2 and 4), $S_a=2.0$, $V_{\rm ex}=5$\,V,
+        $\varepsilon=800\;\mu\varepsilon$. Calculate $V_o$.
+  \item Explain how the bridge configuration simultaneously compensates
+        for temperature effects.
+\end{parts}
+
+\soln
+(a) $V_o=V_{\rm ex}\left(\dfrac{R_1}{R_1+R_2}-\dfrac{R_4}{R_3+R_4}\right)$.
+Balance: $R_1R_3=R_2R_4$ (both potential dividers give the same fraction).
+
+(b) Let $R_i=R+\Delta R_i$ (small $\Delta R_i$):
+$V_o\approx\dfrac{V_{\rm ex}}{4R^2}[R({\Delta R_1-\Delta R_2+\Delta R_3-\Delta R_4})]
+=\dfrac{V_{\rm ex}}{4}\left(\dfrac{\Delta R_1-\Delta R_2+\Delta R_3-\Delta R_4}{R}\right)$. \checkmark
+
+(c) $\Delta R/R=S_a\varepsilon$ for each gauge.
+Full bridge: arms 1,3 in tension ($+S_a\varepsilon$); arms 2,4 in compression ($-S_a\varepsilon$):
+$V_o=\dfrac{5}{4}(S_a\varepsilon-(-S_a\varepsilon)+S_a\varepsilon-(-S_a\varepsilon))
+=\dfrac{5}{4}(4S_a\varepsilon)=5\times2.0\times800\times10^{-6}=\mathbf{8.00}$\,mV.
+
+(d) Temperature causes all four gauges to change resistance by the same amount
+$\Delta R_T$. In the bridge formula, $\Delta R_T$ appears in all four arms
+with alternating signs: $(\Delta R_T-\Delta R_T+\Delta R_T-\Delta R_T)=0$.
+Hence temperature effects cancel exactly, leaving only the strain-induced changes.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Operational amplifier in signal conditioning.
+\begin{parts}
+  \item Derive the gain expression for (i) inverting amplifier,
+        (ii) non-inverting amplifier, (iii) differential amplifier.
+  \item An instrumentation amplifier has $R_1=100\;\Omega$, $R_G=200\;\Omega$,
+        $R_2=10\;\text{k}\Omega$. The gain of the input stage is
+        $1+2R_1/R_G$ and the output stage has unity gain ($R_2/R_2=1$).
+        Calculate the total gain.
+  \item The bridge output from Q7.6 is $V_o=8$\,mV. The instrumentation
+        amplifier output must drive a 0--10\,V ADC. Calculate the required
+        gain and check whether the calculated $G$ is achievable.
+  \item State why an instrumentation amplifier is preferred over a simple
+        differential amplifier for bridge output amplification. Mention CMRR.
+\end{parts}
+
+\soln
+(a)(i) Inverting: $V_o=-R_f/R_i\cdot V_i$.
+(ii) Non-inverting: $V_o=(1+R_f/R_i)V_i$.
+(iii) Differential: $V_o=(R_f/R_i)(V_2-V_1)$ (for matched resistors).
+
+(b) Input stage gain: $1+2R_1/R_G=1+2\times100/200=1+1=2$.
+Total gain $=2\times(R_2/R_2)=2\times1=\mathbf{2}$.
+
+(c) Required gain $=10\,000\,\text{mV}/8\,\text{mV}=1250$.
+Input stage: $1+2R_1/R_G=1250$; $2R_1/R_G=1249$; $R_G=2\times100/1249=0.160\;\Omega$.
+Very small $R_G$ is achievable with a precision resistor.
+(Alternatively: set $R_G=100/(1250-1)/2\approx0.160\;\Omega$ --- physically realisable.)
+
+(d) A simple differential amplifier requires precisely matched resistors to achieve
+high CMRR; any mismatch directly reduces CMRR and allows common-mode noise to appear
+at the output. An instrumentation amplifier uses a 3-op-amp topology: the input stage
+buffers both inputs with high impedance ($>10$\,G$\Omega$) so the source is not loaded;
+the gain is set by a single resistor $R_G$ and CMRR$>100$\,dB is achieved through
+laser-trimmed internal matching, suppressing electromagnetic interference picked up
+equally on both bridge wires.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Noise in measurement systems.
+\begin{parts}
+  \item Name and describe four fundamental noise sources in electronic
+        measurement systems. State the frequency dependence of each.
+  \item Thermal (Johnson) noise has $e_n=\sqrt{4kTRB}$\,V (rms), where
+        $k=1.38\times10^{-23}$\,J/K, $T$ temperature (K), $R$ resistance,
+        $B$ bandwidth. Calculate $e_n$ for $R=10\;\text{k}\Omega$, $T=300$\,K,
+        $B=10\;\text{kHz}$.
+  \item Define signal-to-noise ratio (SNR) in dB and calculate it for
+        a 5\,mV rms signal with the noise from (b).
+  \item State two hardware techniques to improve SNR and explain how
+        each reduces noise.
+\end{parts}
+
+\soln
+(a) (i) Thermal (Johnson/Nyquist) noise: random electron thermal motion;
+power spectral density flat (white noise); proportional to $kTR$.
+(ii) Shot noise: discrete nature of charge carriers; $i_n=\sqrt{2qI_{\rm DC}B}$;
+flat spectrum; important in photodetectors and low-current circuits.
+(iii) Flicker ($1/f$) noise: surface and interface traps in semiconductors;
+power spectral density $\propto1/f$; dominates at low frequency.
+(iv) Electromagnetic interference (EMI/pickup): capacitive/inductive coupling
+from external fields; not a fundamental source but most practically significant.
+
+(b) $e_n=\sqrt{4\times1.38\times10^{-23}\times300\times10^4\times10^4}
+=\sqrt{4\times1.38\times10^{-23}\times3\times10^9}
+=\sqrt{1.656\times10^{-13}}=\mathbf{1.287\times10^{-6}\;\text{V}=1.287\;\mu\text{V}}$.
+
+(c) SNR (dB) $=20\log_{10}(V_s/e_n)=20\log_{10}(5\times10^{-3}/1.287\times10^{-6})
+=20\log_{10}(3885)=20\times3.589=\mathbf{71.8\;\text{dB}}$.
+
+(d) (i) Low-pass filtering: limits bandwidth $B$, reducing thermal and shot noise by
+$\sqrt{B}$ for a given noise spectral density; must not remove signal frequency content.
+(ii) Shielding and twisted-pair wiring: electrostatic shielding prevents capacitive
+coupling of external electric fields; twisted pairs cancel magnetic inductive pickup
+(fields add in opposite directions in adjacent half-twists).
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+Signal conditioner design for a thermocouple system.
+
+A Type K thermocouple (sensitivity $\approx41\;\mu$V/$^\circ$C) measures
+$0$--$500\,^\circ$C. The output must drive a 12-bit ADC with $V_{\rm FS}=5$\,V.
+\begin{parts}
+  \item Calculate the thermocouple EMF span (0 to 500$^\circ$C).
+        (Use $E(500\,^\circ$C)$=20.644$\,mV from Type K tables.)
+  \item Determine the required amplifier gain to utilise the full ADC range.
+  \item An instrumentation amplifier (INA) with $G=100$ is used, plus a
+        second stage with adjustable gain $G_2$. Find $G_2$ and the total gain.
+  \item Calculate the ADC resolution in $^\circ$C (1 LSB).
+  \item Identify two signal conditioning challenges specific to thermocouple
+        measurement and state the hardware solution for each.
+\end{parts}
+
+\soln
+(a) EMF span: $E(500\,^\circ$C$)-E(0\,^\circ$C$)=20.644-0=\mathbf{20.644}$\,mV.
+
+(b) Required gain $=5\,000\,\text{mV}/20.644\,\text{mV}=\mathbf{242.2}$.
+
+(c) First stage $G_1=100$; second stage $G_2=242.2/100=\mathbf{2.42}$.
+Total $G=100\times2.42=\mathbf{242}$.
+
+(d) ADC resolution: $5\,\text{V}/2^{12}=1.221\,\text{mV}/\text{LSB}$ (after amplification).
+Equivalent temperature: $1.221\,\text{mV}/(G\times41\,\mu\text{V}/^\circ\text{C})
+=1.221\times10^{-3}/(242\times41\times10^{-6})=1.221\times10^{-3}/9.922\times10^{-3}
+=\mathbf{0.123\,^\circ\text{C/LSB}}$.
+
+(e) Challenge 1: Cold junction compensation. The reference junction is at ambient,
+not $0\,^\circ$C. Solution: measure ambient with a semiconductor temperature sensor
+(e.g.\ AD590) integrated on the same IC as the INA; software adds $E(T_{\rm ambient})$.
+Challenge 2: Electromagnetic interference on long thermocouple leads.
+Solution: use shielded, twisted-pair extension-grade leads; add an RC low-pass filter
+at the amplifier input (cut-off $\approx10$\,Hz) to suppress $50/60$\,Hz pickup.
+
+%--------------------------------------------------------------
+\Q{8}{Exceptional}
+Complete measurement system design and validation.
+
+Design a measurement system to record the dynamic displacement of a machine
+tool slide ($\pm10$\,mm range, frequencies 0--200\,Hz) with better than 1\%
+accuracy and $<0.05$\,mm resolution.
+\begin{parts}
+  \item Select the appropriate transducer type and justify the selection
+        against the specifications.
+  \item Specify the signal conditioning chain: list each stage, its function,
+        and typical component.
+  \item Determine the minimum ADC resolution (number of bits) needed to
+        achieve $<0.05$\,mm resolution over the $\pm10$\,mm range.
+  \item Determine the minimum sampling rate by applying the Nyquist criterion
+        to the 200\,Hz bandwidth.
+  \item Compile a complete error budget for the system including transducer,
+        amplifier, ADC, and cable noise contributions. Assess whether the
+        $<1\%$ accuracy requirement is met.
+\end{parts}
+
+\soln
+(a) Selected transducer: \textbf{LVDT} (Linear Variable Differential Transformer).
+Justification: (i) range $\pm10$\,mm is well within typical LVDT linear range
+($\pm10$--$\pm50$\,mm); (ii) infinite resolution --- no sliding contact friction;
+(iii) excellent linearity ($<0.5\%$ FS); (iv) robust construction for machine-tool
+environment (vibration, coolant splash); (v) frequency response up to several kHz
+--- adequate for 200\,Hz. Alternative (optical encoder) would need a rack, adding
+mechanical complexity.
+
+(b) Signal conditioning chain:
+\begin{enumerate}[label=(\roman*),leftmargin=1.6em]
+  \item LVDT excitation oscillator: 5\,V rms, $f_{\rm carrier}=5$\,kHz (sine wave generator or dedicated IC, e.g.\ AD598).
+  \item Phase-sensitive demodulator: extracts amplitude and direction of displacement from carrier signal; yields DC output proportional to position (AD598 provides this function).
+  \item Low-pass filter: Butterworth 4th order, $f_c=300$\,Hz ($1.5\times200$\,Hz) to remove residual carrier and suppress aliasing.
+  \item Instrumentation amplifier: gain set to bring $\pm10$\,mm to $\pm5$\,V (5\,V FS ADC); $G=5\,\text{V}/10\,\text{mV per mm}\times\text{sensitivity}$.
+  \item ADC: 12-bit (or higher), bipolar input $\pm5$\,V, sample rate $\geq500$\,samples/s.
+\end{enumerate}
+
+(c) Resolution: $0.05$\,mm over $20$\,mm span $=0.05/20=0.25\%$ FS.
+Number of bits: $2^n>1/0.0025=400$; $n>\log_2(400)=8.64\to$ minimum \textbf{9 bits}.
+Practical choice: 12-bit (resolution $20\,\text{mm}/4096=4.9\;\mu$m $\ll$ 0.05\,mm).
+
+(d) Nyquist: minimum sampling rate $=2\times200=400$\,samples/s.
+Practical: use $\geq500$\,samples/s (25\% margin); 1\,kS/s commonly specified.
+
+(e) Error budget (contributions as \% FS = 20\,mm):
+LVDT non-linearity: 0.25\%\,FS $\to0.05$\,mm.
+Amplifier gain drift ($0.05\%/^\circ$C, $\Delta T=10\,^\circ$C): 0.5\%.
+ADC quantisation (12-bit): 1\,LSB$=0.0049$\,mm$=0.025\%$.
+Cable noise (after filtering): $<0.01\%$.
+RSS total: $\sqrt{0.25^2+0.5^2+0.025^2+0.01^2}=\sqrt{0.3202}=0.566\%\,\text{FS}$.
+Absolute: $0.566\%\times20=0.113$\,mm.
+\textbf{This exceeds the 0.05\,mm (0.25\% FS) resolution requirement but meets
+the 1\% accuracy requirement} ($0.566\%<1\%$). To meet 0.25\% accuracy: improve
+amplifier (use ratiometric measurement or better temperature compensation) and
+select a more linear LVDT ($<0.1\%$ FS).
+
+\end{document}

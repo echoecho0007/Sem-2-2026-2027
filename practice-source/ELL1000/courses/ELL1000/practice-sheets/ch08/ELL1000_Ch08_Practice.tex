@@ -1,0 +1,355 @@
+% ELL1000 — Chapter 8: Electrical Machines and Motors
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{mathptmx}\usepackage{amsmath,amssymb}\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}},per-mode=symbol}
+\usepackage{circuitikz}\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}\usepackage{booktabs}\usepackage{fancyhdr}
+\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textbf{ELL1000} — Introduction to Electrical Engineering}
+\fancyhead[R]{\small IIT Delhi}
+\fancyfoot[L]{\small Chapter 8 Practice Sheet}\fancyfoot[C]{\small\textit{For Academic Use Only}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+\newcommand{\qmarks}[1]{\hfill[\textit{#1 marks}]}
+\newcommand{\qdiff}[1]{\quad\textbf{[#1]}}
+\newcommand{\qref}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\separator}{\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}}
+\newcounter{qnum}
+\newcommand{\question}[3]{\refstepcounter{qnum}\vspace{8pt}\noindent\textbf{Question \theqnum.}\qdiff{#1}\qmarks{#2}\\[3pt]#3}
+\begin{document}
+\begin{center}
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+{\normalsize Department of Electrical Engineering}\\[6pt]
+\rule{\linewidth}{1pt}\\[4pt]
+{\LARGE\textbf{ELL1000 — Introduction to Electrical Engineering}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 8}}\\[2pt]
+{\large\textit{Electrical Machines and Motors}}\\[4pt]
+\rule{\linewidth}{1pt}
+\end{center}
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Questions:} 13 &\textbf{Total Marks:} 103 &\textbf{Difficulty:} Hard -- Very Hard\\[2pt]
+\multicolumn{3}{l}{\textbf{Textbook:} Hughes 10th ed., Ch.\ 35, 38, 41--42 (\S\S{}35.1--35.11, 38.1--38.5, 41.1--41.6, 42.1--42.7)}
+\end{tabular}
+\end{center}
+\vspace{2pt}\noindent\textit{Difficulty: \textbf{[H]} Hard\quad\textbf{[VH]} Very Hard}\separator
+
+\question{H}{7}{%
+Explain the \textbf{energy conversion} principle in electrical machines using the following data: a motor converts \SI{10}{\kilo\watt} of electrical input power to mechanical output of \SI{8.5}{\kilo\watt} at \SI{1440}{r/min}.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{efficiency} and total losses.
+  \item Find the \textbf{useful torque} at the output shaft.
+  \item If the mechanical losses (friction, windage) are \SI{300}{\watt}, determine the \textbf{electromagnetic torque} developed in the air gap.
+  \item Sketch the \textbf{power-flow diagram} for a motor, labelling: input power, stator copper loss, iron loss, air-gap power, rotor copper loss, mechanical loss, and output power.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 35 (\S\S{}35.1--35.8, pp.\ 715--726); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A three-phase, four-pole, \SI{50}{\hertz} induction motor runs at \SI{1440}{r/min} at full load.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{synchronous speed} and the \textbf{slip} $s$.
+  \item Find the \textbf{rotor frequency} $f_r = sf$.
+  \item The air-gap power (power crossing the air gap) is \SI{30}{\kilo\watt}. Calculate the \textbf{rotor copper loss} $P_\text{rcu} = sP_\text{ag}$ and the \textbf{mechanical power developed}.
+  \item Find the \textbf{developed torque} using $T_d = P_\text{mech}/\omega_r$ where $\omega_r = 2\pi n_r/60$.
+  \item Explain qualitatively what happens to the slip as the mechanical load on the motor increases.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 38 (\S\S{}38.1--38.5, pp.\ 761--774); adapted.}
+}
+\separator
+
+\question{VH}{10}{%
+The \textbf{equivalent circuit} of a three-phase induction motor (per phase, referred to stator) has: $R_1 = \SI{0.5}{\ohm}$, $X_1 = \SI{1.5}{\ohm}$, $X_m = \SI{40}{\ohm}$ (magnetising reactance, neglect core loss), $R_2' = \SI{0.4}{\ohm}$, $X_2' = \SI{0.8}{\ohm}$. Supply: 400\,V line, 50\,Hz. At full-load slip $s = 0.04$:
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.85,transform shape]
+  \draw (0,2) to[sV,l=$V_1$] (0,0) node[ground]{};
+  \draw (0,2) to[R,l=$R_1$] (2,2) to[L,l=$X_1$] (4,2);
+  \draw (4,2) to[L,l=$X_m$] (4,0) node[ground]{};
+  \draw (4,2) to[L,l=$X_2'$] (6,2) to[R,l=$R_2'/s$] (8,2) -- (8,0) node[ground]{};
+  \fill (4,2) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate $R_2'/s$ at $s=0.04$ and the total rotor branch impedance.
+  \item Neglecting the magnetising branch (approximate circuit), find the stator current $I_1$ and input power per phase.
+  \item Calculate the \textbf{air-gap power}, \textbf{rotor copper loss} and \textbf{developed mechanical power} (three-phase total).
+  \item Find the \textbf{developed torque} at 1440\,r/min (4-pole, 50\,Hz motor).
+  \item Determine the \textbf{motor efficiency} if the stator copper loss is $3I_1^2 R_1$ and mechanical losses are \SI{200}{\watt}.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 38 (\S\S{}38.2--38.5, pp.\ 763--774); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A three-phase, \SI{415}{\volt}, 6-pole, \SI{50}{\hertz} induction motor has the following data at full load: input power \SI{25}{\kilo\watt}, line current \SI{40}{\ampere}, rotor copper loss \SI{1}{\kilo\watt}.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{full-load slip} and rotor speed.
+  \item Find the \textbf{stator copper loss} if stator resistance per phase is \SI{0.3}{\ohm} (star-connected).
+  \item Determine the mechanical power developed, the mechanical losses (output power \SI{21.5}{\kilo\watt}), and the \textbf{full-load efficiency}.
+  \item At \textbf{starting} ($s=1$), find the starting torque relative to the full-load torque if the starting rotor current is 5 times the full-load rotor current. Use $T \propto I_r^2 R_2/s$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 38 (\S\S{}38.1--38.5, pp.\ 761--774); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A \textbf{DC shunt motor} is connected to a \SI{250}{\volt} supply. The armature resistance $R_a = \SI{0.5}{\ohm}$ and the field resistance $R_f = \SI{125}{\ohm}$. At no load, the motor runs at \SI{1200}{r/min} and takes an armature current of \SI{3}{\ampere}.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.85,transform shape]
+  \draw (0,2) node[left]{$+250\,\text{V}$} to[short,i=$I_L$] (1,2);
+  \draw (1,2) to[R,l=$R_a$] (3,2) to[sV,l_=$E_b$,invert] (3,0) node[ground]{};
+  \draw (1,2) -- (1,3.5) to[R,l=$R_f$] (5,3.5) -- (5,0) node[ground]{};
+  \draw (3,0) -- (5,0);
+  \node at (1.5,1) {\small field};
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{no-load back-EMF} $E_{b0}$.
+  \item At full load the armature current is \SI{40}{\ampere}. Find the \textbf{full-load back-EMF} and the percentage speed drop.
+  \item Calculate the \textbf{full-load developed torque}.
+  \item Find the \textbf{full-load efficiency} (total input includes field current).
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 42 (\S\S{}42.1--42.5, pp.\ 870--877); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A \textbf{DC series motor} takes a current of \SI{30}{\ampere} at \SI{200}{\volt} and runs at \SI{900}{r/min}. The armature resistance is \SI{0.4}{\ohm} and series field resistance is \SI{0.2}{\ohm}.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{back-EMF} and the \textbf{torque developed}.
+  \item If the load is halved (new current $I_2$ at half torque), and assuming flux $\propto I$ (linear magnetic circuit), determine the new speed. Use $n \propto E_b/\Phi \propto E_b/I$.
+  \item Explain the characteristic speed--torque relationship of a series motor and why it must \textbf{never be run on no load}.
+  \item Calculate the \textbf{efficiency} at full load.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 42 (\S\S{}42.3--42.7, pp.\ 870--877); adapted.}
+}
+\separator
+
+\question{VH}{10}{%
+A \textbf{DC separately-excited} motor has $R_a = \SI{0.8}{\ohm}$, $L_a = \SI{20}{\milli\henry}$ and machine constant $K_v = \SI{2.0}{\volt\per\radian\per\second}$. The supply voltage is \SI{200}{\volt} and field excitation is held constant.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the equation of motion for the motor: $V = E_b + I_a R_a + L_a\,\mathrm{d}I_a/\mathrm{d}t$, where $E_b = K_v\omega$.
+  \item At steady state, find the \textbf{no-load speed} (assume $I_a \approx 0$ at no load).
+  \item At full load the armature current is \SI{20}{\ampere}. Find the full-load speed and the \textbf{speed regulation}.
+  \item If a \SI{4}{\ohm} series resistor is inserted in the armature circuit at full-load current, find the new speed. What is the disadvantage of this method of speed control?
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 41--42 (\S\S{}41.4--41.6, 42.1--42.7, pp.\ 860--877); adapted.}
+}
+\separator
+
+\question{H}{7}{%
+A three-phase induction motor operates at \SI{415}{\volt} (line), draws \SI{15}{\kilo\watt} at a power factor of 0.82 lagging, with full-load efficiency of 90\%. The motor is four-pole, \SI{50}{\hertz}.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Find the \textbf{line current} and \textbf{output power}.
+  \item Determine the \textbf{full-load slip} and rotor speed if total rotor copper loss is \SI{600}{\watt}.
+  \item Calculate the \textbf{full-load torque}.
+  \item State two methods by which the \textbf{starting torque} of an induction motor can be increased, with brief explanations.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 38 (\S\S{}38.1--38.7, pp.\ 761--787); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A DC shunt motor runs at \SI{1000}{r/min} at \SI{200}{\volt} with an armature current of \SI{20}{\ampere} and $R_a = \SI{0.6}{\ohm}$. The flux per pole is $\Phi$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the back-EMF at this condition.
+  \item The supply voltage is reduced to \SI{180}{\volt} (flux unchanged). Assuming the torque demand (and hence $I_a$) remains the same, find the new speed.
+  \item The voltage is restored to \SI{200}{\volt} but the flux is weakened by 20\% (field current reduced). Find the new speed at the same armature current.
+  \item Explain qualitatively why \textbf{flux weakening} increases speed and state the limitation on this method.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 42 (\S\S{}42.3--42.5, pp.\ 872--875); adapted.}
+}
+\separator
+
+\question{H}{7}{%
+A \textbf{three-phase synchronous motor} is connected to a \SI{415}{\volt} (line), three-phase supply and draws \SI{20}{\ampere} per phase at unity power factor at no load.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Explain what a synchronous motor is and why it cannot be self-starting.
+  \item At full load the motor draws \SI{50}{\ampere} at 0.85 lagging pf. Calculate the input power and determine the output if efficiency is 92\%.
+  \item When the field excitation is increased (over-excited), the motor draws \textbf{leading current}. Explain why and state the analogy with a capacitor for reactive power compensation.
+  \item Calculate the reactive power supplied to the grid when the motor operates at \SI{40}{\ampere}, 0.80 pf leading.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 37 (\S\S{}37.5--37.6, pp.\ 757--758); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A DC \textbf{compound motor} (cumulative) has at rated load: armature resistance $R_a = \SI{0.3}{\ohm}$, series field resistance $R_\text{se} = \SI{0.1}{\ohm}$, shunt field resistance $R_\text{sh} = \SI{100}{\ohm}$, supply \SI{240}{\volt}, total line current \SI{52}{\ampere}.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the shunt field current $I_f$ and armature current $I_a$.
+  \item Find the \textbf{back-EMF} and the developed power.
+  \item Compare the speed regulation of the compound motor with a pure shunt motor (assume same no-load back-EMF). Qualitatively, how does the series field affect speed regulation?
+  \item State the application advantages of the cumulative compound motor over shunt and series motors.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 42 (\S\S{}42.3, pp.\ 872--877); compound motor adapted.}
+}
+\separator
+
+\question{H}{7}{%
+A three-phase induction motor (squirrel cage) has the following speed--torque data:
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Slip (\%) & Speed (r/min) & Torque (N\,m)\\
+\midrule
+0  & 1500 & 0   \\
+4  & 1440 & 150 \\
+8  & 1380 & 185 \\
+15 & 1275 & 160 \\
+30 & 1050 & 110 \\
+100 & 0   & 60  \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Sketch the speed--torque characteristic from the data above.
+        Mark the \textbf{maximum (pull-out) torque} and \textbf{starting torque}.
+  \item A constant load torque of 140\,N\,m is applied. Identify the \textbf{stable} and \textbf{unstable} operating points on the curve and explain the distinction.
+  \item Calculate the \textbf{pull-out slip} and the ratio of pull-out torque to full-load torque.
+  \item State two methods to shift the peak torque towards higher slip (lower speed), useful for high-inertia starting loads.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 38 (\S\S{}38.3--38.5, pp.\ 765--774); speed--torque analysis adapted.}
+}
+\separator
+
+\question{H}{5}{%
+A stepper motor has 50 rotor teeth and operates in \textbf{full-step} mode.
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{step angle}.
+  \item How many steps are required to rotate the shaft by exactly \SI{90}{\degree}?
+  \item If the motor is driven at 1000 steps per second, find the shaft speed in r/min.
+  \item State one advantage of using a stepper motor over a conventional DC motor in a position-control application.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 43 (\S\S{}43.5--43.8, pp.\ 889--893); adapted.}
+}
+\separator
+\begin{center}\textit{--- End of Practice Sheet --- See separate Answer Key ---}\end{center}
+\newpage
+\begin{center}
+{\large\textbf{ELL1000 — Chapter 8 Practice Sheet — Answer Key}}\\[4pt]\rule{\linewidth}{0.8pt}
+\end{center}
+
+\noindent\textbf{Q1 — Energy Conversion in Machines (7 marks, H)}\\[2pt]
+$\eta=8500/10000=\mathbf{85\%}$; Losses$=1500\,\text{W}$.\\
+$T_\text{out}=P_\text{out}/\omega=8500/(2\pi\times1440/60)=8500/150.8=\mathbf{56.4\,\text{N\,m}}$.\\
+$P_\text{em}=P_\text{out}+P_\text{mech,loss}=8500+300=8800\,\text{W}$; $T_\text{em}=8800/150.8=\mathbf{58.4\,\text{N\,m}}$.
+
+\separator
+
+\noindent\textbf{Q2 — Induction Motor Slip and Power (8 marks, H)}\\[2pt]
+$n_s=120f/p=120\times50/4=\mathbf{1500\,\text{r/min}}$; $s=(1500-1440)/1500=\mathbf{0.04}$.\\
+$f_r=sf=0.04\times50=\mathbf{2\,\text{Hz}}$.\\
+$P_\text{rcu}=sP_\text{ag}=0.04\times30000=\mathbf{1200\,\text{W}}$; $P_\text{mech}=(1-s)P_\text{ag}=0.96\times30000=\mathbf{28800\,\text{W}}$.\\
+$\omega_r=2\pi\times1440/60=150.8\,\text{rad/s}$; $T_d=28800/150.8=\mathbf{191.0\,\text{N\,m}}$.\\
+As load increases, slip increases (more rotor current needed to produce extra torque), speed falls slightly (induction motors are nearly constant-speed machines for slip up to pull-out).
+
+\separator
+
+\noindent\textbf{Q3 — Induction Motor Equivalent Circuit (10 marks, VH)}\\[2pt]
+$R_2'/s=0.4/0.04=10\,\Omega$. Rotor branch: $Z_r=10+j0.8\,\Omega$; $|Z_r|=10.032\,\Omega$.\\
+$V_1=400/\sqrt{3}=231\,\text{V}$. Approx circuit: total $Z=R_1+R_2'/s+j(X_1+X_2')=0.5+10+j2.3=10.5+j2.3$.
+$|Z|=\sqrt{110.25+5.29}=\sqrt{115.54}=10.75\,\Omega$; $I_1=231/10.75=\mathbf{21.49\,\text{A}}$.\\
+Input power (per phase)$=I_1^2\times(R_1+R_2'/s)=462.4\times10.5=\mathbf{4855\,\text{W}}$.\\
+$P_\text{ag}=3I_1^2(R_2'/s)=3\times462.4\times10=\mathbf{13872\,\text{W}}$.
+$P_\text{rcu}=0.04\times13872=\mathbf{554.9\,\text{W}}$; $P_\text{mech}=13872-554.9=\mathbf{13317\,\text{W}}$.\\
+$T_d=P_\text{mech}/\omega_r=13317/150.8=\mathbf{88.3\,\text{N\,m}}$.\\
+$P_\text{scu}=3I_1^2 R_1=3\times462.4\times0.5=693.6\,\text{W}$; $P_\text{in}=3\times4855=14565\,\text{W}$;
+$P_\text{out}=13317-200=13117\,\text{W}$; $\eta=13117/14565=\mathbf{90.1\%}$.
+
+\separator
+
+\noindent\textbf{Q4 — Induction Motor Performance (8 marks, H)}\\[2pt]
+Air-gap power$=P_\text{in}-P_\text{scu}-P_\text{Fe}$. Assuming core loss$\approx0$: $P_\text{ag}=P_\text{rcu}/s$.
+$P_\text{rcu}=1\,\text{kW}$; $s=P_\text{rcu}/P_\text{ag}$. Need $P_\text{ag}$: $P_\text{mech}=P_\text{ag}-P_\text{rcu}$; $P_\text{scu}=3\times(40/\sqrt{3})^2\times0.3$... star: $I_\text{phase}=40\,\text{A}$; $P_\text{scu}=3\times1600\times0.3=\mathbf{1440\,\text{W}}$.
+$P_\text{ag}=25000-1440=23560\,\text{W}$; $s=1000/23560=\mathbf{0.0424}$.
+$n_r=(1-s)n_s=(1-0.0424)\times1000=\mathbf{957.6\,\text{r/min}}$ (6-pole: $n_s=1000\,\text{r/min}$).
+$P_\text{mech}=22560\,\text{W}$; $P_\text{mech,loss}=22560-21500=1060\,\text{W}$; $\eta=21500/25000=\mathbf{86\%}$.\\
+Starting ($s=1$): $T_\text{start}/T_\text{FL}=(I_{r,\text{start}}/I_{r,\text{FL}})^2\times s_\text{FL}=(5)^2\times0.0424=25\times0.0424=\mathbf{1.06}$. Starting torque is about 1.06 times full-load torque.
+
+\separator
+
+\noindent\textbf{Q5 — DC Shunt Motor (8 marks, H)}\\[2pt]
+$I_f=V/R_f=250/125=2\,\text{A}$; $E_{b0}=V-I_{a0}R_a=250-3\times0.5=\mathbf{248.5\,\text{V}}$.\\
+$E_{b,FL}=250-40\times0.5=\mathbf{230\,\text{V}}$; Speed$\propto E_b$; $n_{FL}=1200\times230/248.5=\mathbf{1110.7\,\text{r/min}}$; Speed drop$=(1200-1110.7)/1200\times100=\mathbf{7.4\%}$.\\
+$T_d=E_b I_a/\omega=230\times40/(2\pi\times1110.7/60)=9200/116.3=\mathbf{79.1\,\text{N\,m}}$.\\
+$I_L=I_a+I_f=40+2=42\,\text{A}$; $P_\text{in}=250\times42=10500\,\text{W}$; $P_\text{out}=E_b I_a-P_\text{mech,loss}\approx9200\,\text{W}$ (neglect mech losses); $\eta=9200/10500=\mathbf{87.6\%}$.
+
+\separator
+
+\noindent\textbf{Q6 — DC Series Motor (8 marks, H)}\\[2pt]
+$E_b=V-I(R_a+R_\text{se})=200-30\times0.6=\mathbf{182\,\text{V}}$; $P_\text{em}=E_b I=182\times30=5460\,\text{W}$; $T=5460/(2\pi\times900/60)=5460/94.25=\mathbf{57.9\,\text{N\,m}}$.\\
+Half torque: $T\propto\Phi I\propto I^2$; $I_2=I_1/\sqrt{2}=30/1.414=21.2\,\text{A}$.
+$E_{b2}=200-21.2\times0.6=187.3\,\text{V}$; $n_2/n_1=E_{b2}I_1/(E_{b1}I_2)=187.3\times30/(182\times21.2)=5619/3858.4=\mathbf{1.456}$; $n_2=900\times1.456=\mathbf{1310\,\text{r/min}}$.\\
+At no load, $I\to0$, $\Phi\to0$ (for series motor, flux is due to series current): speed $=E_b/\Phi\to\infty$ -- motor would race to destructive speeds. Must never run unloaded.\\
+$\eta=(200\times30-30^2\times0.6)/(200\times30)=(6000-540)/6000=5460/6000=\mathbf{91\%}$.
+
+\separator
+
+\noindent\textbf{Q7 — Separately Excited DC Motor (10 marks, VH)}\\[2pt]
+No-load speed: $E_b=V-I_a R_a\approx V=200\,\text{V}$; $\omega_0=E_b/K_v=200/2=\mathbf{100\,\text{rad/s}}=955.4\,\text{r/min}$.\\
+Full load: $E_b=200-20\times0.8=\mathbf{184\,\text{V}}$; $\omega_{FL}=184/2=\mathbf{92\,\text{rad/s}}=879\,\text{r/min}$.
+Speed regulation$=(100-92)/92\times100=\mathbf{8.7\%}$.\\
+With $4\,\Omega$ series: $E_b=200-20\times(0.8+4)=200-96=\mathbf{104\,\text{V}}$; $\omega=104/2=\mathbf{52\,\text{rad/s}}=496.5\,\text{r/min}$.
+Disadvantage: large power dissipated in series resistor ($I_a^2 R=400\times4=1600\,\text{W}$), very inefficient; speed varies with load.
+
+\separator
+
+\noindent\textbf{Q8 — Induction Motor Performance from Data (7 marks, H)}\\[2pt]
+$P_\text{in}=\sqrt{3}\times415\times15\times0.82=\mathbf{8847\,\text{W}}$; $I_L=P_\text{in}/(\sqrt{3}\times415\times0.82)... P_\text{in}=\sqrt{3}\times415\times I\times0.82=15000\,\text{W}$; $I=15000/(1.732\times415\times0.82)=15000/589.3=\mathbf{25.46\,\text{A}}$.
+$P_\text{out}=15000\times0.90=\mathbf{13500\,\text{W}}$.\\
+$P_\text{ag}=P_\text{in}-P_\text{scu}-P_\text{Fe}$: assuming losses $=P_\text{in}-P_\text{out}/\eta\times\eta$... $P_\text{ag}=P_\text{rcu}/s$. $P_\text{rcu}=600\,\text{W}$; $P_\text{ag}=P_\text{mech}+P_\text{rcu}=P_\text{out}+P_\text{mech,loss}+P_\text{rcu}$. Assuming small mech loss: $s=P_\text{rcu}/P_\text{ag}\approx600/14100=\mathbf{0.043}$; $n_r=(1-0.043)\times1500=\mathbf{1435.5\,\text{r/min}}$.
+$T_{FL}=P_\text{out}/\omega_r=13500/150.3=\mathbf{89.8\,\text{N\,m}}$.
+
+\separator
+
+\noindent\textbf{Q9 — DC Shunt Motor Speed Control (8 marks, H)}\\[2pt]
+$E_b=V-I_a R_a=200-20\times0.6=\mathbf{188\,\text{V}}$ at 1000\,r/min.\\
+Reduced voltage ($I_a$ same, $\Phi$ same): $E_b'=180-20\times0.6=168\,\text{V}$; $n'=1000\times168/188=\mathbf{893.6\,\text{r/min}}$.\\
+Flux reduced 20\%: $E_b$ must equal $K_v\Phi'\omega$; $E_b=188\,\text{V}$; $\Phi'=0.8\Phi$; $n''=1000\times E_b/(0.8\times188)=1000/0.8=\mathbf{1250\,\text{r/min}}$.\\
+Flux weakening causes armature current to increase (higher speed at same voltage), risking armature insulation and commutation problems; limited by armature heating and mechanical strength.
+
+\separator
+
+\noindent\textbf{Q10 — Synchronous Motor (7 marks, H)}\\[2pt]
+Full load: $P_\text{in}=\sqrt{3}\times415\times50\times0.85=\mathbf{30.5\,\text{kW}}$; $P_\text{out}=30500\times0.92=\mathbf{28.1\,\text{kW}}$.\\
+Over-excited synchronous motor draws leading current -- the rotor field \textit{over-excites} relative to the terminal voltage, causing the stator to supply lagging (inductive) reactive power to the machine, which appears from the grid as leading current being drawn. Equivalent to a capacitor supplying reactive power to the system.\\
+Leading current, 0.80 pf: $Q=\sqrt{3}\times415\times40\times\sin(\arccos0.80)=\sqrt{3}\times415\times40\times0.6=\mathbf{17.27\,\text{kVAR}}$ supplied to grid.
+
+\separator
+
+\noindent\textbf{Q11 — DC Compound Motor (8 marks, H)}\\[2pt]
+$I_f=240/100=2.4\,\text{A}$; $I_a=I_L-I_f=52-2.4=\mathbf{49.6\,\text{A}}$.\\
+$E_b=V-I_a(R_a+R_\text{se})=240-49.6\times0.4=240-19.84=\mathbf{220.2\,\text{V}}$.
+$P_\text{em}=E_b I_a=220.2\times49.6=\mathbf{10922\,\text{W}}\approx10.9\,\text{kW}$.\\
+Series field increases with load, increasing $\Phi$, limiting speed rise: compound motor has lower speed rise from no-load to full-load than a pure shunt motor (better speed regulation). Applications: loads requiring good starting torque but stable speed (e.g.\ rolling mills, compressors, hoists).
+
+\separator
+
+\noindent\textbf{Q12 — Speed--Torque Characteristic (7 marks, H)}\\[2pt]
+Maximum torque from table: $\mathbf{185\,\text{N\,m}}$ at slip$=8\%$ (1380\,r/min); starting torque: $\mathbf{60\,\text{N\,m}}$.\\
+At 140\,N\,m load: stable point is on the right-hand (falling) portion of the speed--torque curve near $s=5\%$; unstable point is on the left-hand (rising) portion near $s=20\%$. If the motor is disturbed toward the unstable side, slip increases further until the motor stalls.\\
+Pull-out torque/FL torque$=185/150=\mathbf{1.23}$.\\
+To shift peak torque to higher slip: (1) insert rotor resistance (wound-rotor motor); (2) use a motor with higher rotor resistance design (deep-bar or double-cage squirrel cage rotor).
+
+\separator
+
+\noindent\textbf{Q13 — Stepper Motor (5 marks, H)}\\[2pt]
+Step angle$=360°/(N_r\times 2)=360°/(50\times2)=\mathbf{3.6°/\text{step}}$ (full-step, 2-phase motor with 50 teeth: step$=180°/N_r=180/50=3.6°$).\\
+Steps for 90°: $90/3.6=\mathbf{25\,\text{steps}}$.\\
+Speed$=1000\,\text{steps/s}/100\,\text{steps/rev}=10\,\text{rev/s}=\mathbf{600\,\text{r/min}}$.\\
+Stepper motors hold position when de-energised (using detent torque); no need for position feedback sensors -- open-loop position control is achievable.
+
+\vspace{10pt}\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\end{document}

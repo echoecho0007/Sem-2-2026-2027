@@ -1,0 +1,504 @@
+% ELL1000 — Chapter 5: Electromagnetism and Magnetic Circuits
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}},per-mode=symbol}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textbf{ELL1000} — Introduction to Electrical Engineering}
+\fancyhead[R]{\small IIT Delhi}
+\fancyfoot[L]{\small Chapter 5 Practice Sheet}
+\fancyfoot[C]{\small\textit{For Academic Use Only}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+
+\newcommand{\qmarks}[1]{\hfill[\textit{#1 marks}]}
+\newcommand{\qdiff}[1]{\quad\textbf{[#1]}}
+\newcommand{\qref}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\separator}{\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}}
+\newcounter{qnum}
+\newcommand{\question}[3]{\refstepcounter{qnum}\vspace{8pt}\noindent\textbf{Question \theqnum.}\qdiff{#1}\qmarks{#2}\\[3pt]#3}
+
+\begin{document}
+
+\begin{center}
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+{\normalsize Department of Electrical Engineering}\\[6pt]
+\rule{\linewidth}{1pt}\\[4pt]
+{\LARGE\textbf{ELL1000 — Introduction to Electrical Engineering}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 5}}\\[2pt]
+{\large\textit{Electromagnetism and Magnetic Circuits}}\\[4pt]
+\rule{\linewidth}{1pt}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Questions:} 11 &\textbf{Total Marks:} 88 &\textbf{Difficulty:} Hard -- Very Hard\\[2pt]
+\multicolumn{3}{l}{\textbf{Textbook:} Hughes 10th ed., Ch.\ 6 (\S\S{}6.1--6.11) and Ch.\ 7 (\S\S{}7.1--7.8)}
+\end{tabular}
+\end{center}
+\vspace{2pt}
+\noindent\textit{Difficulty: \textbf{[H]} Hard\quad\textbf{[VH]} Very Hard}
+\separator
+
+%--- Q1 -----------------------------------------------------------
+\question{H}{7}{%
+A straight conductor of length \SI{0.6}{\metre} carries a current of
+\SI{20}{\ampere} in a uniform magnetic field of flux density
+$B = \SI{0.8}{\tesla}$. The conductor makes an angle of \SI{30}{\degree}
+with the field direction.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  % Magnetic field arrows (into page)
+  \foreach \x in {0.5,1.5,2.5,3.5} {
+    \foreach \y in {0.5,1.5} {
+      \node at (\x,\y) {$\times$};
+    }
+  }
+  \node at (3.8,1.8) {\small$\mathbf{B}$ (into page)};
+  % Conductor
+  \draw[very thick,->] (0.8,0.3) -- (3.5,2.3) node[right]{\small conductor ($I$)};
+  % Angle
+  \draw[dashed] (0.8,0.3) -- (3.5,0.3);
+  \draw (1.5,0.3) arc(0:36:0.7) node[right,yshift=4pt]{\small$30°$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{force} on the conductor using $F = BIl\sin\theta$.
+  \item State the direction of the force using the \textbf{left-hand rule}
+        (assume current flowing upward-right and $B$ into the page).
+  \item If the conductor is perpendicular to $B$ ($\theta = 90°$),
+        find the maximum force.
+  \item At what angle does the conductor experience \textbf{zero} force?
+        Explain physically.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 6 (\S\S{}6.6--6.7, pp.\ 136--138); adapted.}
+}
+
+\separator
+
+%--- Q2 -----------------------------------------------------------
+\question{H}{8}{%
+A rectangular coil of 80 turns, dimensions \SI{200}{\milli\metre}
+$\times$ \SI{150}{\milli\metre}, rotates at \SI{1500}{r/min} in a
+uniform magnetic field $B = \SI{0.6}{\tesla}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Find the \textbf{maximum EMF} induced in the coil using
+        $E_\text{max} = NBA\omega$.
+  \item Write the expression for the instantaneous EMF $e(t)$,
+        taking $t=0$ when the coil plane is perpendicular to $B$.
+  \item Determine the \textbf{RMS value} of the induced EMF.
+  \item At what rotor angle (from the initial position) is the
+        instantaneous EMF equal to \SI{200}{\volt}?
+  \item Explain the physical basis of Faraday's law of electromagnetic
+        induction and state Lenz's law.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 6 (\S\S{}6.8--6.11, pp.\ 140--143); adapted.}
+}
+
+\separator
+
+%--- Q3 -----------------------------------------------------------
+\question{H}{8}{%
+A series magnetic circuit consists of a cast-steel ring (mean length
+$\ell_s = \SI{300}{\milli\metre}$, cross-section $A = \SI{5}{\centi\metre\squared}$)
+with an air gap ($\ell_g = \SI{2}{\milli\metre}$, same cross-section).
+A coil of 400 turns is wound on the ring.
+For cast steel at $B = \SI{1.2}{\tesla}$, the relative permeability
+is $\mu_r = 400$. Take $\mu_0 = 4\pi\times10^{-7}$ H/m.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Ring cross section (top view)
+  \draw[thick] (0,0) rectangle (4,3);
+  \draw[thick] (0.7,0.7) rectangle (3.3,2.3);
+  % Air gap
+  \draw[thick,dashed] (0,2.0) -- (0.7,2.0);
+  \draw[thick,dashed] (0,2.3) -- (0.7,2.3);
+  \node[left] at (0,2.15) {\small air gap};
+  % Coil indication
+  \node at (3.65,1.5) {\small coil};
+  \draw[->] (3.3,1.5) -- (3.65,1.5);
+  % Labels
+  \node[below] at (2,0) {\small cast-steel ring};
+  \node[above] at (2,0.35) {\small $\ell_s, A, \mu_r$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{reluctance} of the steel path
+        and of the air gap.
+  \item Find the total \textbf{MMF} required to establish
+        $B = \SI{1.2}{\tesla}$ in the circuit.
+  \item Determine the \textbf{coil current} needed.
+  \item Calculate the \textbf{flux} $\Phi$ in the circuit.
+  \item Comment on the relative magnitudes of the steel and
+        air-gap reluctances and their practical significance
+        for magnetic circuit design.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 7 (\S\S{}7.3--7.6, pp.\ 149--153); adapted from Ch.\ 7 exercises.}
+}
+
+\separator
+
+%--- Q4 -----------------------------------------------------------
+\question{VH}{10}{%
+A magnetic circuit has a cast-iron core (mean path length
+$\ell_1 = \SI{250}{\milli\metre}$) with a silicon-steel limb
+($\ell_2 = \SI{200}{\milli\metre}$) in \textbf{parallel} with an
+air gap ($\ell_g = \SI{1.5}{\milli\metre}$), all having cross-section
+$A = \SI{4}{\centi\metre\squared}$.
+A magnetising coil of 500 turns is wound on the cast-iron section.
+Relative permeabilities: cast iron $\mu_{r1}=100$,
+silicon steel $\mu_{r2}=1500$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Schematic of parallel magnetic circuit
+  \draw[thick] (0,0) -- (0,2) -- (2,2) -- (2,3.5) -- (5,3.5) -- (5,2) -- (7,2) -- (7,0) -- (0,0);
+  \draw[thick] (2,2) -- (2,0.5) -- (5,0.5) -- (5,2);
+  % Labels
+  \node at (1,2.8) {\small cast iron $\ell_1$};
+  \node at (3.5,3.9) {\small air gap $\ell_g$};
+  \node at (3.5,0.1) {\small Si-steel $\ell_2$};
+  \node at (6,2.8) {\small cast iron $\ell_1/2$};
+  % Coil
+  \node at (1,1.0) {\small $N=500$};
+  % Air gap break
+  \draw[white,line width=4pt] (3.2,3.5) -- (3.8,3.5);
+  \draw[thick,dashed] (3.2,3.4) -- (3.8,3.4);
+  \draw[thick,dashed] (3.2,3.6) -- (3.8,3.6);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the reluctance of each path: cast iron ($S_1$),
+        silicon steel ($S_2$) and air gap ($S_g$).
+  \item For the parallel magnetic circuit (Si-steel path in parallel
+        with air-gap path), derive the equivalent reluctance.
+  \item Find the total MMF and current in the coil to produce a flux
+        density of \SI{0.8}{\tesla} in the air gap.
+  \item Determine the flux in the silicon-steel limb.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 7 (\S\S{}7.3--7.8, pp.\ 149--158); adapted.}
+}
+
+\separator
+
+%--- Q5 -----------------------------------------------------------
+\question{H}{8}{%
+A toroid of non-magnetic material has mean radius \SI{80}{\milli\metre}
+and cross-sectional area \SI{200}{\milli\metre\squared}. It is wound
+with 1000 turns. A current of \SI{2}{\ampere} flows.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{magnetic field strength} $H$ inside
+        the toroid.
+  \item Find the \textbf{flux density} $B$ and total \textbf{flux} $\Phi$.
+  \item Calculate the \textbf{inductance} $L$ of the toroid.
+  \item Now a ferromagnetic core of $\mu_r = 800$ is inserted.
+        Find the new $B$, $\Phi$ and $L$.
+  \item Calculate the ratio of stored energy with and without
+        the ferromagnetic core (at the same current).
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 7 (\S\S{}7.1--7.6, pp.\ 148--153) and Ch.\ 8 (\S{}8.1); adapted.}
+}
+
+\separator
+
+%--- Q6 -----------------------------------------------------------
+\question{H}{7}{%
+Two parallel conductors, each \SI{5}{\metre} long and \SI{40}{\milli\metre}
+apart, carry currents of \SI{30}{\ampere} and \SI{50}{\ampere}
+respectively in the \textbf{same direction}.
+Take $\mu_0 = 4\pi\times10^{-7}$ H/m.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{magnetic flux density} at the
+        second conductor due to the first, using
+        $B = \mu_0 I_1/(2\pi d)$.
+  \item Find the \textbf{force} on the second conductor.
+        State whether it is attractive or repulsive.
+  \item If the currents flow in \textbf{opposite directions},
+        state how the magnitude and direction of the force change.
+  \item Derive the force per unit length between infinite parallel
+        conductors and relate it to the SI definition of the ampere.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 6 (\S\S{}6.6--6.7, pp.\ 136--138); adapted.}
+}
+
+\separator
+
+%--- Q7 -----------------------------------------------------------
+\question{H}{8}{%
+A steel ring has mean circumference \SI{500}{\milli\metre},
+cross-sectional area $A = \SI{8}{\centi\metre\squared}$ and an
+air gap of \SI{3}{\milli\metre}. A magnetising winding of 600 turns
+carries \SI{2}{\ampere}.
+Use the following data from the B--H curve for the steel:
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$B$ (T) & $H$ (A/m) in steel & $\mu_r$ \\
+\midrule
+0.6  & 400  & 1194 \\
+0.8  & 500  & 1273 \\
+1.0  & 700  & 1136 \\
+1.2  & 1200 & 796  \\
+1.4  & 3000 & 373  \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Write the equation relating the applied MMF to the
+        field strengths in the steel and air gap.
+  \item Solve \textbf{iteratively} (or graphically): assume a value
+        of $B$, compute $H_\text{steel}\ell_s$ and $H_\text{gap}\ell_g$,
+        and check against the total MMF (= 1200 A).
+  \item Find the operating flux density and flux.
+  \item Calculate the \textbf{inductance} of the winding at this
+        operating point using $L = N\Phi/I$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 7 (\S\S{}7.7--7.8, pp.\ 156--158); adapted.}
+}
+
+\separator
+
+%--- Q8 -----------------------------------------------------------
+\question{VH}{10}{%
+A conductor of length \SI{0.8}{\metre} moves with velocity
+$v = \SI{15}{\metre\per\second}$ perpendicular to a magnetic field
+$B = \SI{0.5}{\tesla}$ (conductor, velocity and field all mutually
+perpendicular).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{motional EMF} using $e = Blv$.
+  \item The conductor forms part of a circuit with total resistance
+        $R = \SI{2}{\ohm}$. Find the current and the \textbf{force}
+        opposing motion.
+  \item Determine the \textbf{mechanical power} input required to
+        maintain constant velocity and verify it equals the
+        \textbf{electrical power} generated.
+  \item Now the magnetic field is not uniform but varies as
+        $B(x) = 0.5 + 0.1x$ T (where $x$ is in metres along the
+        conductor length). Derive the total EMF by integration.
+  \item Explain the \textbf{energy conversion} taking place and
+        identify which of Faraday's or Lenz's law governs each aspect.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 6 (\S\S{}6.8--6.11, pp.\ 140--143); adapted.}
+}
+
+\separator
+
+%--- Q9 -----------------------------------------------------------
+\question{H}{7}{%
+A magnetic circuit with an E-core transformer structure has three
+limbs. The centre limb (wound with 500 turns) has cross-section
+$A_c = \SI{10}{\centi\metre\squared}$ and length $\ell_c = \SI{150}{\milli\metre}$.
+Each outer limb has $A_o = \SI{5}{\centi\metre\squared}$ and
+$\ell_o = \SI{200}{\milli\metre}$.
+All limbs are silicon steel ($\mu_r = 2000$).
+A current of \SI{0.5}{\ampere} flows.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Sketch the magnetic circuit equivalent and identify
+        the flux paths.
+  \item Calculate the reluctance of the centre limb and
+        each outer limb.
+  \item By symmetry, find the flux in the centre limb and
+        each outer limb.
+  \item Determine the flux density in the centre limb and
+        verify it is below the saturation flux density
+        (${\approx}\SI{1.6}{\tesla}$ for silicon steel).
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 7 (\S\S{}7.3--7.6, pp.\ 149--153); adapted.}
+}
+
+\separator
+
+%--- Q10 -----------------------------------------------------------
+\question{H}{7}{%
+Explain the following concepts with \textbf{quantitative examples}
+where appropriate:
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item \textbf{Hysteresis loss}: A magnetic core undergoes 50 full
+        B--H cycles per second. The area of the hysteresis loop is
+        \SI{300}{\joule\per\metre\cubed}. The core volume is
+        \SI{200}{\centi\metre\cubed}. Calculate the hysteresis
+        power loss.
+  \item \textbf{Eddy-current loss}: The eddy-current loss in a solid
+        steel core at $f = \SI{50}{\hertz}$ and $B_\text{max} = \SI{1.0}{\tesla}$
+        is \SI{80}{\watt}. Estimate the eddy-current loss at
+        $f = \SI{60}{\hertz}$ and $B_\text{max} = \SI{1.2}{\tesla}$,
+        using $P_e \propto f^2 B_\text{max}^2$.
+  \item Explain how \textbf{laminating} the core reduces eddy-current
+        losses and derive the dependence of $P_e$ on lamination thickness $d$.
+  \item State the total \textbf{core (iron) loss} formula and its
+        significance for transformer and machine design.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 7 (\S\S{}7.7--7.8, pp.\ 156--158) and standard magnetic loss theory.}
+}
+
+\separator
+
+%--- Q11 -----------------------------------------------------------
+\question{H}{6}{%
+A long straight solenoid has 2000 turns per metre and radius
+\SI{15}{\milli\metre}. It carries \SI{3}{\ampere}.
+A single-turn sensing loop of radius \SI{10}{\milli\metre} is
+placed coaxially inside the solenoid.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{flux density} inside the solenoid.
+  \item Find the \textbf{flux} linking the sensing loop.
+  \item If the solenoid current changes at \SI{500}{\ampere\per\second},
+        calculate the \textbf{EMF induced} in the sensing loop.
+  \item Calculate the \textbf{mutual inductance} between the solenoid
+        and the sensing loop using $M = e_2/(dI_1/dt)$.
+  \item Verify $M$ using the formula $M = \mu_0 N A_\text{loop}$
+        where $N$ is turns per unit length.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 6--8; solenoid mutual inductance adapted.}
+}
+
+\separator
+\begin{center}\textit{--- End of Practice Sheet --- See separate Answer Key ---}\end{center}
+
+\newpage
+%==================================================================
+%  ANSWER KEY
+%==================================================================
+\begin{center}
+{\large\textbf{ELL1000 — Chapter 5 Practice Sheet — Answer Key}}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+
+\noindent\textbf{Q1 — Force on a Conductor (7 marks, H)}\\[2pt]
+\textit{(a)} $F=BIl\sin\theta=0.8\times20\times0.6\times\sin30°=9.6\times0.5=\mathbf{4.8\,\text{N}}$.\\
+\textit{(b)} By left-hand rule (FBI): field into page, current upward-right $\to$ force perpendicular to both (upward-left direction from the conductor, specifically toward the top-left of the page).\\
+\textit{(c)} $F_\text{max}=0.8\times20\times0.6\times1=\mathbf{9.6\,\text{N}}$ (at $\theta=90°$).\\
+\textit{(d)} Zero force when $\theta=0°$ or $180°$ (conductor parallel to field); no field-line cutting occurs.
+
+\separator
+
+\noindent\textbf{Q2 — Rotating Coil EMF (8 marks, H)}\\[2pt]
+$A=0.2\times0.15=0.03\,\text{m}^2$; $\omega=2\pi\times1500/60=\mathbf{157.1\,\text{rad/s}}$.\\
+\textit{(a)} $E_\text{max}=NBA\omega=80\times0.6\times0.03\times157.1=\mathbf{226.2\,\text{V}}$.\\
+\textit{(b)} $e(t)=226.2\sin(157.1t)\,\text{V}$ (sine function since $t=0$ at coil $\perp$ field, so rate of flux change is maximum).\\
+\textit{(c)} $E_\text{rms}=226.2/\sqrt{2}=\mathbf{159.9\,\text{V}}$.\\
+\textit{(d)} $200=226.2\sin\theta$; $\sin\theta=0.885$; $\theta=\arcsin(0.885)=\mathbf{62.1°}$ (or $117.9°$).\\
+\textit{(e)} Faraday: EMF $= -d\lambda/dt = -N\,d\Phi/dt$; magnitude equals rate of change of flux linkage. Lenz's law: the induced EMF drives a current whose magnetic effect opposes the change in flux that caused it (conservation of energy).
+
+\separator
+
+\noindent\textbf{Q3 — Series Magnetic Circuit with Air Gap (8 marks, H)}\\[2pt]
+$S_\text{steel}=\ell_s/(\mu_0\mu_r A)=0.300/(4\pi\times10^{-7}\times400\times5\times10^{-4})=0.300/(2.513\times10^{-7})=\mathbf{1.194\times10^6\,\text{A/Wb}}$.\\
+$S_\text{gap}=\ell_g/(\mu_0 A)=0.002/(4\pi\times10^{-7}\times5\times10^{-4})=0.002/(6.283\times10^{-10})=\mathbf{3.183\times10^6\,\text{A/Wb}}$.\\
+\textit{(b)} $\Phi=BA=1.2\times5\times10^{-4}=6\times10^{-4}\,\text{Wb}$.
+$\text{MMF}=\Phi(S_\text{steel}+S_\text{gap})=6\times10^{-4}\times(1.194+3.183)\times10^6=6\times10^{-4}\times4.377\times10^6=\mathbf{2626\,\text{A}}$.\\
+\textit{(c)} $I=\text{MMF}/N=2626/400=\mathbf{6.57\,\text{A}}$.\\
+\textit{(d)} $\Phi=\mathbf{6\times10^{-4}\,\text{Wb}}=0.6\,\text{mWb}$.\\
+\textit{(e)} $S_\text{gap}/S_\text{steel}=3.183/1.194=2.67$. The air gap, though only 2\,mm vs 300\,mm of steel, accounts for 73\% of the total MMF. This highlights why gaps dominate magnetic circuit design and why minimising gap length or using high-$\mu_r$ materials is critical.
+
+\separator
+
+\noindent\textbf{Q4 — Parallel Magnetic Circuit (10 marks, VH)}\\[2pt]
+$S_\text{cast iron}=0.250/(4\pi\times10^{-7}\times100\times4\times10^{-4})=0.250/(5.027\times10^{-8})=\mathbf{4.974\times10^6\,\text{A/Wb}}$.\\
+$S_\text{Si-steel}=0.200/(4\pi\times10^{-7}\times1500\times4\times10^{-4})=0.200/(7.54\times10^{-7})=\mathbf{2.653\times10^5\,\text{A/Wb}}$.\\
+$S_\text{gap}=0.0015/(4\pi\times10^{-7}\times4\times10^{-4})=0.0015/(5.027\times10^{-10})=\mathbf{2.985\times10^6\,\text{A/Wb}}$.\\
+\textit{(b)} $S_\text{parallel}=S_\text{Si-steel}\cdot S_\text{gap}/(S_\text{Si-steel}+S_\text{gap})=2.653\times10^5\times2.985\times10^6/(2.985\times10^6+0.2653\times10^6)=\mathbf{2.439\times10^5\,\text{A/Wb}}$.\\
+\textit{(c)} $\Phi_\text{gap}=B_g A=0.8\times4\times10^{-4}=3.2\times10^{-4}\,\text{Wb}$. Total flux in parallel section: $\Phi_\text{para}$ depends on flux split. MMF across parallel section: $F_\text{para}=\Phi_g\times S_g=3.2\times10^{-4}\times2.985\times10^6=955.2\,\text{A}$.
+$\Phi_\text{total}=F_\text{para}/S_\text{para}\times$... Actually: total MMF$=F_\text{cast iron}+F_\text{para}=\Phi_\text{total}S_\text{ci}+955.2$. And $\Phi_\text{total}=\Phi_g+\Phi_\text{si}=3.2\times10^{-4}+955.2/S_\text{si}=3.2\times10^{-4}+955.2/2.653\times10^5=3.2\times10^{-4}+3.60\times10^{-3}=3.92\times10^{-3}\,\text{Wb}$.
+$F_\text{ci}=3.92\times10^{-3}\times4.974\times10^6=19500\,\text{A}$. Total MMF$=19500+955=20455\,\text{A}$.
+$I=20455/500=\mathbf{40.9\,\text{A}}$.\\
+\textit{(d)} $\Phi_\text{si}=F_\text{para}/S_\text{si}=955.2/(2.653\times10^5)=\mathbf{3.60\,\text{mWb}}$.
+
+\separator
+
+\noindent\textbf{Q5 — Toroid with and without Core (8 marks, H)}\\[2pt]
+$\ell=2\pi\times0.080=0.5027\,\text{m}$; $H=NI/\ell=1000\times2/0.5027=\mathbf{3979\,\text{A/m}}$.\\
+Air: $B=\mu_0 H=4\pi\times10^{-7}\times3979=\mathbf{5.0\,\text{mT}}$; $\Phi=BA=5.0\times10^{-3}\times200\times10^{-6}=\mathbf{1.0\,\mu\text{Wb}}$.
+$L=N\Phi/I=1000\times10^{-6}/2=\mathbf{0.5\,\text{mH}}$.\\
+With $\mu_r=800$: $B'=800B=\mathbf{4.0\,\text{T}}$ (physically unrealistic -- real steel saturates; but mathematically:); $\Phi'=800\Phi=\mathbf{800\,\mu\text{Wb}}$; $L'=800L=\mathbf{400\,\text{mH}}$.
+Energy ratio: $W'_L/W_L=\mu_r=\mathbf{800}$ (at same current, stored energy increases by $\mu_r$).
+
+\separator
+
+\noindent\textbf{Q6 — Force Between Parallel Conductors (7 marks, H)}\\[2pt]
+\textit{(a)} $B_1=\mu_0 I_1/(2\pi d)=4\pi\times10^{-7}\times30/(2\pi\times0.040)=12\times10^{-6}/0.2513=\mathbf{3.0\times10^{-4}\,\text{T}}$.\\
+\textit{(b)} $F=B_1 I_2 l=3.0\times10^{-4}\times50\times5=\mathbf{75\,\text{mN}}$; \textbf{attractive} (same direction currents).\\
+\textit{(c)} Opposite direction: same magnitude but \textbf{repulsive}.\\
+\textit{(d)} $F/\ell=\mu_0 I_1 I_2/(2\pi d)\,\text{N/m}$. The ampere is defined such that $F/\ell = 2\times10^{-7}\,\text{N/m}$ when $I_1=I_2=1\,\text{A}$ and $d=1\,\text{m}$ in vacuum.
+
+\separator
+
+\noindent\textbf{Q7 — B--H Curve Iterative Solution (8 marks, H)}\\[2pt]
+Total MMF$=NI=600\times2=1200\,\text{A}$.
+$\ell_s=500-3=497\,\text{mm}$; $\ell_g=3\,\text{mm}$.\\
+Try $B=1.0\,\text{T}$: $H_s=700\,\text{A/m}$; $F_s=700\times0.497=347.9\,\text{A}$.
+$H_g=B/\mu_0=1.0/(4\pi\times10^{-7})=795775\,\text{A/m}$; $F_g=795775\times0.003=2387.3\,\text{A}$.
+Total$=347.9+2387.3=2735\,\text{A}>\mathbf{1200\,\text{A}}$ -- too high.\\
+Try $B=0.6\,\text{T}$: $F_s=400\times0.497=198.8$; $F_g=0.6\times0.003/\mu_0=0.6/\mu_0\times0.003=1432.4$. Total$=1631>1200$.\\
+Try $B=0.5\,\text{T}$ (interpolate): $H_s\approx250$; $F_s=124$; $F_g=1193.7$; Total$\approx1318$. Getting closer.\\
+Interpolating at $B\approx0.47\,\text{T}$: $F_g=1119$; $F_s\approx87$; Total$\approx1206\approx\mathbf{1200\,\text{A}}$. $B\approx\mathbf{0.47\,\text{T}}$.
+$\Phi=0.47\times8\times10^{-4}=\mathbf{376\,\mu\text{Wb}}$.
+$L=N\Phi/I=600\times376\times10^{-6}/2=\mathbf{112.8\,\text{mH}}$.
+
+\separator
+
+\noindent\textbf{Q8 — Motional EMF (10 marks, VH)}\\[2pt]
+\textit{(a)} $e=Blv=0.5\times0.8\times15=\mathbf{6\,\text{V}}$.\\
+\textit{(b)} $I=e/R=6/2=\mathbf{3\,\text{A}}$; $F_\text{opp}=BIl=0.5\times3\times0.8=\mathbf{1.2\,\text{N}}$ (opposing motion).\\
+\textit{(c)} $P_\text{mech}=Fv=1.2\times15=\mathbf{18\,\text{W}}$; $P_\text{elec}=I^2 R=9\times2=\mathbf{18\,\text{W}}$~\checkmark.\\
+\textit{(d)} $e=\int_0^{0.8}B(x)v\,dx=v\int_0^{0.8}(0.5+0.1x)dx=15[0.5x+0.05x^2]_0^{0.8}=15[0.4+0.032]=15\times0.432=\mathbf{6.48\,\text{V}}$.\\
+\textit{(e)} Mechanical kinetic energy of the conductor is converted to electrical energy in the circuit. Faraday's law governs the magnitude of the induced EMF (rate of flux change). Lenz's law determines the direction of the opposing force (the electrical circuit reaction force on the conductor), consistent with energy conservation.
+
+\separator
+
+\noindent\textbf{Q9 — E-core Magnetic Circuit (7 marks, H)}\\[2pt]
+MMF$=NI=500\times0.5=250\,\text{A}$.\\
+$S_c=\ell_c/(\mu_0\mu_r A_c)=0.150/(4\pi\times10^{-7}\times2000\times10\times10^{-4})=0.150/(2.513\times10^{-6})=\mathbf{5.97\times10^4\,\text{A/Wb}}$.\\
+$S_o=\ell_o/(\mu_0\mu_r A_o)=0.200/(4\pi\times10^{-7}\times2000\times5\times10^{-4})=0.200/(1.257\times10^{-6})=\mathbf{1.591\times10^5\,\text{A/Wb}}$.\\
+\textit{(c)} By symmetry, flux splits equally between the two outer limbs. Total circuit: $S_c$ in series with ($S_o\|S_o$) $=S_c+S_o/2=5.97\times10^4+7.955\times10^4=\mathbf{1.393\times10^5\,\text{A/Wb}}$.
+$\Phi_c=\text{MMF}/S_\text{total}=250/(1.393\times10^5)=\mathbf{1.795\,\text{mWb}}$; $\Phi_\text{outer}=\Phi_c/2=\mathbf{0.897\,\text{mWb}}$.\\
+\textit{(d)} $B_c=\Phi_c/A_c=1.795\times10^{-3}/10^{-3}=\mathbf{1.795\,\text{T}}$. This exceeds 1.6\,T (silicon steel saturation), indicating the core would saturate at this current; a larger cross-section or fewer turns is required.
+
+\separator
+
+\noindent\textbf{Q10 — Core Losses (7 marks, H)}\\[2pt]
+\textit{(a)} $P_h=(\text{loop area})\times f\times V_\text{core}=300\times50\times200\times10^{-6}=\mathbf{3\,\text{W}}$.\\
+\textit{(b)} $P_e\propto f^2 B_\text{max}^2$. Scale factor: $(60/50)^2\times(1.2/1.0)^2=1.44\times1.44=2.0736$.
+$P_e'=80\times2.0736=\mathbf{165.9\,\text{W}}$.\\
+\textit{(c)} Laminating divides the core into $n$ layers of thickness $d$. Induced voltage $\propto d$, eddy-current path resistance $\propto 1/d$, so current $\propto d^2$ and power $\propto d^2$. Using $n$ laminations of thickness $d/n$: $P_e\propto(d/n)^2\times n=d^2/n$; loss reduced by factor $n$.\\
+\textit{(d)} Total core loss: $P_\text{core}=k_h fB_\text{max}^n+k_e f^2 B_\text{max}^2$ (Steinmetz equation, $n\approx1.6$--2). Critical for transformer design to minimise no-load losses; for machines, determines efficiency at all loads.
+
+\separator
+
+\noindent\textbf{Q11 — Solenoid Mutual Inductance (6 marks, H)}\\[2pt]
+\textit{(a)} $H=nI=2000\times3=6000\,\text{A/m}$; $B=\mu_0 H=4\pi\times10^{-7}\times6000=\mathbf{7.54\,\text{mT}}$.\\
+\textit{(b)} $\Phi_\text{loop}=B\times A_\text{loop}=7.54\times10^{-3}\times\pi(0.010)^2=7.54\times10^{-3}\times3.142\times10^{-4}=\mathbf{2.368\,\mu\text{Wb}}$.\\
+\textit{(c)} $e_2=M\,dI_1/dt$; first compute $M$. $e_2=B\times A_\text{loop}\times(dI_1/dt)/I_1\times\mu_0 n A$... actually $e_2=M\times500=M\times500$.\\
+\textit{(d)} $M=\Phi_\text{loop\,per\,turn}/(I_1)\times1=2.368\times10^{-6}/3=\mathbf{0.789\,\mu\text{H}}$; $e_2=0.789\times10^{-6}\times500=\mathbf{394\,\mu\text{V}}$.\\
+\textit{(e)} $M=\mu_0\times n\times A_\text{loop}=4\pi\times10^{-7}\times2000\times\pi\times(0.010)^2=4\pi\times10^{-7}\times2000\times3.142\times10^{-4}=\mathbf{0.790\,\mu\text{H}}$~\checkmark.
+
+\vspace{10pt}
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\end{document}

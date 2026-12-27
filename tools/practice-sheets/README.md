@@ -1,12 +1,19 @@
 # Original Practice Sheet imports
-This catalog intentionally contains no built-in entries until the six original course bundles are made available. No source PDF is synthesized or replaced. The preview workflow uses a temporary test-only PDF fixture and restores the stage catalog after it runs; it never creates an APK.
 
-For each supplied bundle, verify with `git bundle verify` in a repository with the declared prerequisite history; inspect `git bundle list-heads`, the end commit and its changed paths. Select only supplied course-specific academic files, not shared runtime or old UI edits. Copy individual PDFs without alteration into `courses/<COURSE>/practice-sheets/`; if the supplied PDF is combined, verify chapter page boundaries and extract the exact pages, retaining answer keys. Document source bundle SHA-256, prerequisite and terminal commit, file hashes, original page ranges, actual question count and marks. Do not ship source textbooks, secrets, or test fixtures.
+All six supplied bundles were verified against prerequisite commit 82c51de019484a4f9434b48cebc4861bbbd83532, then imported into the validated staging tree without applying old runtime changes. The provenance, file hashes, original PDF page mappings and count discrepancies are in import-audit.json. Original non-runtime source artifacts are retained in practice-source; only courses/ is packaged.
 
-Populate `android-pilot/app/src/main/assets/practice-sheets-registry.mjs` with an ordered array per imported course of entries:
-```js
-{number: 1, file: 'courses/AML2050/practice-sheets/ch01.pdf', pages: 3, questions: 12, marks: 50, sha256: '<actual 64-digit digest>'}
-```
-The values above illustrate the schema only; do not use illustrative counts. The runtime validates count, chapter number, safe local file path, unique PDF path, metadata, and actual PDF page count before rendering. It uses the canonical Notes chapter titles/modules, separate per-course reading-position keys, and a white PDF surface in both themes. AMP2090 and other unimported courses keep the personal practice-sheet library unchanged.
+| Course | Chapters | Actual questions | Chapter PDF pages |
+|---|---:|---:|---:|
+| AML2050 | 14 | 168 | 63 |
+| AML2060 | 11 | 117 | 89 |
+| AML2070 | 9 | 110 | 83 |
+| AML2080 | 14 | 168 | 106 |
+| ELL1000 | 11 | 129 | 90 |
+| PYL1002 | 10 | 120 | 70 |
+| Total | 69 | 812 | 501 |
 
-Before release, validate the actual PDFs and rendered page pixels, run existing browser and academic tests, then increment release version and build with existing persistent signing. No release APK is generated from this preparatory stage.
+AML2050 was supplied as a combined 41-page PDF; chapter extracts include every original page containing their questions and answer keys. Shared pages therefore occur in more than one extract. Each extracted page's rendered pixels were compared with its source page. The original complete PDF is available separately and byte-identical. The other 55 chapter PDFs are byte-identical copies. No textbook or generated replacement questions are included.
+
+AML2050, AML2060 and PYL1002 use original bundle chapter titles where their source plans differ from Notes; the index reuses the Notes architecture, without misleadingly renaming PDFs. The index lists actual numbered questions and summed printed question marks, not potentially incorrect printed header totals. AML2060 actual question count is 117 rather than the 132 indicated by its cover totals. Some other original documents contain inconsistencies in printed total marks, which remain unchanged in the PDFs. AML2050 does not specify question marks.
+
+The final workflow validates the actual imported content and white PDF rendering in both themes, as well as the established notes, theme, navigation, attendance and academic tests before building with persistent signing. AMP2090 and personal PDF uploads retain their previous functionality.

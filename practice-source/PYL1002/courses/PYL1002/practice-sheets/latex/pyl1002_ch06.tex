@@ -1,0 +1,286 @@
+% PYL1002 — Waves and Oscillations | Chapter 6 Practice Sheet
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{mathptmx}\usepackage{helvet}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}\usepackage{graphicx}\usepackage{booktabs}\usepackage{enumitem}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage{array}\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 6 Practice Sheet}}
+\lfoot{\small IIT Delhi}\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\newcounter{qnum}\setcounter{qnum}{0}
+\newcommand{\qspace}{\vspace{10pt}}
+\begin{document}
+
+\begin{center}
+{\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 6}}\\[4pt]
+{\large\textit{Boundaries and Doppler Applications}}\\[6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\small Department of Physics,\quad Indian Institute of Technology Delhi\\
+Ref: D.~Morin, \textit{Waves} Ch.~4 §§4.2--4.3, Ch.~7 §7.2;\;
+F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3}}\\[3pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+\smallskip\noindent\textbf{Instructions.} Attempt all questions. Show all working.
+\bigskip
+
+%── Q1 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure below shows displacement and power reflection/transmission coefficients as functions of impedance ratio.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch6_q1_rt_coefficients.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the energy conservation relation $\mathcal{R} + \mathcal{T} = 1$, where $\mathcal{R} = R^2$ and $\mathcal{T} = (Z_2/Z_1)T_c^2$, using the boundary conditions and the expressions for impedance-matched power flow.
+\item From the graph, identify the value of $Z_2/Z_1$ at which $\mathcal{R} = \mathcal{T} = 0.5$ (equal energy split). Show analytically that this occurs when $Z_2/Z_1 = (3+2\sqrt{2})$ or $(3-2\sqrt{2})$.
+\item For acoustic waves at a water--tissue interface ($Z_\text{water} = 1.48\times10^6$~Pa\,s/m, $Z_\text{tissue} = 1.63\times10^6$~Pa\,s/m), calculate $\mathcal{R}$ and comment on the applicability to ultrasound coupling gel.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.3]}
+\qspace
+
+%── Q2 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure shows the harmonic series for a fixed–fixed string.
+
+\begin{center}
+\includegraphics[width=0.72\linewidth]{../figures/ch6_q2_standing_harmonics.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that standing waves arise from perfect reflection at both fixed ends, and that the condition for constructive interference of the reflected wave with itself gives the resonance condition $L = n\lambda/2$.
+\item A steel wire of length $L=1\,\mathrm{m}$, mass $m=5\,\mathrm{g}$, is under tension $T=200\,\mathrm{N}$. Find the fundamental frequency and the highest audible harmonic (take $f_\text{max}=20\,000\,\mathrm{Hz}$).
+\item Show that the input impedance of a lossless transmission line of length $L$ terminated by a short circuit ($Z_\text{load}=0$) is $Z_\text{in}=iZ_0\tan(kL)$, and identify the resonant frequencies.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.4--4.5; \S4.3]}
+\qspace
+
+%── Q3 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The Doppler effect for a moving source and moving observer is shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch6_q3_doppler.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the Doppler formula $f' = f_0\frac{v \pm v_\text{obs}}{v \mp v_\text{source}}$ (upper signs: approaching), explaining the physical origin of each factor (compressed wavelength vs.\ increased encounter rate).
+\item A train emitting $f_0 = 440\,\mathrm{Hz}$ passes a stationary observer at $v_\text{source} = 30\,\mathrm{m\,s^{-1}}$. Calculate the frequencies heard (a)~as the train approaches and (b)~as it recedes. Take $v = 340\,\mathrm{m\,s^{-1}}$.
+\item Two trains approach each other: train A emits 500 Hz at $20\,\mathrm{m\,s^{-1}}$, train B emits 480 Hz at $15\,\mathrm{m\,s^{-1}}$. Calculate the beat frequency heard by a passenger on train B from train A's whistle.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S7.2]}
+\qspace
+
+%── Q4 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+An ultrasonic transducer (SONAR) emits a pulse of frequency $f_0 = 100\,\mathrm{kHz}$ at time $t=0$ in sea water ($v = 1500\,\mathrm{m\,s^{-1}}$). An echo is received at $t = 0.040\,\mathrm{s}$ with a Doppler-shifted frequency of $f' = 100.4\,\mathrm{kHz}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Calculate the range to the reflecting target (assume the target is stationary for part (i)).
+\item Using the Doppler formula for a moving target (the reflected wave undergoes two Doppler shifts), show that $f'/f_0 \approx 1 + 2v_\text{target}/v$ for $v_\text{target}\ll v$, and hence find $v_\text{target}$.
+\item Determine the direction of motion of the target (approaching or receding) and calculate the range at the time the echo was received.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S7.2; SONAR applications]}
+\qspace
+
+%── Q5 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A supersonic aircraft (Mach 2) produces a Mach cone as shown below.
+
+\begin{center}
+\includegraphics[width=0.78\linewidth]{../figures/ch6_q5_mach_cone.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the half-angle of the Mach cone satisfies $\sin\alpha = v_\text{sound}/v_\text{source} = 1/M$ where $M$ is the Mach number.
+\item An aircraft is flying at Mach 1.5 at an altitude of $h = 3000\,\mathrm{m}$. After it passes directly overhead, how long does a ground observer wait before hearing the sonic boom? (Use $v_s = 340\,\mathrm{m\,s^{-1}}$.)
+\item Explain the difference between a sonic boom (impulsive pressure wave) and the steady Mach cone (continuous shock surface). Why is the boom heard only once by a stationary observer?
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S7.2]}
+\qspace
+
+%── Q6 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A wave on a string of impedance $Z_1$ is incident on a region of impedance $Z_2$ of finite length $d$, beyond which the impedance returns to $Z_1$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the overall transmission coefficient for the double interface is
+$|T_\text{total}|^2 = \frac{1}{1 + \left(\frac{Z_1^2 - Z_2^2}{2Z_1 Z_2}\right)^2\sin^2(k_2 d)}$.
+\item Identify the frequencies at which $|T_\text{total}|^2 = 1$ (perfect transmission). Relate this to the concept of an antireflection coating.
+\item For $Z_2 = \sqrt{Z_1 Z_3}$ (geometric mean) and thickness $d = \lambda_2/4$, show that perfect transmission from medium 1 to medium 3 is achieved (quarter-wave transformer).
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.3; thin-film optics]}
+\qspace
+
+%── Q7 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A string is connected at $x = 0$ to a string with twice the mass density. A sinusoidal wave $\psi_i = 0.3\sin(20x - 400t)$ (SI units) is incident from the left.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Find the amplitude and phase of the reflected wave $\psi_r$ and transmitted wave $\psi_t$.
+\item Calculate the time-averaged power carried by each of the three waves and verify energy conservation.
+\item Write the total displacement field on the left side ($x<0$) and show that it is the superposition of a travelling wave and a standing wave component.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S4.3]}
+\qspace
+
+%── Q8 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A bat uses echolocation at $f_0 = 50\,\mathrm{kHz}$. The bat flies toward a stationary wall at $v_\text{bat} = 8\,\mathrm{m\,s^{-1}}$ in air ($v_s = 343\,\mathrm{m\,s^{-1}}$).
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Calculate the frequency of the sound striking the wall, and the frequency of the echo heard by the bat.
+\item Now the bat is pursuing an insect flying at $v_\text{insect} = 3\,\mathrm{m\,s^{-1}}$ in the same direction as the bat. Calculate the frequency the insect hears and the frequency of the echo returned to the bat.
+\item Explain why bats can locate targets to within centimetres despite using frequencies of tens of kHz (wavelength $\sim$ cm). What is the relevant range resolution based on the pulse duration, if the bat emits pulses of 2 ms duration?
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S7.2; SONAR/echolocation]}
+\qspace
+
+%── Q9 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure shows phase and group velocities for a Klein--Gordon dispersive medium.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch6_q9_phase_group.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item For the dispersion relation $\omega^2 = \omega_s^2 + c^2 k^2$, derive expressions for $v_p = \omega/k$ and $v_g = d\omega/dk$ and show that $v_p v_g = c^2$.
+\item From the graph, explain how the slope of the secant from the origin gives $v_p$, while the tangent slope gives $v_g$. For which medium is $v_p > v_g$, $v_p < v_g$, or $v_p = v_g$?
+\item Show that in the limit $k\to\infty$ (or equivalently $\omega_s\to0$), both $v_p$ and $v_g$ approach $c$, recovering the non-dispersive limit.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin Ch.6 §6.3]}
+\qspace
+
+%── Q10 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+An EM wave at $f = 1\,\mathrm{GHz}$ propagates in a hollow rectangular waveguide with cutoff frequency $f_c = 0.75\,\mathrm{GHz}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the dispersion relation in a waveguide is $\omega^2 = \omega_c^2 + c^2 k^2$ (identical in form to the Klein--Gordon relation with $\omega_s = \omega_c$).
+\item Calculate $v_p$ and $v_g$ at $f = 1\,\mathrm{GHz}$ and verify $v_p v_g = c^2$.
+\item Below cutoff ($f < f_c$), $k$ becomes imaginary. Show that the field decays as $e^{-\kappa x}$ with $\kappa = \sqrt{\omega_c^2 - \omega^2}/c$, and calculate the attenuation length at $f = 0.5\,\mathrm{GHz}$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.2; EM waveguides]}
+\qspace
+
+%── Q11 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A police radar gun operates at $f_0 = 24\,\mathrm{GHz}$. It detects a beat frequency of $\Delta f = 2.4\,\mathrm{kHz}$ between the emitted and reflected signals from a vehicle.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the beat frequency for a moving target is $\Delta f = 2f_0 v_\text{car}/c$ (for $v_\text{car}\ll c$), where $c$ is the speed of light.
+\item Determine the speed of the vehicle.
+\item If the radar emits at two frequencies $f_0$ and $f_0 + \delta f$ simultaneously, the returned beat pattern allows the range to the vehicle to be determined as $R = c/(2\delta f)$ (from the phase difference). For $\delta f = 100\,\mathrm{MHz}$, find the ambiguity in range.
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Hard $\cdot$ Ref: Doppler radar applications]}
+\qspace
+
+%── Q12 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A wave pulse on a string reaches a fixed wall ($Z_2 = \infty$) and a free end ($Z_2 = 0$) respectively.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that for $Z_2\to\infty$: $R\to -1$ (inverted reflection, zero displacement at boundary) and for $Z_2\to0$: $R\to +1$ (non-inverted, zero force at boundary).
+\item A triangular pulse of height $A$ and base $2a$ travels at speed $v$ toward a fixed end. Sketch the displacement of the string at times $t = 0$, $t = a/v$ (pulse at wall), and $t = 2a/v$ (pulse fully reflected). Indicate the inversion.
+\item The superposition of an incident and a fully reflected wave creates a standing wave. Show that the standing wave pattern for a fixed end is $\psi = -2iA\sin(kx)e^{-i\omega t}$ (using complex notation for the incident wave $Ae^{i(kx-\omega t)}$).
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S4.3]}
+\qspace
+
+%── Q13 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A 2D wave on a water surface satisfies $\nabla^2\psi = (1/v^2)\partial^2\psi/\partial t^2$. A circular wave front spreads from a point source.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that for a 2D cylindrical wave $\psi(r,t) = A/\sqrt{r}\cdot\cos(kr-\omega t)$ (far-field approximation), the amplitude decreases as $1/\sqrt{r}$ and hence the intensity decreases as $1/r$.
+\item Compare with the $1/r^2$ intensity decay for 3D spherical waves and $1/r^0$ (constant) for a plane wave. Relate to the dimensionality of wave spreading.
+\item For a 2D Doppler effect (boat making surface waves), show that the wavefront compression factor is the same as for the 3D case: $f_\text{ahead}/f_0 = v/(v-v_s)$ for a source moving at speed $v_s<v$.
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S7.1--7.2]}
+\qspace
+
+\newpage
+\section*{Answer Key — Chapter 6}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint}\\
+\midrule
+1(a) & Incident power $I_i Z_1$; reflected $R^2 I_i Z_1$; transmitted $T_c^2 I_i Z_2$; conservation: $Z_1(1-R^2)=Z_2T_c^2$; substituting $R=(Z_1-Z_2)/(Z_1+Z_2)$, $T_c=2Z_1/(Z_1+Z_2)$. \checkmark\\
+1(b) & $\mathcal{T}=1/2$: $4Z_1Z_2/(Z_1+Z_2)^2=1/2$; $8Z_1Z_2=(Z_1+Z_2)^2$; $r^2-6r+1=0$ where $r=Z_2/Z_1$; $r=3\pm2\sqrt2$.\\
+1(c) & $R=(1.63-1.48)/(1.63+1.48)=0.15/3.11\approx0.048$; $\mathcal{R}=R^2\approx0.0023$; only 0.23\% reflected — good acoustic coupling.\\
+\midrule
+2(a) & Reflected wave at both walls: $R=\pm1$; constructive when round-trip path $=n\lambda$: $2L=n\lambda\Rightarrow f_n=nv/(2L)$.\\
+2(b) & $v=\sqrt{T/\mu}=\sqrt{200/(0.005)}\approx200$ m/s; $f_1=200/2=100$ Hz; $n_\text{max}=20000/100=200$.\\
+2(c) & Input impedance calculation using transfer matrix: $Z_\text{in}=Z_0(Z_L+iZ_0\tan kL)/(Z_0+iZ_L\tan kL)$; $Z_L=0$: $Z_\text{in}=iZ_0\tan kL$; resonances at $kL=n\pi$.\\
+\midrule
+3(a) & Moving source: wavelength ahead $\lambda'=\lambda(1\mp v_s/v)^{-1}$; observer rate $f'=v/\lambda'$. Moving observer: encounter rate $f'=f_0(1\pm v_\text{obs}/v)$.\\
+3(b) & Approaching: $f'=440\times340/(340-30)\approx483$ Hz. Receding: $f'=440\times340/(340+30)\approx404$ Hz.\\
+3(c) & B hears A: $f'=500\times(340+15)/(340-20)=500\times355/320\approx555$ Hz. Beat $=|555-480|=75$ Hz.\\
+\midrule
+4(a) & Range $=v\times t/2=1500\times0.040/2=30$ m.\\
+4(b) & Two-stage Doppler: $f'=f_0(v+v_t)/(v-v_t)\approx f_0(1+2v_t/v)$; $v_t=(f'/f_0-1)v/2=0.4/100.0\times1500/2=3$ m/s.\\
+4(c) & $f'>f_0$: approaching. At echo received: target moved $\Delta x=v_t\times t/2=3\times0.020=0.06$ m closer; range $\approx29.94$ m.\\
+\midrule
+5(a) & At time $\Delta t$ after emission, source has moved $v_s\Delta t$; wavefront of radius $v_s\Delta t$ trails behind; cone tangent: $\sin\alpha=(v\Delta t)/(v_s\Delta t)=1/M$.\\
+5(b) & $M=1.5$; $\sin\alpha=1/1.5=2/3$; $\tan\alpha=2/\sqrt5$; boom hits ground when cone reaches observer: $h/\tan\alpha=3000\sqrt5/2\approx3354$ m from overhead point; time$=3354/(v_s\times M)=3354/(510)\approx6.6$ s.\\
+5(c) & Mach cone: continuous surface of constructive interference of all emitted waves; boom = single impulsive overpressure passing stationary observer as cone surface sweeps by.\\
+\midrule
+6(a) & Transfer-matrix method: forward/backward waves in each region; $2\times2$ matrix; determinant gives $|T|^2$ formula.\\
+6(b) & $|T|^2=1$ when $\sin(k_2d)=0$, i.e.\ $k_2d=n\pi$: half-wavelength multiples; antireflection when $d=\lambda_2/4$ AND $Z_2=\sqrt{Z_1Z_3}$.\\
+6(c) & $d=\lambda_2/4$: $\sin(k_2d)=\sin(\pi/2)=1$; $|T|^2=1/[1+((Z_1^2-Z_2^2)/(2Z_1Z_2))^2]$; with $Z_2=\sqrt{Z_1Z_3}$: $Z_1^2-Z_2^2=Z_1^2-Z_1Z_3=Z_1(Z_1-Z_3)$; $2Z_1Z_2=2Z_1\sqrt{Z_1Z_3}$; factor $=(Z_1-Z_3)/(2\sqrt{Z_1Z_3})$. For $Z_3=Z_1$: factor$=0$; $|T|^2=1$. \checkmark\\
+\midrule
+7(a) & $\mu_2=2\mu_1$; $Z_2/Z_1=\sqrt{2}$; $R=(1-\sqrt2)/(1+\sqrt2)\approx-0.172$; $T_c=2/(1+\sqrt2)\approx0.828$. $\psi_r=-0.172\times0.3\sin(20x+400t)\approx-0.052\sin(20x+400t)$; $\psi_t=0.828\times0.3\sin(k_2 x-400t)\approx0.248\sin(k_2 x-400t)$ where $k_2=400/v_2=400/\sqrt{T/2\mu_1}=k_1\sqrt2$.\\
+7(b) & $P_i=\frac{1}{2}Z_1\omega^2A_i^2$; $P_r/P_i=R^2\approx0.030$; $P_t/P_i=(Z_2/Z_1)T_c^2\approx0.970$; sum $=1$. \checkmark\\
+7(c) & LHS: $\psi_i+\psi_r=0.3\sin(20x-400t)-0.052\sin(20x+400t)$; writing $=0.248\sin(20x-400t)+0.052[\sin(20x-400t)-\sin(20x+400t)]$; second bracket $=-0.104\cos(20x)\sin(400t)$ = standing wave component.\\
+\midrule
+8(a) & Wall: source moving; $f_\text{wall}=50000\times343/(343-8)\approx51193$ Hz. Echo (wall at rest, bat moving toward it): $f_\text{echo}=51193\times(343+8)/343\approx53388$ Hz.\\
+8(b) & Insect hears: $f_\text{ins}=50000\times(343-3)/(343-8)\approx50746$ Hz. Echo from insect: bat receives $f_\text{bat}=f_\text{ins}\times(343+8)/(343+3)\approx51477$ Hz.\\
+8(c) & Wavelength $\lambda=343/50000=6.86$ mm; range resolution$\approx\lambda/2\approx3.4$ mm. Pulse duration: range resolution $=v_s\times\tau/2=343\times0.002/2=0.343$ m. \\
+\midrule
+9(a) & $v_p=\omega/k=\sqrt{\omega_s^2/k^2+c^2}>c$; $v_g=c^2k/\omega=c^2/v_p$; $v_pv_g=c^2$.\\
+9(b) & Secant: $\omega/k$ = slope of line to point; tangent: $d\omega/dk$. For $\omega^2>\omega_s^2+c^2k^2$ impossible; for K–G: $v_p>c>v_g$ always (dispersive, $v_p>v_g$).\\
+9(c) & $k\to\infty$: $\omega\approx ck\to\infty$; $v_p=\omega/k\to c$; $v_g=c^2k/\omega\to c$. \checkmark\\
+\midrule
+10(a) & Waveguide boundary conditions force $k_\perp=\pi/a$ (TE10 mode); $k_z^2=({\omega/c})^2-({\pi/a})^2$; $\omega^2=\omega_c^2+c^2k_z^2$.\\
+10(b) & $\omega=2\pi\times10^9$; $\omega_c=2\pi\times0.75\times10^9$; $v_p=\omega c/\sqrt{\omega^2-\omega_c^2}=c/\sqrt{1-0.5625}\approx1.512c$; $v_g=c^2/v_p\approx0.661c$; $v_pv_g=c^2$. \checkmark\\
+10(c) & $\kappa=\sqrt{\omega_c^2-\omega^2}/c$; at $f=0.5$ GHz: $\kappa=2\pi\sqrt{(0.75)^2-(0.5)^2}\times10^9/c=2\pi\times0.559\times10^9/(3\times10^8)\approx11.7$ m$^{-1}$; attenuation length$=1/\kappa\approx8.5$ cm.\\
+\midrule
+11(a) & Incident wave at car; reflected undergoes two Doppler shifts (car receives and re-emits); $\Delta f=2f_0v/c$ for $v\ll c$.\\
+11(b) & $v=\Delta f\cdot c/(2f_0)=2400\times3\times10^8/(2\times24\times10^9)=15$ m/s $=54$ km/h.\\
+11(c) & $R=c/(2\delta f)=3\times10^8/(2\times10^8)=1.5$ m ambiguity in range.\\
+\midrule
+12(a) & $Z_2\to\infty$: $R=(Z_1-Z_2)/(Z_1+Z_2)\to-1$; $Z_2\to0$: $R\to+1$.\\
+12(b) & At wall: incident peak + reflected inverted peak = zero at wall (consistent with BC); shape inverted and time-reversed after reflection.\\
+12(c) & $\psi_i+\psi_r=Ae^{i(kx-\omega t)}+(-A)e^{i(-kx-\omega t)}=Ae^{-i\omega t}(e^{ikx}-e^{-ikx})=-2iA\sin(kx)e^{-i\omega t}$. \checkmark\\
+\midrule
+13(a) & Cylindrical: area $\propto r$; power const $\Rightarrow I\propto1/r$; amplitude$\propto1/\sqrt r$.\\
+13(b) & 3D sphere: area $\propto r^2$, $I\propto1/r^2$; plane wave: area const, $I$ const.\\
+13(c) & Same geometric argument applies in 2D: compressed wavelength ahead $=\lambda(1-v_s/v)$; $f'=v/\lambda'$; identical formula.\\
+\bottomrule
+\end{tabular}
+
+\bigskip\noindent\textbf{Difficulty:} Hard: Q3,Q5,Q7,Q8,Q11,Q12 (6 qs); Very Hard: Q1,Q2,Q4,Q6,Q9,Q10,Q13 (7 qs). \textbf{Total:} 13 questions, 74 marks.
+\bigskip\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{Primary ref: D.~Morin, \textit{Waves}, Ch.~4 and Ch.~7. No official IIT Delhi endorsement.}}
+\end{document}

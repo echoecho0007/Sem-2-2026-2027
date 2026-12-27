@@ -1,0 +1,257 @@
+% PYL1002 — Waves and Oscillations | Chapter 2 Practice Sheet
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{mathptmx}\usepackage{helvet}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}\usepackage{graphicx}\usepackage{booktabs}\usepackage{enumitem}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage{array}\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 2 Practice Sheet}}
+\lfoot{\small IIT Delhi}\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\newcounter{qnum}\setcounter{qnum}{0}
+\newcommand{\qspace}{\vspace{10pt}}
+\begin{document}
+
+\begin{center}
+{\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 2}}\\[4pt]
+{\large\textit{Coupled Oscillators and Normal Modes}}\\[6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\small Department of Physics,\quad Indian Institute of Technology Delhi\\
+Ref: D.~Morin, \textit{Waves} Ch.~2 §§2.1--2.4;\;
+F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3}}\\[3pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+
+\smallskip
+\noindent\textbf{Instructions.} Attempt all questions. Show all working. Partial credit awarded.
+
+\bigskip
+
+%── Q1 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.} 
+Two identical masses $m$ are connected to two walls and to each other by three identical springs of stiffness $k$, as shown below. The two normal modes are illustrated.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch2_q1_normal_modes.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Write the equations of motion and cast them in the matrix form $M\ddot{\mathbf{x}} = -K\mathbf{x}$, identifying the mass matrix $M$ and stiffness matrix $K$.
+\item Seek solutions $x_j(t) = A_j e^{i\omega t}$ and show that the eigenvalue equation gives $\omega^2 = k/m$ (symmetric mode) and $\omega^2 = 3k/m$ (antisymmetric mode). Write the corresponding eigenvectors.
+\item For the antisymmetric mode ($\omega_2^2 = 3k/m$), verify explicitly that the middle spring exerts a restoring force of $3k|x|$ on each mass when the displacement is $\pm x$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S2.1]}
+\qspace
+
+%── Q2 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A linear chain of three identical masses $m$ connected by four identical springs $k$ (with the two outer springs connecting to fixed walls) supports three normal modes, whose shapes are illustrated below.
+
+\begin{center}
+\includegraphics[width=0.70\linewidth]{../figures/ch2_q2_three_mass_modes.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Write the $3\times3$ eigenvalue equation and show that the three eigenfrequencies satisfy $\omega_n^2 = (2 - 2\cos(n\pi/4))\,k/m$ for $n=1,2,3$, giving $\omega_1^2=(2-\sqrt{2})k/m$, $\omega_2^2=2k/m$ and $\omega_3^2=(2+\sqrt{2})k/m$.
+\item Determine the eigenvectors (normal-mode shapes) for each frequency and verify that they are mutually orthogonal.
+\item Show that the frequency of the middle mode ($\omega_2$) corresponds to the two outer masses oscillating in opposite directions while the central mass remains stationary. Why must the central mass be stationary in this mode?
+\end{enumerate}
+\hfill{\small[8 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S2.2]}
+\qspace
+
+%── Q3 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The two-mass symmetric system (Q1) is released from rest with $x_1(0) = A$, $x_2(0) = 0$.
+The resulting motion is plotted below.
+
+\begin{center}
+\includegraphics[width=0.75\linewidth]{../figures/ch2_q3_beat_response.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Decompose the initial conditions into normal-mode amplitudes and write explicit formulas for $x_1(t)$ and $x_2(t)$ as superpositions of cosines.
+\item Show that the resulting motion exhibits a beat-like energy transfer between the two masses with period $T_{\rm beat} = 2\pi/(\omega_2-\omega_1)$.
+\item At what times is all the energy concentrated in mass~2? Determine the first such time explicitly in terms of $\omega_1$ and $\omega_2$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S2.1]}
+\qspace
+
+%── Q4 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Normal coordinates $q_1 = (x_1+x_2)/\sqrt{2}$ and $q_2 = (x_1-x_2)/\sqrt{2}$ are defined for the symmetric two-mass system.
+
+\begin{center}
+\includegraphics[width=0.60\linewidth]{../figures/ch2_q4_mode_energies.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that in terms of normal coordinates the total Lagrangian decouples into $\mathcal{L} = \mathcal{L}_1(q_1,\dot q_1) + \mathcal{L}_2(q_2,\dot q_2)$, where each $\mathcal{L}_i$ describes an independent SHM.
+\item Prove that the total energy is $E = E_1 + E_2$ where $E_j = \tfrac{1}{2}m\dot q_j^2 + \tfrac{1}{2}m\omega_j^2 q_j^2$, and that each $E_j$ is separately conserved.
+\item For the initial conditions in Q3, calculate $E_1$ and $E_2$ and verify $E_1 = E_2 = kA^2/4$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S2.1--2.2]}
+\qspace
+
+%── Q5 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A large number $N$ of identical masses $m$ are equally spaced with separation $a$ along a massless string under tension $T$. The dispersion relation for transverse waves is shown below.
+
+\begin{center}
+\includegraphics[width=0.60\linewidth]{../figures/ch2_q5_beaded_dispersion.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the allowed angular frequencies are $\omega_n = 2\omega_0|\sin(n\pi/(2(N+1)))|$, $n = 1,\ldots,N$, where $\omega_0 = \sqrt{T/(ma)}$.
+\item Identify the highest allowed frequency (cutoff) and explain physically why frequencies above $2\omega_0$ cannot propagate.
+\item Show that in the continuum limit $a\to 0$, $m\to 0$ with $m/a = \mu$ (linear mass density) constant, the dispersion relation reduces to the non-dispersive relation $\omega = ck$ with $c = \sqrt{T/\mu}$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S2.3--2.4]}
+\qspace
+
+%── Q6 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two pendulums of equal length $\ell$ and mass $m$ are coupled by a weak spring of stiffness $\kappa \ll mg/\ell$ connecting them at the bobs.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Write the linearised equations of motion for small angles $\theta_1$ and $\theta_2$ and show that the normal-mode frequencies are $\omega_1^2 = g/\ell$ (in-phase) and $\omega_2^2 = g/\ell + 2\kappa/m$ (out-of-phase).
+\item Show that for $\kappa \ll mg/\ell$ the system exhibits slow energy exchange between the two pendulums (normal-mode beating) and derive the beat period $T_{\rm beat}$.
+\item If one pendulum is set swinging and the other is at rest, estimate the time for all the energy to transfer to the initially stationary pendulum.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S2.1; Crawford Ch.4]}
+\qspace
+
+%── Q7 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A mass $m$ is connected to two walls by two springs. The left spring has stiffness $k$ and natural length $L_0$; the right spring has stiffness $2k$ and natural length $L_0$. The walls are separated by $3L_0$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Find the equilibrium position of the mass measured from the left wall.
+\item Show that small oscillations about equilibrium have frequency $\omega_0 = \sqrt{3k/m}$.
+\item If the mass is released from rest displaced $A/4$ to the right of equilibrium, find $x(t)$ and the total energy.
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Hard $\cdot$ Ref: Morin \S1.1, Ch.2]}
+\qspace
+
+%── Q8 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A system of $N$ masses on a fixed-fixed string has $N$ normal modes with mode shapes $\psi_n(j) = \sin(nj\pi/(N+1))$ for the $j$-th mass.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show by direct substitution that these mode shapes satisfy the discrete wave equation $m\ddot{x}_j = k(x_{j+1} - 2x_j + x_{j-1})$ with the boundary conditions $x_0 = x_{N+1} = 0$.
+\item Prove the orthogonality relation $\sum_{j=1}^N \sin(nj\pi/(N+1))\sin(mj\pi/(N+1)) = \tfrac{N+1}{2}\delta_{nm}$.
+\item For $N=4$ masses with $k/m = 1\,\mathrm{s^{-2}}$, list the four normal-mode frequencies and identify which modes are excited if the initial displacement is $x_j(0) = \sin(2j\pi/5)$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S2.3]}
+\qspace
+
+%── Q9 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two masses $m_1 = m$ and $m_2 = 4m$ are connected by a single spring of stiffness $k$ (no other springs or walls). The centre of mass is initially at rest.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the relative coordinate $r = x_1 - x_2$ satisfies SHM with the reduced mass $\mu = m_1 m_2/(m_1+m_2) = 4m/5$ and hence find the oscillation frequency.
+\item Write $x_1(t)$ and $x_2(t)$ in terms of the initial conditions $r(0) = d$, $\dot r(0) = 0$.
+\item Calculate the total kinetic energy and show it equals the potential energy only when $r = 0$.
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Hard $\cdot$ Ref: Morin \S2.1]}
+\qspace
+
+%── Q10 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The N-masses system in the limit $N\to\infty$ is used to derive the wave equation.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Starting from $m\ddot{x}_j = k(x_{j+1} - 2x_j + x_{j-1})$, introduce the continuous variable $\psi(x,t)$ where $x = ja$ and show that the equation becomes
+$\mu \partial^2\psi/\partial t^2 = ka^2 \cdot \partial^2\psi/\partial x^2$
+in the continuum limit.
+\item Identify the wave speed $c = a\sqrt{k/\mu}$ where $\mu = m/a$ is the mass per unit length, and show it is consistent with the continuum limit of the dispersion relation.
+\item For a chain with $m = 10\,\mathrm{g}$, $a = 1\,\mathrm{cm}$ and $k = 50\,\mathrm{N\,m^{-1}}$, calculate $c$ and the frequency of the highest normal mode on a chain of total length $L = 0.5\,\mathrm{m}$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S2.4]}
+\qspace
+
+%── Q11 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A molecule of $\mathrm{CO_2}$ can be modelled as three masses in a line: oxygen ($M$), carbon ($m$), oxygen ($M$), connected by two equal springs $k$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the symmetric stretch mode (both oxygens move outward simultaneously) has frequency $\omega_1^2 = k/M$.
+\item Show that the antisymmetric stretch mode has frequency $\omega_2^2 = k(2M+m)/(Mm)$.
+\item For $^{12}$CO$_2$: $M = 16u$, $m = 12u$, and the experimentally observed symmetric stretch frequency is $\nu = 1388\,\mathrm{cm^{-1}}$ (wavenumber). Determine $k$ in SI units. [$1\,\mathrm{cm^{-1}} = c\times10^2\,\mathrm{Hz}$ where $c=3\times10^{10}\,\mathrm{cm\,s^{-1}}$.]
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S2.2; molecular physics]}
+\qspace
+
+\newpage
+\section*{Answer Key — Chapter 2}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint}\\
+\midrule
+1(a) & $M=mI_2$, $K=k\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$; $(K-m\omega^2 I)\mathbf{A}=0$.\\
+1(b) & Det $=0$: $(2k-m\omega^2)^2-k^2=0$; $\omega^2=k/m$ (eigenvec $(1,1)/\sqrt{2}$); $\omega^2=3k/m$ (eigenvec $(1,-1)/\sqrt{2}$).\\
+1(c) & Antisymm mode: $x_2=-x_1=x$; coupling spring stretch $=2x$; force $=k(2x)=2kx$; plus outer spring $kx$ each; total on each mass $=3kx$. \checkmark\\
+\midrule
+2(a) & Tridiagonal $K$ matrix; characteristic polynomial gives roots $2-2\cos(n\pi/4)$, $n=1,2,3$.\\
+2(b) & Eigenvectors $\propto(\sin(n\pi/4),\sin(2n\pi/4),\sin(3n\pi/4))$; orthogonal by sine orthogonality.\\
+2(c) & Mode 2: eigenvector $(1,0,-1)$; zero amplitude on central mass; by symmetry, net force on central mass is zero regardless of displacement, so it stays put.\\
+\midrule
+3(a) & $q_1(0)=q_2(0)=A/2$; $x_1(t)=\frac{A}{2}[\cos\omega_1 t+\cos\omega_2 t]$; $x_2(t)=\frac{A}{2}[\cos\omega_1 t-\cos\omega_2 t]$.\\
+3(b) & $x_1=A\cos\!\left(\frac{\omega_2-\omega_1}{2}t\right)\cos\!\left(\frac{\omega_2+\omega_1}{2}t\right)$; amplitude of $x_1$ has period $T_\text{beat}=2\pi/(\omega_2-\omega_1)$.\\
+3(c) & All energy in $x_2$ when $x_1=0$; first zero of $\cos\!\left(\frac{\omega_2-\omega_1}{2}t\right)=0$ at $t=\pi/(\omega_2-\omega_1)=T_\text{beat}/2$.\\
+\midrule
+4(a) & $q_j$ equations: $\ddot q_1+\omega_1^2 q_1=0$; $\ddot q_2+\omega_2^2 q_2=0$; Lagrangian separates.\\
+4(b) & $E=\frac{1}{2}m(\dot q_1^2+\omega_1^2 q_1^2)+\frac{1}{2}m(\dot q_2^2+\omega_2^2 q_2^2)$; each separately conserved since equations decouple.\\
+4(c) & $q_1(0)=q_2(0)=A/\sqrt{2}$, $\dot q_j(0)=0$; $E_j=\frac{1}{2}m\omega_j^2(A/\sqrt{2})^2$... actually $E_1=\frac{1}{2}\cdot m\omega_1^2\cdot\frac{A^2}{2}=\frac{kA^2}{4}$; $E_2=\frac{3kA^2}{4}$. Total $E=kA^2$. \\
+\midrule
+5(a) & EOM: $m\ddot x_j=T/a[(x_{j+1}-x_j)-(x_j-x_{j-1})]$; try $x_j\propto\sin(nja/(2))e^{i\omega t}$; get $\omega=2\sqrt{T/(ma)}|\sin(ka/2)|$ with $k=n\pi/((N+1)a)$.\\
+5(b) & Cutoff at $ka=\pi$ (adjacent masses out-of-phase); no shorter wavelength can be supported on the discrete lattice (Nyquist limit).\\
+5(c) & $\omega=2\omega_0|\sin(ka/2)|\approx 2\omega_0\cdot\frac{ka}{2}=\omega_0 ka=ka\sqrt{T/(ma)}=k\sqrt{T/\mu}$ as $a\to0$.\\
+\midrule
+6(a) & EOM: $m\ddot\theta_1=-\frac{mg}{\ell}\theta_1-\kappa(\theta_1-\theta_2)\ell$... for small angles $\theta$: $\omega_1^2=g/\ell$; $\omega_2^2=g/\ell+2\kappa/m$.\\
+6(b) & $T_\text{beat}=2\pi/(\omega_2-\omega_1)\approx 2\pi m/(\kappa\sqrt{\ell/g})$ for $\kappa\ll mg/\ell$ (using $\omega_2-\omega_1\approx\kappa/m\sqrt{g/\ell}$ via binomial).\\
+6(c) & Complete transfer at $t=T_\text{beat}/2$.\\
+\midrule
+7(a) & At equilibrium: $kx=(2k)(3L_0-x-L_0)$; $x=4L_0/3$ from left wall.\\
+7(b) & Effective spring constant $k_\text{eff}=k+2k=3k$ (springs in parallel for small displacements about equilibrium); $\omega_0=\sqrt{3k/m}$.\\
+7(c) & $x(t)=\frac{A}{4}\cos(\omega_0 t)$; $E=\frac{1}{2}\cdot3k\cdot\frac{A^2}{16}=\frac{3kA^2}{32}$.\\
+\midrule
+8(a) & Substitute $x_j=\sin(n j\pi/(N+1))e^{i\omega_n t}$; use sum-to-product identities; get $-m\omega_n^2=-k\cdot2[\cos(n\pi/(N+1))-1]$.\\
+8(b) & Discrete sine transform orthogonality relation (standard result).\\
+8(c) & $\omega_n^2=4\sin^2(n\pi/10)$ for $n=1,2,3,4$; initial condition matches mode $n=2$ only.\\
+\midrule
+9(a) & $\mu=4m/5$; $\omega_0=\sqrt{k/\mu}=\sqrt{5k/(4m)}$.\\
+9(b) & CM fixed; $x_1(t)=x_\text{CM}+\frac{4m}{5m}(d/2)\cos\omega_0 t$; $x_2(t)=x_\text{CM}-\frac{m}{5m}(d)\cos\omega_0 t$... more precisely: $x_1-x_2=d\cos\omega_0 t$; $m_1 x_1+m_2 x_2=\text{const}$.\\
+9(c) & $E=\frac{1}{2}\mu\dot r^2+\frac{1}{2}kr^2$; at $r=0$ all KE; $KE=\frac{1}{2}kd^2$; $PE=0$. At $r\neq0$, $KE\neq PE$ in general.\\
+\midrule
+10(a) & $x_{j\pm1}-x_j\approx\pm a(\partial\psi/\partial x)+\frac{a^2}{2}(\partial^2\psi/\partial x^2)+\ldots$; difference becomes $a^2\partial^2\psi/\partial x^2$; wave equation follows with $c^2=ka^2/(m/a)=ka^2/\mu$.\\
+10(b) & $c=a\sqrt{k/\mu}=a\sqrt{k/(m/a)}=a^{3/2}\sqrt{k/m}$. Continuum: $\omega=ck$.\\
+10(c) & $\mu=m/a=0.01/0.01=1\,\mathrm{kg\,m^{-1}}$; $c=0.01\sqrt{50/0.01}=\sqrt{50}\approx7.07\,\mathrm{m\,s^{-1}}$. Highest mode: $f_N=c/(2a)=353\,\mathrm{Hz}$.\\
+\midrule
+11(a) & Symm stretch: C fixed by symmetry; $M\ddot u = -ku$ where $u$=O displacement; $\omega_1^2=k/M$.\\
+11(b) & Antisymm stretch: $\omega_2^2=k(2M+m)/(Mm)$ (reduced-mass argument).\\
+11(c) & $\nu=1388\,\mathrm{cm^{-1}}$; $f=4.16\times10^{13}\,\mathrm{Hz}$; $\omega=2\pi f=2.61\times10^{14}\,\mathrm{s^{-1}}$; $M=16\times1.66\times10^{-27}=2.66\times10^{-26}\,\mathrm{kg}$; $k=\omega_1^2 M\approx1.81\times10^3\,\mathrm{N\,m^{-1}}$.\\
+\bottomrule
+\end{tabular}
+
+\bigskip\noindent\textbf{Difficulty:} Hard: Q1,Q3,Q4,Q6,Q7,Q9 (6 qs); Very Hard: Q2,Q5,Q8,Q10,Q11 (5 qs). \textbf{Total:} 11 questions, 63 marks.
+\bigskip\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{Primary ref: D.~Morin, \textit{Waves}, Ch.~2. Companion: Crawford, Vol.~3. Independently worded problems. No official IIT Delhi endorsement.}}
+\end{document}

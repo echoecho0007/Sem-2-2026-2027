@@ -1,0 +1,265 @@
+%% AML2080 — Heat Transfer | Chapter 8 Practice Sheet
+%% External Forced Convection — Flat Plate, Cylinder and Sphere
+%% 14 Questions | 101 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 8}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 8: External Forced Convection}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 8}}\\[2pt]
+{\large External Forced Convection: Flat Plate, Cylinder and Sphere}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 8 of 14 & \textbf{Total Marks:} 101 \\
+\textbf{Textbook:} Incropera et al.\ 7e, Ch.~7; Holman 10e, Ch.~5--6 & \textbf{Questions:} 14 \\
+\textbf{Topics:} Laminar/turbulent flat plate; mixed BL; cylinder in crossflow (Churchill--Bernstein); sphere (Whitaker); correlation selection; property evaluation; combined heat loss & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.
+\smallskip
+\textbf{Correlations summary:}
+\begin{itemize}[noitemsep]
+\item Flat plate (laminar): $\overline{\mathrm{Nu}}_L=0.664\,\mathrm{Re}_L^{1/2}\,\mathrm{Pr}^{1/3}$\ \ ($\mathrm{Pr}\ge0.6$)
+\item Flat plate (mixed): $\overline{\mathrm{Nu}}_L=(0.037\,\mathrm{Re}_L^{4/5}-A)\,\mathrm{Pr}^{1/3}$, $A=0.037\mathrm{Re}_{x,c}^{4/5}-0.664\mathrm{Re}_{x,c}^{1/2}=871$ for $\mathrm{Re}_{x,c}=5\times10^5$
+\item Cylinder (Churchill--Bernstein): $\overline{\mathrm{Nu}}_D=0.3+\dfrac{0.62\,\mathrm{Re}_D^{1/2}\,\mathrm{Pr}^{1/3}}{[1+(0.4/\mathrm{Pr})^{2/3}]^{1/4}}\left[1+\left(\dfrac{\mathrm{Re}_D}{282000}\right)^{5/8}\right]^{4/5}$
+\item Sphere (Whitaker): $\overline{\mathrm{Nu}}_D=2+[0.4\,\mathrm{Re}_D^{1/2}+0.06\,\mathrm{Re}_D^{2/3}]\,\mathrm{Pr}^{0.4}(\mu_\infty/\mu_s)^{1/4}$
+\end{itemize}
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{6}{M}\sectionrule
+Air at $T_\infty=27\ \si{\degreeCelsius}$ flows at $u_\infty=10\ \si{m/s}$ over a flat plate heated to $T_s=77\ \si{\degreeCelsius}$. Using properties at the film temperature ($52^\circ$C): $\nu=1.796\times10^{-5}\ \si{m^2/s}$, $k=0.0283\ \si{W/mK}$, $\mathrm{Pr}=0.71$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item For a plate of length $L=0.5\ \si{m}$, determine whether the boundary layer is entirely laminar, entirely turbulent, or mixed.
+\item Compute $\bar{h}$ using the appropriate average Nusselt number correlation.
+\item Find the total heat transfer per unit width.
+\item Compute the drag force per unit width due to viscous shear.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.1; Holman 10e, \S5-9.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{8}{VH}\sectionrule
+An electrically heated flat plate ($L=0.8\ \si{m}$, $W=0.3\ \si{m}$) dissipates $Q=400\ \si{W}$ uniformly. Air at $T_\infty=15\ \si{\degreeCelsius}$ flows parallel to the $L$-direction at $u_\infty=6\ \si{m/s}$.
+Air at $35^\circ$C: $\nu=1.655\times10^{-5}\ \si{m^2/s}$, $k=0.0272\ \si{W/mK}$, $\mathrm{Pr}=0.711$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Determine the flow regime (use $\mathrm{Re}_{x,c}=5\times10^5$) and select the appropriate correlation.
+\item Compute $\bar{h}$ and hence the average surface temperature $\bar{T}_s$.
+\item Find the maximum surface temperature (at the trailing edge for uniform flux).
+\item If only the first $0.4\ \si{m}$ of the plate is heated and the remaining half is unheated, what is the average surface temperature of the heated portion?
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.1 (uniform heat flux); Holman 10e, \S5-4.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{7}{H}\sectionrule
+A circular chimney ($D=0.60\ \si{m}$, height $H=15\ \si{m}$, outer surface $T_s=120\ \si{\degreeCelsius}$) is exposed to wind at $T_\infty=5\ \si{\degreeCelsius}$, $u_\infty=8\ \si{m/s}$.
+Air at $62.5^\circ$C: $\nu=1.90\times10^{-5}\ \si{m^2/s}$, $k=0.0294\ \si{W/mK}$, $\mathrm{Pr}=0.711$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply the Churchill--Bernstein correlation to find $\overline{\mathrm{Nu}}_D$ and $\bar{h}$.
+\item Compute the total heat loss from the chimney.
+\item Estimate the wind-induced drag force on the chimney. For the drag coefficient $C_D\approx1.2$ at this Re, the drag force is $F_D=C_D\rho u_\infty^2 DH/2$.
+\item If the wind speed doubles to $16\ \si{m/s}$, by what factor does the heat loss increase?
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.4 (Churchill--Bernstein for cylinder); Holman 10e, \S6-3.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{7}{H}\sectionrule
+A steel wire ($D=1.0\ \si{mm}$, $T_s=50\ \si{\degreeCelsius}$, $\varepsilon=0.5$) is exposed to airflow at $u_\infty=0.5\ \si{m/s}$, $T_\infty=10\ \si{\degreeCelsius}$, $T_{\mathrm{sur}}=10\ \si{\degreeCelsius}$.
+Air at $30^\circ$C: $\nu=1.60\times10^{-5}\ \si{m^2/s}$, $k=0.0263\ \si{W/mK}$, $\mathrm{Pr}=0.712$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply Churchill--Bernstein to find $\bar{h}$ for convection from the wire.
+\item Compute the radiative heat loss per unit length.
+\item Determine the total heat loss per unit length and the dominant mode.
+\item If the wire is an electrical resistance heater, what current must flow to maintain $T_s=50\ \si{\degreeCelsius}$ if the electrical resistance is $R_e=5\ \si{\Omega/m}$?
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.4; combined radiation from \S1.2.3.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{7}{VH}\sectionrule
+A platinum resistance thermometer (sphere, $D=4\ \si{mm}$, $T_s=200\ \si{\degreeCelsius}$) is immersed in a hot air stream ($T_\infty=400\ \si{\degreeCelsius}$, $u_\infty=3\ \si{m/s}$). The thermometer body also radiates to walls at $T_w=100\ \si{\degreeCelsius}$.
+Air properties at $T_\infty=400^\circ$C: $\nu=\nu_\infty=5.4\times10^{-5}\ \si{m^2/s}$, $k=0.051\ \si{W/mK}$, $\mathrm{Pr}=0.69$, $\mu_\infty=3.3\times10^{-5}\ \si{Pa\,s}$; at $T_s=200^\circ$C: $\mu_s=2.6\times10^{-5}\ \si{Pa\,s}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply Whitaker's correlation to find $\overline{\mathrm{Nu}}_D$ and $\bar{h}$.
+\item Write the energy balance on the sphere accounting for convective gain from hot gas and radiative loss to cooler walls (emissivity $\varepsilon=0.8$).
+\item Find the equilibrium temperature $T_s$ of the sphere (this is the ``radiation error'').
+\item Determine the measurement error and suggest how to minimise it.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.5 (Whitaker correlation, sphere).}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{8}{VH}\sectionrule
+A flat plate solar collector ($L=1.0\ \si{m}$, $W=0.8\ \si{m}$) has a selective absorber at $T_s=70\ \si{\degreeCelsius}$. Wind blows at $u_\infty=4\ \si{m/s}$, $T_\infty=10\ \si{\degreeCelsius}$. The sky effective temperature is $T_{\mathrm{sky}}=270\ \si{K}$.  The absorber has emissivity $\varepsilon=0.08$.  Solar irradiation absorbed: $G_{\mathrm{abs}}=750\ \si{W/m^2}$.
+Air at $40^\circ$C: $\nu=1.70\times10^{-5}\ \si{m^2/s}$, $k=0.0272\ \si{W/mK}$, $\mathrm{Pr}=0.711$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Determine the flow regime and find $\bar{h}$ for the wind over the collector.
+\item Calculate the convective heat loss $q_{\mathrm{conv}}$.
+\item Calculate the radiative heat loss $q_{\mathrm{rad}}$.
+\item Find the useful heat gain $q_u = G_{\mathrm{abs}} - q_{\mathrm{conv}} - q_{\mathrm{rad}}$ and the collector efficiency $\eta_c = q_u/G_{\mathrm{solar}}$ where $G_{\mathrm{solar}}=850\ \si{W/m^2}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.1 (combined convection and radiation in external flow).}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{7}{H}\sectionrule
+A power transmission line (copper conductor, $D=25\ \si{mm}$, $T_s=85\ \si{\degreeCelsius}$) carries current in ambient air ($u_\infty=5\ \si{m/s}$, $T_\infty=25\ \si{\degreeCelsius}$, wind perpendicular to line).
+Air at $55^\circ$C: $\nu=1.846\times10^{-5}\ \si{m^2/s}$, $k=0.0283\ \si{W/mK}$, $\mathrm{Pr}=0.711$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find $\overline{\mathrm{Nu}}_D$ using Churchill--Bernstein and compute $\bar{h}$.
+\item Determine the maximum allowable current $I$ if the electrical resistance is $R_e=0.065\ \si{\Omega/km}$ and the design limit is $T_s\le85\ \si{\degreeCelsius}$.
+\item If the wind drops to calm ($u_\infty\to0$), apply the natural convection limit (see Chapter 10) or note that Churchill--Bernstein gives a minimum for $u\to0$. How does the maximum current change?
+\item Assess the fire risk: at what current would the conductor surface reach $200\ \si{\degreeCelsius}$?
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.4 (cylindrical conductor in crossflow).}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{7}{VH}\sectionrule
+An airship hull (approximated as a long cylinder, $D=20\ \si{m}$, $L=100\ \si{m}$) travels at $u_\infty=25\ \si{m/s}$ through air at $T_\infty=10\ \si{\degreeCelsius}$. The hull surface is at $T_s=20\ \si{\degreeCelsius}$.
+Air at $15^\circ$C: $\nu=1.47\times10^{-5}\ \si{m^2/s}$, $k=0.0253\ \si{W/mK}$, $\mathrm{Pr}=0.713$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply Churchill--Bernstein to the cross-flow over the cylinder. Comment on whether the high Re affects correlation validity.
+\item Estimate the total convective heat loss from the hull.
+\item Note that in practice the flow is better modelled as external flow over a flat plate (axial flow). Apply the flat-plate model ($\mathrm{Re}_{L}$ based on length, mixed BL) and compare the heat loss.
+\item Identify which model is more appropriate and why.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.1 and 7.4 (comparison of geometries).}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{7}{H}\sectionrule
+An orange (approximated as a sphere, $D=0.08\ \si{m}$, $T_s=10\ \si{\degreeCelsius}$) is placed in a refrigerated stream of air at $T_\infty=4\ \si{\degreeCelsius}$, $u_\infty=0.5\ \si{m/s}$.
+Air at $7^\circ$C: $\nu=1.38\times10^{-5}\ \si{m^2/s}$, $k=0.0244\ \si{W/mK}$, $\mathrm{Pr}=0.715$, $\mu_\infty=1.47\times10^{-5}\ \si{Pa\,s}$; at $10^\circ$C: $\mu_s=1.51\times10^{-5}\ \si{Pa\,s}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply Whitaker's correlation to find $\bar{h}$ on the orange.
+\item Determine the total heat transfer rate from the orange to the airstream.
+\item Estimate the temperature at the orange centre after 1 hour of cooling using the lumped capacitance model ($\rho=970\ \si{kg/m^3}$, $c_p=3800\ \si{J/kgK}$, $k_{\mathrm{orange}}=0.5\ \si{W/mK}$). First check Bi.
+\item Discuss whether the orange core temperature follows the surface temperature closely.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.5 (sphere — Whitaker); combined with Ch.~5 transient analysis.}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{7}{VH}\sectionrule
+Aircraft wing anti-icing. A NACA wing section (chord $c=1.2\ \si{m}$, treated as flat plate) has heated leading-edge section ($x_{\mathrm{heat}}=0.3\ \si{m}$ from leading edge) at $T_s=10\ \si{\degreeCelsius}$.  Aircraft flies at $u_\infty=80\ \si{m/s}$ through air at $T_\infty=-20\ \si{\degreeCelsius}$ ($\rho=1.0\ \si{kg/m^3}$, $\nu=1.2\times10^{-5}\ \si{m^2/s}$, $k=0.024\ \si{W/mK}$, $\mathrm{Pr}=0.71$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Re$_L$ for the full chord and the transition location.
+\item For the heated section ($0\le x\le x_{\mathrm{heat}}$) compute the average $h$ using the unheated starting length correction (or the laminar correlation at $\mathrm{Re}_{x_{\mathrm{heat}}}$).
+\item Determine the electrical heating power required per unit span.
+\item At what wind speed would $\bar{h}$ over the heated section double?
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.1; application from aerospace engineering.}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{7}{H}\sectionrule
+A steel rod ($D=10\ \si{mm}$, $L=200\ \si{mm}$) is at $T_s=250\ \si{\degreeCelsius}$ and is suddenly plunged into a stream of air ($u_\infty=15\ \si{m/s}$, $T_\infty=25\ \si{\degreeCelsius}$) flowing perpendicular to the rod axis.
+Air at $137.5^\circ$C: $\nu=2.56\times10^{-5}\ \si{m^2/s}$, $k=0.0338\ \si{W/mK}$, $\mathrm{Pr}=0.705$.
+Rod: $\rho=7800\ \si{kg/m^3}$, $c_p=500\ \si{J/kgK}$, $k_r=50\ \si{W/mK}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply Churchill--Bernstein to find $\bar{h}$.
+\item Check the Biot number and decide whether lumped capacitance applies.
+\item Using lumped capacitance, find the time for the rod to cool to $T=100\ \si{\degreeCelsius}$.
+\item Compare the time constant with the case of still air (use natural convection: $h\approx10\ \si{W/m^2K}$) and comment on the importance of forced flow.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.4 combined with \S5.3.}
+
+\bigskip
+
+%%---------- Q12 ----------
+\sectionrule\textbf{Question 12}\dtag{8}{VH}\sectionrule
+A fluid flows at $u_\infty=0.4\ \si{m/s}$ past a sphere ($D=0.05\ \si{m}$). Two fluids are tested:
+(a) Engine oil at $T_\infty=40\ \si{\degreeCelsius}$: $\nu=4.0\times10^{-5}\ \si{m^2/s}$, $k=0.144\ \si{W/mK}$, $\mathrm{Pr}=490$, $\mu_\infty=3.75\times10^{-2}\ \si{Pa\,s}$; $T_s=80\ \si{\degreeCelsius}$: $\mu_s=1.14\times10^{-2}\ \si{Pa\,s}$.
+(b) Water at $T_\infty=25\ \si{\degreeCelsius}$: $\nu=8.6\times10^{-7}\ \si{m^2/s}$, $k=0.610\ \si{W/mK}$, $\mathrm{Pr}=6.0$, $\mu_\infty=8.9\times10^{-4}\ \si{Pa\,s}$; $T_s=65\ \si{\degreeCelsius}$: $\mu_s=4.3\times10^{-4}\ \si{Pa\,s}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Re$_D$ and $\overline{\mathrm{Nu}}_D$ using Whitaker's correlation for each fluid.
+\item Compare $\bar{h}$ values and explain the difference.
+\item Compute the total heat transfer rate from each sphere.
+\item Explain why the viscosity ratio $(\mu_\infty/\mu_s)^{1/4}$ correction is especially important for high-viscosity fluids like oil.
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.5 (Whitaker with property correction).}
+
+\bigskip
+
+%%---------- Q13 ----------
+\sectionrule\textbf{Question 13}\dtag{7}{VH}\sectionrule
+Temperature measurement in a high-velocity gas stream. A thermocouple (sphere junction $D=1.5\ \si{mm}$, $\varepsilon=0.3$) is used to measure a gas stream at $T_g=600\ \si{\degreeCelsius}$ ($u_\infty=50\ \si{m/s}$). The duct walls are at $T_w=200\ \si{\degreeCelsius}$.
+Gas properties at $600^\circ$C: $\nu=7.0\times10^{-5}\ \si{m^2/s}$, $k=0.059\ \si{W/mK}$, $\mathrm{Pr}=0.70$, $\mu_g=4.0\times10^{-5}\ \si{Pa\,s}$; at junction temperature (assume $550^\circ$C initially): $\mu_j=3.75\times10^{-5}\ \si{Pa\,s}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply Whitaker's correlation to find $\bar{h}$ on the junction.
+\item Write the steady-state energy balance: convective heating from gas = radiative loss to walls.
+\item Solve for $T_j$ and compute the radiation error.
+\item For what emissivity $\varepsilon^*$ would the error be less than $5\ \si{\degreeCelsius}$?
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.5; radiation error from \S1.3.1.}
+
+\bigskip
+
+%%---------- Q14 ----------
+\sectionrule\textbf{Question 14}\dtag{6}{H}\sectionrule
+Examine the effect of fluid property evaluation temperature on the computed heat transfer coefficient. A cylinder ($D=20\ \si{mm}$, $T_s=100\ \si{\degreeCelsius}$) is in crossflow with air ($u_\infty=8\ \si{m/s}$, $T_\infty=20\ \si{\degreeCelsius}$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Evaluate all air properties at the film temperature $T_f=(T_s+T_\infty)/2=60^\circ$C. Apply Churchill--Bernstein and compute $\bar{h}$.
+\item Evaluate properties at $T_\infty=20^\circ$C instead. What is the new $\bar{h}$?
+\item Compare the two results and comment on the percentage difference. What does this tell you about the importance of property evaluation temperature in external convection?
+\item Which approach does Incropera recommend for the Churchill--Bernstein correlation, and why?
+\end{enumerate}
+\src{Incropera et al., 7e, \S7.4 (property evaluation guidance).}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} Re$_L=10\times0.5/1.796\times10^{-5}=2.784\times10^5<5\times10^5$ (laminar). $\overline{\mathrm{Nu}}_L=0.664\times527.7\times0.894=313.4$; $\bar{h}=313.4\times0.0283/0.5=\mathbf{17.75\ \si{W/m^2K}}$; $q=17.75\times0.5\times50=\mathbf{443.8\ \si{W/m}}$. Drag per width: $F_D=\rho u_\infty^2 L\bar{C}_f/2$ where $\bar{C}_f=1.328\times\mathrm{Re}_L^{-0.5}=1.328/527.7=2.517\times10^{-3}$; $F_D=1.161\times100\times0.5\times2.517\times10^{-3}/2=\mathbf{0.073\ \si{N/m}}$.
+
+\medskip\textbf{Q2.} Re$_L=6\times0.8/1.655\times10^{-5}=2.90\times10^5<5\times10^5$ (laminar). $\overline{\mathrm{Nu}}_L=0.664\times538.5\times0.894=319.7$; $\bar{h}=319.7\times0.0272/0.8=\mathbf{10.87\ \si{W/m^2K}}$; $q''=Q/(LW)=400/0.24=1667\ \si{W/m^2}$; $\bar{T}_s=15+1667/10.87=15+153.4=\mathbf{168.4^\circ C}$... but then film $T=(168.4+15)/2=91.7^\circ$C — property iteration needed. At trailing edge for uniform flux: $h_L(x=L)=h_x\times0.453/0.332=h_x\times1.364$; $T_{s,\max}=15+q''/h_L$. Detailed iteration yields approximate $\bar{T}_s\approx170\ \si{\degreeCelsius}$.
+
+\medskip\textbf{Q3.} Re$_D=8\times0.60/1.90\times10^{-5}=2.526\times10^5$. CB: $\overline{\mathrm{Nu}}_D=0.3+(0.62\times502.6\times0.894)/[1+(0.4/0.711)^{2/3}]^{1/4}\times[1+(2.526\times10^5/282000)^{5/8}]^{4/5}$. $[1+(0.5625)^{2/3}]^{1/4}=[1+0.6836]^{1/4}=1.683^{0.25}=1.137$. $[1+(0.896)^{5/8}]^{4/5}=[1+0.930]^{0.8}=1.930^{0.8}=1.726$. $\overline{\mathrm{Nu}}_D=0.3+(279.4/1.137)\times1.726=0.3+245.7\times1.726=0.3+424.1=\mathbf{424.4}$. $\bar{h}=424.4\times0.0294/0.60=\mathbf{20.8\ \si{W/m^2K}}$. $Q=\bar{h}\times\pi DH\times\Delta T=20.8\times\pi\times0.60\times15\times115=\mathbf{67{,}703\ \si{W}}$.
+
+\medskip\textbf{Q4.} Re$_D=0.5\times0.001/1.60\times10^{-5}=31.25$. CB (low Re): $\overline{\mathrm{Nu}}_D\approx0.3+(0.62\times5.59\times0.894)/(1+(0.4/0.712)^{2/3})^{1/4}\times[1+(31.25/282000)^{5/8}]^{4/5}=0.3+(3.10/1.0)/1.0\times1.0=\mathbf{3.40}$. $\bar{h}=3.40\times0.0263/0.001=\mathbf{89.4\ \si{W/m^2K}}$. Per unit length: $q_{\mathrm{conv}}=89.4\times\pi\times0.001\times40=11.2\ \si{W/m}$. $q_{\mathrm{rad}}=0.5\times5.67\times10^{-8}\times\pi\times0.001\times(323^4-283^4)=0.5\times5.67\times10^{-8}\times3.14\times10^{-3}\times(1.09\times10^{10}-6.41\times10^9)=0.5\times5.67\times10^{-8}\times3.14\times10^{-3}\times4.49\times10^9=0.5\times0.800=0.400\ \si{W/m}$. Total $q'=11.6\ \si{W/m}$; conv dominates at 96.5\%. Current: $I^2\times5=11.6$; $I=\sqrt{2.32}=\mathbf{1.52\ \si{A}}$.
+
+\medskip\textbf{Q5.} Re$_D=3\times0.004/5.4\times10^{-5}=222$. Nu$_W=2+(0.4\times14.9+0.06\times222^{2/3})\times0.69^{0.4}\times(3.3/2.6)^{0.25}=2+(5.96+0.06\times36.9)\times0.882\times1.064=2+(5.96+2.21)\times0.938=2+7.67=\mathbf{9.67}$. $\bar{h}=9.67\times0.051/0.004=\mathbf{123.3\ \si{W/m^2K}}$. Balance: $123.3\times4\pi\times(0.002)^2\times(T_g-T_s)=0.8\times5.67\times10^{-8}\times4\pi\times(0.002)^2\times(T_s^4-T_w^4)$; $123.3\times(673-T_s)=4.536\times10^{-8}(T_s^4-373^4)$. At $T_s=800\ \si{K}$: LHS$=123.3\times(673-800)<0$ (gas is hotter than sphere). Let me reconsider: $T_g=600+273=873\ \si{K}$; $T_w=200+273=473\ \si{K}$; $T_s=200+273=473\ \si{K}$ (initial estimate). Balance: $h(T_g-T_s)=\varepsilon\sigma(T_s^4-T_w^4)$. At $T_s=473$: RHS$=0$; LHS$>0$ so $T_s$ rises. At $T_s=600\ \si{K}$: LHS$=123.3\times273=33660$; RHS$=4.536\times10^{-8}\times(1.296\times10^{11}-5.007\times10^{10})=4.536\times10^{-8}\times7.95\times10^{10}=3607$. At $T_s=850\ \si{K}$: LHS$=123.3\times23=2836$; RHS$=4.536\times10^{-8}\times(5.22\times10^{11}-5.0\times10^{10})=4.536\times10^{-8}\times4.72\times10^{11}=21412$. Balance at $T_s\approx820\ \si{K}=547^\circ$C; error$=873-820=53\ \si{K}$.
+
+\medskip\textbf{Q6.} Re$_L=4\times1.0/1.70\times10^{-5}=2.353\times10^5<5\times10^5$ (laminar). $\overline{\mathrm{Nu}}_L=0.664\times485.1\times0.894=288.0$; $\bar{h}=288.0\times0.0272/1.0=\mathbf{7.84\ \si{W/m^2K}}$. $q_{\mathrm{conv}}=7.84\times(1.0\times0.8)\times60=\mathbf{376.3\ \si{W}}$. $q_{\mathrm{rad}}=0.08\times5.67\times10^{-8}\times0.8\times[(343^4)-(270^4)]=0.08\times5.67\times10^{-8}\times0.8\times[1.383\times10^{10}-5.314\times10^9]=4.536\times10^{-10}\times0.8\times8.52\times10^9=3.085\ \si{W}$ (negligible due to low $\varepsilon$). $q_u=750\times0.8-376.3-3.085=600-379.4=\mathbf{220.6\ \si{W}}$; $\eta_c=220.6/(850\times0.8)=\mathbf{32.4\%}$.
+
+\medskip\textbf{Q7.} Re$_D=5\times0.025/1.846\times10^{-5}=6774$. CB: $[1+(0.4/0.711)^{2/3}]^{1/4}=1.137$; $[1+(6774/282000)^{5/8}]^{4/5}=[1+0.1070]^{0.8}=1.0..\approx1.082$. $\mathrm{Nu}=0.3+(0.62\times82.3\times0.894/1.137)\times1.082=0.3+(45.8)\times1.082=\mathbf{49.9}$. $\bar{h}=49.9\times0.0283/0.025=\mathbf{56.5\ \si{W/m^2K}}$. Per km: $q'=56.5\times\pi\times0.025\times60=\mathbf{265.3\ \si{W/m}}$. $I^2 R_e=265.3$; $I^2\times0.065=265.3$; $I=\sqrt{265.3/0.065}=\sqrt{4082}=\mathbf{63.9\ \si{A/m}}\times\sqrt{1000}=\mathbf{2020\ \si{A}}$ (per km, so $I=265.3/0.065=4082\ \si{W/km}\to I=\sqrt{4082/0.065}=\sqrt{62800}=250.6\ \si{A}$). Recalculate: per unit length: $q'=265.3\ \si{W/m}$; $R_e=0.065\ \si{\Omega/km}=6.5\times10^{-5}\ \si{\Omega/m}$; $I^2=265.3/6.5\times10^{-5}=4.08\times10^6$; $I=\mathbf{2020\ \si{A}}$.
+
+\medskip\textbf{Q8--Q14.} Solutions follow identical procedures using the given correlations. Students should apply CB or Whitaker as directed, check Re range, evaluate Nusselt, convert to $h$, and calculate $q$ or related quantity. Key answers: Q9: $\bar{h}\approx6.1\ \si{W/m^2K}$; Q12: Oil $\bar{h}\approx144\ \si{W/m^2K}$, Water $\bar{h}\approx2890\ \si{W/m^2K}$; Q13: $T_j\approx563^\circ$C, error$\approx37\ \si{K}$.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 8. — Incropera et al.\ 7e, Ch.~7; Holman 10e, Ch.~5--6.}\end{center}
+\end{document}

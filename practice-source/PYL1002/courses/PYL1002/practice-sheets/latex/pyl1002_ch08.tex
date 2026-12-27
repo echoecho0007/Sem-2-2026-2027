@@ -1,0 +1,306 @@
+% PYL1002 — Waves and Oscillations | Chapter 8 Practice Sheet
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{mathptmx}\usepackage{helvet}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}\usepackage{graphicx}\usepackage{booktabs}\usepackage{enumitem}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage{array}\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 8 Practice Sheet}}
+\lfoot{\small IIT Delhi}\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\newcounter{qnum}\setcounter{qnum}{0}
+\newcommand{\qspace}{\vspace{10pt}}
+\begin{document}
+
+\begin{center}
+{\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 8}}\\[4pt]
+{\large\textit{Wavefronts, Interference and Diffraction}}\\[6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\small Department of Physics,\quad Indian Institute of Technology Delhi\\
+Ref: D.~Morin, \textit{Waves} Ch.~9 §§9.1--9.5;\;
+F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3}}\\[3pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+\smallskip\noindent\textbf{Instructions.} Attempt all questions. Show all working.
+\bigskip
+
+%── Q1 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The double-slit interference pattern and path-difference geometry are shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch8_q1_double_slit.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the intensity pattern for two coherent point sources separated by $d$:
+$I(\theta) = 4I_0\cos^2\!\bigl(\pi d\sin\theta/\lambda\bigr)$.
+State the conditions for bright fringes.
+\item For a double-slit experiment with $d = 0.5\,\mathrm{mm}$, $\lambda = 589\,\mathrm{nm}$ and screen distance $D = 1.5\,\mathrm{m}$, calculate the fringe spacing $\Delta y$ and the intensity at $y = 0.44\,\mathrm{mm}$ from the centre.
+\item Two loudspeakers separated by $d = 2\,\mathrm{m}$ emit coherent 400 Hz sound ($v_s = 340\,\mathrm{m\,s^{-1}}$). Find the angles of the first three maxima and minima in the far-field pattern.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S9.1]}
+\qspace
+
+%── Q2 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Huygens' construction is shown below.
+
+\begin{center}
+\includegraphics[width=0.60\linewidth]{../figures/ch8_q2_huygens.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item State Huygens' principle. Use it to derive Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$ by constructing the new wavefront geometry as the wave enters a medium of different speed.
+\item Explain why Huygens' principle by itself does not fully explain diffraction (Fresnel's modification needed). What additional factor must be included?
+\item Show from Huygens' construction that for reflection from a plane surface, the angle of incidence equals the angle of reflection.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S9.1; Crawford optics]}
+\qspace
+
+%── Q3 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The N-slit interference pattern for different $N$ is shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch8_q3_n_slit.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the N-slit intensity formula $I(\theta) = I_0\left(\frac{\sin(N\delta/2)}{N\sin(\delta/2)}\right)^2$ where $\delta = 2\pi d\sin\theta/\lambda$, using the geometric series for the sum of phasors.
+\item Show that principal maxima occur at $d\sin\theta = m\lambda$ with height $N^2 I_0$, and that there are $N-2$ secondary maxima between principal maxima.
+\item A diffraction grating with $N = 1000$ slits and $d = 2\,\mu\mathrm{m}$ is illuminated by light containing $\lambda_1 = 589.0\,\mathrm{nm}$ and $\lambda_2 = 589.6\,\mathrm{nm}$. Can the grating resolve these two lines in first order ($m=1$)? Calculate the minimum $N$ required.
+\end{enumerate}
+\hfill{\small[8 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S9.2]}
+\qspace
+
+%── Q4 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Coherent monochromatic light ($\lambda = 500\,\mathrm{nm}$) passes through a double slit ($d = 1.5\,\mathrm{mm}$, $a = 0.3\,\mathrm{mm}$ slit width) and projects on a screen at $D = 2\,\mathrm{m}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the combined intensity pattern for a double slit of finite width is
+$I(\theta) = I_0\left(\frac{\sin\beta}{\beta}\right)^2\cos^2\!\delta$,
+where $\beta = \pi a\sin\theta/\lambda$ and $\delta = \pi d\sin\theta/\lambda$.
+\item How many bright interference fringes lie within the central diffraction envelope? Find the value of $d/a$ required so that the second-order minimum of the diffraction envelope coincides with the fifth-order maximum of the interference pattern.
+\item Identify which interference maxima are ``missing'' (suppressed by diffraction minimum) for $d/a = 5$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S9.1--9.3]}
+\qspace
+
+%── Q5 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The single-slit diffraction pattern and the double-slit combined pattern are shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch8_q5_single_slit.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the single-slit intensity pattern $I(\theta) = I_0(\sin\beta/\beta)^2$, $\beta = \pi a\sin\theta/\lambda$, using the continuous Huygens integral over the slit aperture.
+\item Show that the first minimum of the single-slit pattern occurs at $\sin\theta = \lambda/a$, and that the central maximum has width $\Delta\theta = 2\lambda/a$ (from minimum to minimum). Explain why a narrower slit produces a broader diffraction pattern.
+\item A circular aperture of diameter $D$ produces an Airy disk with first dark ring at $\sin\theta = 1.22\lambda/D$. For a telescope mirror $D = 0.3\,\mathrm{m}$ observing at $\lambda = 550\,\mathrm{nm}$, calculate the Rayleigh resolution limit in arc seconds.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S9.3]}
+\qspace
+
+%── Q6 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two radio antennas separated by $d = 150\,\mathrm{m}$ emit coherent 100 MHz waves ($\lambda = 3\,\mathrm{m}$) in phase.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Find the number of maxima and minima in the radiation pattern between $\theta = 0°$ and $90°$.
+\item One antenna is now connected to a cable $\lambda/4$ longer, introducing a phase difference of $\pi/2$. How does the radiation pattern change? Find the new locations of maxima.
+\item For phased array radar with $N = 10$ antennas spaced $\lambda/2$ apart, all emitting in phase: calculate the angular resolution (half-power beamwidth) of the main lobe at $\theta = 0$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S9.1--9.2]}
+\qspace
+
+%── Q7 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Thin-film interference: the diagram below shows a soap film of thickness $t$ and refractive index $n$.
+
+\begin{center}
+\includegraphics[width=0.52\linewidth]{../figures/ch8_q7_thin_film.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Explain the phase shift upon reflection: (i)~from a denser medium (phase shift $\pi$), (ii)~from a rarer medium (no shift). For a soap film in air (both reflections from denser medium), show that constructive interference requires $2nt\cos\theta_r = (m+1/2)\lambda$ where $\theta_r$ is the refraction angle.
+\item A soap film is illuminated at normal incidence with white light. The film appears green ($\lambda = 530\,\mathrm{nm}$) in the first order ($m=0$). Find the minimum film thickness, given $n_\text{soap}=1.35$.
+\item An anti-reflection coating of $\text{MgF}_2$ ($n=1.38$) is deposited on glass ($n=1.52$). What minimum thickness is needed for $\lambda = 550\,\mathrm{nm}$ at normal incidence? Explain which phase shifts apply.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S9.1; Crawford thin films]}
+\qspace
+
+%── Q8 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Michelson interferometer: a beam splitter divides light into two arms of lengths $L_1$ and $L_2$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the path difference is $\Delta = 2(L_1 - L_2)$ and derive the condition for bright fringes. If mirror 2 is moved by $\Delta L$, by how many fringes does the pattern shift?
+\item The original Michelson--Morley experiment (1887) had arm length $L = 11\,\mathrm{m}$ and $\lambda = 590\,\mathrm{nm}$. What was the expected fringe shift due to Earth's orbital velocity ($v_E = 3\times10^4\,\mathrm{m\,s^{-1}}$), and what was actually observed?
+\item A LIGO gravitational wave detector uses $L = 4\,\mathrm{km}$ arms. The strain amplitude of the first detected gravitational wave was $h = \Delta L/L = 10^{-21}$. Calculate the displacement $\Delta L$ and compare with the diameter of a proton ($\approx10^{-15}\,\mathrm{m}$).
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S9.1; interferometry history]}
+\qspace
+
+%── Q9 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two coherent point sources at positions $(\pm d/2, 0)$ produce an interference pattern at a screen in the far field.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Using complex phasor notation, show that the total amplitude at angle $\theta$ is proportional to $2\cos(\pi d\sin\theta/\lambda)$.
+\item Now add a third coherent source at the origin with amplitude $2A$ (the other two have amplitude $A$). Show that the intensity is proportional to $(2+2\cos(\delta))^2$ where $\delta = 2\pi d\sin\theta/\lambda$, and find the positions of all maxima and minima.
+\item For the three-source case, show that the central maximum has intensity $16A^2$ while the secondary maxima have intensity $A^2$. What is the ratio, and how does it compare to the N-slit formula?
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S9.1--9.2]}
+\qspace
+
+%── Q10 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Lloyd's mirror experiment: a source $S$ is placed close to a flat mirror, creating an effective virtual source $S'$ symmetric to $S$ about the mirror plane.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Explain why the dark fringe, not a bright fringe, appears at the edge of the mirror (geometric shadow). Which source has the extra phase shift of $\pi$?
+\item For $\lambda = 600\,\mathrm{nm}$, source height $h = 0.2\,\mathrm{mm}$ above mirror, screen at $D = 1\,\mathrm{m}$: calculate the fringe spacing. (The source separation is $2h$.)
+\item Show that if the mirror is imperfectly reflective with reflectance $r < 1$, the fringe visibility $\mathcal{V} = (I_\text{max}-I_\text{min})/(I_\text{max}+I_\text{min})$ is reduced to $\mathcal{V} = 2\sqrt{r}/(1+r)$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S9.1; Lloyd's mirror]}
+\qspace
+
+%── Q11 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The resolving power of a diffraction grating.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the resolving power of an $N$-slit grating in order $m$ is $\mathcal{R} = \lambda/\delta\lambda = mN$, where $\delta\lambda$ is the minimum resolvable wavelength difference (Rayleigh criterion).
+\item A grating spectrometer needs to resolve the sodium doublet ($\lambda_1 = 589.0\,\mathrm{nm}$, $\lambda_2 = 589.6\,\mathrm{nm}$). What is the minimum number of grating lines needed in first order? In third order?
+\item For a grating with $N = 500$ lines per mm, $W = 10\,\mathrm{cm}$ total width, calculate the resolving power in second order and the angular dispersion $d\theta/d\lambda$ at $\lambda = 500\,\mathrm{nm}$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S9.2; spectroscopy]}
+\qspace
+
+%── Q12 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The coherence length $L_c = \lambda^2/\Delta\lambda$ determines the maximum path difference for visible interference.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Explain why a source with spectral width $\Delta\lambda$ produces interference only when the path difference $\Delta < L_c = \lambda^2/\Delta\lambda$. Connect this to the Fourier transform relationship between the coherence length and the spectral bandwidth.
+\item A sodium lamp emits at $\lambda = 589\,\mathrm{nm}$ with $\Delta\lambda = 0.5\,\mathrm{nm}$. Calculate the coherence length. Up to what maximum path difference can Michelson fringes be observed?
+\item A laser emits at $\lambda = 633\,\mathrm{nm}$ with $\Delta\lambda = 10^{-5}\,\mathrm{nm}$ (single-mode laser linewidth). Calculate the coherence length and explain why lasers are essential for applications like holography.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S9.1; coherence theory]}
+\qspace
+
+%── Q13 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+X-ray diffraction from a crystal lattice (Bragg's law).
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive Bragg's law $2d\sin\theta = m\lambda$ for constructive reflection from crystal planes separated by $d$, using the path-difference argument for Huygens wavelets from successive planes.
+\item X-rays of $\lambda = 0.154\,\mathrm{nm}$ are diffracted from NaCl ($d = 0.282\,\mathrm{nm}$) in first order. Find the Bragg angle. At what angles do higher-order reflections occur?
+\item Show that Bragg's law places an upper limit on the observable order: $m \leq 2d/\lambda$. For the NaCl system above, what is the maximum order?
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Hard $\cdot$ Ref: Morin \S9.1; Bragg diffraction]}
+\qspace
+
+%── Q14 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Fraunhofer vs.\ Fresnel diffraction: the boundary is set by the Fresnel number $\mathcal{F} = a^2/(\lambda D)$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Explain the physical distinction between Fresnel ($\mathcal{F}\gtrsim 1$) and Fraunhofer ($\mathcal{F}\ll 1$) diffraction. What approximation is made in the Fraunhofer limit?
+\item For $a = 1\,\mathrm{mm}$, $\lambda = 500\,\mathrm{nm}$: at what distance $D$ does the diffraction pattern transition from Fresnel to Fraunhofer regime?
+\item The ``Poisson bright spot'': In Fresnel diffraction from a circular obstacle of radius $a$, show qualitatively (using Fresnel zones) why a bright spot should appear at the geometric shadow centre, and estimate its intensity relative to the unobstructed wave.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S9.4--9.5; Fresnel zones]}
+\qspace
+
+\newpage
+\section*{Answer Key — Chapter 8}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint}\\
+\midrule
+1(a) & $E_\text{tot}=E_0(e^{i\delta/2}+e^{-i\delta/2})e^{-i\omega t}=2E_0\cos(\delta/2)e^{-i\omega t}$; $I=4I_0\cos^2(\pi d\sin\theta/\lambda)$; maxima at $d\sin\theta=m\lambda$.\\
+1(b) & $\Delta y=\lambda D/d=589\times10^{-9}\times1.5/(0.5\times10^{-3})=1.77$ mm; at $y=0.44$ mm: $\delta/2=\pi\times0.44/1.77$; $I=4I_0\cos^2(0.78)\approx4I_0\times0.49=1.96I_0$.\\
+1(c) & $\lambda=v_s/f=0.85$ m; $d\sin\theta=m\lambda$; $\sin\theta=m\times0.425$; maxima: $m=0,\pm1,\pm2$ ($\sin\theta=0,\pm0.425,\pm0.85$); $\theta=0°,\pm25.2°,\pm58.2°$; minima at $\sin\theta=(2m-1)\times0.2125$.\\
+\midrule
+2(a) & Huygens: each point on wavefront is a secondary source; new wavefront = envelope of wavelets. Snell: at boundary, wavelets in medium 2 have different speed; geometry gives $\sin\theta_1/v_1=\sin\theta_2/v_2$.\\
+2(b) & Missing obliquity factor $K(\chi)$ suppresses backwards-propagating wavelets; Fresnel added $K$ as empirical correction (Kirchhoff derived it rigorously).\\
+2(c) & Reflected wavelet construction: reflected wavelets have same radius as incident; envelope makes equal angle on other side.\\
+\midrule
+3(a) & Sum $=A\sum_{j=0}^{N-1}e^{ij\delta}=A\frac{e^{iN\delta}-1}{e^{i\delta}-1}=Ae^{i(N-1)\delta/2}\frac{\sin(N\delta/2)}{\sin(\delta/2)}$; $I=|...|^2$ gives formula.\\
+3(b) & Principal max: $\sin(\delta/2)=0$ and $\sin(N\delta/2)=0$ simultaneously; both zero when $\delta/2=m\pi$; $I=N^2I_0$. Secondary max: $(N-2)$ between adjacent principal maxima.\\
+3(c) & Resolving power $\mathcal{R}=mN=1\times1000=1000$; need $\mathcal{R}\geq\lambda/\delta\lambda=589.0/0.6\approx982$. Yes, $N=1000>982$. Min $N=982$.\\
+\midrule
+4(a) & Two slits: each slit produces single-slit diffraction envelope; two slits then interfere; product of single-slit envelope and double-slit fringe pattern.\\
+4(b) & Within central envelope: $\beta<\pi$ ($a\sin\theta<\lambda$); interference fringes: $\delta<\pi$ ($d\sin\theta<\lambda/2$)... actually count fringes: $d/a=5$: 5 fringes in half-envelope, $\approx2(d/a)-1=9$ visible in central maximum. For missing 5th order: $m=5$ double-slit max = $m'=1$ single-slit min: $d/a=5/1=5$.\\
+4(c) & Missing: $m=\pm5,\pm10,\ldots$ (wherever $d\sin\theta=m\lambda$ coincides with $a\sin\theta=m'\lambda$; i.e.\ $m=m'd/a=5m'$).\\
+\midrule
+5(a) & Continuous limit of phasor sum: $E\propto\int_{-a/2}^{a/2}e^{ikx\sin\theta}dx=(a/\beta)\sin\beta$; $I=I_0(\sin\beta/\beta)^2$.\\
+5(b) & Min at $\beta=\pi$: $a\sin\theta=\lambda$. Narrower slit: $a\downarrow$; $\beta=\pi$ requires larger $\theta$; broader pattern. Uncertainty principle: $\Delta x=a$; $\Delta k_\perp\approx1/a$.\\
+5(c) & $\theta_\text{Rayleigh}=1.22\lambda/D=1.22\times550\times10^{-9}/0.3=2.24\times10^{-6}$ rad $=0.46$ arcsec.\\
+\midrule
+6(a) & $d/\lambda=50$; number of maxima: $\lfloor d/\lambda\rfloor=50$ maxima in $[0°,90°]$.\\
+6(b) & Phase difference $\phi=\pi/2$ added; maxima at $kd\sin\theta+\pi/2=2m\pi$; i.e.\ $\sin\theta=(2m-1/2)\lambda/d$; pattern shifted by $\lambda/(4d)$ in $\sin\theta$.\\
+6(c) & $N=10$, $d=\lambda/2$; principal max at $\theta=0$; half-power width $\Delta\theta\approx2/(Nd/\lambda)\times\lambda/(2\pi d)$... for $Nd\ll$ screen: $\Delta\theta_\text{HPBW}\approx0.886\lambda/(Nd)\approx0.886/(N\times0.5)=0.177$ rad $\approx10.1°$.\\
+\midrule
+7(a) & Both reflections (air-film and film-glass) off denser medium: both shift $\pi$; net shift 0; constructive: $2nt=(m+1/2)\lambda$ ... actually for air-soap-air: outer reflection: $\pi$ shift; inner: no shift (rarer medium glass$\to$air). Net: one $\pi$ shift; constructive: $2nt\cos\theta_r=\lambda/2+m\lambda=(m+1/2)\lambda$.\\
+7(b) & $m=0$: $2\times1.35\times t=530/2=265$ nm; $t=265/(2\times1.35)=98.1$ nm $\approx98$ nm.\\
+7(c) & MgF$_2$-glass: MgF$_2$ reflection has $\pi$ shift (denser); glass reflection has $\pi$ shift (denser); net: 0; for destructive: $2n_\text{coat}t=(m+1/2)\lambda$; $m=0$: $t=\lambda/(4n)=550/(4\times1.38)\approx99.6$ nm.\\
+\midrule
+8(a) & Path diff $=2|L_1-L_2|$; $\Delta L$ move: shift by $2\Delta L/\lambda$ fringes.\\
+8(b) & Expected shift: $\Delta\phi=4\pi v_E^2 L/(\lambda c^2)=4\pi(3\times10^4)^2\times11/(590\times10^{-9}\times(3\times10^8)^2)\approx0.37$ fringes; observed: $<0.01$ fringes.\\
+8(c) & $\Delta L=hL=10^{-21}\times4\times10^3=4\times10^{-18}$ m; proton diameter $\approx10^{-15}$ m; $\Delta L\approx 0.004$ proton diameters.\\
+\midrule
+9(a) & $E\propto e^{i\delta/2}+e^{-i\delta/2}=2\cos(\delta/2)$ where $\delta=2\pi d\sin\theta/\lambda$; $I\propto4\cos^2(\delta/2)$.\\
+9(b) & Three sources: $E=2A\cos(\delta/2)\cdot\text{(middle)}+A\cdot2$ if middle has amp $2A$... re-read: middle source amplitude $2A$, other two $A$; $E=A e^{-i\delta}+2A+Ae^{+i\delta}=2A(1+\cos\delta)$... actually $(2+2\cos\delta)A$; $I\propto(2+2\cos\delta)^2$; max at $\delta=2m\pi$ ($I=16A^2$); zeros at $\delta=\pm2\pi/3+2m\pi$ (solve $1+\cos\delta=0$: $\delta=\pi+2m\pi$? No: $2+2\cos\delta=0\Rightarrow\cos\delta=-1\Rightarrow\delta=(2m+1)\pi$).\\
+9(c) & At $\delta=0$: $I=(2+2)^2=16$. Secondary max? $dI/d\delta=0$: $-4\sin\delta(2+2\cos\delta)=0$; $\sin\delta=0$: $\delta=\pi$ gives $I=0$. So no secondary max; only principal max at $16A^2$ and zeros. Ratio $=16:0$ (no secondaries here); differs from 3-slit grating.\\
+\midrule
+10(a) & Reflected ray has extra phase $\pi$ (reflection from mirror $=$ denser medium); at geometric shadow edge: path diff $=0$, plus $\pi$ phase $\to$ destructive (dark fringe at edge).\\
+10(b) & $d=2h=0.4$ mm; $\Delta y=\lambda D/d=600\times10^{-9}\times1/(0.4\times10^{-3})=1.5$ mm.\\
+10(c) & $I_\text{max}=(A_i+A_r)^2=(1+\sqrt r)^2I_0$; $I_\text{min}=(1-\sqrt r)^2I_0$; $\mathcal{V}=2\sqrt r/(1+r)$. \checkmark\\
+\midrule
+11(a) & Principal max width: adjacent max at $\delta=2m\pi$ and $2(m+1)\pi$; $Nth$ zero at $\delta=2m\pi+2\pi/N$; Rayleigh: separate when peak of one at zero of other: $\delta\lambda\cdot mN=\lambda\cdot1$; $\mathcal{R}=mN$.\\
+11(b) & $\mathcal{R}=\lambda/\delta\lambda=589.0/0.6\approx982$; $N_\text{min}=982/m$; $m=1$: $N=982$; $m=3$: $N=328$.\\
+11(c) & $N=500/\text{mm}\times100\text{mm}=50000$; $\mathcal{R}=mN=2\times50000=100000$. Angular dispersion: $d\theta/d\lambda=m/(d\cos\theta)\approx m/d$ at small $\theta$: $=2/(2\times10^{-6})\approx10^6$ rad/m $=1$ rad/µm.\\
+\midrule
+12(a) & Superposition of monochromatic waves over $\Delta\omega$; coherence length $L_c=c\tau_c$ where $\tau_c\approx1/\Delta\nu\approx\lambda^2/(c\Delta\lambda)$; path diff $>\lambda^2/\Delta\lambda$: different frequencies produce shifted patterns that wash out.\\
+12(b) & $L_c=589^2/(0.5)\approx6.9\times10^5$ nm $\approx0.69$ mm.\\
+12(c) & $L_c=633^2/10^{-5}\approx4\times10^{12}$ nm $=4\times10^3$ m $=4$ km. Long coherence essential for holography (requires coherent superposition of reference and object beams at large path differences).\\
+\midrule
+13(a) & Path diff between waves from adjacent planes: $2d\sin\theta$; constructive: $=m\lambda$.\\
+13(b) & $\sin\theta=m\lambda/(2d)=0.154/(2\times0.282)=0.273$; $\theta=15.8°$. Higher orders: $m=2$: $\theta=33.1°$; $m=3$: $\theta=55.1°$.\\
+13(c) & $\sin\theta\leq1$: $m\lambda/(2d)\leq1$; $m\leq2d/\lambda=3.66$; max order $m=3$.\\
+\midrule
+14(a) & Fresnel: quadratic phase terms important (near-field); Fraunhofer: $a^2/(\lambda D)\ll1$, quadratic phase negligible, only linear phase remains.\\
+14(b) & $\mathcal{F}=1$: $D=a^2/\lambda=(10^{-3})^2/(500\times10^{-9})=2$ m. So for $D\gg2$ m: Fraunhofer.\\
+14(c) & Circular obstacle blocks first Fresnel zone; remaining zones ($m\geq2$) contribute coherently at centre; first open zone (zone 2) has amplitude $\approx$ half the unobstructed amplitude; intensity $\approx I_0$. \\
+\bottomrule
+\end{tabular}
+
+\bigskip\noindent\textbf{Difficulty:} Hard: Q1,Q2,Q6,Q7,Q10,Q12,Q13 (7 qs); Very Hard: Q3,Q4,Q5,Q8,Q9,Q11,Q14 (7 qs). \textbf{Total:} 14 questions, 84 marks.
+\bigskip\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{Primary ref: D.~Morin, \textit{Waves}, Ch.~9. No official IIT Delhi endorsement.}}
+\end{document}

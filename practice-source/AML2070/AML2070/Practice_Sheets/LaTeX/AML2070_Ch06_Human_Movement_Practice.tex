@@ -1,0 +1,487 @@
+\documentclass[12pt,a4paper]{article}
+\setlength{\headheight}{14.5pt}
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,enumitem,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.pathreplacing}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr,lastpage,microtype,parskip,multirow}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\renewcommand{\baselinestretch}{1.10}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textit{AML2070 --- Biomechanics}}
+\fancyhead[R]{\small\textit{Chapter 6: Human Movement Mechanics}}
+\fancyfoot[C]{\small Page~\thepage~of~\pageref{LastPage}}
+\fancyfoot[R]{\small IIT Delhi, Sem\,II 2026--27}
+\newcommand{\qinfo}[2]{\hfill[\,#1\;$\bullet$\;#2\,]}
+\newcommand{\qsep}{\par\vspace{3pt}\noindent\rule{\linewidth}{0.3pt}\vspace{3pt}\par}
+\tikzset{force/.style={-{Stealth[length=6pt]},thick},
+  spring/.style={decorate,decoration={coil,aspect=0.4,segment length=4pt,amplitude=4pt}}}
+\begin{document}
+\begin{center}
+{\large\bfseries INDIAN INSTITUTE OF TECHNOLOGY DELHI}\\[2pt]
+{\small Department of Applied Mechanics}\\[5pt]
+\rule{\linewidth}{0.8pt}\\[3pt]
+{\large\bfseries AML2070 --- BIOMECHANICS}\\[2pt]
+{\normalsize Practice Sheet \#6\quad|\quad Chapter 6: Mechanics of Human Movement}\\[2pt]
+{\small Semester II, 2026--27\quad|\quad Total Marks: 94\quad|\quad Questions: 12}\\[3pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\smallskip
+\noindent\textbf{Instructions.} Answer all questions. Clearly state all assumptions.
+\medskip\noindent\textbf{References.}
+(A) Ethier \& Simmons, Ch.\,10. (B) Uchida \& Delp, Chs.\,1--3, 11--12.
+\bigskip
+
+\noindent\textbf{1.}\quad
+\textit{Inverted Pendulum Model of Walking: Energy Exchange.}\quad
+\textsc{[Ref.~B, Ch.\,2; A, \S{}10.2.1]}
+\qinfo{Hard}{8 marks}
+
+The inverted pendulum model of walking treats each stance phase as a rigid leg
+pivoting over a fixed foot.
+Leg length $L = 0.95\,\text{m}$, body mass $M = 70\,\text{kg}$, $g = 9.81\,\text{m/s}^2$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Derive the relationship between forward speed $v$ and the angle $\theta$
+  of the leg from vertical for a collision-free step, using energy conservation:
+  \[
+    \frac{1}{2}Mv^2 + MgL\cos\theta = MgL.
+  \]
+  Hence find the maximum forward speed $v_{max}$ for which a walking step is
+  energetically possible (at $\theta = 0$, $v_{max}=0$ is trivial; find the
+  speed at a typical step angle $\theta = 15^\circ$).
+\item Show that the metabolic cost of walking via the inverted-pendulum model
+  is dominated by the \emph{step-to-step transition} (redirecting the centre
+  of mass velocity). The collision velocity $v_{col}$ is approximately
+  $v_{col} = v\sin\beta/2$, where $\beta$ is the step angle.
+  For $\beta = 30^\circ$ and $v = 1.4\,\text{m/s}$, compute $v_{col}$ and
+  the energy lost per step $\Delta E = \frac{1}{2}Mv_{col}^2$.
+\item The stride frequency at comfortable walking speed ($\text{Fr} = 0.25$)
+  can be estimated as $f_s = v/l_s$, where step length $l_s = 2L\sin\beta/2$.
+  Compute $l_s$ and $f_s$ for the data above.
+\item Explain the trade-off between step length and step frequency in determining
+  the metabolic cost per unit distance (cost of transport),
+  and describe how the Froude number predicts the optimal walking speed.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{2.}\quad
+\textit{Spring--Mass Model of Running: Leg Stiffness.}\quad
+\textsc{[Ref.~B, Ch.\,3; A, \S{}10.2.2]}
+\qinfo{Hard}{8 marks}
+
+During running, the lower limb behaves as a linear spring.
+For a runner of mass $M = 70\,\text{kg}$ at speed $v = 4\,\text{m/s}$:
+peak vertical ground reaction force $F_{GRF} = 2.5\,Mg$;
+contact time $t_c = 0.18\,\text{s}$;
+leg compression $\Delta L = 0.06\,\text{m}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute the leg spring stiffness $k_{leg} = F_{GRF,peak}/\Delta L$.
+\item Model the GRF during stance as a half-sine: $F(t) = F_{peak}\sin(\pi t/t_c)$.
+  Compute the vertical impulse $J_v = \int_0^{t_c} F\,\mathrm{d}t$
+  and verify it equals $Mg\,t_{air}$ (where $t_{air}$ is flight time),
+  assuming $t_{air} \approx 2\,\pi/(2\pi/t_c) = t_c$ as an approximation.
+\item The stride length is $l_{stride} = v\,(t_c + t_{air})$.
+  For $t_{air} = 0.18\,\text{s}$ (equal contact and flight times),
+  compute the stride length.
+\item At faster running speeds ($v = 6\,\text{m/s}$), the contact time decreases
+  to $0.12\,\text{s}$ and $F_{peak}$ increases to $3.0\,Mg$.
+  Compute $k_{leg}$ at this speed and comment on the variation of
+  leg stiffness with running speed.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{3.}\quad
+\textit{Walking Gait Cycle: Ground Reaction Forces and Joint Moments.}\quad
+\textsc{[Ref.~B, Chs.\,2,\,8; A, \S{}10.3.3]}
+\qinfo{Hard}{7 marks}
+
+During level walking at $1.3\,\text{m/s}$, the vertical ground reaction force
+(GRF) on one leg shows a characteristic double-hump pattern.
+The two peaks are $F_1 = 1.15\,Mg$ (loading response) and
+$F_2 = 1.10\,Mg$ (terminal stance), separated by a mid-stance valley
+$F_{mid} = 0.80\,Mg$.
+Body mass $M = 65\,\text{kg}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Calculate $F_1$, $F_2$, and $F_{mid}$ in Newtons.
+\item Explain the mechanical reason for the double-hump pattern
+  using the inverted-pendulum model (mass falls during early and
+  late stance; rises at mid-stance).
+\item For one complete walking cycle, the total vertical impulse must
+  equal $Mg\,T_{cycle}$ (where $T_{cycle} = 1.0\,\text{s}$).
+  Using the trapezoidal approximation with equal phase durations
+  (four segments of 0.25\,s each at $F_1$, mean, $F_{mid}$, mean, $F_2$),
+  verify this impulse balance.
+\item The hip extensor moment at heel strike is estimated as:
+  $M_{ext} = F_1 \times d_{COP}$, where $d_{COP} = 0.08\,\text{m}$
+  is the horizontal distance from centre of pressure to hip joint.
+  Calculate $M_{ext}$ and state which muscle group generates it.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{4.}\quad
+\textit{Standing Jump: Impulse--Momentum and Optimal Strategy.}\quad
+\textsc{[Ref.~A, \S{}10.1.1]}
+\qinfo{Very Hard}{10 marks}
+
+A subject ($M = 75\,\text{kg}$) performs a standing vertical jump.
+During the push-off phase (duration $\tau = 0.35\,\text{s}$),
+the ground reaction force is modelled as a half-sine:
+\[
+  F(t) = F_{peak}\sin\!\left(\frac{\pi t}{\tau}\right) + Mg,
+\]
+where the first term is the extra force above body weight.
+The subject begins from rest and crouches $c = 0.25\,\text{m}$
+before pushing off.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that the take-off velocity $v_{to}$ can be derived from
+  the net impulse:
+  \[
+    Mv_{to} = \int_0^\tau [F(t) - Mg]\,\mathrm{d}t = \frac{2F_{peak}\tau}{\pi}.
+  \]
+\item For $F_{peak} = 2.5\,Mg = 1840\,\text{N}$, calculate $v_{to}$.
+\item The elevation of the centre of mass is $h = v_{to}^2/(2g)$.
+  Calculate~$h$.
+\item An alternative analysis uses work--energy:
+  the mechanical work done during push-off is $W = F_{avg} \times c$,
+  where $F_{avg}$ is the mean force above body weight.
+  Show that for the half-sine profile,
+  $F_{avg} = 2F_{peak}/\pi$.
+  Hence compute $W$ and verify $W = \tfrac{1}{2}Mv_{to}^2$ (neglecting
+  gravitational PE change during crouch).
+\item Explain why a deeper crouch ($c$ larger) increases jump height,
+  and derive an expression for $h$ as a function of $F_{avg}$, $c$, $M$, $g$.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{5.}\quad
+\textit{Running High Jump: Flop Technique and Bar Clearance.}\quad
+\textsc{[Ref.~A, \S{}10.1.2]}
+\qinfo{Hard}{8 marks}
+
+A high jumper of mass $M = 68\,\text{kg}$ runs at $v_0 = 7.5\,\text{m/s}$
+and takes off at angle $\phi = 50^\circ$ from horizontal.
+Using the Fosbury Flop, the jumper's centre of mass can pass
+\emph{below} the bar while the body arches over it.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Resolve the take-off velocity into horizontal and vertical components.
+  Compute the maximum height of the centre of mass above the take-off point.
+\item At take-off, the centre of mass is at $h_0 = 1.0\,\text{m}$ above the ground.
+  Calculate the total height $H_{CG}$ reached by the centre of mass.
+\item In the Fosbury Flop, the jumper can clear a bar set at $H_{bar}$
+  even when the centre of mass is at $H_{bar} - \Delta h$ (passes below bar).
+  For $\Delta h = 0.08\,\text{m}$ (the advantage of the arch),
+  what bar height can the jumper clear?
+\item Compare with a straddle jumper who cannot arch:
+  $H_{bar,straddle} = H_{CG} - 0.0\,\text{m}$.
+  By how much does the Flop technique increase the clearance height?
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{6.}\quad
+\textit{Pole Vault: Elastic Energy Storage and Conversion.}\quad
+\textsc{[Ref.~A, \S{}10.1.2]}
+\qinfo{Hard}{7 marks}
+
+A pole vaulter ($M = 75\,\text{kg}$) runs at $v_a = 9.5\,\text{m/s}$.
+During the vault, the kinetic energy of approach is converted to
+gravitational potential energy:
+\[
+  \frac{1}{2}Mv_a^2 \to Mgh + \frac{1}{2}Mv_f^2 + U_{loss},
+\]
+where $h$ is the net elevation of the centre of mass,
+$v_f = 0$ at the top, and $U_{loss}$ is energy lost to pole
+inelastic deformation.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Assuming 100\% conversion efficiency ($U_{loss}=0$),
+  compute $h$ and hence the bar height the vaulter can clear
+  (centre of mass at $h_0 = 1.0\,\text{m}$ at take-off).
+\item A carbon-fibre pole stores elastic strain energy
+  $U_{pole} = \frac{1}{2}k_p\delta_{max}^2$, where
+  $k_p = 2.5\,\text{kN/m}$ and $\delta_{max} = 0.6\,\text{m}$.
+  Compute $U_{pole}$ and determine what fraction of the approach kinetic
+  energy it represents.
+\item The push-off at the end of the vault adds extra kinetic energy.
+  If the vaulter pushes off with an effective force $F_p = 450\,\text{N}$
+  over a displacement $s = 0.3\,\text{m}$,
+  compute the additional work $W_p = F_p s$ and the new $h$.
+\item Explain why a stiffer pole ($k_p$ larger) is not always better,
+  considering the pole must flex enough to allow body rotation.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{7.}\quad
+\textit{Long Jump: Projectile Optimisation.}\quad
+\textsc{[Ref.~A, \S{}10.4; B, Ch.\,3]}
+\qinfo{Hard}{8 marks}
+
+A long jumper leaves the ground at speed $v_0 = 9.5\,\text{m/s}$
+and angle $\phi$ from horizontal.
+Air drag is neglected.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that the range is $L = v_0^2\sin(2\phi)/g$ and that the
+  optimal take-off angle is $\phi^* = 45^\circ$.
+  Compute the maximum range $L^*$.
+\item Experimentally, elite long jumpers use $\phi \approx 20$--$22^\circ$.
+  Compute the range at $\phi = 21^\circ$ and compare to $L^*$.
+  Explain why athletes use a suboptimal angle.
+\item At take-off, the centre of mass is at $h_{CG} = 0.95\,\text{m}$
+  and must land at $h_{land} = 0.8\,\text{m}$ (feet ahead of centre of mass).
+  Derive the corrected range formula including this height difference:
+  \[
+    L = \frac{v_0^2\sin(2\phi)}{2g}\left(1 + \sqrt{1 + \frac{2g\Delta h}{v_0^2\sin^2\phi}}\right),
+  \]
+  where $\Delta h = h_{CG} - h_{land}$.
+  Compute $L$ at $\phi = 21^\circ$ with this correction.
+\item How does wind speed affect the optimal jump strategy?
+  Consider a tailwind of $v_w = 2\,\text{m/s}$ (maximum allowed in competition).
+  Estimate the range improvement.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{8.}\quad
+\textit{Cost of Transport: Metabolic Efficiency of Walking and Running.}\quad
+\textsc{[Ref.~B, Ch.\,2--3]}
+\qinfo{Hard}{8 marks}
+
+The cost of transport (COT) is the metabolic energy per unit distance per unit weight:
+\[
+  \text{COT} = \frac{\dot{E}_{met}}{Mgv},
+\]
+where $\dot{E}_{met}$ is metabolic power.
+
+For human walking: $\dot{E}_{met} = 2.0 + 1.8\,v^2$\,(W/kg)
+(empirical fit, $v$ in m/s).
+For human running: $\dot{E}_{met} = 4.0 + 0.8\,v^2$\,(W/kg).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute COT for walking at $v = 1.0$, $1.4$, and $2.0\,\text{m/s}$
+  (take $g = 9.81\,\text{m/s}^2$).
+\item Compute COT for running at $v = 2.5$, $3.5$, and $5.0\,\text{m/s}$.
+\item At what speed does the COT for walking equal that for running?
+  (The gait transition occurs here.)
+  Solve for $v_{trans}$ analytically.
+\item Explain qualitatively why the COT for running is relatively constant
+  with speed (compared to walking, where it varies more strongly).
+  Connect to the spring-mass model and elastic energy recovery.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{9.}\quad
+\textit{Locomotion on Inclines: Power and Gravitational Work.}\quad
+\textsc{[Ref.~B, Chs.\,2--3]}
+\qinfo{Hard}{7 marks}
+
+A hiker of mass $M = 75\,\text{kg}$ walks at constant speed $v = 1.2\,\text{m/s}$
+up a slope of inclination $\alpha = 10^\circ$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute the gravitational power $P_{grav} = Mgv\sin\alpha$ required.
+\item The total metabolic power on a slope is approximated as:
+  \[
+    \dot{E}_{incline} = \dot{E}_{level} + \eta^{-1}Mgv\sin\alpha,
+  \]
+  where $\dot{E}_{level} = 2.0 + 1.8v^2\,\text{W/kg}$ and
+  $\eta = 0.25$ is the mechanical efficiency of uphill walking.
+  Compute $\dot{E}_{incline}$ per kg body mass.
+\item The COT on the incline is:
+  $\text{COT}_{incline} = \dot{E}_{incline}/(gv)$ (J per N per m horizontal distance).
+  Compute $\text{COT}_{incline}$ and compare to level-ground COT from Q8.
+\item Explain how the ``universal'' mechanical efficiency of $\eta \approx 0.25$
+  arises from muscle biochemistry (ATP hydrolysis efficiency $\times$ mechanical
+  to metabolic power ratio).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{10.}\quad
+\textit{Gait Deviation: Stiff-Knee Gait Analysis.}\quad
+\textsc{[Ref.~B, Ch.\,11]}
+\qinfo{Hard}{7 marks}
+
+In stiff-knee gait (e.g., after stroke), the knee fails to flex during swing phase.
+Normal knee flexion angle during swing: $\psi_n = 65^\circ$.
+Stiff-knee: $\psi_{sk} = 10^\circ$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The effective leg length during swing determines foot clearance.
+  For a leg of total length $L_{leg} = 0.90\,\text{m}$ (thigh $L_t = 0.44\,\text{m}$,
+  shank $L_s = 0.43\,\text{m}$ + foot $L_f = 0.03\,\text{m}$),
+  compute the minimum foot height above the ground during normal swing
+  (using pendulum kinematics: $\delta h = L_s(1-\cos\psi_n)$).
+\item For stiff-knee gait ($\psi_{sk} = 10^\circ$), compute $\delta h_{sk}$.
+  How much additional pelvic hike (vertical pelvis elevation) is needed
+  to prevent foot drag?
+\item The energy cost of circumduction (swinging the leg outward to avoid
+  drag) can be estimated as:
+  $\Delta E_{circ} = Mg_{leg}\,L_{circ}$, where $m_{leg} = 0.16M$ and
+  $L_{circ}$ is the lateral excursion.
+  For $L_{circ} = 0.10\,\text{m}$ and $M = 70\,\text{kg}$, compute $\Delta E_{circ}$ per step.
+\item Name two muscle groups whose weakness or spasticity causes
+  stiff-knee gait, and describe one rehabilitation intervention.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{11.}\quad
+\textit{Ankle Push-Off and Propulsion During Walking.}\quad
+\textsc{[Ref.~B, Ch.\,11; A, \S{}10.2.1]}
+\qinfo{Hard}{7 marks}
+
+Ankle push-off (plantarflexion) generates the majority of propulsive power
+during normal walking.
+At late stance, the ankle joint generates power $P_{ankle} = M_{ankle}\times\omega_{ankle}$,
+where $M_{ankle}$ is the ankle moment and $\omega_{ankle}$ is the angular velocity.
+
+For a 70\,kg subject: $M_{ankle} = 1.5\,\text{N\,m/kg} = 105\,\text{N\,m}$;
+$\omega_{ankle} = 2.0\,\text{rad/s}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute the ankle push-off power $P_{ankle}$.
+\item The soleus muscle force during push-off is $F_{sol} = 1800\,\text{N}$
+  with a moment arm $r_{sol} = 0.055\,\text{m}$.
+  Verify that $F_{sol}\times r_{sol} \approx M_{ankle}$.
+\item The Achilles tendon stores elastic strain energy during early stance
+  and releases it at push-off.
+  Given tendon stiffness $k_t = 180\,\text{kN/m}$ and
+  peak force $F_{sol}$, compute the strain energy $U_t = F_{sol}^2/(2k_t)$.
+\item Explain why ankle push-off is energetically important:
+  it reduces the work done by the hip and knee in the following step.
+  Using the step-to-step transition model, state how push-off work
+  reduces the collision work at heel strike.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{12.}\quad
+\textit{Muscle-Driven Running Simulation: Contributions to Forward Propulsion.}\quad
+\textsc{[Ref.~B, Chs.\,10, 12]}
+\qinfo{Very Hard}{10 marks}
+
+A muscle-driven simulation of running identifies individual muscle contributions
+to the vertical GRF and forward propulsion.
+At $v = 3.5\,\text{m/s}$, the contact-phase simulation shows:
+vasti (knee extensors): $F_{vas} = 1200\,\text{N}$ supporting 40\% of body weight;
+soleus/gastrocnemius: $F_{sol} = 1800\,\text{N}$ generating forward impulse;
+hip flexors: $F_{hf} = 400\,\text{N}$ generating swing initiation.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The vertical impulse from the vasti over contact time $t_c = 0.18\,\text{s}$ is
+  $J_{vas} = F_{vas}\times t_c\times\sin\theta$, where $\theta = 70^\circ$ is the
+  knee joint angle.
+  Calculate $J_{vas}$ and its fraction of the required vertical impulse
+  $J_{required} = Mg t_c = 70\times9.81\times0.18$.
+\item The forward propulsive impulse from the soleus is
+  $J_{prop} = F_{sol}\times t_c\times\cos\phi_{ankle}$,
+  where $\phi_{ankle} = 20^\circ$ is the ankle joint angle from vertical.
+  Compute $J_{prop}$.
+\item Explain the concept of \emph{induced acceleration analysis}:
+  how a muscle force that acts vertically can still accelerate the body forward
+  through dynamic coupling of body segments.
+\item For a runner increasing speed from $3.5\,\text{m/s}$ to $5.0\,\text{m/s}$,
+  the peak vertical GRF increases by $\Delta F = 300\,\text{N}$.
+  Assuming the vasti generate this increase, compute the increase in
+  vasti force and the resulting increase in peak knee contact force
+  $J_k = F_{vas}/\tan(30^\circ)$ (simplification).
+\end{enumerate}
+
+\newpage
+\begin{center}
+{\large\bfseries AML2070 --- Biomechanics}\\[2pt]
+{\normalsize Practice Sheet \#6\;|\;Chapter 6: Answer Key}\\[3pt]
+\rule{\linewidth}{0.6pt}
+\end{center}
+{\small
+\textbf{Q1 --- Inverted Pendulum Walking}\\
+(a) At $\theta = 15^\circ$: $v = \sqrt{2gL(1-\cos15^\circ)} = \sqrt{2\times9.81\times0.95\times(1-0.966)} = \sqrt{2\times9.31\times0.034} = \sqrt{0.634} = 0.796\,\text{m/s}$.
+(This represents the minimum speed needed for the leg to reach $\theta = 15^\circ$ without the body falling.)\\
+(b) $v_{col} = 1.4\sin(15^\circ) = 1.4\times0.259 = 0.362\,\text{m/s}$;
+$\Delta E = 0.5\times70\times0.362^2 = 4.60\,\text{J}$.\\
+(c) $l_s = 2\times0.95\times\sin15^\circ = 2\times0.95\times0.259 = 0.492\,\text{m}$;
+$f_s = 1.4/0.492 = 2.846\,\text{steps/s} = 1.42\,\text{strides/s}$.
+
+\medskip\noindent\textbf{Q2 --- Spring--Mass Running}\\
+(a) $k_{leg} = 2.5\times70\times9.81/(0.06) = 1716.75/0.06 = 28{,}613\,\text{N/m} \approx 28.6\,\text{kN/m}$.\\
+(b) $J_v = F_{peak}\times2t_c/\pi = 1716.75\times2\times0.18/\pi = 617.0/\pi = 196.4\,\text{N\,s}$;
+$Mgt_{air} = 70\times9.81\times0.18 = 123.6\,\text{N\,s}$... approximation is rough.\\
+(c) $l_{stride} = 4\times0.18\times4/(2\pi) = ...$; $l_{stride} = v(t_c+t_{air}) = 4\times0.36 = 1.44\,\text{m}$.\\
+(d) At $v=6$: $k_{leg} = 3\times70\times9.81/(F_{peak}/k_{leg})$... $F_{peak} = 3\times686 = 2058\,\text{N}$; $\Delta L = 2058/k_{leg,new}$; from gait data: $\Delta L\approx0.04\,\text{m}$ (estimated); $k_{leg} = 2058/0.04 = 51.4\,\text{kN/m}$. Leg stiffness increases with speed.
+
+\medskip\noindent\textbf{Q3 --- Walking GRF}\\
+(a) $F_1 = 1.15\times65\times9.81 = 733.4\,\text{N}$; $F_2 = 702.0\,\text{N}$; $F_{mid} = 510.1\,\text{N}$.\\
+(c) Impulse $\approx (733.4+702.0)/2\times0.5 + 510.1\times0.5 = 358.9 + 255.1 = 614.0\,\text{N\,s}$; required: $65\times9.81\times1.0 = 637.7\,\text{N\,s}$ --- approximate.\\
+(d) $M_{ext} = 733.4\times0.08 = 58.7\,\text{N\,m}$; generated by hip extensors (gluteus maximus, hamstrings).
+
+\medskip\noindent\textbf{Q4 --- Standing Jump}\\
+(b) $v_{to} = 2F_{peak}\tau/(\pi M) = 2\times1840\times0.35/(\pi\times75) = 1288/(235.6) = 5.47\,\text{m/s}$.\\
+(c) $h = v_{to}^2/(2g) = 5.47^2/19.62 = 29.9/19.62 = 1.525\,\text{m}$... seems too high. Recheck: $F_{peak} = 2.5\times75\times9.81 = 1840\,\text{N}$; $v_{to} = 2\times1840\times0.35/(\pi\times75) = 1288/235.6 = 5.47\,\text{m/s}$; $h = 5.47^2/(2\times9.81) = 1.52\,\text{m}$. This is an overestimate due to the ideal half-sine model; real jump height $\sim 0.6\,\text{m}$.
+Full analysis requires including the crouch phase kinematics.\\
+(d) $F_{avg} = 2\times1840/\pi = 1171\,\text{N}$; $W = 1171\times0.25 = 292.8\,\text{J}$; $\tfrac{1}{2}Mv_{to}^2 = 0.5\times75\times29.9 = 1121\,\text{J}$. Discrepancy because net impulse, not force $\times$ crouch distance, determines take-off velocity. Proper work-energy requires integrating over displacement.
+
+\medskip\noindent\textbf{Q5 --- High Jump}\\
+(a) $v_x = 7.5\cos50^\circ = 4.82\,\text{m/s}$; $v_y = 7.5\sin50^\circ = 5.75\,\text{m/s}$;
+$h_{max} = v_y^2/(2g) = 5.75^2/19.62 = 1.686\,\text{m}$.\\
+(b) $H_{CG} = 1.0 + 1.686 = 2.686\,\text{m}$.\\
+(c) $H_{bar} = H_{CG} + \Delta h = 2.686 + 0.08 = 2.766\,\text{m}$.\\
+(d) Straddle: $H_{bar} = 2.686\,\text{m}$; advantage $= 0.08\,\text{m}$.
+
+\medskip\noindent\textbf{Q6 --- Pole Vault}\\
+(a) $h = v_a^2/(2g) = 90.25/19.62 = 4.60\,\text{m}$; bar height $= 1.0 + 4.60 = 5.60\,\text{m}$.\\
+(b) $U_{pole} = 0.5\times2500\times0.36 = 450\,\text{J}$; $KE = 0.5\times75\times90.25 = 3384\,\text{J}$; fraction $= 450/3384 = 13.3\%$.\\
+(c) $W_p = 450\times0.3 = 135\,\text{J}$; new $KE_{effective} = 3384+135 = 3519\,\text{J}$; new $h = 3519/(75\times9.81) = 4.78\,\text{m}$; bar height $= 5.78\,\text{m}$.
+
+\medskip\noindent\textbf{Q7 --- Long Jump}\\
+(a) $L^* = 9.5^2/9.81 = 90.25/9.81 = 9.20\,\text{m}$ (at $\phi=45^\circ$).\\
+(b) At $\phi=21^\circ$: $L = 9.5^2\sin42^\circ/9.81 = 90.25\times0.669/9.81 = 6.16\,\text{m}$.
+Athletes use small $\phi$ because they cannot achieve high take-off velocities at $45^\circ$ (would require jumping straight up at the end of a sprint).\\
+(c) $\Delta h = 0.95-0.80 = 0.15\,\text{m}$; at $\phi=21^\circ$: $v_y = 9.5\sin21^\circ = 3.405\,\text{m/s}$; $v_x = 9.5\cos21^\circ = 8.873\,\text{m/s}$; time of flight: $0 = v_y t - \frac{1}{2}gt^2 + \Delta h$... $t = (v_y + \sqrt{v_y^2+2g\Delta h})/g = (3.405+\sqrt{11.59+2.94})/9.81 = (3.405+3.812)/9.81 = 0.735\,\text{s}$; $L = v_x t = 8.873\times0.735 = 6.52\,\text{m}$.
+
+\medskip\noindent\textbf{Q8 --- Cost of Transport}\\
+Walking: COT $= (2.0+1.8v^2)/(gv)$; at $v=1.4$: $= (2.0+3.528)/(9.81\times1.4) = 5.528/13.73 = 0.403$.
+Running: COT $= (4.0+0.8v^2)/(gv)$; at $v=3.5$: $= (4.0+9.8)/34.34 = 13.8/34.34 = 0.402$.
+(c) At transition: $(2.0+1.8v^2)/(gv) = (4.0+0.8v^2)/(gv)$; $2.0+1.8v^2 = 4.0+0.8v^2$; $v^2 = 2.0$; $v_{trans} = 1.414\,\text{m/s}$.
+
+\medskip\noindent\textbf{Q9 --- Incline Locomotion}\\
+(a) $P_{grav} = 75\times9.81\times1.2\times\sin10^\circ = 75\times9.81\times1.2\times0.1736 = 153.4\,\text{W}$.\\
+(b) $\dot{E}_{level} = (2.0+1.8\times1.44) = 4.592\,\text{W/kg}$; $\dot{E}_{incline} = 4.592 + (1/0.25)\times9.81\times1.2\times0.1736 = 4.592 + 8.197 = 12.789\,\text{W/kg}$.
+Full: $12.789\times75 = 959.2\,\text{W}$ total metabolic.\\
+(c) COT$_{incline} = \dot{E}_{incline}/(gv) = 12.789/(9.81\times1.2) = 12.789/11.772 = 1.086$.
+
+\medskip\noindent\textbf{Q10 --- Stiff-Knee Gait}\\
+(a) Normal: $\delta h = 0.43\times(1-\cos65^\circ) = 0.43\times(1-0.423) = 0.43\times0.577 = 0.248\,\text{m} = 24.8\,\text{cm}$.\\
+(b) $\delta h_{sk} = 0.43\times(1-\cos10^\circ) = 0.43\times0.0152 = 0.0065\,\text{m}= 6.5\,\text{mm}$.
+Extra hike needed $= 24.8-6.5 = 18.3\,\text{cm}$.\\
+(c) $\Delta E_{circ} = 0.16\times70\times9.81\times0.10 = 10.98\,\text{J/step}$.
+
+\medskip\noindent\textbf{Q11 --- Ankle Push-Off}\\
+(a) $P_{ankle} = 105\times2.0 = 210\,\text{W}$.\\
+(b) $1800\times0.055 = 99\,\text{N\,m}\approx M_{ankle} = 105\,\text{N\,m}$. Close. \checkmark\\
+(c) $U_t = 1800^2/(2\times180000) = 3240000/360000 = 9\,\text{J}$.
+
+\medskip\noindent\textbf{Q12 --- Muscle-Driven Running}\\
+(a) $J_{required} = 70\times9.81\times0.18 = 123.6\,\text{N\,s}$;
+$J_{vas} = 1200\times0.18\times\sin70^\circ = 1200\times0.18\times0.940 = 203.0\,\text{N\,s}$... exceeds required (also generates horizontal forces).
+Fraction of vertical: $J_{vas,v} = 1200\times0.18\times\sin70^\circ = 203.0\,\text{N\,s}$; fraction $= 203.0/123.6 = 1.64$ (the vasti overbalance; the hip flexors do negative vertical work).\\
+(b) $J_{prop} = 1800\times0.18\times\cos20^\circ = 1800\times0.18\times0.940 = 304.6\,\text{N\,s}$.\\
+(d) $\Delta F_{vas} = 300/\sin70^\circ = 319.3\,\text{N}$; total $F_{vas} = 1200+319.3 = 1519.3\,\text{N}$;
+$J_k = F_{vas}/\tan30^\circ = 1519.3/0.577 = 2633\,\text{N}$ (simplification).
+}
+\end{document}

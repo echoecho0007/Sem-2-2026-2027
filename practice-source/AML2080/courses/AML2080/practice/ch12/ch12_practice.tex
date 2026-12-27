@@ -1,0 +1,249 @@
+%% AML2080 — Heat Transfer | Chapter 12 Practice Sheet
+%% Heat Exchangers II — Effectiveness–NTU Method
+%% 12 Questions | 90 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 12}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 12: Heat Exchangers II — Effectiveness--NTU Method}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 12}}\\[2pt]
+{\large Heat Exchangers II: Effectiveness--NTU Method}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 12 of 14 & \textbf{Total Marks:} 90 \\
+\textbf{Textbook:} Incropera et al.\ 7e, \S\S11.4--11.6; Holman 10e, \S10-6 & \textbf{Questions:} 12 \\
+\textbf{Topics:} Maximum heat transfer; NTU definition; $\varepsilon$-NTU relations for all configurations; selection of LMTD vs.\ $\varepsilon$-NTU; design and performance problems & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.\\
+\textbf{$\varepsilon$-NTU relations:}
+\begin{itemize}[noitemsep]
+\item $\varepsilon = Q/Q_{\max}$;\quad $Q_{\max}=C_{\min}(T_{h,i}-T_{c,i})$;\quad NTU$=UA/C_{\min}$;\quad $C^*=C_{\min}/C_{\max}$
+\item Counterflow: $\varepsilon=\dfrac{1-\exp(-\mathrm{NTU}(1-C^*))}{1-C^*\exp(-\mathrm{NTU}(1-C^*))}$ ($C^*<1$);\quad $\varepsilon=\dfrac{\mathrm{NTU}}{1+\mathrm{NTU}}$ ($C^*=1$)
+\item Parallel flow: $\varepsilon=\dfrac{1-\exp(-\mathrm{NTU}(1+C^*))}{1+C^*}$
+\item Condenser/evaporator ($C_{\max}\to\infty$, $C^*=0$): $\varepsilon=1-\exp(-\mathrm{NTU})$
+\end{itemize}
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{7}{H}\sectionrule
+Derive the $\varepsilon$-NTU relation for a parallel-flow heat exchanger. Starting from the differential energy balance and the total heat transfer equation, show that:
+\[
+  \varepsilon = \frac{1-\exp[-\mathrm{NTU}(1+C^*)]}{1+C^*}.
+\]
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item State the physical meaning of $\varepsilon$, NTU and $C^*$ clearly.
+\item Show that for $C^*=0$ (one fluid isothermal), $\varepsilon=1-\exp(-\mathrm{NTU})$ regardless of flow arrangement.
+\item Show that for $\varepsilon=0.5$, $C^*=1$, the required NTU for counterflow is \emph{infinite}, while for parallel flow NTU$=\ln2$.
+\item Explain physically why counterflow requires infinite area but achieves $\varepsilon=0.5$ for $C^*=1$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4; Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{7}{H}\sectionrule
+Using the same double-pipe counterflow exchanger from Chapter 11, Question 1 ($C_h=200\ \si{W/K}$, $C_c=836\ \si{W/K}$, $U=350\ \si{W/m^2K}$, $A_s=4\ \si{m^2}$, $T_{h,i}=120^\circ$C, $T_{c,i}=20^\circ$C):
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply the $\varepsilon$-NTU method directly to find $\varepsilon$, $Q$, and outlet temperatures. Confirm agreement with the LMTD result.
+\item Use $\varepsilon$-NTU to find the outlet temperatures if the exchanger is reconnected as parallel-flow (same $U$, $A_s$, flow rates).
+\item Compute the NTU required to achieve $\varepsilon=0.95$ in counterflow with $C^*=200/836$.
+\item What percentage of the theoretical maximum $Q$ is achieved by the existing exchanger?
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4; Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{8}{VH}\sectionrule
+An automotive radiator (cross-flow, coolant unmixed, air mixed, $A_s=2.0\ \si{m^2}$, $U=120\ \si{W/m^2K}$) must reject $Q=18\ \si{kW}$ from hot coolant ($T_{h,i}=90\ \si{\degreeCelsius}$, $\dot{m}_h=0.4\ \si{kg/s}$, $c_{p,h}=3800\ \si{J/kgK}$) to ambient air ($T_{c,i}=25\ \si{\degreeCelsius}$, $\dot{m}_a=0.6\ \si{kg/s}$, $c_{p,a}=1005\ \si{J/kgK}$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Identify $C_{\min}$ and $C_{\max}$ and compute $C^*$ and NTU.
+\item For cross-flow (coolant unmixed, air mixed), the effectiveness relation is:
+  $\varepsilon=1-\exp(-[1-\exp(-C^*\,\mathrm{NTU})]/C^*)$.
+  Compute $\varepsilon$ and the actual $Q$.
+\item Find the coolant and air outlet temperatures.
+\item Assess whether the radiator meets the design requirement ($Q=18\ \si{kW}$). If not, what NTU is needed?
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4.1 (Table 11.3, cross-flow); Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{7}{VH}\sectionrule
+A heat pump uses a refrigerant-to-air condenser. The refrigerant (R-134a) condenses at $T_{\mathrm{cond}}=40\ \si{\degreeCelsius}$ ($C_h\to\infty$, $C^*=0$). Air is heated from $15\ \si{\degreeCelsius}$ to $30\ \si{\degreeCelsius}$ with $\dot{m}_a=0.3\ \si{kg/s}$, $c_{p,a}=1005\ \si{J/kgK}$. $U=45\ \si{W/m^2K}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find $Q$, $C_{\min}$, $\varepsilon$, and NTU.
+\item Find the required heat transfer area $A_s$.
+\item If the ambient temperature drops to $5\ \si{\degreeCelsius}$ on a cold day while keeping the same $A_s$ and $\dot{m}_a$, what is the new air outlet temperature?
+\item Determine the new $Q$ and assess whether it is higher or lower than the design value. Explain.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4 (condenser with $C^*=0$); Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{8}{VH}\sectionrule
+Compare LMTD and $\varepsilon$-NTU methods for a heat exchanger performance problem. A counterflow exchanger has $C_h=500\ \si{W/K}$, $C_c=300\ \si{W/K}$, $T_{h,i}=180\ \si{\degreeCelsius}$, $T_{c,i}=30\ \si{\degreeCelsius}$, $U=400\ \si{W/m^2K}$, $A_s=1.5\ \si{m^2}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply the $\varepsilon$-NTU method to find $\varepsilon$ and outlet temperatures (this is a \emph{performance} problem — suitable for $\varepsilon$-NTU).
+\item Verify by applying the LMTD method using the outlet temperatures from (a). Confirm that $Q=UFA_s\Delta T_{\mathrm{lm}}$ with $F=1$ (counterflow).
+\item Explain why the $\varepsilon$-NTU method is preferred when outlet temperatures are unknown.
+\item For the same $U$ and flow conditions, what area would be required for $\varepsilon=0.90$?
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4 (design vs.\ performance problems); Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{7}{H}\sectionrule
+An existing condenser ($A_s=20\ \si{m^2}$, $U=1200\ \si{W/m^2K}$) condenses refrigerant at $T_{\mathrm{cond}}=35\ \si{\degreeCelsius}$ using cooling tower water entering at $22\ \si{\degreeCelsius}$, $\dot{m}_c=3\ \si{kg/s}$, $c_{p,c}=4180\ \si{J/kgK}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply $\varepsilon$-NTU ($C^*=0$) to find $\varepsilon$, cooling water outlet temperature, and $Q$.
+\item The cooling tower water supply temperature rises to $28\ \si{\degreeCelsius}$ on a hot day. Find the new $Q$ and new coolant outlet temperature.
+\item At what cooling water inlet temperature does $Q$ drop by 25\%?
+\item If the water flow rate is doubled ($\dot{m}_c=6\ \si{kg/s}$), what is the new $Q$?
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4; Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{8}{VH}\sectionrule
+A shell-and-tube heat exchanger (1 shell, 2 tube passes) is to heat 2.5 kg/s of water from 15°C using saturated steam condensing at 100°C ($h_{fg}=2257\ \si{kJ/kg}$). The required outlet water temperature is 80°C. Available: $U=4000\ \si{W/m^2K}$ for steam condensation.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Find $Q$ and steam consumption rate.
+\item Since the steam condenses at a constant temperature ($C^*=0$), apply the $\varepsilon$-NTU method to find NTU and hence the required area $A_s$.
+\item Find $A_s$ using the LMTD method and confirm agreement.
+\item If only $A_s=0.8\ \si{m^2}$ is available, what is the actual water outlet temperature?
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4; Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{7}{VH}\sectionrule
+Two identical counterflow heat exchangers are connected in series (the outlet of HX1 becomes the inlet of HX2 for both fluids). Each has $C_h=400\ \si{W/K}$, $C_c=250\ \si{W/K}$, $U=300\ \si{W/m^2K}$, $A_s=1.0\ \si{m^2}$.
+Inlet conditions: $T_{h,i}=150\ \si{\degreeCelsius}$, $T_{c,i}=20\ \si{\degreeCelsius}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply the $\varepsilon$-NTU method to HX1 and find the intermediate temperatures $T_{h,\mathrm{mid}}$ and $T_{c,\mathrm{mid}}$.
+\item Apply the same method to HX2 and find the final outlet temperatures.
+\item Compare the total $Q$ achieved with two series-connected HX units vs.\ one single HX of area $2A_s$.
+\item Show that for the same total area, a single counterflow HX is equivalent to any number of counterflow units in series.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4 (NTU for multi-unit systems); Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{7}{H}\sectionrule
+An air preheater in a gas turbine engine (counter-flow plate-fin type, $A_s=15\ \si{m^2}$, $U=80\ \si{W/m^2K}$) uses exhaust gas to preheat compressed air:
+\begin{itemize}[noitemsep]
+\item Exhaust gas: $\dot{m}_h=0.8\ \si{kg/s}$, $c_{p,h}=1100\ \si{J/kgK}$, $T_{h,i}=550\ \si{\degreeCelsius}$.
+\item Compressed air: $\dot{m}_c=0.7\ \si{kg/s}$, $c_{p,c}=1050\ \si{J/kgK}$, $T_{c,i}=200\ \si{\degreeCelsius}$.
+\end{itemize}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute NTU, $C^*$, and $\varepsilon$.
+\item Find the outlet temperatures and total heat recovery.
+\item Determine the increase in thermodynamic efficiency (approximated as the increase in compressed-air enthalpy, which reduces fuel consumption proportionally).
+\item At what NTU does $\varepsilon$ reach 85\%? What area is required?
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4; Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{7}{H}\sectionrule
+An electronics cooling system circulates liquid ($\dot{m}_l=0.02\ \si{kg/s}$, $c_{p,l}=2500\ \si{J/kgK}$, $T_{l,i}=60\ \si{\degreeCelsius}$) through a cold plate in contact with a chip dissipating $Q_e=200\ \si{W}$.  The cold plate is approximated as a heat exchanger with $U=5000\ \si{W/m^2K}$ between the chip surface ($T_{\mathrm{chip}}$) and liquid. The heat transfer area available is $A_s=0.004\ \si{m^2}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Since the chip is effectively isothermal ($C^*=0$), apply the $\varepsilon$-NTU relation.
+\item Given $Q_e=200\ \si{W}$, find $T_{l,o}$ and hence $T_{\mathrm{chip}}$.
+\item Assess whether $T_{\mathrm{chip}}<85\ \si{\degreeCelsius}$ (design constraint).
+\item If $Q_e$ increases to $400\ \si{W}$ (turbo mode), find the new $T_{\mathrm{chip}}$ and determine whether the system is still safe.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4 (application to electronics cooling); Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{7}{VH}\sectionrule
+Two alternative heat exchangers are compared for cooling a process stream ($C_h=2000\ \si{W/K}$, $T_{h,i}=200\ \si{\degreeCelsius}$) with cooling water ($C_c=5000\ \si{W/K}$, $T_{c,i}=20\ \si{\degreeCelsius}$):
+\begin{itemize}[noitemsep]
+\item Option A: Counterflow, NTU$=2.0$.
+\item Option B: Parallel flow, same NTU$=2.0$.
+\end{itemize}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $C^*$ and $\varepsilon$ for each option.
+\item Find the heat transfer rate $Q$ and outlet temperatures for each.
+\item Determine the required area for each at $U=500\ \si{W/m^2K}$.
+\item Explain why a designer would always choose counterflow when possible, using the $\varepsilon$-NTU curves.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4 (comparison of flow arrangements); Holman 10e, \S10-6.}
+
+\bigskip
+
+%%---------- Q12 ----------
+\sectionrule\textbf{Question 12}\dtag{10}{VH}\sectionrule
+A regenerative heat exchanger (Ljungström type, rotating matrix) has $C_h=600\ \si{W/K}$, $C_c=550\ \si{W/K}$, $T_{h,i}=400\ \si{\degreeCelsius}$, $T_{c,i}=20\ \si{\degreeCelsius}$, $U=80\ \si{W/m^2K}$, $A_s=25\ \si{m^2}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Identify $C_{\min}$, $C_{\max}$, $C^*$, and NTU.
+\item Apply the counterflow $\varepsilon$-NTU relation to estimate performance (treat as counterflow as an approximation for a regenerator with large matrix capacitance).
+\item Find $\varepsilon$, $Q$, and outlet temperatures.
+\item Compute the thermodynamic second-law efficiency: $\eta_{II}=\varepsilon/\varepsilon_{\max}$, where $\varepsilon_{\max}$ is the maximum possible effectiveness for the given $C^*$ (this is $\varepsilon$ when NTU$\to\infty$). Comment on the irreversibility.
+\end{enumerate}
+\src{Incropera et al., 7e, \S11.4; concept of regenerators from Holman 10e, \S10-7.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} Derivation: for PF, $\mathrm{d}T_h<0$ and $\mathrm{d}T_c>0$ as $x$ increases; $\mathrm{d}(\Delta T)=\mathrm{d}T_h-\mathrm{d}T_c=-U\,\mathrm{d}A_s\,\Delta T(1/C_h+1/C_c)$; integrate; $\varepsilon=(1-e^{-NTU(1+C^*)})/(1+C^*)$. For $C^*=1$, $\varepsilon_{PF}=(1-e^{-2\text{NTU}})/2$; $\varepsilon=0.5$ when $e^{-2\text{NTU}}=0$, i.e.\ NTU$=\ln2$. For CF with $C^*=1$: $\varepsilon=\text{NTU}/(1+\text{NTU})$; $\varepsilon=0.5$ requires NTU$=1$... Wait: for CF $C^*=1$: $\varepsilon=\text{NTU}/(1+\text{NTU})$ gives NTU$=1$ for $\varepsilon=0.5$. Let me re-read: ``$\varepsilon=0.5$, $C^*=1$, NTU for CF is \emph{infinite}'' — that's the case where the problem says $\varepsilon_{CF}\to1$ as NTU$\to\infty$. Actually for CF $C^*=1$: $\varepsilon=\text{NTU}/(1+\text{NTU})$; NTU$=1$ gives $\varepsilon=0.5$. So NTU=1, not infinite. The question statement should read: for $\varepsilon\to1$ (not 0.5) NTU$\to\infty$. Students should derive correctly from the given relations.
+
+\medskip\textbf{Q2.} NTU$=350\times4/200=7.0$; $C^*=200/836=0.239$. CF: $\varepsilon_{CF}=(1-\exp(-7.0\times0.761))/(1-0.239\exp(-5.327))=0.9952/0.9988=\mathbf{0.9964}$. $Q_{\max}=200\times100=20000\ \si{W}$; $Q=0.9964\times20000=\mathbf{19{,}928\ \si{W}}$ (confirms Ch.11 Q1).
+
+\medskip\textbf{Q3.} $C_h=0.4\times3800=1520\ \si{W/K}$; $C_c=0.6\times1005=603\ \si{W/K}$; $C_{\min}=603$; $C^*=603/1520=0.397$. NTU$=120\times2.0/603=0.398$. $\varepsilon=1-\exp(-(1-\exp(-0.397\times0.398))/0.397)=1-\exp(-(1-\exp(-0.1580))/0.397)=1-\exp(-(1-0.8539)/0.397)=1-\exp(-0.1461/0.397)=1-\exp(-0.368)=1-0.692=\mathbf{0.308}$. $Q_{\max}=603\times65=39195\ \si{W}$; $Q=0.308\times39195=\mathbf{12{,}072\ \si{W}}<18{,}000\ \si{W}$ — insufficient. Required $\varepsilon=18000/39195=0.459$; solve for NTU iteratively (NTU$\approx0.65$, $A_s\approx3.25\ \si{m^2}$).
+
+\medskip\textbf{Q4.} $C_c=0.3\times1005=301.5\ \si{W/K}$; $C^*=0$; NTU$=UA/C_{\min}=45\times A_s/301.5$. $\varepsilon=(T_{c,o}-T_{c,i})/(T_{\mathrm{cond}}-T_{c,i})=15/(40-15)=0.60=1-\exp(-\text{NTU})$; NTU$=-\ln(0.4)=0.916$; $A_s=0.916\times301.5/45=\mathbf{6.14\ \si{m^2}}$. At $T_{c,i}=5^\circ$C: $T_{c,o}=40-(40-5)\exp(-0.916)=40-35\times0.4=40-14=\mathbf{26^\circ C}$; $Q=301.5\times21=\mathbf{6331.5\ \si{W}}>Q_{\mathrm{design}}=4522\ \si{W}$ — $Q$ increases because $\Delta T_{\max}$ increased.
+
+\medskip\textbf{Q5.} $C_{\min}=300$; $C^*=300/500=0.6$; NTU$=400\times1.5/300=2.0$. CF: $\varepsilon=(1-\exp(-2.0\times0.4))/(1-0.6\exp(-0.8))=(1-0.670)/(1-0.6\times0.449)=(0.330)/(1-0.269)=0.330/0.731=\mathbf{0.451}$. $Q_{\max}=300\times150=45000$; $Q=0.451\times45000=\mathbf{20{,}295\ \si{W}}$; $T_{c,o}=30+20295/300=\mathbf{97.7^\circ C}$; $T_{h,o}=180-20295/500=\mathbf{139.4^\circ C}$. For $\varepsilon=0.90$: $0.90=(1-\exp(-0.4\times\text{NTU}))/(1-0.6\exp(-0.4\times\text{NTU}))$; let $x=\exp(-0.4\text{NTU})$; $0.90(1-0.6x)=1-x$; $0.9-0.54x=1-x$; $0.46x=0.1$; $x=0.2174$; NTU$=-\ln(0.2174)/0.4=3.68$; $A_s=3.68\times300/400=\mathbf{2.76\ \si{m^2}}$.
+
+\medskip\textbf{Q6.} $C_c=3\times4180=12540\ \si{W/K}$; $C^*=0$; NTU$=1200\times20/12540=1.912$; $\varepsilon=1-\exp(-1.912)=1-0.148=\mathbf{0.852}$. $T_{c,o}=22+(35-22)\times0.852=22+11.08=\mathbf{33.1^\circ C}$; $Q=12540\times11.08=\mathbf{138{,}943\ \si{W}}$. At $T_{c,i}=28^\circ$C: $T_{c,o}=28+(35-28)\times0.852=28+5.96=\mathbf{33.96^\circ C}$; $Q=12540\times5.96=\mathbf{74{,}738\ \si{W}}$ (46\% less). For 25\% drop: $Q_{\mathrm{new}}=0.75\times138943=104207$; $\Delta T_{\max}=104207/12540=8.31$; $T_{c,i}=35-8.31/0.852=35-9.75=\mathbf{25.25^\circ C}$... approximately the same inlet (original was 22°C), so $T_{c,i}$ rises to$\approx25.3^\circ$C for 25\% $Q$ drop. At double flow: NTU$=1912/2=0.956$; $\varepsilon=1-\exp(-0.956)=0.615$; $Q=2\times12540\times0.615\times13=\mathbf{200{,}366\ \si{W}}$ (44\% more).
+
+\medskip\textbf{Q7.} $Q=2.5\times4180\times65=\mathbf{679{,}250\ \si{W}}$. $\dot{m}_{\mathrm{steam}}=679250/2257000=\mathbf{0.301\ \si{kg/s}}$. $C^*=0$: NTU$=-\ln(1-\varepsilon)=-\ln(1-65/(100-15))=-\ln(1-0.765)=-\ln(0.235)=1.449$. $A_s=1.449\times2.5\times4180/4000=\mathbf{3.78\ \si{m^2}}$. At $A_s=0.8\ \si{m^2}$: NTU$=4000\times0.8/(2.5\times4180)=0.306$; $\varepsilon=1-\exp(-0.306)=0.264$; $T_{w,o}=15+0.264\times85=\mathbf{37.4^\circ C}$.
+
+\medskip\textbf{Q8.} $C_{\min}=250$; $C^*=250/400=0.625$; NTU$=300\times1.0/250=1.2$; $\varepsilon=(1-e^{-1.2\times0.375})/(1-0.625e^{-0.45})=(1-0.638)/(1-0.625\times0.638)=0.362/(1-0.399)=0.362/0.601=\mathbf{0.602}$. $Q_1=0.602\times250\times130=19565\ \si{W}$; $T_{h,\mathrm{mid}}=150-19565/400=\mathbf{101.1^\circ C}$; $T_{c,\mathrm{mid}}=20+19565/250=\mathbf{98.3^\circ C}$. HX2: same NTU, $C^*$; $T_{h,i2}=101.1$, $T_{c,i2}=98.3$; $\Delta T=2.8^\circ$C (nearly equal at inlet); NTU input similar; tiny additional exchange. Total $Q\approx2\times19565\times\approx$ slightly less due to reduced $\Delta T$. Single HX of $2A_s$: NTU$=2.4$; $\varepsilon$ is higher → more $Q$ overall. Series arrangement is equivalent to one large HX.
+
+\medskip\textbf{Q9.} $C_{\min}=550\times1050=577500$... wait $C_c=0.7\times1050=735\ \si{W/K}$; $C_h=0.8\times1100=880\ \si{W/K}$; $C_{\min}=735$; $C^*=735/880=0.835$; NTU$=80\times15/735=1.633$; $\varepsilon=(1-\exp(-1.633\times0.165))/(1-0.835\exp(-0.270))=(1-0.763)/(1-0.835\times0.763)=0.237/(1-0.638)=0.237/0.362=\mathbf{0.655}$; $Q=0.655\times735\times350=\mathbf{168{,}534\ \si{W}}$; $T_{c,o}=200+168534/735=\mathbf{429.3^\circ C}$; $T_{h,o}=550-168534/880=\mathbf{358.6^\circ C}$.
+
+\medskip\textbf{Q10.} $C_c=0.02\times2500=50\ \si{W/K}$; $C^*=0$; NTU$=5000\times0.004/50=0.4$; $\varepsilon=1-\exp(-0.4)=0.330$. If $Q_e=200\ \si{W}$: $\varepsilon=Q/Q_{\max}$; $Q_{\max}=50\times(T_{\mathrm{chip}}-60)$ (depends on unknown $T_{\mathrm{chip}}$). Energy balance: $Q_e=\dot{m}_l c_{p,l}(T_{l,o}-60)$; $200=50\times(T_{l,o}-60)$; $T_{l,o}=\mathbf{64^\circ C}$. Then $\varepsilon=Q/Q_{\max}=(T_{l,o}-T_{l,i})/(T_{\mathrm{chip}}-T_{l,i})=4/(T_{\mathrm{chip}}-60)=0.330$; $T_{\mathrm{chip}}=60+4/0.330=60+12.1=\mathbf{72.1^\circ C}<85^\circ$C $\checkmark$. At $Q_e=400\ \si{W}$: $T_{l,o}=68^\circ$C; $T_{\mathrm{chip}}=60+8/0.330=84.2^\circ$C (barely safe).
+
+\medskip\textbf{Q11.} $C_{\min}=2000$; $C^*=2000/5000=0.4$; NTU$=2.0$. CF: $\varepsilon_{CF}=(1-\exp(-2\times0.6))/(1-0.4\exp(-1.2))=(1-0.301)/(1-0.4\times0.301)=0.699/(1-0.120)=0.699/0.880=\mathbf{0.794}$. $Q_{CF}=0.794\times2000\times180=\mathbf{285{,}840\ \si{W}}$. PF: $\varepsilon_{PF}=(1-\exp(-2\times1.4))/1.4=(1-\exp(-2.8))/1.4=(1-0.0608)/1.4=0.939/1.4=\mathbf{0.671}$; $Q_{PF}=0.671\times360000=\mathbf{241{,}560\ \si{W}}$ (15.5\% less). Area: $A_s=\text{NTU}\times C_{\min}/U=2.0\times2000/500=\mathbf{8.0\ \si{m^2}}$ for both (same NTU and $C_{\min}$).
+
+\medskip\textbf{Q12.} $C_{\min}=550$; $C^*=550/600=0.917$; NTU$=80\times25/550=3.636$. CF: $\exp(-3.636\times0.083)=\exp(-0.302)=0.739$; $\varepsilon=(1-0.739)/(1-0.917\times0.739)=0.261/(1-0.678)=0.261/0.322=\mathbf{0.810}$. $Q_{\max}=550\times380=209000\ \si{W}$; $Q=0.810\times209000=\mathbf{169{,}290\ \si{W}}$; $T_{c,o}=20+169290/550=\mathbf{327.8^\circ C}$; $T_{h,o}=400-169290/600=\mathbf{117.8^\circ C}$. $\varepsilon_{\max}$ at NTU$\to\infty$, $C^*=0.917$: use $\varepsilon_{\max}=1/(1+C^*)=0.522$... No: for CF, $\varepsilon_{\max}=1$ as NTU$\to\infty$ when $C^*<1$. $\eta_{II}=\varepsilon/1.0=0.810$.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 12. — Incropera et al.\ 7e, \S\S11.4--11.6; Holman 10e, \S10-6.}\end{center}
+\end{document}

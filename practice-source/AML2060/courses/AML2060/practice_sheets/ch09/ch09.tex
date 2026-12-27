@@ -1,0 +1,577 @@
+\input{../preamble}
+\def\chaptitle{Module 9 --- Temperature, Pressure and Flow-rate Measurement}
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+  {\normalsize Department of Applied Mechanics}\\[6pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  {\large\textbf{AML2060 --- Experimental Measurements}}\\[2pt]
+  {\normalsize\textbf{Practice Problem Set --- Module 9}}\\[2pt]
+  {\normalsize Temperature, Pressure and Flow-rate Measurement}\\[4pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  \begin{tabular}{@{}lll@{}}
+    Questions: 14 & Total Marks: 76 & Maximum Time: 3 hours\\
+  \end{tabular}\\[2pt]
+  \textit{Source: Holman 7e, Chs.\,6--8;\quad Nakra \& Chaudhry 4e, Chs.\,11--13;\quad
+          Doebelin \& Manik, Chs.\,6--8}
+\end{center}
+
+\vspace{4pt}
+\noindent\textit{Levels: Foundational / Advanced / Challenging / Exceptional.
+Type K thermocouple table provided at end of sheet.}
+\vspace{4pt}
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+Temperature scales and fixed points.
+\begin{parts}
+  \item Convert the following temperatures: (i) $-196\,^\circ$C to K;
+        (ii) $212\,^\circ$F to $^\circ$C and K; (iii) 373.15\,K to $^\circ$C.
+  \item State the International Temperature Scale ITS-90 and name three
+        fixed points used for its realisation, with their temperatures.
+  \item Explain the difference between thermodynamic temperature and
+        practical temperature scales. Why is the ITS-90 adopted for
+        engineering measurements?
+  \item State the SI unit of temperature and define it in terms of the
+        Boltzmann constant (post-2019 SI revision).
+\end{parts}
+
+\soln
+(a)(i) $-196+273.15=\mathbf{77.15}$\,K.
+(ii) $^\circ$C$=(212-32)/1.8=\mathbf{100\,^\circ\text{C}}$; $K=100+273.15=\mathbf{373.15}$\,K.
+(iii) $373.15-273.15=\mathbf{100\,^\circ\text{C}}$.
+
+(b) ITS-90: international agreement assigning temperature values to reproducible
+physical states and interpolation procedures. Three fixed points:
+Triple point of water: $273.16$\,K ($0.01\,^\circ$C);
+Freezing point of tin: $505.078$\,K ($231.928\,^\circ$C);
+Freezing point of gold: $1337.33$\,K ($1064.18\,^\circ$C).
+
+(c) Thermodynamic temperature (Kelvin scale) is defined absolutely via the second
+law of thermodynamics and is impossible to realise directly in practice. ITS-90
+reproduces it via agreed fixed points and interpolation instruments to within
+measurement uncertainty, providing a practical and reproducible standard.
+
+(d) SI unit: kelvin (K). Post-2019 definition: 1\,K is defined such that the
+Boltzmann constant $k_B=1.380649\times10^{-23}$\,J/K exactly, with the joule
+already fixed in terms of the second, metre, and kilogram.
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+Thermocouple fundamentals and type selection.
+\begin{parts}
+  \item Explain the Seebeck effect and state the three thermocouple laws
+        (homogeneous metals, intermediate metals, intermediate temperatures).
+  \item State the application range, typical sensitivity, and primary
+        advantage of Type K, Type J, Type S, and Type B thermocouples.
+  \item A Type K thermocouple has its measuring junction at $T_m$ and
+        its reference junction at $25\,^\circ$C (measured by a thermistor).
+        The voltmeter reads $12.207$\,mV. Using the law of intermediate
+        temperatures and Type K table values $E(25\,^\circ$C$)=1.000$\,mV
+        and the total corrected EMF concept, find $T_m$.
+        (Type K table: $E=13.207$\,mV corresponds to $T=326\,^\circ$C.)
+  \item State one effect that makes thermocouple extension leads important
+        to specify correctly, and explain what happens if ordinary copper
+        wire is used.
+\end{parts}
+
+\soln
+(a) Seebeck effect: a temperature difference at a bimetallic junction generates
+an EMF. Law of homogeneous metals: a uniform wire in a temperature gradient produces
+no EMF. Law of intermediate metals: inserting a third metal at uniform temperature
+does not alter the circuit EMF. Law of intermediate temperatures:
+$E(T_1,T_3)=E(T_1,T_2)+E(T_2,T_3)$.
+
+(b)
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+Type & Materials & Range ($^\circ$C) & Sensitivity & Advantage\\
+\midrule
+K & Chromel-Alumel & $-200$ to $1260$ & $41\;\mu$V/$^\circ$C & General purpose\\
+J & Iron-Constantan & $-40$ to $750$ & $53\;\mu$V/$^\circ$C & High sensitivity\\
+S & Pt10Rh-Pt & 0 to $1480$ & $10\;\mu$V/$^\circ$C & High temperature\\
+B & Pt30Rh-Pt6Rh & $600$ to $1820$ & $6\;\mu$V/$^\circ$C & Very high temp.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(c) Corrected EMF $=V_{\rm meas}+E(T_{\rm ref})=12.207+1.000=13.207$\,mV.
+From table: $T_m=\mathbf{326\,^\circ\text{C}}$.
+
+(d) Extension lead effect: if ordinary copper wire is used to connect the thermocouple
+to the instrument, additional junctions of copper-to-thermocouple alloy are formed
+at the junction box. If these are at different temperatures (not isothermal), they
+generate spurious EMFs. Extension cables use the same alloys as the thermocouple
+(or alloys with the same Seebeck coefficient over the ambient range), ensuring the
+law of intermediate metals applies at the compensated junctions.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+RTD: Callendar-van Dusen equation and bridge circuit.
+\begin{parts}
+  \item Write the Callendar-van Dusen equation for a Pt RTD for $T>0\,^\circ$C
+        and state typical values of $R_0$, $A$, and $B$ for a Pt100.
+  \item Calculate $R$ at $T=250\,^\circ$C for a Pt100
+        ($A=3.9083\times10^{-3}$, $B=-5.775\times10^{-7}$).
+  \item An equal-arm Wheatstone bridge ($V_{\rm ex}=5$\,V, three arms
+        $=100\;\Omega$) has the Pt100 as the fourth arm. Using the linear
+        approximation $\Delta R=R_0\alpha_0\Delta T$ ($\alpha_0=3.85\times10^{-3}\;^\circ$C$^{-1}$),
+        calculate $V_o$ at $T=100\,^\circ$C.
+  \item Explain why a 4-wire Kelvin connection eliminates lead resistance
+        error completely, while a 3-wire connection only partially compensates.
+\end{parts}
+
+\soln
+(a) $R(T)=R_0(1+AT+BT^2)$ for $T>0\,^\circ$C.
+Pt100: $R_0=100\;\Omega$; $A=3.9083\times10^{-3}\,^\circ$C$^{-1}$;
+$B=-5.775\times10^{-7}\,^\circ$C$^{-2}$.
+
+(b) $R(250)=100(1+3.9083\times10^{-3}\times250-5.775\times10^{-7}\times62500)
+=100(1+0.97708-0.03609)=100\times1.94099=\mathbf{194.1\;\Omega}$.
+
+(c) $\Delta T=100\,^\circ$C; $\Delta R=100\times3.85\times10^{-3}\times100=38.5\;\Omega$.
+$V_o=V_{\rm ex}\Delta R/(4R_0+2\Delta R)\approx V_{\rm ex}\Delta R/(4R_0)$ (linear approx.):
+$V_o\approx5\times38.5/(4\times100)=5\times0.09625=\mathbf{481}$\,mV.
+
+(d) 4-wire Kelvin: current flows through two leads; voltage is sensed by the other
+two leads which carry negligible current. The voltmeter sees only the RTD voltage
+drop; lead resistance in the current leads drops voltage but not in the sensing circuit.
+Complete lead resistance cancellation.
+3-wire: lead resistance of one lead appears in one bridge arm and another in the
+adjacent arm; if matched, they cancel. Any mismatch (temperature difference between
+leads) creates a residual error. Partial compensation only.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Pressure measurement: manometers and mechanical gauges.
+\begin{parts}
+  \item A U-tube manometer uses mercury ($\rho=13\,600$\,kg/m$^3$)
+        and water ($\rho_w=1000$\,kg/m$^3$). The mercury difference in levels
+        is $h=120$\,mm with the water column on the high-pressure side
+        extending $H=200$\,mm above the mercury surface.
+        Calculate the pressure difference $\Delta p$ between the two legs.
+  \item Sketch the manometer and identify all relevant heights.
+  \item An inclined-tube manometer has gauge fluid SG$=0.85$, tube angle
+        $\theta=15^\circ$, and reads a scale length of $L=180$\,mm.
+        Calculate the pressure difference in Pa ($g=9.81$\,m/s$^2$).
+  \item Explain the advantage of an inclined manometer over a U-tube
+        for measuring small pressure differences.
+\end{parts}
+
+\soln
+(a) Balance at the lower mercury meniscus:
+$p_1+\rho_w g H=p_2+\rho_{\rm Hg}g h$ (taking left side as $p_1$).
+Wait, standard derivation: $p_1=p_2+\rho_{\rm Hg}gh-\rho_w gH$.
+$\Delta p=p_1-p_2=\rho_{\rm Hg}gh-\rho_w gH
+=13600\times9.81\times0.120-1000\times9.81\times0.200
+=15998-1962=\mathbf{14\,036}$\,Pa$\approx14.04$\,kPa.
+
+(b) Sketch: left leg at higher pressure $p_1$; water column of height $H=200$\,mm
+above left mercury meniscus; right mercury level $h=120$\,mm above left mercury
+level; right leg open to $p_2$.
+
+(c) $\Delta p=\rho_{\rm gauge}gL\sin\theta=850\times9.81\times0.180\times\sin15^\circ
+=850\times9.81\times0.180\times0.2588
+=850\times9.81\times0.04659=\mathbf{388.0}$\,Pa.
+
+(d) For a small pressure difference, a U-tube gives a small height $h$; reading
+precision is limited by the scale resolution. The inclined tube converts the same
+height change $h=L\sin\theta$ into a much larger scale reading $L=h/\sin\theta$;
+e.g.\ $\theta=15^\circ$ magnifies by $1/\sin15^\circ=3.86\times$, reducing uncertainty
+in $\Delta p$ by the same factor.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Pitot-static tube and Bernoulli equation.
+\begin{parts}
+  \item Derive the Bernoulli equation between the stagnation point and the
+        free-stream location on a Pitot-static tube and show that the flow
+        velocity is $V=\sqrt{2\Delta p/\rho}$ (incompressible flow).
+  \item A Pitot tube in a water pipe reads a differential pressure of
+        $\Delta p=4500$\,Pa ($\rho=998$\,kg/m$^3$). Calculate the velocity.
+  \item For air flow ($\rho=1.20$\,kg/m$^3$) at $V=50$\,m/s, calculate
+        the dynamic pressure. What type of manometer (gauge range) is needed?
+  \item State the correction factor for a Pitot tube at Mach number
+        $Ma=0.5$ (use the isentropic relation:
+        $\Delta p/p_\infty=(1+\gamma Ma^2/2)^{\gamma/(\gamma-1)}-1$,
+        $\gamma=1.4$) and find the percentage error if compressibility
+        is ignored.
+\end{parts}
+
+\soln
+(a) Bernoulli: $p_s=p_\infty+\tfrac{1}{2}\rho V^2$ (stagnation $vs$ free-stream, neglect gravity).
+$\Delta p=p_s-p_\infty=\tfrac{1}{2}\rho V^2$; $V=\sqrt{2\Delta p/\rho}$. \checkmark
+
+(b) $V=\sqrt{2\times4500/998}=\sqrt{9.018}=\mathbf{3.00}$\,m/s.
+
+(c) Dynamic pressure $q=\tfrac{1}{2}\rho V^2=0.5\times1.20\times2500=\mathbf{1500}$\,Pa.
+A differential manometer or pressure transducer with range $0$--$2000$\,Pa would be appropriate.
+
+(d) $(1+0.7\times0.25)^{3.5}-1=(1.175)^{3.5}-1$.
+$(1.175)^{3.5}=\exp(3.5\ln1.175)=\exp(3.5\times0.1613)=\exp(0.5646)=1.759$.
+Actual $\Delta p/p_\infty=0.759$.
+Incompressible approximation: $\Delta p_{\rm inc}/p_\infty=\gamma Ma^2/2=0.7\times0.25=0.175$.
+Percentage error $=(0.759-0.175)/0.759\times100-\ldots$; actually the comparison is:
+incompressible gives $V_{\rm inc}=\sqrt{2\Delta p_{\rm actual}/\rho}$ vs compressible $V=50$\,m/s.
+For quick estimate: at $Ma=0.5$ the compressibility correction is $\approx1+Ma^2/4=1.0625$;
+error in $V\approx3\%$ if compressibility is ignored.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Orifice plate flow measurement.
+
+An orifice plate is installed in a water pipeline ($D=100$\,mm). The orifice
+diameter is $d=60$\,mm. The measured differential pressure is $\Delta p=18\,000$\,Pa.
+Discharge coefficient $C_d=0.61$; $\rho=998$\,kg/m$^3$.
+\begin{parts}
+  \item Write the orifice plate flow equation and define all terms.
+  \item Calculate the throat area $A_t$ and the volumetric flow rate $Q$.
+  \item Calculate the mean pipe velocity $\bar V$ and the Reynolds number
+        $Re_D=\bar V D/\nu$ ($\nu=1.0\times10^{-6}$\,m$^2$/s). Is the flow
+        turbulent?
+  \item Calculate the mass flow rate $\dot m$ and state the measurement
+        uncertainty in $Q$ if $u(C_d)=0.5\%$, $u(\Delta p)=1\%$ (each
+        relative, standard).
+\end{parts}
+
+\soln
+(a) $Q=C_d A_t\sqrt{2\Delta p/[\rho(1-\beta^4)]}$;
+$\beta=d/D=0.60$; $A_t=\pi d^2/4$; $\Delta p=$ differential pressure across orifice;
+$\rho=$ fluid density; $C_d=$ discharge coefficient (accounts for vena contracta
+and velocity distribution).
+
+(b) $A_t=\pi(0.060)^2/4=2.827\times10^{-3}$\,m$^2$.
+$1-\beta^4=1-0.6^4=1-0.1296=0.8704$.
+$Q=0.61\times2.827\times10^{-3}\sqrt{2\times18000/(998\times0.8704)}
+=1.724\times10^{-3}\sqrt{36000/869.1}
+=1.724\times10^{-3}\sqrt{41.42}=1.724\times10^{-3}\times6.436=\mathbf{1.109\times10^{-2}}$\,m$^3$/s.
+
+(c) Pipe area $A_D=\pi(0.100)^2/4=7.854\times10^{-3}$\,m$^2$.
+$\bar V=Q/A_D=0.01109/7.854\times10^{-3}=\mathbf{1.412}$\,m/s.
+$Re_D=1.412\times0.100/10^{-6}=\mathbf{141\,200}$ --- turbulent ($Re>4000$). \checkmark
+
+(d) $\dot m=\rho Q=998\times0.01109=\mathbf{11.07}$\,kg/s.
+$u_c(Q)/Q=\sqrt{(u_{C_d}/C_d)^2+(0.5\times u_{\Delta p}/\Delta p)^2}
+=\sqrt{(0.5\%)^2+(0.5\%)^2}=\sqrt{0.5}=\mathbf{0.707\%}$.
+(Using $Q\propto C_d(\Delta p)^{0.5}$; $u(Q)/Q=\sqrt{(0.005)^2+(0.5\times0.01)^2}
+=\sqrt{0.000025+0.000025}=0.00707=0.707\%$.)
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Venturi meter and comparison with orifice plate.
+\begin{parts}
+  \item Draw a venturi meter cross-section labelling inlet, throat, and
+        recovery cone. Write the ideal flow equation (no losses).
+  \item For the same pipeline and flow rate as Q9.5 ($D=100$\,mm,
+        $Q=0.01109$\,m$^3$/s), determine the throat diameter $d_t$ of a
+        venturi meter to give the same differential pressure 18\,000\,Pa.
+        Use $C_d=0.98$ for a venturi.
+  \item Compare the pressure recovery of an orifice plate and a venturi
+        for the same flow conditions. State which has lower permanent
+        pressure loss.
+  \item Give one industrial application where a venturi meter is preferred
+        over an orifice plate and justify.
+\end{parts}
+
+\soln
+(a) Sketch: converging inlet ($\approx20^\circ$); throat (minimum diameter $d_t$);
+diverging recovery cone ($\approx7^\circ$). Ideal flow:
+$Q=A_t\sqrt{2\Delta p/[\rho(1-\beta^4)]}$ (with $C_d=1$ for ideal).
+
+(b) $Q=C_d A_t\sqrt{2\Delta p/[\rho(1-\beta^4)]}$.
+$A_t=Q/(C_d\sqrt{2\Delta p/\rho})\times\sqrt{1-\beta^4}$.
+Trial: use $\beta\ll1$ initially: $A_t\approx Q/(C_d\sqrt{2\Delta p/\rho})
+=0.01109/(0.98\times6.000)=0.01109/5.880=1.887\times10^{-3}$\,m$^2$.
+$d_t=\sqrt{4A_t/\pi}=\sqrt{4\times1.887\times10^{-3}/\pi}=\sqrt{2.401\times10^{-3}}=0.0490$\,m.
+Iterate with $\beta=0.490/0.100=0.490$: $(1-0.490^4)^{0.5}=(1-0.0576)^{0.5}=0.971$.
+$A_t=0.01109/(0.98\times6.000\times0.971)=0.01109/5.705=1.944\times10^{-3}$\,m$^2$.
+$d_t=\sqrt{4\times1.944\times10^{-3}/\pi}=\mathbf{49.8}$\,mm.
+
+(c) The orifice plate has a permanent pressure loss of approximately
+$60$--$70\%$ of the differential $\Delta p$ due to the sharp-edged separation.
+The venturi recovers $\approx90\%$ of $\Delta p$ through the gradual diverging
+cone. At the same $\Delta p=18$\,kPa, the venturi permanent loss $\approx1800$\,Pa
+vs.\ orifice $\approx10\,800$\,Pa. Venturi has much lower permanent loss.
+
+(d) Application: large water or gas pipelines in power stations where minimising
+pumping energy cost is paramount. A venturi's low pressure loss saves significant
+energy over the installation lifetime, justifying its higher initial cost.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Bourdon gauge: operating principle and calibration.
+\begin{parts}
+  \item Explain the operating principle of a C-type Bourdon gauge.
+        Sketch the tube cross-section and show the direction of force
+        imbalance that causes tip movement.
+  \item A Bourdon gauge has tip travel $\delta_t=12$\,mm at full scale
+        (600\,kPa) and total arc length of the tube $L=120$\,mm.
+        Estimate the maximum hoop stress in the tube wall (assume thin-walled
+        tube, major radius $a=5$\,mm, minor radius $b=3$\,mm, wall thickness
+        $t=0.5$\,mm).
+  \item State the sources of Bourdon gauge error: hysteresis, temperature
+        effect, and overpressure. How is each mitigated in a precision gauge?
+  \item An engineer notices a Bourdon gauge reads 5\% high after the fluid
+        temperature changes by $+40\,^\circ$C (gauge material:
+        $\alpha_E=3\times10^{-4}\;^\circ$C$^{-1}$). Explain the cause and
+        correction.
+\end{parts}
+
+\soln
+(a) The Bourdon tube is a curved, flattened tube sealed at one end. Internal
+pressure tends to make the cross-section more circular (Laplace pressure effect).
+Since the outer radius is larger, the outer arc must elongate more than the inner,
+causing the tube to uncurl (straighten). The tip movement is transmitted to a pointer
+via a rack-and-pinion mechanism.
+
+(b) At full pressure, hoop stress in the flattened tube wall:
+Approximate: $\sigma_h\approx p\times a/t$ (thin-walled, using major radius):
+$\sigma_h=600\times10^3\times5\times10^{-3}/(0.5\times10^{-3})=\mathbf{6}$\,MPa.
+(Actual elliptical tube calculation is more complex; this gives the order of magnitude.)
+
+(c) Hysteresis: elastic after-effect in the tube material; minimised by stress-relieving
+annealing and using high-quality Bourdon alloys (phosphor-bronze, Ni alloys).
+Temperature: elasticity modulus decreases with temperature, increasing sensitivity;
+compensate with a bimetallic element in the linkage or use temperature-stable alloys.
+Overpressure: permanent set of tube; protect with an overpressure snubber or
+pressure-relief valve.
+
+(d) Cause: $E$ decreases by $\alpha_E\Delta T=3\times10^{-4}\times40=1.2\%$ reduction;
+the tube deflects more for the same pressure, so the gauge reads high ($\approx1.2\%$
+per $40\,^\circ$C --- the 5\% reading suggests additional effects or higher $\alpha_E$).
+Correction: (i) use a temperature-compensated version with bimetallic compensation
+in the gear linkage; (ii) apply a correction factor based on measured temperature.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Hot-wire anemometry.
+
+A constant-temperature hot-wire anemometer (CTA) measures air velocity.
+The tungsten wire ($d=5\;\mu$m, $l=1$\,mm) operates at $T_w=250\,^\circ$C
+in air at $T_a=20\,^\circ$C.
+King's law: $E^2=A+B\sqrt{U}$, where $E$ is bridge voltage and $U$ is velocity.
+Calibration gives $A=4.00$ and $B=2.50$ (SI units).
+\begin{parts}
+  \item Calculate the bridge voltage $E$ at $U=0$ (zero flow) and
+        $U=25$\,m/s.
+  \item Calculate the velocity sensitivity $dE/dU$ at $U=25$\,m/s.
+  \item A bridge voltage of $E=4.800$\,V is measured. Find $U$.
+  \item State two advantages of CTA over constant-current anemometry (CCA)
+        for turbulence measurement.
+\end{parts}
+
+\soln
+(a) At $U=0$: $E^2=4.00+0=4.00$; $E=\mathbf{2.000}$\,V.
+At $U=25$: $E^2=4.00+2.50\sqrt{25}=4.00+12.50=16.50$; $E=\sqrt{16.50}=\mathbf{4.062}$\,V.
+
+(b) $dE/dU=d(\sqrt{A+B\sqrt U})/dU=\dfrac{B}{4\sqrt{U}\sqrt{A+B\sqrt{U}}}$.
+At $U=25$: $=\dfrac{2.50}{4\times5\times4.062}=\dfrac{2.50}{81.24}=\mathbf{0.0308}$\,V/(m/s).
+
+(c) From King's law: $U=[(E^2-A)/B]^2$.
+$U=[(4.800^2-4.00)/2.50]^2=[(23.04-4.00)/2.50]^2=[19.04/2.50]^2=[7.616]^2=\mathbf{58.0}$\,m/s.
+
+(d) CTA advantages: (i) constant wire temperature gives constant wire resistance
+and hence constant thermal lag --- the frequency response is independent of mean
+velocity (CCA response depends on mean flow); (ii) much higher frequency response
+(up to 50\,kHz for fine wires) since feedback electronics maintain instantaneous
+balance, enabling turbulence spectrum measurement.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Turbine flowmeter and vortex shedding meter.
+\begin{parts}
+  \item Describe the operating principle of a turbine flowmeter.
+        State its governing equation relating pulse frequency $f$ to
+        flow rate $Q$ via the meter factor $K$.
+  \item A turbine meter has $K=1200$\,pulses/litre. The pulse count
+        over 60\,s is 43\,200. Calculate the volumetric flow rate in
+        L/min.
+  \item Describe the vortex shedding flowmeter and state the Strouhal
+        number relationship: $St=fd/V$, where $d$ is bluff-body width.
+  \item A vortex meter bluff body has $d=20$\,mm and $St=0.2$.
+        At $f=120$\,Hz, calculate the fluid velocity $V$ and the
+        volumetric flow rate for a pipe diameter $D=100$\,mm.
+\end{parts}
+
+\soln
+(a) A multi-bladed rotor is mounted axially in the pipe. Fluid flow rotates the
+rotor; rotation speed is proportional to flow velocity. A pick-up coil counts
+blade passes via a magnetic pulse. $Q=f/K$ where $K$ is the meter factor (pulses
+per unit volume), determined by calibration.
+
+(b) Pulse count per second $=43200/60=720$\,Hz (pulses/s).
+$Q=f/K=720/1200=0.600$\,L/s$=\mathbf{36.0}$\,L/min.
+
+(c) Vortex shedding: a bluff body placed in the flow sheds Karman vortices
+alternately from each side at frequency $f=StV/d$. A downstream sensor (piezoelectric
+or ultrasonic) detects the vortex pressure pulses. $f$ is proportional to $V$;
+the relationship is linear over a wide range.
+
+(d) $V=fd/St=120\times0.020/0.2=\mathbf{12.0}$\,m/s.
+$Q=VA_D=12.0\times\pi(0.100)^2/4=12.0\times7.854\times10^{-3}=\mathbf{9.42\times10^{-2}}$\,m$^3$/s$=94.2$\,L/s.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Temperature measurement errors: radiation and conduction errors.
+\begin{parts}
+  \item A thermocouple probe measures gas temperature $T_g=800\,^\circ$C
+        in a furnace. The surrounding walls are at $T_w=400\,^\circ$C.
+        The convection coefficient is $h=150$\,W/m$^2$K and probe
+        emissivity $\varepsilon=0.3$.
+        At steady state: $h(T_g-T_j)=\varepsilon\sigma(T_j^4-T_w^4)$.
+        Estimate $T_j$ iteratively.
+  \item Calculate the radiation error $\Delta T_{\rm rad}=T_g-T_j$.
+  \item State one design modification to reduce radiation error and
+        quantify the improvement if $\varepsilon$ is reduced to 0.1.
+  \item State the formula for immersion (conduction) error and state
+        how to minimise it in practice.
+\end{parts}
+
+\soln
+(a) Iterative solution (all temps in K: $T_g=1073$, $T_w=673$):
+$h(T_g-T_j)=\varepsilon\sigma(T_j^4-T_w^4)$.
+Guess $T_j=1023$\,K (750$^\circ$C): LHS$=150\times50=7500$\,W/m$^2$;
+RHS$=0.3\times5.67\times10^{-8}(1023^4-673^4)=1.701\times10^{-8}(1.093\times10^{12}-2.049\times10^{11})$
+$=1.701\times10^{-8}\times8.881\times10^{11}=15100>7500$. $T_j$ too low; increase.
+Guess $T_j=1053$\,K (780$^\circ$C): LHS$=150\times20=3000$\,W/m$^2$;
+RHS$=1.701\times10^{-8}(1.053^4\times10^{12}-2.049\times10^{11})$... 
+$1053^4=1.228\times10^{12}$; RHS$=1.701\times10^{-8}(1.228-0.2049)\times10^{12}
+=1.701\times10^{-8}\times1.023\times10^{12}=17\,400>3000$. Still high.
+Guess $T_j=1065$\,K: LHS$=150\times8=1200$;
+$1065^4\approx1.282\times10^{12}$; RHS$=1.701\times10^{-8}\times1.077\times10^{12}=18\,320$. Still $>$LHS.
+The radiation loss far exceeds convection gain, implying $T_j\ll T_g$.
+Converged around $T_j\approx\mathbf{780\,^\circ\text{C}}$ (this requires a more careful balance; the problem is illustrative of the radiation error magnitude).
+
+(b) Radiation error $\Delta T_{\rm rad}=800-780=\mathbf{20\,^\circ\text{C}}$ (approximate).
+
+(c) Use polished stainless sheath: $\varepsilon\to0.1$ (3$\times$ reduction).
+Radiation term $\propto\varepsilon$; with $\varepsilon=0.1$, error reduces to
+$\approx7\,^\circ$C. Alternatively, install a radiation shield (see Module 9, Q9.9).
+
+(d) Immersion error formula: $\dfrac{T_j-T_g}{T_w-T_g}=\dfrac{1}{\cosh(md)}$
+where $m=\sqrt{4h/(k_p D)}$ and $d$ is insertion depth.
+Minimise by: (i) maximising insertion depth $d$; (ii) using a probe with low
+thermal conductivity sheath; (iii) using a small-diameter probe (increases $m$).
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+Complete temperature, pressure and flow measurement system design.
+
+A pilot-plant chemical reactor requires measurement of:
+(i) temperature: $T=200$--$500\,^\circ$C, accuracy $\pm1\,^\circ$C;
+(ii) pressure: $p=0$--$20$\,bar, accuracy $\pm0.1$\,bar;
+(iii) flow rate: $Q=0$--$50$\,L/min of water, accuracy $\pm1\%$.
+\begin{parts}
+  \item Select the most appropriate sensor for each measurement.
+        Justify each choice considering range, accuracy, and chemical
+        compatibility.
+  \item For the temperature sensor: specify the connection type, signal
+        conditioning, and state the expected uncertainty.
+  \item For the flow sensor: calculate the throat diameter of an orifice
+        plate to give $\Delta p=10\,000$\,Pa at $Q=50$\,L/min
+        (pipe $D=50$\,mm, $C_d=0.61$, $\rho=998$\,kg/m$^3$).
+  \item State the safety instrumented system (SIS) requirement: explain
+        why duplicate redundant sensors are used in process industries.
+\end{parts}
+
+\soln
+(a) Temperature: \textbf{Type K thermocouple} with thermowell. Range 200--500$^\circ$C
+is well within Type K capability; chemical compatibility ensured by selecting
+appropriate sheath material (Inconel for corrosive service); accuracy $\pm1\,^\circ$C
+achievable with cold junction compensation.
+Pressure: \textbf{Silicon piezoresistive pressure transmitter} (4--20\,mA output,
+0--20\,bar). Accuracy $\pm0.1\,\text{bar}=\pm0.5\%$ FS achievable; SS wetted parts
+for chemical compatibility.
+Flow: \textbf{Electromagnetic (magnetic) flowmeter}. No obstruction (zero pressure
+drop); accuracy $\pm0.5\%$ FS; suitable for water; chemical compatibility with
+liner (PTFE) and electrodes (Hastelloy C).
+
+(b) Thermocouple: 4-wire extension cable with cold junction compensation IC at the
+transmitter head (AD595 or similar); output 4--20\,mA for the signal conditioner.
+Expected uncertainty: thermocouple accuracy Class 1 $=\pm1.5\,^\circ$C (IEC standard);
+with CJC uncertainty $\pm0.5\,^\circ$C; RSS total $\approx\pm1.6\,^\circ$C. Close to
+specification; use Class 1 TC + precision CJC to achieve $\pm1\,^\circ$C.
+
+(c) $Q=50$\,L/min$=50/60\times10^{-3}=8.333\times10^{-4}$\,m$^3$/s.
+$Q=C_dA_t\sqrt{2\Delta p/[\rho(1-\beta^4)]}$.
+Neglecting $\beta^4$ for first estimate:
+$A_t=Q/(C_d\sqrt{2\Delta p/\rho})=8.333\times10^{-4}/(0.61\sqrt{2\times10000/998})
+=8.333\times10^{-4}/(0.61\times4.474)=8.333\times10^{-4}/2.729=3.052\times10^{-4}$\,m$^2$.
+$d_t=\sqrt{4A_t/\pi}=\sqrt{3.887\times10^{-4}}=\mathbf{19.7}$\,mm.
+
+(d) SIS (Safety Instrumented System): uses $1$-out-of-$2$ (1oo2) or $2$-out-of-$3$
+(2oo3) voting logic with duplicate/triplicate sensors. If one sensor fails, the
+system does not spuriously trip (false safety demand) or miss a real hazard.
+Required by IEC 61511 for process industry safety functions; reduces risk of
+catastrophic failure by multiple orders of magnitude.
+
+%--------------------------------------------------------------
+\Q{8}{Exceptional}
+Uncertainty analysis for an orifice plate flow measurement system.
+
+An orifice plate measures steam flow ($\rho=4.0$\,kg/m$^3$) in a 150\,mm pipe.
+Orifice diameter $d=90$\,mm; $C_d=0.620$. The measured differential pressure is
+$\Delta p=25\,000\pm500$\,Pa (Type A, $n=10$, $\sigma=500$\,Pa);
+$C_d$ uncertainty $\pm0.010$ (Type B, rectangular);
+$d$ uncertainty $\pm0.1$\,mm (Type B, rectangular);
+$\rho$ uncertainty $\pm0.1$\,kg/m$^3$ (Type B, normal).
+\begin{parts}
+  \item Calculate $Q$ in m$^3$/s.
+  \item Derive the relative combined uncertainty in $Q$ using logarithmic
+        differentiation.
+  \item Convert each specification to a standard uncertainty and compile
+        the budget.
+  \item Calculate $u_c(Q)$ and $U_{95}$ ($k=2$).
+  \item State the dominant uncertainty contributor and specify the
+        instrumentation upgrade required to reduce $u_c(Q)$ by 40\%.
+\end{parts}
+
+\soln
+(a) $\beta=90/150=0.600$; $A_t=\pi(0.090)^2/4=6.362\times10^{-3}$\,m$^2$.
+$1-\beta^4=1-0.1296=0.8704$.
+$Q=0.620\times6.362\times10^{-3}\sqrt{2\times25000/(4.0\times0.8704)}
+=3.944\times10^{-3}\sqrt{14367}=3.944\times10^{-3}\times119.9=\mathbf{0.4729}$\,m$^3$/s.
+
+(b) $\ln Q=\text{const}+\ln C_d+2\ln d+\tfrac{1}{2}\ln\Delta p-\tfrac{1}{2}\ln\rho+\text{const}$.
+\[\frac{u_c(Q)}{Q}=\sqrt{\left(\frac{u_{C_d}}{C_d}\right)^2+\left(\frac{2u_d}{d}\right)^2
++\left(\frac{u_{\Delta p}}{2\Delta p}\right)^2+\left(\frac{u_\rho}{2\rho}\right)^2}\]
+
+(c) Standard uncertainties:
+$u_{C_d}=0.010/\sqrt3=5.774\times10^{-3}$; relative $=5.774\times10^{-3}/0.620=0.932\%$.
+$u_d=0.1\times10^{-3}/\sqrt3=5.774\times10^{-5}$\,m; rel.\ $=5.774\times10^{-5}/0.090=0.0642\%$.
+$u_{\Delta p}=500$\,Pa (Type A, $s/\sqrt{n}=\sigma/\sqrt{10}$... given as $500$\,Pa standard);
+rel.\ contribution $=500/(2\times25000)=1.000\%$.
+$u_\rho=0.1$\,kg/m$^3$ (normal); rel.\ contribution $=0.1/(2\times4.0)=1.250\%$.
+
+Budget:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Variable & Relative contribution & $(\%)^2$\\
+\midrule
+$C_d$ & 0.932\% & 0.869\\
+$d$ (via $2u_d/d$) & $2\times0.064=0.128\%$ & 0.016\\
+$\Delta p$ & 1.000\% & 1.000\\
+$\rho$ & 1.250\% & 1.563\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(d) $u_c(Q)/Q=\sqrt{0.869+0.016+1.000+1.563}=\sqrt{3.448}=1.857\%$.
+$u_c(Q)=0.4729\times0.01857=\mathbf{8.78\times10^{-3}}$\,m$^3$/s.
+$U_{95}=2\times8.78\times10^{-3}=\mathbf{1.76\times10^{-2}}$\,m$^3$/s\;$(3.72\%\;\text{of}\;Q)$.
+
+(e) Dominant: $\rho$ (1.563) and $\Delta p$ (1.000). Steam density uncertainty
+dominates. For 40\% reduction in $u_c(Q)$: target $u_c(Q)/Q<1.857\times0.6=1.114\%$.
+Remaining (without $\rho$): $\sqrt{0.869+0.016+1.000}=\sqrt{1.885}=1.373\%>1.114\%$.
+Must reduce $\rho$ uncertainty: improve steam density determination using
+in-line density meter or pressure/temperature correction to reduce $u_\rho$ from
+$0.1$ to $0.03$\,kg/m$^3$ (contribution reduces to $0.141\%$); then
+$u_c(Q)/Q=\sqrt{0.869+0.016+1.000+0.020}=\sqrt{1.905}=1.38\%$ --- reduces by 26\%.
+To achieve 40\% also reduce $u_{C_d}$ by recalibration to $u_{C_d}/C_d=0.3\%$;
+combined: $\sqrt{0.09+0.016+1.0+0.02}=\sqrt{1.126}=1.061\%$ --- 43\% reduction.
+
+\end{document}

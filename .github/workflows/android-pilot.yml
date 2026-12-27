@@ -71,6 +71,14 @@ jobs:
           node tests/fluid-ui.test.mjs
           node tests/rendered-notes-audit.mjs
           node tests/pdf-library-theme.test.mjs
+          if [ "$GITHUB_REF_NAME" = 'fix/final-consolidated' ]; then
+            node tests/short-notes-data.test.mjs
+            node tests/short-notes.test.mjs
+            AH_FINAL_RELEASE=1 node tests/practice-sheets-data.test.mjs
+            node tests/practice-sheets.test.mjs
+            AH_FINAL_RELEASE=1 node tests/practice-sheets-imported.test.mjs
+            node tests/light-theme.test.mjs
+          fi
           node tests/figures.test.mjs
           node tests/regression-directive.test.mjs
           node tests/signing-config.test.mjs

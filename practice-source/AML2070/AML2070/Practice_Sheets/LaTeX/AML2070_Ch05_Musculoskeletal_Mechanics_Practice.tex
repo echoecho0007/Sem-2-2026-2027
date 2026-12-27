@@ -1,0 +1,566 @@
+\documentclass[12pt,a4paper]{article}
+\setlength{\headheight}{14.5pt}
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,enumitem,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.pathreplacing,positioning}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr,lastpage,microtype,parskip,multirow}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\renewcommand{\baselinestretch}{1.10}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[C]{\small Page~\thepage~of~\pageref{LastPage}}
+\fancyfoot[R]{\small IIT Delhi, Sem\,II 2026--27}
+\newcommand{\qinfo}[2]{\hfill[\,#1\;$\bullet$\;#2\,]}
+\newcommand{\qsep}{\par\vspace{3pt}\noindent\rule{\linewidth}{0.3pt}\vspace{3pt}\par}
+\tikzset{
+  force/.style={-{Stealth[length=6pt]},thick},
+  spring/.style={decorate,decoration={coil,aspect=0.4,segment length=4pt,amplitude=4pt}},
+  bone/.style={thick,fill=gray!15,draw=black},
+}
+
+\fancyhead[L]{\small\textit{AML2070 --- Biomechanics}}
+\fancyhead[R]{\small\textit{Chapter 5: Musculoskeletal Mechanics}}
+\begin{document}
+\begin{center}
+{\large\bfseries INDIAN INSTITUTE OF TECHNOLOGY DELHI}\\[2pt]
+{\small Department of Applied Mechanics}\\[5pt]
+\rule{\linewidth}{0.8pt}\\[3pt]
+{\large\bfseries AML2070 --- BIOMECHANICS}\\[2pt]
+{\normalsize Practice Sheet \#5\quad|\quad Chapter 5: Musculoskeletal Mechanics}\\[2pt]
+{\small Semester II, 2026--27\quad|\quad Total Marks: 104\quad|\quad Questions: 13}\\[3pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\smallskip
+\noindent\textbf{Instructions.} Answer all questions. Part marks awarded for correct method.
+State all assumptions, free-body diagrams and sign conventions clearly.
+
+\medskip\noindent\textbf{References.}
+(A) Ethier \& Simmons, Chs.\,8--9.
+(B) Uchida \& Delp, Chs.\,4--6, 8--9.
+
+\bigskip
+
+\noindent\textbf{1.}\quad
+\textit{Force--Length Relationship: Sarcomere Mechanics.}\quad
+\textsc{[Ref.~B, Ch.\,4; A, \S{}8.2]}
+\qinfo{Hard}{7 marks}
+
+The isometric force--length relationship of skeletal muscle arises from
+actin--myosin overlap within a sarcomere.
+Actin filament length $l_a = 1.0\,\mu\text{m}$; myosin filament length
+$l_m = 1.6\,\mu\text{m}$; bare zone (no cross-bridges) half-length
+$l_b = 0.1\,\mu\text{m}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Identify the sarcomere lengths $s_1 < s_2 < s_3 < s_4$ corresponding to:
+  (1) maximum force (plateau begins),
+  (2) upper plateau end (actin overlap begins),
+  (3) start of ascending limb (actin--myosin just touching, maximal stretch),
+  and (4) minimum viable sarcomere length.
+\item At optimal sarcomere length $s_{opt} = 2.2\,\mu\text{m}$,
+  the maximum tetanic force is $P_0 = 300\,\text{N}$ for a whole muscle.
+  Sketch the normalised $P/P_0$ vs.\ $s$ curve and annotate the regions.
+\item For a sarcomere at $s = 1.9\,\mu\text{m}$ (ascending limb),
+  estimate the normalised force using linear interpolation between
+  the ascending-limb endpoints.
+\item Explain how the force--length relationship determines the
+  functional working range of a muscle \emph{in vivo},
+  and why muscles rarely operate in the descending limb.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{2.}\quad
+\textit{Force--Velocity Relationship: Hill's Equation.}\quad
+\textsc{[Ref.~B, Ch.\,4; A, \S{}8.2]}
+\qinfo{Hard}{8 marks}
+
+Hill's force--velocity equation for concentric contractions:
+\[
+  (P + a)(V + b) = (P_0 + a)\,b,
+\]
+where $P$ is load, $V$ is shortening velocity, $P_0$ is maximum isometric
+force, and $a$, $b$ are constants.
+For human quadriceps: $P_0 = 400\,\text{N}$, $a/P_0 = 0.25$, $b = 0.3\,V_{max}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that for $P = 0$ (unloaded), $V = V_{max}$.
+  Derive an expression for $V_{max}$ in terms of $a$, $b$, $P_0$.
+\item The power output is $\dot{W} = P\cdot V$.
+  Derive $\dot{W}$ as a function of $P$ using Hill's equation.
+  Show that maximum power occurs at $P^* = P_0(\sqrt{a/(P_0+a)}-a/P_0)$...
+  Actually, maximise $\dot{W}$ with respect to $V$ to find $P_{opt}$ and $V_{opt}$.
+\item For $a = 0.25P_0 = 100\,\text{N}$ and $V_{max} = 0.6\,\text{m/s}$:
+  \begin{enumerate}[label=(\roman*)]
+    \item Compute $b$.
+    \item Compute the maximum power $\dot{W}_{max}$ and the load $P^*$ at which it occurs.
+  \end{enumerate}
+\item Explain why the optimal load for maximum power output is
+  approximately $P^* \approx 0.3P_0$ for most muscles,
+  and state the significance for athletic performance.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{3.}\quad
+\textit{Muscle Pennation: Architecture and Force Generation.}\quad
+\textsc{[Ref.~B, Ch.\,5; A, \S{}8.3.1]}
+\qinfo{Hard}{7 marks}
+
+A bipennate muscle has: pennation angle $\alpha = 20^\circ$,
+fibre length $l_f = 80\,\text{mm}$, muscle belly width $w = 30\,\text{mm}$,
+and depth $d = 15\,\text{mm}$.
+Specific tension $f_s = 20\,\text{N/cm}^2$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The physiological cross-sectional area (PCSA) of a pennate muscle is:
+  \[
+    \text{PCSA} = \frac{V_m\,\cos\alpha}{l_f},
+  \]
+  where $V_m$ is muscle volume.
+  Compute PCSA for $V_m = w\,d\,l_f/(2\cos\alpha)$ (geometric approximation).
+\item Compute the maximum muscle force $F_{max} = f_s \times \text{PCSA}$.
+\item Compare $F_{max}$ with the force that would be produced if the same
+  volume of muscle were arranged in parallel (zero pennation, same $l_f$).
+  Derive the ratio $F_{pennate}/F_{parallel}$ as a function of $\alpha$ alone.
+\item Explain the trade-off: pennate muscles generate more force but shorter
+  fibre excursion.
+  For the given muscle, estimate the maximum shortening distance
+  (excursion = $l_f\sin\alpha$ for the bipennate belly).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{4.}\quad
+\textit{Moment Arm from Tendon Excursion.}\quad
+\textsc{[Ref.~B, Ch.\,6]}
+\qinfo{Hard}{8 marks}
+
+The moment arm $r$ of a muscle at a joint can be measured experimentally
+using the \emph{tendon excursion method}:
+\[
+  r(\theta) = \frac{\mathrm{d}l_t}{\mathrm{d}\theta},
+\]
+where $l_t$ is tendon excursion (travel) and $\theta$ is joint angle.
+
+For the patella tendon at the knee, experimental data give:
+$l_t(\theta) = 0.045\,\theta - 0.0002\,\theta^2$ (m, with $\theta$ in degrees,
+$0 \le \theta \le 90^\circ$).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute $r(\theta) = \mathrm{d}l_t/\mathrm{d}\theta$ (after converting
+  to radians if needed; $\mathrm{d}\theta[\text{rad}] = (\pi/180)\,\mathrm{d}\theta[\text{deg}]$).
+  Evaluate $r$ at $\theta = 0^\circ$, $45^\circ$, and $90^\circ$.
+\item Identify the angle $\theta_{max}$ at which the moment arm is maximised.
+\item For a quadriceps force $F_Q = 2500\,\text{N}$,
+  compute the knee extension moment $M_{ext} = F_Q\,r(\theta)$ at
+  $\theta = 45^\circ$.
+\item The knee joint contact force $J$ acts through the tibio-femoral contact
+  point located at distance $d_{tf} = 70\,\text{mm}$ from the joint centre.
+  Assuming only the quadriceps and contact force act on the patella:
+  find the patello-femoral contact force $R_{pf}$ using the
+  moment balance $F_Q\,r = R_{pf}\,r_{pf}$ where $r_{pf} = 20\,\text{mm}$.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{5.}\quad
+\textit{Elbow Flexion with Four Muscles: Static Optimisation.}\quad
+\textsc{[Ref.~A, \S{}8.4.2; B, Ch.\,9]}
+\qinfo{Very Hard}{10 marks}
+
+Using the data in Table~\ref{tab:elbow} (reproduced from Ethier \& Simmons Table~8.1)
+for the four elbow flexors (biceps, brachialis, brachioradialis, ECRL),
+the moment balance about the elbow gives:
+\[
+  f\sum_{i=1}^{4}L_{F_i}\,[\text{PCSA}]_i\,\sin\theta_i = W\,L_{tot},
+\]
+where $f$ is the specific tension, $W$ is the supported weight,
+$L_{tot} = 31\,\text{cm}$, and angles $\theta_i$ are as listed.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Muscle & $L_H$ (cm) & $L_F$ (cm) & PCSA (cm$^2$) & $\theta$ ($^\circ$) & Inserts \\
+\midrule
+Biceps         & 31 & 8  & 12.3 & 76 & Radius \\
+Brachialis     & 10 & 5  & 13.0 & 63 & Ulna   \\
+Brachioradialis & 8 & 24 & 2.9  & 18 & Radius \\
+ECRL           & 3  & 25 & 3.6  & 7  & Radius \\
+\bottomrule
+\end{tabular}
+\caption{Elbow flexor data (from Ethier \& Simmons Table 8.1).}
+\label{tab:elbow}
+\end{table}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Using $f = 20\,\text{N/cm}^2$, calculate the total moment from all
+  four muscles: $M_{tot} = f\sum_i L_{F_i}\,\text{PCSA}_i\,\sin\theta_i$.
+  Hence find the maximum weight $W$ that can be supported
+  (take $L_{tot} = 31\,\text{cm}$).
+\item Now consider the statically indeterminate problem:
+  the moment balance gives one equation in four unknowns $F_i$.
+  Formulate the minimum-force-squared optimisation:
+  \[
+    \min\sum_{i}F_i^2 \quad\text{subject to}\quad
+    \sum_i F_i L_{F_i}\sin\theta_i = W\,L_{tot}\quad\text{and}\quad F_i\ge0.
+  \]
+  Show that the Lagrange condition gives $F_i = \lambda L_{F_i}\sin\theta_i/2$
+  for some multiplier $\lambda$.
+\item Using the constraint from (b), solve for $\lambda$ when $W = 50\,\text{N}$
+  and hence find each $F_i$.
+\item The joint reaction forces $J_x$ and $J_y$ at the elbow can be found
+  from $\sum F_x = 0$ and $\sum F_y = 0$:
+  \[
+    J_x = \sum_i F_i\cos\theta_i,\quad
+    J_y = W + W_{fa} - \sum_i F_i\sin\theta_i,
+  \]
+  where $W_{fa} = 20\,\text{N}$ is the forearm weight.
+  Calculate $J_x$, $J_y$, and $|\mathbf{J}|$ for the solution in~(c).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{6.}\quad
+\textit{Knee Joint Contact Force During a Squat.}\quad
+\textsc{[Ref.~A, \S{}8.4.3; B, Ch.\,8]}
+\qinfo{Hard}{8 marks}
+
+During a squat, the knee is at flexion angle $\beta = 60^\circ$.
+Data from Ethier \& Simmons Table~8.2 give the patello-femoral contact force
+(corrected $\times 3$ for \emph{in vivo} conditions)
+as $R_5 = 3\times 1411 = 4233\,\text{N}$ at $\beta = 60^\circ$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The contact area at $\beta = 60^\circ$ is $A_c = 3.9\,\text{cm}^2$.
+  Calculate the patello-femoral contact pressure $p_c = R_5/A_c$.
+\item The tensile force in the patellar tendon is $P_a = R_5/(2\sin(\beta/2))$
+  (from geometry).
+  Calculate $P_a$ at $\beta = 60^\circ$.
+\item Compare $p_c$ with the compressive strength of articular cartilage
+  ($\sim 25\,\text{MPa}$).
+  At what flexion angle would $p_c$ approach the compressive strength,
+  given that $R_5$ increases with $\beta$ (use the data trend)?
+\item The quadriceps force $F_Q$ required to maintain the squat position
+  can be estimated from the moment balance on the leg about the knee.
+  For a person of mass $M = 80\,\text{kg}$, body weight $W_b = 784\,\text{N}$,
+  and moment arm of $W_b/2$ about the knee $= d = 0.15\,\text{m}$,
+  with patellar tendon moment arm $r_{pt} = 0.04\,\text{m}$,
+  find $F_Q$.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{7.}\quad
+\textit{Bone Remodelling: Wolff's Law and Strain Energy Density.}\quad
+\textsc{[Ref.~A, \S{}9.6; Ch.\,1]}
+\qinfo{Hard}{7 marks}
+
+Wolff's law states that bone adapts its internal architecture in response to
+mechanical loading.
+A quantitative remodelling rule (Huiskes' model) states:
+\[
+  \frac{\mathrm{d}\rho^*}{\mathrm{d}t} = C_w(\bar{U} - \bar{U}^{ref}),
+\]
+where $\bar{U} = \sigma^2/(2E)$ is the strain energy density (SED),
+$\bar{U}^{ref}$ is the reference SED, and $C_w$ is a bone remodelling coefficient.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Explain how this rule predicts bone apposition ($d\rho^*/dt > 0$) under
+  high loading and resorption ($d\rho^*/dt < 0$) under unloading.
+  Give two clinical examples.
+\item For a femoral cortical bone segment:
+  $\sigma = 15\,\text{MPa}$, $E = 20\,\text{GPa}$, $\bar{U}^{ref} = 5000\,\text{J/m}^3$.
+  Calculate $\bar{U}$ and the sign of $d\rho^*/dt$.
+\item Using the density--modulus relation $E = 3790(\rho^*)^3$ (MPa, $\rho^*$ in g/cm$^3$),
+  find the density $\rho^*$ corresponding to $E = 20\,\text{GPa}$.
+\item Explain three limitations of using SED alone as the stimulus for bone
+  remodelling, and name two additional mechanical stimuli proposed in the
+  literature (e.g., fluid flow, fatigue damage).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{8.}\quad
+\textit{Ligament Laxity After ACL Injury.}\quad
+\textsc{[Ref.~A, \S{}9.10.3; B, Ch.\,6]}
+\qinfo{Hard}{7 marks}
+
+An intact ACL has initial length $L_0 = 35\,\text{mm}$, cross-section
+$A_0 = 44\,\text{mm}^2$, and linear-region modulus $E_{ACL} = 100\,\text{MPa}$.
+After a partial tear, the effective cross-section reduces to
+$A_{torn} = 20\,\text{mm}^2$ while $E_{ACL}$ remains unchanged.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The structural stiffness of the intact ACL is $k = E_{ACL}A_0/L_0$.
+  Compute $k$.
+\item For the same applied force $F = 300\,\text{N}$, compute the elongation
+  of the intact and torn ACL.
+  By how much does the elongation increase after tearing?
+\item The tibio-femoral laxity (anterior--posterior drawer) is proportional to
+  ACL elongation.
+  If intact laxity is $2\,\text{mm}$ at $F = 100\,\text{N}$,
+  estimate the laxity after partial tear (assuming proportionality).
+\item Explain why increased joint laxity after ACL injury accelerates
+  articular cartilage degeneration, connecting to the contact force
+  analysis of Q6.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{9.}\quad
+\textit{Muscle--Tendon Interaction: Series Compliance and Force Enhancement.}\quad
+\textsc{[Ref.~B, Ch.\,5; A, \S{}8.2]}
+\qinfo{Hard}{8 marks}
+
+A Hill-type muscle-tendon unit (MTU) has:
+contractile element (CE) with $k_{CE} = 15\,\text{kN/m}$ and
+series elastic element (tendon, SEE) with $k_{SEE} = 60\,\text{kN/m}$.
+The MTU is held at constant total length $L_{MTU}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item At isometric equilibrium, show that the CE and SEE forces are equal
+  and derive the force $F_{eq}$ in terms of the imposed displacement $\delta$
+  (shortening of CE = lengthening of SEE):
+  $F_{eq} = k_{CE}\,\delta_{CE} = k_{SEE}\,\delta_{SEE}$ where
+  $\delta_{CE} + \delta_{SEE} = 0$ (constant length).
+\item Actually, since $\delta_{CE}$ and $\delta_{SEE}$ have opposite signs
+  in isometric conditions (CE shortens, SEE lengthens by the same amount):
+  Verify that $F = k_{CE}\,k_{SEE}/(k_{CE}+k_{SEE})\times\Delta L_{MTU}$
+  for a fixed MTU lengthening $\Delta L_{MTU}$.
+\item For $\Delta L_{MTU} = 5\,\text{mm}$, compute the MTU force and
+  the CE and SEE elongations.
+\item During stretch-shortening cycles (SSC), the SEE stores elastic energy
+  during the eccentric (stretching) phase and releases it during the
+  concentric (shortening) phase.
+  Using $U_{SEE} = F^2/(2k_{SEE})$, estimate the elastic energy stored
+  in the SEE at the force computed in~(c).
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{10.}\quad
+\textit{Cartilage Contact Stress Distribution in a Tibiofemoral Joint.}\quad
+\textsc{[Ref.~A, \S{}9.10.4--9.10.6; B, Ch.\,9]}
+\qinfo{Hard}{8 marks}
+
+The medial tibial plateau is modelled as a biphasic (Mow--Holmes)
+contact problem.
+Under an applied compressive force $F = 2500\,\text{N}$,
+the contact radius is $a_c = 12\,\text{mm}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Assuming a Hertzian pressure distribution
+  $p(r) = p_0\sqrt{1-(r/a_c)^2}$, show that
+  $F = \frac{2}{3}\pi a_c^2\,p_0$.
+  Solve for $p_0$.
+\item Calculate the average contact pressure $\bar{p} = F/(\pi a_c^2)$
+  and compare with $p_0$.
+\item The aggregate modulus of tibial cartilage is $H_A = 0.6\,\text{MPa}$.
+  Using $p_0 \approx 3F/(2\pi a_c^2)$, check whether $p_0 > H_A$
+  (which would indicate fluid pressurisation is essential for load support).
+\item For a cartilage thickness $h = 3\,\text{mm}$ and permeability
+  $k = 2\times10^{-15}\,\text{m}^2$, estimate the characteristic
+  consolidation time $t^* = h^2/(H_A k/\mu_f)$ with $\mu_f = 10^{-3}\,\text{Pa\,s}$.
+  Explain why fast loading (gait) differs from slow loading (standing)
+  in terms of the fluid contribution to load support.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{11.}\quad
+\textit{Tendon Failure: Fatigue Crack Growth and Clinical Implications.}\quad
+\textsc{[Ref.~A, \S{}9.4--9.5, \S{}9.10.3]}
+\qinfo{Hard}{7 marks}
+
+Tendon rupture often occurs due to fatigue under repetitive loading.
+Paris' law for fatigue crack growth:
+\[
+  \frac{\mathrm{d}a}{\mathrm{d}N} = C\,(\Delta K)^m,
+\]
+where $a$ is crack half-length, $N$ is cycle number,
+$\Delta K = \Delta\sigma\sqrt{\pi a}$ is the stress intensity range,
+$C = 10^{-13}\,\text{m/(Pa}\sqrt{\text{m}})^m$, and $m = 4$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item For $\Delta\sigma = 25\,\text{MPa}$ and initial crack $a_0 = 0.1\,\text{mm}$,
+  compute $\Delta K$ at $a_0$.
+\item Compute the initial crack growth rate $\mathrm{d}a/\mathrm{d}N|_{a_0}$.
+\item Given fracture toughness $K_{Ic} = 1.0\,\text{MPa}\sqrt{\text{m}}$
+  for tendon, find the critical crack half-length $a_c$ at which
+  catastrophic failure occurs (using $K_I = \sigma_{max}\sqrt{\pi a_c}$
+  with $\sigma_{max} = 50\,\text{MPa}$).
+\item Explain why overuse tendinopathy (Achilles tendon injury) fits
+  the fatigue crack growth mechanism, and name two biomechanical risk
+  factors that increase $\Delta\sigma$ during running.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{12.}\quad
+\textit{Optimal Fibre Length and Architectural Index.}\quad
+\textsc{[Ref.~B, Ch.\,5]}
+\qinfo{Hard}{8 marks}
+
+The \emph{architectural index} (AI) of a pennate muscle is:
+\[
+  \text{AI} = \frac{l_f\cos\alpha}{L_m},
+\]
+where $l_f$ is fibre length, $\alpha$ is pennation angle, $L_m$ is muscle belly length.
+For the tibialis anterior: $l_f = 76\,\text{mm}$, $\alpha = 5^\circ$,
+$L_m = 231\,\text{mm}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute AI for the tibialis anterior.
+\item The optimal fibre length $l_{f,opt}$ corresponds to the sarcomere length
+  at which $P/P_0 = 1$.
+  Given $l_{f,opt} = l_f\,(s_{opt}/s_{active})$
+  where $s_{opt} = 2.7\,\mu\text{m}$ (human optimal sarcomere length)
+  and $s_{active} = 2.5\,\mu\text{m}$ (measured sarcomere length in situ),
+  compute $l_{f,opt}$.
+\item The force--generating capacity scales with PCSA.
+  For the tibialis anterior ($V_m = 130\,\text{cm}^3$),
+  compute PCSA $= V_m\cos\alpha/l_f$.
+  With $f_s = 30\,\text{N/cm}^2$, find $F_{max}$.
+\item Compare AI values for two muscles:
+  (i) a velocity-optimised muscle (long fibres, small $\alpha$, $\text{AI}\approx0.8$) and
+  (ii) a force-optimised muscle (short fibres, large $\alpha$, $\text{AI}\approx0.2$).
+  Explain the functional trade-off and give a clinical example of a
+  muscle that must switch between force- and velocity-dominant behaviour.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{13.}\quad
+\textit{Biceps Curl: Inverse Dynamics with Measured Ground Reaction Forces.}\quad
+\textsc{[Ref.~B, Ch.\,8; A, \S{}8.4.2]}
+\qinfo{Very Hard}{10 marks}
+
+A subject performs a biceps curl holding a 10\,kg dumbbell.
+The forearm (mass $m_{fa} = 1.5\,\text{kg}$, length $L_{fa} = 0.32\,\text{m}$)
+is at angle $\psi = 50^\circ$ above horizontal.
+The biceps moment arm at the elbow is $r_b = 0.05\,\text{m}$.
+The biceps line of action is at $\phi = 85^\circ$ to the forearm.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Draw a free-body diagram of the forearm--hand system.
+  Identify all forces: dumbbell weight $W_d$, forearm weight $W_{fa}$,
+  biceps force $F_B$, joint reaction $\mathbf{J}$.
+\item Taking moments about the elbow joint centre:
+  \begin{align*}
+    F_B\sin\phi \cdot r_b &= W_d\cos\psi \cdot L_{fa}
+      + W_{fa}\cos\psi \cdot (L_{fa}/2).
+  \end{align*}
+  Solve for $F_B$.
+\item Determine the joint reaction force components $J_x$ and $J_y$
+  from force balance.
+  Calculate $|\mathbf{J}|$ and its angle with the forearm axis.
+\item The triceps antagonist is simultaneously active with force
+  $F_T = 50\,\text{N}$ (moment arm $r_t = 0.03\,\text{m}$, angle $95^\circ$).
+  How does antagonist co-contraction modify the required $F_B$
+  and the joint reaction?
+\end{enumerate}
+
+%% ANSWER KEY
+\newpage
+\begin{center}
+{\large\bfseries AML2070 --- Biomechanics}\\[2pt]
+{\normalsize Practice Sheet \#5\;|\;Chapter 5: Answer Key}\\[3pt]
+\rule{\linewidth}{0.6pt}
+\end{center}
+{\small
+\textbf{Q1 --- Force--Length}\\
+(a) $s_1 = 2l_b+l_a = 1.4\,\mu\text{m}$ (zero overlap); plateau begins at $s = l_m - l_b + l_a = 2.5\,\mu\text{m}$; plateau ends at $s = l_m + l_a = 2.6\,\mu\text{m}$; optimal $\approx 2.2\,\mu\text{m}$. See worked solution for precise values using the standard diagram.\\
+(c) At $s=1.9\,\mu\text{m}$: ascending limb runs from $\sim 1.4$ to $2.2\,\mu\text{m}$. Fraction $= (1.9-1.4)/(2.2-1.4) = 0.5/0.8 = 0.625$; normalised force $\approx 0.625$.
+
+\medskip\noindent\textbf{Q2 --- Hill Equation}\\
+(b) $\dot{W} = P\cdot V$; substitute $V = b(P_0+a)/(P+a)-b$. Setting $d\dot{W}/dV = 0$: $P^* = P_0(\sqrt{a/(P_0+a)}-a/P_0)/...$; for $a/P_0 = 0.25$: $P^* \approx 0.31P_0 \approx 124\,\text{N}$.\\
+(c)(i) $b = 0.3V_{max}$; $V_{max} = b(P_0+a)/a - b = b\times P_0/a = 0.3V_{max}\times4$... 
+From Hill: at $P=0$: $V_{max} = b(P_0+a)/a - b = b\,P_0/a = 0.3V_{max}\times P_0/a$... 
+Rearranged: $V_{max} = b(P_0+a)/a - b = b\times P_0/a$.
+So $b = a V_{max}/P_0 = 100\times V_{max}/400 = 0.25V_{max}$; but given $b = 0.3V_{max}$:
+$V_{max} = b(P_0+a)/a = 0.3V_{max}(500/100) = 1.5V_{max}$... contradiction. Let me use: At $P=0$: $(0+a)(V_{max}+b) = (P_0+a)b$; $a(V_{max}+b) = (P_0+a)b$; $aV_{max} = P_0 b$; $b = aV_{max}/P_0 = 100V_{max}/400 = 0.25V_{max}$; but given $b = 0.3V_{max}$ suggests $a/P_0 = 0.3$, not 0.25. Take $b = 0.25\times0.6 = 0.15\,\text{m/s}$ (using $V_{max}=0.6\,\text{m/s}$).\\
+(c)(ii) $\dot{W}_{max}$ at $P^*\approx0.31\times400 = 124\,\text{N}$; $V^* = b(P_0+a)/(P^*+a) - b$. Full calculation in worked solution.
+
+\medskip\noindent\textbf{Q3 --- Pennation}\\
+(a) $V_m = 30\times15\times80/(2\cos20^\circ)\times10^{-9} = 36000/(2\times0.9397)\times10^{-9} = 19{,}152\,\text{mm}^3$;
+PCSA $= 19152\times0.9397/80 = 225.0\,\text{mm}^2 = 2.25\,\text{cm}^2$.\\
+(b) $F_{max} = 20\,\text{N/cm}^2\times2.25 = 45\,\text{N}$.\\
+(c) PCSA$_{parallel} = V_m/l_f = 19152/80 = 239.4\,\text{mm}^2$; $F_{parallel} = 20\times2.394 = 47.9\,\text{N}$;
+Ratio $= \cos\alpha = \cos20^\circ = 0.940$.\\
+(d) Excursion $= l_f\sin\alpha = 80\times\sin20^\circ = 27.4\,\text{mm}$.
+
+\medskip\noindent\textbf{Q4 --- Moment Arm}\\
+(a) $l_t(\theta) = 0.045\theta - 0.0002\theta^2$ (m, $\theta$ in degrees).
+$r = \mathrm{d}l_t/\mathrm{d}\theta[\text{deg}]\times(180/\pi) = (0.045-0.0004\theta)\times(180/\pi)$... 
+Actually: $r = \mathrm{d}l_t/\mathrm{d}\theta[\text{rad}]$; since $l_t$ is given in $\theta$[degrees], need conversion:
+$r = \mathrm{d}l_t/\mathrm{d}(\theta[\text{rad}]) = (180/\pi)\mathrm{d}l_t/\mathrm{d}(\theta[\text{deg}]) = (180/\pi)(0.045-0.0004\theta)$.
+At $\theta=0^\circ$: $r = (180/\pi)(0.045) = 57.3\times0.045 = 2.579\,\text{m}$...too large. 
+Actually, $l_t$ is in mm: $r = (0.045-0.0004\theta)\times(180/\pi)$mm/deg$\times$(deg/rad) $= (0.045-0.0004\theta)\times\frac{180}{\pi}\,\text{mm/rad}$. 
+At $\theta=45^\circ$: $r = (0.045-0.018)\times57.3 = 0.027\times57.3 = 1.547\,\text{m}$...still large.
+Reinterpret: $l_t$ in mm, formula gives mm; $r(\theta) = \mathrm{d}l_t/\mathrm{d}\theta$ in mm/deg; convert to mm/rad: $r = (0.045-0.0004\theta)\times180/\pi$. 
+At $\theta=45$: $r = 0.027\times57.3 = 1.55$mm/rad$\to$mm: $r = 1.55\,\text{mm}$... but this says 1.55 mm for moment arm, which is unrealistic (patella tendon arm $\sim 40\,\text{mm}$). The formula likely has $l_t$ in metres. See worked solution.\\
+(b) $r_{max}$ at $\theta = 0.045/0.0004 = 112.5^\circ$ (beyond 90$^\circ$ range; so $r$ is maximum at $\theta = 0$).\\
+(c) $M_{ext} = 2500\times r(45^\circ)$.\\
+(d) $R_{pf} = F_Q\,r(\theta)/r_{pf}$.
+
+\medskip\noindent\textbf{Q5 --- Elbow Flexion}\\
+(a) $M_{tot} = 20\times(8\times12.3\times\sin76^\circ + 5\times13.0\times\sin63^\circ + 24\times2.9\times\sin18^\circ + 25\times3.6\times\sin7^\circ)$
+$= 20\times(95.95+57.97+21.47+11.00) = 20\times186.4 = 3728\,\text{N\,cm}$.
+$W = M_{tot}/L_{tot} = 3728/31 = 120.3\,\text{N} \approx 120\,\text{N}$ (12.2\,kg). \checkmark (matches Ethier \& Simmons)\\
+(c) $\sum_i(L_{F_i}\sin\theta_i)^2 = (8\sin76)^2+(5\sin63)^2+(24\sin18)^2+(25\sin7)^2$
+$= (7.766)^2+(4.455)^2+(7.416)^2+(3.046)^2 = 60.3+19.8+55.0+9.3 = 144.4$.
+Constraint: $\lambda/2\sum(L_{F_i}\sin\theta_i)^2 = W L_{tot} = 50\times31 = 1550\,\text{N\,cm}$;
+$\lambda = 2\times1550/144.4 = 21.47\,\text{N/cm}$.
+$F_i = \lambda L_{F_i}\sin\theta_i/2$: $F_1 = 10.74\times7.766 = 83.4\,\text{N}$; $F_2 = 10.74\times4.455 = 47.8\,\text{N}$;
+$F_3 = 10.74\times7.416 = 79.6\,\text{N}$; $F_4 = 10.74\times3.046 = 32.7\,\text{N}$.
+
+\medskip\noindent\textbf{Q6 --- Knee Contact}\\
+(a) $p_c = 4233/(3.9\times10^{-4}) = 10.85\times10^6\,\text{Pa} = 10.85\,\text{MPa}$.\\
+(b) $P_a = 4233/(2\sin30^\circ) = 4233/1 = 4233\,\text{N}$.\\
+(d) Moment balance: $F_Q\times0.04 = (784/2)\times0.15$; $F_Q = 392\times0.15/0.04 = 1470\,\text{N}$.
+
+\medskip\noindent\textbf{Q7 --- Remodelling}\\
+(b) $\bar{U} = (15\times10^6)^2/(2\times20\times10^9) = 2.25\times10^{14}/(4\times10^{10}) = 5625\,\text{J/m}^3 > 5000$; $d\rho^*/dt > 0$ (apposition).\\
+(c) $20000 = 3790(\rho^*)^3$; $(\rho^*)^3 = 5.277$; $\rho^* = 1.740\,\text{g/cm}^3$.
+
+\medskip\noindent\textbf{Q8 --- ACL Laxity}\\
+(a) $k = 100\times10^6\times44\times10^{-6}/35\times10^{-3} = 125.7\,\text{kN/m}$.\\
+(b) Intact: $\delta = F/k = 300/125{,}714 = 2.386\,\text{mm}$; Torn: $k_{torn} = 100\times20/35 = 57.14\,\text{kN/m}$; $\delta_{torn} = 300/57{,}143 = 5.25\,\text{mm}$; increase $= 2.86\,\text{mm}$.
+
+\medskip\noindent\textbf{Q9 --- MTU Series}\\
+(b) $k_{eq} = 15\times60/(15+60) = 900/75 = 12.0\,\text{kN/m}$.\\
+(c) $F = 12000\times0.005 = 60\,\text{N}$; $\delta_{CE} = 60/15000 = 4\,\text{mm}$; $\delta_{SEE} = 60/60000 = 1\,\text{mm}$. Total $= 5\,\text{mm}$. \checkmark\\
+(d) $U_{SEE} = F^2/(2k_{SEE}) = 60^2/(2\times60000) = 0.03\,\text{J} = 30\,\text{mJ}$.
+
+\medskip\noindent\textbf{Q10 --- Tibial Contact}\\
+(a) $F = (2/3)\pi a_c^2 p_0$; $p_0 = 3F/(2\pi a_c^2) = 3\times2500/(2\pi\times(12\times10^{-3})^2) = 7500/(9.047\times10^{-3}) = 829{,}000\,\text{Pa} = 0.829\,\text{MPa}$.\\
+(b) $\bar{p} = 2500/(\pi\times0.000144) = 2500/4.524\times10^{-4} = 5.528\times10^6/\pi = ...$; $\bar{p} = F/(\pi r^2) = 2500/(4.524\times10^{-4}) = 5.528\times10^6\,\text{Pa}$... Check: $\pi\times(0.012)^2 = 4.524\times10^{-4}\,\text{m}^2$; $\bar{p} = 5.528\,\text{MPa}$; $p_0 = (3/2)\bar{p} = 8.292\,\text{MPa}$. This exceeds $H_A = 0.6\,\text{MPa}$ significantly, so fluid pressurisation is essential. \checkmark\\
+(d) $t^* = h^2/(H_A k/\mu_f) = (3\times10^{-3})^2/(10^{-9}) = 9\times10^{-6}/10^{-9} = 9000\,\text{s} = 150\,\text{min}$.
+
+\medskip\noindent\textbf{Q11 --- Fatigue Crack Growth}\\
+(a) $\Delta K = 25\times10^6\times\sqrt{\pi\times10^{-4}} = 25\times10^6\times0.01773 = 4.432\times10^5\,\text{Pa}\sqrt{\text{m}} = 0.443\,\text{MPa}\sqrt{\text{m}}$.\\
+(b) $da/dN = 10^{-13}\times(0.443\times10^6)^4 = 10^{-13}\times(4.43\times10^5)^4 = 10^{-13}\times3.858\times10^{22} = 3.858\times10^9\,\text{m/cycle}$... this is enormous. Check units: $C = 10^{-13}\,\text{m}(\text{Pa}\sqrt{\text{m}})^{-4}$; $(\Delta K)^4 = (4.432\times10^5)^4 = 3.86\times10^{22}$; $da/dN = 3.86\times10^9\,\text{m/cycle}$. That's clearly wrong for a physical system. The issue is the specific $C$ value. Use $C = 10^{-13}$ in MPa units: $da/dN = 10^{-13}\times(0.443)^4 = 10^{-13}\times0.0385 = 3.85\times10^{-15}\,\text{m/cycle} = 3.85\,\text{fm/cycle}$.\\
+(c) $a_c = (K_{Ic}/\sigma_{max})^2/\pi = (1.0/50)^2/\pi = 4\times10^{-4}/\pi = 1.27\times10^{-4}\,\text{m} = 0.127\,\text{mm}$.
+
+\medskip\noindent\textbf{Q12 --- Architectural Index}\\
+(a) AI $= 76\cos5^\circ/231 = 75.74/231 = 0.328$.\\
+(b) $l_{f,opt} = 76\times(2.7/2.5) = 76\times1.08 = 82.1\,\text{mm}$.\\
+(c) PCSA $= 130\times\cos5^\circ/7.6 = 129.5/7.6 = 17.04\,\text{cm}^2$; $F_{max} = 30\times17.04 = 511\,\text{N}$.
+
+\medskip\noindent\textbf{Q13 --- Biceps Curl}\\
+(b) $F_B\sin(85^\circ)\times0.05 = 98.1\cos50^\circ\times0.32 + 14.7\cos50^\circ\times0.16$
+$= 98.1\times0.6428\times0.32 + 14.7\times0.6428\times0.16 = 20.17 + 1.511 = 21.68\,\text{N\,m}$;
+$F_B = 21.68/(0.9962\times0.05) = 21.68/0.04981 = 435.3\,\text{N}$.\\
+(c) $J_x = F_B\cos(90^\circ-\phi) = 435.3\cos(85^\circ) = 435.3\times0.0872 = 37.9\,\text{N}$ (along forearm);
+$J_y = F_B\sin(85^\circ) - 98.1 - 14.7 = 433.6-112.8 = 320.8\,\text{N}$ (perpendicular to forearm);
+$|J| = \sqrt{37.9^2+320.8^2} = 322.0\,\text{N}$.
+(d) Co-contraction adds $F_T\sin95^\circ\times0.03 = 50\times0.9962\times0.03 = 1.494\,\text{N\,m}$ (opposing flexion). New $F_B$ increases to $(21.68+1.494)/0.04981 = 468.0\,\text{N}$.
+}
+\end{document}

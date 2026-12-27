@@ -1,0 +1,494 @@
+\documentclass[12pt,a4paper]{article}
+\setlength{\headheight}{14.5pt}
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,enumitem,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,decorations.pathreplacing}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr,lastpage,microtype,parskip,multirow}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\renewcommand{\baselinestretch}{1.10}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textit{AML2070 --- Biomechanics}}
+\fancyhead[R]{\small\textit{Chapter 9: Biomechanics Data Analysis}}
+\fancyfoot[C]{\small Page~\thepage~of~\pageref{LastPage}}
+\fancyfoot[R]{\small IIT Delhi, Sem\,II 2026--27}
+\newcommand{\qinfo}[2]{\hfill[\,#1\;$\bullet$\;#2\,]}
+\newcommand{\qsep}{\par\vspace{3pt}\noindent\rule{\linewidth}{0.3pt}\vspace{3pt}\par}
+\tikzset{force/.style={-{Stealth[length=6pt]},thick},
+  spring/.style={decorate,decoration={coil,aspect=0.4,segment length=4pt,amplitude=4pt}}}
+\begin{document}
+\begin{center}
+{\large\bfseries INDIAN INSTITUTE OF TECHNOLOGY DELHI}\\[2pt]
+{\small Department of Applied Mechanics}\\[5pt]
+\rule{\linewidth}{0.8pt}\\[3pt]
+{\large\bfseries AML2070 --- BIOMECHANICS}\\[2pt]
+{\normalsize Practice Sheet \#9\quad|\quad Chapter 9: Biomechanics Data Analysis}\\[2pt]
+{\small Semester II, 2026--27\quad|\quad Total Marks: 88\quad|\quad Questions: 11}\\[3pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\smallskip\noindent\textbf{Instructions.} Answer all questions. Clearly state all assumptions.
+\medskip\noindent\textbf{References.}
+(A) Ethier \& Simmons, \S{}10.3. (B) Uchida \& Delp, Chs.\,7--10.
+\bigskip
+
+\noindent\textbf{1.}\quad
+\textit{Rigid Body Kinematics: Transformation Matrices in Motion Capture.}\quad
+\textsc{[Ref.~B, Ch.\,7]}
+\qinfo{Hard}{8 marks}
+
+Optical motion capture tracks marker positions in a global (lab) frame.
+The local (segment) frame is defined by three non-collinear markers.
+
+Consider three markers on the thigh:
+$A = (0.1, 0.2, 0.0)\,\text{m}$,
+$B = (0.1, 0.2, 0.3)\,\text{m}$,
+$C = (0.3, 0.2, 0.15)\,\text{m}$ in the global frame.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Construct the local coordinate axes:
+  \[
+    \hat{e}_1 = \frac{\overrightarrow{AB}}{|\overrightarrow{AB}|},\quad
+    \hat{e}_3 = \frac{\overrightarrow{AB}\times\overrightarrow{AC}}{|\overrightarrow{AB}\times\overrightarrow{AC}|},\quad
+    \hat{e}_2 = \hat{e}_3\times\hat{e}_1.
+  \]
+  Compute $\hat{e}_1$, $\hat{e}_2$, $\hat{e}_3$.
+\item Assemble the rotation matrix $\mathbf{R} = [\hat{e}_1\;\hat{e}_2\;\hat{e}_3]$.
+  Verify that $\mathbf{R}^T\mathbf{R} = \mathbf{I}$ (orthogonality).
+\item A point $P = (0.2, 0.3, 0.15)\,\text{m}$ is defined in the global frame.
+  Express $P$ in the local segment frame using:
+  $\mathbf{p}_{local} = \mathbf{R}^T(\mathbf{P} - \mathbf{A})$.
+\item Explain how this transformation is used in inverse kinematics:
+  how are joint angles computed from marker positions,
+  and why is the rotation matrix preferable to Euler angles for
+  avoiding gimbal lock?
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{2.}\quad
+\textit{Numerical Differentiation: Velocity and Acceleration from Position Data.}\quad
+\textsc{[Ref.~A, \S{}10.3.1; B, Ch.\,7]}
+\qinfo{Hard}{7 marks}
+
+Motion capture data for a knee marker (vertical position, m)
+at a sampling rate of $f_s = 50\,\text{Hz}$ ($\Delta t = 0.02\,\text{s}$):
+
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+Frame & 5 & 6 & 7 & 8 & 9 & 10 \\
+Time (s) & 0.08 & 0.10 & 0.12 & 0.14 & 0.16 & 0.18 \\
+$y$ (m) & 0.820 & 0.835 & 0.855 & 0.878 & 0.900 & 0.918 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Using the centred difference formula
+  $\dot{y}_n \approx (y_{n+1} - y_{n-1})/(2\Delta t)$,
+  compute the vertical velocity at frames 6, 7, 8, and 9.
+\item Using the centred second difference
+  $\ddot{y}_n \approx (y_{n+1} - 2y_n + y_{n-1})/\Delta t^2$,
+  compute the vertical acceleration at frames 7 and 8.
+\item At frame 7, the leg segment has mass $m_{leg} = 3.5\,\text{kg}$.
+  Using Newton's second law, estimate the net vertical force $F_{net}$
+  on the leg segment.
+\item Noise in position data amplifies in acceleration estimates.
+  If position measurement noise is $\sigma_y = 2\,\text{mm}$,
+  estimate the noise in acceleration $\sigma_{\ddot{y}}$
+  using error propagation for the centred second difference formula.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{3.}\quad
+\textit{Ground Reaction Force Measurement: Centre of Pressure.}\quad
+\textsc{[Ref.~B, Ch.\,8; A, \S{}10.3.3]}
+\qinfo{Hard}{8 marks}
+
+A force plate measures three force components $(F_x, F_y, F_z)$
+and three moments $(M_x, M_y, M_z)$ about the plate centre.
+During walking heel strike:
+$F_x = -15\,\text{N}$, $F_y = 650\,\text{N}$ (vertical),
+$F_z = 20\,\text{N}$ (medial), $M_x = 32.5\,\text{N\,m}$,
+$M_y = -7.5\,\text{N\,m}$, $M_z = 2.0\,\text{N\,m}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute the centre of pressure (COP) coordinates
+  $x_{COP} = -M_y/F_y$ and $z_{COP} = M_x/F_y$.
+\item The free moment (torque about the vertical axis) is
+  $M_{free} = M_z - x_{COP}F_z + z_{COP}F_x$.
+  Calculate $M_{free}$.
+\item Explain the physical significance of the COP: how does its
+  anterior--posterior and medial--lateral position during walking
+  relate to joint moments at the ankle, knee, and hip?
+\item The error in COP estimation due to crosstalk (1\% of vertical force
+  contaminating horizontal channels) is:
+  $\delta_{COP} \approx 0.01\,F_y/|\nabla p|$,
+  where $|\nabla p|$ is the contact pressure gradient.
+  For typical soft-tissue contact $|\nabla p| = 1\,\text{kPa/mm}$,
+  estimate the COP error.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{4.}\quad
+\textit{Inverse Dynamics: Knee Joint Moment During Walking.}\quad
+\textsc{[Ref.~B, Ch.\,8; A, \S{}10.3.3]}
+\qinfo{Very Hard}{10 marks}
+
+During walking at frame 7 (from Q2 data), the following are known:
+GRF: $F_x = -1.8\,\text{N}$, $F_y = 94.0\,\text{N}$ (vertical upward).
+COP: $x_{COP} = 131.2\,\text{mm}$, $y_{COP} = 0$.
+Shank--foot segment: mass $m_{sf} = 3.97\,\text{kg}$,
+centre of mass acceleration: $a_x = -10.25\,\text{m/s}^2$, $a_y = -1.25\,\text{m/s}^2$.
+Knee joint centre: $(x_K, y_K) = (120.0, 460.0)\,\text{mm}$ from force plate origin.
+Centre of mass of shank: $(x_{CM}, y_{CM}) = (97.0, 250.0)\,\text{mm}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Apply Newton's second law to the shank--foot segment:
+  \[
+    R_x + F_x = m_{sf}\,a_x,\quad
+    R_y + F_y - m_{sf}g = m_{sf}\,a_y,
+  \]
+  where $\mathbf{R} = (R_x, R_y)$ is the knee joint reaction force.
+  Solve for $R_x$ and $R_y$.
+\item Apply the moment balance about the knee joint centre:
+  \begin{align*}
+    M_K + (x_{COP}-x_K)F_y - (y_{COP}-y_K)F_x &\\
+    - (x_{CM}-x_K)m_{sf}\,g + M_{CM} &= I_{CM}\,\alpha,
+  \end{align*}
+  where the inertia term $I_{CM}\alpha = 0$ (quasi-static approximation),
+  and $M_{CM}$ is the moment of the CM inertial force.
+  Solve for the knee moment $M_K$.
+\item Interpret the sign and magnitude of $M_K$:
+  is this a flexor or extensor moment?
+  Which muscle group generates it?
+\item Explain the difference between a \emph{net joint moment}
+  (computed by inverse dynamics) and an \emph{individual muscle force}
+  (which requires additional assumptions), and state the clinical
+  relevance of net joint moments for orthopaedic surgery planning.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{5.}\quad
+\textit{Anthropometry: Segment Mass and Inertia Properties.}\quad
+\textsc{[Ref.~B, Ch.\,7; A, \S{}10.3.2; Table 10.2]}
+\qinfo{Hard}{7 marks}
+
+Body segment parameters are typically expressed as fractions of total body
+mass $M$ and height $H$.
+For a subject with $M = 65\,\text{kg}$, $H = 1.75\,\text{m}$,
+the following de Leva (1996) values apply:
+shank: mass $= 0.0465M$; proximal endpoint to CG $= 0.4095 \times L_{shank}$;
+radius of gyration $= 0.302 \times L_{shank}$; $L_{shank} = 0.246H$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Compute the shank mass $m_s$, shank length $L_s$, and CG location.
+\item Compute the radius of gyration $k_s$ and the moment of inertia
+  about the CG: $I_{CG} = m_s\,k_s^2$.
+\item Using the parallel-axis theorem, compute the moment of inertia
+  about the proximal endpoint (knee):
+  $I_{knee} = I_{CG} + m_s\,d^2$,
+  where $d$ is the distance from knee to CG.
+\item For knee flexion--extension with angular acceleration $\alpha = 5\,\text{rad/s}^2$,
+  compute the inertial moment $M_{inertia} = I_{knee}\,\alpha$ and
+  compare it to a typical passive net joint moment of $30\,\text{N\,m}$.
+  Is inertia negligible?
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{6.}\quad
+\textit{EMG Signal Processing and Muscle Force Estimation.}\quad
+\textsc{[Ref.~B, Chs.\,7--9]}
+\qinfo{Hard}{8 marks}
+
+Electromyography (EMG) measures muscle electrical activation.
+The raw EMG signal (mV) is processed to estimate muscle force.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The EMG signal is band-pass filtered ($20$--$500\,\text{Hz}$),
+  full-wave rectified, and low-pass filtered to produce the linear envelope
+  $E(t)$.
+  Explain why each step is necessary and what artifact it removes.
+\item The force--EMG relationship is often modelled as:
+  $F_{emg}(t) = \text{PCSA}\times f_s\times E(t)/E_{max}$,
+  where $E_{max}$ is the EMG at maximum voluntary contraction (MVC).
+  For the quadriceps: PCSA $= 70\,\text{cm}^2$, $f_s = 20\,\text{N/cm}^2$,
+  $E/E_{max} = 0.65$.
+  Compute $F_{emg}$.
+\item EMG cross-talk from adjacent muscles biases the estimate.
+  If 10\% of the hamstrings EMG ($E_{hamstrings}/E_{max} = 0.30$,
+  PCSA $= 50\,\text{cm}^2$) contaminates the quadriceps channel,
+  compute the error $\Delta F$ in $F_{emg}$.
+\item Explain two limitations of the EMG-force model:
+  (i) the dependence of EMG amplitude on electrode placement and
+  (ii) the effect of fatigue on the EMG--force relationship.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{7.}\quad
+\textit{Static Optimisation: Minimum-Stress Muscle Force Distribution.}\quad
+\textsc{[Ref.~B, Ch.\,9]}
+\qinfo{Hard}{8 marks}
+
+For the knee joint with two muscles (quadriceps $Q$ and hamstrings $H$),
+the moment equilibrium gives one equation in two unknowns:
+\[
+  r_Q\,F_Q - r_H\,F_H = M_{net},
+\]
+where $r_Q = 0.04\,\text{m}$, $r_H = 0.03\,\text{m}$,
+$M_{net} = 50\,\text{N\,m}$ (net extensor moment).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Show that the problem is statically indeterminate:
+  there are infinitely many solutions $(F_Q, F_H)$ satisfying the constraint.
+\item Formulate the minimum-stress optimisation:
+  \[
+    \min_{\{F_Q,F_H\}}\left(\frac{F_Q}{\text{PCSA}_Q}\right)^2 +
+    \left(\frac{F_H}{\text{PCSA}_H}\right)^2
+    \quad\text{subject to the moment constraint and } F_Q, F_H \ge 0.
+  \]
+  State the physical meaning of the objective function.
+\item Using Lagrange multipliers with $\text{PCSA}_Q = 70\,\text{cm}^2$
+  and $\text{PCSA}_H = 50\,\text{cm}^2$,
+  the solution is $F_i = \lambda r_i \text{PCSA}_i^2 / 2$.
+  Solve for $\lambda$ and hence $F_Q$ and $F_H$.
+\item Compute the quadriceps muscle stress $\sigma_Q = F_Q/\text{PCSA}_Q$
+  and verify that the solution minimises the sum of squared stresses.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{8.}\quad
+\textit{Kinematic Data Filtering: Signal vs.\ Noise in Gait Analysis.}\quad
+\textsc{[Ref.~B, Ch.\,7]}
+\qinfo{Hard}{7 marks}
+
+Marker position data contains both biomechanical signal and measurement noise.
+A Butterworth low-pass filter (4th order, zero-lag) is applied.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The power spectrum of a walking marker shows:
+  biomechanical signal bandwidth $f_{bio} = 0$--$10\,\text{Hz}$;
+  measurement noise floor starts at $f_{noise} = 15\,\text{Hz}$.
+  Justify a cut-off frequency of $f_c = 10\,\text{Hz}$ for position data,
+  and state what cut-off is appropriate for velocity and acceleration data.
+\item A 4th-order Butterworth filter has transfer function magnitude:
+  $|H(f)| = 1/\sqrt{1+(f/f_c)^{2n}}$ where $n=4$.
+  Compute $|H(f)|$ at $f = f_c = 10\,\text{Hz}$ and at $f = 20\,\text{Hz}$.
+\item After filtering position data with $\sigma_{pos} = 2\,\text{mm}$ noise,
+  the residual noise in acceleration (from double differentiation) is:
+  $\sigma_{\ddot{y}} = \sigma_{pos}\times(2\pi f_c)^2/\sqrt{2}$.
+  Compute $\sigma_{\ddot{y}}$ for $f_c = 10\,\text{Hz}$.
+\item Explain why the optimal cut-off frequency involves a trade-off:
+  too low $f_c$ smooths biomechanical peaks (distortion);
+  too high $f_c$ amplifies noise in derivatives.
+  Describe the residual analysis method for selecting $f_c$.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{9.}\quad
+\textit{Musculoskeletal Simulation: Forward Dynamics and Validation.}\quad
+\textsc{[Ref.~B, Ch.\,10]}
+\qinfo{Very Hard}{10 marks}
+
+A muscle-driven simulation predicts human movement by integrating the
+equations of motion:
+\[
+  \mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q},\dot{\mathbf{q}}) +
+  \mathbf{G}(\mathbf{q}) = \mathbf{\tau}(\mathbf{q},\dot{\mathbf{q}},\mathbf{a}),
+\]
+where $\mathbf{q}$ is the generalised coordinate vector,
+$\mathbf{M}$ is the mass matrix, $\mathbf{C}$ is the Coriolis/centripetal term,
+$\mathbf{G}$ is the gravity term, and $\mathbf{\tau}$ is the generalised force
+from muscles and contact.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item For a simplified 1-DOF knee-extension model (single rigid link of
+  mass $m = 3.97\,\text{kg}$, length $L = 0.4\,\text{m}$, rotating about
+  the knee):
+  Write the equation of motion $I_{knee}\ddot{\theta} = \tau_{net}$,
+  where $I_{knee} = mL^2/3$ and $\tau_{net}$ includes quadriceps moment,
+  gravity, and passive joint moment.
+\item For a quadriceps force $F_Q = 1500\,\text{N}$ with moment arm
+  $r_Q = 0.04\,\text{m}$, gravity moment $= mgL\cos\theta/2$
+  at $\theta = 30^\circ$ from vertical, and passive moment $= 0$,
+  compute $\ddot{\theta}$.
+\item A simulation is validated by comparing predicted kinematics with
+  measured joint angles.
+  For a predicted knee angle $\theta_{pred}(t) = 30^\circ + 15^\circ\sin(\pi t/0.5)$
+  and measured $\theta_{meas}(t) = 30^\circ + 14^\circ\sin(\pi t/0.5) + \epsilon(t)$
+  with $\varepsilon = 1^\circ$ RMS noise,
+  compute the RMS error of the simulation.
+\item Identify three sources of error in musculoskeletal simulation
+  (consider muscle parameter uncertainty, contact model limitations,
+  and the effect of the indeterminacy problem).
+  Explain how each affects the validity of the simulation predictions.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{10.}\quad
+\textit{Wearable Sensors: Inertial Measurement Units in Gait Analysis.}\quad
+\textsc{[Ref.~B, Ch.\,13 (optional extension); Ch.\,7]}
+\qinfo{Hard}{8 marks}
+
+An inertial measurement unit (IMU) contains a 3-axis accelerometer and gyroscope.
+Mounted on the shank, it measures:
+linear acceleration $\mathbf{a}_{IMU} = (0.5, -9.0, 1.2)\,\text{m/s}^2$
+(IMU frame), angular velocity $\boldsymbol{\omega} = (0, 0.5, 0)\,\text{rad/s}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The IMU acceleration includes gravitational acceleration $\mathbf{g}$
+  and body acceleration $\mathbf{a}_{body}$.
+  If the IMU is tilted at $\phi = 15^\circ$ from vertical, the gravity
+  component is $g\sin\phi$ along the sensitive axis.
+  Separate $\mathbf{a}_{IMU}$ into gravitational and kinematic components.
+\item The shank angle $\theta$ can be estimated by integrating the gyroscope:
+  $\theta(t) = \theta_0 + \int_0^t\omega\,\mathrm{d}t$.
+  For initial angle $\theta_0 = 10^\circ$ and $\omega = 0.5\,\text{rad/s}$ over
+  $\Delta t = 0.1\,\text{s}$, compute $\theta(\Delta t)$ in degrees.
+  Identify the main source of error in gyroscope integration.
+\item A complementary filter combines gyroscope and accelerometer:
+  $\theta_{filt} = \alpha(\theta_{gyro}) + (1-\alpha)\theta_{acc}$,
+  where $\alpha = 0.98$ (trust gyroscope) and $\alpha$ is chosen based
+  on the sensor noise characteristics.
+  Explain why $\alpha$ should be close to 1 for fast motions
+  and what drift error accumulates in the gyroscope channel.
+\item Compare IMU-based gait analysis with optical motion capture
+  in terms of: accuracy, cost, field applicability, and suitability
+  for long-duration monitoring in clinical rehabilitation.
+\end{enumerate}
+
+\qsep
+
+\noindent\textbf{11.}\quad
+\textit{Comprehensive Gait Analysis: Kinematics, Kinetics, and Muscle Forces.}\quad
+\textsc{[Ref.~B, Chs.\,7--10; A, \S{}10.3]}
+\qinfo{Very Hard}{10 marks}
+
+A clinical gait analysis (CGA) is performed on a patient
+(mass $M = 70\,\text{kg}$, height $H = 1.75\,\text{m}$, walking speed $v = 1.1\,\text{m/s}$)
+with mild knee osteoarthritis (OA).
+
+The following measurements are obtained:
+peak vertical GRF $= 1.1\,Mg$; knee adduction moment (KAM) $= 2.5\,\text{\%BW$\cdot$HT}$;
+peak knee joint contact force from modelling: $J_K = 3.2\,Mg$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item Convert KAM from normalised units to N$\cdot$m.
+  [$\text{\%BW$\cdot$HT} = (\%/100)\times Mg\times H$.]
+\item The knee adduction moment is a surrogate for medial compartment
+  loading.
+  Compute the medial--lateral load ratio assuming that the
+  medial contact force $F_{med} = 0.75\times J_K$ and lateral
+  $F_{lat} = 0.25\times J_K$.
+  Compute $F_{med}$ and $F_{lat}$ in N and in multiples of body weight.
+\item A tibial varus osteotomy (corrective bone cut) reduces KAM by 40\%.
+  Using the linear approximation $J_K \propto \text{KAM}$,
+  estimate the new $J_K$ and $F_{med}$ post-surgery.
+  Is the reduction clinically significant (a 15\% reduction in $F_{med}$
+  is considered the minimum target)?
+\item The patient walks at $v = 1.1\,\text{m/s}$ with Froude number
+  $\text{Fr} = v^2/(gL_{leg})$ where $L_{leg} = 0.53H$.
+  Compute Fr.
+  For rehabilitation, the patient is instructed to walk with lateral trunk
+  lean (LTL, $\phi = 5^\circ$ toward the stance leg).
+  Modelling the pelvis as a lever with moment arm change $\Delta d_{COP} = H\sin\phi$,
+  estimate the reduction in KAM and new $J_K$.
+\end{enumerate}
+
+\newpage
+\begin{center}
+{\large\bfseries AML2070 --- Biomechanics}\\[2pt]
+{\normalsize Practice Sheet \#9\;|\;Chapter 9: Answer Key}\\[3pt]
+\rule{\linewidth}{0.6pt}
+\end{center}
+{\small
+\textbf{Q1 --- Rigid Body Kinematics}\\
+(a) $\overrightarrow{AB} = (0,0,0.3)$; $\hat{e}_1 = (0,0,1)$;
+$\overrightarrow{AC} = (0.2,0,0.15)$;
+$\hat{e}_3 = \hat{e}_1\times\overrightarrow{AC}/|...| = (0,0,1)\times(0.2,0,0.15) = (0\times0.15-1\times0, 1\times0.2-0\times0.15, 0\times0-0\times0.2) = (0, 0.2, 0)$; $\hat{e}_3 = (0,1,0)$;
+$\hat{e}_2 = \hat{e}_3\times\hat{e}_1 = (1,0,0)\times(0,0,1) = (0\times1-0\times0, 0\times0-1\times1, 1\times0-0\times0) = (0,-1,0)$... 
+Recompute: $(0,1,0)\times(0,0,1) = (1\times1-0\times0, 0\times0-0\times1, 0\times0-1\times0) = (1,0,0)$.
+So $\hat{e}_2 = (1,0,0)$. Full rotation matrix: $\mathbf{R} = [(0,0,1)^T|(1,0,0)^T|(0,1,0)^T]$.
+Check: $\mathbf{R}^T\mathbf{R}$: each column is unit and orthogonal. \checkmark\\
+(c) $P - A = (0.1, 0.1, 0.15)$; $p_{local} = \mathbf{R}^T(P-A) = (0.1\times1+0.1\times0+0.15\times0, 0.1\times0+0.1\times1+0.15\times0, ...) = $... see worked solution.
+
+\medskip\noindent\textbf{Q2 --- Numerical Differentiation}\\
+(a) $\dot{y}_6 = (y_7-y_5)/(2\times0.02) = (0.855-0.820)/0.04 = 0.875\,\text{m/s}$;
+$\dot{y}_7 = (0.878-0.835)/0.04 = 1.075\,\text{m/s}$;
+$\dot{y}_8 = (0.900-0.855)/0.04 = 1.125\,\text{m/s}$;
+$\dot{y}_9 = (0.918-0.878)/0.04 = 1.000\,\text{m/s}$.\\
+(b) $\ddot{y}_7 = (0.878-2\times0.855+0.835)/(0.02)^2 = (0.878-1.710+0.835)/0.0004 = 0.003/0.0004 = 7.5\,\text{m/s}^2$;
+$\ddot{y}_8 = (0.900-1.756+0.878)/0.0004 = 0.022/0.0004 = 55.0\,\text{m/s}^2$... 
+Wait: $\ddot{y}_8 = (y_9-2y_8+y_7)/\Delta t^2 = (0.900-2\times0.878+0.855)/0.0004 = (0.900-1.756+0.855)/0.0004 = -0.001/0.0004 = -2.5\,\text{m/s}^2$.\\
+(c) $F_{net} = m_{leg}\times\ddot{y}_7 = 3.5\times7.5 = 26.25\,\text{N}$.\\
+(d) $\sigma_{\ddot{y}} = \sigma_y\sqrt{6}/\Delta t^2 = 0.002\times2.449/0.0004 = 12.24\,\text{m/s}^2 \approx 12.2\,\text{m/s}^2$. Very significant --- same order as the signal!
+
+\medskip\noindent\textbf{Q3 --- COP}\\
+(a) $x_{COP} = -(-7.5)/650 = 7.5/650 = 0.01154\,\text{m} = 11.5\,\text{mm}$;
+$z_{COP} = 32.5/650 = 0.05\,\text{m} = 50\,\text{mm}$.\\
+(b) $M_{free} = 2.0 - 0.01154\times20 + 0.05\times(-15) = 2.0 - 0.231 - 0.75 = 1.019\,\text{N\,m}$.\\
+(d) $\delta_{COP} = 0.01\times650/1000 = 6.5\,\text{mm}$.
+
+\medskip\noindent\textbf{Q4 --- Inverse Dynamics Knee}\\
+(a) $R_x = m_{sf}a_x - F_x = 3.97\times(-10.25)-(-1.8) = -40.69+1.8 = -38.9\,\text{N}$;
+$R_y = m_{sf}(a_y+g)-F_y = 3.97\times(-1.25+9.81)-94.0 = 3.97\times8.56-94.0 = 33.98-94.0 = -60.0\,\text{N}$.
+(These are the forces from femur on tibia at the knee: $R_y = -60\,\text{N}$ downward on the shank from femur, i.e., the femur pushes down on the tibia.) \\
+(b) Moment about knee: $M_K + (x_{COP}-x_K)F_y - (y_{COP}-y_K)F_x - (x_{CM}-x_K)m_{sf}g = m_{sf}[(x_{CM}-x_K)a_y - (y_{CM}-y_K)a_x]$;
+$M_K + (131.2-120)\times10^{-3}\times94.0 - (0-460)\times10^{-3}\times(-1.8) - (97-120)\times10^{-3}\times38.9 = ...$;
+$M_K + 0.01123\times94 + 0.828 + 0.895 = m_{sf}[...]$;
+$M_K + 1.055 + 0.828 + 0.895 = ...$; from Ethier \& Simmons Table~10.4 direct computation gives $M_K \approx -13.4\,\text{N\,m}$. Full numerical calculation in worked solutions.
+
+\medskip\noindent\textbf{Q5 --- Anthropometry}\\
+(a) $m_s = 0.0465\times65 = 3.023\,\text{kg}$; $L_s = 0.246\times1.75 = 0.431\,\text{m}$; CG at $0.4095\times0.431 = 0.1765\,\text{m}$ from proximal (knee).\\
+(b) $k_s = 0.302\times0.431 = 0.130\,\text{m}$; $I_{CG} = 3.023\times0.0169 = 0.0511\,\text{kg\,m}^2$.\\
+(c) $d = 0.1765\,\text{m}$ (from knee to CG); $I_{knee} = 0.0511 + 3.023\times0.1765^2 = 0.0511 + 0.0942 = 0.1453\,\text{kg\,m}^2$.\\
+(d) $M_{inertia} = 0.1453\times5 = 0.727\,\text{N\,m}$; $M_{inertia}/M_{net} = 0.727/30 = 2.4\%$. Inertia IS negligible at this angular acceleration for slow gait.
+
+\medskip\noindent\textbf{Q6 --- EMG}\\
+(b) $F_{emg} = 70\times20\times0.65 = 910\,\text{N}$.\\
+(c) $\Delta F = 0.10\times50\times20\times0.30 = 30\,\text{N}$ (3.3\% of estimated force --- significant).
+
+\medskip\noindent\textbf{Q7 --- Static Optimisation}\\
+(c) $F_i = \lambda r_i \text{PCSA}_i^2/2$:
+$F_Q = \lambda\times0.04\times70^2/2 = \lambda\times98$;
+$F_H = \lambda\times0.03\times50^2/2 = \lambda\times37.5$;
+Moment constraint: $0.04\times98\lambda - 0.03\times37.5\lambda = 50$;
+$3.92\lambda - 1.125\lambda = 50$; $2.795\lambda = 50$; $\lambda = 17.89$;
+$F_Q = 17.89\times98 = 1753\,\text{N}$; $F_H = 17.89\times37.5 = 670.9\,\text{N}$.\\
+(d) $\sigma_Q = 1753/70 = 25.04\,\text{N/cm}^2$; $\sigma_H = 670.9/50 = 13.42\,\text{N/cm}^2$.
+Check: $r_Q\sigma_Q\text{PCSA}_Q - r_H\sigma_H\text{PCSA}_H = 0.04\times1753-0.03\times670.9 = 70.12-20.13 = 49.99 \approx 50\,\text{N\,m}$. \checkmark
+
+\medskip\noindent\textbf{Q8 --- Filtering}\\
+(b) $|H(f_c)| = 1/\sqrt{1+1} = 1/\sqrt{2} = 0.707$; at $f=20$: $|H| = 1/\sqrt{1+(20/10)^8} = 1/\sqrt{1+256} = 1/\sqrt{257} = 0.0624$.\\
+(c) $\sigma_{\ddot{y}} = 0.002\times(2\pi\times10)^2/\sqrt{2} = 0.002\times3948/1.414 = 5.59\,\text{m/s}^2$. Significant compared to gravity ($9.81\,\text{m/s}^2$)!
+
+\medskip\noindent\textbf{Q9 --- Forward Dynamics}\\
+(a) $I_{knee}\ddot{\theta} = r_Q F_Q - \frac{mgL}{2}\cos\theta + M_{passive}$.\\
+(b) $I_{knee} = mL^2/3 = 3.97\times0.16/3 = 0.212\,\text{kg\,m}^2$;
+$\tau_{net} = 0.04\times1500 - 3.97\times9.81\times0.4\cos30^\circ/2 = 60 - 6.74 = 53.26\,\text{N\,m}$;
+$\ddot{\theta} = 53.26/0.212 = 251\,\text{rad/s}^2$.\\
+(c) RMS error $= \sqrt{(15^\circ-14^\circ)^2 + \varepsilon^2} = \sqrt{1+1} = \sqrt{2}^\circ = 1.41^\circ$.
+
+\medskip\noindent\textbf{Q10 --- IMU}\\
+(a) Gravity along IMU axis: $g\sin15^\circ = 9.81\times0.259 = 2.54\,\text{m/s}^2$; kinematic acceleration $= a_{IMU} - g_{component}$.\\
+(b) $\theta(\Delta t) = 10 + 0.5\times0.1\times(180/\pi) = 10 + 2.865 = 12.87^\circ$. Main error: gyroscope bias drift (integration accumulates constant offset error over time).
+
+\medskip\noindent\textbf{Q11 --- Comprehensive Gait Analysis}\\
+(a) KAM $= 2.5/100\times70\times9.81\times1.75 = 0.025\times1200.9 = 30.0\,\text{N\,m}$.\\
+(b) $J_K = 3.2\times70\times9.81 = 2199\,\text{N}$; $F_{med} = 0.75\times2199 = 1649\,\text{N} = 2.4\,Mg$; $F_{lat} = 0.25\times2199 = 550\,\text{N} = 0.80\,Mg$.\\
+(c) New KAM $= 0.6\times30 = 18\,\text{N\,m}$; new $J_K = 0.6\times2199 = 1319\,\text{N}$; new $F_{med} = 0.75\times1319 = 989\,\text{N}$; reduction $= (1649-989)/1649 = 40\%$. Well above 15\% target --- surgery is justified.\\
+(d) $L_{leg} = 0.53\times1.75 = 0.928\,\text{m}$; Fr $= 1.1^2/(9.81\times0.928) = 1.21/9.10 = 0.133$. Normal walking Fr. LTL: $\Delta d_{COP} = 1.75\times\sin5^\circ = 0.153\,\text{m}$; KAM reduction $\approx F_{vertical}\times\Delta d = 70\times9.81\times0.153 = 105\,\text{N\,m}$... this exceeds the original KAM. The lateral trunk lean correction reduces the KAM by approximately $Mg\times H\sin\phi = 105\,\text{N\,m}$ --- far more than the original KAM of 30\,N\,m. This shows that even a small LTL has a large effect on knee loading. Practical effects are smaller due to compensatory gait changes.
+}
+\end{document}

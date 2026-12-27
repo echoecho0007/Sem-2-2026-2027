@@ -1,0 +1,538 @@
+% ELL1000 — Chapter 4: AC Circuit Analysis
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}},per-mode=symbol}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textbf{ELL1000} — Introduction to Electrical Engineering}
+\fancyhead[R]{\small IIT Delhi}
+\fancyfoot[L]{\small Chapter 4 Practice Sheet}
+\fancyfoot[C]{\small\textit{For Academic Use Only}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+
+\newcommand{\qmarks}[1]{\hfill[\textit{#1 marks}]}
+\newcommand{\qdiff}[1]{\quad\textbf{[#1]}}
+\newcommand{\qref}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\separator}{\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}}
+\newcounter{qnum}
+\newcommand{\question}[3]{\refstepcounter{qnum}\vspace{8pt}\noindent\textbf{Question \theqnum.}\qdiff{#1}\qmarks{#2}\\[3pt]#3}
+
+\begin{document}
+
+\begin{center}
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+{\normalsize Department of Electrical Engineering}\\[6pt]
+\rule{\linewidth}{1pt}\\[4pt]
+{\LARGE\textbf{ELL1000 — Introduction to Electrical Engineering}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 4}}\\[2pt]
+{\large\textit{AC Circuit Analysis}}\\[4pt]
+\rule{\linewidth}{1pt}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Questions:} 13 &\textbf{Total Marks:} 103 &\textbf{Difficulty:} Hard -- Very Hard\\[2pt]
+\multicolumn{3}{l}{\textbf{Textbook:} Hughes 10th ed., Ch.\ 9--15 (\S\S{}9.1--15.9)}
+\end{tabular}
+\end{center}
+\vspace{2pt}
+\noindent\textit{Difficulty: \textbf{[H]} Hard\quad\textbf{[VH]} Very Hard}
+\separator
+
+%--- Q1 -----------------------------------------------------------
+\question{H}{7}{%
+An alternating voltage is given by $v(t) = 325\sin(314t + \pi/6)$ V.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Identify the \textbf{peak value}, \textbf{angular frequency},
+        \textbf{frequency}, \textbf{period} and \textbf{phase angle}.
+  \item Calculate the \textbf{RMS value} and the \textbf{average value}
+        over a full cycle.
+  \item Find the \textbf{form factor} and \textbf{peak factor}
+        (crest factor) for this waveform.
+  \item At $t = \SI{3}{\milli\second}$, calculate the instantaneous
+        voltage. State the phase relationship of this voltage relative
+        to $i(t) = 10\sin(314t - \pi/4)$ A.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 9 (\S\S{}9.1--9.10, pp.\ 198--216); adapted.}
+}
+
+\separator
+
+%--- Q2 -----------------------------------------------------------
+\question{H}{8}{%
+A series RLC circuit has $R = \SI{40}{\ohm}$,
+$L = \SI{0.15}{\henry}$ and $C = \SI{80}{\micro\farad}$.
+It is connected to a \SI{200}{\volt} RMS, \SI{50}{\hertz} supply.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,2) to[sV,l=$200\,\text{V rms}$] (0,0) node[ground]{};
+  \draw (0,2) to[R,l=$R{=}40\,\Omega$] (2.5,2)
+        to[L,l=$L{=}0.15\,\text{H}$] (5,2)
+        to[C,l=$C{=}80\,\mu\text{F}$] (7,2)
+        -- (7,0) node[ground]{};
+  \draw (7,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate $X_L$, $X_C$ and the net reactance $X = X_L - X_C$.
+  \item Find the impedance magnitude $|Z|$ and phase angle $\phi$.
+  \item Determine the RMS current $I$ and the phase angle of $I$
+        relative to the supply voltage.
+  \item Calculate the voltage drops $V_R$, $V_L$, $V_C$ across each
+        element and verify by phasor addition:
+        $\sqrt{V_R^2+(V_L-V_C)^2} = V_S$.
+  \item Find the \textbf{active power} $P$, \textbf{reactive power} $Q$
+        and \textbf{apparent power} $S$. State the power factor.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 10 (\S\S{}10.1--10.11, pp.\ 223--236); adapted.}
+}
+
+\separator
+
+%--- Q3 -----------------------------------------------------------
+\question{VH}{10}{%
+A parallel RLC circuit has $R = \SI{200}{\ohm}$,
+$L = \SI{0.5}{\henry}$ and $C = \SI{50}{\micro\farad}$
+connected across a \SI{120}{\volt} RMS, \SI{50}{\hertz} supply.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,2) to[sV,l=$120\,\text{V}$] (0,0) node[ground]{};
+  \draw (0,2) -- (1.5,2);
+  \draw (1.5,2) to[R,l=$R$] (1.5,0) node[ground]{};
+  \draw (3,2) to[L,l=$L$] (3,0) node[ground]{};
+  \draw (4.5,2) to[C,l=$C$] (4.5,0) node[ground]{};
+  \draw (1.5,2) -- (4.5,2);
+  \draw (4.5,0) -- (0,0);
+  \fill (1.5,2) circle(2pt); \fill (3,2) circle(2pt); \fill (4.5,2) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the branch currents $I_R$, $I_L$, $I_C$
+        (phasor form: magnitude and angle).
+  \item Find the \textbf{total supply current} $\mathbf{I}_S$
+        by phasor summation. State the magnitude and phase angle.
+  \item Calculate the total \textbf{admittance} $Y = G + jB$
+        of the parallel combination.
+  \item Determine the active power, reactive power and power factor.
+  \item Find the value of additional capacitance to be connected in
+        parallel to bring the power factor to \textbf{unity}.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 11 (\S\S{}11.1--11.5, pp.\ 244--255); adapted.}
+}
+
+\separator
+
+%--- Q4 -----------------------------------------------------------
+\question{VH}{10}{%
+Using \textbf{complex (phasor) notation}, analyse the following
+AC circuit. $Z_1 = (5 + j8)\,\Omega$, $Z_2 = (10 - j6)\,\Omega$,
+$Z_3 = j15\,\Omega$; supply $\mathbf{V}_S = 100\angle{0°}$ V (RMS).
+$Z_1$ is in series with the parallel combination of $Z_2$ and $Z_3$.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.85,transform shape]
+  \draw (0,2) to[sV,l=$100\angle 0°$] (0,0) node[ground]{};
+  \draw (0,2) to[generic,l=$Z_1$] (3,2);
+  \draw (3,2) to[generic,l=$Z_2$] (3,0) node[ground]{};
+  \draw (3,2) -- (5,2) to[generic,l=$Z_3$] (5,0) node[ground]{};
+  \draw (5,0) -- (0,0);
+  \fill (3,2) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate $Z_2 \| Z_3$ using complex arithmetic.
+  \item Find the total impedance $Z_\text{total} = Z_1 + (Z_2\|Z_3)$.
+  \item Determine the supply current $\mathbf{I}_S = \mathbf{V}_S/Z_\text{total}$.
+  \item Find the voltage $\mathbf{V}_{BC}$ across the parallel combination.
+  \item Determine the branch currents $\mathbf{I}_2$ and $\mathbf{I}_3$.
+  \item Calculate the \textbf{complex power} $\mathbf{S} = \mathbf{V}_S \mathbf{I}_S^*$
+        and identify active, reactive and apparent power.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 13 (\S\S{}13.1--13.12, pp.\ 274--292); adapted.}
+}
+
+\separator
+
+%--- Q5 -----------------------------------------------------------
+\question{H}{8}{%
+A coil of resistance $R_\text{coil} = \SI{8}{\ohm}$ and inductance
+$L = \SI{40}{\milli\henry}$ is connected in series with a capacitor
+$C = \SI{300}{\micro\farad}$ and resistor $R = \SI{12}{\ohm}$
+across a \SI{100}{\volt} RMS variable-frequency supply.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the \textbf{resonant frequency} $f_0$ of the
+        series combination.
+  \item At resonance, find the impedance, current, and
+        \textbf{voltage magnification} $Q_s = V_L/V_S$ (or $V_C/V_S$).
+        (Use $Q_s = \omega_0 L / R_\text{total}$.)
+  \item Calculate the \textbf{bandwidth} $B = f_0/Q_s$ and the
+        \textbf{half-power frequencies} $f_1$ and $f_2$.
+  \item At $f = 2f_0$, calculate the impedance and current.
+        Compare with resonance.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 14 (\S\S{}14.1--14.15, pp.\ 299--315); adapted.}
+}
+
+\separator
+
+%--- Q6 -----------------------------------------------------------
+\question{H}{8}{%
+A parallel LC circuit (\textbf{tank circuit}) has an inductor
+of $L = \SI{200}{\micro\henry}$, coil resistance $r = \SI{5}{\ohm}$,
+and $C = \SI{200}{\pico\farad}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{resonant frequency} $f_r$
+        (use $f_r \approx 1/(2\pi\sqrt{LC})$ as an approximation
+        and also the more exact expression
+        $f_r = \tfrac{1}{2\pi}\sqrt{\tfrac{1}{LC}-\tfrac{r^2}{L^2}}$).
+  \item At resonance, find the \textbf{dynamic resistance}
+        $R_D = L/(Cr)$ and state its physical meaning.
+  \item Calculate the \textbf{Q-factor} of the tank circuit
+        at resonance.
+  \item Explain why a high-Q parallel resonant circuit presents
+        a very high impedance at resonance and state two
+        practical applications of this property.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 14 (\S\S{}14.7--14.15, pp.\ 305--315); adapted.}
+}
+
+\separator
+
+%--- Q7 -----------------------------------------------------------
+\question{H}{7}{%
+A single-phase load draws \SI{10}{\kilo\watt} at a lagging power
+factor of 0.65 from a \SI{230}{\volt} RMS, \SI{50}{\hertz} supply.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Find the \textbf{supply current} $I_S$ and its phase angle.
+  \item Calculate the \textbf{reactive power} $Q$ and the
+        \textbf{apparent power} $S$.
+  \item Determine the value of capacitor to be connected
+        \textbf{in parallel} with the load to correct the power
+        factor to \textbf{0.90 lagging}.
+  \item After correction, find the new supply current and
+        compare with the original. Comment on the economic benefit.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 12 (\S\S{}12.5--12.9, pp.\ 266--271); adapted.}
+}
+
+\separator
+
+%--- Q8 -----------------------------------------------------------
+\question{VH}{10}{%
+Apply \textbf{nodal analysis} in the phasor domain to find
+the node voltage $\mathbf{V}_A$ in the circuit below.
+$\mathbf{V}_S = 50\angle{0°}$ V, $Z_1 = j10\,\Omega$,
+$Z_2 = (8+j6)\,\Omega$, $Z_3 = -j20\,\Omega$,
+$\mathbf{I}_S = 2\angle{90°}$ A (upward).
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,0) node[ground]{} to[sV,l=$\mathbf{V}_S$] (0,3)
+        to[generic,l=$Z_1$] (3.5,3) node[above]{A};
+  \draw (3.5,3) to[generic,l=$Z_2$] (3.5,0) node[ground]{};
+  \draw (3.5,3) to[generic,l=$Z_3$] (7,3) -- (7,0) node[ground]{};
+  \draw (3.5,0) to[isource,l_=$\mathbf{I}_S$] (3.5,1.5);
+  \draw[->] (3.5,1.5) -- (3.5,2.8);
+  \fill (3.5,3) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Note that $\mathbf{V}_S$ fixes the left-node voltage at
+        $50\angle{0°}$ V. Apply KCL at node A, using phasor
+        admittances $Y_k = 1/Z_k$, to write one complex equation
+        in $\mathbf{V}_A$.
+  \item Solve for $\mathbf{V}_A$ in rectangular and polar form.
+  \item Find the currents $\mathbf{I}_1$, $\mathbf{I}_2$, $\mathbf{I}_3$.
+  \item Verify KCL at node A: $\mathbf{I}_1 + \mathbf{I}_S = \mathbf{I}_2 + \mathbf{I}_3$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 15 (\S\S{}15.2--15.9, pp.\ 322--343); adapted.}
+}
+
+\separator
+
+%--- Q9 -----------------------------------------------------------
+\question{H}{8}{%
+Apply \textbf{Thévenin's theorem} in the AC phasor domain to
+find the current in a load $Z_L = (6+j8)\,\Omega$ connected
+between terminals P--Q.
+$\mathbf{E} = 100\angle{0°}$ V, $Z_A = (4+j3)\,\Omega$,
+$Z_B = (8-j6)\,\Omega$, $Z_C = j12\,\Omega$
+($Z_A$ in series with source; $Z_B$ across source--$Z_A$ junction;
+$Z_C$ from that junction to P; Q is ground).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Find $\mathbf{V}_\text{Th}$ (open-circuit voltage at P--Q).
+  \item Find $Z_\text{Th}$ by deactivating the source.
+  \item Determine the load current $\mathbf{I}_L$ and load power $P_L$.
+  \item For what load $Z_L = R_L + jX_L$ is \textbf{maximum power
+        transferred}? State the condition for AC maximum power transfer.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 15 (\S\S{}15.4--15.6, pp.\ 328--335); adapted.}
+}
+
+\separator
+
+%--- Q10 -----------------------------------------------------------
+\question{H}{7}{%
+A consumer load consists of:
+(i) a \SI{4}{\kilo\watt} heating element (purely resistive),
+(ii) a \SI{3}{\kilo\watt} induction motor at power factor 0.75 lagging,
+(iii) a \SI{2}{\kilo\volt\ampere} reactive capacitive load
+      (purely capacitive, absorbs reactive power).
+All are connected in parallel across a \SI{240}{\volt} supply.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Determine the active power $P$, reactive power $Q$
+        (lagging positive) and apparent power $S$ of each load.
+  \item Find the total $P$, $Q$ and $S$ of the combined load.
+  \item Calculate the \textbf{overall power factor} and supply current.
+  \item Determine the additional capacitive VAR required to bring
+        the power factor to unity, and the capacitor value at \SI{50}{\hertz}.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 12 (\S\S{}12.1--12.9, pp.\ 260--271); adapted.}
+}
+
+\separator
+
+%--- Q11 -----------------------------------------------------------
+\question{H}{8}{%
+A sinusoidal voltage $v = 150\sin(2000\pi t)$ V is applied to a
+circuit. The resulting current is $i = 6\sin(2000\pi t - 0.6435)$ A
+(phase lag in radians).
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Identify whether the load is inductive or capacitive.
+        Find the power factor.
+  \item Calculate the \textbf{instantaneous power} $p(t) = v(t)\cdot i(t)$
+        and simplify using the product-to-sum identity.
+  \item Find the \textbf{average power}, \textbf{reactive power}
+        and \textbf{apparent power} using the RMS values.
+  \item Show that the average power is consistent with
+        $P = V_\text{rms} I_\text{rms} \cos\phi$.
+  \item Determine the \textbf{complex power} in rectangular form.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 12 (\S\S{}12.1--12.5, pp.\ 260--268); adapted.}
+}
+
+\separator
+
+%--- Q12 -----------------------------------------------------------
+\question{H}{7}{%
+A series RC circuit with $R = \SI{1}{\kilo\ohm}$ and
+$C = \SI{10}{\nano\farad}$ is used as a \textbf{frequency-selective network}.
+The output voltage is taken across the capacitor.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the voltage transfer function
+        $H(j\omega) = V_C/V_S = 1/(1 + j\omega RC)$.
+  \item Find the \textbf{cut-off (half-power) frequency} $f_c$
+        where $|H| = 1/\sqrt{2}$.
+  \item Calculate $|H|$ and $\angle H$ at $f = f_c/10$,
+        $f = f_c$ and $f = 10f_c$.
+  \item Sketch the \textbf{Bode magnitude plot} (dB vs $\log_{10}f$)
+        showing the $-3\,\text{dB}$ point and the $-20\,\text{dB/decade}$
+        roll-off at high frequency.
+  \item State what type of filter this circuit implements and
+        identify one practical application.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 17 (\S\S{}17.1--17.5, pp.\ 359--385); adapted.}
+}
+
+\separator
+
+%--- Q13 -----------------------------------------------------------
+\question{VH}{10}{%
+A \textbf{series RLC circuit} is driven by $v_S(t)=V_m\cos(\omega t)$.
+Derive its complete steady-state current response using phasors and
+impedance, then apply to: $R=\SI{10}{\ohm}$, $L=\SI{25}{\milli\henry}$,
+$C=\SI{10}{\micro\farad}$, $V_m=\SI{100}{\volt}$, $f=\SI{1}{\kilo\hertz}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Show that at resonance ($\omega_0=1/\sqrt{LC}$) the
+        impedance is purely resistive and find $f_0$.
+  \item At $f=\SI{1}{\kilo\hertz}$ (which is \textit{not} the resonant
+        frequency), compute $X_L$, $X_C$, $|Z|$ and $\phi$.
+  \item Find $I_\text{rms}$ and the phasor voltages across
+        $R$, $L$, $C$.
+  \item Note that $V_L$ and $V_C$ can individually exceed $V_S$.
+        Calculate the ratio $V_L/V_S$ and explain this
+        \textbf{voltage magnification} phenomenon physically.
+  \item Determine the \textbf{energy stored} in $L$ and $C$
+        at the instant when the current is at its peak value.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 10 and 14 (\S\S{}10.1--10.11, 14.1--14.15); adapted.}
+}
+
+\separator
+\begin{center}\textit{--- End of Practice Sheet --- See separate Answer Key ---}\end{center}
+
+\newpage
+%==================================================================
+%  ANSWER KEY
+%==================================================================
+\begin{center}
+{\large\textbf{ELL1000 — Chapter 4 Practice Sheet — Answer Key}}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+
+\noindent\textbf{Q1 — Sinusoidal Parameters (7 marks, H)}\\[2pt]
+Peak $V_m=325\,\text{V}$; $\omega=314\,\text{rad/s}$; $f=50\,\text{Hz}$; $T=20\,\text{ms}$; $\phi=+30°$.\\
+$V_\text{rms}=325/\sqrt{2}=\mathbf{229.8\,\text{V}}$; $V_\text{avg}=0$ (full cycle).
+Form factor $=V_\text{rms}/V_\text{avg,half}=229.8/(2\times325/\pi)=229.8/206.9=\mathbf{1.111}$;
+Peak factor $=325/229.8=\mathbf{1.414}$.
+At $t=3\,\text{ms}$: $v=325\sin(314\times0.003+\pi/6)=325\sin(0.942+0.524)=325\sin(1.466)=325\times0.9975=\mathbf{324.2\,\text{V}}$.
+Phase: $v$ leads $i$ by $\pi/6+\pi/4=5\pi/12=75°$.
+
+\separator
+
+\noindent\textbf{Q2 — Series RLC (8 marks, H)}\\[2pt]
+$X_L=2\pi\times50\times0.15=\mathbf{47.12\,\Omega}$; $X_C=1/(2\pi\times50\times80\times10^{-6})=\mathbf{39.79\,\Omega}$.
+$X=47.12-39.79=\mathbf{7.33\,\Omega}$ (inductive).
+$|Z|=\sqrt{40^2+7.33^2}=\sqrt{1653.6}=\mathbf{40.65\,\Omega}$; $\phi=\arctan(7.33/40)=\mathbf{10.38°}$ (lagging current).
+$I=200/40.65=\mathbf{4.92\,\text{A rms}}$.
+$V_R=4.92\times40=\mathbf{196.8\,\text{V}}$; $V_L=4.92\times47.12=\mathbf{231.8\,\text{V}}$; $V_C=4.92\times39.79=\mathbf{195.8\,\text{V}}$.
+Check: $\sqrt{196.8^2+(231.8-195.8)^2}=\sqrt{38730+1296}=\sqrt{40026}=200.1\approx200\,\text{V}$~\checkmark.
+$P=I^2 R=4.92^2\times40=\mathbf{968\,\text{W}}$; $Q=I^2 X=4.92^2\times7.33=\mathbf{177.3\,\text{VAR}}$; $S=VI=200\times4.92=\mathbf{984\,\text{VA}}$; $\text{pf}=\cos10.38°=\mathbf{0.984}$.
+
+\separator
+
+\noindent\textbf{Q3 — Parallel RLC (10 marks, VH)}\\[2pt]
+$I_R=120/200=\mathbf{0.6\angle0°\,\text{A}}$; $X_L=2\pi\times50\times0.5=157.1\,\Omega$; $I_L=120/157.1=\mathbf{0.764\angle{-90°}\,\text{A}}$.
+$X_C=1/(2\pi\times50\times50\times10^{-6})=63.66\,\Omega$; $I_C=120/63.66=\mathbf{1.885\angle{90°}\,\text{A}}$.
+$I_S=I_R+j(I_C-I_L)=0.6+j(1.885-0.764)=0.6+j1.121$. $|I_S|=\sqrt{0.36+1.257}=\sqrt{1.617}=\mathbf{1.272\,\text{A}}$; $\angle=\arctan(1.121/0.6)=\mathbf{61.8°}$ leading (capacitive).
+$Y=0.005-j(0.00637-0.01571)=0.005+j0.00934\,\text{S}$.
+$P=120\times0.6=\mathbf{72\,\text{W}}$; pf$=P/(VI_S)=72/(120\times1.272)=\mathbf{0.471}$ leading.
+To correct to unity: $Q_C=Q_L-Q_C=120^2(1/X_L-1/X_C)=14400(0.00637-0.01571)=-134.5\,\text{VAR}$ net. Add $C'$ such that $I_{C'}=I_L-I_C$ compensates reactive part: $C'=I_{C,\text{extra}}/(V\omega)=(I_L-I_C)_{j-\text{component}}$... additional $C$ to cancel inductive-capacitive imbalance: $C'=(0.764-1.885)/(120\times314.2)$. Net reactive is already capacitive; to reach unity, \textit{reduce} effective $I_C$ by adding inductance or reduce $C$. Numerical check: $Q_\text{net}=-134.5\,\text{VAR}$ (capacitive); need to remove $134.5\,\text{VAR}$: add inductor $X_{L'}: X_{L'}=V^2/Q=14400/134.5=107.1\,\Omega$; $L'=107.1/(100\pi)=0.341\,\text{H}$.
+
+\separator
+
+\noindent\textbf{Q4 — Complex Impedance Analysis (10 marks, VH)}\\[2pt]
+$Z_2\|Z_3=\frac{(10-j6)(j15)}{(10-j6+j15)}=\frac{j150+90}{10+j9}=\frac{(90+j150)}{10+j9}$.
+Multiply by conjugate: $\frac{(90+j150)(10-j9)}{100+81}=\frac{900-j810+j1500+1350}{181}=\frac{2250+j690}{181}=12.43+j3.81\,\Omega$.
+$Z_\text{total}=(5+j8)+(12.43+j3.81)=17.43+j11.81\,\Omega$; $|Z|=\sqrt{303.8+139.5}=\sqrt{443.3}=\mathbf{21.06\,\Omega}$; $\phi=\arctan(11.81/17.43)=34.1°$.
+$\mathbf{I}_S=100/(17.43+j11.81)=100(17.43-j11.81)/443.3=(3.934-j2.665)\,\text{A}$; $|I_S|=\mathbf{4.748\,\text{A}}$.
+$\mathbf{V}_{BC}=\mathbf{I}_S\times(Z_2\|Z_3)=(3.934-j2.665)(12.43+j3.81)$; expand: real$=48.9+10.16=59.1$, imag$=15.0-33.1=-18.1$; $\mathbf{V}_{BC}=(59.1-j18.1)\,\text{V}$.
+$\mathbf{I}_2=\mathbf{V}_{BC}/Z_2=(59.1-j18.1)/(10-j6)$; $\mathbf{I}_3=\mathbf{V}_{BC}/Z_3=(59.1-j18.1)/(j15)$.
+$\mathbf{S}=\mathbf{V}_S\mathbf{I}_S^*=100(3.934+j2.665)=(393.4+j266.5)\,\text{VA}$; $P=\mathbf{393.4\,\text{W}}$; $Q=\mathbf{266.5\,\text{VAR}}$; $S=\mathbf{474.8\,\text{VA}}$.
+
+\separator
+
+\noindent\textbf{Q5 — Series Resonance (8 marks, H)}\\[2pt]
+$R_\text{total}=8+12=20\,\Omega$.
+$f_0=1/(2\pi\sqrt{LC})=1/(2\pi\sqrt{0.04\times300\times10^{-6}})=1/(2\pi\times0.1095)=\mathbf{145.4\,\text{Hz}}$.
+At resonance: $Z=R_\text{total}=20\,\Omega$; $I_0=100/20=\mathbf{5\,\text{A}}$.
+$Q_s=\omega_0 L/R_\text{total}=(2\pi\times145.4\times0.04)/20=36.5/20=\mathbf{1.825}$.
+$V_L=I_0 X_L=5\times36.5=182.5\,\text{V}$; $V_L/V_S=1.825$ (magnification).
+$B=f_0/Q_s=145.4/1.825=\mathbf{79.7\,\text{Hz}}$; $f_1=145.4-39.9=105.5\,\text{Hz}$; $f_2=145.4+39.9=185.3\,\text{Hz}$.
+At $f=2f_0=290.8\,\text{Hz}$: $X_L=73.0\,\Omega$; $X_C=18.2\,\Omega$; $X=54.8\,\Omega$; $|Z|=\sqrt{400+3003}=58.4\,\Omega$; $I=100/58.4=\mathbf{1.712\,\text{A}}$ (vs $5\,\text{A}$ at resonance).
+
+\separator
+
+\noindent\textbf{Q6 — Parallel Resonance (8 marks, H)}\\[2pt]
+$f_r\approx1/(2\pi\sqrt{200\times10^{-6}\times200\times10^{-12}})=1/(2\pi\times2\times10^{-7})=\mathbf{795.8\,\text{kHz}}$.
+Exact: $f_r=\frac{1}{2\pi}\sqrt{\frac{1}{LC}-\frac{r^2}{L^2}}=\frac{1}{2\pi}\sqrt{25\times10^{12}-625\times10^8}=\frac{1}{2\pi}\sqrt{24.994\times10^{12}}\approx\mathbf{795.7\,\text{kHz}}$ (negligible difference for high $Q$).
+$R_D=L/(Cr)=200\times10^{-6}/(200\times10^{-12}\times5)=200\times10^{-6}/10^{-9}=\mathbf{200\,\text{k}\Omega}$.
+$Q=\omega_r L/r=(2\pi\times7.957\times10^5\times200\times10^{-6})/5=1000.1/5=\mathbf{200}$.
+
+\separator
+
+\noindent\textbf{Q7 — Power Factor Correction (7 marks, H)}\\[2pt]
+$\phi_1=\arccos(0.65)=49.46°$. $I_S=P/(V\text{pf})=10000/(230\times0.65)=\mathbf{66.76\,\text{A}}$.
+$Q_1=P\tan\phi_1=10000\times1.169=\mathbf{11690\,\text{VAR}}$; $S_1=P/\text{pf}=\mathbf{15385\,\text{VA}}$.
+Target pf$=0.9$: $\phi_2=\arccos0.9=25.84°$; $Q_2=P\tan25.84°=10000\times0.4843=4843\,\text{VAR}$.
+$Q_C=Q_1-Q_2=11690-4843=\mathbf{6847\,\text{VAR}}$.
+$C=Q_C/(\omega V^2)=6847/(2\pi\times50\times230^2)=6847/16611=\mathbf{412\,\mu\text{F}}$.
+New $I_S=P/(V\times0.9)=10000/(207)=\mathbf{48.3\,\text{A}}$ vs $66.76\,\text{A}$: 27.7\% reduction in current → significant reduction in line losses and conductor size.
+
+\separator
+
+\noindent\textbf{Q8 — AC Nodal Analysis (10 marks, VH)}\\[2pt]
+Left node $=50\angle0°$. KCL at A:
+$(50-V_A)/Z_1+I_S=V_A/Z_2+V_A/Z_3$.
+$Y_1=1/(j10)=-j0.1$; $Y_2=1/(8+j6)=(8-j6)/100=0.08-j0.06$; $Y_3=1/(-j20)=j0.05$.
+$(50-V_A)(-j0.1)+2j=V_A(0.08-j0.06)+V_A(j0.05)$.
+$-j5+j0.1V_A+j2=V_A(0.08-j0.01)$.
+$V_A(0.08-j0.01-j0.1)=-j3$; $V_A(0.08-j0.11)=-j3$.
+$V_A=-j3/(0.08-j0.11)=-j3(0.08+j0.11)/(0.0064+0.0121)=-j3(0.08+j0.11)/0.0185$.
+$=(-j0.24+0.33)/0.0185=(0.33-j0.24)/0.0185=\mathbf{17.84-j12.97\,\text{V}}=\mathbf{22.07\angle{-36.0°}\,\text{V}}$.
+
+\separator
+
+\noindent\textbf{Q9 — AC Thévenin (8 marks, H)}\\[2pt]
+$Z_{A+B}=(4+j3)\|(8-j6)=\frac{(4+j3)(8-j6)}{12-j3}=\frac{32-j24+j24+18}{12-j3}=\frac{50}{12-j3}=\frac{50(12+j3)}{153}=3.922+j0.980\,\Omega$.
+$V_\text{Th}$: voltage divider -- voltage at junction $V_{jn}=100\times Z_B/(Z_A+Z_B)=100\times(8-j6)/(12-j3)=100(8-j6)(12+j3)/153=100(96+j24-j72+18)/153=100(114-j48)/153=74.5-j31.4\,\text{V}$.
+$V_\text{Th}=V_{jn}$ (no current in $Z_C$ under open circuit, so $V_\text{Th}=V_{jn}-$drop in $Z_C$... wait: $Z_C$ is from junction to P, open circuit $\to$ no current in $Z_C$ $\to V_P=V_{jn}$). $V_\text{Th}=74.5-j31.4\,\text{V}$; $|V_\text{Th}|=\mathbf{80.8\,\text{V}}$.
+$Z_\text{Th}=(Z_A\|Z_B)+Z_C=(3.922+j0.980)+j12=3.922+j12.98\,\Omega$.
+$Z_\text{total}=Z_\text{Th}+Z_L=(3.922+6)+j(12.98+8)=9.922+j20.98\,\Omega$; $|Z_T|=23.19\,\Omega$.
+$I_L=80.8/23.19=\mathbf{3.484\,\text{A}}$; $P_L=I_L^2\times6=\mathbf{72.8\,\text{W}}$.
+Max power: $Z_L=Z_\text{Th}^*=(3.922-j12.98)\,\Omega$.
+
+\separator
+
+\noindent\textbf{Q10 — Combined AC Load (7 marks, H)}\\[2pt]
+(i) Heater: $P=4\,\text{kW}$, $Q=0$, $S=4\,\text{kVA}$.
+(ii) Motor: $P=3\,\text{kW}$; $\phi=\arccos0.75=41.4°$; $Q=3\tan41.4°=\mathbf{2.646\,\text{kVAR}}$ lagging; $S=3/0.75=4\,\text{kVA}$.
+(iii) Cap load: $Q=-2\,\text{kVAR}$ (leading; absorbs $-2\,\text{kVAR}$), $P=0$, $S=2\,\text{kVA}$.
+Total: $P=7\,\text{kW}$; $Q=0+2.646-2=\mathbf{0.646\,\text{kVAR}}$ lagging; $S=\sqrt{49+0.418}=\mathbf{7.030\,\text{kVA}}$.
+pf$=P/S=7/7.030=\mathbf{0.996}$ lagging (nearly unity already!).
+$I_S=S/V=7030/240=\mathbf{29.3\,\text{A}}$.
+To reach unity: remove remaining $646\,\text{VAR}$; $C=Q/(V^2\omega)=646/(57600\times314.2)=\mathbf{35.7\,\mu\text{F}}$.
+
+\separator
+
+\noindent\textbf{Q11 — Instantaneous and Average Power (8 marks, H)}\\[2pt]
+Phase lag $0.6435\,\text{rad}=36.87°$; load is \textbf{inductive}; pf$=\cos36.87°=\mathbf{0.80}$.
+$p(t)=150\sin(\omega t)\times6\sin(\omega t-36.87°)=900\sin\omega t\sin(\omega t-36.87°)=450[\cos(36.87°)-\cos(2\omega t-36.87°)]$.
+$P=\tfrac{1}{2}V_m I_m\cos\phi=\tfrac{1}{2}\times150\times6\times0.8=\mathbf{360\,\text{W}}$.
+$V_\text{rms}=150/\sqrt{2}=106.1\,\text{V}$; $I_\text{rms}=6/\sqrt{2}=4.243\,\text{A}$.
+$P=106.1\times4.243\times0.8=\mathbf{360\,\text{W}}$~\checkmark.
+$Q=V_\text{rms}I_\text{rms}\sin36.87°=106.1\times4.243\times0.6=\mathbf{270\,\text{VAR}}$; $S=\mathbf{450\,\text{VA}}$.
+$\mathbf{S}=P+jQ=(360+j270)\,\text{VA}$.
+
+\separator
+
+\noindent\textbf{Q12 — RC Low-pass Filter (7 marks, H)}\\[2pt]
+$H(j\omega)=1/(1+j\omega RC)$. $f_c=1/(2\pi RC)=1/(2\pi\times10^3\times10^{-8})=\mathbf{15.92\,\text{kHz}}$.
+At $f_c/10$: $|H|=1/\sqrt{1+0.01}\approx\mathbf{0.995}$ ($-0.044\,\text{dB}$); $\angle=-\arctan(0.1)=-5.7°$.
+At $f_c$: $|H|=1/\sqrt{2}=\mathbf{0.707}$ ($-3\,\text{dB}$); $\angle=-45°$.
+At $10f_c$: $|H|=1/\sqrt{101}\approx\mathbf{0.0995}$ ($-20.1\,\text{dB}$); $\angle=-84.3°$.
+Low-pass filter; applications: audio noise removal, anti-aliasing before ADC.
+
+\separator
+
+\noindent\textbf{Q13 — RLC Magnification (10 marks, VH)}\\[2pt]
+$f_0=1/(2\pi\sqrt{0.025\times10\times10^{-6}})=1/(2\pi\times5\times10^{-4})=\mathbf{318.3\,\text{Hz}}$.
+At $f=1\,\text{kHz}$: $X_L=2\pi\times1000\times0.025=\mathbf{157.1\,\Omega}$; $X_C=1/(2\pi\times1000\times10^{-5})=\mathbf{15.92\,\Omega}$; $X=141.2\,\Omega$; $|Z|=\sqrt{100+19937}=\mathbf{141.6\,\Omega}$; $\phi=\arctan(141.2/10)=\mathbf{86.0°}$.
+$I_\text{rms}=(100/\sqrt{2})/141.6=\mathbf{0.4998\,\text{A}}$; $V_L=I\times157.1=\mathbf{78.6\,\text{V rms}}$; $V_C=I\times15.92=\mathbf{7.96\,\text{V rms}}$; $V_R=I\times10=\mathbf{5.0\,\text{V rms}}$.
+$V_L/V_S=78.6/(100/\sqrt{2})=78.6/70.7=\mathbf{1.11}$ (magnification: inductance voltage exceeds source!).
+At peak current $I_m=0.4998\sqrt{2}=0.7069\,\text{A}$: $W_L=\tfrac{1}{2}LI_m^2=\tfrac{1}{2}\times0.025\times0.5=\mathbf{6.25\,\text{mJ}}$; $W_C=\tfrac{1}{2}C V_{C,m}^2=\tfrac{1}{2}\times10^{-5}\times(7.96\sqrt{2})^2=\tfrac{1}{2}\times10^{-5}\times127=\mathbf{0.635\,\text{mJ}}$.
+
+\vspace{10pt}
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\end{document}

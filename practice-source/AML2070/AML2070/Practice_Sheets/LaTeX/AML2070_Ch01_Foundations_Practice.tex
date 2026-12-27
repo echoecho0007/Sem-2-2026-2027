@@ -1,0 +1,1089 @@
+\documentclass[12pt,a4paper]{article}
+
+%% --- Packages ---------------------------------------------------------------
+\setlength{\headheight}{14.5pt}
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}          % Times-style serif mathematics
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,
+                decorations.markings,shapes.geometric,angles,quotes,
+                decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{wrapfig}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+
+%% --- Typography & spacing ---------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\renewcommand{\baselinestretch}{1.10}
+
+%% --- Header / Footer --------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textit{AML2070 --- Biomechanics}}
+\fancyhead[R]{\small\textit{Chapter 1: Biomechanics Foundations}}
+\fancyfoot[C]{\small Page~\thepage~of~\pageref{LastPage}}
+\fancyfoot[R]{\small IIT Delhi, Sem\,II 2026--27}
+
+%% --- Difficulty / Marks helper macros ---------------------------------------
+\newcommand{\qinfo}[2]{\hfill[\,#1\;$\bullet$\;#2\,]}
+%  Usage: \qinfo{Hard}{8 marks}
+
+%% --- Thin rule between questions --------------------------------------------
+\newcommand{\qsep}{\par\vspace{4pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}\par}
+
+%% --- TikZ styles -------------------------------------------------------------
+\tikzset{
+  force/.style={-{Stealth[length=7pt]}, thick, black},
+  axis/.style={-{Stealth[length=5pt]}, thin, gray},
+  bone/.style={thick, fill=gray!15, draw=black},
+  spring/.style={decorate,
+     decoration={coil,aspect=0.4,segment length=4pt,amplitude=4pt}},
+  dashpot/.style={thick},
+}
+
+%% --- Title block -------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+{\large \textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+{\small Department of Applied Mechanics}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large \textbf{AML2070 --- BIOMECHANICS}}\\[2pt]
+{\normalsize Practice Sheet \#1\quad|\quad
+ Chapter 1: Biomechanics Foundations and Mechanical Language}\\[2pt]
+{\small Semester II, 2026--27\quad|\quad Total Marks: 94\quad|\quad Questions: 12}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+
+\smallskip
+\noindent
+\textbf{Instructions.}
+Answer all questions. Part marks are awarded for correct method.
+Clearly state all assumptions, free-body diagrams and sign conventions.
+Give numerical answers to three significant figures with correct SI units.
+Solutions are compiled separately.
+
+\medskip
+\noindent
+\textbf{Textbook references.}
+(A)~C.\,R.~Ethier and C.\,A.~Simmons, \textit{Introductory Biomechanics: From Cells to Organisms}, Cambridge University Press, 2007.
+(B)~T.\,K.~Uchida and S.\,L.~Delp, \textit{Biomechanics of Movement}, MIT Press, 2021.
+
+\bigskip
+
+%% ==============================================================================
+%% QUESTION 1
+%% ==============================================================================
+\noindent\textbf{1.}\quad
+\textit{The Forearm as a Biological Lever System.}\quad
+\textsc{[Ref.~A, \S{}8.4.2]}
+\qinfo{Hard}{8 marks}
+
+A person holds a dumbbell of weight $W = 90\,\text{N}$ in the hand with the forearm
+in the horizontal position (see Fig.\,\ref{fig:elbow}).
+The combined weight of the forearm and hand is $W_f = 18\,\text{N}$, acting through
+the forearm centre of mass located $a = 15\,\text{cm}$ from the elbow joint centre~$O$.
+The dumbbell is held at $b = 30\,\text{cm}$ from $O$.
+The biceps brachii tendon inserts at $c = 4.5\,\text{cm}$ from~$O$ and exerts a force $F_B$
+at angle $\theta = 80^\circ$ above the horizontal forearm.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  %% Forearm bone
+  \fill[gray!20,draw=black,rounded corners=3pt]
+        (0,-0.18) rectangle (10.5,0.18);
+  %% Elbow pivot
+  \fill[black] (0,0) circle (5pt);
+  \node[below=6pt] at (0,0) {$O$};
+  %% Biceps insertion
+  \draw[dashed, gray] (1.35,0.18) -- (1.35,2.4);
+  \draw[force, blue!70!black] (1.35,0.18) -- ++(80:2.3)
+        node[right,black] {$F_B$};
+  \draw[gray,thin] (1.35,0.5) arc(90:170:0.32);
+  \node[above left=-1pt,gray,font=\small] at (1.0,0.72) {$\theta$};
+  %% Dimension c
+  \draw[<->,thin,gray] (0,-0.5) -- (1.35,-0.5)
+        node[midway,below,font=\scriptsize] {$c$};
+  %% Forearm CG arrow
+  \draw[force, red!70!black] (4.5,-0.18) -- ++(0,-1.3)
+        node[below,black] {$W_f$};
+  %% Dimension a
+  \draw[<->,thin,gray] (0,-1.0) -- (4.5,-1.0)
+        node[midway,below,font=\scriptsize] {$a$};
+  %% Dumbbell / weight
+  \fill[black!80] (9.0,-0.4) rectangle (10.5,0.4);
+  \node[right,font=\small] at (10.5,0) {Dumbbell};
+  \draw[force, red!70!black] (9.75,-0.4) -- ++(0,-1.6)
+        node[below,black] {$W$};
+  %% Dimension b
+  \draw[<->,thin,gray] (0,-1.9) -- (9.0,-1.9)
+        node[midway,below,font=\scriptsize] {$b$};
+  %% Joint reaction
+  \draw[force, green!50!black] (0,0) -- ++(200:1.5)
+        node[below left,black] {$\mathbf{J}$};
+  %% x--y axes
+  \draw[axis] (-0.5,0) -- (-0.5,0.8) node[left,font=\scriptsize] {$y$};
+  \draw[axis] (-0.5,0) -- (0.3,0) node[below,font=\scriptsize] {$x$};
+\end{tikzpicture}
+\caption{Free-body diagram of the forearm--hand system for Question~1.
+  Dashed line shows the insertion point of the biceps tendon.}
+\label{fig:elbow}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item Write the equilibrium equations for the forearm.
+        Taking moments about $O$, determine the biceps muscle force~$F_B$.
+  \item Calculate the two Cartesian components ($J_x$,\,$J_y$) of the
+        joint reaction force~$\mathbf{J}$ at the elbow, and find its magnitude
+        and direction.
+  \item The physiological cross-sectional area (PCSA) of the biceps is
+        $12.3\,\text{cm}^2$ and the specific tension of skeletal muscle is
+        $f_s = 20\,\text{N/cm}^2$.
+        Does the computed $F_B$ exceed the maximum force the biceps can
+        generate? Comment on the physiological validity of this model.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 2
+%% ==============================================================================
+\noindent\textbf{2.}\quad
+\textit{Stress, Strain, and Structural Stiffness of Cortical Bone.}\quad
+\textsc{[Ref.~A, \S{}9.3]}
+\qinfo{Hard}{7 marks}
+
+The midshaft femur is modelled as a hollow circular cylinder (Fig.\,\ref{fig:bone})
+with outer radius $r_o = 15\,\text{mm}$, inner radius $r_i = 8\,\text{mm}$, and
+length $L = 420\,\text{mm}$.
+During normal gait, the peak compressive axial load is $F = 2400\,\text{N}$.
+The longitudinal elastic modulus of cortical bone is $E = 17\,\text{GPa}$ and the
+longitudinal Poisson ratio is $\nu = 0.30$.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  %% Outer ellipse top
+  \draw[thick,fill=gray!20] (0,0) ellipse (1.5 and 0.45);
+  %% Cylinder walls
+  \draw[thick,fill=gray!20] (-1.5,0) -- (-1.5,-3.6) arc(180:360:1.5 and 0.45) -- (1.5,0)
+        arc(0:180:1.5 and 0.45);
+  %% Inner hole top
+  \draw[thick,fill=white] (0,0) ellipse (0.8 and 0.24);
+  %% Inner hole bottom (visible part)
+  \draw[thick,dashed] (-0.8,-3.6) arc(180:360:0.8 and 0.24);
+  \draw[thick] (-0.8,-3.6) arc(180:0:0.8 and 0.24);
+  %% Dimension lines
+  \draw[<->,thin] (0,0) -- (1.5,0) node[midway,above,font=\scriptsize] {$r_o$};
+  \draw[<->,thin] (0,0) -- (0.8,0.0) node[midway,below,font=\scriptsize] {$r_i$};
+  \draw[<->,thin] (2.0,0) -- (2.0,-3.6) node[midway,right,font=\scriptsize] {$L$};
+  %% Force arrows
+  \draw[force, blue!70!black] (0,0.6) -- (0,0.0)  node[above left,black,font=\small] at (0,0.75) {$F$};
+  \draw[force, blue!70!black] (0,-4.2) -- (0,-3.6) node[below,black,font=\small] {$F$};
+\end{tikzpicture}
+\caption{Hollow-cylinder model of the femoral mid-shaft.
+Compressive axial load $F$ acts along the bone axis.}
+\label{fig:bone}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item Calculate the cross-sectional area~$A$ of the bone wall.
+  \item Determine the average compressive axial stress~$\sigma_{ax}$.
+  \item Compute the axial strain~$\varepsilon_{ax}$ and the lateral (radial) strain
+        $\varepsilon_{lat}$.
+  \item By how much does the femur shorten under this load?
+        Calculate the strain energy~$U$ stored in the bone.
+  \item The structural stiffness of a structure is $k_s = F/\delta$.
+        Compute $k_s$ for this femur model and compare it to the axial stiffness
+        predicted by $k_s = EA/L$.
+        Hence distinguish between \emph{structural stiffness} and \emph{material
+        stiffness} ($E$) in a biomechanical context.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 3
+%% ==============================================================================
+\noindent\textbf{3.}\quad
+\textit{Geometric Scaling of Bone: Galileo's Argument.}\quad
+\textsc{[Ref.~A, Ch.\,1; \S{}9.3]}
+\qinfo{Hard}{8 marks}
+
+Galileo (1638) argued that the bones of large animals must be disproportionately
+thicker than those of small animals. Suppose two mammals are geometrically similar,
+with all linear dimensions scaling as a characteristic body length $L$, so that body
+mass $M \propto L^3$.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item If a weight-bearing bone has cross-sectional area $A \propto L^n$,
+        show that the compressive stress in the bone due to body weight scales as
+        $\sigma \propto L^{3-n}$.
+        For \emph{geometric similarity} ($n = 2$), show that $\sigma \propto L$.
+        Interpret this result: what happens to bone stress as animal size increases
+        under geometric scaling?
+
+  \item For bone stress to remain constant across all body sizes (a biomechanical
+        requirement for safety), determine the required scaling exponent~$n$.
+        Express $A$ as a function of $M$.
+
+  \item A mouse has body mass $M_1 = 25\,\text{g}$ and a horse has body mass
+        $M_2 = 500\,\text{kg}$.
+        \begin{enumerate}[label=(\roman*)]
+          \item Under geometric scaling ($n=2$), by what factor does the
+                compressive bone stress in the horse exceed that in the mouse?
+                Use $L \propto M^{1/3}$.
+          \item Under constant-stress scaling ($n=3$), compute the ratio
+                $A_{\text{horse}}/A_{\text{mouse}}$ and compare it with the
+                geometric-scaling prediction.
+                By what factor does bone area need to exceed the geometric
+                prediction?
+        \end{enumerate}
+
+  \item Empirical measurements of mammalian limb bones yield the allometric
+        relation $A \propto M^{0.73}$.
+        Compare the exponent 0.73 with both $2/3$ (geometric scaling) and 1
+        (constant-stress scaling).
+        What does this imply about the safety factor of bone stress across
+        mammalian body sizes?
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 4
+%% ==============================================================================
+\noindent\textbf{4.}\quad
+\textit{Hip Abductor Force During Single-Leg Stance.}\quad
+\textsc{[Ref.~B, Chs.~6,\,8; Ref.~A, \S{}8.4]}
+\qinfo{Hard}{8 marks}
+
+During single-leg stance on the left leg (e.g., during walking), the pelvis must
+be kept level against the tendency of the unsupported right side to drop.
+The pelvis is modelled as a rigid lever balanced on the left hip joint centre~$O$
+(Fig.\,\ref{fig:hip}).
+
+\textbf{Data:}
+The combined weight of the head, trunk, arms, and right leg (everything
+above the left hip plus the right leg) is $P = 560\,\text{N}$, acting downward with its
+line of action $d_1 = 100\,\text{mm}$ to the \emph{right} of~$O$ (medially).
+The left gluteus medius (hip abductor) exerts a force $F_A$ on the left ilium,
+directed \emph{downward} (approximately vertical), at horizontal distance
+$d_2 = 60\,\text{mm}$ to the \emph{left} of~$O$ (laterally).
+The left hip joint contact force~$\mathbf{J}$ passes through~$O$.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  %% Pelvis outline (simplified)
+  \draw[thick,fill=gray!10,rounded corners=5pt]
+      (-3.5,-0.4) -- (-3.5,1.2) -- (3.5,1.2) -- (3.5,-0.4) -- cycle;
+  \node[font=\small] at (0,0.4) {Pelvis};
+
+  %% Hip joint O (left hip, on the left in the diagram when facing forward)
+  \fill[black] (-1.5,-0.4) circle (5pt);
+  \node[below=5pt,font=\small] at (-1.5,-0.4) {$O$};
+
+  %% d2 --- abductor attachment (lateral to O, i.e., further left)
+  \draw[thin,gray,dashed] (-3.1,-0.4) -- (-3.1,-2.0);
+  \draw[force, blue!70!black] (-3.1,-0.4) -- ++(0,-1.8)
+        node[below,black] {$F_A$};
+  \draw[<->,thin,gray] (-3.1,-1.5) -- (-1.5,-1.5)
+        node[midway,below,font=\scriptsize] {$d_2 = 60\,\text{mm}$};
+
+  %% d1 --- body weight (medial to O, i.e., to the right)
+  \draw[thin,gray,dashed] (1.0,-0.4) -- (1.0,-2.0);
+  \draw[force, red!70!black] (1.0,-0.4) -- ++(0,-1.8)
+        node[below,black] {$P$};
+  \draw[<->,thin,gray] (-1.5,-1.5) -- (1.0,-1.5)
+        node[midway,below,font=\scriptsize] {$d_1 = 100\,\text{mm}$};
+
+  %% Joint reaction
+  \draw[force, green!60!black] (-1.5,-0.4) -- ++(0,1.8)
+        node[above,black] {$\mathbf{J}$};
+
+  %% Femur below
+  \draw[thick,gray!60] (-1.5,-0.4) -- (-1.5,-3.5);
+  \node[right,font=\scriptsize,gray] at (-1.5,-2.0) {Femur (stance leg)};
+
+  %% Labels L / R
+  \node[font=\footnotesize] at (-3.0,0.9) {Lateral (L)};
+  \node[font=\footnotesize] at (2.5,0.9) {Medial (R)};
+\end{tikzpicture}
+\caption{Frontal-plane free-body diagram of the pelvis during left single-leg stance.
+  Lateral is to the left; medial (right-body side) is to the right.
+  $O$ = left hip joint centre.}
+\label{fig:hip}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item By taking moments of force about the hip joint centre~$O$,
+        determine the abductor muscle force~$F_A$.
+  \item Apply vertical force equilibrium to find the magnitude of the hip joint
+        contact force~$\mathbf{J}$ (assumed vertical for this part).
+        Express~$J$ as a multiple of body weight (assume body weight $= P + W_{\text{left leg}}$,
+        with $W_{\text{left leg}} = 90\,\text{N}$).
+  \item Now suppose the abductor force is \emph{not} vertical but acts at
+        $\phi = 15^\circ$ medially from vertical (tilted toward the hip centre).
+        Re-determine~$F_A$ and the components of~$\mathbf{J}$, accounting for this
+        geometry. [\,Hint: resolve $F_A$ into vertical and horizontal components
+        for both moment and force balance.\,]
+  \item Explain why the hip joint contact force substantially exceeds body weight
+        during single-leg stance, and state its clinical relevance for articular
+        cartilage loading and total hip replacement design.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 5
+%% ==============================================================================
+\noindent\textbf{5.}\quad
+\textit{Stiffness, Compliance and Strain Energy of a Muscle--Tendon Unit.}\quad
+\textsc{[Ref.~B, Ch.~5]}
+\qinfo{Hard}{7 marks}
+
+A muscle--tendon unit (MTU) is modelled mechanically as two linear springs in
+series: the contractile--elastic element of the muscle (stiffness $k_m = 8.0\,\text{kN/m}$)
+and the tendon (stiffness $k_t = 50.0\,\text{kN/m}$), as shown in Fig.\,\ref{fig:mtu}.
+An axial tensile force $F = 400\,\text{N}$ is applied to the MTU.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  %% Left wall
+  \fill[pattern=north east lines,draw=black] (-0.3,-0.4) rectangle (0,0.4);
+  \draw[thick] (0,-0.4) -- (0,0.4);
+  %% Muscle spring (left)
+  \draw[spring] (0,0) -- (3.0,0);
+  \node[below=10pt,font=\small] at (1.5,0) {Muscle: $k_m$};
+  %% Junction
+  \fill[black] (3.0,0) circle (3pt);
+  %% Tendon spring (right)
+  \draw[spring] (3.0,0) -- (6.0,0);
+  \node[below=10pt,font=\small] at (4.5,0) {Tendon: $k_t$};
+  %% Applied force
+  \draw[force,blue!70!black] (6.0,0) -- (7.5,0)
+       node[right,black] {$F = 400\,\text{N}$};
+  %% Dimension brace
+  \draw[decorate,decoration={brace,raise=14pt}] (0,0) -- (6,0)
+       node[midway,above=17pt,font=\small] {MTU};
+\end{tikzpicture}
+\caption{Series spring model of the muscle--tendon unit.}
+\label{fig:mtu}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item Derive the equivalent (series) stiffness $k_{eq}$ of the MTU and calculate
+        its numerical value.
+  \item Determine the total elongation~$\delta_{tot}$, the elongation of the muscle
+        element~$\delta_m$, and the elongation of the tendon~$\delta_t$.
+        Verify that $\delta_m + \delta_t = \delta_{tot}$.
+  \item Calculate the strain energy stored in each element and in the
+        MTU as a whole.
+        Verify that $U_m + U_t = U_{tot}$.
+  \item The compliance of a structure is defined as $C = 1/k$.
+        Show analytically that for a series arrangement,
+        $C_{eq} = C_m + C_t$, and verify numerically.
+  \item Explain why tendon compliance is beneficial during cyclical running
+        (i.e., how elastic energy storage in the tendon reduces the metabolic cost
+        of locomotion), drawing on the numerical results of this problem.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 6
+%% ==============================================================================
+\noindent\textbf{6.}\quad
+\textit{Mechanical Advantage and Speed--Force Trade-off in Animal Forelimbs.}\quad
+\textsc{[Ref.~A, \S{}8.4.1]}
+\qinfo{Hard}{7 marks}
+
+Fig.\,\ref{fig:foreleg} shows simplified sketches of the right foreleg of a
+\emph{horse} (specialised for speed) and an \emph{armadillo} (specialised for
+digging). In each animal, the \emph{teres major} muscle inserts into the foreleg
+at the equivalent of the olecranon (elbow) region, with moment arm~$l$ measured
+perpendicular to the muscle line of action from the shoulder centre of rotation~$A$.
+The distance from~$A$ to the foot contact point is~$h$.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  %% ---- HORSE ----
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries] at (1.0,3.8) {Horse};
+    %% Shoulder pivot
+    \fill[black] (1.0,3.0) circle (4pt);
+    \node[right,font=\scriptsize] at (1.0,3.0) {$A$};
+    %% Humerus
+    \draw[bone,thick] (1.0,3.0) -- (1.3,1.5);
+    %% Foreleg
+    \draw[bone,thick] (1.3,1.5) -- (1.5,0.0);
+    \fill[gray!60] (1.0,0) ellipse (0.4 and 0.1);
+    \node[below,font=\scriptsize] at (1.5,0) {Foot};
+    %% Teres major muscle
+    \draw[thick,red!70!black,dashed] (0.2,3.5) -- (1.4,2.0);
+    \node[left,font=\scriptsize,red!70!black] at (0.2,3.5) {Teres major};
+    %% Moment arm l
+    \draw[<->,thin,blue!70!black] (1.0,3.0) -- ++(200:0.6)
+          node[midway,right,font=\scriptsize,blue!70!black] {$l$};
+    %% Distance h
+    \draw[<->,thin] (1.8,0) -- (1.8,3.0)
+          node[midway,right,font=\scriptsize] {$h$};
+    \node[font=\scriptsize] at (1.0,-0.6)
+          {$l = 25\,\text{mm},\;h = 650\,\text{mm}$};
+  \end{scope}
+  %% ---- ARMADILLO ----
+  \begin{scope}[xshift=5.0cm]
+    \node[font=\small\bfseries] at (1.3,3.8) {Armadillo};
+    %% Shoulder pivot
+    \fill[black] (1.3,3.0) circle (4pt);
+    \node[right,font=\scriptsize] at (1.3,3.0) {$A$};
+    %% Humerus (shorter, more horizontal)
+    \draw[bone,thick] (1.3,3.0) -- (0.7,1.8);
+    %% Foreleg (short)
+    \draw[bone,thick] (0.7,1.8) -- (0.8,0.0);
+    \fill[gray!60] (0.5,0) ellipse (0.4 and 0.1);
+    \node[below,font=\scriptsize] at (0.8,0) {Foot};
+    %% Teres major (larger olecranon = larger l)
+    \draw[thick,red!70!black,dashed] (0.2,3.5) -- (0.6,1.9);
+    \node[left,font=\scriptsize,red!70!black] at (0.2,3.5) {Teres major};
+    %% Moment arm l (larger)
+    \draw[<->,thin,blue!70!black] (1.3,3.0) -- ++(210:1.2)
+          node[midway,right,font=\scriptsize,blue!70!black] {$l$};
+    %% Distance h
+    \draw[<->,thin] (1.8,0) -- (1.8,3.0)
+          node[midway,right,font=\scriptsize] {$h$};
+    \node[font=\scriptsize] at (1.0,-0.6)
+          {$l = 90\,\text{mm},\;h = 350\,\text{mm}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Schematic comparison of horse and armadillo forelimbs (after Ethier \&
+  Simmons, Fig.\,8.21).  Dimensions are illustrative; numerical values are
+  given in the sub-captions.}
+\label{fig:foreleg}
+\end{figure}
+
+Assume the knee joint is locked and the inertia of the foreleg is negligible.
+The teres major exerts a force $F_m = 2000\,\text{N}$ in both animals.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item Calculate the mechanical advantage ($l/h$) for each animal.
+  \item By taking moments of force about~$A$, determine the ground reaction
+        force~$F_g$ exerted by the foot of each animal.
+  \item For a teres major contraction velocity $v_m = 150\,\text{mm/s}$,
+        determine the foot velocity~$v_f$ for each animal using the principle of
+        virtual work ($F_g\,v_f = F_m\,v_m$).
+  \item Show that the product $F_g \times v_f = F_m \times v_m$ regardless of
+        the lever geometry, and state the fundamental mechanical principle this
+        embodies.
+  \item Explain qualitatively why the armadillo's skeletal specialisation
+        (larger olecranon process) is well-suited for digging, while the horse's
+        geometry is optimised for fast running.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 7
+%% ==============================================================================
+\noindent\textbf{7.}\quad
+\textit{Harvey's Mass-Balance Argument for Cardiac Circulation.}\quad
+\textsc{[Ref.~A, Ch.\,1; \S{}4.1]}
+\qinfo{Very Hard}{10 marks}
+
+William Harvey (1628) was among the first to use quantitative reasoning to
+deduce that blood circulates continuously.  This problem reconstructs his
+argument and extends it using modern data.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item The resting human heart beats at $f = 72\,\text{beats/min}$ and ejects a
+        stroke volume $SV = 70\,\text{mL/beat}$ of blood from the left ventricle
+        with each beat.
+        Calculate the cardiac output~$Q$ in units of L/min and in L/hour.
+
+  \item Harvey estimated $SV$ from the \emph{entire} left-ventricular volume
+        at end-diastole ($\approx 150\,\text{mL}$) rather than the actual ejected
+        fraction.
+        Using Harvey's (over-)estimate of stroke volume, recalculate~$Q$.
+
+  \item A person who performs light work digests approximately
+        $m_f = 2.5\,\text{kg}$ of food per day.
+        Assuming that all digested food is converted into blood of density
+        $\rho = 1050\,\text{kg/m}^3$, estimate the maximum rate of blood production
+        (in L/hour).
+        Compare this production rate with the two values of~$Q$ computed in~(a)
+        and~(b), and explain Harvey's conclusion.
+
+  \item The \emph{Fick principle} provides a modern measurement of cardiac output:
+        \[
+          Q \;=\; \frac{\dot{V}_{O_2}}{C_a - C_v}
+        \]
+        where $\dot{V}_{O_2} = 0.250\,\text{L/min}$ is the oxygen consumption rate,
+        $C_a = 0.200\,\text{L}_{O_2}/\text{L}_{\text{blood}}$ is the arterial oxygen
+        concentration, and $C_v = 0.150\,\text{L}_{O_2}/\text{L}_{\text{blood}}$ is the
+        mixed venous oxygen concentration.
+        Apply the Fick principle to calculate~$Q$, and compare with the result
+        in~(a).
+
+  \item During aerobic exercise, $\dot{V}_{O_2}$ rises to $3.5\,\text{L/min}$
+        while $C_a - C_v$ widens to $0.16\,\text{L}_{O_2}/\text{L}_{\text{blood}}$.
+        What is the exercise cardiac output?
+        Identify the two physiological mechanisms by which the heart achieves this
+        increase in~$Q$: one involving~$f$, the other involving~$SV$.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 8
+%% ==============================================================================
+\noindent\textbf{8.}\quad
+\textit{Stress Transformation on an Oblique Plane in Bone.}\quad
+\textsc{[Ref.~A, \S{}9.3]}
+\qinfo{Hard}{7 marks}
+
+A cortical-bone specimen of circular cross-section ($d = 20\,\text{mm}$) is
+loaded in pure compression by a uniaxial force $P = 3000\,\text{N}$
+(Fig.\,\ref{fig:oblique}).
+Consider an oblique cross-section whose outward normal makes an angle~$\phi$ with
+the bone axis (the direction of~$P$).
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  %% Bone specimen
+  \draw[bone,thick] (-0.5,-3.0) rectangle (0.5,0.0);
+  %% Oblique plane
+  \draw[thick,red!70!black] (-1.0,-1.5) -- (1.0,-1.5) [rotate around={35:(-0.0,-1.5)}]
+       (-1.0,-1.5) -- (1.0,-1.5);
+  %% Redraw oblique plane correctly
+  \begin{scope}
+  \clip (-1.2,-3.2) rectangle (1.2,0.2);
+  \draw[thick,red!70!black,rotate around={35:(0,-1.5)}] (-1.5,-1.5) -- (1.5,-1.5);
+  \end{scope}
+  %% Normal to oblique plane
+  \draw[-{Stealth[length=5pt]},thin,blue!70!black,rotate around={35:(0,-1.5)}]
+       (0,-1.5) -- (0,-0.5) node[right,font=\scriptsize,black] {$\hat{n}$};
+  %% Angle phi
+  \draw[thin,gray] (0,-1.5) -- (0,-0.5);
+  \draw[gray,thin] (0,-0.9) arc(90:55:0.6)
+       node[right,font=\scriptsize,gray] at (0.15,-0.72) {$\phi$};
+  %% Forces
+  \draw[force,blue!70!black] (0,0.8) -- (0,0)
+       node[above left,black,font=\small] at (0,1.0) {$P$};
+  \draw[force,blue!70!black] (0,-3.8) -- (0,-3.0)
+       node[below,black,font=\small] {$P$};
+  %% Diameter
+  \draw[<->,thin] (-0.5,-3.5) -- (0.5,-3.5)
+       node[midway,below,font=\scriptsize] {$d = 20\,\text{mm}$};
+\end{tikzpicture}
+\caption{Bone specimen under uniaxial compression.
+The oblique cross-section has its outward normal at angle~$\phi$ to the bone axis.}
+\label{fig:oblique}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item Calculate the average axial stress $\sigma_0 = -P/A$ on the transverse
+        cross-section ($\phi = 0$). Identify the sign convention.
+  \item For the oblique section with normal at angle~$\phi$ to the axis, derive
+        expressions for the normal stress~$\sigma_n(\phi)$ and shear
+        stress~$\tau(\phi)$ on that plane in terms of $\sigma_0$ and $\phi$.
+        [\,Use the stress transformation for a 2-D uniaxial state.\,]
+  \item Evaluate $\sigma_n$ and $\tau$ at $\phi = 45^\circ$ and $\phi = 60^\circ$.
+  \item Determine the angle~$\phi^*$ at which $|\tau|$ is maximum and state the
+        maximum shear stress~$\tau_{max}$.
+  \item Bone tends to fracture along oblique planes under compressive loading.
+        Using the results of~(c) and~(d), explain the biomechanical basis for
+        this observation and relate it to the difference between normal and shear
+        failure modes of cortical bone.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 9
+%% ==============================================================================
+\noindent\textbf{9.}\quad
+\textit{Constitutive Behaviour: Linear Elastic vs.\ Nonlinear Soft-Tissue Response.}\quad
+\textsc{[Ref.~A, \S{}9.10]}
+\qinfo{Hard}{8 marks}
+
+The uniaxial stress--strain behaviour of a collagenous soft tissue (such as a
+ligament) is well approximated by the exponential constitutive relation
+\[
+  \sigma(\varepsilon) \;=\; A\!\left(e^{B\varepsilon}-1\right), \qquad \varepsilon \ge 0,
+\]
+where $A$ and $B$ are positive material constants.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item Show that for small strains ($B\varepsilon \ll 1$), this relation reduces to
+        the linear (Hookean) form $\sigma \approx (AB)\,\varepsilon$.
+        Identify the small-strain effective modulus.
+  \item Define and derive the \emph{tangent modulus}
+        $E_t(\varepsilon) = \mathrm{d}\sigma/\mathrm{d}\varepsilon$.
+        Show that $E_t$ increases monotonically with strain, capturing the
+        progressive \emph{stiffening} of the tissue.
+  \item For a knee ligament with $A = 0.5\,\text{MPa}$ and $B = 20$, calculate:
+        \begin{enumerate}[label=(\roman*)]
+          \item $\sigma$ at $\varepsilon = 0.05$ and $\varepsilon = 0.10$.
+          \item $E_t$ at $\varepsilon = 0$ and $\varepsilon = 0.10$.
+        \end{enumerate}
+  \item At $\varepsilon = 0.10$, compare the stress predicted by the nonlinear
+        model with that of the small-strain linear approximation.
+        What is the percentage error of the linear model?
+  \item Sketch a qualitative stress--strain curve indicating the \emph{toe region}
+        (crimped collagen straightening), the \emph{linear region}
+        (taut collagen fibre stretching) and the \emph{failure region}.
+        Relate these regions to the mathematical form of the constitutive equation.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 10
+%% ==============================================================================
+\noindent\textbf{10.}\quad
+\textit{Dynamic Similarity and the Froude Number in Animal Locomotion.}\quad
+\textsc{[Ref.~B, \S{}2.4; Ref.~A, \S{}10.2]}
+\qinfo{Hard}{7 marks}
+
+The dimensionless \emph{Froude number} characterises the dynamic similarity of
+pendulum-like walking gaits:
+\[
+  \mathrm{Fr} \;=\; \frac{v^2}{g\,L},
+\]
+where $v$ is the walking/running speed, $g = 9.81\,\text{m/s}^2$, and $L$ is leg
+length measured from the hip joint to the ground.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item Calculate the Froude number for an adult human ($L = 0.95\,\text{m}$)
+        walking at $v = 1.4\,\text{m/s}$.
+        Is this typical of a walking gait (empirically, $\mathrm{Fr} < 0.5$)?
+
+  \item Experimental data show that animals transition from walking to running
+        at $\mathrm{Fr} \approx 0.5$, independent of body size.
+        Determine the gait-transition speed for
+        \begin{enumerate}[label=(\roman*)]
+          \item an adult elephant with $L_e = 2.0\,\text{m}$, and
+          \item a 4-year-old child with $L_c = 0.5\,\text{m}$.
+        \end{enumerate}
+
+  \item The energetically optimal walking speed (minimum metabolic cost per unit
+        distance) corresponds to $\mathrm{Fr} \approx 0.25$.
+        Find this optimal speed for the human, elephant, and child.
+
+  \item Show that the ratio $v_{\text{opt}}/v_{\text{transition}}$ is a universal
+        constant (independent of~$L$).
+        What is its numerical value?
+
+  \item An adult human walks at $1.4\,\text{m/s}$ and holds the hand of a child
+        ($L_c = 0.5\,\text{m}$).
+        What is the child's Froude number at this speed?
+        Interpret the result biomechanically and explain why the child must
+        increase stride frequency to match the adult's pace.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 11
+%% ==============================================================================
+\noindent\textbf{11.}\quad
+\textit{Viscoelastic Creep and Stress Relaxation in Articular Cartilage.}\quad
+\textsc{[Ref.~A, \S{}9.10.5]}
+\qinfo{Very Hard}{10 marks}
+
+Articular cartilage exhibits viscoelastic behaviour.
+Two common lumped-parameter models are (Fig.\,\ref{fig:viscoelastic}):
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Kelvin--Voigt (KV) model:} a spring (stiffness~$k$) in
+        \emph{parallel} with a dashpot (damping $\eta$).
+  \item \textbf{Maxwell (M) model:} a spring (stiffness~$E_M$) in
+        \emph{series} with a dashpot (damping $\eta_M$).
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.0]
+%% ---- KV Model ----
+\begin{scope}[xshift=0cm]
+  \node[font=\small\bfseries] at (2.5,2.6) {Kelvin--Voigt};
+  %% Left node
+  \fill[black] (0,1.5) circle (3pt);
+  %% Right node
+  \fill[black] (5,1.5) circle (3pt);
+  %% Spring (top path)
+  \draw[thick] (0,1.5) -- (0.5,1.5) -- (0.5,2.5);
+  \draw[spring] (0.5,2.5) -- (3.0,2.5);
+  \draw[thick] (3.0,2.5) -- (3.0,1.5) -- (5,1.5);
+  \node[above=10pt,font=\small] at (1.75,2.5) {$k$};
+  %% Dashpot (bottom path)
+  \draw[thick] (0,1.5) -- (0.5,1.5) -- (0.5,0.5);
+  %% Dashpot box
+  \draw[thick] (0.5,0.5) -- (1.0,0.5); % left stem
+  \draw[thick] (1.0,0.2) rectangle (3.0,0.8);  % cylinder
+  \fill[gray!30] (1.0,0.2) rectangle (3.0,0.8);
+  \draw[thick] (1.5,0.2) -- (1.5,0.8); % piston (stationary end)
+  \draw[thick] (3.0,0.5) -- (3.5,0.5);  % right stem out of cylinder
+  \draw[thick] (3.5,0.5) -- (3.5,1.5) -- (5,1.5);
+  \node[below=5pt,font=\small] at (2.0,0.2) {$\eta$};
+  %% Force arrow
+  \draw[force,blue!70!black] (5.5,1.5) -- (5.0,1.5);
+  \node[right,font=\small] at (5.5,1.5) {$\sigma$};
+\end{scope}
+%% ---- Maxwell Model ----
+\begin{scope}[xshift=7.5cm]
+  \node[font=\small\bfseries] at (2.5,2.0) {Maxwell};
+  %% Series arrangement (single line)
+  \fill[black] (0,1.0) circle (3pt);
+  \draw[spring] (0,1.0) -- (2.0,1.0);
+  \node[above=10pt,font=\small] at (1.0,1.0) {$E_M$};
+  \fill[black] (2.0,1.0) circle (3pt);
+  %% Dashpot
+  \draw[thick] (2.0,1.0) -- (2.5,1.0);
+  \draw[thick] (2.5,0.65) rectangle (4.5,1.35);
+  \fill[gray!30] (2.5,0.65) rectangle (4.5,1.35);
+  \draw[thick] (3.0,0.65) -- (3.0,1.35);
+  \draw[thick] (4.5,1.0) -- (5.0,1.0);
+  \node[below=5pt,font=\small] at (3.5,0.65) {$\eta_M$};
+  \fill[black] (5.0,1.0) circle (3pt);
+  \draw[force,blue!70!black] (5.5,1.0) -- (5.0,1.0);
+  \node[right,font=\small] at (5.5,1.0) {$\sigma$};
+\end{scope}
+\end{tikzpicture}
+\caption{Kelvin--Voigt model (left) and Maxwell model (right).}
+\label{fig:viscoelastic}
+\end{figure}
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item Write the constitutive ODE relating $\sigma(t)$ and $\varepsilon(t)$ for
+        (i) the KV model, and (ii) the Maxwell model.
+  \item \textbf{KV creep:} A constant stress $\sigma(t)=\sigma_0$ (Heaviside step)
+        is applied at $t=0$.
+        Solve the KV constitutive ODE to obtain $\varepsilon(t)$ in terms of
+        $\sigma_0$, $k$ and the \emph{retardation time} $\tau = \eta/k$.
+  \item \textbf{Maxwell relaxation:} A constant strain $\varepsilon(t) = \varepsilon_0$
+        is applied at $t=0$.
+        Solve the Maxwell ODE to obtain $\sigma(t)$, and show that $\sigma\to 0$ as
+        $t\to\infty$.
+        Identify the \emph{relaxation time}~$\tau_M = \eta_M/E_M$.
+  \item For articular cartilage, take $k = 0.5\,\text{MPa}$ and $\eta = 1.5\,\text{MPa\,s}$.
+        A compressive step stress $\sigma_0 = 0.1\,\text{MPa}$ is applied.
+        \begin{enumerate}[label=(\roman*)]
+          \item Find $\tau$.
+          \item Find the initial strain rate ($\dot\varepsilon$ at $t=0^+$).
+          \item Find $\varepsilon$ at $t=\tau$ and $t\to\infty$.
+        \end{enumerate}
+  \item Sketch qualitatively (i) the KV creep curve and (ii) the Maxwell
+        relaxation curve.
+        Explain which model is physically more appropriate for articular cartilage
+        (which maintains a finite equilibrium stiffness under sustained load) and
+        which better describes a purely viscous fluid.
+\end{enumerate}
+
+\qsep
+
+%% ==============================================================================
+%% QUESTION 12
+%% ==============================================================================
+\noindent\textbf{12.}\quad
+\textit{Dimensional Analysis and the Hagen--Poiseuille Law in Microvascular Flow.}\quad
+\textsc{[Ref.~A, \S{}3.2; \S{}4.3]}
+\qinfo{Hard}{7 marks}
+
+For fully developed, laminar, incompressible, Newtonian flow in a rigid circular
+tube of radius~$R$ and length~$L$, the Hagen--Poiseuille relation gives the
+volume flow rate:
+\[
+  Q \;=\; \frac{\pi R^4 \Delta P}{8\,\mu\, L},
+\]
+where $\Delta P$ is the pressure drop across the tube and $\mu$ is dynamic viscosity.
+
+\begin{enumerate}[label=(\alph*), leftmargin=1.6em, itemsep=2pt]
+  \item Verify that the equation is dimensionally consistent using SI base units.
+        Identify the dimensions of each quantity.
+
+  \item Define the hydraulic resistance $\mathcal{R}_{hyd} = \Delta P / Q$ and
+        express it in terms of the vessel parameters $R$, $L$ and $\mu$.
+
+  \item Draw the analogy with Ohm's law ($V = IR$), identifying the hydraulic
+        equivalents of voltage, current, and resistance.
+
+  \item An arteriole has radius $R = 50\,\mu\text{m}$, length $L = 1\,\text{mm}$,
+        and carries blood of viscosity $\mu = 3.5\times 10^{-3}\,\text{Pa\,s}$.
+        \begin{enumerate}[label=(\roman*)]
+          \item Calculate the hydraulic resistance $\mathcal{R}_{hyd}$ of this arteriole.
+          \item For a pressure drop $\Delta P = 5\,\text{mmHg} = 666\,\text{Pa}$,
+                compute the volume flow rate~$Q$.
+          \item The wall shear stress is $\tau_w = R\,\Delta P / (2L)$.
+                Calculate~$\tau_w$ and compare with the typical range of
+                $10$--$30\,\text{Pa}$ reported for arterioles in vivo.
+        \end{enumerate}
+
+  \item The F\aa hr\ae us--Lindqvist effect describes an \emph{apparent} reduction in
+        blood viscosity in vessels with $R < 300\,\mu\text{m}$.
+        If the apparent viscosity in a capillary ($R = 4\,\mu\text{m}$) is
+        $\mu_{app} = 1.2\times 10^{-3}\,\text{Pa\,s}$, by what factor does the
+        actual flow rate exceed the Hagen--Poiseuille prediction (using bulk blood
+        viscosity $\mu = 3.5\times 10^{-3}\,\text{Pa\,s}$) for the same $\Delta P$?
+\end{enumerate}
+
+%% ==============================================================================
+%% PAGE BREAK --- ANSWER KEY
+%% ==============================================================================
+\newpage
+\begin{center}
+{\large \textbf{AML2070 --- Biomechanics}}\\[2pt]
+{\normalsize Practice Sheet \#1\;|\;Chapter 1: Answer Key and Solution Hints}\\[4pt]
+\rule{\linewidth}{0.6pt}
+\end{center}
+
+\smallskip
+{\small
+This key provides final numerical answers and concise solution hints.
+Derivations and sketches are expected to be worked out fully in examination.}
+
+\bigskip
+
+\noindent\textbf{Q1 --- Forearm Lever}
+
+\noindent\textit{Hint.} Take moments about $O$ (elbow centre); then resolve forces.
+
+(a) $\sum M_O = 0$: \quad
+$F_B\sin(80^\circ)\times 4.5 = 18\times 15 + 90\times 30$\\
+$\Rightarrow\; \boxed{F_B = 670\,\text{N}}$
+
+(b) $J_x = F_B\cos80^\circ = 116.3\,\text{N}$;\quad
+$J_y = F_B\sin80^\circ - 18 - 90 = 551.8\,\text{N}$;\quad
+$\boxed{|\mathbf{J}| = 564\,\text{N}}$ at $17.8^\circ$ from vertical.
+
+(c) Max biceps force $= f_s\times \text{PCSA} = 20\times12.3 = 246\,\text{N}$.
+Computed $F_B = 670\,\text{N} > 246\,\text{N}$:
+the single-muscle model overpredicts force (the actual task recruits 4 muscles);
+it underestimates each muscle's individual load.
+
+\medskip
+\noindent\textbf{Q2 --- Bone Stress and Strain}
+
+(a) $A = \pi(r_o^2 - r_i^2) = \pi(225-64) = 505.9\,\text{mm}^2$
+
+(b) $\sigma_{ax} = -F/A = -4.745\,\text{MPa}$ (compressive)
+
+(c) $\varepsilon_{ax} = \sigma_{ax}/E = -2.79\times10^{-4}$;\quad
+$\varepsilon_{lat} = -\nu\,\varepsilon_{ax} = +8.38\times10^{-5}$
+
+(d) $\delta = |\varepsilon_{ax}|\,L = 0.117\,\text{mm}$;\quad
+$U = F^2/(2k_s) = 0.141\,\text{J}$;\quad
+$k_s = EA/L = 17000\times505.9/420 = 20{,}471\,\text{N/mm} = 20.5\,\text{MN/m}$
+
+(e) Structural stiffness $k_s$ depends on geometry ($A$, $L$) and material ($E$).
+Material stiffness ($E$) is a material property independent of geometry.
+
+\medskip
+\noindent\textbf{Q3 --- Geometric Scaling}
+
+(a) $\sigma = Mg/A \propto L^3/L^n = L^{3-n}$.
+For $n=2$: $\sigma\propto L$.
+Horse stress $\gg$ mouse stress if geometrically similar.
+
+(b) Constant stress $\Rightarrow A\propto Mg\propto L^3$, so $n=3$; i.e.\ $A\propto M$.
+
+(c)(i) $L_h/L_m = (500\,000/25)^{1/3} = 272$;\quad
+$\sigma_h/\sigma_m = 272$ (272$\times$ higher stress for geometric similarity).
+
+(c)(ii) Constant-stress: $A_h/A_m = 20{,}000$;\quad
+Geometric: $A_h/A_m = 272^2 = 73{,}984$... 
+
+\noindent\textit{Correction} (using $M_m = 25\,\text{g} = 0.025\,\text{kg}$,
+$M_h = 500\,\text{kg}$, ratio $= 20{,}000$):
+
+$L_h/L_m = 20{,}000^{1/3} = 27.14$;\quad
+Geometric: $A_h/A_m = (27.14)^2 = 736.6$;\quad
+Const-stress: $A_h/A_m = 20{,}000$;\quad excess factor $= 20{,}000/736.6 = 27.14 = L_h/L_m$. \checkmark
+
+(d) Empirical exponent $0.73$ lies between $2/3\approx 0.667$ and $1.0$.
+Bone area grows faster than geometric scaling but slower than stress-parity.
+Larger animals retain slightly elevated bone stress (reduced safety factor).
+
+\medskip
+\noindent\textbf{Q4 --- Hip Abductor}
+
+(a) $\sum M_O = 0$:\quad $F_A\times60 = 560\times100$;\quad
+$\boxed{F_A = 933\,\text{N}}$
+
+(b) Vertical equilibrium: $J = P + F_A = 560+933 = 1493\,\text{N}$;
+body weight $= 560+90 = 650\,\text{N}$;
+$\boxed{J/W = 2.30}$
+
+(c) $F_A$ tilted at $\phi=15^\circ$:
+moment arm of $F_A = d_2\cos\phi = 60\cos15^\circ = 57.96\,\text{mm}$;
+$F_A = 560\times100/57.96 = 965.8\,\text{N}$;
+$J_y = P + F_A\cos\phi = 560+933.3 = 1493$... 
+(full vector calculation yields $J_x = F_A\sin\phi = 965.8\sin15^\circ = 250.0\,\text{N}$;
+$J_y = P + F_A\cos\phi - 0 = 560+933.1 = ...$\;
+see worked solution.)
+
+(d) The abductor muscle force and body weight both load the joint, so $J > W$.
+Clinically important for cartilage wear and prosthesis fixation.
+
+\medskip
+\noindent\textbf{Q5 --- Muscle--Tendon Stiffness}
+
+(a) $k_{eq} = k_m k_t/(k_m+k_t) = 8\times50/58 = 6.897\,\text{kN/m}$
+
+(b) $\delta_{tot} = F/k_{eq} = 400/6897 = 58.0\,\text{mm}$;\quad
+$\delta_m = F/k_m = 50.0\,\text{mm}$;\quad $\delta_t = 8.0\,\text{mm}$;\quad $50+8 = 58$ \checkmark
+
+(c) $U_m = F^2/(2k_m) = 10.0\,\text{J}$;\quad $U_t = 1.60\,\text{J}$;\quad
+$U_{tot} = 11.6\,\text{J}$ \checkmark
+
+(d) $C_{eq}=1/6897=1.449\times10^{-4}$;\quad
+$C_m=1.250\times10^{-4}$;\quad $C_t=0.200\times10^{-4}$;\quad
+$C_m+C_t = 1.450\times10^{-4}\approx C_{eq}$ \checkmark
+
+(e) The tendon stores $U_t = 1.60\,\text{J}$ elastically and returns it on recoil,
+reducing the work the muscle must perform per stride --- analogous to a catapult.
+
+\medskip
+\noindent\textbf{Q6 --- Mechanical Advantage}
+
+(a) Horse: $l/h = 25/650 = 0.0385$;\quad Armadillo: $l/h = 90/350 = 0.257$
+
+(b) Horse: $F_g = (25/650)\times2000 = 76.9\,\text{N}$;\quad
+Armadillo: $F_g = (90/350)\times2000 = 514\,\text{N}$
+
+(c) Horse: $v_f = v_m(h/l) = 150\times26 = 3900\,\text{mm/s} = 3.90\,\text{m/s}$;\quad
+Armadillo: $v_f = 150\times(350/90) = 583\,\text{mm/s} = 0.583\,\text{m/s}$
+
+(d) $F_g\,v_f = F_m\,v_m$ follows from power balance (conservation of energy rate).
+No lever alters the instantaneous power; force and velocity are traded.
+
+\medskip
+\noindent\textbf{Q7 --- Harvey's Mass Balance}
+
+(a) $Q = 72\times70 = 5040\,\text{mL/min} = 5.04\,\text{L/min}$;\quad $=302\,\text{L/hr}$
+
+(b) Harvey's $Q = 72\times150 = 10{,}800\,\text{mL/min} = 648\,\text{L/hr}$
+
+(c) Blood production rate $= 2.5/(24\times1.050) = 0.0992\,\text{L/hr}$;\quad
+Ratio (modern $Q$): $302/0.0992 = 3044\times$; (Harvey's $Q$): $6532\times$.
+Far exceeds food intake $\Rightarrow$ blood must circulate.
+
+(d) $Q_{Fick} = 0.250/(0.200-0.150) = 5.00\,\text{L/min}$ (agrees with (a)).
+
+(e) Exercise $Q = 3.5/0.16 = 21.9\,\text{L/min}$.
+Mechanisms: (1) increased heart rate ($f$); (2) increased stroke volume ($SV$)
+via Frank--Starling mechanism.
+
+\medskip
+\noindent\textbf{Q8 --- Stress Transformation}
+
+(a) $A = \pi(10)^2 = 314.2\,\text{mm}^2$;\quad
+$\sigma_0 = -P/A = -9.549\,\text{MPa}$
+
+(b) $\sigma_n = \sigma_0\cos^2\phi$;\quad
+$\tau = (\sigma_0/2)\sin2\phi$
+
+(c) At $\phi=45^\circ$: $\sigma_n = -4.775\,\text{MPa}$;\quad $\tau = -4.775\,\text{MPa}$\\
+At $\phi=60^\circ$: $\sigma_n = -2.387\,\text{MPa}$;\quad $\tau = -4.135\,\text{MPa}$
+
+(d) $|\tau|_{max}$ at $\phi^* = 45^\circ$;\quad
+$\tau_{max} = |\sigma_0|/2 = 4.775\,\text{MPa}$
+
+(e) The transverse plane sees pure compression (no shear) but the 45\textdegree plane sees maximum shear;
+Haversian osteons are aligned axially so oblique shear fracture is preferred under compressive loading.
+
+\medskip
+\noindent\textbf{Q9 --- Nonlinear Constitutive Behaviour}
+
+(a) $e^{B\varepsilon}\approx1+B\varepsilon$ for $B\varepsilon\ll1$:
+$\sigma\approx A(B\varepsilon) = AB\,\varepsilon$;\quad $E_{small} = AB$.
+
+(b) $E_t = d\sigma/d\varepsilon = AB\,e^{B\varepsilon}$ --- monotonically increasing. \checkmark
+
+(c) At $\varepsilon=0.05$: $\sigma = 0.5(e^1-1) = 0.859\,\text{MPa}$;\quad
+At $\varepsilon=0.10$: $\sigma = 0.5(e^2-1) = 3.195\,\text{MPa}$\\
+$E_t(\varepsilon=0) = 0.5\times20 = 10\,\text{MPa}$;\quad
+$E_t(\varepsilon=0.10) = 10\,e^{2} = 73.9\,\text{MPa}$
+
+(d) Linear: $\sigma_{lin} = AB\,\varepsilon = 10\times0.10 = 1.000\,\text{MPa}$;\quad
+Nonlinear: $3.195\,\text{MPa}$;\quad error $= (3.195-1.000)/3.195\times100 = 68.7\%$.
+
+\medskip
+\noindent\textbf{Q10 --- Froude Number}
+
+(a) $\mathrm{Fr} = 1.4^2/(9.81\times0.95) = 0.210$ (walking range: Fr $<$ 0.5) \checkmark
+
+(b) $v_{tr} = \sqrt{0.5\,gL}$:
+Elephant: $\sqrt{0.5\times9.81\times2.0} = 3.13\,\text{m/s}$;\quad
+Child: $\sqrt{0.5\times9.81\times0.5} = 1.57\,\text{m/s}$
+
+(c) $v_{opt} = \sqrt{0.25\,gL}$:
+Human: $1.53\,\text{m/s}$;\quad Elephant: $2.21\,\text{m/s}$;\quad Child: $1.11\,\text{m/s}$
+
+(d) $v_{opt}/v_{tr} = \sqrt{0.25/0.5} = 1/\sqrt{2} \approx 0.707$
+
+(e) Child at $v=1.4\,\text{m/s}$: $\mathrm{Fr} = 1.4^2/(9.81\times0.5) = 0.400$,
+well above optimal (0.25) and approaching transition (0.5).
+Child is near the gait limit; to match adult speed the child increases stride
+frequency (shorter stride length) rather than stride length.
+
+\medskip
+\noindent\textbf{Q11 --- Viscoelastic Models}
+
+(a) KV: $\sigma = k\varepsilon + \eta\dot\varepsilon$;\quad
+Maxwell: $\dot\varepsilon = \sigma/\eta_M + \dot\sigma/E_M$
+
+(b) KV creep: $\varepsilon(t) = (\sigma_0/k)(1-e^{-t/\tau})$,\quad $\tau = \eta/k$
+
+(c) Maxwell relaxation: $\sigma(t) = E_M\varepsilon_0\,e^{-t/\tau_M}$,\quad $\tau_M = \eta_M/E_M$;\quad $\sigma\to0$ \checkmark
+
+(d) $\tau = 1.5/0.5 = 3.0\,\text{s}$;\quad
+$\dot\varepsilon_0 = \sigma_0/\eta = 0.1/1.5 = 0.0667\,\text{s}^{-1}$;\quad
+$\varepsilon(\tau) = 0.2(1-e^{-1}) = 0.1264$;\quad
+$\varepsilon_\infty = 0.2$
+
+(e) KV retains equilibrium stiffness ($k$) under sustained load $\Rightarrow$ models cartilage.
+Maxwell has zero long-term stiffness $\Rightarrow$ models a viscous fluid.
+
+\medskip
+\noindent\textbf{Q12 --- Hagen--Poiseuille}
+
+(a) $[\pi R^4\Delta P/(8\mu L)] = [\text{m}^4\cdot\text{Pa}] / [\text{Pa\,s\,m}] = \text{m}^3/\text{s}$ \checkmark
+
+(b) $\mathcal{R}_{hyd} = 8\mu L/(\pi R^4)$
+
+(c) $\Delta P\leftrightarrow V$;\quad $Q\leftrightarrow I$;\quad $\mathcal{R}_{hyd}\leftrightarrow R$
+
+(d)(i) $R_{hyd} = 8\times3.5\times10^{-3}\times10^{-3}/(\pi\times(50\times10^{-6})^4)$
+$= 2.8\times10^{-5}/(19.635\times10^{-18}) = 1.426\times10^{12}\,\text{Pa\,s/m}^3$
+
+(ii) $Q = 666/(1.426\times10^{12}) = 4.67\times10^{-10}\,\text{m}^3/\text{s} = 0.467\,\text{nL/s}$
+
+(iii) $\tau_w = R\,\Delta P/(2L) = 50\times10^{-6}\times666/(2\times10^{-3})$
+$= 16.7\,\text{Pa}$ (within typical range) \checkmark
+
+(e) $Q_{actual}/Q_{HP} = \mu/\mu_{app} = 3.5\times10^{-3}/1.2\times10^{-3} = 2.92$.
+Actual flow exceeds HP prediction by factor $\approx 2.9$ due to F\aa hr\ae us--Lindqvist effect.
+
+\end{document}

@@ -1,0 +1,330 @@
+% ELL1000 — Chapter 11: Measurement, Instruments and Practical Integration
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{mathptmx}\usepackage{amsmath,amssymb}\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}},per-mode=symbol}
+\usepackage{circuitikz}\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}\usepackage{booktabs}\usepackage{fancyhdr}
+\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textbf{ELL1000} — Introduction to Electrical Engineering}
+\fancyhead[R]{\small IIT Delhi}
+\fancyfoot[L]{\small Chapter 11 Practice Sheet}\fancyfoot[C]{\small\textit{For Academic Use Only}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+\newcommand{\qmarks}[1]{\hfill[\textit{#1 marks}]}
+\newcommand{\qdiff}[1]{\quad\textbf{[#1]}}
+\newcommand{\qref}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\separator}{\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}}
+\newcounter{qnum}
+\newcommand{\question}[3]{\refstepcounter{qnum}\vspace{8pt}\noindent\textbf{Question \theqnum.}\qdiff{#1}\qmarks{#2}\\[3pt]#3}
+\begin{document}
+\begin{center}
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+{\normalsize Department of Electrical Engineering}\\[6pt]
+\rule{\linewidth}{1pt}\\[4pt]
+{\LARGE\textbf{ELL1000 — Introduction to Electrical Engineering}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 11}}\\[2pt]
+{\large\textit{Measurement, Instruments and Practical Integration}}\\[4pt]
+\rule{\linewidth}{1pt}
+\end{center}
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Questions:} 11 &\textbf{Total Marks:} 86 &\textbf{Difficulty:} Hard -- Very Hard\\[2pt]
+\multicolumn{3}{l}{\textbf{Textbook:} Hughes 10th ed., Ch.\ 46 (\S\S{}46.1--46.11) and Ch.\ 47 (\S\S{}47.1--47.16)}
+\end{tabular}
+\end{center}
+\vspace{2pt}\noindent\textit{Difficulty: \textbf{[H]} Hard\quad\textbf{[VH]} Very Hard}\separator
+
+\question{H}{7}{%
+A moving-coil galvanometer has full-scale deflection (FSD) current $I_g = \SI{100}{\micro\ampere}$ and coil resistance $R_g = \SI{500}{\ohm}$. It is to be converted to:
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item A \textbf{DC ammeter} reading 0--\SI{5}{\ampere}. Calculate the \textbf{shunt resistance} $R_S = R_g I_g/(I-I_g)$ and the loading effect on the circuit under test.
+  \item A \textbf{DC voltmeter} reading 0--\SI{100}{\volt}. Calculate the \textbf{series multiplier resistance} $R_M$ and the instrument's sensitivity in $\Omega$/V.
+  \item When measuring a \SI{100}{\volt} source with internal resistance $R_\text{src} = \SI{10}{\kilo\ohm}$, determine the actual voltage read and the \textbf{percentage loading error}.
+  \item State why a digital voltmeter (DVM) is preferred over a moving-coil voltmeter for high-impedance sources.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 47 (\S\S{}47.4--47.9, pp.\ 960--965); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A \textbf{Wheatstone bridge} is used to measure an unknown resistance $R_x$. The bridge has $P = \SI{100}{\ohm}$, $Q = \SI{1000}{\ohm}$, variable standard arm $S$ (balanced at $S = \SI{246}{\ohm}$). The bridge supply is \SI{6}{\volt} and the galvanometer has resistance \SI{200}{\ohm} with sensitivity \SI{10}{\milli\metre\per\micro\ampere}.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,0) node[below]{B} to[battery1,l=$6\,\text{V}$] (0,4) node[above]{A};
+  \draw (0,4) to[R,l=$P{=}100\,\Omega$] (3,5) node[above]{C};
+  \draw (0,4) to[R,l_=$Q{=}1\,\text{k}\Omega$] (3,3) node[below]{D};
+  \draw (3,5) to[R,l=$S{=}246\,\Omega$] (6,4);
+  \draw (3,3) to[R,l_=$R_x$] (6,4) node[right]{B'};
+  \draw (3,5) to[R,l=$G$,i=$I_G$] (3,3);
+  \draw (6,4) -- (0,0);
+  \fill (3,5) circle(2pt); \fill (3,3) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Apply the bridge balance condition $P/Q = S/R_x$ and calculate $R_x$.
+  \item Verify that the galvanometer current is zero at balance.
+  \item If $S$ is misadjusted by \SI{1}{\ohm} ($S = 247\,\Omega$), use the Thévenin theorem to estimate the galvanometer current and deflection.
+  \item State the \textbf{maximum sensitivity} condition for a Wheatstone bridge and explain how it is achieved.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 47 (\S\S{}47.10--47.13, pp.\ 965--968); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+An oscilloscope is used to measure a waveform displayed with the following settings:
+\textbf{Time-base}: \SI{2}{\milli\second\per\text{division}};
+\textbf{Voltage sensitivity}: \SI{5}{\volt\per\text{division}};
+\textbf{Probe attenuation}: $10\times$.
+
+The waveform shows a sinusoidal signal spanning 6 vertical divisions (peak to peak) over 4 horizontal divisions per complete cycle.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{peak-to-peak voltage} as displayed.
+  \item Calculate the actual \textbf{peak-to-peak voltage} of the signal (accounting for probe).
+  \item Find the \textbf{frequency} of the signal.
+  \item The signal has a d.c.\ offset of 2 divisions above the baseline. Determine the d.c.\ component and the actual \textbf{RMS voltage} of the complete signal.
+  \item Explain the purpose of the \textbf{10$\times$ probe} and calculate the input impedance seen by the circuit under test (scope input: \SI{1}{\mega\ohm} in parallel with \SI{20}{\pico\farad}).
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 46 (\S\S{}46.9--46.10, pp.\ 943--952); adapted.}
+}
+\separator
+
+\question{H}{7}{%
+A \textbf{digital multimeter} (DMM) is used to measure the following. For each case, state the expected reading, potential sources of error, and appropriate measurement precautions:
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Resistance of a \SI{10}{\kilo\ohm} resistor in a circuit that is \textbf{powered on}. What is the error mechanism and correct procedure?
+  \item A.C.\ voltage of a non-sinusoidal waveform (square wave, 100\,Hz) using a DMM that measures \textbf{average value} and displays as calibrated RMS for a sine wave.
+  \item A current of \SI{10}{\milli\ampere} using the ammeter function: state the typical burden voltage and its effect on the circuit under test.
+  \item Self-heating error when measuring a \SI{1}{\ohm} current-sensing shunt at \SI{10}{\ampere}. Estimate the measurement error.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 46 (\S\S{}46.1--46.3, pp.\ 936--939) and Ch.\ 47 (\S\S{}47.14--47.16, pp.\ 968--975); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+An analogue \textbf{moving-iron ammeter} is used to measure the current in a circuit. The instrument reads \SI{8}{\ampere} but its accuracy class is 1.5 (meaning the guaranteed accuracy is $\pm1.5\%$ of full-scale deflection). The meter's FSD is \SI{10}{\ampere}.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{maximum absolute error} and the \textbf{percentage error at the reading of 8\,A}.
+  \item Explain why the percentage error is higher near the \textbf{low end of the scale} than near FSD for instruments with class-based accuracy.
+  \item Compare the \textbf{moving-coil} and \textbf{moving-iron} mechanisms. State which is more suitable for d.c.\ measurement and which for a.c.\ measurement, with reasons.
+  \item An engineer requires a current measurement to better than 1\% accuracy at readings between 2 and 4\,A. Recommend an appropriate meter range and class.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 47 (\S\S{}47.1--47.9, 47.14--47.16, pp.\ 956--975); adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A \textbf{three-phase power measurement} is performed using the \textbf{three-wattmeter method} on an unbalanced load. The three readings are:
+$W_A = \SI{3.2}{\kilo\watt}$, $W_B = \SI{2.1}{\kilo\watt}$, $W_C = \SI{-0.8}{\kilo\watt}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Determine the \textbf{total three-phase power}.
+  \item Explain the significance of a \textbf{negative wattmeter reading} and what it implies about that phase load.
+  \item Compare the three-wattmeter method with the two-wattmeter method: when must the three-wattmeter method be used?
+  \item For a balanced load, re-verify that the two-wattmeter method gives the same total power as $W_A + W_B + W_C$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 46 (\S\S{}46.1--46.3, pp.\ 936--939) and Ch.\ 33 (\S\S{}33.8--33.9); adapted.}
+}
+\separator
+
+\question{VH}{10}{%
+An oscilloscope is used to measure the \textbf{phase angle} between two sinusoidal signals:
+$v_1(t) = 10\sin(2\pi\times50\, t)$ V and
+$v_2(t) = 8\sin(2\pi\times50\, t - \pi/4)$ V.
+Both are displayed on the dual-trace oscilloscope with time-base \SI{2}{\milli\second\per\text{division}}.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{time delay} between the zero crossings of $v_1$ and $v_2$.
+  \item Determine the \textbf{horizontal distance} between the zero crossings in divisions on the oscilloscope.
+  \item State the \textbf{Lissajous figure method} for measuring phase angle. If the two signals are displayed in XY mode, describe the shape and calculate the phase angle from $\sin\phi = b/a$ where $a$ is the semi-major axis and $b$ is the y-intercept.
+  \item Estimate the \textbf{measurement uncertainty} in the phase angle if the time-base is accurate to $\pm1\%$ and the smallest readable division is \SI{0.1}{\text{division}}.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 46 (\S\S{}46.9--46.10, pp.\ 943--952); adapted.}
+}
+\separator
+
+\question{H}{7}{%
+A \textbf{potential divider} circuit is used as a signal attenuator. The source is \SI{10}{\volt} (ideal), and the divider consists of $R_1 = \SI{90}{\kilo\ohm}$ (top) and $R_2 = \SI{10}{\kilo\ohm}$ (bottom). A measurement instrument of input resistance $R_m$ is connected across $R_2$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the ideal (unloaded) output voltage.
+  \item For $R_m = \SI{10}{\kilo\ohm}$: find the loaded output voltage and the \textbf{percentage loading error}.
+  \item For $R_m = \SI{1}{\mega\ohm}$: repeat.
+  \item Generalise: derive a formula for the loading error as a function of $R_m$ and $R_2$, and state the condition $R_m \gg R_2$ required to keep error below 1\%.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 47 (\S{}47.13, pp.\ 967--968); potentiometer loading adapted.}
+}
+\separator
+
+\question{H}{8}{%
+A student measures the equivalent resistance of a resistor using the \textbf{ammeter-voltmeter method}. Two configurations are possible:
+
+\begin{center}
+\begin{minipage}{0.45\textwidth}
+\centering
+\textbf{Configuration A} (ammeter outside):\\[4pt]
+\begin{circuitikz}[american,scale=0.8,transform shape]
+  \draw (0,2) to[ammeter,l=$A$] (2,2)
+        to[R,l=$R_x$] (4,2) -- (4,0) -- (0,0)
+        to[battery1,l_=$V$] (0,2);
+  \draw (2,2) to[short] (2,3) to[voltmeter,l=$V$] (4,3) -- (4,2);
+  \fill (2,2) circle(1.5pt); \fill (4,2) circle(1.5pt);
+\end{circuitikz}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\textbf{Configuration B} (ammeter inside):\\[4pt]
+\begin{circuitikz}[american,scale=0.8,transform shape]
+  \draw (0,2) to[short] (1,2) to[ammeter,l=$A$] (2.5,2)
+        to[R,l=$R_x$] (4,2) -- (4,0) -- (0,0)
+        to[battery1,l_=$V$] (0,2);
+  \draw (1,2) to[short] (1,3) to[voltmeter,l=$V$] (4,3) -- (4,2);
+  \fill (1,2) circle(1.5pt); \fill (4,2) circle(1.5pt);
+\end{circuitikz}
+\end{minipage}
+\end{center}
+
+Ammeter resistance $R_A = \SI{0.5}{\ohm}$, voltmeter resistance $R_V = \SI{20}{\kilo\ohm}$. True $R_x = \SI{500}{\ohm}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item For Configuration A: show that $R_\text{meas} = R_x\|R_V \approx R_x$ for large $R_V$. Calculate $R_\text{meas}$ and percentage error.
+  \item For Configuration B: show that $R_\text{meas} = R_x + R_A$. Calculate $R_\text{meas}$ and percentage error.
+  \item Which configuration is preferred for small $R_x$ (say $R_x = \SI{5}{\ohm}$)? Justify.
+  \item Derive the optimal changeover condition: use A-outside for $R_x \gg \sqrt{R_A R_V}$ and A-inside for $R_x \ll \sqrt{R_A R_V}$.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 47 (\S\S{}47.14--47.16, pp.\ 968--975); ammeter-voltmeter method adapted.}
+}
+\separator
+
+\question{H}{7}{%
+An engineer calibrates an oscilloscope and uses it to measure the following waveform parameters. The oscilloscope has an input impedance of \SI{1}{\mega\ohm} $\|$ \SI{15}{\pico\farad} and the signal source has $R_s = \SI{50}{\ohm}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate the \textbf{RC time constant} of the source--oscilloscope input combination and the resulting frequency at which the measurement error reaches $-3\,\text{dB}$.
+  \item A \SI{1}{\mega\hertz} square wave is applied. Explain how to interpret the \textbf{rise time} from the oscilloscope trace and calculate the system's $10\%$--$90\%$ rise time (bandwidth$\approx0.35/t_r$).
+  \item The oscilloscope's trigger circuit is set to \textbf{auto mode}. Explain the difference between auto and normal (single-shot) trigger modes and state when each is appropriate.
+  \item An engineer wants to capture a single transient event (inrush current spike). Which trigger mode should be used and what acquisition mode (normal, peak-detect, single-sequence)?
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 46 (\S\S{}46.9--46.11, pp.\ 943--953); adapted.}
+}
+\separator
+
+\question{H}{6}{%
+A \textbf{strain-gauge bridge} sensor consists of four resistors in a Wheatstone bridge. Under no strain, all resistors are \SI{120}{\ohm}. When a load is applied, one gauge increases by $\Delta R$ and the opposite gauge decreases by $\Delta R$ (half-bridge). The bridge is excited by \SI{5}{\volt}.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Derive the bridge output voltage as a function of $\Delta R/R$:
+        $V_\text{out} \approx V_\text{ex}\,\dfrac{\Delta R}{2R}$ for a half-bridge.
+  \item If the gauge factor $GF = 2.0$ and the strain is $\varepsilon = 500\,\mu\varepsilon$ (microstrain), calculate $\Delta R/R = GF\times\varepsilon$ and the output voltage.
+  \item Explain why an \textbf{instrumentation amplifier} is typically connected to the bridge output rather than a standard op-amp difference amplifier.
+  \item State the advantage of the \textbf{full-bridge} configuration (all four gauges active) over the half-bridge in terms of sensitivity and temperature compensation.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 47 (\S{}47.10, pp.\ 965--967); strain-gauge bridge adapted.}
+}
+\separator
+\begin{center}\textit{--- End of Practice Sheet --- See separate Answer Key ---}\end{center}
+\newpage
+\begin{center}
+{\large\textbf{ELL1000 — Chapter 11 Practice Sheet — Answer Key}}\\[4pt]\rule{\linewidth}{0.8pt}
+\end{center}
+
+\noindent\textbf{Q1 — Galvanometer Conversion (7 marks, H)}\\[2pt]
+\textit{(a)} $R_S = R_g I_g/(I-I_g) = 500\times100\times10^{-6}/(5-100\times10^{-6}) \approx 0.05/4.9999 = \mathbf{10.0\,\text{m}\Omega}$. Loading: $R_A = R_S\|R_g \approx R_S = 10\,\text{m}\Omega$ (negligible for most circuits).\\
+\textit{(b)} $R_M = V_\text{FSD}/I_g - R_g = 100/100\times10^{-6} - 500 = 10^6 - 500 = \mathbf{999.5\,\text{k}\Omega}$. Sensitivity$=1/I_g = 1/(100\times10^{-6}) = \mathbf{10\,\text{k}\Omega/\text{V}}$.\\
+\textit{(c)} $R_V = R_M + R_g = 10^6\,\Omega$; Loaded$: V_\text{meas} = 100\times10^6/(10^4+10^6) = 100\times0.9901 = \mathbf{99.01\,\text{V}}$; Error$=(100-99.01)/100\times100 = \mathbf{0.99\%}$.\\
+\textit{(d)} DVM input resistance typically $\geq10\,\text{M}\Omega$, causing $<0.1\%$ loading error; moving-coil voltmeter has $1\,\text{M}\Omega$ or less, causing $>1\%$ error on high-impedance sources.
+
+\separator
+
+\noindent\textbf{Q2 — Wheatstone Bridge (8 marks, H)}\\[2pt]
+$R_x = S\times Q/P = 246\times1000/100 = \mathbf{2460\,\Omega}$.\\
+At balance, $V_{CD}=0$ (as proved from balance condition), so $I_G=0$~\checkmark.\\
+$S=247$: $V_\text{Th}=V_{CD}$; using Thévenin: $V_\text{Th}=V[P/(P+S)-Q/(Q+R_x)]$... $\approx 6[100/347 - 1000/3460]=6[0.2882-0.2890]=6\times(-0.0008)=-\mathbf{4.8\,\text{mV}}$.
+$R_\text{Th}=P\|S + Q\|R_x = (100\|247)+(1000\|2460)=71.5+710.4=781.9\,\Omega$.
+$I_G = V_\text{Th}/(R_\text{Th}+R_G) = 4.8\times10^{-3}/(781.9+200) = \mathbf{4.89\,\mu\text{A}}$; deflection$=4.89\times10=\mathbf{48.9\,\text{mm}}$.\\
+Maximum sensitivity: all four arms equal ($P=Q=S=R_x$); sensitivity is highest because the bridge is most linear and the Thévenin source resistance is minimised relative to signal.
+
+\separator
+
+\noindent\textbf{Q3 — Oscilloscope Measurements (8 marks, H)}\\[2pt]
+\textit{(a)} Displayed peak-to-peak$=6\times5=\mathbf{30\,\text{V}}$.\\
+\textit{(b)} Actual$=30\times10=\mathbf{300\,\text{V}_\text{pp}}$.\\
+\textit{(c)} Period$=4\times2\,\text{ms}=8\,\text{ms}$; $f=1/8\,\text{ms}=\mathbf{125\,\text{Hz}}$.\\
+\textit{(d)} d.c.\ component: $2\times5\times10=\mathbf{100\,\text{V}}$ (probe factor). Peak of sine$=300/2=150\,\text{V}$; $V_\text{rms,total}=\sqrt{V_\text{dc}^2+V_\text{ac,rms}^2}=\sqrt{100^2+(150/\sqrt{2})^2}=\sqrt{10000+11250}=\sqrt{21250}=\mathbf{145.8\,\text{V rms}}$.\\
+\textit{(e)} $10\times$ probe: adds $9\,\text{M}\Omega$ series; scope input$=1\,\text{M}\Omega$; total voltage divider$=10:1$; input impedance presented to circuit$=(9+1)\,\text{M}\Omega = \mathbf{10\,\text{M}\Omega}$ (much higher loading than unprobed scope). Capacitance: probe tip cap in series with scope cap; total$\approx2\,\text{pF}$ (much lower than 20\,pF), extending high-frequency response.
+
+\separator
+
+\noindent\textbf{Q4 — DMM Measurement Errors (7 marks, H)}\\[2pt]
+\textit{(a)} Power on: parallel resistance of circuit components skews reading; must power off and isolate the resistor. If circuit has parallel paths, measurement is incorrect.\\
+\textit{(b)} Square wave: average value$=V_p$ (for symmetric square wave); DMM indicates $V_p\times1.111$ (sine correction factor); but true RMS of square wave$=V_p$; indicated$=1.111\times V_p$ vs true RMS; \textbf{error}$=11.1\%$ high.\\
+\textit{(c)} Burden voltage: ammeter drops$\approx0.1$--$0.5\,\text{V}$; at 10\,mA this is $10$--$50\,\Omega$ internal resistance, introducing error in low-resistance circuits.\\
+\textit{(d)} Power in shunt$=I^2 R=100\times1=100\,\text{W}$; self-heating changes resistance; for copper $\alpha=4\times10^{-3}/°C$; a few degrees rise causes $\sim1\%$ resistance change, thus $\sim1\%$ measurement error.
+
+\separator
+
+\noindent\textbf{Q5 — Instrument Accuracy Class (8 marks, H)}\\[2pt]
+\textit{(a)} Max absolute error$=1.5\%\times10=\pm\mathbf{0.15\,\text{A}}$; percentage at 8\,A$=0.15/8\times100=\mathbf{1.875\%}$.\\
+\textit{(b)} At 2\,A: same absolute error$=0.15\,\text{A}$; percentage$=0.15/2\times100=7.5\%$ -- much larger. Reading near FSD gives smallest percentage error.\\
+\textit{(c)} Moving-coil: measures d.c.\ only (deflection depends on current direction); sensitive, accurate, low power. Moving-iron: responds to RMS of a.c.\ (force$\propto I^2$); can measure both a.c.\ and d.c.\ but less accurate.\\
+\textit{(d)} Readings 2--4\,A, accuracy$<1\%$: need FSD $\leq (0.15/0.01)\times\text{mid-range}\times2 $... For$<1\%$: required$|\text{error}|/\text{reading}<0.01$; worst at 2\,A: $|\text{error}|<0.02\,\text{A}$; class$\times$FSD$/100<0.02$. With FSD$=5\,\text{A}$, Class 0.5: error$=0.025\,\text{A}$ at 2\,A$\to1.25\%$; with FSD$=5\,\text{A}$, Class 0.2: error$=0.01\,\text{A}\to0.5\%$~\checkmark. Recommend: \textbf{5\,A range, Class 0.2 or better}.
+
+\separator
+
+\noindent\textbf{Q6 — Three-phase Power Measurement (8 marks, H)}\\[2pt]
+$P_\text{total}=3.2+2.1+(-0.8)=\mathbf{4.5\,\text{kW}}$.\\
+Negative reading means: the phase angle between that phase's current and voltage exceeds 90°, implying reactive (capacitive) dominant load in phase C delivering reactive power back to the supply. The wattmeter deflects in reverse; connections must be reversed and reading subtracted.\\
+Three-wattmeter method is required for \textbf{unbalanced loads} (four-wire systems or when neutral current is non-zero). Two-wattmeter works for any balanced or unbalanced \textbf{three-wire} system.\\
+Balanced verification: $W_1+W_2 = P_\text{total}$ (two-wattmeter) equals $W_A+W_B+W_C$ (three-wattmeter, where $W_N=0$ for balanced system).
+
+\separator
+
+\noindent\textbf{Q7 — Phase Measurement with Oscilloscope (10 marks, VH)}\\[2pt]
+Phase delay$=\pi/4\,\text{rad}=45°$; $t_d=\phi/\omega=(\pi/4)/(2\pi\times50)=1/(400)=\mathbf{2.5\,\text{ms}}$.\\
+Horizontal distance: $t_d/T_\text{div}=2.5\,\text{ms}/2\,\text{ms}=\mathbf{1.25\,\text{divisions}}$.\\
+Lissajous: ellipse; $a=$ amplitude of $v_1$ trace (5 divisions if $5\,\text{V/div}$), $b=$ y-intercept of ellipse on $v_2$ axis. $b/a=\sin\phi=\sin45°=0.707$. Ellipse semi-major axis$=\max(v_2)=8/5=1.6\,\text{div}$ (if $5\,\text{V/div}$); $y$-intercept$=0.707\times1.6=1.131\,\text{div}$.\\
+Uncertainty in $t_d$: $\pm1\%$ of $2.5\,\text{ms}=\pm0.025\,\text{ms}$; reading resolution $\pm0.1\,\text{div}=\pm0.2\,\text{ms}$; total$\approx\pm0.225\,\text{ms}$; $\Delta\phi=\pm0.225/20\times360°=\pm\mathbf{4.05°}$.
+
+\separator
+
+\noindent\textbf{Q8 — Potential Divider Loading (7 marks, H)}\\[2pt]
+Ideal: $V_\text{out}=10\times10/(90+10)=\mathbf{1.0\,\text{V}}$.\\
+$R_m=10\,\text{k}\Omega$: $R_\text{bot}=R_2\|R_m=5\,\text{k}\Omega$; $V=10\times5/95=\mathbf{0.526\,\text{V}}$; Error$=(1-0.526)/1\times100=\mathbf{47.4\%}$ (severe loading!).\\
+$R_m=1\,\text{M}\Omega$: $R_\text{bot}=10\|1000=9.901\,\text{k}\Omega$; $V=10\times9.901/99.901=\mathbf{0.9910\,\text{V}}$; Error$=\mathbf{0.9\%}$.\\
+$V_\text{error}=R_2/(R_2+R_m)$ fractional; for$<1\%$: $R_2/(R_2+R_m)<0.01\to R_m>99R_2\approx100R_2$. Condition: $R_m\geq100\times R_2=\mathbf{1\,\text{M}\Omega}$.
+
+\separator
+
+\noindent\textbf{Q9 — Ammeter-Voltmeter Method (8 marks, H)}\\[2pt]
+\textit{(a)} Config A: $R_\text{meas}=V/I_A$; voltmeter reads $V_{R_x}$; ammeter reads $I_{R_x}+I_{R_V}$. $R_\text{meas}=R_x\|R_V=500\|20000=500\times20000/20500=\mathbf{487.8\,\Omega}$; Error$=(500-487.8)/500\times100=\mathbf{2.4\%}$.\\
+\textit{(b)} Config B: voltmeter reads $V_{R_x}+V_{R_A}$; ammeter reads $I_{R_x}$. $R_\text{meas}=R_x+R_A=500+0.5=\mathbf{500.5\,\Omega}$; Error$=0.5/500\times100=\mathbf{0.1\%}$.\\
+\textit{(c)} For small $R_x=5\,\Omega$: Config B error$=0.5/5=10\%$ (large!); Config A error$=5/(20000)=0.025\%$ (negligible). Use \textbf{Config A} for small $R_x$.\\
+\textit{(d)} Crossover: $\sqrt{R_A R_V}=\sqrt{0.5\times20000}=\sqrt{10000}=\mathbf{100\,\Omega}$. For $R_x\gg100\,\Omega$: Config B preferred; for $R_x\ll100\,\Omega$: Config A preferred.
+
+\separator
+
+\noindent\textbf{Q10 — Oscilloscope Bandwidth and Trigger (7 marks, H)}\\[2pt]
+$\tau = R_s\times C_{scope} = 50\times15\times10^{-12} = 750\,\text{ps}$; $f_{-3\text{dB}}=1/(2\pi\times750\times10^{-12})=\mathbf{212\,\text{MHz}}$ (input RC alone; scope bandwidth limits elsewhere).\\
+Rise time: $t_r=0.35/\text{BW}$; for 100\,MHz scope: $t_r=0.35/10^8=\mathbf{3.5\,\text{ns}}$.\\
+Auto mode: triggers continuously even without stable signal; suitable for continuous waveforms. Normal mode: waits for trigger event; for infrequent/non-periodic signals. For single transient: use \textbf{single-sequence} (or single-shot) mode with normal trigger -- captures one trigger event and holds display.
+
+\separator
+
+\noindent\textbf{Q11 — Strain Gauge Bridge (6 marks, H)}\\[2pt]
+$\Delta R/R = GF\times\varepsilon = 2.0\times500\times10^{-6} = \mathbf{1000\,\mu\varepsilon} = 0.001$.\\
+$V_\text{out} = V_\text{ex}\times\Delta R/(2R) = 5\times0.001/2 = \mathbf{2.5\,\text{mV}}$.\\
+Instrumentation amplifier preferred: very high input impedance does not load the bridge; high CMRR rejects common-mode electrical noise; single-resistor gain adjustment without affecting CMRR.\\
+Full-bridge: sensitivity doubles ($V_\text{out}=V_\text{ex}\times\Delta R/R$); temperature changes affect all four gauges equally (self-compensating because $\Delta R/R$ due to temperature cancels in the bridge ratio).
+
+\vspace{10pt}\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+\end{document}

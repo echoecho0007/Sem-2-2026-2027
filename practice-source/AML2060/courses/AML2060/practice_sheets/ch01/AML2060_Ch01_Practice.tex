@@ -1,0 +1,862 @@
+% ============================================================
+%  AML2060 — Experimental Methods
+%  Practice Sheet · Chapter 1 · Measurement Systems & Characteristics
+%  IIT Delhi  |  Semester II 2026–2027
+%  Textbook: Figliola & Beasley (5e) §§1–3; Holman (8e) Ch.1–2
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[a4paper, top=20mm, bottom=22mm, left=20mm, right=20mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc,decorations.markings}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{mdframed}
+\usepackage{multicol}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{parskip}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false}
+
+% ── Colours (Royal Black / Prism palette) ───────────────────
+\definecolor{PrismTeal}{HTML}{159f98}
+\definecolor{PrismDark}{HTML}{0d1117}
+\definecolor{RuleGrey}{HTML}{404040}
+\definecolor{TagBG}{HTML}{e8f8f7}
+\definecolor{DifficultyChal}{HTML}{e65100}
+\definecolor{DifficultyExc}{HTML}{b71c1c}
+\definecolor{DifficultyAdv}{HTML}{1565c0}
+\definecolor{DifficultyFnd}{HTML}{2e7d32}
+
+% ── Difficulty badge ─────────────────────────────────────────
+\newcommand{\badge}[2]{%
+  \colorbox{#1}{\color{white}\footnotesize\sffamily\bfseries\strut~#2~}}
+
+\newcommand{\Foundational}{\badge{DifficultyFnd}{Foundational}}
+\newcommand{\Advanced}    {\badge{DifficultyAdv}{Advanced}}
+\newcommand{\Challenging} {\badge{DifficultyChal}{Challenging}}
+\newcommand{\Exceptional} {\badge{DifficultyExc}{Exceptional}}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\color{PrismTeal}\textbf{AML2060 — Experimental Methods}}
+\rhead{\color{RuleGrey}Practice Sheet · Chapter 1}
+\lfoot{\color{RuleGrey}\small IIT Delhi · Sem II 2026–2027}
+\rfoot{\color{RuleGrey}\small Page \thepage}
+
+% ── Question environment ────────────────────────────────────
+\newcounter{qno}
+\newenvironment{question}[2]{%
+  \stepcounter{qno}%
+  \begin{mdframed}[linecolor=PrismTeal,linewidth=1.2pt,
+      innerleftmargin=8pt,innerrightmargin=8pt,
+      innertopmargin=5pt,innerbottommargin=6pt,
+      backgroundcolor=white]
+  {\sffamily\bfseries Q\arabic{qno}.\quad}%
+  {\small #1\quad #2}\\[4pt]%
+}{%
+  \end{mdframed}\vspace{4pt}}
+
+\newenvironment{subparts}{%
+  \begin{enumerate}[label=(\alph*),leftmargin=1.4em,itemsep=2pt,topsep=3pt]}
+{\end{enumerate}}
+
+% ── Answer box ──────────────────────────────────────────────
+\newenvironment{answerbox}{%
+  \begin{mdframed}[linecolor=PrismTeal!40,linewidth=0.6pt,
+      backgroundcolor=TagBG,
+      innerleftmargin=7pt,innerrightmargin=7pt,
+      innertopmargin=4pt,innerbottommargin=4pt]
+  \small\color{PrismDark}\textbf{Answer / Key Steps:}\ }{%
+  \end{mdframed}\vspace{3pt}}
+
+% ── Diagram helper ──────────────────────────────────────────
+\newcommand{\diagramlabel}[1]{\small\sffamily\itshape #1}
+
+% ============================================================
+\begin{document}
+% ── Title block ──────────────────────────────────────────────
+\begin{center}
+  {\LARGE\bfseries\color{PrismTeal} AML2060 — Experimental Methods}\\[4pt]
+  {\large\bfseries Practice Sheet · Chapter 1}\\[2pt]
+  {\large Measurement Systems and Characteristics}\\[4pt]
+  \textcolor{RuleGrey}{\small IIT Delhi \quad|\quad Semester II 2026–2027 \quad|\quad
+  Source: Figliola \& Beasley 5e §§1--3; Holman 8e Ch.1--2}\\[6pt]
+  \hrule height 1.2pt \vspace{4pt}
+  \begin{tabular}{llll}
+    \textbf{Total Questions:} 12 &
+    \textbf{Marks:} 60 &
+    \textbf{Max Time:} 2.5 hr &
+    \textbf{Closed Book} \\
+  \end{tabular}
+  \vspace{2pt}\hrule height 0.4pt
+\end{center}
+
+\vspace{2pt}
+{\small\textbf{Difficulty key:}
+ \Foundational\ (conceptual)\ %
+ \Advanced\ (calculation)\ %
+ \Challenging\ (multi-step/design)\ %
+ \Exceptional\ (open-ended/research level)}
+
+\vspace{6pt}
+
+% ============================================================
+%  Q1 — Measurement System Block Diagram  [Foundational | 4 marks]
+% ============================================================
+\begin{question}{\Foundational}{[4 marks]}
+A mercury-in-glass thermometer is used to measure the temperature of a chemical bath.
+Draw a \textbf{generalised measurement system block diagram} showing all functional
+stages (sensor/transducer, signal conditioning, data presentation/storage).
+For each stage, identify the specific sub-element present in this thermometer and
+state its physical operating principle.
+Explain why a pure mercury thermometer has no separate \emph{signal-conditioning}
+electronic stage yet still conforms to the generalised model.
+
+\vspace{4pt}
+% ── Block diagram ───────────────────────────────────────────
+\begin{center}
+\begin{tikzpicture}[
+  block/.style={draw=PrismTeal,thick,rectangle,rounded corners=3pt,
+                minimum width=2.6cm,minimum height=0.9cm,
+                align=center,font=\small\sffamily},
+  arr/.style={-{Stealth[length=6pt]},thick,PrismTeal},
+  note/.style={font=\scriptsize\sffamily\itshape,text width=2.4cm,align=center}
+]
+  \node[block](S){Sensor /\\Transducer};
+  \node[block,right=1.0cm of S](C){Signal\\Conditioning};
+  \node[block,right=1.0cm of C](D){Data\\Presentation\\/ Storage};
+  \draw[arr](S)--(C);
+  \draw[arr](C)--(D);
+  \node[note,below=0.3cm of S]{\footnotesize Measurand\\(temperature)};
+  \node[note,below=0.3cm of D]{\footnotesize Observer\\/ System};
+  \draw[arr,dashed,PrismTeal!50]([xshift=-1.2cm]S.west) node[left,note,text width=1.6cm]{Physical\\input} -- (S.west);
+  \draw[arr,PrismTeal!60](D.east) -- ++(1.0cm,0) node[right,note,text width=1.6cm]{Indicated\\output};
+\end{tikzpicture}
+\end{center}
+\end{question}
+
+\begin{answerbox}
+Sensor: glass bulb + mercury column — thermal expansion converts temperature to mercury
+height (physical transduction).
+Signal conditioning: capillary tube geometry and graduated scale provide
+\emph{physical} signal conditioning (amplification of displacement, linearisation
+via uniform bore) without electronics.
+Presentation: graduated scale on the glass stem is the display stage.
+Conformance: every transduction step maps to one stage — the model is
+functional, not necessarily electronic.
+\end{answerbox}
+
+% ============================================================
+%  Q2 — Static Characteristics + Accuracy Calculation  [Foundational | 5 marks]
+% ============================================================
+\begin{question}{\Foundational}{[5 marks]}
+A pressure transducer has the following manufacturer specifications:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Specification} & \textbf{Basis}\\
+\midrule
+Full-scale (FS) range & 0 to 500 kPa & \\
+Accuracy & $\pm 0.5\%$ FS & \\
+Repeatability & $\pm 0.15\%$ FS & \\
+Hysteresis & $\pm 0.20\%$ FS & \\
+Linearity & $\pm 0.10\%$ FS & \\
+Zero drift (over 24 h) & $\pm 0.08\%$ FS/°C & per °C ambient change\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{subparts}
+  \item Calculate the absolute maximum error due to accuracy, repeatability,
+        hysteresis, and linearity individually.
+  \item Determine the \textbf{worst-case combined error} assuming all errors act
+        simultaneously and in the same direction.
+  \item Calculate the \textbf{root-sum-of-squares (RSS) combined error}.  Which
+        estimate is more physically realistic, and under what conditions is each
+        appropriate?
+  \item If the ambient temperature changes by $5\,^\circ\mathrm{C}$ during a measurement,
+        calculate the additional zero-drift error and add it to the RSS result.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+(a) FS = 500 kPa.
+Accuracy: $0.005\times500 = \pm2.5$ kPa;\quad
+Repeatability: $\pm0.75$ kPa;\quad
+Hysteresis: $\pm1.0$ kPa;\quad
+Linearity: $\pm0.5$ kPa.
+
+(b) Worst-case: $2.5+0.75+1.0+0.5 = \pm4.75$ kPa $(0.95\%\,\text{FS})$.
+
+(c) RSS: $\sqrt{2.5^2+0.75^2+1.0^2+0.5^2}
+         =\sqrt{6.25+0.5625+1.0+0.25}=\sqrt{8.0625}\approx\pm2.84$ kPa.
+RSS is realistic for independent random errors; worst-case applies when
+errors are systematically correlated or for safety-critical certification.
+
+(d) Additional drift: $0.0008\times500\times5 = 2.0$ kPa.
+Combined: $\sqrt{2.84^2+2.0^2}\approx\sqrt{8.07+4.0}=\sqrt{12.07}\approx\pm3.47$ kPa.
+\end{answerbox}
+
+% ============================================================
+%  Q3 — Calibration + Least Squares  [Advanced | 7 marks]
+% ============================================================
+\begin{question}{\Advanced}{[7 marks]}
+A force sensor is calibrated against dead-weight standards.  The recorded data are:
+
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Applied force} $F$ (N) & 0 & 100 & 200 & 300 & 400 & 500\\
+\midrule
+\textbf{Sensor output} $V$ (mV) & 1.4 & 20.9 & 40.8 & 61.1 & 80.5 & 100.3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{subparts}
+  \item Fit a least-squares straight line $V = mF + c$ to the data.
+        Show the normal equations and calculate $m$ and $c$.
+  \item State the sensitivity (mV/N) and interpret the zero-offset physically.
+  \item Compute the residuals at each calibration point.  Calculate the
+        \emph{non-linearity} as the maximum absolute residual expressed as
+        \% of full-scale output.
+  \item Sketch the calibration curve with data points, best-fit line,
+        and labelled residuals.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+Data: $n=6$, $\sum F_i = 1500$, $\sum V_i = 305.0$,
+$\sum F_i^2 = 550000$, $\sum F_i V_i = 103\,890$.
+
+Normal equations:
+\[
+  m = \frac{n\sum F_iV_i - \sum F_i\sum V_i}
+           {n\sum F_i^2 - (\sum F_i)^2}
+    = \frac{6(103890)-1500\times305}{6(550000)-1500^2}
+    = \frac{623340-457500}{3300000-2250000}
+    = \frac{165840}{1050000}\approx 0.1980\;\text{mV/N}
+\]
+\[
+  c = \frac{\sum V_i - m\sum F_i}{n}
+    = \frac{305.0 - 0.1980\times1500}{6}
+    = \frac{305.0-297.0}{6}\approx 1.333\;\text{mV}
+\]
+Sensitivity: $m\approx0.198$ mV/N.  Zero offset $c\approx1.33$ mV (electrical
+offset in bridge/amplifier — should be nulled before use).
+
+Residuals (predicted $\hat V = 0.198F+1.33$):
+$F=0$: $1.33$, res $=+0.07$;\;
+$F=100$: $21.13$, res $=-0.23$;\;
+$F=200$: $40.93$, res $=-0.13$;\;
+$F=300$: $60.73$, res $=+0.37$;\;
+$F=400$: $80.53$, res $=-0.03$;\;
+$F=500$: $100.33$, res $=-0.03$.
+Max residual $\approx0.37$ mV.  FSO = 100.3 mV.
+Non-linearity $= 0.37/100.3\times100\approx\mathbf{0.37\%}$ FS.
+\end{answerbox}
+
+% ============================================================
+%  Q4 — Sensitivity / Resolution / ADC Chain  [Advanced | 6 marks]
+% ============================================================
+\begin{question}{\Advanced}{[6 marks]}
+A displacement measurement chain consists of:
+(1) an LVDT with sensitivity $3.5\;\mathrm{mV/mm}$ (at carrier excitation);
+(2) a demodulator + amplifier with voltage gain $G = 400$;
+(3) a 14-bit ADC with bipolar full-scale range $\pm\,10\;\mathrm{V}$.
+
+\begin{subparts}
+  \item Calculate the overall system sensitivity (V/mm and mV/mm after each stage).
+  \item Determine the ADC resolution in volts (1 LSB).
+  \item Calculate the minimum detectable displacement (1 LSB converted back to mm).
+  \item The LVDT's mechanical resolution is $0.5\,\mu\mathrm{m}$.  Is the ADC the
+        limiting resolution element?  Show your reasoning numerically.
+  \item State two practical factors that limit actual resolution below the
+        calculated digital resolution.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+(a) LVDT output: $3.5$ mV/mm.
+After amplifier: $3.5\times400 = 1400$ mV/mm $= 1.4$ V/mm.
+
+(b) ADC total range: $20$ V; $2^{14}=16384$ counts.
+1 LSB $= 20/16384 \approx 1.221\;\mu\text{V}\times10^3=1.221$ mV.
+
+(c) Min displacement $= 1.221\text{ mV}/1400\text{ mV per mm}
+   = 8.72\times10^{-4}\text{ mm} = 0.872\,\mu\text{m}$.
+
+(d) LVDT mechanical resolution $=0.5\,\mu$m $<0.872\,\mu$m (ADC limit).
+The ADC is the resolution-limiting element (coarser than the LVDT).
+
+(e) Noise floor of amplifier adds dither; LVDT non-linearity
+introduces systematic deviation; temperature drift shifts zero; signal
+conditioning bandwidth limits high-frequency displacement components.
+(Accept any two well-justified factors.)
+\end{answerbox}
+
+% ============================================================
+%  Q5 — Error Propagation (RSS vs Worst-Case)  [Advanced | 6 marks]
+% ============================================================
+\begin{question}{\Advanced}{[6 marks]}
+The electrical power dissipated in a resistor is computed from
+$P = V^2/R$, where $V = 24.0 \pm 0.2\;\mathrm{V}$ (systematic) and
+$R = 120 \pm 1.5\;\Omega$ (systematic).
+
+\begin{subparts}
+  \item Derive the partial-derivative expression for the absolute uncertainty
+        $\delta P$ using the RSS propagation formula.
+  \item Calculate $P$ and $\delta P$ (RSS).
+  \item Calculate $\delta P$ using the \emph{worst-case} (Kline--McClintock additive)
+        method.
+  \item Express the result as $P \pm \delta P$ with correct significant figures
+        and calculate the percentage uncertainty.
+  \item Identify which measured variable dominates the uncertainty in $P$
+        and explain how you would re-instrument to reduce total uncertainty by
+        at least 50\%.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+(a) $P = V^2/R$.
+$\dfrac{\partial P}{\partial V}=\dfrac{2V}{R}$,\quad
+$\dfrac{\partial P}{\partial R}=-\dfrac{V^2}{R^2}$.
+\[
+  \delta P_{\text{RSS}}=\sqrt{\!\left(\frac{2V}{R}\,\delta V\right)^{\!2}
+                             +\left(\frac{V^2}{R^2}\,\delta R\right)^{\!2}}
+\]
+
+(b) $P = 24^2/120 = 576/120 = 4.800$ W.\\
+Term 1: $(2\times24/120)\times0.2 = (0.4)\times0.2 = 0.0800$ W.\\
+Term 2: $(576/14400)\times1.5 = 0.04\times1.5 = 0.0600$ W.\\
+$\delta P_{\text{RSS}}=\sqrt{0.08^2+0.06^2}=\sqrt{0.0064+0.0036}=\sqrt{0.01}=0.100$ W.
+
+(c) Worst-case: $\delta P_{\text{WC}} = 0.080+0.060 = 0.140$ W.
+
+(d) $P = 4.80 \pm 0.10$ W (RSS, 2.1\% uncertainty).
+
+(e) Voltage term $(0.08$ W$)$ $>$ resistance term $(0.06$ W$)$;
+voltage dominates.  To reduce by 50\%: improve $\delta V$ from 0.2 V
+to $\approx0.08$ V (use a 5½-digit DMM); alternatively measure current
+and compute $P=VI$ so voltage uncertainty enters linearly once.
+\end{answerbox}
+
+% ============================================================
+%  Q6 — Loading Error + Circuit Diagram  [Advanced | 6 marks]
+% ============================================================
+\begin{question}{\Advanced}{[6 marks]}
+A Wheatstone bridge has a Thévenin open-circuit voltage $V_s = 8\;\mathrm{mV}$
+and an internal (source) resistance $R_s = 2400\;\Omega$.  A galvanometer with
+internal resistance $R_m = 600\;\Omega$ is connected across the bridge output.
+
+\begin{subparts}
+  \item Draw the equivalent circuit and derive the formula for loading error.
+  \item Calculate the voltage measured by the galvanometer $V_m$.
+  \item Calculate the loading error as a percentage of $V_s$.
+  \item Derive the minimum galvanometer resistance required to keep loading
+        error below $1\%$.
+  \item Suggest a practical instrument that eliminates loading error entirely
+        and justify your choice.
+\end{subparts}
+
+\vspace{4pt}
+% Equivalent circuit: Vs in series with Rs feeding meter Rm
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+  % Top wire: left node A, then through Rs box, then right node B
+  \node[circle,fill=PrismTeal,inner sep=1.5pt,label=above:{\small $A$}] (A) at (0,1.5){};
+  \node[circle,fill=PrismTeal,inner sep=1.5pt,label=above:{\small $B$}] (B) at (5,1.5){};
+  % Bottom wire nodes
+  \node[circle,fill=PrismTeal,inner sep=1.5pt,label=below:{\small $A'$}] (Ap) at (0,-1.5){};
+  \node[circle,fill=PrismTeal,inner sep=1.5pt,label=below:{\small $B'$}] (Bp) at (5,-1.5){};
+  % Vs source (left branch, vertical)
+  \draw (A) -- (Ap) node[midway,draw,fill=white,minimum width=0.9cm,minimum height=1.4cm,align=center]{\small $V_s$\\[-1pt]\small 8 mV};
+  % Rs (top branch, horizontal box)
+  \draw (A) -- (1.0,1.5);
+  \draw[fill=white] (1.0,1.1) rectangle (3.0,1.9) node[midway]{\small $R_s=2400\,\Omega$};
+  \draw (3.0,1.5) -- (B);
+  % Bottom wire
+  \draw (Ap) -- (Bp);
+  % Rm meter (right branch, vertical)
+  \draw (B) -- (Bp) node[midway,draw,fill=TagBG,minimum width=1.0cm,minimum height=1.4cm,align=center]{\small $R_m$\\[-1pt]\small 600\,$\Omega$};
+  % Vm label
+  \node[right=0.15cm of B,font=\small] {$V_m$ measured};
+  \node[right=0.15cm of Bp,font=\small] {across meter};
+\end{tikzpicture}
+\end{center}
+\end{question}
+
+\begin{answerbox}
+(a) Equivalent circuit: $V_s$ in series with $R_s$, loaded by $R_m$.
+\[V_m = V_s\,\frac{R_m}{R_s+R_m}\]
+Loading error $= V_s - V_m = V_s\dfrac{R_s}{R_s+R_m}$.
+Percentage: $\dfrac{R_s}{R_s+R_m}\times100$.
+
+(b) $V_m = 8\times\dfrac{600}{2400+600}=8\times0.2=1.6$ mV.
+
+(c) Loading error $= (8-1.6)/8\times100 = 80\%$ — severe loading.
+
+(d) For $<1\%$ error:
+$\dfrac{R_s}{R_s+R_m}<0.01\;\Rightarrow\;R_m>R_s\times\dfrac{0.99}{0.01}=2400\times99=237\,600\;\Omega\;\approx238\,\mathrm{k\Omega}$.
+
+(e) A null-balance potentiometer or an op-amp instrumentation amplifier
+(input impedance $>10\,\mathrm{M\Omega}$) draws negligible current, making
+$V_m\to V_s$ regardless of $R_s$.
+\end{answerbox}
+
+% ============================================================
+%  Q7 — First-Order Dynamic Response  [Challenging | 7 marks]
+% ============================================================
+\begin{question}{\Challenging}{[7 marks]}
+A thermocouple (modelled as a first-order system) is suddenly immersed in a
+fluid bath at $T_f = 180\,^\circ\mathrm{C}$.  Its initial temperature is
+$T_0 = 25\,^\circ\mathrm{C}$ and its time constant is $\tau = 6\;\mathrm{s}$.
+
+\begin{subparts}
+  \item Write the governing first-order ODE and solve for $T(t)$.
+  \item Calculate $T$ at $t = 6\,\mathrm{s}$, $12\,\mathrm{s}$, $18\,\mathrm{s}$,
+        $30\,\mathrm{s}$.
+  \item Plot (sketch) the theoretical response curve, marking $\tau$, $2\tau$,
+        $3\tau$, $5\tau$ and the asymptote.  Draw a tangent at $t=0$ and show
+        it reaches $T_f$ at $t=\tau$.
+  \item Define \emph{settling time} and calculate the time to reach within
+        $1\%$ of $T_f$.
+  \item The thermocouple is then removed and placed in ice water ($0\,^\circ\mathrm{C}$)
+        at $t=30\,\mathrm{s}$.  Write the new solution valid for $t>30\,\mathrm{s}$
+        and calculate the temperature at $t=36\,\mathrm{s}$.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+(a) Energy balance on thermocouple bead:
+\[\tau\frac{dT}{dt}+(T-T_f)=0,\quad T(0)=T_0.\]
+Solution: $\boxed{T(t)=T_f+(T_0-T_f)\,e^{-t/\tau}=180-155\,e^{-t/6}}$.
+
+(b) Using $\Delta T_0 = T_0-T_f = 25-180=-155\,^\circ$C:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$t$ (s) & $e^{-t/6}$ & $T$ (°C)\\
+\midrule
+6  & 0.3679 & $180-155(0.3679)=123.0$\\
+12 & 0.1353 & $180-155(0.1353)=159.0$\\
+18 & 0.0498 & $180-155(0.0498)=172.3$\\
+30 & 0.0067 & $180-155(0.0067)=179.0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(c) Tangent at $t=0$: slope $=|{-\Delta T_0/\tau}|=155/6=25.8\,^\circ$C/s;
+reaches $T_f$ at $t=\tau=6$ s. At $5\tau$ the response is within $<1\%$ of final.
+
+(d) $1\%$ criterion: $|T-T_f|/|T_0-T_f|=e^{-t/\tau}=0.01$
+$\Rightarrow t=\tau\ln100=6\times4.605\approx\mathbf{27.6\,\text{s}}$.
+
+(e) At $t=30$ s, $T(30)\approx179.0\,^\circ$C.  New step to $T_{f2}=0\,^\circ$C:
+$T(t)=0+(179.0-0)\,e^{-(t-30)/6}=179.0\,e^{-(t-30)/6}$, $t>30$.
+At $t=36$: $T=179.0\times e^{-1}=179.0\times0.3679\approx\mathbf{65.9\,^\circ\text{C}}$.
+\end{answerbox}
+
+% ============================================================
+%  Q8 — Second-Order Step Response  [Challenging | 7 marks]
+% ============================================================
+\begin{question}{\Challenging}{[7 marks]}
+A piezoelectric pressure transducer is modelled as a second-order system with
+natural frequency $\omega_n = 8000\;\mathrm{rad/s}$ and damping ratio $\zeta = 0.5$.
+A step pressure input of amplitude $\Delta P = 200\;\mathrm{kPa}$ is applied.
+
+\begin{subparts}
+  \item Classify the system (over-, critically, or under-damped) and write
+        the governing ODE in standard second-order form.
+  \item Calculate: (i) the damped natural frequency $\omega_d$,
+        (ii) the period of damped oscillation $T_d$,
+        (iii) the percentage overshoot (PO).
+  \item Calculate the peak time $t_p$ (time to first overshoot peak).
+  \item Determine the 2\% settling time $t_s$.
+  \item Sketch the step response labelling $\Delta P$, $\omega_d$, PO, $t_p$,
+        $t_s$ and the steady-state value.
+  \item Explain why $\zeta = 0.65$--$0.70$ is recommended for precision
+        measuring instruments rather than $\zeta = 1$.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+(a) $\zeta=0.5<1$: \textbf{underdamped}.  Standard form:
+\[\ddot{x}+2\zeta\omega_n\dot{x}+\omega_n^2 x = \omega_n^2\,\Delta P.\]
+
+(b)(i) $\omega_d=\omega_n\sqrt{1-\zeta^2}=8000\sqrt{1-0.25}=8000\times0.8660=6928\;\text{rad/s}$.
+
+(ii) $T_d=2\pi/\omega_d=2\pi/6928\approx9.07\times10^{-4}$ s $\approx0.907$ ms.
+
+(iii) $\mathrm{PO}=100\exp\!\left(-\dfrac{\zeta\pi}{\sqrt{1-\zeta^2}}\right)
+     =100\exp\!\left(-\dfrac{0.5\pi}{0.866}\right)
+     =100\exp(-1.814)\approx\mathbf{16.3\%}$.
+
+(c) $t_p=\pi/\omega_d=\pi/6928\approx4.53\times10^{-4}$ s $\approx\mathbf{0.453\,\text{ms}}$.
+
+(d) 2\% settling: $t_s\approx4/(\zeta\omega_n)=4/(0.5\times8000)=1.0\times10^{-3}\;\text{s}=\mathbf{1.0\,\text{ms}}$.
+
+(e) $\zeta=0.65$--$0.70$ gives PO $\approx5$--$8\%$ while settling
+time is shorter than $\zeta=1$ (critically damped, no overshoot but
+sluggish approach).  It balances fast rise with tolerable overshoot
+and minimum integrated error — the optimal flat Bode response
+region ($\pm5\%$ amplitude ratio) is widest near $\zeta=0.65$.
+\end{answerbox}
+
+% ============================================================
+%  Q9 — Statistical Analysis + t-Distribution  [Challenging | 7 marks]
+% ============================================================
+\begin{question}{\Challenging}{[7 marks]}
+Twelve repeated measurements of a shaft diameter are made with a micrometer
+(resolution $1\;\mu\mathrm{m}$), yielding (in mm):
+\[
+  25.013,\;25.009,\;25.016,\;25.011,\;25.014,\;25.008,\;
+  25.015,\;25.012,\;25.010,\;25.017,\;25.013,\;25.011
+\]
+
+\begin{subparts}
+  \item Calculate the sample mean $\bar{x}$ and sample standard deviation $s$.
+  \item Determine the standard error of the mean $s_{\bar{x}}$.
+  \item Construct a \textbf{95\% confidence interval} for the true mean diameter
+        using the $t$-distribution ($t_{11,\,0.025}=2.201$).
+  \item A design drawing specifies $25.010^{+0.010}_{-0.000}\;\mathrm{mm}$.
+        Does your measurement result confirm the shaft is within tolerance?
+        Justify using your confidence interval.
+  \item State two independent sources of systematic error in this measurement
+        and explain how calibration mitigates each.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+(a) $n=12$.  Sum $= 25.013+25.009+\cdots+25.011
+   = 300.149$ mm.  $\bar x = 300.149/12 = 25.01242$ mm.
+
+Deviations $d_i = x_i - \bar x$ ($\times10^{-3}$ mm):
+$+0.758, -3.242, +3.758, -1.242, +1.758, -4.242,
+ +2.758, -0.242, -2.242, +4.758, +0.758, -1.242$.
+
+$\sum d_i^2 = (0.758^2+3.242^2+3.758^2+1.242^2+1.758^2+4.242^2
+              +2.758^2+0.242^2+2.242^2+4.758^2+0.758^2+1.242^2)
+              \times10^{-6}$\\
+$\approx(0.574+10.510+14.123+1.544+3.090+17.994+7.606+0.059+5.027+22.639+0.574+1.544)\times10^{-6}$\\
+$= 85.284\times10^{-6}\;\text{mm}^2$.
+
+$s=\sqrt{85.284\times10^{-6}/11}=\sqrt{7.753\times10^{-6}}=2.784\times10^{-3}\;\text{mm}=\mathbf{2.78\;\mu m}$.
+
+(b) $s_{\bar x}=s/\sqrt{n}=2.784\times10^{-3}/\sqrt{12}=0.804\times10^{-3}\;\text{mm}=\mathbf{0.80\;\mu m}$.
+
+(c) 95\% CI: $\bar x\pm t\cdot s_{\bar x}=25.01242\pm2.201\times0.000804$\\
+$= 25.01242\pm0.001769$ mm $\Rightarrow\boxed{(25.0106,\;25.0142)\;\text{mm}}$.
+
+(d) Tolerance band: 25.010 to 25.020 mm.  Lower CI $=25.0106>25.010$;
+upper CI $=25.0142<25.020$.  Entire confidence interval lies within tolerance
+$\Rightarrow$ shaft is \textbf{within specification} at 95\% confidence.
+
+(e) Examples: (i) Micrometer anvil wear — zero calibration with gauge block
+removes the offset; (ii) thermal expansion of shaft — calibration at a standard
+reference temperature (20°C) or correction via measured temperature eliminates
+this effect.
+\end{answerbox}
+
+% ============================================================
+%  Q10 — Frequency Response + Bandwidth  [Challenging | 7 marks]
+% ============================================================
+\begin{question}{\Challenging}{[7 marks]}
+An accelerometer is modelled as a second-order system with
+$\omega_n = 15{,}000\;\mathrm{rad/s}$ and $\zeta = 0.65$.
+The amplitude ratio is
+\[
+  M(\omega)=\frac{1}{\sqrt{\left[1-\left(\tfrac{\omega}{\omega_n}\right)^2\right]^2
+            +\left[2\zeta\tfrac{\omega}{\omega_n}\right]^2}}.
+\]
+
+\begin{subparts}
+  \item Evaluate $M(\omega)$ at $\omega/\omega_n = 0.2,\,0.5,\,0.8,\,1.0,\,1.2$.
+        Present results in a table.
+  \item Find the frequency ratio $r^* = \omega^*/\omega_n$ at which $M$ is maximum
+        (resonant peak).  Show that for $\zeta=0.65$, no resonant peak exists.
+  \item Determine the \textbf{bandwidth} defined as the frequency range over which
+        $M$ stays within $\pm5\%$ of unity.  Use the table from (a) and
+        interpolation if needed.
+  \item Calculate the phase angle $\phi(\omega)$ at $\omega/\omega_n=0.5$ and $1.0$.
+        (Use $\phi=\arctan\!\left[\dfrac{2\zeta r}{1-r^2}\right]$.)
+  \item Sketch $M$ vs $\omega/\omega_n$ and $\phi$ vs $\omega/\omega_n$
+        on separate axes for $0\le r\le2$.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+(a) Table ($r=\omega/\omega_n$):
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$r$ & $M(r)$ & \\
+\midrule
+0.2 & $1/\sqrt{(0.96)^2+(0.26)^2}=1/\sqrt{0.9888}=1.006$ & \\
+0.5 & $1/\sqrt{(0.75)^2+(0.65)^2}=1/\sqrt{0.5625+0.4225}=1/\sqrt{0.985}=1.008$ & \\
+0.8 & $1/\sqrt{(0.36)^2+(1.04)^2}=1/\sqrt{0.130+1.082}=1/\sqrt{1.212}=0.909$ & \\
+1.0 & $1/\sqrt{0+( 1.30)^2}=1/1.30=0.769$ & \\
+1.2 & $1/\sqrt{(-0.44)^2+(1.56)^2}=1/\sqrt{0.194+2.434}=1/1.621=0.617$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+$M_{2\zeta}$: resonant peak exists only if $r^*=\sqrt{1-2\zeta^2}>0$.
+For $\zeta=0.65$: $1-2(0.65)^2=1-0.845=0.155>0$ so $r^*=\sqrt{0.155}=0.394$.
+But $M(r^*)=1/\sqrt{(1-0.155)^2+(2\times0.65\times0.394)^2}
+=1/\sqrt{0.714+0.657}=1/\sqrt{1.371}=0.854<1$;
+no amplitude peak above unity confirming $\zeta\geq1/\sqrt{2}\approx0.707$ is the
+no-peak threshold (here $\zeta=0.65$ is just below, but overshoot is marginal).
+
+(c) From table: $M(0.5)=1.008$ (within 5\%); $M(0.8)=0.909$ (outside 5\%).
+Interpolating between $r=0.5$--$0.8$: bandwidth $\approx 0.5\omega_n$ to $r\approx0.65$,
+i.e.\ $\omega_{\text{BW}}\approx0.65\times15000=\mathbf{9750\;\text{rad/s}}$.
+
+(d) $\phi=\arctan(2\zeta r/(1-r^2))$.
+At $r=0.5$: $\phi=\arctan(0.65/0.75)=\arctan(0.867)=40.9°$.
+At $r=1.0$: $\phi=\arctan(1.30/0)\to90°$.
+\end{answerbox}
+
+% ============================================================
+%  Q11 — Full Uncertainty Budget with Diagram  [Exceptional | 7 marks]
+% ============================================================
+\begin{question}{\Exceptional}{[7 marks]}
+A rectangular aluminium block is measured to determine its density.
+The measurements and their associated \emph{standard uncertainties} are:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Quantity & Value & Standard Unc. $u_i$ & Source\\
+\midrule
+Mass $m$      & 1.2500 kg      & 0.0005 kg  & 2 mg resolution balance\\
+Length $L$    & 120.00 mm      & 0.025 mm   & calibrated vernier caliper\\
+Width $W$     & 80.00 mm       & 0.025 mm   & calibrated vernier caliper\\
+Height $H$    & 65.00 mm       & 0.025 mm   & calibrated vernier caliper\\
+\bottomrule
+\end{tabular}
+\end{center}
+Density $\rho = m/(LWH)$.
+
+\begin{subparts}
+  \item Calculate $\rho$ in $\mathrm{kg/m^3}$.
+  \item Derive expressions for all four partial derivative sensitivity coefficients
+        $c_i = \partial\rho/\partial q_i$ where $q_i\in\{m,L,W,H\}$.
+  \item Evaluate each $|c_i \cdot u_i|$ term and compile a complete
+        \textbf{uncertainty budget table} showing: quantity, sensitivity,
+        standard uncertainty, uncertainty contribution, and \% contribution.
+  \item Calculate combined standard uncertainty $u_c(\rho)$ using the RSS law.
+  \item Report the result as $\rho\pm U_{95}$ (expanded, $k=2$) in $\mathrm{kg/m^3}$.
+  \item State which variable dominates the uncertainty budget and propose a
+        specific measurement upgrade to reduce $u_c(\rho)$ by at least 40\%.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+(a) $V = LWH = 0.12000\times0.08000\times0.06500 = 6.240\times10^{-4}\;\text{m}^3$.\\
+$\rho = 1.2500/6.240\times10^{-4} = \mathbf{2003.2\;\text{kg/m}^3}$.
+(Aluminium 2000 series alloy — consistent.)
+
+(b) Sensitivities:
+\[\frac{\partial\rho}{\partial m}=\frac{1}{LWH}=\frac{1}{V},\quad
+  \frac{\partial\rho}{\partial L}=-\frac{m}{L^2WH}=-\frac{\rho}{L},\quad
+  \frac{\partial\rho}{\partial W}=-\frac{\rho}{W},\quad
+  \frac{\partial\rho}{\partial H}=-\frac{\rho}{H}.\]
+
+(c) Numerical values ($\rho=2003.2$):
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrc}
+\toprule
+$q_i$ & $c_i$ & $u_i$ & $|c_i u_i|$ (kg/m³) & \% contrib.\\
+\midrule
+$m$  & $1/V = 1603.0$ /kg$\cdot$m$^3$ & 0.0005 kg & 0.802 & 20.1\%\\
+$L$  & $-\rho/L = -16693$/m & $2.5\times10^{-5}$ m & 0.417 & 10.5\%\\
+$W$  & $-\rho/W = -25040$/m & $2.5\times10^{-5}$ m & 0.626 & 15.7\%\\
+$H$  & $-\rho/H = -30818$/m & $2.5\times10^{-5}$ m & 0.770 & 19.3\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+(Relative contributions reflect the inverse of each dimension.)
+
+(d) $u_c = \sqrt{0.802^2+0.417^2+0.626^2+0.770^2}
+         = \sqrt{0.643+0.174+0.392+0.593}
+         = \sqrt{1.802}\approx\mathbf{1.343\;\text{kg/m}^3}$.
+
+(e) $U_{95}=ku_c=2\times1.343=2.69\;\text{kg/m}^3$.\\
+$\boxed{\rho = 2003.2\pm2.7\;\text{kg/m}^3\;(k=2,\;95\%)}$.
+
+(f) Mass term $(0.802)$ and height term $(0.770)$ are largest.
+Mass dominates; upgrading to an analytical balance with $u_m=0.00005$ kg
+(resolution $0.1$ mg) reduces mass contribution to $0.080\;\text{kg/m}^3$
+bringing $u_c\approx\sqrt{0.080^2+0.417^2+0.626^2+0.770^2}
+\approx\sqrt{1.165}=1.079\;\text{kg/m}^3$ — a $\approx$\textbf{20\%} reduction.
+To exceed 40\%, additionally use a digital micrometer ($u=5\,\mu$m) for $H$,
+reducing the height term to $\approx0.154\;\text{kg/m}^3$; combined
+$u_c\approx0.80\;\text{kg/m}^3$ (40\% reduction achieved).
+\end{answerbox}
+
+% ============================================================
+%  Q12 — Instrumentation Design Problem  [Exceptional | 8 marks]
+% ============================================================
+\begin{question}{\Exceptional}{[8 marks]}
+You are designing a measurement system to monitor the \textbf{instantaneous torque}
+on a rotating marine propeller shaft.  Specifications:
+\begin{itemize}[noitemsep,topsep=2pt]
+  \item Torque range: 0 to 20\,000 N·m
+  \item Shaft speed: 50 to 400 RPM
+  \item Required accuracy: better than $\pm 0.5\%$ FS
+  \item Required bandwidth: DC to 500 Hz
+  \item Environment: salt spray, vibration, $-5\,^\circ$C to $+55\,^\circ$C
+\end{itemize}
+
+Two candidate sensor systems are compared:
+
+\smallskip
+\begin{tabular}{llll}
+\toprule
+ & \textbf{System A} & \textbf{System B} & \\
+\midrule
+Technology & Strain-gauge torque flange & Magnetostrictive & \\
+FS range & 0–25\,000 N·m & 0–25\,000 N·m & \\
+Accuracy & $\pm0.3\%$ FS & $\pm0.5\%$ FS & \\
+Bandwidth & DC–2 kHz & DC–1 kHz & \\
+Signal transfer & Slip rings / telemetry & Non-contact inductive & \\
+IP rating & IP65 & IP67 & \\
+Operating temp. & $-20$ to $+80\,^\circ$C & $-10$ to $+60\,^\circ$C & \\
+\bottomrule
+\end{tabular}
+
+\begin{subparts}
+  \item Calculate the absolute accuracy ($\pm$N·m) of each system.
+  \item At 400 RPM identify the shaft fundamental frequency and the
+        third-order torsional harmonic.  Confirm whether each system's
+        bandwidth is adequate.
+  \item Draw a complete \textbf{measurement chain block diagram} for the
+        recommended system, labelling: sensor, signal conditioning,
+        A/D conversion, data logger, and any telemetry / isolation stage.
+  \item Write a justified recommendation (minimum 100 words) covering accuracy,
+        bandwidth, environmental robustness, installation, signal path integrity,
+        and long-term maintenance.
+  \item Identify two potential sources of common-mode interference on a rotating
+        shaft and specify the signal conditioning technique used to reject each.
+\end{subparts}
+\end{question}
+
+\begin{answerbox}
+(a) FS = 25\,000 N·m.
+System A: $0.003\times25000=\pm75\;\text{N·m}$.
+System B: $0.005\times25000=\pm125\;\text{N·m}$.
+Both meet the requirement ($0.5\%\times20000=\pm100\;\text{N·m}$); System A is tighter.
+
+(b) At 400 RPM: $f_1=400/60=6.67\;\text{Hz}$.
+Third harmonic: $3f_1=20\;\text{Hz}$.
+Both well below 500 Hz required bandwidth.
+System A (2 kHz) and System B (1 kHz) both easily satisfy DC–500 Hz requirement.
+
+(c) Recommended system block diagram for \textbf{System B} (non-contact):
+
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,node distance=0.5cm and 0.7cm,
+  block/.style={draw=PrismTeal,rectangle,rounded corners=2pt,
+                minimum width=2.1cm,minimum height=0.8cm,
+                align=center,font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=5pt]},thick,PrismTeal}]
+  \node[block](T){Rotating\\shaft torque};
+  \node[block,right=0.7cm of T](S){Magnetostrictive\\sensor\\(on shaft)};
+  \node[block,right=0.7cm of S](I){Non-contact\\inductive\\coupler};
+  \node[block,right=0.7cm of I](C){Signal cond.\\(demod, filter,\\instrum. amp)};
+  \node[block,right=0.7cm of C](A){14-bit ADC\\$f_s\geq2\;\text{kHz}$};
+  \node[block,right=0.7cm of A](D){Data logger\\/ SCADA};
+  \draw[arr](T)--(S); \draw[arr](S)--(I);
+  \draw[arr](I)--(C); \draw[arr](C)--(A); \draw[arr](A)--(D);
+  \node[below=0.15cm of I,font=\tiny\sffamily,text=RuleGrey,align=center]{Power \& signal\\isolation};
+\end{tikzpicture}
+\end{center}
+
+(d) \textit{Recommendation:} System B (magnetostrictive, non-contact) is
+recommended for the marine propeller shaft application.
+The non-contact inductive coupling eliminates slip rings, which degrade
+in salt-spray environments due to corrosion and increased contact resistance,
+causing drift and intermittent signal loss.  System B's IP67 rating provides
+superior ingress protection versus System A's IP65.  While System A has
+marginally better accuracy ($\pm75$ N·m vs $\pm125$ N·m), both meet the
+$\pm100$ N·m requirement; the accuracy advantage does not justify the
+maintenance burden of slip rings at sea.  Both systems have adequate bandwidth
+for all torsional harmonics of interest (up to 500 Hz at 400 RPM).
+System B's operating temperature range covers the stated environment.
+Long-term, System B eliminates periodic slip-ring replacement, reducing
+vessel downtime — a critical operational consideration.
+
+(e) Common-mode interference sources on rotating shafts:
+(i) \textit{Electromagnetic induction from drive motors}: differential Wheatstone
+bridge arrangement on strain gauges cancels equal interference picked up on
+both arms; instrumentation amplifier with CMRR $>$120 dB suppresses the residual.
+(ii) \textit{Shaft-to-frame ground loop potentials}: galvanic isolation in the
+signal conditioning stage (optocoupler or transformer) breaks the ground loop,
+eliminating the common-mode ground voltage from appearing in the signal.
+\end{answerbox}
+
+% ── Formula Reference Card ───────────────────────────────────
+\newpage
+\begin{center}
+  {\large\bfseries\color{PrismTeal} Quick Formula Reference — Chapter 1}
+\end{center}
+\hrule\vspace{6pt}
+
+\begin{multicols}{2}
+\small
+\textbf{Static characteristics}
+\begin{align*}
+  &\text{Accuracy} = \pm e\%\;\text{FS}\\
+  &\delta_{\text{WC}} = \sum|\delta_i|\\
+  &\delta_{\text{RSS}} = \sqrt{\sum \delta_i^2}
+\end{align*}
+
+\textbf{Least squares} ($V=mF+c$)
+\begin{align*}
+  m &= \frac{n\sum x_iy_i - \sum x_i\sum y_i}{n\sum x_i^2-(\sum x_i)^2}\\
+  c &= \bar y - m\bar x
+\end{align*}
+
+\textbf{Loading error}
+\[V_m = V_s\frac{R_m}{R_s+R_m}\]
+
+\textbf{First-order step}
+\[T(t) = T_f + (T_0-T_f)\,e^{-t/\tau}\]
+
+\columnbreak
+
+\textbf{Second-order response}
+\begin{align*}
+  \omega_d &= \omega_n\sqrt{1-\zeta^2}\\
+  \mathrm{PO} &= 100\exp\!\left(\frac{-\zeta\pi}{\sqrt{1-\zeta^2}}\right)\\
+  t_p &= \pi/\omega_d\\
+  t_s &\approx 4/(\zeta\omega_n)\;(2\%)
+\end{align*}
+
+\textbf{Uncertainty propagation}
+\[u_c(y)=\sqrt{\sum_i\left(\frac{\partial y}{\partial x_i}u_i\right)^2}\]
+
+\textbf{Confidence interval}
+\[\bar x \pm t_{\nu,\alpha/2}\cdot\frac{s}{\sqrt{n}}\]
+
+\textbf{Amplitude ratio (2nd order)}
+\[M=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\]
+\end{multicols}
+
+\vspace{4pt}\hrule\vspace{4pt}
+{\scriptsize\color{RuleGrey}
+Textbook references: R.S.\ Figliola \& D.E.\ Beasley,
+\textit{Theory and Design for Mechanical Measurements}, 5th ed., Wiley, 2011
+(§§1.1--3.5); J.P.\ Holman, \textit{Experimental Methods for Engineers}, 8th ed.,
+McGraw-Hill, 2012 (Ch.1--2).  Questions developed for IIT Delhi AML2060
+Semester II 2026--2027 examination standard.}
+
+\end{document}

@@ -1,0 +1,2386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=2.4cm,bottom=2.6cm,left=2.6cm,right=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.markings,shapes.geometric,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+%--- Typography ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+%--- Header / Footer ---
+\pagestyle{fancy}\fancyhf{}
+\renewcommand\headrulewidth{0.4pt}
+\fancyhead[L]{\small\textit{AML2050 — Applied Mechanics \enspace|\enspace IIT Delhi, Sem II 2026--27}}
+\fancyhead[R]{\small\textit{Practice Sheets}}
+\fancyfoot[C]{\small\thepage}
+\setlength\headheight{14pt}
+
+%--- Section (Chapter) style ---
+\titleformat{\section}[block]
+  {\normalfont\large\bfseries}{Chapter \thesection.}{0.5em}{}
+  [\vspace{-2pt}\rule{\linewidth}{0.5pt}\vspace{2pt}]
+\titlespacing\section{0pt}{18pt}{6pt}
+
+%--- Subsection (Answer Key) ---
+\titleformat{\subsection}[block]
+  {\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing\subsection{0pt}{10pt}{4pt}
+
+%--- Question counter, reset per section ---
+\newcounter{qn}[section]
+
+\newcommand{\Q}[2]{%
+  \stepcounter{qn}%
+  \vspace{7pt}%
+  \noindent\textbf{\thesection.\arabic{qn}.}\enspace\textit{[#1]}\enspace #2%
+  \par\vspace{1pt}%
+}
+
+\newcommand{\src}[1]{\par\hfill{\footnotesize\itshape #1}\vspace{3pt}}
+
+\newenvironment{parts}
+  {\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em,itemsep=3pt,topsep=2pt]}
+  {\end{enumerate}}
+
+\newcommand{\qrule}{\par\vspace{1pt}\noindent{\color{gray!60}\rule{\linewidth}{0.2pt}}\par\vspace{1pt}}
+
+%======================================================================
+\begin{document}
+%======================================================================
+
+%--- Cover Page ---
+\thispagestyle{empty}
+\vspace*{3cm}
+\begin{center}
+{\LARGE\bfseries Indian Institute of Technology Delhi}\\[8pt]
+{\large Department of Applied Mechanics}\\[20pt]
+\rule{0.6\linewidth}{0.8pt}\\[10pt]
+{\huge\bfseries AML2050 — Applied Mechanics}\\[6pt]
+{\Large Practice Sheets: All Chapters}\\[6pt]
+{\large Semester II, 2026--2027}\\[10pt]
+\rule{0.6\linewidth}{0.8pt}\\[16pt]
+{\normalsize
+\begin{tabular}{ll}
+Credits & 3 (L–T–P: 3–0–0) \\
+Primary references & Kreyszig, \textit{Advanced Engineering Mathematics}, 9th ed. \\
+                   & Ross, \textit{A First Course in Probability}, 10th ed. \\
+                   & Strauss, \textit{Partial Differential Equations: An Introduction}, 2nd ed. \\
+Difficulty code    & [F] Foundational \enspace [A] Advanced \enspace [C] Challenging \enspace [X] Exceptional \\
+\end{tabular}
+}\\[16pt]
+{\small\itshape Questions are adapted from the above references. Full derivations should be shown unless stated otherwise.\\
+Answer key begins on p.\ \pageref{answerkey}. No solutions manual is included with this sheet.}
+\end{center}
+\vfill
+\begin{center}\small\itshape Academic Hub \enspace|\enspace IIT Delhi \enspace|\enspace 2026--2027\end{center}
+\newpage
+
+%--- TOC ---
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{ODE Foundations and Separable Equations}
+\label{ch1}
+\textit{Reference: Kreyszig 9e, \S\S\,1.1, 1.3.}
+\medskip
+
+\Q{F}{%
+\textbf{Classification.}
+For each ODE state: (i) order, (ii) linear or nonlinear, and (iii) if nonlinear, the offending term.
+\begin{parts}
+  \item $y'' + x^{2}y' - e^{x}y = \cos x$
+  \item $\bigl(dy/dx\bigr)^{2} + 4y = \sin x$
+  \item $y\,y'' - (y')^{2} = 0$
+  \item $\bigl[1+(y')^{2}\bigr]^{3/2} = R\,y''$\quad (curvature, $R$ const.)
+  \item $y''' + e^{y}\,y' = x^{2}$
+\end{parts}
+}\src{Kreyszig \S\,1.1, Problems 1--8, p.\,8}
+
+\qrule
+\Q{F}{%
+\textbf{Verification and Geometric Application.}
+\begin{parts}
+  \item Show that $y=c/x$ satisfies $xy'+y=0$ for every constant $c\neq 0$, $x\neq 0$.
+        Find the particular solution through $(3,-2)$.
+  \item Find the curve through $(1,1)$ whose slope at every point equals $-y/x$.
+  \item Explain why no member of the family $y=c/x$ passes through the origin.
+\end{parts}
+}\src{Kreyszig \S\,1.1, Examples 1 \& 6, pp.\,5, 8}
+
+\qrule
+\Q{A}{%
+\textbf{Separable ODE — Trigonometric.}
+Find the general solution of $y'\sin(mx)=y\cos(mx)$, $m\neq 0$. Show all steps and verify by back-substitution.
+}\src{Kreyszig \S\,1.3, Problem 7, p.\,18}
+
+\qrule
+\Q{A}{%
+\textbf{Separable ODE — Partial Fractions.}
+\begin{parts}
+  \item Find the general solution of $xy' = 4y^{2}+y$, $x\neq 0$.
+  \item Solve the IVP with $y(1)=\tfrac{1}{5}$.
+  \item Find the vertical asymptote of the particular solution and state its maximal domain.
+\end{parts}
+}\src{Kreyszig \S\,1.3, Problem 8, p.\,18}
+
+\qrule
+\Q{A}{%
+\textbf{RL Circuit — Exponential Decay.}
+A series RL circuit with the source switched off at $t=0$ satisfies $L\,dI/dt + RI = 0$, $I(0)=I_{0}$.
+\begin{parts}
+  \item Solve for $I(t)$.
+  \item Find the time constant $\tau$ and half-life $t_{1/2}$.
+  \item Sketch $I(t)$, labelling $I_{0}$, $\tau$, $t_{1/2}$.
+\end{parts}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.75]
+  \draw[->](-0.2,0)--(6,0)node[right]{$t$};
+  \draw[->](0,-0.2)--(0,3.2)node[above]{$I$};
+  \draw[dashed,gray](0,2.6)--(5.8,2.6)node[right,font=\tiny]{$I_0$};
+  \node[gray,font=\footnotesize]at(3,1.4){\textit{(sketch here)}};
+  \foreach\x in{1,2,3,4,5}\draw(\x,0.05)--(\x,-0.05);
+\end{tikzpicture}
+\end{center}
+}\src{Kreyszig \S\,1.3, Problem 13, p.\,18}
+
+\qrule
+\Q{A}{%
+\textbf{Gaussian Decay.}
+Solve the IVP $dr/dt = -2t\,r$, $r(0)=r_{0}>0$.
+\begin{parts}
+  \item Find $r(t)$ explicitly.
+  \item Find $t$ such that $r(t)=r_{0}/e$.
+  \item Show $r(t)>0$ for all finite $t$ yet $r(t)\to 0$ as $t\to\infty$.
+  \item Compare the long-term decay rate with that of the RL circuit in Q\,1.5.
+\end{parts}
+}\src{Kreyszig \S\,1.3, Problem 11, p.\,18}
+
+\qrule
+\Q{A}{%
+\textbf{Newton's Law of Cooling.}
+A thermometer reading $20^{\circ}$C is placed in a room at $70^{\circ}$C. After $1$\,min it reads $32^{\circ}$C.
+\begin{parts}
+  \item Formulate the governing ODE and solve with appropriate initial conditions.
+  \item Determine when the thermometer reads $60^{\circ}$C.
+  \item Sketch $T(t)$, labelling the equilibrium temperature.
+\end{parts}
+}\src{Kreyszig \S\,1.3, Example 5, pp.\,14--15}
+
+\qrule
+\Q{A}{%
+\textbf{Radiocarbon Dating.}
+${}^{14}\mathrm{C}$ has half-life $T_{1/2}=5730$\,yr; it decays after death.
+\begin{parts}
+  \item Derive and solve the decay ODE for the fraction $f(t)$.
+  \item \"{O}tzi the Iceman's ${}^{14}\mathrm{C}$ content is $52.5\%$ of living organisms. Estimate when he lived.
+  \item A bone fragment retains $30\%$ of original ${}^{14}\mathrm{C}$. Find its age.
+  \item What fraction remains after $10\,000$\,yr?
+\end{parts}
+}\src{Kreyszig \S\,1.3, Example 2, pp.\,13--14}
+
+\qrule
+\Q{A}{%
+\textbf{Torricelli's Law.}
+Water drains through a hole of area $A_{H}$ in a cylindrical tank of cross-section $A_{T}$.
+Outflow speed: $v=0.600\sqrt{2gh}$.
+\begin{parts}
+  \item Derive the ODE $dh/dt = -(A_{H}/A_{T})\,0.600\sqrt{2g}\,\sqrt{h}$.
+  \item Solve for $h(t)$ given $h(0)=H$.
+  \item For $A_{T}=2\,\mathrm{m}^{2}$, $A_{H}=10^{-3}\,\mathrm{m}^{2}$, $H=4\,\mathrm{m}$: find the draining time.
+\end{parts}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+  \fill[blue!10](0,0)rectangle(2.5,2);
+  \draw[thick](0,0)--(0,3)(2.5,0)--(2.5,3);
+  \draw[thick](0,3)--(2.5,3);
+  \draw[thick](0,0)--(2.5,0);
+  \draw[blue!60!black,dashed,thick](0,2)--(2.5,2);
+  \draw[<->,gray](-0.4,0)--(-0.4,2)node[midway,left]{$h$};
+  \fill[white](1.0,-0.08)rectangle(1.5,0.08);
+  \draw[thick](1.0,0)--(1.0,-0.2)(1.5,0)--(1.5,-0.2)(1.0,-0.2)--(1.5,-0.2);
+  \node[below,font=\tiny]at(1.25,-0.2){$A_{H}$};
+  \node[above,font=\tiny]at(1.25,3){$A_{T}$};
+  \draw[->,blue!70,thick](1.25,-0.3)--(1.25,-0.8)node[right,font=\tiny]{$v$};
+\end{tikzpicture}
+\end{center}
+}\src{Kreyszig \S\,1.3, Example 5 (Torricelli), pp.\,15--16}
+
+\qrule
+\Q{C}{%
+\textbf{Equilibrium Analysis and Phase Line.}
+For $y'=y^{2}-1$:
+\begin{parts}
+  \item Find all equilibrium solutions.
+  \item Build the phase line; classify each equilibrium as stable or unstable.
+  \item Solve by separation of variables (use partial fractions).
+  \item Find particular solutions for $y(0)=0$, $y(0)=2$, $y(0)=-2$.
+  \item State the maximal interval of existence for each solution in~(d).
+\end{parts}
+}\src{Kreyszig \S\,1.5, Example 5, p.\,32; \S\,1.3}
+
+\qrule
+\Q{C}{%
+\textbf{Reduction to Separable Form.}
+The ODE $y'=(y+x)^{2}$ is not separable as written.
+\begin{parts}
+  \item Show that $v=y+x$ gives the separable equation $v'=v^{2}+1$.
+  \item Solve for $v(x)$; hence write $y(x)$.
+  \item Apply the initial condition $y(0)=0$ and find the maximal domain.
+  \item Verify that your solution satisfies the original ODE and initial condition.
+\end{parts}
+}\src{Kreyszig \S\,1.3, Problem 4; Example 6, p.\,17}
+
+\qrule
+\Q{X}{%
+\textbf{Escape Velocity.}
+A projectile launched from Earth's surface with speed $v_{0}$ experiences gravity
+$F=-mgR^{2}/(R+y)^{2}$ at height $y$ ($R=6.37\times10^{6}$\,m, $g=9.8$\,m/s$^{2}$).
+\begin{parts}
+  \item Using $\dot{v}=v\,dv/dy$, write the first-order ODE for $v(y)$.
+  \item Integrate to show $v^{2}=v_{0}^{2}-2gRy/(R+y)$.
+  \item Show the escape velocity is $v_{\mathrm{esc}}=\sqrt{2gR}\approx11.2$\,km/s.
+  \item For $v_{0}=8$\,km/s, find the maximum height reached.
+  \item Compare with the flat-Earth estimate $v_{0}^{2}/(2g)$; find the percentage error.
+\end{parts}
+}\src{Kreyszig \S\,1.3, Problems 29--30, pp.\,17--18}
+
+%======================================================================
+\section{Exact and Linear First-Order ODEs}
+\label{ch2}
+\textit{Reference: Kreyszig 9e, \S\S\,1.4--1.5.}
+\medskip
+
+\Q{F}{%
+\textbf{Test for Exactness.}
+For each equation, test for exactness. If exact, solve. If not, state the obstruction.
+\begin{parts}
+  \item $(2xy+3)\,dx + (x^{2}-4y)\,dy = 0$
+  \item $(y^{2}-x^{2})\,dx + 2xy\,dy = 0$
+  \item $\cos(x+y)\,dx + \bigl(3y^{2}+2y+\cos(x+y)\bigr)\,dy = 0$
+\end{parts}
+}\src{Kreyszig \S\,1.4, Problems 1--11, p.\,25}
+
+\qrule
+\Q{F}{%
+\textbf{Integrating Factor by Inspection.}
+The equation $-y\,dx + x\,dy = 0$ is not exact.
+\begin{parts}
+  \item Verify non-exactness.
+  \item Show that $F=1/x^{2}$ is an integrating factor. Solve the resulting exact equation.
+  \item Find an alternative integrating factor $F=1/y^{2}$ and verify it also works.
+  \item Give the general solution in both cases; show they agree.
+\end{parts}
+}\src{Kreyszig \S\,1.4, Example 4; Equation (14), p.\,23}
+
+\qrule
+\Q{A}{%
+\textbf{Integrating Factor via Formula.}
+The equation $(y^{2}+2y)\,dx - x\,dy = 0$ is not exact.
+\begin{parts}
+  \item Compute $(M_{y}-N_{x})/N$. Show it depends only on $x$.
+  \item Find the integrating factor $F(x)=\exp\!\bigl[\int(M_{y}-N_{x})/N\,dx\bigr]$.
+  \item Solve the resulting exact equation.
+\end{parts}
+}\src{Kreyszig \S\,1.4, Theorem 1, p.\,24}
+
+\qrule
+\Q{A}{%
+\textbf{First-Order Linear ODE — General Solution.}
+Solve each ODE by the integrating factor method.
+\begin{parts}
+  \item $y' - y = e^{2x}$
+  \item $y' + (2/x)\,y = 4x$,\quad $x>0$
+  \item $y'\cos x + y\sin x = \cos^{2}x$
+\end{parts}
+}\src{Kreyszig \S\,1.5, pp.\,27--29; Problems 1--12}
+
+\qrule
+\Q{A}{%
+\textbf{IVP with Linear ODE.}
+Solve the IVP $y' + y\tan x = \sin(2x)$, $y(0) = 1$.
+Show that the solution can be written as $y=A\cos^{2}x + B\cos x\sin x$; determine $A$ and $B$.
+}\src{Kreyszig \S\,1.5}
+
+\qrule
+\Q{A}{%
+\textbf{Hormone Level Model.}
+The concentration $y(t)$ of a hormone satisfies
+$y' + Ky = A + B\cos(\pi t/12)$,
+where $K,A,B>0$ are constants and time $t$ is in hours.
+\begin{parts}
+  \item Solve for the general solution (particular + homogeneous).
+  \item Identify the steady-state (periodic) response.
+  \item For $K=1$, $A=B=1$, find $y(t)$ and sketch one period of the steady-state.
+\end{parts}
+}\src{Kreyszig \S\,1.5, Example 3, p.\,29}
+
+\qrule
+\Q{A}{%
+\textbf{Bernoulli Equation.}
+\begin{parts}
+  \item Solve $y' + y = y^{2}$ using the substitution $u=y^{1-2}=1/y$.
+  \item Solve $y' - y = e^{x}y^{3}$, $y(0)=-1$.
+  \item Find all solutions of $y' - y/x = x^{2}y^{2}$, $x>0$.
+\end{parts}
+}\src{Kreyszig \S\,1.5, pp.\,30--31; Problems 18--24}
+
+\qrule
+\Q{A}{%
+\textbf{Logistic Equation.}
+The Verhulst--Pearl equation $y'=Ay-By^{2}$ ($A,B>0$) models constrained population growth.
+\begin{parts}
+  \item Write it as a Bernoulli equation and solve for $y(t)$.
+  \item Show the equilibria are $y=0$ (unstable) and $y=A/B$ (stable).
+  \item For $A=2$, $B=0.5$, $y(0)=1$: find $y(t)$ and the time at which $y = \tfrac{3}{4}(A/B)$.
+  \item Sketch the solution and the equilibria.
+\end{parts}
+}\src{Kreyszig \S\,1.5, Example 4, pp.\,30--31}
+
+\qrule
+\Q{A}{%
+\textbf{Mixing Problem.}
+A tank initially contains $100$\,L of brine with $20$\,kg of salt. Fresh water flows in at $5$\,L/min;
+the well-stirred mixture flows out at the same rate.
+\begin{parts}
+  \item Write the ODE for the salt mass $Q(t)$.
+  \item Solve for $Q(t)$ and find when only $5$\,kg of salt remains.
+  \item Determine $\lim_{t\to\infty}Q(t)$ and explain physically.
+\end{parts}
+}\src{Kreyszig \S\,1.5, Problem 27; \S\,1.3 Example 4}
+
+\qrule
+\Q{C}{%
+\textbf{Exact ODE — IVP.}
+Solve $(\cos y\sinh x + 1)\,dx - \sin y\cosh x\,dy = 0$, $y(0)=2$.
+\begin{parts}
+  \item Verify exactness.
+  \item Find the potential function $u(x,y)$.
+  \item Apply the initial condition to obtain the particular implicit solution.
+\end{parts}
+}\src{Kreyszig \S\,1.4, Example 2, p.\,21}
+
+\qrule
+\Q{C}{%
+\textbf{Integrating Factor Depending on $y$.}
+Given $(x^{2}y^{2}+2y)\,dx - x\,dy = 0$:
+\begin{parts}
+  \item Show that $(M_{y}-N_{x})/N$ depends on $x$ only. Find $F(x)$.
+  \item Show that $(M_{y}-N_{x})/(-M)$ depends on $y$ only. Find $F^{*}(y)$.
+  \item Solve using whichever integrating factor is simpler.
+\end{parts}
+}\src{Kreyszig \S\,1.4, Theorems 1--2, pp.\,24--25}
+
+\qrule
+\Q{X}{%
+\textbf{Investment Growth with Continuous Compounding.}
+An account starts at $y_{0}$ and grows at continuous interest rate $r$ while additional deposits of $k$ per unit time are made.
+\begin{parts}
+  \item Write and solve the linear ODE for the account balance $y(t)$.
+  \item For $r=5\%$\,yr$^{-1}$, $k=\$2000$\,yr$^{-1}$, $y_{0}=\$10\,000$:
+        find the balance after $30$\,years.
+  \item Find the continuous deposit rate $k^{*}$ required so that $y(30)=\$1\,000\,000$
+        with the same interest rate and initial balance.
+  \item At what rate does the balance grow relative to the deposits at large $t$?
+\end{parts}
+}\src{Kreyszig \S\,1.5, Problem 25, p.\,33}
+
+%======================================================================
+\section{Higher-Order Linear ODEs}
+\label{ch3}
+\textit{Reference: Kreyszig 9e, \S\S\,2.1--2.2, 2.4, 2.7--2.8, 2.10, 3.1--3.3.}
+\medskip
+
+\Q{F}{%
+\textbf{Wronskian and Linear Independence.}
+\begin{parts}
+  \item Compute the Wronskian of $\{e^{x},e^{-x}\}$ and $\{e^{x},xe^{x}\}$. What do the results imply?
+  \item Show that $y_{1}=x^{2}$ and $y_{2}=x^{2}\ln x$ ($x>0$) are linearly independent on $(0,\infty)$.
+  \item Can two linearly independent solutions of $y''+p(x)y'+q(x)y=0$ share a zero? Prove your claim.
+\end{parts}
+}\src{Kreyszig \S\,2.6, pp.\,73--76}
+
+\qrule
+\Q{F}{%
+\textbf{Characteristic Equation — Distinct Real Roots.}
+Solve:
+\begin{parts}
+  \item $y'' - 5y' + 6y = 0$
+  \item $y'' + y' - 12y = 0$,\quad $y(0)=4$, $y'(0)=1$
+  \item $4y'' - 4y' + y = 0$
+\end{parts}
+}\src{Kreyszig \S\,2.2, pp.\,53--58; Problems 1--12}
+
+\qrule
+\Q{A}{%
+\textbf{Repeated and Complex Roots.}
+\begin{parts}
+  \item Solve $y''+6y'+9y=0$ (repeated root). Write the general solution.
+  \item Solve $y''+4y=0$ (complex roots). Write in terms of sine and cosine.
+  \item Solve $y'' - 2y' + 5y = 0$, $y(0)=1$, $y'(0)=1$.
+\end{parts}
+}\src{Kreyszig \S\,2.2, pp.\,53--58}
+
+\qrule
+\Q{A}{%
+\textbf{Euler--Cauchy Equation.}
+\begin{parts}
+  \item Solve $x^{2}y'' + xy' - y = 0$ on $x>0$ using the ansatz $y=x^{m}$.
+  \item Solve $x^{2}y'' + xy' + y = 0$ (complex exponents; use $\ln x$).
+  \item Solve $x^{2}y'' - 3xy' + 4y = 0$, $y(1)=0$, $y'(1)=1$.
+\end{parts}
+}\src{Kreyszig \S\,2.5, pp.\,69--72}
+
+\qrule
+\Q{A}{%
+\textbf{Undetermined Coefficients.}
+Find the general solution (particular + complementary).
+\begin{parts}
+  \item $y'' - 4y = 3e^{3x}$
+  \item $y'' + 4y = \cos(2x)$ \quad (note resonance)
+  \item $y'' + 2y' + y = 2xe^{-x}$
+\end{parts}
+}\src{Kreyszig \S\,2.7, pp.\,80--87; Problems 1--16}
+
+\qrule
+\Q{A}{%
+\textbf{Variation of Parameters.}
+Use variation of parameters to find a particular solution.
+\begin{parts}
+  \item $y'' - y = e^{x}/(1+e^{x})$\quad (complementary solution: $e^{x},e^{-x}$)
+  \item $y'' + y = \sec x$,\quad $0<x<\pi/2$
+\end{parts}
+}\src{Kreyszig \S\,2.10, pp.\,101--105}
+
+\qrule
+\Q{A}{%
+\textbf{Free Oscillations — Mass-Spring.}
+A mass $m=1$\,kg on a spring with constant $k=4$\,N/m satisfies $y''+4y=0$.
+\begin{parts}
+  \item Solve for $y(t)$ given $y(0)=1$, $y'(0)=-1$.
+  \item Find the amplitude, angular frequency, and period.
+  \item Sketch two full cycles of $y(t)$ on labelled axes.
+\end{parts}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+  \draw[->](-0.2,0)--(7,0)node[right]{$t$};
+  \draw[->](0,-1.6)--(0,1.8)node[above]{$y$};
+  \foreach\x in{1,2,3,4,5,6}\draw(\x,0.04)--(\x,-0.04);
+  \foreach\y in{-1,1}\draw(0.04,\y)--(-0.04,\y)node[left,font=\tiny]{\y};
+  \node[gray,font=\footnotesize]at(4,1.1){\textit{(sketch here)}};
+\end{tikzpicture}
+\end{center}
+}\src{Kreyszig \S\,2.4, pp.\,61--68}
+
+\qrule
+\Q{A}{%
+\textbf{Damped Oscillations.}
+A spring-mass system satisfies $y'' + cy' + 4y = 0$ ($c>0$).
+\begin{parts}
+  \item Find the critical damping value $c_{\mathrm{cr}}$.
+  \item For $c=1,2,4,6$: classify each case (underdamped/critically/overdamped).
+  \item For $c=1$, $y(0)=2$, $y'(0)=0$: solve and find the time of first zero crossing (if any).
+\end{parts}
+}\src{Kreyszig \S\,2.4, pp.\,61--68}
+
+\qrule
+\Q{A}{%
+\textbf{Forced Oscillations and Resonance.}
+Solve $y'' + \omega_{0}^{2}y = F_{0}\cos(\omega t)$ where $\omega_{0}=3$, $F_{0}=10$.
+\begin{parts}
+  \item For $\omega=1\neq\omega_{0}$: find the general solution using undetermined coefficients.
+  \item For $\omega=\omega_{0}=3$ (resonance): solve and show the amplitude grows without bound.
+  \item Sketch both solutions schematically to illustrate the contrast.
+\end{parts}
+}\src{Kreyszig \S\,2.8, pp.\,88--96}
+
+\qrule
+\Q{C}{%
+\textbf{Third-Order Constant-Coefficient ODE.}
+\begin{parts}
+  \item Find the general solution of $y''' - 3y'' + 3y' - y = 0$.
+  \item Solve $y''' + y'' - y' - y = 0$.
+  \item Solve $y''' - y' = e^{x}$, applying variation of parameters.
+\end{parts}
+}\src{Kreyszig \S\,3.1--3.3, pp.\,107--118}
+
+\qrule
+\Q{C}{%
+\textbf{IVP — Fourth-Order ODE.}
+Solve the IVP $y^{(4)} - 5y'' + 4y = 0$, $y(0)=1$, $y'(0)=1$, $y''(0)=1$, $y'''(0)=1$.
+\begin{parts}
+  \item Find all characteristic roots.
+  \item Write the general solution.
+  \item Apply the four initial conditions to determine all constants.
+\end{parts}
+}\src{Kreyszig \S\,3.1, pp.\,107--113}
+
+\qrule
+\Q{X}{%
+\textbf{Underdamped Forced System with Beats.}
+Solve $y'' + \omega_{0}^{2}y = F_{0}\cos(\omega t)$ with $\omega_{0}=4$, $\omega=3.9$, $F_{0}=10$,
+$y(0)=0$, $y'(0)=0$.
+\begin{parts}
+  \item Find the particular and complete solution.
+  \item Show the solution can be written as $y(t)=A(t)\cos(\bar\omega t)$ for suitable slowly-varying
+        envelope $A(t)$ and carrier frequency $\bar\omega$ (beat phenomenon).
+  \item Find the beat frequency and period.
+  \item Sketch schematically showing the envelope $\pm A(t)$.
+\end{parts}
+}\src{Kreyszig \S\,2.8, pp.\,88--96 (beats)}
+
+%======================================================================
+\section{Counting and Probability Axioms}
+\label{ch4}
+\textit{Reference: Ross 10e, Chapters 1--2.}
+\medskip
+
+\Q{F}{%
+\textbf{Counting Principle.}
+\begin{parts}
+  \item How many $7$-character licence plates are possible if the first three characters are uppercase
+        letters (26 choices each) and the last four are decimal digits, with no repetition within letters
+        or within digits?
+  \item A committee of $4$ is chosen from $6$ men and $5$ women. How many committees contain
+        at least $2$ women?
+  \item How many ways can $5$ men and $5$ women be seated in a row so that no two men are adjacent?
+\end{parts}
+}\src{Ross \S\S\,1.1--1.3, pp.\,2--12}
+
+\qrule
+\Q{F}{%
+\textbf{Permutations.}
+\begin{parts}
+  \item In how many ways can $8$ books be arranged on a shelf if $3$ specific books must stay together?
+  \item How many distinct arrangements exist of the letters in \textsc{mississippi}?
+  \item $n$ people sit at a round table. In how many distinct cyclic orders can they be seated?
+\end{parts}
+}\src{Ross \S\,1.3, pp.\,7--11}
+
+\qrule
+\Q{A}{%
+\textbf{Combinations and Binomial Coefficients.}
+\begin{parts}
+  \item Prove the identity $\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}$ combinatorially.
+  \item How many $5$-card hands from a standard $52$-card deck contain exactly $3$ aces?
+  \item Find the coefficient of $x^{3}y^{4}$ in the expansion of $(x+y)^{7}$.
+\end{parts}
+}\src{Ross \S\,1.4, pp.\,13--21}
+
+\qrule
+\Q{A}{%
+\textbf{Multinomial Coefficients.}
+\begin{parts}
+  \item In how many ways can $12$ distinct objects be divided into groups of sizes $3,4,5$?
+  \item A student answers $12$ true/false questions. How many answer sheets have exactly $5$ true
+        and $7$ false? How many have at least $10$ true?
+  \item Find the coefficient of $x^{2}y^{2}z^{3}$ in $(x+y+z)^{7}$.
+\end{parts}
+}\src{Ross \S\,1.5, pp.\,22--26}
+
+\qrule
+\Q{A}{%
+\textbf{Sample Spaces and Events.}
+Two dice are rolled.
+\begin{parts}
+  \item Describe the sample space $S$ and compute $|S|$.
+  \item Let $A=\{\text{sum}=7\}$, $B=\{\text{at least one die shows 4}\}$. Find $P(A)$, $P(B)$, $P(A\cap B)$.
+  \item Are $A$ and $B$ mutually exclusive? Compute $P(A\cup B)$ using inclusion-exclusion.
+\end{parts}
+}\src{Ross \S\S\,2.1--2.3, pp.\,28--40}
+
+\qrule
+\Q{A}{%
+\textbf{Probability Axioms and Inclusion-Exclusion.}
+Events $A$, $B$, $C$ satisfy $P(A)=0.5$, $P(B)=0.4$, $P(C)=0.3$,
+$P(A\cap B)=0.2$, $P(A\cap C)=0.15$, $P(B\cap C)=0.1$, $P(A\cap B\cap C)=0.05$.
+\begin{parts}
+  \item Compute $P(A\cup B\cup C)$.
+  \item Compute $P(A^{c}\cap B^{c}\cap C^{c})$.
+  \item Verify your answer satisfies the axioms.
+\end{parts}
+}\src{Ross \S\,2.4, pp.\,40--48}
+
+\qrule
+\Q{A}{%
+\textbf{Equally Likely Outcomes.}
+A box contains $4$ red, $6$ blue and $5$ green balls. Three balls are drawn at random without replacement.
+\begin{parts}
+  \item Find $P(\text{all three same colour})$.
+  \item Find $P(\text{all three different colours})$.
+  \item Find $P(\text{at least one red})$.
+\end{parts}
+}\src{Ross \S\,2.5, pp.\,48--54}
+
+\qrule
+\Q{A}{%
+\textbf{Combinatorial Probability — Card Game.}
+From a standard $52$-card deck, $5$ cards are dealt.
+\begin{parts}
+  \item Find the probability of a full house (3 of a kind + a pair).
+  \item Find the probability of a flush (all $5$ cards the same suit).
+  \item Find the probability of at least one ace.
+\end{parts}
+}\src{Ross Chapter 2, Problems}
+
+\qrule
+\Q{A}{%
+\textbf{Antenna Reliability.}
+$n=5$ antennas are arranged in a line; $m=2$ are defective. A signal passes only if
+no two consecutive antennas are both defective.
+\begin{parts}
+  \item Enumerate all $\binom{5}{2}=10$ configurations and count functional ones.
+  \item Compute the probability that the system is functional.
+  \item Generalise: for $n$ antennas with $m$ defective, write a formula for the number of functional configurations.
+\end{parts}
+}\src{Ross, Chapter 1 introductory problem}
+
+\qrule
+\Q{C}{%
+\textbf{Birthday Problem.}
+In a group of $n$ people, all birthdays are equally likely among $365$ days. No leap years.
+\begin{parts}
+  \item Find the probability $p(n)$ that at least two people share a birthday.
+  \item Find the smallest $n$ such that $p(n)>0.5$.
+  \item For $n=23$, compute $p(23)$ to four decimal places.
+  \item Explain why the threshold is surprisingly small.
+\end{parts}
+}\src{Ross, Chapter 2}
+
+\qrule
+\Q{C}{%
+\textbf{Integer Solutions of Equations.}
+\begin{parts}
+  \item Find the number of non-negative integer solutions of $x_{1}+x_{2}+x_{3}=10$.
+  \item Find the number of solutions of $x_{1}+x_{2}+x_{3}=10$ with $x_{i}\geq 2$ for all $i$.
+  \item How many ways can $20$ identical apples be distributed among $5$ children if each child gets at least $1$?
+\end{parts}
+}\src{Ross \S\,1.6, pp.\,26--29}
+
+\qrule
+\Q{X}{%
+\textbf{Probabilistic Proof of Combinatorial Identity.}
+Let $A$ and $B$ be independent events with $P(A)=p$, $P(B)=q$.
+\begin{parts}
+  \item Prove that $P(A\cup B)=1-(1-p)(1-q)$ directly from independence.
+  \item Use the binomial theorem to prove $\sum_{k=0}^{n}\binom{n}{k}p^{k}(1-p)^{n-k}=1$.
+  \item Prove the Vandermonde identity $\binom{m+n}{r}=\sum_{k=0}^{r}\binom{m}{k}\binom{n}{r-k}$
+        by counting $r$-element subsets of an $(m+n)$-element set.
+\end{parts}
+}\src{Ross, Chapters 1--2}
+
+%======================================================================
+\section{Conditional Probability and Independence}
+\label{ch5}
+\textit{Reference: Ross 10e, Chapter 3.}
+\medskip
+
+\Q{F}{%
+\textbf{Conditional Probability — Basic.}
+A card is drawn at random from a standard deck. Given that the card is a face card (J, Q, K),
+find the probability that:
+\begin{parts}
+  \item it is a king,
+  \item it is a heart,
+  \item it is a red king.
+\end{parts}
+}\src{Ross \S\,3.1, pp.\,67--75}
+
+\qrule
+\Q{F}{%
+\textbf{Multiplication Rule.}
+An urn contains $5$ red and $7$ blue balls. Two are drawn without replacement.
+\begin{parts}
+  \item Compute $P(\text{both red})$ using the multiplication rule.
+  \item Compute $P(\text{first red, second blue})$.
+  \item Verify $P(\text{both red})+P(\text{one of each})+P(\text{both blue})=1$.
+\end{parts}
+}\src{Ross \S\,3.1}
+
+\qrule
+\Q{A}{%
+\textbf{Total Probability.}
+Factory A produces $60\%$ of output with $3\%$ defect rate; Factory B produces the rest with $5\%$ defects.
+\begin{parts}
+  \item Find the overall probability that a randomly chosen item is defective.
+  \item Given an item is defective, find the probability it came from Factory A.
+\end{parts}
+}\src{Ross \S\,3.3, pp.\,79--85}
+
+\qrule
+\Q{A}{%
+\textbf{Bayes' Theorem — Medical Test.}
+A disease affects $1\%$ of the population. A test is $95\%$ sensitive (true positive rate)
+and $90\%$ specific (true negative rate).
+\begin{parts}
+  \item Find the probability that a randomly tested person tests positive.
+  \item Given a positive test, find the probability the person actually has the disease.
+  \item Discuss the clinical relevance of your answer.
+\end{parts}
+}\src{Ross \S\,3.3}
+
+\qrule
+\Q{A}{%
+\textbf{Bayes' Theorem — Multiple Hypotheses.}
+Three boxes: Box 1 has $2$ gold and $1$ silver coin; Box 2 has $1$ gold and $2$ silver;
+Box 3 has $3$ silver. A box is chosen uniformly at random and one coin is drawn.
+\begin{parts}
+  \item Find $P(\text{gold coin})$.
+  \item Given the coin is gold, find the probability each box was chosen.
+  \item Repeat part~(b) if, after returning the coin, a second gold coin is drawn from the same box.
+\end{parts}
+}\src{Ross \S\,3.3}
+
+\qrule
+\Q{A}{%
+\textbf{Independence.}
+Events $A$ and $B$ each have probability $1/2$. Determine (with proof) whether $A$ and $B$
+are independent in each scenario:
+\begin{parts}
+  \item A fair coin is tossed twice. $A=\{$first head$\}$, $B=\{$second head$\}$.
+  \item $A$ and $B$ as above, but $P(A\cap B)=1/3$.
+  \item $A$ and $B$ are mutually exclusive.
+\end{parts}
+}\src{Ross \S\,3.4, pp.\,86--95}
+
+\qrule
+\Q{A}{%
+\textbf{Pairwise vs.\ Mutual Independence.}
+Let $(\Omega,P)$ be the uniform distribution on $\{1,2,3,4\}$.
+Define $A=\{1,2\}$, $B=\{1,3\}$, $C=\{1,4\}$.
+\begin{parts}
+  \item Show $A$, $B$, $C$ are pairwise independent.
+  \item Show $A$, $B$, $C$ are \emph{not} mutually independent.
+\end{parts}
+}\src{Ross \S\,3.4}
+
+\qrule
+\Q{A}{%
+\textbf{Sequential Trials.}
+A die is rolled repeatedly until a $6$ appears.
+\begin{parts}
+  \item Find the probability that the first $6$ appears on the $k$-th roll.
+  \item Find the probability that it takes more than $3$ rolls.
+  \item Given it takes more than $3$ rolls, find the probability it takes more than $6$.
+        (Use the memoryless property of the geometric distribution.)
+\end{parts}
+}\src{Ross \S\,3.4}
+
+\qrule
+\Q{A}{%
+\textbf{Reliability Analysis.}
+A system has $3$ components in series; each fails independently with probability $p=0.1$.
+\begin{parts}
+  \item Find the system reliability (probability the system works).
+  \item Now put two such series subsystems in parallel. Find the new reliability.
+  \item How many components in series would bring reliability below $0.5$?
+\end{parts}
+}\src{Ross, Chapter 3}
+
+\qrule
+\Q{C}{%
+\textbf{Prosecutor's Fallacy.}
+A crime database has $1$ million records. A DNA match has probability $10^{-6}$ of a random false match.
+One person in the database matches.
+\begin{parts}
+  \item Given only that a match occurred, compute the probability the matched person is guilty.
+  \item Explain the prosecutor's fallacy: why is $P(\text{match}\mid\text{innocent})\neq P(\text{innocent}\mid\text{match})$?
+  \item Suppose the prior probability of the specific suspect's guilt (before the DNA test) is $10^{-3}$.
+        Re-compute the posterior probability.
+\end{parts}
+}\src{Ross, Chapter 3}
+
+\qrule
+\Q{C}{%
+\textbf{Genetic Inheritance (Bayes).}
+In Mendelian genetics, a parent with unknown genotype is either $Aa$ (carrier, probability $2/3$)
+or $AA$ (non-carrier, probability $1/3$). Each child of a carrier $\times$ recessive-parent cross
+has probability $1/2$ of showing the recessive trait.
+\begin{parts}
+  \item Three children all show the dominant trait. Update the probability the parent is a carrier.
+  \item Generalise: after $n$ children all showing dominant, give the posterior probability of carrier status.
+  \item For what $n$ does the posterior probability drop below $5\%$?
+\end{parts}
+}\src{Ross \S\,3.3}
+
+\qrule
+\Q{X}{%
+\textbf{Monty Hall Problem — Rigorous Analysis.}
+In the Monty Hall problem, a car is behind one of $3$ doors. After you choose door~1,
+the host (who knows all) opens a losing door (say door~3). You may switch to door~2 or stay.
+\begin{parts}
+  \item Using conditional probability, compute $P(\text{win}\mid\text{switch})$ and $P(\text{win}\mid\text{stay})$.
+  \item Generalise to $n$ doors: host opens $n-2$ losing doors. Find the optimal strategy and its win probability.
+  \item Show that if the host opens a door uniformly at random (possibly revealing the car), switching gives no advantage.
+\end{parts}
+}\src{Ross, Chapter 3}
+
+%======================================================================
+\section{Discrete Random Variables and Moments}
+\label{ch6}
+\textit{Reference: Ross 10e, Chapter 4.}
+\medskip
+
+\Q{F}{%
+\textbf{PMF and CDF.}
+A random variable $X$ has PMF $p(k)=c\,k^{2}$ for $k=1,2,3$.
+\begin{parts}
+  \item Find $c$.
+  \item Compute the CDF $F(x)$ for all $x$.
+  \item Find $P(X\geq 2)$ and $P(X\leq 1.5)$.
+\end{parts}
+}\src{Ross \S\S\,4.1--4.2, pp.\,113--122}
+
+\qrule
+\Q{F}{%
+\textbf{Expected Value and Variance.}
+Let $X$ take values $-2,-1,0,1,2$ with equal probability $1/5$.
+\begin{parts}
+  \item Compute $E[X]$ and $E[X^{2}]$.
+  \item Compute $\mathrm{Var}(X)$ using $\mathrm{Var}(X)=E[X^{2}]-(E[X])^{2}$.
+  \item Let $Y=3X+1$. Find $E[Y]$ and $\mathrm{Var}(Y)$ without re-summing.
+\end{parts}
+}\src{Ross \S\S\,4.3--4.4, pp.\,122--132}
+
+\qrule
+\Q{A}{%
+\textbf{Binomial Distribution.}
+A fair coin is tossed $10$ times. Let $X={}$number of heads.
+\begin{parts}
+  \item Find $P(X=5)$, $P(X\geq 8)$, $P(3\leq X\leq 7)$.
+  \item Find $E[X]$ and $\mathrm{Var}(X)$.
+  \item Compute $P(X\geq 1)$ and interpret.
+\end{parts}
+}\src{Ross \S\,4.6, pp.\,134--140}
+
+\qrule
+\Q{A}{%
+\textbf{Poisson Distribution.}
+Calls arrive at a helpline at a rate of $\lambda=4$ calls per hour (Poisson process).
+\begin{parts}
+  \item Find the probability of exactly $6$ calls in one hour.
+  \item Find the probability of fewer than $3$ calls in $30$~minutes.
+  \item Show $E[X]=\mathrm{Var}(X)=\lambda$ for $X\sim\mathrm{Poisson}(\lambda)$.
+\end{parts}
+}\src{Ross \S\,4.7, pp.\,141--151}
+
+\qrule
+\Q{A}{%
+\textbf{Geometric Distribution and Memorylessness.}
+$X\sim\mathrm{Geom}(p)$: number of trials until first success, $P(X=k)=(1-p)^{k-1}p$, $k=1,2,\ldots$
+\begin{parts}
+  \item Prove $E[X]=1/p$ by summing the series.
+  \item Prove the memoryless property: $P(X>m+n\mid X>m)=P(X>n)$ for all $m,n\geq 0$.
+  \item For $p=0.2$, find the probability that more than $5$ trials are needed.
+\end{parts}
+}\src{Ross \S\,4.8, pp.\,152--158}
+
+\qrule
+\Q{A}{%
+\textbf{Poisson Approximation to Binomial.}
+In $n=1000$ trials, each succeeds with probability $p=0.003$.
+\begin{parts}
+  \item Compute exact $P(X=0)$ and $P(X=1)$ using the binomial formula.
+  \item Approximate using $\lambda=np=3$. Compare accuracy.
+  \item For what values of $n$ and $p$ is the Poisson approximation most accurate?
+\end{parts}
+}\src{Ross \S\,4.7}
+
+\qrule
+\Q{A}{%
+\textbf{Hypergeometric Distribution.}
+A lot of $20$ items contains $4$ defectives. A sample of $5$ is drawn without replacement.
+\begin{parts}
+  \item Write the PMF of $X={}$number of defectives in the sample.
+  \item Compute $P(X=0)$, $P(X=1)$, $P(X=2)$.
+  \item Find $E[X]$ using the hypergeometric formula $E[X]=nK/N$.
+\end{parts}
+}\src{Ross \S\,4.8}
+
+\qrule
+\Q{A}{%
+\textbf{Functions of Discrete Random Variables.}
+$X\sim\mathrm{Binomial}(4,0.5)$.
+\begin{parts}
+  \item Find the PMF of $Y=X^{2}$.
+  \item Compute $E[Y]$ directly from the PMF of $Y$.
+  \item Verify using $E[Y]=E[X^{2}]=\mathrm{Var}(X)+(E[X])^{2}$.
+\end{parts}
+}\src{Ross \S\,4.3}
+
+\qrule
+\Q{A}{%
+\textbf{Generating Functions.}
+The probability generating function of $X$ is $G(z)=E[z^{X}]$.
+\begin{parts}
+  \item Show $G(z)=(q+pz)^{n}$ for $X\sim B(n,p)$ where $q=1-p$.
+  \item Derive $E[X]=G'(1)$ and $\mathrm{Var}(X)=G''(1)+G'(1)-(G'(1))^{2}$.
+  \item Use the PGF to find $E[X(X-1)]$ for $X\sim B(n,p)$.
+\end{parts}
+}\src{Ross \S\,4.3--4.4}
+
+\qrule
+\Q{C}{%
+\textbf{Markov's and Chebyshev's Inequalities.}
+Let $X$ be a non-negative random variable with $E[X]=\mu$ and $\mathrm{Var}(X)=\sigma^{2}$.
+\begin{parts}
+  \item State and prove Markov's inequality: $P(X\geq a)\leq \mu/a$ for $a>0$.
+  \item State and prove Chebyshev's inequality: $P(|X-\mu|\geq k\sigma)\leq 1/k^{2}$.
+  \item For $X\sim\mathrm{Poisson}(4)$, compare the Chebyshev bound for $P(|X-4|\geq 4)$
+        with the exact value.
+\end{parts}
+}\src{Ross \S\,4.4}
+
+\qrule
+\Q{C}{%
+\textbf{Negative Binomial Distribution.}
+$X$ is the number of trials until the $r$-th success, $P(X=k)=\binom{k-1}{r-1}p^{r}(1-p)^{k-r}$.
+\begin{parts}
+  \item Verify this is a valid PMF by summing over $k=r,r+1,\ldots$
+  \item Show $E[X]=r/p$ using the representation $X=G_{1}+\cdots+G_{r}$ where $G_{i}\sim\mathrm{Geom}(p)$ independent.
+  \item For $r=3$, $p=0.4$: compute $P(X=5)$ and $E[X]$.
+\end{parts}
+}\src{Ross \S\,4.8}
+
+\qrule
+\Q{X}{%
+\textbf{Joint Discrete Distribution.}
+$X$ and $Y$ have joint PMF $p(i,j)=c(i+j)$ for $i=1,2$, $j=1,2,3$.
+\begin{parts}
+  \item Find $c$.
+  \item Find the marginal PMFs $p_{X}$ and $p_{Y}$.
+  \item Are $X$ and $Y$ independent? Justify.
+  \item Compute $E[XY]$, $E[X]E[Y]$, and $\mathrm{Cov}(X,Y)$.
+\end{parts}
+}\src{Ross, Chapter 6 (joint distributions introduction)}
+
+%======================================================================
+\section{Continuous Random Variables}
+\label{ch7}
+\textit{Reference: Ross 10e, Chapter 5.}
+\medskip
+
+\Q{F}{%
+\textbf{PDF Verification and CDF.}
+Suppose $f(x)=cx^{2}$ for $0\leq x\leq 2$, and $f(x)=0$ otherwise.
+\begin{parts}
+  \item Find $c$.
+  \item Find the CDF $F(x)$ for all $x$.
+  \item Compute $P(1\leq X\leq 1.5)$ and $P(X>1)$.
+\end{parts}
+}\src{Ross \S\S\,5.1--5.2, pp.\,196--204}
+
+\qrule
+\Q{F}{%
+\textbf{Uniform Distribution.}
+$X\sim\mathrm{Uniform}(a,b)$.
+\begin{parts}
+  \item Derive $E[X]=(a+b)/2$ and $\mathrm{Var}(X)=(b-a)^{2}/12$ from the PDF.
+  \item For $X\sim U(0,1)$: find $P(|X-0.5|<0.2)$ and the median.
+  \item For $X\sim U(0,10)$: find $P(X<3\mid X<6)$.
+\end{parts}
+}\src{Ross \S\,5.3, pp.\,204--208}
+
+\qrule
+\Q{A}{%
+\textbf{Normal Distribution.}
+$X\sim N(\mu,\sigma^{2})$.
+\begin{parts}
+  \item Standardise and use $Z$-tables to compute $P(60<X<80)$ when $\mu=70$, $\sigma=10$.
+  \item Find $x_{0}$ such that $P(X>x_{0})=0.025$ for $\mu=50$, $\sigma=5$.
+  \item Prove $E[X]=\mu$ using the definition of the normal PDF.
+\end{parts}
+}\src{Ross \S\,5.4, pp.\,208--221}
+
+\qrule
+\Q{A}{%
+\textbf{Exponential Distribution and Memorylessness.}
+$X\sim\mathrm{Exp}(\lambda)$, with $f(x)=\lambda e^{-\lambda x}$, $x\geq 0$.
+\begin{parts}
+  \item Derive $E[X]=1/\lambda$ and $\mathrm{Var}(X)=1/\lambda^{2}$.
+  \item Prove the memoryless property $P(X>s+t\mid X>s)=P(X>t)$.
+  \item A component has exponential lifetime with mean $100$\,hours. Find the probability it
+        survives more than $150$\,hours.
+\end{parts}
+}\src{Ross \S\,5.5, pp.\,222--229}
+
+\qrule
+\Q{A}{%
+\textbf{Gamma Distribution.}
+The Gamma distribution $\mathrm{Gamma}(\alpha,\lambda)$ has PDF $f(x)=\lambda e^{-\lambda x}(\lambda x)^{\alpha-1}/\Gamma(\alpha)$, $x>0$.
+\begin{parts}
+  \item Verify the PDF integrates to~$1$ using $\Gamma(\alpha)=\int_0^\infty t^{\alpha-1}e^{-t}\,dt$.
+  \item Show $E[X]=\alpha/\lambda$ and $\mathrm{Var}(X)=\alpha/\lambda^{2}$.
+  \item Show that $\mathrm{Gamma}(1,\lambda)=\mathrm{Exp}(\lambda)$.
+\end{parts}
+}\src{Ross \S\,5.6, pp.\,229--234}
+
+\qrule
+\Q{A}{%
+\textbf{Transformation of Random Variables.}
+Let $X\sim U(0,1)$.
+\begin{parts}
+  \item Find the PDF of $Y=-\ln X$. What distribution is this?
+  \item Find the PDF of $W=X^{2}$.
+  \item Find the PDF of $V=\sqrt{X}$.
+\end{parts}
+}\src{Ross \S\,5.7, pp.\,234--244}
+
+\qrule
+\Q{A}{%
+\textbf{Normal Approximation to Binomial.}
+$X\sim B(100,0.4)$.
+\begin{parts}
+  \item Compute $E[X]$ and $\mathrm{Var}(X)$.
+  \item Approximate $P(X\leq 45)$ and $P(35\leq X\leq 50)$ using the normal approximation with continuity correction.
+  \item For what range of $n$ and $p$ is this approximation reliable? State the standard rule of thumb.
+\end{parts}
+}\src{Ross \S\,5.4}
+
+\qrule
+\Q{A}{%
+\textbf{Expected Value from PDF.}
+Let $f(x)=xe^{-x}$ for $x>0$.
+\begin{parts}
+  \item Verify this is a valid PDF (integrate by parts).
+  \item Compute $E[X]$ and $E[X^{2}]$.
+  \item Compute $\mathrm{Var}(X)$ and the standard deviation.
+\end{parts}
+}\src{Ross \S\S\,5.1--5.2}
+
+\qrule
+\Q{A}{%
+\textbf{Reliability Engineering.}
+A device has failure time $T\sim\mathrm{Exp}(0.01)$ hours.
+\begin{parts}
+  \item Find the reliability function $R(t)=P(T>t)$.
+  \item Find the mean time to failure (MTTF).
+  \item Three such devices run independently. Find the probability that all three survive $100$~hours.
+  \item Find the probability that at least one fails within $100$~hours.
+\end{parts}
+}\src{Ross \S\,5.5}
+
+\qrule
+\Q{C}{%
+\textbf{Hazard Rate Function.}
+The hazard rate (failure rate) is $h(t)=f(t)/(1-F(t))=f(t)/R(t)$.
+\begin{parts}
+  \item Show that $R(t)=\exp\!\bigl[-\int_{0}^{t}h(s)\,ds\bigr]$.
+  \item For the Weibull distribution with $h(t)=\lambda\beta t^{\beta-1}$ ($\lambda,\beta>0$),
+        find $f(t)$ and $F(t)$.
+  \item For $\beta=2$ (increasing failure rate): find $P(T>2)$ when $\lambda=0.1$.
+\end{parts}
+}\src{Ross \S\,5.5}
+
+\qrule
+\Q{C}{%
+\textbf{Joint Continuous Distribution (Introductory).}
+$X$ and $Y$ have joint PDF $f(x,y)=2e^{-x-2y}$ for $x,y>0$.
+\begin{parts}
+  \item Verify $f$ is a valid PDF.
+  \item Find the marginal PDFs $f_{X}$ and $f_{Y}$.
+  \item Are $X$ and $Y$ independent?
+  \item Find $P(X<Y)$.
+\end{parts}
+}\src{Ross, Chapter 6 (introductory)}
+
+\qrule
+\Q{X}{%
+\textbf{Order Statistics.}
+Let $X_{1},\ldots,X_{n}$ be i.i.d.\ $U(0,1)$. Let $X_{(1)}\leq\cdots\leq X_{(n)}$ be the order statistics.
+\begin{parts}
+  \item Derive the CDF $F_{(k)}(x)=P(X_{(k)}\leq x)$ using the binomial distribution.
+  \item Differentiate to find the PDF of $X_{(k)}$.
+  \item Find $E[X_{(k)}]$.
+  \item For $n=3$: find the PDF of the median $X_{(2)}$ and compute $E[X_{(2)}]$.
+\end{parts}
+}\src{Ross \S\,6.6}
+
+%======================================================================
+\section{Conservation-Law Modelling}
+\label{ch8}
+\textit{Reference: Kreyszig 9e, \S\S\,9.4, 9.7--9.8; Strauss 2e, \S\S\,1.1, 1.3--1.4.}
+\medskip
+
+\Q{F}{%
+\textbf{Gradient and Directional Derivative.}
+Let $f(x,y,z)=x^{2}+2y^{2}+3z^{2}$.
+\begin{parts}
+  \item Compute $\nabla f$ at $P=(1,1,1)$.
+  \item Find the directional derivative in direction $\mathbf{u}=(1,2,2)/3$.
+  \item In what direction is $f$ increasing most rapidly at $P$?
+\end{parts}
+}\src{Kreyszig \S\,9.7, pp.\,403--409}
+
+\qrule
+\Q{F}{%
+\textbf{Divergence and Flux.}
+Let $\mathbf{F}=(x^{2},y^{2},z^{2})$.
+\begin{parts}
+  \item Compute $\nabla\cdot\mathbf{F}$.
+  \item State the physical meaning of $\nabla\cdot\mathbf{F}>0$ at a point.
+  \item For $\mathbf{F}=\rho\mathbf{v}$ (mass flux), write the continuity equation and state its physical meaning.
+\end{parts}
+}\src{Kreyszig \S\,9.8, pp.\,410--413; Strauss \S\,1.3}
+
+\qrule
+\Q{A}{%
+\textbf{Continuity Equation and Conservation of Mass.}
+\begin{parts}
+  \item Starting from: \emph{rate of change of mass in $V$} = \emph{net mass inflow through $\partial V$},
+        apply the divergence theorem and localise to derive
+        $\partial_{t}\rho + \nabla\cdot(\rho\mathbf{v}) = 0$.
+  \item For incompressible flow ($\rho=\mathrm{const}$), show this reduces to $\nabla\cdot\mathbf{v}=0$.
+  \item For one-dimensional flow in a pipe of area $A(x)$, derive $\partial_{t}\rho + \partial_{x}(\rho v A)/A=0$.
+\end{parts}
+}\src{Strauss \S\,1.3; Kreyszig \S\S\,9.8, 10.7}
+
+\qrule
+\Q{A}{%
+\textbf{Heat Equation from Fourier's Law.}
+Fourier's law: heat flux $\mathbf{q}=-\kappa\nabla T$. Energy stored: $\rho c_{p}T$.
+\begin{parts}
+  \item Apply the energy balance on a fixed volume to derive $\rho c_{p}\,\partial_{t}T = \kappa\,\nabla^{2}T + Q$,
+        where $Q$ is the volumetric heat source.
+  \item Show this reduces to $T_{t} = \alpha\,T_{xx}$ in 1D without source, where $\alpha=\kappa/(\rho c_{p})$.
+  \item Identify the units of $\alpha$ and state which physical parameters control the speed of diffusion.
+\end{parts}
+}\src{Strauss \S\,1.3, \S\,2.3; Kreyszig \S\,12.5}
+
+\qrule
+\Q{A}{%
+\textbf{Wave Equation from Newton's Law.}
+Consider a taut, flexible string of linear density $\rho$ and tension $T_0$, with small transverse displacement $u(x,t)$.
+\begin{parts}
+  \item Draw a free-body diagram of an element $[x,x+\Delta x]$.
+  \item Show the net transverse force is approximately $T_0\,u_{xx}\Delta x$ for small slopes.
+  \item Apply Newton's second law to derive $u_{tt}=c^{2}u_{xx}$ where $c^{2}=T_{0}/\rho$.
+\end{parts}
+}\src{Strauss \S\,2.1; Kreyszig \S\,12.2}
+
+\qrule
+\Q{A}{%
+\textbf{Classification of Second-Order PDEs.}
+For $Au_{xx}+2Bu_{xy}+Cu_{yy}+\cdots=0$, classify using $\Delta=B^{2}-AC$.
+\begin{parts}
+  \item Classify: $u_{xx}+u_{yy}=0$ (Laplace), $u_{t}=u_{xx}$ (heat), $u_{tt}=u_{xx}$ (wave).
+  \item Classify $u_{xx}+xu_{yy}=0$ at points $x>0$, $x=0$, $x<0$.
+  \item For $3u_{xx}+4u_{xy}+u_{yy}=0$, find the discriminant and classify.
+\end{parts}
+}\src{Strauss \S\,1.6; Kreyszig \S\,12.1}
+
+\qrule
+\Q{A}{%
+\textbf{Conservation Law in 1D — Traffic Flow.}
+Let $\rho(x,t)$ be traffic density (vehicles/km) and $q=\rho v$ the flux.
+\begin{parts}
+  \item Derive $\rho_{t}+q_{x}=0$ (conservation of vehicles).
+  \item For the linear model $q=v_{\max}\rho(1-\rho/\rho_{\max})$: find $q'(\rho)$ and characterise
+        where the PDE is hyperbolic.
+  \item Show that characteristics travel at speed $c(\rho)=q'(\rho)=v_{\max}(1-2\rho/\rho_{\max})$.
+\end{parts}
+}\src{Strauss \S\S\,1.1, 1.3}
+
+\qrule
+\Q{A}{%
+\textbf{Laplace Equation as Steady State.}
+\begin{parts}
+  \item Show that the steady-state ($\partial_{t}T=0$) heat equation with no source is $\nabla^{2}T=0$.
+  \item In 1D on $[0,L]$ with $T(0)=T_{a}$, $T(L)=T_{b}$: solve $T''=0$ and find the linear steady-state.
+  \item Verify the solution maximises/minimises only on the boundary (maximum principle preview).
+\end{parts}
+}\src{Strauss \S\,6.1; Kreyszig \S\,12.10}
+
+\qrule
+\Q{A}{%
+\textbf{Elasticity — 1D Bar Equation.}
+A bar of cross-section $A$, density $\rho$, Young's modulus $E$ has longitudinal displacement $u(x,t)$.
+Stress $\sigma=Eu_{x}$; force balance on element $[x,x+\Delta x]$ gives $\rho A\,u_{tt}=EA\,u_{xx}$.
+\begin{parts}
+  \item Identify the wave speed.
+  \item For steel ($E=200$\,GPa, $\rho=7800$\,kg/m$^{3}$): compute the wave speed.
+  \item Compare with the speed of sound in air ($\approx340$\,m/s). Which is faster and why?
+\end{parts}
+}\src{Strauss \S\,2.1}
+
+\qrule
+\Q{C}{%
+\textbf{Nonlinear Conservation Law.}
+Burgers' equation: $u_{t}+uu_{x}=0$.
+\begin{parts}
+  \item Show that characteristics are straight lines $x=x_{0}+u_{0}(x_{0})t$.
+  \item For initial data $u(x,0)=1-x$ on $[0,2]$: find the characteristics and determine when they first cross (shock formation time).
+  \item Sketch the characteristics and explain what a shock wave represents physically.
+\end{parts}
+}\src{Strauss \S\,1.3}
+
+\qrule
+\Q{C}{%
+\textbf{Poisson Equation with Source.}
+$-\nabla^{2}u = f$ in a 1D domain $[0,1]$ with $u(0)=u(1)=0$.
+\begin{parts}
+  \item Solve for $u(x)$ when $f=1$ (constant source).
+  \item Solve for $f=\pi^{2}\sin(\pi x)$.
+  \item Verify uniqueness using the maximum principle: show that if $u_{1}$ and $u_{2}$ both solve the
+        problem, then $u_{1}=u_{2}$.
+\end{parts}
+}\src{Strauss \S\,6.1}
+
+\qrule
+\Q{X}{%
+\textbf{Membrane Vibration — 2D Wave Equation.}
+A rectangular membrane $[0,a]\times[0,b]$ satisfies $u_{tt}=c^{2}(u_{xx}+u_{yy})$
+with zero displacement on all edges.
+\begin{parts}
+  \item Assume $u=X(x)Y(y)T(t)$ and separate variables. Write the eigenvalue problems.
+  \item Find the eigenfrequencies $\omega_{mn}=c\pi\sqrt{m^{2}/a^{2}+n^{2}/b^{2}}$.
+  \item For $a=b=1$, $c=1$: find the five lowest eigenfrequencies.
+  \item State which pairs $(m,n)$ produce degenerate frequencies (same frequency, different mode shapes).
+\end{parts}
+}\src{Kreyszig \S\,12.7--12.8; Strauss \S\,7.2 (preview)}
+
+%======================================================================
+\section{Wave, Diffusion and Classification}
+\label{ch9}
+\textit{Reference: Strauss 2e, \S\S\,1.6, 2.1--2.5; Kreyszig 9e, \S\S\,12.1--12.4.}
+\medskip
+
+\Q{F}{%
+\textbf{Classification of PDEs.}
+Classify each PDE as elliptic, parabolic, or hyperbolic, and state its physical interpretation.
+\begin{parts}
+  \item $u_{xx}+u_{yy}=0$
+  \item $u_{t}=3u_{xx}$
+  \item $u_{tt}=9u_{xx}$
+  \item $u_{xx}+2u_{xy}+u_{yy}=0$
+  \item $u_{xx}-x\,u_{yy}=0$ \quad(classify at $x>0$, $x=0$, $x<0$)
+\end{parts}
+}\src{Strauss \S\,1.6; Kreyszig \S\,12.1}
+
+\qrule
+\Q{F}{%
+\textbf{D'Alembert's Solution.}
+The wave equation $u_{tt}=c^{2}u_{xx}$ on $(-\infty,\infty)$ with $u(x,0)=\phi(x)$, $u_{t}(x,0)=\psi(x)$
+has solution $u = \tfrac{1}{2}[\phi(x+ct)+\phi(x-ct)] + \tfrac{1}{2c}\int_{x-ct}^{x+ct}\psi(s)\,ds$.
+\begin{parts}
+  \item Solve with $\phi(x)=\sin x$, $\psi(x)=0$.
+  \item Solve with $\phi(x)=0$, $\psi(x)=1$.
+  \item Solve with $\phi(x)=e^{-x^{2}}$, $\psi(x)=0$ (Gaussian initial profile).
+\end{parts}
+}\src{Strauss \S\,2.1; Kreyszig \S\,12.4}
+
+\qrule
+\Q{A}{%
+\textbf{Domain of Dependence and Causality.}
+For $u_{tt}=4u_{xx}$ (so $c=2$):
+\begin{parts}
+  \item Find the domain of dependence of the point $(x,t)=(3,2)$.
+  \item Find the range of influence of the initial segment $[0,1]$ on the $x$-axis.
+  \item Sketch the characteristic lines through $(3,2)$ and illustrate the domain of dependence.
+\end{parts}
+}\src{Strauss \S\,2.1}
+
+\qrule
+\Q{A}{%
+\textbf{Heat Equation — Fundamental Solution.}
+The fundamental solution (heat kernel) is $\Phi(x,t)=(4\pi\alpha t)^{-1/2}e^{-x^{2}/(4\alpha t)}$, $t>0$.
+\begin{parts}
+  \item Verify $\Phi_{t}=\alpha\Phi_{xx}$.
+  \item Show $\int_{-\infty}^{\infty}\Phi(x,t)\,dx=1$ for all $t>0$.
+  \item Explain how $\Phi(\cdot,t)\to\delta(x)$ as $t\to0^{+}$.
+\end{parts}
+}\src{Strauss \S\,2.4; Kreyszig \S\,12.6}
+
+\qrule
+\Q{A}{%
+\textbf{Heat Equation on the Whole Line.}
+Solve $u_{t}=\alpha u_{xx}$, $-\infty<x<\infty$, $t>0$, $u(x,0)=e^{-|x|}$.
+\begin{parts}
+  \item Write the solution as a convolution with the heat kernel.
+  \item Evaluate the integral to find $u(x,t)$ in closed form.
+  \item Find $u(0,t)$ and determine its behaviour as $t\to\infty$.
+\end{parts}
+}\src{Strauss \S\,2.4}
+
+\qrule
+\Q{A}{%
+\textbf{Energy Method — Wave Equation.}
+For $u_{tt}=c^{2}u_{xx}$ on $[0,L]$ with $u(0,t)=u(L,t)=0$, define energy
+$E(t)=\tfrac{1}{2}\int_{0}^{L}(u_{t}^{2}+c^{2}u_{x}^{2})\,dx$.
+\begin{parts}
+  \item Show $dE/dt=0$ (conservation of energy) by differentiating and integrating by parts.
+  \item Use this to prove uniqueness of solutions to the wave equation with Dirichlet BCs.
+  \item Physical interpretation: what does each term in $E(t)$ represent?
+\end{parts}
+}\src{Strauss \S\,2.2}
+
+\qrule
+\Q{A}{%
+\textbf{Wave Equation — Finite String.}
+Solve $u_{tt}=u_{xx}$ on $[0,\pi]$ with $u(0,t)=u(\pi,t)=0$,
+$u(x,0)=\sin x + \tfrac{1}{2}\sin(2x)$, $u_{t}(x,0)=0$.
+\begin{parts}
+  \item Separate variables to find the eigenmodes.
+  \item Find coefficients using the initial displacement.
+  \item Write the full solution $u(x,t)$ and verify it satisfies all conditions.
+\end{parts}
+}\src{Strauss \S\S\,2.1, 4.1; Kreyszig \S\,12.3}
+
+\qrule
+\Q{A}{%
+\textbf{Heat Equation — Decay of Modes.}
+For $u_{t}=u_{xx}$ on $[0,\pi]$ with $u(0,t)=u(\pi,t)=0$, $u(x,0)=f(x)$.
+\begin{parts}
+  \item Show that $u(x,t)=\sum_{n=1}^{\infty}b_{n}\sin(nx)e^{-n^{2}t}$ with appropriate $b_{n}$.
+  \item Which modes decay fastest? Give a physical explanation.
+  \item For $f(x)=x(\pi-x)$: compute $b_{1}$, $b_{2}$, $b_{3}$ using integration.
+\end{parts}
+}\src{Strauss \S\S\,2.3, 4.1; Kreyszig \S\,12.5}
+
+\qrule
+\Q{A}{%
+\textbf{Nonhomogeneous Wave Equation.}
+Solve $u_{tt}-u_{xx}=\sin x\cos t$ on $[0,\pi]$ with $u(0,t)=u(\pi,t)=0$,
+$u(x,0)=0$, $u_{t}(x,0)=0$.
+\begin{parts}
+  \item Use the eigenfunction expansion: $u(x,t)=\sum_{n}T_{n}(t)\sin(nx)$.
+  \item Derive the ODE for each $T_{n}(t)$ (note which $n$ gives resonance).
+  \item Solve and write the complete solution.
+\end{parts}
+}\src{Strauss \S\,5.5; Kreyszig \S\,12.3}
+
+\qrule
+\Q{C}{%
+\textbf{Reduction to Canonical Form.}
+For the hyperbolic equation $u_{xx}-4u_{xy}+3u_{yy}=0$:
+\begin{parts}
+  \item Find the characteristics $\phi(x,y)=\text{const}$ and $\psi(x,y)=\text{const}$.
+  \item Introduce characteristic coordinates $\xi=\phi$, $\eta=\psi$ and reduce to $u_{\xi\eta}=0$.
+  \item Solve $u_{\xi\eta}=0$ and transform back to original variables.
+\end{parts}
+}\src{Strauss \S\,1.6}
+
+\qrule
+\Q{C}{%
+\textbf{Diffusion on a Semi-Infinite Domain.}
+Solve $u_{t}=\alpha u_{xx}$ on $x>0$, $t>0$, with $u(0,t)=T_{0}$ (constant), $u(x,0)=0$.
+\begin{parts}
+  \item Use the similarity variable $\eta=x/(2\sqrt{\alpha t})$ to reduce to an ODE.
+  \item Solve the ODE subject to the boundary conditions.
+  \item Express the solution in terms of the complementary error function $\mathrm{erfc}(\eta)=1-\mathrm{erf}(\eta)$.
+\end{parts}
+}\src{Strauss \S\,2.4}
+
+\qrule
+\Q{X}{%
+\textbf{Finite Speed of Propagation vs.\ Infinite Speed.}
+Compare the wave equation and the heat equation with respect to the speed of propagation.
+\begin{parts}
+  \item For the wave equation $u_{tt}=c^{2}u_{xx}$: show that if $\phi(x)$ has compact support
+        in $[a,b]$, then $u(x,t)=0$ for $|x-x_0|>c|t|$ when $x_0\in[a,b]$.
+  \item For the heat equation with initial data of compact support: show $u(x,t)>0$ for all $x$, $t>0$.
+  \item Discuss the physical consequences of these two behaviours in terms of information
+        (signal) propagation.
+\end{parts}
+}\src{Strauss \S\S\,2.1, 2.3}
+
+%======================================================================
+\section{Boundary Conditions and Laplace Equation}
+\label{ch10}
+\textit{Reference: Strauss 2e, \S\S\,1.4--1.5, 6.1; Kreyszig 9e, \S\,12.10.}
+\medskip
+
+\Q{F}{%
+\textbf{Types of Boundary Conditions.}
+For the 1D Laplace equation $u''=0$ on $[0,1]$:
+\begin{parts}
+  \item Dirichlet: solve with $u(0)=1$, $u(1)=3$.
+  \item Neumann: solve with $u'(0)=0$, $u'(1)=2$. Is the solution unique? Explain.
+  \item Robin: solve with $u(0)=0$, $u'(1)+u(1)=1$.
+\end{parts}
+}\src{Strauss \S\,1.4; Kreyszig \S\,12.3}
+
+\qrule
+\Q{F}{%
+\textbf{Maximum Principle.}
+Let $u$ be harmonic in a bounded domain $\Omega$ and continuous on $\bar\Omega$.
+\begin{parts}
+  \item State the maximum principle precisely.
+  \item Use it to prove uniqueness: if $u$ and $v$ both satisfy $\nabla^{2}w=0$ in $\Omega$
+        with $w=g$ on $\partial\Omega$, then $u=v$ in $\Omega$.
+  \item Give a counterexample showing the maximum principle fails for $u_{t}=u_{xx}$ if we
+        allow interior maxima in space-time.
+\end{parts}
+}\src{Strauss \S\,6.1}
+
+\qrule
+\Q{A}{%
+\textbf{Laplace Equation on a Rectangle.}
+Solve $u_{xx}+u_{yy}=0$ on $[0,a]\times[0,b]$ with $u(x,0)=\sin(\pi x/a)$,
+$u(x,b)=0$, $u(0,y)=u(a,y)=0$.
+\begin{parts}
+  \item Separate variables and find the eigenvalue problem in $x$.
+  \item Show the solution is $u(x,y)=A\sinh\bigl[\pi(b-y)/a\bigr]\sin(\pi x/a)/\sinh(\pi b/a)$.
+  \item Verify all boundary conditions are satisfied.
+\end{parts}
+}\src{Strauss \S\,6.2; Kreyszig \S\,12.10}
+
+\qrule
+\Q{A}{%
+\textbf{Harmonic Functions and Mean Value Property.}
+A function $u$ harmonic in $|x|<R$ satisfies $u(0)=(1/2\pi)\int_0^{2\pi}u(R,\theta)\,d\theta$ (2D mean value).
+\begin{parts}
+  \item Verify the mean value property for $u=x^{2}-y^{2}$ (harmonic? check first).
+  \item Show that $u=x^{2}+y^{2}$ is \emph{not} harmonic and the mean value property fails.
+  \item State the consequence: a harmonic function cannot attain its interior maximum.
+\end{parts}
+}\src{Strauss \S\,6.1}
+
+\qrule
+\Q{A}{%
+\textbf{Neumann Problem Solvability.}
+For $-\nabla^{2}u = f$ in a bounded domain $\Omega$ with Neumann BCs $\partial u/\partial n = g$ on $\partial\Omega$:
+\begin{parts}
+  \item Integrate $-\nabla^{2}u=f$ over $\Omega$ and apply the divergence theorem to show
+        the compatibility condition $\int_\Omega f\,dV = \int_{\partial\Omega}g\,dS$.
+  \item Give a physical interpretation in terms of heat flow.
+  \item For the 1D problem $-u''=f$ on $[0,1]$ with $u'(0)=A$, $u'(1)=B$:
+        find the compatibility condition and the general solution (up to a constant).
+\end{parts}
+}\src{Strauss \S\S\,1.4--1.5}
+
+\qrule
+\Q{A}{%
+\textbf{Well-Posedness.}
+A problem is well-posed (Hadamard) if a solution exists, is unique, and depends continuously on data.
+\begin{parts}
+  \item Show the Dirichlet problem for the Laplace equation is well-posed.
+  \item Show the pure Neumann problem for $-u''=0$ on $[0,1]$ is \emph{not} uniquely solvable
+        without an additional constraint.
+  \item The backwards heat equation $u_{t}=-u_{xx}$ is ill-posed: show that small perturbations
+        in initial data can lead to unbounded solutions.
+\end{parts}
+}\src{Strauss \S\,1.5}
+
+\qrule
+\Q{A}{%
+\textbf{Poisson Equation.}
+Solve $-u'' = f(x)$ on $[0,1]$ with $u(0)=0$, $u(1)=0$, using the Green's function method.
+\begin{parts}
+  \item Find the Green's function $G(x;\xi)$ satisfying $-G''=\delta(x-\xi)$, $G(0;\xi)=G(1;\xi)=0$.
+  \item Verify $G(x;\xi) = \min(x,\xi)\bigl(1-\max(x,\xi)\bigr)$.
+  \item For $f(x)=x$: compute $u(x)=\int_0^1 G(x;\xi)f(\xi)\,d\xi$ explicitly.
+\end{parts}
+}\src{Strauss \S\,7.1 (preview)}
+
+\qrule
+\Q{A}{%
+\textbf{Laplace Equation in Polar Coordinates.}
+In polar coordinates $(r,\theta)$: $\nabla^{2}u=u_{rr}+(1/r)u_{r}+(1/r^{2})u_{\theta\theta}=0$.
+Separate variables with $u=R(r)\Theta(\theta)$.
+\begin{parts}
+  \item Derive the Euler--Cauchy ODE for $R(r)$ and the ODE for $\Theta(\theta)$.
+  \item Solve for solutions periodic in $\theta$ of the form $r^{n}\cos(n\theta)$, $r^{n}\sin(n\theta)$.
+  \item For the disc $r\leq 1$ with $u(1,\theta)=\cos(2\theta)$: find the harmonic function $u(r,\theta)$.
+\end{parts}
+}\src{Kreyszig \S\,12.10; Strauss \S\,6.3}
+
+\qrule
+\Q{A}{%
+\textbf{Comparison Principle.}
+For the 1D BVP $-u''=f$ on $[0,1]$, $u(0)=u(1)=0$:
+\begin{parts}
+  \item If $f\geq 0$ throughout, show $u\geq 0$ throughout (use the maximum principle).
+  \item If $f_{1}\leq f_{2}$, show the corresponding solutions satisfy $u_{1}\leq u_{2}$.
+  \item Apply the comparison principle to bound $u$ when $f=\sin(\pi x)$.
+\end{parts}
+}\src{Strauss \S\,6.1}
+
+\qrule
+\Q{C}{%
+\textbf{Robin Boundary Conditions and Convective Cooling.}
+A rod $[0,L]$ exchanges heat with its environment through its lateral surface.
+The boundary condition at $x=L$ is $-\kappa u_{x}(L)=h(u(L)-T_{\infty})$ (Newton's cooling).
+\begin{parts}
+  \item Interpret each term physically.
+  \item For the steady-state $u''=0$ with $u(0)=T_{0}$ and the Robin condition at $x=L$:
+        solve for $u(x)$.
+  \item Show that as $h\to\infty$, $u(L)\to T_{\infty}$ (reducing to Dirichlet BC).
+\end{parts}
+}\src{Strauss \S\S\,1.4, 4.3}
+
+\qrule
+\Q{C}{%
+\textbf{Green's Identity.}
+Let $u$ and $v$ be smooth functions on a bounded domain $\Omega$ with boundary $\partial\Omega$.
+\begin{parts}
+  \item Prove Green's first identity: $\int_\Omega v\nabla^{2}u\,dV = \oint_{\partial\Omega}v\,\partial_{n}u\,dS - \int_\Omega\nabla u\cdot\nabla v\,dV$.
+  \item Derive Green's second identity by symmetrising.
+  \item Use Green's second identity with $v=1$ to relate $\int_\Omega\nabla^{2}u\,dV$ to a boundary integral.
+\end{parts}
+}\src{Strauss \S\,7.1; Kreyszig \S\,10.5}
+
+\qrule
+\Q{X}{%
+\textbf{Exterior Dirichlet Problem and Kelvin Transform.}
+For the Laplace equation in $\mathbb{R}^{2}\setminus\{0\}$, the \emph{Kelvin transform} maps $u(r,\theta)$ to $\tilde{u}(r,\theta)=u(1/r,\theta)$.
+\begin{parts}
+  \item Show that if $u$ is harmonic, so is $\tilde{u}$ (in 2D: $\tilde{u}(r,\theta)=u(1/r,\theta)$).
+  \item Use this to solve the exterior Dirichlet problem: $\nabla^{2}u=0$ for $r>1$,
+        $u(1,\theta)=f(\theta)$, $u\to0$ as $r\to\infty$.
+  \item For $f(\theta)=\cos\theta$: find $u(r,\theta)$ explicitly.
+\end{parts}
+}\src{Strauss \S\,6.3}
+
+%======================================================================
+\section{Separation of Variables}
+\label{ch11}
+\textit{Reference: Strauss 2e, \S\S\,4.1--4.3; Kreyszig 9e, \S\,12.3.}
+\medskip
+
+\Q{F}{%
+\textbf{Heat Equation — Dirichlet BCs (Standard).}
+Solve $u_{t}=\alpha u_{xx}$ on $[0,L]$ with $u(0,t)=u(L,t)=0$ and $u(x,0)=f(x)$.
+\begin{parts}
+  \item Assume $u=X(x)T(t)$, separate variables, and find the eigenvalue problem for $X$.
+  \item Find all eigenvalues $\lambda_{n}$ and eigenfunctions $X_{n}$.
+  \item Write the general solution and express the coefficients $b_{n}$ as integrals.
+\end{parts}
+}\src{Strauss \S\,4.1; Kreyszig \S\,12.5}
+
+\qrule
+\Q{F}{%
+\textbf{Heat Equation — Neumann BCs.}
+Solve $u_{t}=u_{xx}$ on $[0,\pi]$ with $u_{x}(0,t)=u_{x}(\pi,t)=0$, $u(x,0)=\cos x+2\cos(3x)$.
+\begin{parts}
+  \item Find the eigenvalue problem; note the zero eigenvalue $\lambda_{0}=0$.
+  \item Identify the eigenfunction for $\lambda_{0}$ and explain its physical meaning.
+  \item Find the particular solution and state the long-term behaviour.
+\end{parts}
+}\src{Strauss \S\,4.2; Kreyszig \S\,12.5}
+
+\qrule
+\Q{A}{%
+\textbf{Heat Equation — Non-zero BCs.}
+Solve $u_{t}=u_{xx}$ on $[0,1]$ with $u(0,t)=0$, $u(1,t)=1$, $u(x,0)=0$.
+\begin{parts}
+  \item Subtract the steady-state $w(x)=x$ to get a homogeneous problem for $v=u-w$.
+  \item Solve for $v(x,t)$.
+  \item Write the full solution $u(x,t)$ and verify $u\to x$ as $t\to\infty$.
+\end{parts}
+}\src{Strauss \S\S\,4.1, 4.4}
+
+\qrule
+\Q{A}{%
+\textbf{Wave Equation — Vibrating String.}
+Solve $u_{tt}=c^{2}u_{xx}$ on $[0,L]$ with $u(0,t)=u(L,t)=0$,
+$u(x,0)=\sin(3\pi x/L)$, $u_{t}(x,0)=0$.
+\begin{parts}
+  \item Find the fundamental modes and frequencies.
+  \item Apply the initial conditions to identify which single mode is excited.
+  \item Write the solution and sketch the string profile at $t=0$, $t=L/(6c)$, $t=L/(3c)$.
+\end{parts}
+}\src{Strauss \S\,4.1; Kreyszig \S\,12.3}
+
+\qrule
+\Q{A}{%
+\textbf{Wave Equation — Plucked String.}
+A string of length $L$ is plucked at $x=L/2$ to height $h$, so
+$u(x,0)=\begin{cases}2hx/L & 0\leq x\leq L/2\\ 2h(L-x)/L & L/2\leq x\leq L\end{cases}$,
+$u_{t}(x,0)=0$.
+\begin{parts}
+  \item Compute the Fourier sine coefficients of $u(x,0)$.
+  \item Note that all even-$n$ coefficients vanish. Explain geometrically.
+  \item Write $u(x,t)$ and state which modes are absent.
+\end{parts}
+}\src{Strauss \S\,4.1; Kreyszig \S\,12.3}
+
+\qrule
+\Q{A}{%
+\textbf{Heat Equation with Source (Non-homogeneous).}
+Solve $u_{t}=u_{xx}+\sin(\pi x)$ on $[0,1]$ with $u(0,t)=u(1,t)=0$, $u(x,0)=0$.
+\begin{parts}
+  \item Expand $u$ and the source in eigenfunctions $\sin(n\pi x)$.
+  \item Derive the ODE for the $n$-th coefficient $T_{n}(t)$.
+  \item Solve for $T_{n}(t)$ and write the full solution. Find the steady-state.
+\end{parts}
+}\src{Strauss \S\S\,5.4--5.5}
+
+\qrule
+\Q{A}{%
+\textbf{Sturm-Liouville Eigenvalue Problem.}
+Consider $-X'' = \lambda X$ on $[0,1]$ with $X(0)=0$, $X'(1)=0$ (mixed BCs).
+\begin{parts}
+  \item Find all eigenvalues and eigenfunctions.
+  \item Show the eigenfunctions are orthogonal on $[0,1]$.
+  \item Find the generalised Fourier expansion of $f(x)=x$ in terms of these eigenfunctions.
+\end{parts}
+}\src{Strauss \S\,5.3; Kreyszig \S\,11.5}
+
+\qrule
+\Q{A}{%
+\textbf{Heat Equation — Initial Data as a Step Function.}
+Solve $u_{t}=u_{xx}$ on $[0,\pi]$ with $u(0,t)=u(\pi,t)=0$,
+$u(x,0)=\begin{cases}1 & \pi/4<x<3\pi/4\\ 0 & \text{otherwise}\end{cases}$.
+\begin{parts}
+  \item Compute the Fourier sine coefficients $b_{n}$.
+  \item Write the solution. For which $n$ are $b_{n}$ non-zero?
+  \item Describe qualitatively how the solution evolves for large $t$.
+\end{parts}
+}\src{Strauss \S\,4.1; Kreyszig \S\,12.5}
+
+\qrule
+\Q{A}{%
+\textbf{Wave Equation — Struck String.}
+Solve $u_{tt}=u_{xx}$ on $[0,\pi]$ with $u(0,t)=u(\pi,t)=0$,
+$u(x,0)=0$, $u_{t}(x,0)=1$ (string struck uniformly).
+\begin{parts}
+  \item Find the Fourier sine coefficients of the initial velocity.
+  \item Write the full solution $u(x,t)$.
+  \item Show the solution is bounded for all $t>0$.
+\end{parts}
+}\src{Strauss \S\,4.1}
+
+\qrule
+\Q{C}{%
+\textbf{2D Heat Equation on a Rectangle.}
+Solve $u_{t}=\alpha(u_{xx}+u_{yy})$ on $[0,a]\times[0,b]$ with zero Dirichlet BCs on all sides
+and initial condition $u(x,y,0)=f(x,y)$.
+\begin{parts}
+  \item Assume $u=X(x)Y(y)T(t)$ and derive the eigenvalue problems.
+  \item Find eigenvalues $\lambda_{mn}=\pi^{2}(m^{2}/a^{2}+n^{2}/b^{2})$ and eigenfunctions.
+  \item For $f(x,y)=\sin(\pi x/a)\sin(\pi y/b)$: find the explicit solution.
+\end{parts}
+}\src{Kreyszig \S\,12.8; Strauss}
+
+\qrule
+\Q{C}{%
+\textbf{Nonhomogeneous Heat Equation — Duhamel's Principle.}
+Solve $u_{t}-u_{xx}=g(x,t)$ on $[0,\pi]$ with $u(0,t)=u(\pi,t)=0$, $u(x,0)=0$,
+where $g(x,t)=e^{-t}\sin(2x)$.
+\begin{parts}
+  \item Expand $g$ in eigenfunctions and derive the ODE for each coefficient.
+  \item Solve using variation of parameters for each ODE.
+  \item Write the complete solution and find the dominant term for large $t$.
+\end{parts}
+}\src{Strauss \S\,5.5}
+
+\qrule
+\Q{X}{%
+\textbf{Eigenvalue Problem with Periodic Boundary Conditions.}
+Solve $-X''=\lambda X$ on $[-\pi,\pi]$ with periodic BCs: $X(-\pi)=X(\pi)$, $X'(-\pi)=X'(\pi)$.
+\begin{parts}
+  \item Find all eigenvalues (including $\lambda_{0}=0$) and eigenfunctions.
+  \item Show the eigenfunctions $\{1,\cos(nx),\sin(nx)\}_{n\geq1}$ are mutually orthogonal.
+  \item Explain the connection to the classical Fourier series.
+\end{parts}
+}\src{Strauss \S\,5.3; Kreyszig \S\,11.1}
+
+%======================================================================
+\section{Fourier Series and Orthogonality}
+\label{ch12}
+\textit{Reference: Strauss 2e, \S\S\,5.1--5.3; Kreyszig 9e, \S\S\,11.1--11.3.}
+\medskip
+
+\Q{F}{%
+\textbf{Fourier Series of a Piecewise Function.}
+Find the full Fourier series of $f(x)=\begin{cases}-1 & -\pi<x<0\\ 1 & 0<x<\pi\end{cases}$ extended periodically.
+\begin{parts}
+  \item Compute all Fourier coefficients $a_{0}$, $a_{n}$, $b_{n}$.
+  \item State the value the series converges to at $x=0$.
+  \item Use Parseval's identity to sum $\sum_{k=0}^{\infty}1/(2k+1)^{2}$.
+\end{parts}
+}\src{Kreyszig \S\,11.1, pp.\,477--481; Strauss \S\,5.1}
+
+\qrule
+\Q{F}{%
+\textbf{Fourier Series of $|x|$.}
+Compute the full Fourier series of $f(x)=|x|$ on $[-\pi,\pi]$ extended periodically.
+\begin{parts}
+  \item Compute $a_{0}$, $a_{n}$, $b_{n}$.
+  \item Identify whether $f$ is even or odd and simplify accordingly.
+  \item At $x=0$, the series converges to $|0|=0$. Verify.
+  \item Use Parseval's identity to sum $\sum_{n=1}^{\infty}1/n^{4}$ (or the appropriate series).
+\end{parts}
+}\src{Kreyszig \S\,11.1; Strauss \S\,5.1}
+
+\qrule
+\Q{A}{%
+\textbf{Fourier Series of $x^{2}$.}
+Compute the Fourier series of $f(x)=x^{2}$ on $(-\pi,\pi)$.
+\begin{parts}
+  \item Compute all coefficients. (Hint: integrate by parts twice for $a_{n}$.)
+  \item Evaluate at $x=\pi$ to show $\sum_{n=1}^{\infty}(-1)^{n+1}/n^{2}=\pi^{2}/12$.
+  \item Evaluate at $x=0$ to show $\sum_{n=1}^{\infty}1/n^{2}=\pi^{2}/6$.
+\end{parts}
+}\src{Kreyszig \S\,11.1; Strauss \S\,5.2 (Parseval)}
+
+\qrule
+\Q{A}{%
+\textbf{Even/Odd Functions and Half-Range Expansions.}
+For $f(x)=x$ on $[0,\pi]$:
+\begin{parts}
+  \item Compute the half-range cosine series (extend $f$ as even to $[-\pi,\pi]$).
+  \item Compute the half-range sine series (extend $f$ as odd to $[-\pi,\pi]$).
+  \item Sketch both extended functions and state where the series converges.
+\end{parts}
+}\src{Kreyszig \S\,11.3, pp.\,490--495; Strauss \S\,5.2}
+
+\qrule
+\Q{A}{%
+\textbf{Parseval's Identity — Power Computation.}
+Parseval's theorem: $\dfrac{1}{\pi}\int_{-\pi}^{\pi}[f(x)]^{2}\,dx = \dfrac{a_{0}^{2}}{2}+\sum_{n=1}^{\infty}(a_{n}^{2}+b_{n}^{2})$.
+\begin{parts}
+  \item Apply Parseval to $f(x)=x$ on $(-\pi,\pi)$ to obtain $\sum_{n=1}^{\infty}1/n^{2}=\pi^{2}/6$.
+  \item Apply Parseval to the square wave of Q\,12.1 to sum $\sum_{k=0}^{\infty}1/(2k+1)^{2}=\pi^{2}/8$.
+  \item Compute the \emph{energy} of the signal $f(x)=\sin^{2}(x)$ using Parseval.
+\end{parts}
+}\src{Strauss \S\,5.3; Kreyszig \S\,11.1}
+
+\qrule
+\Q{A}{%
+\textbf{Orthogonality and Generalised Fourier Series.}
+Let $\phi_{n}(x)=\sqrt{2/L}\sin(n\pi x/L)$ be an orthonormal set on $[0,L]$.
+\begin{parts}
+  \item Verify $\langle\phi_{m},\phi_{n}\rangle=\delta_{mn}$.
+  \item Find the generalised Fourier coefficients $c_{n}=\langle f,\phi_{n}\rangle$ for $f(x)=x(L-x)$.
+  \item Show Bessel's inequality: $\sum_{n}c_{n}^{2}\leq\|f\|^{2}$, and explain when equality holds.
+\end{parts}
+}\src{Strauss \S\,5.3; Kreyszig \S\,11.1}
+
+\qrule
+\Q{A}{%
+\textbf{Fourier Series Convergence.}
+For $f(x)=x$ on $(-\pi,\pi)$ with $f$ extended periodically, the Fourier series is
+$f(x)\sim 2\sum_{n=1}^{\infty}(-1)^{n+1}\sin(nx)/n$.
+\begin{parts}
+  \item At $x=\pi/2$, evaluate the series to obtain $\pi/4=1-1/3+1/5-1/7+\cdots$ (Leibniz formula).
+  \item Explain why the series converges pointwise but not uniformly at $x=\pi$ (Gibbs phenomenon).
+  \item Compute the partial sum $S_{N}(x)$ for $N=1,3,5$ and describe the overshoot near the jump.
+\end{parts}
+}\src{Kreyszig \S\,11.1; Strauss \S\,5.1}
+
+\qrule
+\Q{A}{%
+\textbf{Fourier Cosine Series — Application to PDE.}
+Using the cosine series result of Q\,12.4(a) for $f(x)=x$ on $[0,\pi]$:
+$x = \dfrac{\pi}{2} - \dfrac{4}{\pi}\sum_{k=0}^{\infty}\dfrac{\cos((2k+1)x)}{(2k+1)^{2}}$,
+solve the heat equation $u_{t}=u_{xx}$, $u_{x}(0,t)=u_{x}(\pi,t)=0$, $u(x,0)=x$.
+\begin{parts}
+  \item Identify the expansion coefficients directly from the cosine series.
+  \item Write the full solution $u(x,t)$.
+  \item Find $u(x,t)$ as $t\to\infty$ and interpret.
+\end{parts}
+}\src{Strauss \S\S\,4.2, 5.1--5.3}
+
+\qrule
+\Q{A}{%
+\textbf{Complex Form of Fourier Series.}
+Write the Fourier series in complex form $f(x)\sim\sum_{n=-\infty}^{\infty}c_{n}e^{inx}$.
+\begin{parts}
+  \item Relate $c_{n}$ to $a_{n}$ and $b_{n}$.
+  \item Compute $c_{n}$ for $f(x)=e^{ax}$ on $(-\pi,\pi)$.
+  \item State Parseval's identity in complex form.
+\end{parts}
+}\src{Kreyszig \S\,11.1; Strauss \S\,5.1}
+
+\qrule
+\Q{C}{%
+\textbf{Gibbs Phenomenon.}
+Let $f(x)$ be the square wave (Q\,12.1). The partial sum $S_{N}(x)=\sum_{k=0}^{N}\frac{4}{(2k+1)\pi}\sin((2k+1)x)$.
+\begin{parts}
+  \item Show the maximum of $S_{N}$ near $x=0^{+}$ occurs approximately at $x_{N}=\pi/(2N+1)$.
+  \item Show that $S_{N}(x_{N})\to\frac{2}{\pi}\int_{0}^{\pi}\frac{\sin t}{t}\,dt\approx1.179$ as $N\to\infty$,
+        giving an overshoot of about $9\%$ above the jump value.
+  \item Explain why this overshoot cannot be eliminated by taking more terms.
+\end{parts}
+}\src{Kreyszig \S\,11.1; Strauss \S\,5.1}
+
+\qrule
+\Q{C}{%
+\textbf{Fourier Series of a Smooth Function.}
+Show that if $f\in C^{k}$ (all derivatives through order $k$ are continuous and periodic),
+then the Fourier coefficients satisfy $|a_{n}|,|b_{n}|=O(1/n^{k})$ as $n\to\infty$.
+\begin{parts}
+  \item Prove the result for $k=1$ by integrating $a_{n}=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\cos(nx)\,dx$ by parts.
+  \item Generalise to arbitrary $k$.
+  \item Conclude that for an entire function (infinitely differentiable periodic), the Fourier
+        coefficients decay faster than any power of $n$.
+\end{parts}
+}\src{Strauss \S\,5.1; Kreyszig \S\,11.1}
+
+\qrule
+\Q{X}{%
+\textbf{Isoperimetric Inequality via Fourier Series.}
+Let $C$ be a smooth, closed, planar curve of length $L$ enclosing area $A$.
+Parameterise by arc length: $(x(s),y(s))$ with period $L$.
+\begin{parts}
+  \item Write the Fourier series for $x(s)$ and $y(s)$.
+  \item Express $L^{2}$ and $A$ in terms of Fourier coefficients.
+  \item Use Parseval's identity and the Cauchy-Schwarz inequality to prove $A\leq L^{2}/(4\pi)$
+        (equality iff $C$ is a circle).
+\end{parts}
+}\src{Strauss \S\,5.3 (advanced problem)}
+
+%======================================================================
+\section{Fourier Transforms}
+\label{ch13}
+\textit{Reference: Kreyszig 9e, \S\S\,11.7--11.10; Strauss 2e, \S\,12.3.}
+\medskip
+
+\Q{F}{%
+\textbf{Fourier Transform from Definition.}
+Compute $\hat{f}(\omega)=\int_{-\infty}^{\infty}f(x)e^{-i\omega x}\,dx$ for each function.
+\begin{parts}
+  \item $f(x)=e^{-a|x|}$, $a>0$
+  \item $f(x)=\mathbf{1}_{[-1,1]}(x)$ (indicator of $[-1,1]$)
+  \item $f(x)=e^{-x^{2}/2}$ (Gaussian)
+\end{parts}
+}\src{Kreyszig \S\,11.7, pp.\,517--522; Strauss \S\,12.3}
+
+\qrule
+\Q{F}{%
+\textbf{Derivative and Shift Rules.}
+Using the properties $\widehat{f'}(\omega)=i\omega\hat{f}(\omega)$ and $\widehat{f(\cdot-a)}(\omega)=e^{-ia\omega}\hat{f}(\omega)$:
+\begin{parts}
+  \item Find $\hat{g}$ where $g(x)=(d/dx)e^{-|x|}$.
+  \item Find the Fourier transform of $h(x)=e^{-|x-3|}$.
+  \item Find the Fourier transform of $f''(x)$ in terms of $\hat{f}(\omega)$.
+\end{parts}
+}\src{Kreyszig \S\,11.9, pp.\,528--533}
+
+\qrule
+\Q{A}{%
+\textbf{Heat Equation via Fourier Transform.}
+Solve $u_{t}=\alpha u_{xx}$ on $(-\infty,\infty)$, $u(x,0)=f(x)$.
+\begin{parts}
+  \item Take the Fourier transform in $x$ to get $\hat{u}_{t}=-\alpha\omega^{2}\hat{u}$.
+  \item Solve for $\hat{u}(\omega,t)$.
+  \item Invert: show $u=f*\Phi$ where $\Phi$ is the heat kernel.
+\end{parts}
+}\src{Kreyszig \S\,12.6; Strauss \S\,12.3}
+
+\qrule
+\Q{A}{%
+\textbf{Convolution Theorem.}
+The convolution theorem states $\widehat{f*g}=\hat{f}\cdot\hat{g}$.
+\begin{parts}
+  \item Prove the convolution theorem by direct calculation.
+  \item Compute $(f*g)(x)$ when $f(x)=g(x)=e^{-|x|}$ using the transform.
+  \item Find the Fourier transform of $h(x)=\int_{-\infty}^{x}e^{-|t|}\,dt$ using the
+        relationship between Fourier transform and integration.
+\end{parts}
+}\src{Kreyszig \S\,11.9; Strauss \S\,12.3}
+
+\qrule
+\Q{A}{%
+\textbf{Parseval's Identity — Fourier Transform.}
+Parseval: $\int_{-\infty}^{\infty}|f(x)|^{2}\,dx = \dfrac{1}{2\pi}\int_{-\infty}^{\infty}|\hat{f}(\omega)|^{2}\,d\omega$.
+\begin{parts}
+  \item Using the transform of $e^{-a|x|}$, evaluate $\int_{-\infty}^{\infty}d\omega/(a^{2}+\omega^{2})^{2}$.
+  \item Using the Gaussian, evaluate $\int_{-\infty}^{\infty}e^{-\omega^{2}}\,d\omega$ via Parseval.
+  \item State the physical interpretation in signal processing.
+\end{parts}
+}\src{Kreyszig \S\,11.9; Strauss \S\,12.3}
+
+\qrule
+\Q{A}{%
+\textbf{Fourier Sine and Cosine Transforms.}
+For $f(x)=e^{-ax}$ on $x>0$, $a>0$:
+\begin{parts}
+  \item Compute the Fourier sine transform $\mathcal{F}_{s}[f](\omega)=\sqrt{2/\pi}\int_{0}^{\infty}f(x)\sin(\omega x)\,dx$.
+  \item Compute the Fourier cosine transform $\mathcal{F}_{c}[f](\omega)=\sqrt{2/\pi}\int_{0}^{\infty}f(x)\cos(\omega x)\,dx$.
+  \item Use the cosine transform to solve $u_{t}=u_{xx}$ on $x>0$ with $u_{x}(0,t)=0$ (Neumann BC).
+\end{parts}
+}\src{Kreyszig \S\,11.8, pp.\,522--527}
+
+\qrule
+\Q{A}{%
+\textbf{Laplace Equation on a Half-Plane.}
+Solve $u_{xx}+u_{yy}=0$ for $y>0$, $-\infty<x<\infty$, with $u(x,0)=f(x)$ and $u\to0$ as $y\to\infty$.
+\begin{parts}
+  \item Take the Fourier transform in $x$; solve the resulting ODE in $y$.
+  \item Show $\hat{u}(\omega,y)=\hat{f}(\omega)e^{-|\omega|y}$.
+  \item Invert to obtain the Poisson integral formula
+        $u(x,y)=\dfrac{y}{\pi}\int_{-\infty}^{\infty}\dfrac{f(s)}{(x-s)^{2}+y^{2}}\,ds$.
+\end{parts}
+}\src{Kreyszig \S\,12.6; Strauss \S\,12.3}
+
+\qrule
+\Q{A}{%
+\textbf{Uncertainty Principle.}
+Let $f\in L^{2}(\mathbb{R})$ with $\|f\|=1$. The Heisenberg uncertainty principle states
+$\bigl(\int x^{2}|f|^{2}\,dx\bigr)^{1/2}\cdot\bigl(\int\omega^{2}|\hat{f}|^{2}\,d\omega/(2\pi)\bigr)^{1/2}\geq\frac{1}{2}$.
+\begin{parts}
+  \item State the precise mathematical statement.
+  \item Show the Gaussian $f(x)=(2\pi\sigma^{2})^{-1/4}e^{-x^{2}/(4\sigma^{2})}$ achieves equality.
+  \item Interpret in quantum mechanics: what do the two integrals represent?
+\end{parts}
+}\src{Kreyszig \S\,11.9}
+
+\qrule
+\Q{A}{%
+\textbf{Fourier Transform of the Convolution with Exponential Decay.}
+Let $f(x)=e^{-|x|}$ and $g(x)=e^{-2|x|}$.
+\begin{parts}
+  \item Compute $\hat{f}$ and $\hat{g}$.
+  \item Find the Fourier transform of $(f*g)(x)$ using the convolution theorem.
+  \item Invert the result to find $(f*g)(x)$ explicitly.
+\end{parts}
+}\src{Kreyszig \S\S\,11.7, 11.9}
+
+\qrule
+\Q{C}{%
+\textbf{Wiener-Khinchin and Power Spectrum.}
+For a stationary random process, the power spectrum $S(\omega)=|\hat{f}(\omega)|^{2}$.
+\begin{parts}
+  \item For white noise approximated by $f(x)=\sum_{n=-N}^{N}a_{n}e^{inx}$ with i.i.d.\ random $a_{n}$:
+        compute the expected value of $|\hat{f}|^{2}$.
+  \item For the Ornstein-Uhlenbeck process with autocorrelation $R(\tau)=e^{-|\tau|}$:
+        find the power spectrum $S(\omega)$.
+  \item Interpret: what does a flat vs.\ narrow power spectrum imply about the signal?
+\end{parts}
+}\src{Kreyszig \S\,11.9}
+
+\qrule
+\Q{C}{%
+\textbf{Fourier Transform Method for ODE.}
+Solve the ODE $u'' - a^{2}u = f(x)$ on $(-\infty,\infty)$ using Fourier transforms.
+\begin{parts}
+  \item Take the Fourier transform and solve for $\hat{u}(\omega)$ in terms of $\hat{f}(\omega)$.
+  \item Identify the Green's function $G(x)$ such that $u=f*G$.
+  \item Verify $G(x)=-e^{-a|x|}/(2a)$ by computing its Fourier transform.
+\end{parts}
+}\src{Kreyszig \S\S\,11.9--11.10}
+
+\qrule
+\Q{X}{%
+\textbf{Sampling Theorem.}
+A signal $f(t)$ is \emph{bandlimited} with bandwidth $B$ if $\hat{f}(\omega)=0$ for $|\omega|>2\pi B$.
+\begin{parts}
+  \item State the Nyquist-Shannon sampling theorem: $f$ is completely determined by its values at
+        $t_{n}=n/(2B)$.
+  \item Prove that if $f$ is sampled below the Nyquist rate ($<2B$ samples/second), aliasing occurs.
+  \item For $f(t)=\sin(2\pi t)/(2\pi t)$: find $B$, state the Nyquist rate, and write the
+        sinc interpolation formula.
+\end{parts}
+}\src{Kreyszig \S\,11.10}
+
+%======================================================================
+\section{Laplace Transforms}
+\label{ch14}
+\textit{Reference: Kreyszig 9e, \S\S\,6.1--6.5, 12.11; Strauss 2e, \S\,12.5.}
+\medskip
+
+\Q{F}{%
+\textbf{Laplace Transform from Definition.}
+Compute $\mathcal{L}\{f\}(s)=\int_{0}^{\infty}f(t)e^{-st}\,dt$ directly for:
+\begin{parts}
+  \item $f(t)=1$
+  \item $f(t)=e^{at}$, $a$ real
+  \item $f(t)=\sin(\omega t)$
+\end{parts}
+In each case, state the region of convergence (the values of $s$ for which the integral converges).
+}\src{Kreyszig \S\,6.1, pp.\,221--226}
+
+\qrule
+\Q{F}{%
+\textbf{Transform of Derivatives and Initial Value ODEs.}
+Using $\mathcal{L}\{f'\}(s)=sF(s)-f(0)$ and $\mathcal{L}\{f''\}(s)=s^{2}F(s)-sf(0)-f'(0)$:
+\begin{parts}
+  \item Solve $y'+2y=0$, $y(0)=3$.
+  \item Solve $y''-y=0$, $y(0)=0$, $y'(0)=1$.
+  \item Solve $y''+\omega^{2}y=0$, $y(0)=1$, $y'(0)=0$. Identify the solution.
+\end{parts}
+}\src{Kreyszig \S\,6.2, pp.\,227--233}
+
+\qrule
+\Q{A}{%
+\textbf{Partial Fraction Inversion.}
+Find $f(t)=\mathcal{L}^{-1}\{F(s)\}$ using partial fractions.
+\begin{parts}
+  \item $F(s)=\dfrac{3s+1}{s^{2}-s-2}$
+  \item $F(s)=\dfrac{s}{(s^{2}+1)(s^{2}+4)}$
+  \item $F(s)=\dfrac{1}{s^{3}(s+1)}$
+\end{parts}
+}\src{Kreyszig \S\,6.1--6.2; \S\,6.4}
+
+\qrule
+\Q{A}{%
+\textbf{Second-Order IVP with Forcing.}
+Solve using Laplace transforms:
+\begin{parts}
+  \item $y''+y=\cos(2t)$, $y(0)=0$, $y'(0)=1$.
+  \item $y''+y=\cos(t)$ (resonance case), $y(0)=0$, $y'(0)=0$.
+  \item For case~(b), identify the resonance growth term in $y(t)$.
+\end{parts}
+}\src{Kreyszig \S\,6.2; \S\,2.8}
+
+\qrule
+\Q{A}{%
+\textbf{Unit Step Function and $t$-Shifting.}
+The Heaviside function: $u(t-a)=0$ for $t<a$, $=1$ for $t\geq a$.
+$\mathcal{L}\{u(t-a)f(t-a)\}=e^{-as}F(s)$.
+\begin{parts}
+  \item Find $\mathcal{L}\{u(t-2)(t-2)^{2}\}$.
+  \item Solve $y''+y=u(t-\pi)$, $y(0)=0$, $y'(0)=0$.
+  \item Sketch the forcing function and the solution.
+\end{parts}
+}\src{Kreyszig \S\,6.3, pp.\,233--240}
+
+\qrule
+\Q{A}{%
+\textbf{Dirac Delta and Impulse Response.}
+$\mathcal{L}\{\delta(t-a)\}=e^{-as}$.
+\begin{parts}
+  \item Solve $y''+4y=\delta(t-\pi)$, $y(0)=0$, $y'(0)=0$. Sketch the solution.
+  \item Find the impulse response $h(t)$ of the system $y''+2y'+5y=\delta(t)$, $y(0^{-})=0$, $y'(0^{-})=0$.
+  \item State why $h(t)$ completely characterises a linear time-invariant system.
+\end{parts}
+}\src{Kreyszig \S\,6.4, pp.\,241--247}
+
+\qrule
+\Q{A}{%
+\textbf{Convolution Theorem — Laplace.}
+$\mathcal{L}\{(f*g)(t)\}=F(s)G(s)$.
+\begin{parts}
+  \item Find $\mathcal{L}^{-1}\{1/[s(s+1)^{2}]\}$ using convolution.
+  \item Solve the integral equation $y(t)=t+\int_{0}^{t}y(\tau)\sin(t-\tau)\,d\tau$.
+  \item Verify by substituting back.
+\end{parts}
+}\src{Kreyszig \S\,6.5, pp.\,248--253}
+
+\qrule
+\Q{A}{%
+\textbf{$s$-Shifting and Exponential Modulation.}
+$\mathcal{L}\{e^{at}f(t)\}=F(s-a)$.
+\begin{parts}
+  \item Compute $\mathcal{L}\{e^{-3t}\cos(2t)\}$ and $\mathcal{L}\{te^{at}\}$.
+  \item Solve $y''+2y'+5y=e^{-t}\sin(2t)$, $y(0)=0$, $y'(0)=1$.
+  \item Find the steady-state response (particular solution) of the system in~(b).
+\end{parts}
+}\src{Kreyszig \S\,6.1, s-shifting}
+
+\qrule
+\Q{A}{%
+\textbf{RLC Circuit Analysis.}
+An RLC series circuit: $L\,q''+Rq'+q/C=E(t)$, $q(0)=0$, $q'(0)=0$.
+For $L=1$\,H, $R=5$\,$\Omega$, $C=1/6$\,F, $E(t)=e^{-t}u(t)$:
+\begin{parts}
+  \item Take the Laplace transform and solve for $Q(s)$.
+  \item Apply partial fractions to invert.
+  \item Find the charge $q(t)$ and the current $i(t)=q'(t)$.
+\end{parts}
+}\src{Kreyszig \S\,6.2}
+
+\qrule
+\Q{C}{%
+\textbf{System of ODEs via Laplace.}
+Solve the system $x'=x+y$, $y'=4x-2y$, $x(0)=1$, $y(0)=0$.
+\begin{parts}
+  \item Take the Laplace transform of both equations and form a linear system in $X(s)$, $Y(s)$.
+  \item Solve for $X(s)$ and $Y(s)$.
+  \item Invert to find $x(t)$ and $y(t)$.
+\end{parts}
+}\src{Kreyszig \S\,6.7, pp.\,258--263}
+
+\qrule
+\Q{C}{%
+\textbf{Volterra Integral Equation.}
+A Volterra integral equation of the second kind: $y(t) + \int_{0}^{t}K(t-\tau)y(\tau)\,d\tau = f(t)$.
+\begin{parts}
+  \item Take the Laplace transform and solve formally for $Y(s)$.
+  \item For $K(t)=1$ and $f(t)=t$: find $Y(s)$ and invert.
+  \item Verify the solution satisfies the integral equation.
+\end{parts}
+}\src{Kreyszig \S\,6.5}
+
+\qrule
+\Q{X}{%
+\textbf{Heat Equation via Laplace Transform.}
+Solve $u_{t}=\alpha u_{xx}$ on $x>0$, $t>0$, with $u(x,0)=0$ and $u(0,t)=T_{0}$ (constant),
+$u\to0$ as $x\to\infty$.
+\begin{parts}
+  \item Take the Laplace transform in $t$; solve the resulting ODE in $x$.
+  \item Find $U(x,s)=\mathcal{L}\{u(x,\cdot)\}(s)$.
+  \item Invert using the known pair
+        $\mathcal{L}^{-1}\!\bigl\{s^{-1}e^{-x\sqrt{s/\alpha}}\bigr\}=\mathrm{erfc}\bigl(x/(2\sqrt{\alpha t})\bigr)$
+        to obtain $u(x,t)=T_{0}\,\mathrm{erfc}\bigl(x/(2\sqrt{\alpha t})\bigr)$.
+  \item Verify this agrees with the similarity solution of Q\,9.11.
+\end{parts}
+}\src{Kreyszig \S\,12.11, pp.\,594--597; Strauss \S\,12.5\relax}
+
+%======================================================================
+% ANSWER KEY
+%======================================================================
+\newpage
+\label{answerkey}
+\section*{Concise Answer Key}
+\addcontentsline{toc}{section}{Answer Key}
+\markboth{Answer Key}{Answer Key}
+
+\small
+
+\subsection*{Chapter 1}
+
+\textbf{1.1}~(a) 2nd, linear.~(b) 1st, nonlinear [$(y')^2$].~(c) 2nd, nonlinear [$yy''$].~(d) 2nd, nonlinear
+[$(y')^2$ in fractional power].~(e) 3rd, nonlinear [$e^y$].
+
+\textbf{1.2}~(a) $y'=-c/x^2$, $xy'+y=0$\checkmark; particular: $y=-6/x$. (b) ODE: $y'=-y/x$; $y=1/x$. (c) $y=c/x\to\infty$ at $x=0$.
+
+\textbf{1.3}~$y=c[\sin(mx)]^{1/m}$.
+
+\textbf{1.4}~(a) $y=cx/(1-4cx)$. (b) $c=1/9$; $y=x/(9-4x)$. (c) Asymptote at $x=9/4$; domain $(-\infty,9/4)$.
+
+\textbf{1.5}~(a) $I(t)=I_0e^{-t/\tau}$, $\tau=L/R$. (b) $t_{1/2}=\tau\ln2$.
+
+\textbf{1.6}~(a) $r(t)=r_0e^{-t^2}$. (b) $t=1$. (d) Gaussian decays faster than exponential for large $t$.
+
+\textbf{1.7}~(b) $k=\ln(0.76)\approx-0.274$\,min$^{-1}$; $T(t)=70-50e^{kt}$. (c) $t\approx5.86$\,min.
+
+\textbf{1.8}~(a) $k=\ln2/5730$. (b) $\approx5255$\,yr ago. (c) $\approx9953$\,yr. (d) $\approx29.85\%$.
+
+\textbf{1.9}~(b) $h(t)=(\sqrt{H}-kt/2)^2$. (c) $t^*\approx3012$\,s $\approx50.2$\,min.
+
+\textbf{1.10}~(a) $y=\pm1$. (b) $y=-1$ stable, $y=+1$ unstable. (c) $y=(1+Ae^{2x})/(1-Ae^{2x})$. (d)(i) $y=-\tanh x$, all $\mathbb{R}$. (d)(ii) $y=(3+e^{2x})/(3-e^{2x})$, domain $x<\tfrac12\ln3$. (d)(iii) domain $x>-\tfrac12\ln3$.
+
+\textbf{1.11}~(c) $y=\tan(x+C)-x$. (d) $y=\tan x-x$, domain $(-\pi/2,\pi/2)$.
+
+\textbf{1.12}~(c) $v_\text{esc}=\sqrt{2gR}\approx11.2$\,km/s. (d) $y_\max=v_0^2R/(2gR-v_0^2)\approx6690$\,km. (e) Flat-Earth: $3265$\,km; error $\approx51\%$.
+
+\subsection*{Chapter 2}
+
+\textbf{2.1}~(a) Exact; $u=x^2y+3x-2y^2=c$. (b) Not exact ($M_y=-2x$, $N_x=2y$). (c) Exact; $u=\sin(x+y)+y^3+y^2=c$.
+
+\textbf{2.2}~General solution: $y=cx$.
+
+\textbf{2.3}~$F(x)=1/x$; solution $u=y^2/(2x)+y=c$.
+
+\textbf{2.4}~(a) $y=e^{2x}+ce^x$. (b) $y=x^2+c/x^2$. (c) $y=(\sin x+c)/\cos x$.
+
+\textbf{2.5}~$y=A\cos^2x-\sin x\cos x$; $A=1$, so $y=\cos^2x-\sin x\cos x$.
+
+\textbf{2.6}~Particular: $y_p=\frac{A}{K}+\frac{B}{K^2+(\pi/12)^2}(K\cos(\pi t/12)+(\pi/12)\sin(\pi t/12))$.
+
+\textbf{2.7}~(a) $1/y=1+ce^x$; $y=1/(1+ce^x)$. (b) $u=1/y^2$; $u'-2u=-2e^x$; particular solution.
+
+\textbf{2.8}~$y(t)=\frac{A/B}{1+(\frac{A/B}{y_0}-1)e^{-At}}$; equilibria $y=0$ (unstable), $y=A/B$ (stable).
+
+\textbf{2.9}~$Q'+0.05Q=0$; $Q(t)=20e^{-t/20}$; $Q=5$ at $t=20\ln4\approx27.7$\,min; $Q\to0$.
+
+\textbf{2.10}~$\cos y\cosh x+x=0.358$.
+
+\textbf{2.12}~$y(30)\approx\$108\,929$; $k^*\approx\$27\,547$/yr.
+
+\subsection*{Chapter 3}
+
+\textbf{3.1}~$W(e^x,e^{-x})=-2\neq0$; independent. $W(e^x,xe^x)=e^{2x}\neq0$.
+
+\textbf{3.2}~(a) $y=Ae^{2x}+Be^{3x}$. (b) $y=5e^{3x}-e^{-4x}$ (verify). (c) $y=e^{x/2}(A+Bx)$ (repeated root).
+
+\textbf{3.3}~(a) $y=e^{-3x}(A+Bx)$. (b) $y=A\cos2x+B\sin2x$. (c) $y=e^x(cos2x+\text{const}\sin2x)$.
+
+\textbf{3.4}~(a) Roots: $m=1,-1$; $y=Ax+B/x$. (b) Complex roots: $y=A\cos(\ln x)+B\sin(\ln x)$. (c) $y=x^2(A+B\ln x)$ repeated; $y=x^2\ln x$.
+
+\textbf{3.5}~(a) $y_p=e^{3x}/5$. (b) $y_p=(x/4)\sin(2x)$ (resonance). (c) $y_p=x^2e^{-x}$.
+
+\textbf{3.6}~(a) $y_p=\frac12e^x\ln(1+e^x)-\frac12e^x$. (b) $y_p=\ln|\sec x|$.
+
+\textbf{3.7}~Amplitude $\sqrt{1+1/4}=\sqrt{5}/2$; $\omega=2$; $T=\pi$.
+
+\textbf{3.8}~$c_\text{cr}=4$. For $c=1$: underdamped; zero at $t=\arctan(\sqrt{15}/1)/(\sqrt{15}/2)$.
+
+\textbf{3.9}~General: $y=A\cos3t+B\sin3t+5\cos t/8$. Resonance: $y=(5t/6)\sin3t$.
+
+\textbf{3.10}~(a) Triple root $r=1$; $y=e^x(A+Bx+Cx^2)$.
+
+\textbf{3.12}~Beat period $T_\text{beat}=2\pi/|\omega-\omega_0|=2\pi/0.1=62.8$.
+
+\subsection*{Chapter 4}
+
+\textbf{4.1}~(a) Letters: $P(26,3)=15600$; digits: $P(10,4)=5040$; total $15600\times5040$.~(b) $\binom{5}{2}\binom{6}{2}+\binom{5}{3}\binom{6}{1}+\binom{5}{4}\binom{6}{0}=150+60+5=215$.~(c) $5!\cdot6!/=\ldots$; arrange 5 women in $5!$ ways, place men in 6 gaps: $P(6,5)$ ways; total $5!\cdot720=86400$.
+
+\textbf{4.2}~(a) $3!\times6!=4320$. (b) $11!/(4!4!2!)=34650$. (c) $(n-1)!$.
+
+\textbf{4.5}~$P(A)=6/36=1/6$; $P(B)=11/36$; $P(A\cap B)=2/36$; $P(A\cup B)=15/36$.
+
+\textbf{4.6}~$P(A\cup B\cup C)=0.5+0.4+0.3-0.2-0.15-0.1+0.05=0.8$; $P(A^c\cap B^c\cap C^c)=0.2$.
+
+\textbf{4.7}~$P(\text{same})=[\binom{4}{3}+\binom{6}{3}+\binom{5}{3}]/\binom{15}{3}=(4+20+10)/455=34/455$.
+
+\textbf{4.10}~$n=23$; $p(23)\approx0.5073$.
+
+\textbf{4.11}~(a) $\binom{12}{10}=66$. (b) Stars and bars: $\binom{12}{2}=66$. (c) $\binom{16}{4}=1820$.
+
+\subsection*{Chapter 5}
+
+\textbf{5.1}~(a) $4/12=1/3$. (b) $3/12=1/4$. (c) $2/12=1/6$.
+
+\textbf{5.3}~(a) $0.6\times0.03+0.4\times0.05=0.038$. (b) $0.6\times0.03/0.038\approx0.474$.
+
+\textbf{5.4}~(a) $0.01\times0.95+0.99\times0.1=0.1085$. (b) $P(\text{disease}|\text{pos})=0.0095/0.1085\approx0.0876$.
+
+\textbf{5.5}~(a) $P(\text{gold})=\frac13\cdot\frac23+\frac13\cdot\frac13+\frac13\cdot0=\frac13$.
+
+\textbf{5.9}~$P(\text{all 3 work})=0.9^3=0.729$.
+
+\textbf{5.10}~Posterior of guilt $=1/2$ (database 1M); prosecutor's fallacy: $P(\text{match}|\text{innocent})\neq P(\text{innocent}|\text{match})$.
+
+\textbf{5.11}~After $n$ dominant children: $P(\text{carrier})=2^{1-n}/(2^{1-n}+1)$; below 5\% at $n=5$.
+
+\subsection*{Chapter 6}
+
+\textbf{6.1}~$c=1/14$; $F(1)=1/14$, $F(2)=5/14$, $F(3)=1$.
+
+\textbf{6.2}~$E[X]=0$; $E[X^2]=2$; $\text{Var}=2$; $E[Y]=1$; $\text{Var}(Y)=18$.
+
+\textbf{6.3}~$P(X=5)=252/1024\approx0.246$; $P(X\geq8)=\sum_{k=8}^{10}\binom{10}{k}/1024=56/1024\approx0.055$.
+
+\textbf{6.4}~$P(X=6)=e^{-4}4^6/6!\approx0.1042$; $P(X<3,\lambda=2)=e^{-2}(1+2+2)\approx0.677$.
+
+\textbf{6.5}~$P(X>5)=(1-0.2)^5=0.8^5=0.3277$.
+
+\textbf{6.7}~$E[X]=nK/N=5\times4/20=1$; $P(X=0)=\binom{16}{5}/\binom{20}{5}=4368/15504\approx0.282$.
+
+\textbf{6.10}~$P(|X-4|\geq4)\leq1/4^2\cdot$ ... exact $=P(X=0)+P(X\geq8)$.
+
+\subsection*{Chapter 7}
+
+\textbf{7.1}~$c=3/8$; $F(x)=x^3/8$ for $0\leq x\leq2$.
+
+\textbf{7.3}~$P(60<X<80)=P(-1<Z<1)\approx0.6827$. $x_0=1.96\sigma+\mu=59.8$.
+
+\textbf{7.4}~$E[X]=1/\lambda$; $\text{Var}=1/\lambda^2$; $P(T>150)=e^{-150\cdot0.01}=e^{-1.5}\approx0.223$.
+
+\textbf{7.6}~$Y=-\ln X\sim\text{Exp}(1)$.
+
+\textbf{7.9}~$R(t)=e^{-0.01t}$; MTTF$=100$\,hr; $P(\text{all 3 survive})=e^{-3}\approx0.0498$.
+
+\subsection*{Chapter 8}
+
+\textbf{8.1}~$\nabla f=(2,4,6)$ at $P$; dir.\ deriv.\ $=28/9$; max direction: $(2,4,6)/\|(2,4,6)\|$.
+
+\textbf{8.6}~(a) $\Delta=B^2-AC$: Laplace $\Delta=-1<0$ elliptic; heat $\Delta=0$ parabolic; wave $\Delta=1>0$ hyperbolic. (b) $u_{xx}+xu_{yy}=0$: elliptic for $x>0$, parabolic $x=0$, hyperbolic $x<0$.
+
+\textbf{8.9}~Steel: $c=\sqrt{E/\rho}=\sqrt{200\times10^9/7800}\approx5063$\,m/s $\gg340$\,m/s (air).
+
+\textbf{8.11}~$y(x)=1-x^2/2$; $y(x)=(\sin\pi x)/\pi^2$.
+
+\subsection*{Chapter 9}
+
+\textbf{9.3}~$c=2$; domain of dependence of $(3,2)$: $x\in[3-4,3+4]=[-1,7]$ on $t=0$ axis.
+
+\textbf{9.4}~$\Phi_t=\alpha\Phi_{xx}$: verified by differentiation.
+
+\textbf{9.7}~Coefficients: $b_1=1$, $b_2=1/2$; $u=\sin x\cos t+\frac12\sin(2x)\cos(2t)$.
+
+\textbf{9.9}~Resonance at $n=1$: $T_1''+(1)T_1=\sin t$; $T_1=\frac t2\sin t$.
+
+\textbf{9.10}~Characteristics of $u_{xx}-4u_{xy}+3u_{yy}=0$: $y=x+c_1$, $y=3x+c_2$.
+
+\textbf{9.11}~$u(x,t)=T_0\,\text{erfc}\bigl(x/(2\sqrt{\alpha t})\bigr)$.
+
+\subsection*{Chapter 10}
+
+\textbf{10.1}~(a) $u=1+2x$. (b) $u=2x+c$ (not unique; need compatibility $u'(0)-u'(1)=A-B=0$ for consistency; here free constant). (c) Solve ODE; apply Robin.
+
+\textbf{10.3}~$u(x,y)=\frac{\sinh[\pi(b-y)/a]}{\sinh[\pi b/a]}\sin(\pi x/a)$.
+
+\textbf{10.5}~Compatibility: $\int_\Omega f\,dV=\oint_{\partial\Omega}g\,dS$.
+
+\textbf{10.7}~$G(x;\xi)=\min(x,\xi)(1-\max(x,\xi))$; for $f=x$: $u(x)=x(1-x^2)/6$.
+
+\textbf{10.8}~$u(r,\theta)=r^2\cos(2\theta)$.
+
+\textbf{10.12}~$u(r,\theta)=\cos\theta/r$ (exterior).
+
+\subsection*{Chapter 11}
+
+\textbf{11.1}~$u(x,t)=\sum_{n=1}^\infty b_n\sin(n\pi x/L)e^{-\alpha(n\pi/L)^2t}$; $b_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}L\,dx$.
+
+\textbf{11.2}~$u=a_0/2+\sum_na_n\cos(nx)e^{-n^2t}$; $u\to\frac1\pi\int_0^\pi u_0\,dx$ as $t\to\infty$.
+
+\textbf{11.3}~$u(x,t)=x+\sum_{n=1}^\infty b_ne^{-n^2\pi^2t}\sin(n\pi x)$; $b_n=-2/(n\pi)$.
+
+\textbf{11.4}~Single mode: $u=\sin(3\pi x/L)\cos(3\pi ct/L)$; frequencies $f_n=nc/(2L)$.
+
+\textbf{11.6}~Steady state: $u_\infty(x)=-\sin(\pi x)/\pi^2$; transient decays.
+
+\textbf{11.7}~Eigenvalues: $\lambda_n=(2n-1)^2\pi^2/4$; eigenfunctions: $\sin((2n-1)\pi x/2)$.
+
+\textbf{11.12}~Eigenvalues: $\lambda_0=0$ ($X=1$); $\lambda_n=n^2$ ($X=\cos(nx),\sin(nx)$). These are the standard Fourier basis.
+
+\subsection*{Chapter 12}
+
+\textbf{12.1}~$a_n=0$; $b_n=\frac4{n\pi}$ ($n$ odd), $0$ ($n$ even); at $x=0$: series $=0$ (average of $\pm1$). $\sum1/(2k+1)^2=\pi^2/8$.
+
+\textbf{12.2}~$a_0=\pi$; $a_n=-4/(\pi n^2)$ ($n$ odd), $0$ even; $b_n=0$.
+
+\textbf{12.3}~$a_0=2\pi^2/3$; $a_n=4(-1)^n/n^2$. At $x=0$: $\pi^2/3=2\pi^2/3-\sum4/n^2$; $\sum1/n^2=\pi^2/6$. At $x=\pi$: $\sum(-1)^{n+1}/n^2=\pi^2/12$.
+
+\textbf{12.5}~$\int_0^\pi x^2\,dx=\pi^3/3$; $\|f\|^2=\pi^2/3$; $\sum1/n^2=\pi^2/6$.
+
+\textbf{12.7}~At $x=\pi/2$: $1-1/3+1/5-\cdots=\pi/4$.
+
+\textbf{12.9}~$c_n=\frac{1}{2\pi}\int_{-\pi}^\pi e^{ax}e^{-inx}\,dx=\frac{(-1)^n\sinh(\pi a)}{\pi(a-in)}$.
+
+\textbf{12.10}~Overshoot $\to\frac2\pi\text{Si}(\pi)-1\approx0.179$ (about 9\%).
+
+\subsection*{Chapter 13}
+
+\textbf{13.1}~(a) $\hat f=2a/(a^2+\omega^2)$. (b) $\hat f=2\sin\omega/\omega$. (c) $\hat f=\sqrt{2\pi}e^{-\omega^2/2}$.
+
+\textbf{13.3}~$\hat u(\omega,t)=\hat f(\omega)e^{-\alpha\omega^2t}$; $u=f*\Phi$ with $\Phi=(4\pi\alpha t)^{-1/2}e^{-x^2/(4\alpha t)}$.
+
+\textbf{13.4}~$(f*g)(x)=e^{-|x|}(1+|x|)/2$ ... use transforms.
+
+\textbf{13.5}~$\int_{-\infty}^\infty\frac{d\omega}{(a^2+\omega^2)^2}=\frac\pi{2a^3}$.
+
+\textbf{13.6}~$\mathcal F_s[e^{-ax}]=\sqrt{2/\pi}\,\omega/(a^2+\omega^2)$; $\mathcal F_c[e^{-ax}]=\sqrt{2/\pi}\,a/(a^2+\omega^2)$.
+
+\textbf{13.7}~$u(x,y)=\frac y\pi\int_{-\infty}^\infty\frac{f(s)}{(x-s)^2+y^2}\,ds$ (Poisson integral).
+
+\textbf{13.11}~$G(x)=-e^{-a|x|}/(2a)$; $\hat G(\omega)=-1/(\omega^2+a^2)\cdot$... verified.
+
+\subsection*{Chapter 14}
+
+\textbf{14.1}~(a) $1/s$, $s>0$. (b) $1/(s-a)$, $s>a$. (c) $\omega/(s^2+\omega^2)$.
+
+\textbf{14.2}~(a) $y=3e^{-2t}$. (b) $y=\sinh t$. (c) $y=\cos(\omega t)$.
+
+\textbf{14.3}~(a) $f(t)=\frac13(e^{-t}-e^{2t})+$... compute by partial fractions. (b) $f=\frac13(\sin t-\frac12\sin2t)$... (c) $f=e^{-t}-1+t-t^2/2$.
+
+\textbf{14.4}~(a) $y=\sin t-\frac13\sin2t+\cos t$... (b) $y_p=\frac t2\sin t$ (resonance).
+
+\textbf{14.5}~(b) $y=u(t-\pi)(1-\cos(t-\pi))$.
+
+\textbf{14.6}~(b) $h(t)=\frac12e^{-t}\sin(2t)$ (impulse response of underdamped system).
+
+\textbf{14.7}~(b) $y(t)=1-e^{-t}(\cos t+\sin t)$.
+
+\textbf{14.9}~$q(t)=e^{-2t}-e^{-3t}+\text{(particular)}$; compute via partial fractions.
+
+\textbf{14.10}~$x(t)=\frac13(2e^{2t}+e^{-3t})$; $y(t)=\frac23(e^{2t}-e^{-3t})$.
+
+\textbf{14.11}~(b) $Y=1/(s^2(s^2+1))$; $y(t)=t-\sin t$.
+
+\textbf{14.12}~$u(x,t)=T_0\,\text{erfc}(x/(2\sqrt{\alpha t}))$.
+
+\vspace{10pt}
+\begin{center}
+\rule{0.4\linewidth}{0.4pt}\\[4pt]
+{\small\itshape End of AML2050 Practice Sheets \enspace|\enspace IIT Delhi}
+\end{center}
+
+\end{document}

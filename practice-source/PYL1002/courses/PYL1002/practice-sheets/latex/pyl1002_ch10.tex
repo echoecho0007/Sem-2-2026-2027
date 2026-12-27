@@ -1,0 +1,231 @@
+% PYL1002 — Waves and Oscillations | Chapter 10 Practice Sheet
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{mathptmx}\usepackage{helvet}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}\usepackage{graphicx}\usepackage{booktabs}\usepackage{enumitem}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage{array}\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 10 Practice Sheet}}
+\lfoot{\small IIT Delhi}\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\newcounter{qnum}\setcounter{qnum}{0}
+\newcommand{\qspace}{\vspace{10pt}}
+\begin{document}
+
+\begin{center}
+{\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 10}}\\[4pt]
+{\large\textit{Shock Waves, Seismic Waves and Advanced Wave Phenomena}}\\[6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\small Department of Physics,\quad Indian Institute of Technology Delhi\\
+Ref: D.~Morin, \textit{Waves} Ch.~7;\;
+F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3};\;
+Supplementary course material}\\[3pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+\smallskip\noindent\textbf{Instructions.} Attempt all questions. Show all working.
+\bigskip
+
+%── Q1 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two-dimensional rectangular membrane normal modes are illustrated below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch10_q1_2d_modes.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item For a square membrane ($L\times L$), list all mode pairs $(m,n)$ with frequencies up to $\sqrt{10}\,c\pi/L$. Identify all degenerate pairs (same frequency, different shape).
+\item Explain why the vibrational patterns on a Chladni plate (formed by sand settling at nodal lines) display the nodal geometry of the 2D normal modes, and how bowing a plate at different positions excites different modes.
+\item For a circular membrane of radius $a$ (drumhead), the modes involve Bessel functions $J_m(k_{mn}r)\cos(m\phi)$. The fundamental mode (lowest frequency) has $k_{01}a = 2.405$. Calculate $f_{01}$ for a drum with $a = 0.3\,\mathrm{m}$ and $c = 200\,\mathrm{m\,s^{-1}}$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S7.1]}
+\qspace
+
+%── Q2 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Cherenkov radiation: a charged particle moves through a medium with speed $v > c/n$ (greater than the phase velocity of light in the medium).
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the Cherenkov radiation is emitted at a cone angle $\cos\theta_C = c/(nv)$. Compare with the Mach cone in acoustics.
+\item For a relativistic electron ($v = 0.9c$) passing through water ($n = 1.33$): calculate $\theta_C$ and the threshold speed for Cherenkov radiation.
+\item The number of Cherenkov photons emitted per unit path length per unit wavelength interval is $dN/(dxd\lambda) = 2\pi\alpha z^2/({\lambda^2})\sin^2\theta_C$ where $\alpha = 1/137$ and $z$ is the particle charge (integer). Estimate the number of visible photons ($400$--$700\,\mathrm{nm}$) per cm for the electron in part (b).
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S7.2; particle physics]}
+\qspace
+
+%── Q3 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Seismic waves and earthquake detection are shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch10_q3_seismic.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Distinguish P-waves (primary, compressional, longitudinal) and S-waves (secondary, shear, transverse) in terms of their propagation mechanism and typical speeds in the mantle ($v_P \approx 8\,\mathrm{km\,s^{-1}}$, $v_S \approx 4.5\,\mathrm{km\,s^{-1}}$).
+\item A seismograph records P and S arrivals separated by $\Delta t = 20\,\mathrm{s}$. Derive the formula $D = \Delta t\,v_P v_S/(v_P - v_S)$ for the distance $D$ to the epicentre. Calculate $D$.
+\item Explain why S-waves cannot propagate through the liquid outer core of the Earth. How does this shadow zone (absence of S-waves beyond $104°$ from the epicentre) provide evidence for the Earth's internal structure?
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S7.2; seismology]}
+\qspace
+
+%── Q4 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Nonlinear waves: for large-amplitude sound, the wave equation acquires a nonlinear correction leading to waveform distortion and eventual shock formation.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Explain qualitatively why compression peaks in a sound wave travel slightly faster than the ambient speed of sound (the medium is locally stiffer), while rarefaction troughs travel slower. What is the eventual consequence for the waveform shape?
+\item The formation distance for a shock (steepening of a sinusoidal wave) is $x_s = 1/(\beta k p_0/(\rho_0 v_s^2))$ where $\beta = (\gamma+1)/2 \approx 1.2$ for air and $p_0$ is the initial pressure amplitude. For a $1\,\mathrm{kHz}$ wave with $p_0 = 100\,\mathrm{Pa}$ in air ($\rho_0 = 1.2\,\mathrm{kg\,m^{-3}}$, $v_s = 343\,\mathrm{m\,s^{-1}}$): calculate $x_s$.
+\item A perfect shock (discontinuous jump in pressure) propagates into undisturbed gas. Use conservation of mass, momentum and energy (Rankine--Hugoniot conditions) to show that the shock speed $U > v_s$ (gas ahead of shock is subsonic, behind is supersonic in shock frame).
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S7.2; nonlinear acoustics]}
+\qspace
+
+%── Q5 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Shock wave and Mach cone for a supersonic source are shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch10_q5_shock.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item A projectile travels at Mach 3. Using the Mach cone geometry, calculate the half-angle $\alpha$ and the angle between the shock surface and the projectile's velocity vector.
+\item An observer is 500 m to the side of the projectile's path. After the projectile passes the closest point, how long (in ms) before the sonic boom arrives?
+\item Show that the intensity of a sonic boom at distance $d$ from the Mach cone surface is proportional to $1/d$ (cylindrical spreading) rather than $1/d^2$ (spherical), because the boom is generated along a 1D line source (the aircraft's path).
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S7.2]}
+\qspace
+
+%── Q6 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Wave energy and intensity spreading: the figure below contrasts 3D spherical and 2D cylindrical intensity decay.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch10_q8_power_spread.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that for a point source of acoustic power $W$ (Watts), the intensity at distance $r$ in 3D is $I = W/(4\pi r^2)$. For a line source of power $W'$ (Watts per metre), show $I = W'/(2\pi r)$.
+\item A foghorn emitting $W = 100\,\mathrm{W}$ acoustic power is modelled as a point source above a reflecting ocean (effective power $2W$ into half-space). Calculate the sound level at $r = 1\,\mathrm{km}$ and at $r = 5\,\mathrm{km}$.
+\item An underwater earthquake generates a pressure wave with $I = 10^8\,\mathrm{W\,m^{-2}}$ at $r_0 = 10\,\mathrm{km}$ from the epicentre, travelling as a nearly 2D cylindrical wave. Calculate the intensity at $r = 100\,\mathrm{km}$ and $r = 1000\,\mathrm{km}$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S7.1; acoustics]}
+\qspace
+
+%── Q7 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Solitons: in certain nonlinear dispersive media, dispersion and nonlinearity balance to produce shape-preserving solitary waves.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Explain qualitatively why a soliton can maintain its shape indefinitely. What two effects balance? Give one physical example (water waves, optical fibres, or Fermi--Pasta--Ulam lattice).
+\item The KdV soliton has the form $u(x,t) = A\,\text{sech}^2\!\bigl(\sqrt{A/3}\,(x-vt)\bigr)$, with $v = c + A/3$ for some medium. Show that the speed of propagation increases with amplitude, so a taller soliton moves faster than a shorter one.
+\item Two solitons of different amplitudes collide and pass through each other (elastic collision). After passing, each retains its original shape but has experienced a phase shift. Explain how this behaviour differs fundamentally from linear superposition, and state one consequence for information transport.
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Very Hard $\cdot$ Ref: Morin beyond; KdV solitons]}
+\qspace
+
+%── Q8 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The Doppler effect for electromagnetic waves (relativistic).
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that for a source moving away from the observer at speed $v$, the relativistic Doppler formula gives $f_\text{obs} = f_0\sqrt{(1-\beta)/(1+\beta)}$ where $\beta = v/c$. Compare with the classical formula.
+\item The Lyman-$\alpha$ line ($\lambda_0 = 121.6\,\mathrm{nm}$, UV) from a distant quasar is observed at $\lambda_\text{obs} = 486.4\,\mathrm{nm}$ (blue, visible). Calculate the redshift $z = (\lambda_\text{obs} - \lambda_0)/\lambda_0$ and hence the recession speed $v$ as a fraction of $c$.
+\item Explain the transverse Doppler effect: even when the source moves perpendicular to the line of sight, the observed frequency is $f_\text{obs} = f_0/\gamma < f_0$ (time dilation). This has no classical counterpart.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S7.2; special relativity]}
+\qspace
+
+%── Q9 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Nonlinear pendulum: a simple pendulum has the exact equation $\ddot\theta + (g/\ell)\sin\theta = 0$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the period of a simple pendulum at large amplitude is $T = T_0\bigl(1 + \tfrac{1}{16}\theta_0^2 + \tfrac{11}{3072}\theta_0^4 + \cdots\bigr)$ where $T_0 = 2\pi\sqrt{\ell/g}$ and $\theta_0$ is the amplitude in radians.
+\item For $\theta_0 = 30°$ ($\pi/6$ rad): calculate the correction to the period and determine the percentage error in using the small-angle formula.
+\item A pendulum clock regulated to give the correct time for small swings. The amplitude gradually increases to $30°$ due to a winding defect. How many seconds per day does the clock lose?
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S1.1; nonlinear oscillations]}
+\qspace
+
+%── Q10 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Comprehensive synthesis: a guitar string of length $L = 0.65\,\mathrm{m}$, linear mass density $\mu = 3.8\times10^{-4}\,\mathrm{kg\,m^{-1}}$, and tension $T = 73\,\mathrm{N}$ is plucked at $x = L/4$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Find the wave speed, the fundamental frequency, and list the harmonics up to $1\,\mathrm{kHz}$.
+\item Show that harmonics $n = 4, 8, 12, \ldots$ (multiples of 4) are absent from the Fourier decomposition of the initial displacement. What determines the missing harmonics in general?
+\item The string vibrates in air, radiating sound. Using the impedance mismatch between string motion and acoustic radiation ($Z_\text{acoustic}\ll Z_\text{string}$), explain why only about $10^{-4}$ of the string energy is radiated per vibration cycle. How does the guitar body improve radiation efficiency?
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Hard $\cdot$ Ref: Morin Ch.4--5; acoustical engineering]}
+\qspace
+
+\newpage
+\section*{Answer Key — Chapter 10}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint}\\
+\midrule
+1(a) & $f_{mn}=c\pi\sqrt{m^2+n^2}/L$; pairs up to $\sqrt{10}$: $(1,1):\sqrt2$; $(1,2),(2,1):\sqrt5$; $(2,2):\sqrt8$; $(1,3),(3,1):\sqrt{10}$. Degenerate: $(1,2)\&(2,1)$; $(1,3)\&(3,1)$.\\
+1(b) & Sand settles at nodes (zero vibration amplitude); bow at antinode excites particular mode; different bowing positions enforce nodes at that point, selecting modes with node there.\\
+1(c) & $f_{01}=k_{01}c/(2\pi a)=2.405\times200/(2\pi\times0.3)\approx255$ Hz.\\
+\midrule
+2(a) & Same geometry as Mach cone: $\cos\theta_C=(c/n)/v=1/(n\beta)$ where $\beta=v/c$.\\
+2(b) & Threshold: $v_\text{th}=c/n=c/1.33=0.752c$; $v=0.9c>v_\text{th}$. \checkmark $\cos\theta_C=c/(1.33\times0.9c)=0.834$; $\theta_C\approx33.6°$.\\
+2(c) & $\sin^2\theta_C=1-0.834^2=0.305$; $\int_{400}^{700}d\lambda/\lambda^2=[$-$1/\lambda]_{400}^{700}=1/400-1/700\approx1.07\times10^{-3}$ nm$^{-1}$; $N/x=2\pi\times(1/137)\times0.305\times1.07\times10^{-3}$ nm$^{-1}$... $=2\pi/(137)\times0.305\times1.07\times10^{-6}$ m$^{-1}\approx1.5\times10^{-8}$ m$^{-1}=150$ per cm.\\
+\midrule
+3(a) & P-waves: compressional, longitudinal; propagate in solids and fluids. S-waves: shear, transverse; solids only. $v_P>v_S$ because $v_P=\sqrt{(K+4G/3)/\rho}$, $v_S=\sqrt{G/\rho}$; bulk modulus $K$ adds.\\
+3(b) & $t_P=D/v_P$; $t_S=D/v_S$; $\Delta t=D(1/v_S-1/v_P)=D(v_P-v_S)/(v_Pv_S)$; $D=\Delta t v_Pv_S/(v_P-v_S)=20\times8\times4.5/(8-4.5)=20\times36/3.5\approx206$ km.\\
+3(c) & S-waves require shear modulus; liquid outer core has $G=0$; S-waves evanescent; shadow zone from $104°$ to $142°$ around Earth.\\
+\midrule
+4(a) & Compression: $p>p_0$; $v_s+\epsilon$; moves faster; peak catches up with leading rarefaction → steepening → eventually vertical front = shock.\\
+4(b) & $k=2\pi f/v_s=2\pi\times1000/343\approx18.3$ rad/m; $x_s=\rho_0 v_s^2/(\beta k p_0)=1.2\times343^2/(1.2\times18.3\times100)\approx141000/2196\approx64$ m.\\
+4(c) & Rankine--Hugoniot: mass $\rho_1 U=\rho_2(U-u_2)$; momentum $p_1+\rho_1 U^2=p_2+\rho_2(U-u_2)^2$; from these: $U=v_s\sqrt{1+(\gamma+1)/(2\gamma)\cdot\Delta p/p_0}>v_s$. \checkmark\\
+\midrule
+5(a) & $\sin\alpha=1/M=1/3$; $\alpha\approx19.5°$; angle to velocity vector $=90°-\alpha\approx70.5°$.\\
+5(b) & At closest approach $t=0$; cone reaches observer when $v_s\cdot t=d\tan\alpha$ where $d=500$ m; $t=500\tan(19.5°)/343\approx500\times0.354/343\approx0.516$ s $=516$ ms.\\
+5(c) & Boom generated along line path; spreads cylindrically; $I\propto1/r$ not $1/r^2$.\\
+\midrule
+6(a) & $W=I\times4\pi r^2$; $I=W/(4\pi r^2)$. Line source: $W'=I\times2\pi r$; $I=W'/(2\pi r)$.\\
+6(b) & Half-space: effective $W'=200$ W; $I(1\,\text{km})=200/(2\pi\times10^6)\approx3.18\times10^{-5}$ W/m$^2$; $L=10\log_{10}(3.18\times10^{-5}/10^{-12})\approx75$ dB. At 5 km: $I=200/(2\pi\times25\times10^6)=1.27\times10^{-6}$; $L\approx61$ dB.\\
+6(c) & Cylindrical: $I\propto1/r$; $I(100)=10^8\times(10/100)=10^7$ W/m$^2$; $I(1000)=10^8\times(10/1000)=10^6$ W/m$^2$.\\
+\midrule
+7(a) & Dispersion: pulse spreads; nonlinearity: tall waves travel faster. Balance: neither wins. Example: ``Russell's wave of translation'' in a canal (1844); optical solitons in fibre.\\
+7(b) & $v=c+A/3$; larger $A$: larger $v$; taller soliton overtakes shorter. \checkmark\\
+7(c) & After collision: each soliton emerges unchanged except shifted in position (phase shift); contrast linear superposition where shapes are unchanged but no position shift; solitons carry information robustly.\\
+\midrule
+8(a) & Relativistic Doppler: transform frequency with LT; $f_\text{obs}=f_0\sqrt{(1-\beta)/(1+\beta)}$; for $\beta\to0$: $\approx f_0(1-\beta)$; classical $f_0/(1+\beta)\approx f_0(1-\beta)$ for $\beta\ll1$. Same at first order.\\
+8(b) & $z=486.4/121.6-1=4.0-1=3.0$; $z=\sqrt{(1+\beta)/(1-\beta)}-1=3.0$; $(1+\beta)/(1-\beta)=16$; $\beta=15/17\approx0.882$; $v\approx0.882c$.\\
+8(c) & Transverse: $\hat k\perp\hat v$; Lorentz transform gives $f_\text{obs}=f_0/\gamma$ (source clocks run slow). No classical counterpart since classical Doppler has zero shift for transverse motion.\\
+\midrule
+9(a) & Exact period: $T=4\sqrt{\ell/g}\int_0^{\theta_0}d\theta/\sqrt{2(\cos\theta-\cos\theta_0)}$; expand integrand in $\theta_0$; $T/T_0=1+\theta_0^2/16+11\theta_0^4/3072+\ldots$\\
+9(b) & $\theta_0=\pi/6\approx0.524$ rad; correction $\approx\theta_0^2/16=0.274/16\approx1.72\%$.\\
+9(c) & Clock loses $1.72\%$ per period; loss per day $=0.0172\times86400\approx1486$ s... wait: loses fraction 0.0172 per oscillation, so each oscillation takes 1.72\% longer; loses $0.0172\times86400\approx1486$ s per day. Actually more precisely: $\Delta T/T_0=0.0172$; time lost per day $=86400\times0.0172\approx1486$ s $\approx24.8$ min/day.\\
+\midrule
+10(a) & $v=\sqrt{T/\mu}=\sqrt{73/3.8\times10^{-4}}\approx438$ m/s; $f_1=v/(2L)=438/1.3\approx337$ Hz; harmonics: 337, 674 Hz ($<1000$); $n=1,2$ only.\\
+10(b) & Missing harmonics: plucked at $L/4$; modes with node at $L/4$ absent: $n=4,8,12,\ldots$ (those with $\sin(n\pi/4)=0$: $n=4k$). General rule: plucked at $L/p$; harmonics $n=p,2p,\ldots$ missing.\\
+10(c) & Impedance mismatch $Z_\text{string}\gg Z_\text{acoustic}$; most energy trapped in string; guitar body has large surface; body resonances radiate efficiently; couples string vibration to large air volume.\\
+\bottomrule
+\end{tabular}
+
+\bigskip\noindent\textbf{Difficulty:} Hard: Q1,Q3,Q5,Q6,Q10 (5 qs); Very Hard: Q2,Q4,Q7,Q8,Q9 (5 qs). \textbf{Total:} 10 questions, 52 marks.
+\bigskip\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{Primary ref: D.~Morin, \textit{Waves}, Ch.~7; F.~S.~Crawford, Vol.~3. No official IIT Delhi endorsement.}}
+\end{document}

@@ -7,7 +7,7 @@ import {chatReader,notesIndexAdapter,migrateReading} from './notes-studio.mjs';
 import {applyNotesTheme} from './notes-theme.mjs';
 import {courseHome} from './course-home.mjs';import {installFluid,pageTransition,rememberScroll,restoreScroll,animatedClose,haptic} from './fluid.mjs';import {installSearch} from './search.mjs';
 import {pdfLibrary} from './pdf-library.mjs';
-import {practiceSheets} from './practice-sheets-registry.mjs';
+import {practiceSheets,practiceComplete} from './practice-sheets-registry.mjs';
 import {collectionFor,openPracticeIndex,mountPracticePdf} from './practice-sheets.mjs';
 import {installSystemTheme} from './theme.mjs';
 import {equation,prose} from './math.mjs';
@@ -148,10 +148,10 @@ if(page==='Course'){const last=course.notes?get('notes2:chapter',null):get('read
 if(page==='Practice'&&practiceSheets[course.code]&&!practicePersonal){
  const collection=collectionFor(course);
  const goIndex=()=>navigate('Practice');
- if(practiceOpen===null){openPracticeIndex(main,{course,title:courseTitles[course.code]??course.title,modules:course.notes?[{title:course.code,start:0,end:collection.length}]:courseModules(),e,button,get,collection,
+ if(practiceOpen===null){openPracticeIndex(main,{course,title:courseTitles[course.code]??course.title,modules:course.notes?[{title:course.code,start:0,end:collection.length}]:course.code==='PYL1002'&&collection.some(c=>c.useSourceTitle)?[{title:'Oscillations',start:0,end:2},{title:'Fourier analysis & mechanical waves',start:2,end:6},{title:'Electromagnetic, optical & advanced waves',start:6,end:10}]:courseModules(),e,button,get,collection,
   openChapter:i=>{practiceOpen=i;practicePersonal=false;put('practice-sheets:last',i);navigate('Practice',{practiceSubpage:true})},
-  openPersonal:()=>{practicePersonal=true;practiceOpen=null;navigate('Practice',{practiceSubpage:true})},openProblems:()=>navigate('PracticeProblems')});}
- else {const k=key;mountPracticePdf(main,{entry:collection[practiceOpen],e,button,get:(n,d)=>{try{return JSON.parse(localStorage.getItem(k+n))??d}catch{return d}},put:(n,v)=>localStorage.setItem(k+n,JSON.stringify(v)),goIndex,registerCleanup:fn=>{cleanupNotes=fn}});}
+  openComplete:practiceComplete[course.code]?()=>{practiceOpen='complete';practicePersonal=false;navigate('Practice',{practiceSubpage:true})}:null,openPersonal:()=>{practicePersonal=true;practiceOpen=null;navigate('Practice',{practiceSubpage:true})},openProblems:()=>navigate('PracticeProblems')});}
+ else {const k=key;mountPracticePdf(main,{entry:practiceOpen==='complete'?practiceComplete[course.code]:collection[practiceOpen],e,button,get:(n,d)=>{try{return JSON.parse(localStorage.getItem(k+n))??d}catch{return d}},put:(n,v)=>localStorage.setItem(k+n,JSON.stringify(v)),goIndex,registerCleanup:fn=>{cleanupNotes=fn}});}
  return;
 }
 if(page==='Practice'&&practicePersonal){const b=button('‹ Chapter practice sheets',()=>navigate('Practice'));b.className='ci-resume';}

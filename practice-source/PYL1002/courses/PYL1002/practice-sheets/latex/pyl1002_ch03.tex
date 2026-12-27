@@ -1,0 +1,274 @@
+% PYL1002 — Waves and Oscillations | Chapter 3 Practice Sheet
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{mathptmx}\usepackage{helvet}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}\usepackage{graphicx}\usepackage{booktabs}\usepackage{enumitem}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage{array}\usepackage[hidelinks]{hyperref}
+\makeatletter
+\DeclareRobustCommand{\hbar}{{\mathchar'26\mkern-9mu h}}
+\makeatother
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 3 Practice Sheet}}
+\lfoot{\small IIT Delhi}\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\newcounter{qnum}\setcounter{qnum}{0}
+\newcommand{\qspace}{\vspace{10pt}}
+\begin{document}
+
+\begin{center}
+{\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 3}}\\[4pt]
+{\large\textit{Fourier Analysis}}\\[6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\small Department of Physics,\quad Indian Institute of Technology Delhi\\
+Ref: D.~Morin, \textit{Waves} Ch.~3 §§3.1--3.5;\;
+F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3}}\\[3pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+
+\smallskip\noindent\textbf{Instructions.} Attempt all questions. Show all working. Partial credit awarded.
+
+\bigskip
+
+%── Q1 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure below shows the Fourier series approximation to a square wave $f(x) = \mathrm{sgn}(\sin x)$ on $[-\pi,\pi]$, together with its power spectrum.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch3_q1_fourier_square.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the Fourier coefficients are $b_n = 4/(n\pi)$ for odd $n$ and zero for even $n$, and $a_n = 0$. Use the orthogonality of sine functions over $[-\pi,\pi]$.
+\item The Gibbs phenomenon (visible in the figure) means that the partial sum always overshoots by approximately 9\% near the discontinuity regardless of $N$. Show that the overshoot at $x\to 0^+$ of the $N$-term partial sum equals $(2/\pi)\int_0^\pi \mathrm{sinc}(t)\,dt - 1/2$, and evaluate this numerically.
+\item Explain qualitatively why the high-frequency coefficients $b_n \sim 1/n$ decay slowly (compare with the triangle wave), and state what feature of $f(x)$ determines this decay rate.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S3.1--3.2]}
+\qspace
+
+%── Q2 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The triangle wave $f(x) = 1 - 2|x|/\pi$ on $[-\pi,\pi]$ and its Fourier approximations are shown below.
+
+\begin{center}
+\includegraphics[width=0.60\linewidth]{../figures/ch3_q2_fourier_triangle.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Compute the Fourier cosine coefficients. Show that $a_0 = 0$ and $a_n = 8/(n^2\pi^2)$ for odd $n$ and zero for even $n$.
+\item Why do the coefficients fall as $1/n^2$ here compared to $1/n$ for the square wave? Connect the answer to the differentiability of $f(x)$.
+\item Apply Parseval's theorem to the triangle wave to prove $\sum_{n=1,3,5,\ldots}^\infty 1/n^4 = \pi^4/96$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S3.1]}
+\qspace
+
+%── Q3 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+An exponential Fourier series uses complex coefficients $C_n = \frac{1}{L}\int_0^L f(x)e^{-i2\pi nx/L}\,dx$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that for a real function $f(x)$, the coefficients satisfy $C_{-n} = C_n^*$.
+\item Compute $C_n$ for $f(x) = e^{ax}$ on $[0, L]$ and verify that $f$ is correctly reproduced (assume $a\neq 0$).
+\item For the complex exponential series, state and prove the orthogonality relation $\frac{1}{L}\int_0^L e^{i2\pi(n-m)x/L}\,dx = \delta_{nm}$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S3.2]}
+\qspace
+
+%── Q4 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The Fourier transform of a Gaussian $f(x) = e^{-x^2/(2\sigma^2)}$ and its transform are plotted below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch3_q4_gaussian_transform.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Compute $\tilde f(k) = \frac{1}{2\pi}\int_{-\infty}^\infty f(x)e^{-ikx}\,dx$ by completing the square and using $\int_{-\infty}^\infty e^{-at^2}\,dt = \sqrt{\pi/a}$.
+\item From the graph, verify that a narrow Gaussian in $x$-space gives a broad Gaussian in $k$-space. Relate this to the uncertainty principle.
+\item Show that the Fourier transform of $f'(x) = df/dx$ is $ik\tilde f(k)$. Apply this to verify the Fourier transform of $-x/\sigma^2 \cdot f(x) = f'(x)$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S3.3]}
+\qspace
+
+%── Q5 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A rectangular pulse $f(x) = 1$ for $|x|<a$, $f(x)=0$ otherwise.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Compute $\tilde f(k) = \frac{1}{2\pi}\int_{-\infty}^\infty f(x)e^{-ikx}\,dx$ and show $\tilde f(k) = \frac{a}{\pi}\mathrm{sinc}(ka)$ where $\mathrm{sinc}(u) = \sin(u)/u$.
+\item Identify the zeros of $\tilde f(k)$ and explain what they represent physically in terms of destructive interference.
+\item Use this result to show that if a wave packet is built from modes in the range $[k_0-\Delta k, k_0+\Delta k]$ with uniform amplitude, the spatial extent of the packet is $\Delta x \approx \pi/\Delta k$ (first zero of envelope). Compare with the Gaussian minimum-uncertainty result $\Delta x\,\Delta k = 1/2$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S3.3--3.4]}
+\qspace
+
+%── Q6 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The uncertainty product $\Delta x \cdot \Delta k$ as a function of $\sigma_x$ is plotted below for a Gaussian packet.
+
+\begin{center}
+\includegraphics[width=0.60\linewidth]{../figures/ch3_q6_uncertainty.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Define $\Delta x$ and $\Delta k$ as the standard deviations of $|f(x)|^2$ and $|\tilde f(k)|^2$ respectively, and show for the Gaussian that $\Delta x = \sigma$ and $\Delta k = 1/(2\sigma)$, giving the minimum-uncertainty product $\Delta x\,\Delta k = 1/2$.
+\item Show that for \emph{any} normalized wave packet the inequality $\Delta x\,\Delta k \geq 1/2$ holds (Cauchy--Schwarz argument or use of the variance).
+\item Connect this result to Heisenberg's uncertainty principle $\Delta x\,\Delta p \geq \hbar/2$ by identifying $p = \hbar k$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S3.4]}
+\qspace
+
+%── Q7 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure shows the convergence of the Parseval sum for the square wave and the Gibbs phenomenon.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch3_q7_parseval.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item State and prove Parseval's theorem: for $f(x)$ periodic on $[0,L]$,
+$\frac{1}{L}\int_0^L |f(x)|^2\,dx = \sum_{n=-\infty}^\infty |C_n|^2$.
+\item Apply Parseval's theorem to the square wave to prove $\sum_{n=1,3,5,\ldots}^\infty \frac{1}{n^2} = \frac{\pi^2}{8}$ and hence derive $\sum_{n=1}^\infty 1/n^2 = \pi^2/6$.
+\item For the triangle wave, apply Parseval's theorem and the result of Q2 to show $\sum_{n=0}^\infty \frac{1}{(2n+1)^4} = \frac{\pi^4}{96}$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S3.1--3.2]}
+\qspace
+
+%── Q8 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The Dirac delta function is defined by $\int_{-\infty}^\infty \delta(x-a)f(x)\,dx = f(a)$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that $\delta(x) = \frac{1}{2\pi}\int_{-\infty}^\infty e^{ikx}\,dk$ by applying the Fourier transform and inverse transform to a suitable function and taking the appropriate limit.
+\item Prove: (i)~$\delta(\alpha x) = |\alpha|^{-1}\delta(x)$; (ii)~$\delta(x^2-a^2) = \frac{1}{2|a|}[\delta(x-a)+\delta(x+a)]$.
+\item Use the delta function representation to solve the ODE $\ddot x + \omega_0^2 x = \delta(t)$ with $x(t<0)=0$, finding the Green's function $G(t) = \omega_0^{-1}\sin(\omega_0 t)\theta(t)$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S3.5]}
+\qspace
+
+%── Q9 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A driven damped oscillator $\ddot x + \gamma\dot x + \omega_0^2 x = F(t)/m$ is solved using Fourier transforms.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Transform the equation to frequency space: show $\tilde x(\omega) = \tilde F(\omega)/(m(-\omega^2 + \omega_0^2 + i\gamma\omega))$.
+\item For a sharp impulse $F(t) = F_0\delta(t)$, find $\tilde F(\omega)$ and hence compute $x(t)$ by inverse transform for the underdamped case. Verify this agrees with the Green's function approach.
+\item For the driving force $F(t) = F_0\cos(\omega_1 t)$ turned on at $t=0$ (i.e.\ $F(t) = F_0\cos(\omega_1 t)\,\theta(t)$), explain why the response $x(t)$ contains both the driving frequency $\omega_1$ and the natural damped frequency $\omega_d$ before steady state is reached.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S3.3; Morin Ch.1]}
+\qspace
+
+%── Q10 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The convolution theorem states $\widetilde{(f*g)}(k) = 2\pi\,\tilde f(k)\tilde g(k)$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Prove the convolution theorem by substituting the Fourier representations of $f$ and $g$ into the convolution integral $(f*g)(x) = \int_{-\infty}^\infty f(x')g(x-x')\,dx'$.
+\item Show that the autocorrelation $\int_{-\infty}^\infty f^*(x)f(x+\xi)\,d\xi$ has Fourier transform $2\pi|\tilde f(k)|^2$, and explain the connection to Parseval's theorem.
+\item A pulse $f(t) = e^{-|t|/\tau}$ is passed through a filter of transfer function $H(\omega) = 1$ for $|\omega|<\omega_c$ and 0 otherwise. Find the output signal $y(t)$ using the convolution theorem.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S3.3]}
+\qspace
+
+%── Q11 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A sawtooth wave $f(t) = t/T$ on $(0,T)$, repeated periodically.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Compute the complex Fourier coefficients and show $C_n = i/(2\pi n)$ for $n\neq 0$ and $C_0 = 1/2$.
+\item Apply Parseval's theorem to prove $\sum_{n=1}^\infty 1/n^2 = \pi^2/6$ (Euler's result).
+\item Sketch the partial sums for $N=1,2,5$ terms. At the discontinuity at $t=0$, to what value does the Fourier series converge? Explain using Dirichlet's theorem.
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Hard $\cdot$ Ref: Morin \S3.1--3.2]}
+\qspace
+
+%── Q12 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Fourier analysis is used to solve the heat equation $\partial u/\partial t = D\,\partial^2 u/\partial x^2$ on $[0,L]$ with $u(0,t) = u(L,t) = 0$ and initial condition $u(x,0) = u_0\sin(\pi x/L)$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Expand $u(x,t)$ in a sine series with time-dependent coefficients $a_n(t)$, substitute into the heat equation, and show that $\dot a_n = -D(n\pi/L)^2 a_n$.
+\item Hence write the complete solution $u(x,t)$ and compute the time constant $\tau_n$ for each mode.
+\item For a more general initial condition $u(x,0) = x(L-x)$ (a parabola), determine the Fourier sine coefficients and write the full time-dependent solution, retaining the two slowest-decaying terms.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S3.1; PDE applications]}
+\qspace
+
+\newpage
+\section*{Answer Key — Chapter 3}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint}\\
+\midrule
+1(a) & $b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\sin(nx)\,dx=\frac{2}{\pi}\int_0^\pi\sin(nx)\,dx=\frac{2(1-\cos n\pi)}{n\pi}$; zero for even $n$, $4/(n\pi)$ for odd $n$.\\
+1(b) & Partial sum overshoot $\approx\frac{2}{\pi}\int_0^\pi\text{sinc}(t)\,dt-\frac{1}{2}\approx0.0895\approx9\%$.\\
+1(c) & Step discontinuity → coefficients $\sim1/n$ (absolute convergence requires continuity); triangle wave is continuous → $1/n^2$. General rule: $k$-th derivative discontinuity → $1/n^{k+1}$.\\
+\midrule
+2(a) & By integration: $a_n=\frac{2}{\pi}\int_0^\pi(1-\frac{2x}{\pi})\cos(nx)\,dx=\frac{8}{n^2\pi^2}$ odd $n$; $=0$ even $n$.\\
+2(b) & Triangle is continuous → $1/n^2$ decay; square has jump discontinuity → $1/n$.\\
+2(c) & Parseval: $\frac{1}{\pi}\int_{-\pi}^\pi f^2\,dx=2\sum_{n=\text{odd}}(a_n/2)^2$; LHS $=1/3$; $(8/\pi^2)^2\cdot\frac{1}{4}\sum1/n^4=\pi^4/96$.\\
+\midrule
+3(a) & $C_n^*=\frac{1}{L}\int f(x)e^{+i2\pi nx/L}dx=C_{-n}$ (using $f$ real).\\
+3(b) & $C_n=\frac{1}{L}\int_0^L e^{ax}e^{-i2\pi nx/L}dx=\frac{e^{aL}-1}{L(a-i2\pi n/L)}$. Reconstruction verified by substitution.\\
+3(c) & $\int_0^L e^{i2\pi(n-m)x/L}dx=\frac{L}{i2\pi(n-m)}[e^{i2\pi(n-m)}-1]=0$ for $n\neq m$ (integer difference); $=L$ for $n=m$.\\
+\midrule
+4(a) & Complete square: exponent $=-x^2/(2\sigma^2)-ikx=-(x+ik\sigma^2)^2/(2\sigma^2)-k^2\sigma^2/2$; integral gives $\frac{\sigma}{\sqrt{2\pi}}e^{-k^2\sigma^2/2}$.\\
+4(b) & $\sigma_x=\sigma\to\infty$: $\sigma_k=1/\sigma\to0$; reciprocal widths consistent with uncertainty relation.\\
+4(c) & Differentiate under integral sign: $\widetilde{f'}(k)=\frac{1}{2\pi}\int f'(x)e^{-ikx}dx=[f e^{-ikx}]_\infty + ik\tilde f(k)=ik\tilde f(k)$.\\
+\midrule
+5(a) & $\tilde f(k)=\frac{1}{2\pi}\int_{-a}^a e^{-ikx}dx=\frac{\sin(ka)}{\pi k}=\frac{a}{\pi}\text{sinc}(ka)$.\\
+5(b) & Zeros at $ka=n\pi$ ($n\neq0$); i.e.\ $k=n\pi/a$; complete destructive interference when path difference from edges spans full cycle.\\
+5(c) & Rectangular window in $k$: envelope $\propto\text{sinc}(\Delta k\cdot x)$; first zero at $\Delta k\cdot x=\pi$, so $\Delta x=\pi/\Delta k$. Gaussian: $\Delta x\Delta k=1/2$ (smaller by factor $\approx\pi/2$).\\
+\midrule
+6(a) & $\langle x^2\rangle=\sigma^2$ (Gaussian variance); $\langle k^2\rangle=1/(4\sigma^2)$; product $=1/2$.\\
+6(b) & Variance inequality: $\langle x^2\rangle\langle k^2\rangle\geq|\langle xk\rangle|^2$ plus integration-by-parts argument; general lower bound $1/4$.\\
+6(c) & $\Delta p=\hbar\Delta k$; $\Delta x\Delta p\geq\hbar/2$.\\
+\midrule
+7(a) & Substitute $f=\sum C_n e^{i2\pi nx/L}$; integrate; use orthogonality.\\
+7(b) & Square wave Parseval: $\frac{1}{2\pi}\int_{-\pi}^\pi 1\,dx=1=\sum_\text{odd}\frac{2b_n^2}{2}=\sum_\text{odd}\frac{8}{n^2\pi^2}$; hence $\sum_\text{odd}1/n^2=\pi^2/8$; $\sum_\text{all}=\frac{4}{3}\cdot\frac{\pi^2}{8}=\frac{\pi^2}{6}$.\\
+7(c) & Triangle Parseval: $\frac{1}{\pi}\int_{-\pi}^\pi(1-2|x|/\pi)^2\,dx=\frac{1}{3}$; $\sum_\text{odd}\frac{32}{n^4\pi^4}=\frac{1}{3}$; $\sum_\text{odd}1/n^4=\pi^4/96$.\\
+\midrule
+8(a) & $f(x)=\frac{1}{2\pi}\int dk\,e^{ikx}\int dx'\,f(x')e^{-ikx'}$; interchanging: $f(x)=\int dx'\,f(x')\frac{1}{2\pi}\int dk\,e^{ik(x-x')}$; hence $\delta(x-x')=\frac{1}{2\pi}\int dk\,e^{ik(x-x')}$.\\
+8(b) & (i) substitution $u=\alpha x$; (ii) sum over roots of $x^2-a^2$.\\
+8(c) & $\tilde G(\omega)=1/(m(\omega_0^2-\omega^2+i\gamma\omega))$... for impulse $\tilde F=F_0$; $G(t)=\frac{1}{\omega_d}\sin(\omega_d t)e^{-\gamma t/2}\theta(t)$ by residues.\\
+\midrule
+9(a) & FT of ODE: $(-\omega^2+i\gamma\omega+\omega_0^2)\tilde x=\tilde F/m$; solve algebraically.\\
+9(b) & $\tilde F=F_0/(2\pi)$ (constant); $\tilde x=F_0/(2\pi m)/(pole)$; residues give $x(t)=G(t)F_0$ as above.\\
+9(c) & $\tilde F$ contains a sharp frequency component at $\pm\omega_1$ plus a broad spectrum from $t=0$ onset (not a pure sinusoid). Convolution with $G$ generates both $\omega_1$ and $\omega_d$ contributions.\\
+\midrule
+10(a) & $(f*g)(x)=\int dx'\int \frac{dk}{2\pi}\tilde f(k)e^{ikx'}\int\frac{dk'}{2\pi}\tilde g(k')e^{ik'(x-x')}$; $\int dx' e^{i(k-k')x'}=2\pi\delta(k-k')$; result follows.\\
+10(b) & Autocorrelation FT $=2\pi|\tilde f|^2$; Parseval follows by evaluating at $\xi=0$.\\
+10(c) & $\tilde f(\omega)=\frac{\tau}{1+\omega^2\tau^2}$ (up to factors); $\tilde y=\tilde f\cdot H$; $y(t)=\frac{\tau}{2\pi}\int_{-\omega_c}^{\omega_c}\frac{e^{i\omega t}}{1+\omega^2\tau^2}d\omega=\frac{1}{2}e^{-|t|/\tau}\cdot\text{erf}(\ldots)$ (expressed in terms of $\text{Si}$ or $\text{erf}$).\\
+\midrule
+11(a) & $C_n=\frac{1}{T}\int_0^T\frac{t}{T}e^{-i2\pi nt/T}dt$; integrate by parts: $C_n=i/(2\pi n)$ for $n\neq0$.\\
+11(b) & Parseval: $\frac{1}{T}\int_0^T t^2/T^2\,dt=\frac{1}{3}=|C_0|^2+2\sum_{n=1}^\infty|C_n|^2=\frac{1}{4}+2\sum\frac{1}{4\pi^2 n^2}$; hence $\sum1/n^2=\pi^2/6$.\\
+11(c) & At $t=0$ (jump from $T-\epsilon$ to $0+\epsilon$): series converges to $(1/2)[(T/T)+(0/T)]=1/2$ (mean of one-sided limits, Dirichlet's theorem).\\
+\midrule
+12(a) & $\partial_t a_n=-D(n\pi/L)^2 a_n$; exponential decay.\\
+12(b) & $u(x,t)=u_0\sin(\pi x/L)e^{-D\pi^2 t/L^2}$; $\tau_n=L^2/(Dn^2\pi^2)$.\\
+12(c) & $b_n=\frac{2}{L}\int_0^L x(L-x)\sin(n\pi x/L)dx=\frac{8L^2}{n^3\pi^3}$ (odd $n$ only); two slowest: $n=1,3$.\\
+\bottomrule
+\end{tabular}
+
+\bigskip\noindent\textbf{Difficulty:} Hard: Q2,Q3,Q4,Q5,Q11 (5 qs); Very Hard: Q1,Q6,Q7,Q8,Q9,Q10,Q12 (7 qs). \textbf{Total:} 12 questions, 69 marks.
+\bigskip\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{Primary ref: D.~Morin, \textit{Waves}, Ch.~3. Independently worded problems. No official IIT Delhi endorsement.}}
+\end{document}

@@ -1,0 +1,250 @@
+% PYL1002 — Waves and Oscillations | Chapter 7 Practice Sheet
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{mathptmx}\usepackage{helvet}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}\usepackage{graphicx}\usepackage{booktabs}\usepackage{enumitem}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage{array}\usepackage[hidelinks]{hyperref}
+\makeatletter
+\DeclareRobustCommand{\hbar}{{\mathchar'26\mkern-9mu h}}
+\makeatother
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 7 Practice Sheet}}
+\lfoot{\small IIT Delhi}\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\newcounter{qnum}\setcounter{qnum}{0}
+\newcommand{\qspace}{\vspace{10pt}}
+\begin{document}
+
+\begin{center}
+{\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 7}}\\[4pt]
+{\large\textit{Electromagnetic Waves and Polarization}}\\[6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\small Department of Physics,\quad Indian Institute of Technology Delhi\\
+Ref: D.~Morin, \textit{Waves} Ch.~8 §§8.1--8.8;\;
+F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3}}\\[3pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+\smallskip\noindent\textbf{Instructions.} Attempt all questions. Show all working.
+\bigskip
+
+%── Q1 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure below shows the mutual orientation of $\mathbf{E}$, $\mathbf{B}$ and $\hat{\mathbf{k}}$ for a plane EM wave.
+
+\begin{center}
+\includegraphics[width=0.60\linewidth]{../figures/ch7_q1_em_geometry.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Starting from Maxwell's equations in free space, derive the wave equation for $\mathbf{E}$ and show that $c = 1/\sqrt{\mu_0\epsilon_0}$.
+\item For a plane wave $\mathbf{E} = E_0\hat{\mathbf{x}}e^{i(kz-\omega t)}$, use Faraday's law to show that $\mathbf{B} = (E_0/c)\hat{\mathbf{y}}e^{i(kz-\omega t)}$. Verify that $|\mathbf{B}|/|\mathbf{E}| = 1/c$.
+\item Show that $\mathbf{E}$, $\mathbf{B}$ and $\hat{\mathbf{k}}$ are mutually perpendicular and that $\hat{\mathbf{k}} = \hat{\mathbf{E}}\times\hat{\mathbf{B}}$ (up to sign). What does this say about EM waves being transverse?
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S8.1--8.2]}
+\qspace
+
+%── Q2 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The speed of light in a medium of refractive index $n$ is $c/n$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show from Maxwell's equations in a linear dielectric ($\epsilon_r,\mu_r$) that the wave speed is $v = c/\sqrt{\epsilon_r\mu_r}$. Identify $n = \sqrt{\epsilon_r\mu_r}$.
+\item Light travels from glass ($n_1 = 1.5$) to air ($n_2 = 1.0$). Find the critical angle for total internal reflection.
+\item In a glass fibre, light travels at angle $\theta = 2°$ to the axis. Find the minimum number of reflections per metre that occur at the glass--air interface ($n_1 = 1.52$).
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S8.4]}
+\qspace
+
+%── Q3 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure below shows three polarization states in the $(E_x, E_y)$ plane.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch7_q3_polarization.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Classify the three states shown and write the Jones vector for each: (i)~$\delta=0$; (ii)~$\delta=\pi/2$; (iii)~$\delta=\pi/4$. State the direction of rotation in (ii).
+\item Malus's law: when linearly polarized light of intensity $I_0$ passes through a linear polarizer at angle $\theta$, the transmitted intensity is $I = I_0\cos^2\theta$. Derive this from the Jones calculus.
+\item Unpolarized light passes through three linear polarizers at $0°$, $45°$, $90°$ successively. What is the fraction of the initial intensity transmitted through all three? What would happen with only $0°$ and $90°$?
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S8.5--8.6]}
+\qspace
+
+%── Q4 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The Poynting vector and energy transport are illustrated below.
+
+\begin{center}
+\includegraphics[width=0.60\linewidth]{../figures/ch7_q4_poynting.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show from Maxwell's equations that $\partial u/\partial t + \nabla\cdot\mathbf{S} = 0$ (Poynting's theorem), where $u = \frac{1}{2}(\epsilon_0 E^2 + B^2/\mu_0)$ and $\mathbf{S} = \mathbf{E}\times\mathbf{B}/\mu_0$.
+\item For the plane wave in Q1, evaluate $\langle\mathbf{S}\rangle$ and show $\langle S\rangle = E_0^2/(2\mu_0 c) = cE_0^2\epsilon_0/2$.
+\item The Sun's irradiance at Earth is $I_\odot = 1361\,\mathrm{W\,m^{-2}}$. Calculate the amplitude of the electric field $E_0$ and the magnetic field $B_0$ in sunlight.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S8.3]}
+\qspace
+
+%── Q5 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The Fresnel coefficients and Brewster's angle are shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch7_q5_brewster.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item At Brewster's angle, the reflected light is completely $s$-polarized. Show that $\tan\theta_B = n_2/n_1$. For air--glass ($n_1=1$, $n_2=1.5$), calculate $\theta_B$.
+\item Derive the Fresnel reflection coefficient for $s$-polarization: $r_s = (n_1\cos\theta_i - n_2\cos\theta_t)/(n_1\cos\theta_i + n_2\cos\theta_t)$ from the boundary conditions.
+\item From the graph, verify that at normal incidence ($\theta_i=0$) both $r_s$ and $r_p$ reduce to the same formula $r = (n_1-n_2)/(n_1+n_2)$. Calculate the reflectance of a glass surface at normal incidence.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S8.4--8.5]}
+\qspace
+
+%── Q6 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+An EM plane wave is incident on a perfect conductor (all tangential $\mathbf{E}$ must vanish at the surface).
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that for normal incidence, the boundary condition $E_i + E_r = 0$ gives $R = -1$ (complete reflection with phase inversion). Write the total standing-wave field.
+\item Explain why a perfect conductor reflects 100\% of the incident power. What happens to the energy in the region between the source and the conductor?
+\item For a parallel-plate capacitor filled with a dielectric of $\epsilon_r = 4$, electromagnetic energy is stored at a density $u = \epsilon_r\epsilon_0 E^2/2$. For $E = 10^6\,\mathrm{V\,m^{-1}}$, calculate $u$ and compare with the magnetic energy density in a solenoid of $B = 1\,\mathrm{T}$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S8.4]}
+\qspace
+
+%── Q7 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Radiation pressure: a laser beam of power $P = 1\,\mathrm{mW}$ and cross-section $A = 1\,\mathrm{mm^2}$ is reflected by a mirror.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the radiation pressure (force per unit area) on a perfectly absorbing surface is $P_\text{rad} = I/c$, and on a perfectly reflecting surface is $2I/c$, where $I$ is the intensity.
+\item Calculate the radiation force on the mirror. Compare with the weight of a $1\,\mu\mathrm{g}$ particle.
+\item The Solar sail spacecraft ``LightSail-2'' used $32\,\mathrm{m^2}$ of sail area. At Earth's orbit ($I_\odot = 1361\,\mathrm{W\,m^{-2}}$), calculate the radiation force and the resulting acceleration for a total mass of $5\,\mathrm{kg}$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S8.3; radiation pressure]}
+\qspace
+
+%── Q8 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+An electromagnetic wave travels in a dispersive medium where $n(\omega) = 1 + A/(\omega_0^2 - \omega^2)$ (Sellmeier model).
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the phase velocity is $v_p = c/n(\omega)$ and derive an expression for the group velocity $v_g = c/(n + \omega\,dn/d\omega)$.
+\item Show that for normal dispersion ($dn/d\omega > 0$), $v_g < v_p$. For what range of $\omega$ does this Sellmeier model give anomalous dispersion ($dn/d\omega < 0$)?
+\item For glass with $n = 1.5$ at $\lambda = 589\,\mathrm{nm}$ and $dn/d\lambda = -0.02\,\mu\mathrm{m^{-1}}$, calculate $v_g$. (Use $dn/d\omega = -(\lambda^2/(2\pi c))\,dn/d\lambda$.)
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S8.6--8.7; dispersion]}
+\qspace
+
+%── Q9 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+An EM wave $\mathbf{E} = E_0(\hat{\mathbf{x}} + 2\hat{\mathbf{y}})e^{i(kz-\omega t)}$ passes through a half-wave plate whose fast axis is along $\hat{\mathbf{x}}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Write the Jones vector of the incident wave and determine its polarization state and total intensity.
+\item A half-wave plate introduces a relative phase of $\pi$ between the $x$ and $y$ components. Write the Jones matrix and find the output Jones vector.
+\item What is the polarization state and direction of the output wave? Sketch the initial and final polarization directions.
+\end{enumerate}
+\hfill{\small[5 marks $\cdot$ Hard $\cdot$ Ref: Morin \S8.5--8.6]}
+\qspace
+
+%── Q10 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+An EM wave propagates in a conductor with conductivity $\sigma$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that in a good conductor ($\sigma\gg\omega\epsilon_0$), the wave equation gives a complex wave number $k = (1+i)/\delta$ where $\delta = \sqrt{2/(\mu_0\sigma\omega)}$ is the skin depth.
+\item Calculate the skin depth in copper ($\sigma = 5.8\times10^7\,\mathrm{S\,m^{-1}}$) at $f = 50\,\mathrm{Hz}$ (mains frequency) and at $f = 1\,\mathrm{GHz}$ (microwave).
+\item Explain why microwave heating (e.g.\ in a microwave oven) is effective for water (lossy dielectric) but not for metals (which reflect rather than absorb).
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S8.7; electromagnetic skin effect]}
+\qspace
+
+%── Q11 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A circularly polarized wave $\mathbf{E} = E_0(\hat{\mathbf{x}} + i\hat{\mathbf{y}})e^{i(kz-\omega t)}$ passes through a material that rotates the polarization plane by angle $\theta$ per unit length (optical activity).
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that this wave carries angular momentum (spin) per unit volume $L = u/\omega$ where $u$ is the energy density.
+\item For a quarter-wave plate (phase retardation $\pi/2$) with fast axis at $45°$ to $x$, convert linear polarization $E_0\hat{\mathbf{x}}$ to circular polarization. Write the Jones calculation explicitly.
+\item Explain why optically active materials (like sugar solutions) rotate linear polarization but do not change the intensity, using the decomposition of linear into two circular states.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S8.5--8.6; optical activity]}
+\qspace
+
+\newpage
+\section*{Answer Key — Chapter 7}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint}\\
+\midrule
+1(a) & $\nabla\times\mathbf{B}=\mu_0\epsilon_0\partial\mathbf{E}/\partial t$; $\nabla\times\mathbf{E}=-\partial\mathbf{B}/\partial t$; take curl of second, substitute first: $\nabla^2\mathbf{E}=\mu_0\epsilon_0\partial^2\mathbf{E}/\partial t^2$; $c=1/\sqrt{\mu_0\epsilon_0}$.\\
+1(b) & $\nabla\times\mathbf{E}=-\partial\mathbf{B}/\partial t$; $ik\hat{\mathbf{z}}\times E_0\hat{\mathbf{x}}e^{i(kz-\omega t)}=i\omega\mathbf{B}$; $\mathbf{B}=(k/\omega)E_0\hat{\mathbf{y}}e^{i(kz-\omega t)}=(E_0/c)\hat{\mathbf{y}}e^{i(kz-\omega t)}$. \checkmark\\
+1(c) & $\hat{\mathbf{x}}\times\hat{\mathbf{y}}=\hat{\mathbf{z}}=\hat{\mathbf{k}}$; transverse: $\mathbf{k}\cdot\mathbf{E}=\mathbf{k}\cdot\mathbf{B}=0$ from $\nabla\cdot\mathbf{E}=0$, $\nabla\cdot\mathbf{B}=0$.\\
+\midrule
+2(a) & In medium: $\nabla^2\mathbf{E}=\mu\epsilon\partial^2\mathbf{E}/\partial t^2$; $v=1/\sqrt{\mu\epsilon}=c/\sqrt{\mu_r\epsilon_r}=c/n$.\\
+2(b) & $\sin\theta_c=n_2/n_1=1/1.5=2/3$; $\theta_c=\arcsin(2/3)\approx41.8°$.\\
+2(c) & At angle $2°$ to axis, angle to surface $=88°$; angle of incidence $=2°$; well below critical angle; reflections at $L=1/(2\tan2°\times\text{diameter})\approx$ many per meter (depends on fibre diameter).\\
+\midrule
+3(a) & (i)~$\begin{pmatrix}1\\1\end{pmatrix}$ linear; (ii)~$\begin{pmatrix}1\\i\end{pmatrix}$ left-circular; (iii)~$\begin{pmatrix}1\\e^{i\pi/4}\end{pmatrix}$ elliptical.\\
+3(b) & Jones vector after polarizer at $\theta$: $J_\theta=\begin{pmatrix}\cos^2\theta&\cos\theta\sin\theta\\\cos\theta\sin\theta&\sin^2\theta\end{pmatrix}\begin{pmatrix}E_x\\E_y\end{pmatrix}$; for linearly polarized input: $I_\text{out}=I_0\cos^2\theta$.\\
+3(c) & After $0°$: $I_0/2$ (half unpolarized); after $45°$: $I_0/2\cos^2(45°)=I_0/4$; after $90°$: $I_0/4\cos^2(45°)=I_0/8$. With only $0°$ and $90°$: $(I_0/2)\cos^2(90°)=0$ (crossed polarizers).\\
+\midrule
+4(a) & $\partial u/\partial t=\epsilon_0 E\dot E+B\dot B/\mu_0$; use Maxwell to substitute; $\nabla\cdot\mathbf{S}=\partial(\mathbf{E}\times\mathbf{B})/\partial\ldots$; Poynting theorem follows.\\
+4(b) & $\mathbf{S}=\mathbf{E}\times\mathbf{B}/\mu_0$; for plane wave: $S=E_0^2\cos^2(kz-\omega t)/(\mu_0 c)$; $\langle S\rangle=E_0^2/(2\mu_0 c)$. \checkmark\\
+4(c) & $E_0=\sqrt{2I\mu_0 c}=\sqrt{2\times1361\times4\pi\times10^{-7}\times3\times10^8}\approx1012$ V/m; $B_0=E_0/c\approx3.37\,\mu$T.\\
+\midrule
+5(a) & At Brewster's: $r_p=0$; condition: $\theta_i+\theta_t=90°$; Snell: $n_1\sin\theta_B=n_2\sin(90°-\theta_B)=n_2\cos\theta_B$; $\tan\theta_B=n_2/n_1$. For air-glass: $\theta_B=\arctan(1.5)\approx56.3°$.\\
+5(b) & BCs: tangential $E$ continuous, tangential $B/\mu$ continuous; $s$-pol: $E_i+E_r=E_t$; $n_1\cos\theta_i(1-r_s)=n_2\cos\theta_t(1+r_s)$... solve: $r_s=(n_1\cos\theta_i-n_2\cos\theta_t)/(n_1\cos\theta_i+n_2\cos\theta_t)$.\\
+5(c) & At $\theta_i=0$: $\cos\theta_i=\cos\theta_t=1$; $r_s=r_p=(n_1-n_2)/(n_1+n_2)=(1-1.5)/2.5=-0.2$; $\mathcal{R}=0.04=4\%$.\\
+\midrule
+6(a) & $E_i+E_r=0$ at surface $\Rightarrow r=-1$; total field: $E=E_0(e^{ikx}-e^{-ikx})e^{-i\omega t}=2iE_0\sin(kx)e^{-i\omega t}$ (standing wave).\\
+6(b) & $\mathcal{R}=1$; reflected $=$ incident; between source and conductor: standing wave with oscillating $E$ and $B$ energy (no net flow toward conductor in time-average).\\
+6(c) & $u_E=\epsilon_r\epsilon_0 E^2/2=4\times8.85\times10^{-12}\times10^{12}/2=17.7$ J/m$^3$; $u_B=B^2/(2\mu_0)=1/(2\times4\pi\times10^{-7})\approx3.98\times10^5$ J/m$^3$; magnetic energy is $\sim22000\times$ larger.\\
+\midrule
+7(a) & Momentum flux$=S/c$; $\Delta p$ per unit time per unit area $=2I/c$ (reflection). \checkmark\\
+7(b) & $F=2IA/c=2\times(10^{-3}/10^{-6})/(3\times10^8)=6.67\times10^{-9}$ N; weight $=10^{-9}\times9.8\approx9.8\times10^{-9}$ N; comparable.\\
+7(c) & $F=2I_\odot A_\text{sail}/c=2\times1361\times32/(3\times10^8)\approx2.90\times10^{-4}$ N; $a=F/m=5.8\times10^{-5}$ m/s$^2$.\\
+\midrule
+8(a) & $k(\omega)=n(\omega)\omega/c$; $v_p=c/n$; $v_g=d\omega/dk=(dk/d\omega)^{-1}=c/(n+\omega\,dn/d\omega)$.\\
+8(b) & Normal disp: $dn/d\omega>0\Rightarrow v_g<v_p$. Sellmeier $n$: anomalous near resonance $\omega\approx\omega_0$ where $dn/d\omega<0$.\\
+8(c) & $dn/d\omega=-(589\times10^{-9})^2/(2\pi\times3\times10^8)\times(-0.02\times10^6)=-(589^2\times10^{-18}/1.885\times10^9)\times(-2\times10^4)\approx+3.68\times10^{-16}\times2\times10^4$... numerically: $dn/d\omega\approx0.02\times(589\times10^{-9})^2/(2\pi c)\times10^6/\mu m\approx+6.2\times10^{-18}$ s; $v_g=c/(1.5+\omega\times6.2\times10^{-18})$. At $\omega=2\pi c/\lambda\approx3.2\times10^{15}$: $v_g=c/(1.5+0.02)\approx0.980c/1.52\approx1.93\times10^8$ m/s.\\
+\midrule
+9(a) & Jones vector: $\begin{pmatrix}1\\2\end{pmatrix}$; total intensity $\propto1^2+2^2=5$; linear polarization (real components).\\
+9(b) & HWP matrix: $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$; output: $\begin{pmatrix}1\\-2\end{pmatrix}$.\\
+9(c) & Still linear, but reflected about $x$-axis; original: $\arctan(2/1)\approx63.4°$ above $x$; output: $\arctan(-2/1)\approx-63.4°$ (reflected to below $x$-axis).\\
+\midrule
+10(a) & Ohm: $\mathbf{J}=\sigma\mathbf{E}$; wave eq: $\nabla^2\mathbf{E}=\mu_0(\sigma\partial\mathbf{E}/\partial t+\epsilon_0\partial^2\mathbf{E}/\partial t^2)$; good conductor: $\sigma\gg\omega\epsilon_0$; $k^2\approx i\mu_0\sigma\omega$; $k=(1+i)/\delta$.\\
+10(b) & $\delta=\sqrt{2/(\mu_0\sigma\omega)}$; at 50 Hz: $\delta=\sqrt{2/(4\pi\times10^{-7}\times5.8\times10^7\times100\pi)}\approx9.3$ mm; at 1 GHz: $\delta\approx2.1\,\mu$m.\\
+10(c) & Water: $\epsilon_r$ has large imaginary part at GHz; EM wave penetrates but is absorbed. Metals: $\sigma\gg\omega\epsilon_0$; skin depth$\ll$ thickness; wave barely penetrates; almost total reflection.\\
+\midrule
+11(a) & Angular momentum of EM field: $L_z=\pm\hbar$ per photon; $L_z/\text{volume}=\pm u/\omega$ (classical result).\\
+11(b) & QWP at 45°: fast axis at 45°, matrix $\begin{pmatrix}e^{-i\pi/4}&0\\0&e^{i\pi/4}\end{pmatrix}$ in rotated frame; input $\begin{pmatrix}1\\0\end{pmatrix}$; output $\begin{pmatrix}1\\i\end{pmatrix}/\sqrt2$ (circular).\\
+11(c) & Linear $=\frac{1}{2}$(right circular $+$ left circular); optical activity shifts phase of each by $\pm\phi$; superposition rotates by $\phi$; each circular has same intensity, so total unchanged.\\
+\bottomrule
+\end{tabular}
+
+\bigskip\noindent\textbf{Difficulty:} Hard: Q2,Q3,Q6,Q7,Q9 (5 qs); Very Hard: Q1,Q4,Q5,Q8,Q10,Q11 (6 qs). \textbf{Total:} 11 questions, 63 marks.
+\bigskip\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{Primary ref: D.~Morin, \textit{Waves}, Ch.~8. No official IIT Delhi endorsement.}}
+\end{document}

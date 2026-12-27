@@ -1,0 +1,219 @@
+%% AML2080 — Heat Transfer | Chapter 5 Practice Sheet
+%% Transient Conduction I — Lumped Capacitance Method
+%% 10 Questions | 73 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 5}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 5: Transient Conduction I — Lumped Capacitance}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 5}}\\[2pt]
+{\large Transient Conduction I — Lumped Capacitance Method}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 5 of 14 & \textbf{Total Marks:} 73 \\
+\textbf{Textbook:} Incropera et al.\ 7e, \S\S5.1--5.3; Holman 10e, \S4-2 & \textbf{Questions:} 10 \\
+\textbf{Topics:} Biot number; lumped capacitance validity; exponential temperature decay; time constant; total energy transfer & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{6}{H}\sectionrule
+A solid steel sphere (diameter $D=50\ \si{mm}$, $k=50\ \si{W/mK}$, $\rho=7800\ \si{kg/m^3}$, $c_p=500\ \si{J/kgK}$) is initially at $T_i=400\ \si{\degreeCelsius}$ and is suddenly plunged into an oil bath at $T_\infty=25\ \si{\degreeCelsius}$ ($h=750\ \si{W/m^2K}$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the characteristic length $L_c=V/A_s$ and the Biot number. Justify whether the lumped capacitance method is applicable.
+\item Compute the time constant $\tau = \rho V c_p / (h A_s)$.
+\item Find the time $t_{100}$ required for the sphere to reach $T=100\ \si{\degreeCelsius}$.
+\item Determine the total heat transferred from the sphere during this cooling process.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.1--5.3; Holman 10e, \S4-2.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{8}{VH}\sectionrule
+An electronic component is modelled as a small aluminium cube ($L_{\mathrm{side}}=10\ \si{mm}$, $k=200\ \si{W/mK}$, $\rho=2702\ \si{kg/m^3}$, $c_p=903\ \si{J/kgK}$) that suddenly generates power $Q_e=1.5\ \si{W}$ when energised from an initial temperature of $T_i=25\ \si{\degreeCelsius}$.  It is cooled by convection ($h=50\ \si{W/m^2K}$, $T_\infty=25\ \si{\degreeCelsius}$) on all six faces.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+%% 3D cube sketch
+\draw[thick,fill=gray!25](0,0)--(2,0)--(2,1.5)--(0,1.5)--cycle;
+\draw[thick,fill=gray!15](0,1.5)--(0.8,2.3)--(2.8,2.3)--(2,1.5)--cycle;
+\draw[thick,fill=gray!30](2,0)--(2.8,0.8)--(2.8,2.3)--(2,1.5)--cycle;
+\node[font=\small] at (1.0,0.75){$Q_e=1.5\ \mathrm{W}$};
+\node[right,font=\small] at (3.0,1.5){$h=50\ \mathrm{W/m^2K}$};
+\node[right,font=\small] at (3.0,1.0){$T_\infty=25^\circ$C};
+\foreach \angle in {30,90,150}{
+  \draw[->,blue!60!black](\angle:1.3cm)--(\angle:2.0cm);
+}
+\end{tikzpicture}
+\caption*{Figure 2 — Electronic component with internal heat generation and surface convection.}
+\end{figure}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Verify the applicability of the lumped capacitance method.
+\item Formulate the governing ODE including both heat generation and heat loss.
+\item Show that the steady-state temperature is $T_{\mathrm{ss}} = T_\infty + Q_e/(h A_s)$ and evaluate it.
+\item Solve the ODE to find $T(t)$, specifically in the form $T(t)=T_{\mathrm{ss}}-(T_{\mathrm{ss}}-T_i)\exp(-t/\tau)$, and find the time for the component to reach $95\%$ of its steady-state temperature rise.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.3 (lumped capacitance with generation).}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{7}{H}\sectionrule
+Thin stainless steel sheets ($L=2\ \si{mm}$ thick, $k=15\ \si{W/mK}$, $\rho=8000\ \si{kg/m^3}$, $c_p=500\ \si{J/kgK}$) emerge from an annealing furnace at $T_i=750\ \si{\degreeCelsius}$ and are quenched by impingement of water jets at $T_\infty=25\ \si{\degreeCelsius}$ ($h=5000\ \si{W/m^2K}$, applied to both faces simultaneously). Treat the sheets as large flat plates ($A_s = 2\times1\ \si{m^2}$ per metre of sheet).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Check the Biot number and confirm whether lumped analysis is valid.
+\item Compute the time for the sheet temperature to drop to $T=200\ \si{\degreeCelsius}$.
+\item Determine the instantaneous rate of heat removal at $t=0$.
+\item Sketch qualitatively the temperature history $T(t)$ and label the time constant.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.2; Holman 10e, \S4-2.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{8}{VH}\sectionrule
+In a continuous casting process, steel billets (rectangular cross-section $80\ \si{mm}\times80\ \si{mm}$, length $1\ \si{m}$, $k=50\ \si{W/mK}$, $\rho=7800\ \si{kg/m^3}$, $c_p=500\ \si{J/kgK}$) exit the mold at $T_i=1200\ \si{\degreeCelsius}$ and must be cooled to below $T_f=600\ \si{\degreeCelsius}$ before entering the rolling mill. The billets are spray-cooled ($h=1200\ \si{W/m^2K}$, $T_\infty=30\ \si{\degreeCelsius}$) as they move on a conveyor.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Check the Biot number using $L_c = V/A_s$ for the billet. Is lumped capacitance valid?
+\item Compute the time constant and the required cooling time.
+\item If the conveyor speed is $v=0.5\ \si{m/s}$, what minimum conveyor length is required?
+\item If the spray coefficient is halved to $h=600\ \si{W/m^2K}$, what happens to the time and length required?
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.2; Holman 10e, \S4-2.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{7}{VH}\sectionrule
+A thermocouple time constant. A thermocouple junction ($D=1\ \si{mm}$ sphere, $k=25\ \si{W/mK}$, $\rho=8500\ \si{kg/m^3}$, $c_p=320\ \si{J/kgK}$) is used to measure the temperature of a fluctuating gas stream.  The gas temperature varies sinusoidally: $T_\infty(t)=T_m + \Delta T\sin(2\pi f t)$, where $T_m=200\ \si{\degreeCelsius}$, $\Delta T=50\ \si{\degreeCelsius}$, and $f=1\ \si{Hz}$.  The convection coefficient is $h=400\ \si{W/m^2K}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute $\tau$ and the Biot number.
+\item For the lumped system driven by a sinusoidal input, the steady periodic solution for the temperature amplitude is $\Delta T_j = \Delta T/\sqrt{1+(2\pi f\tau)^2}$. Evaluate $\Delta T_j$.
+\item Compute the phase lag $\phi=\arctan(2\pi f\tau)$ of the junction response.
+\item To faithfully measure a signal with $f=10\ \si{Hz}$ to within 5\% amplitude error, what must $\tau$ not exceed?
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.3 (periodic response, lumped capacitance); Holman 10e, \S4-2.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{8}{VH}\sectionrule
+During quenching in cold water, a small titanium alloy sphere ($D=15\ \si{mm}$, $k=7\ \si{W/mK}$, $\rho=4428\ \si{kg/m^3}$, $c_p=526\ \si{J/kgK}$) is at an initial temperature of $T_i=800\ \si{\degreeCelsius}$.  The water imposes $h=5000\ \si{W/m^2K}$ and $T_\infty=30\ \si{\degreeCelsius}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Check whether lumped capacitance is valid. If $\mathrm{Bi}>0.1$, comment on the expected accuracy of the lumped approach.
+\item Regardless of the Biot number, apply the lumped method and find the time to cool to $T=200\ \si{\degreeCelsius}$.
+\item Estimate the error in the lumped prediction by noting that the actual centre-temperature lags the surface. For $\mathrm{Bi}\approx1$ the difference between centre and surface temperature at any instant is of order $\Delta T\approx\dot{q}'''/k\times V/A_s$ evaluated at the instantaneous heat flux.
+\item Compute the cumulative heat removed $Q_{\mathrm{total}}$ from $t=0$ to the time found in (b).
+\end{enumerate}
+\src{Incropera et al., 7e, \S\S5.2--5.3; limitation discussion in \S5.4.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{6}{H}\sectionrule
+A strip of copper ($L_{\mathrm{half}}=5\ \si{mm}$, $k=400\ \si{W/mK}$, $\rho=8900\ \si{kg/m^3}$, $c_p=385\ \si{J/kgK}$) is heated to $T_i=250\ \si{\degreeCelsius}$ and then cooled in a jet of air ($h=120\ \si{W/m^2K}$, $T_\infty=20\ \si{\degreeCelsius}$). Simultaneously, the strip emits radiation to walls at $T_{\mathrm{sur}}=20\ \si{\degreeCelsius}$ ($\varepsilon=0.5$).
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Write the lumped energy balance including both convection and radiation:
+  $\rho V c_p \,\mathrm{d}T/\mathrm{d}t = -hA_s(T-T_\infty)-\varepsilon\sigma A_s(T^4-T_{\mathrm{sur}}^4)$.
+\item Solve numerically (Euler method, $\Delta t=5\ \si{s}$ for 5 steps) starting from $T_i=250\ \si{\degreeCelsius}$.
+\item Estimate the time constant for the initial purely convective cooling and compare with the actual cooling rate at $t=0$ (which includes radiation).
+\item At $t=0$, what fraction of the total heat loss is due to radiation?
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.3 (combined convection/radiation in lumped method).}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{7}{VH}\sectionrule
+An object is to be quenched from $T_i=600\ \si{\degreeCelsius}$ to $T_f=50\ \si{\degreeCelsius}$ in a minimum time. Two quenching media are available:
+\begin{itemize}[noitemsep]
+\item Medium A: water jet, $h_A=8000\ \si{W/m^2K}$, $T_A=25\ \si{\degreeCelsius}$.
+\item Medium B: forced air, $h_B=100\ \si{W/m^2K}$, $T_B=20\ \si{\degreeCelsius}$.
+\end{itemize}
+The object properties: $k=50\ \si{W/mK}$, $L_c=V/A_s=0.01\ \si{m}$, $\rho=7800\ \si{kg/m^3}$, $c_p=500\ \si{J/kgK}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Verify lumped validity for both media.
+\item Compute $\tau_A$ and $\tau_B$ and find the cooling times $t_A$ and $t_B$.
+\item After quenching to $50\ \si{\degreeCelsius}$, the object must undergo tempering: it is reheated by immersion in oil at $T_{\mathrm{oil}}=200\ \si{\degreeCelsius}$ ($h_{\mathrm{oil}}=200\ \si{W/m^2K}$) until it reaches $120\ \si{\degreeCelsius}$. Find the tempering time.
+\item Sketch the complete thermal history.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.2; Holman 10e, \S4-2.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{8}{VH}\sectionrule
+An infrared detector bead ($D=0.5\ \si{mm}$ sphere, $k=1.2\ \si{W/mK}$, $\rho=5000\ \si{kg/m^3}$, $c_p=200\ \si{J/kgK}$, $\varepsilon=0.95$) initially at $T_i=300\ \si{K}$ is suddenly exposed to thermal radiation from a surface at $T_{\mathrm{sur}}=800\ \si{K}$.  The surrounding gas exerts negligible convection ($h\approx0$).  The detector bead sees only radiation and must track the source temperature.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Write the lumped energy balance for the bead under pure radiation heating.
+\item Linearise the radiation term about the initial temperature and derive an effective time constant $\tau_{\mathrm{rad}}=\rho V c_p/[4\varepsilon\sigma A_s T_i^3]$.
+\item Compute $\tau_{\mathrm{rad}}$ for this bead and determine the time for it to reach $T=350\ \si{K}$ (use Euler integration with $\Delta t=\tau_{\mathrm{rad}}/10$).
+\item Compare $\tau_{\mathrm{rad}}$ with the convective time constant for $h=20\ \si{W/m^2K}$ and explain which mode dominates here.
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.3 (radiation in lumped systems); \S1.2.3.}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{6}{H}\sectionrule
+A junction box housing ($k=0.20\ \si{W/mK}$, $\rho=1200\ \si{kg/m^3}$, $c_p=1400\ \si{J/kgK}$, $L_c=0.012\ \si{m}$) initially at $T_i=25\ \si{\degreeCelsius}$ is suddenly exposed to a hot environment ($T_\infty=55\ \si{\degreeCelsius}$) on the outside surface only.  The convection coefficient on the outer surface is $h_o=15\ \si{W/m^2K}$, and the internal surface is considered adiabatic.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Show from the Biot number that lumped capacitance is marginal and state the assumption under which it is still applied.
+\item Find the time constant and the time to reach $T=50\ \si{\degreeCelsius}$.
+\item At $t$ to reach $50\ \si{\degreeCelsius}$, what is the instantaneous heat flux entering the box?
+\item If instead of natural convection the box is cooled by forced convection at $h_o=50\ \si{W/m^2K}$ from an air-conditioned environment at $T_{\mathrm{cool}}=20\ \si{\degreeCelsius}$ (box now at $55\ \si{\degreeCelsius}$ initial, being cooled), how long to cool to $35\ \si{\degreeCelsius}$?
+\end{enumerate}
+\src{Incropera et al., 7e, \S5.2; Holman 10e, \S4-2.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} $L_c=r_o/3=0.025/3=8.333\times10^{-3}\ \si{m}$. $\mathrm{Bi}=hL_c/k=750\times8.333\times10^{-3}/50=0.125$. Marginally above 0.1 — lumped method is approximate; apply with caution (5--10\% error expected). $V=\pi(0.05)^3/6=6.545\times10^{-5}\ \si{m^3}$; $A_s=\pi(0.05)^2=7.854\times10^{-3}\ \si{m^2}$. $\tau=7800\times6.545\times10^{-5}\times500/(750\times7.854\times10^{-3})=255.3/5.891=\mathbf{43.3\ \si{s}}$. $(100-25)/(400-25)=0.2=\exp(-t/43.3)$; $t=-43.3\ln(0.2)=43.3\times1.609=\mathbf{69.7\ \si{s}}$. $Q=\rho Vc_p(T_i-T_f)=7800\times6.545\times10^{-5}\times500\times(400-100)=255.3\times300=\mathbf{76{,}590\ \si{J}}$.
+
+\medskip\textbf{Q2.} $L_c=V/A_s=(0.010)^3/(6\times0.010^2)=0.010/6=1.667\times10^{-3}\ \si{m}$. $\mathrm{Bi}=50\times1.667\times10^{-3}/200=4.17\times10^{-4}\ll0.1$ $\checkmark$. $\tau=\rho V c_p/(hA_s)=2702\times10^{-6}\times903/(50\times6\times10^{-4})=2.440/(0.03)=\mathbf{81.3\ \si{s}}$. $T_{\mathrm{ss}}=25+1.5/(50\times6\times10^{-4})=25+50=\mathbf{75^\circ C}$. 95\% rise: $(T(t)-25)/(75-25)=1-\exp(-t/81.3)=0.95$; $t=-81.3\ln(0.05)=81.3\times3=\mathbf{244\ \si{s}\approx4\ \si{min}}$.
+
+\medskip\textbf{Q3.} $L_c=(2\times10^{-3}\times A)/(2A)=1\times10^{-3}\ \si{m}$. $\mathrm{Bi}=5000\times10^{-3}/15=0.333$. Bi $>0.1$ so lumped is not strictly valid, but let's apply and expect ~20\% error. $\tau=8000\times2\times10^{-3}\times500/(2\times5000)=8.0/10000=8\times10^{-4}\times10^4/10000$... Let's redo: $V/A_s=L_c=10^{-3}$. $\tau=\rho L_c c_p/h=8000\times10^{-3}\times500/5000=4000/5000=\mathbf{0.80\ \si{s}}$. $(200-25)/(750-25)=0.2414=\exp(-t/0.80)$; $t=-0.80\ln(0.2414)=0.80\times1.420=\mathbf{1.14\ \si{s}}$. $\dot{Q}(0)=hA_s(T_i-T_\infty)=5000\times2\times(750-25)=72{,}500\ \si{W/m^2}\times A$.
+
+\medskip\textbf{Q4.} $L_c=V/A_s=(0.08)^3/(4\times0.08^2+2\times0.08^2)=5.12\times10^{-4}/(6\times6.4\times10^{-3})=5.12\times10^{-4}/0.03840$... actually for a billet $0.08\times0.08\times1.0\ \si{m}$: $V=6.4\times10^{-3}\ \si{m^3/m}$; $A_s\approx4\times0.08\times1.0=0.32\ \si{m^2/m}$ (long billet, ignore ends). $L_c=6.4\times10^{-3}/0.32=0.02\ \si{m}$. $\mathrm{Bi}=1200\times0.02/50=0.48$ (Bi $>0.1$; lumped approximate). $\tau=\rho L_c c_p/h=7800\times0.02\times500/1200=78000/1200=\mathbf{65\ \si{s}}$. $(600-30)/(1200-30)=0.487=\exp(-t/65)$; $t=-65\ln(0.487)=65\times0.719=\mathbf{46.7\ \si{s}}$. Length$=0.5\times46.7=\mathbf{23.4\ \si{m}}$. At $h=600$: $\tau=130\ \si{s}$; $t=93.4\ \si{s}$; length $=46.7\ \si{m}$.
+
+\medskip\textbf{Q5.} $L_c=r/3=1.667\times10^{-4}\ \si{m}$. $\mathrm{Bi}=400\times1.667\times10^{-4}/25=2.667\times10^{-3}\ll0.1$ $\checkmark$. $\tau=\rho V c_p/(hA_s)=8500\times\frac{4}{3}\pi(5\times10^{-4})^3\times320/(400\times\pi(10^{-3})^2)$. $V=5.236\times10^{-10}\ \si{m^3}$; $A_s=\pi\times10^{-6}\ \si{m^2}$. $\tau=8500\times5.236\times10^{-10}\times320/(400\times\pi\times10^{-6})=1.424\times10^{-3}/(1.257\times10^{-3})=\mathbf{1.133\times10^{-3}\ \si{s}}$... that is $\tau\approx1.13\ \si{ms}$. $2\pi f\tau=2\pi\times1\times1.133\times10^{-3}=7.12\times10^{-3}$; $\Delta T_j=50/\sqrt{1+(7.12\times10^{-3})^2}\approx\mathbf{50^\circ C}$ (virtually identical). Phase lag $\phi\approx0.41^\circ$. For 5\% error: $\sqrt{1+(2\pi f\tau)^2}=1/0.95$; $2\pi f\tau=0.329$; $\tau=0.329/(2\pi\times10)=5.24\times10^{-3}\ \si{s}$.
+
+\medskip\textbf{Q6.} $L_c=r/3=0.0025\ \si{m}$. $\mathrm{Bi}=5000\times0.0025/7=1.786$ (Bi $\gg0.1$; lumped method gives only rough estimate). Lumped: $\tau=4428\times0.0025\times526/5000=5826.9/5000=\mathbf{1.165\ \si{s}}$. $(200-30)/(800-30)=170/770=0.2208=\exp(-t/1.165)$; $t=-1.165\ln(0.2208)=1.165\times1.510=\mathbf{1.76\ \si{s}}$. Heat removed: $Q=\rho Vc_p(T_i-T_f)=4428\times\frac{4}{3}\pi(0.0075)^3\times526\times600=4428\times1.767\times10^{-6}\times526\times600=\mathbf{2474\ \si{J}}$.
+
+\medskip\textbf{Q7.} At $T_i=250^\circ$C: $q_{\mathrm{conv}}=120\times(250-20)=27{,}600\ \si{W/m^2}$; $q_{\mathrm{rad}}=0.5\times5.67\times10^{-8}\times(523^4-293^4)=0.5\times5.67\times10^{-8}\times(7.49\times10^{10}-7.37\times10^9)=0.5\times5.67\times10^{-8}\times6.75\times10^{10}=1912\ \si{W/m^2}$. Radiation fraction at $t=0$: $1912/(27600+1912)=6.5\%$. $\tau_{\mathrm{conv}}=\rho(2L_{\mathrm{half}})c_p/(2h)=\rho L_{\mathrm{half}} c_p/h=8900\times0.005\times385/120=17132.5/120=\mathbf{142.8\ \si{s}}$. Euler step ($\Delta t=5\ \si{s}$): $\mathrm{d}T/\mathrm{d}t=-[hA_s(T-T_\infty)+\varepsilon\sigma A_s(T^4-T_{\mathrm{sur}}^4)]/(\rho V c_p)$; per unit area: $\dot{T}=-(q_{\mathrm{conv}}+q_{\mathrm{rad}})/(\rho L_{\mathrm{half}} c_p)=-29512/(8900\times0.005\times385)=-29512/17132.5=-1.722^\circ$C/s. After 1 step ($t=5\ \si{s}$): $T=250-1.722\times5=241.4^\circ$C (5-step Euler to be completed by student).
+
+\medskip\textbf{Q8.} Bi$_A=8000\times0.01/50=1.6>0.1$ (marginal); Bi$_B=100\times0.01/50=0.02<0.1$ $\checkmark$. $\tau_A=7800\times0.01\times500/8000=39000/8000=\mathbf{4.875\ \si{s}}$; $\tau_B=7800\times0.01\times500/100=390\ \si{s}$. $(50-25)/(600-25)=0.04348=\exp(-t_A/4.875)$; $t_A=4.875\times3.135=\mathbf{15.3\ \si{s}}$. $(50-20)/(600-20)=0.05172=\exp(-t_B/390)$; $t_B=390\times2.961=\mathbf{1155\ \si{s}}=19.2\ \si{min}$. Tempering: $\tau_T=390\times(h_B/h_{\mathrm{oil}})$... no: $\tau_T=\rho L_c c_p/h_{\mathrm{oil}}=7800\times0.01\times500/200=195\ \si{s}$. $(120-200)/(50-200)=-80/-150=0.5333=\exp(-t/195)$; $t=195\times0.629=\mathbf{122.6\ \si{s}}$.
+
+\medskip\textbf{Q9.} $L_c=r/3=0.5\times10^{-3}/3/2=8.33\times10^{-5}\ \si{m}$. $V=\frac{4}{3}\pi(0.25\times10^{-3})^3=6.545\times10^{-11}\ \si{m^3}$; $A_s=\pi(0.5\times10^{-3})^2=7.854\times10^{-7}\ \si{m^2}$. $\tau_{\mathrm{rad}}=\rho Vc_p/(4\varepsilon\sigma A_s T_i^3)=5000\times6.545\times10^{-11}\times200/(4\times0.95\times5.67\times10^{-8}\times300^3)=6.545\times10^{-6}/(4\times0.95\times5.67\times10^{-8}\times2.7\times10^7)=6.545\times10^{-6}/5.816\times10^{-0}=\mathbf{5.80\times10^{-6}\ \si{s}}=5.80\ \mu\si{s}$ (extremely fast). Convective: $\tau_c=5000\times6.545\times10^{-11}\times200/(20\times7.854\times10^{-7})=6.545\times10^{-6}/1.571\times10^{-5}=\mathbf{0.416\ \si{s}}$ — radiation dominates by factor $\sim7\times10^4$.
+
+\medskip\textbf{Q10.} $\mathrm{Bi}=15\times0.012/0.20=0.90$ (Bi $\gg0.1$; lumped method is inaccurate but applied as approximation). $\tau=1200\times0.012\times1400/15=20160/15=\mathbf{1344\ \si{s}=22.4\ \si{min}}$. $(50-55)/(25-55)=-5/-30=0.1\overline{6}=\exp(-t/1344)$; $t=1344\times1.792=\mathbf{2408\ \si{s}}\approx40\ \si{min}$. At that time: $q=h(T_\infty-T)=15\times(55-50)=75\ \si{W/m^2}$. Cooling: $\tau_c=1200\times0.012\times1400/50=403.2\ \si{s}$; $(35-20)/(55-20)=15/35=0.4286=\exp(-t/403.2)$; $t=403.2\times0.847=\mathbf{341.5\ \si{s}\approx5.7\ \si{min}}$.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 5. — Incropera et al.\ 7e, \S\S5.1--5.3; Holman 10e, \S4-2.}\end{center}
+\end{document}

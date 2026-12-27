@@ -1,0 +1,271 @@
+% PYL1002 — Waves and Oscillations | Chapter 9 Practice Sheet
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{mathptmx}\usepackage{helvet}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}\usepackage{graphicx}\usepackage{booktabs}\usepackage{enumitem}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage{array}\usepackage[hidelinks]{hyperref}
+\makeatletter
+\DeclareRobustCommand{\hbar}{{\mathchar'26\mkern-9mu h}}
+\makeatother
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 9 Practice Sheet}}
+\lfoot{\small IIT Delhi}\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\newcounter{qnum}\setcounter{qnum}{0}
+\newcommand{\qspace}{\vspace{10pt}}
+\begin{document}
+
+\begin{center}
+{\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 9}}\\[4pt]
+{\large\textit{Dispersion and Advanced Wave Topics}}\\[6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\small Department of Physics,\quad Indian Institute of Technology Delhi\\
+Ref: D.~Morin, \textit{Waves} Ch.~6 §§6.1--6.3, Ch.~7 §7.1;\;
+F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3}}\\[3pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+\smallskip\noindent\textbf{Instructions.} Attempt all questions. Show all working.
+\bigskip
+
+%── Q1 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Three dispersion relations are illustrated below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch9_q1_dispersion_relations.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item For each of the three dispersion relations shown, state whether the medium is dispersive or non-dispersive, and determine whether $v_p$ and $v_g$ are equal, $v_p > v_g$, or $v_p < v_g$.
+\item For the beaded string dispersion $\omega = 2\omega_0|\sin(ka/2)|$, derive $v_p$ and $v_g$ analytically and find their ratio $v_p/v_g$ as a function of $ka$.
+\item Show that all three dispersion relations reduce to the same non-dispersive limit ($\omega = ck$) in the appropriate limiting case, and identify what parameter controls the transition.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.1--6.3]}
+\qspace
+
+%── Q2 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A string under tension $T$ has beads of mass $m$ attached at every interval $a$ along it.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the equation of motion for the $j$-th bead and show that the dispersion relation is $\omega^2 = (4T/ma)\sin^2(ka/2)$.
+\item Show that for $ka \ll 1$ (long-wavelength limit): $\omega \approx k\sqrt{Ta/m} = kc$, recovering non-dispersive behaviour with $c = \sqrt{T/(m/a)}$.
+\item At the zone boundary ($ka = \pi$), the group velocity vanishes. Explain physically why no energy propagates at this special wavenumber.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.1]}
+\qspace
+
+%── Q3 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The evanescent wave and the propagating-to-evanescent transition are shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch9_q3_evanescent.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item For the Klein--Gordon dispersion $\omega^2 = \omega_c^2 + c^2k^2$, show that for $\omega < \omega_c$, the wavenumber becomes purely imaginary: $k = i\kappa$, $\kappa = \sqrt{\omega_c^2-\omega^2}/c$, giving exponential spatial decay.
+\item From the graph, identify the decay length at $\omega = 0.8\omega_c$. Show analytically that the amplitude falls to $1/e$ over a distance $\ell = c/\sqrt{\omega_c^2-\omega^2}$.
+\item Tunnel effect analogy: an EM wave undergoes total internal reflection in a glass prism at an angle $\theta_i > \theta_c$. Show that the evanescent field in the air gap decays exponentially with $\kappa = k_0\sqrt{n_1^2\sin^2\theta_i - n_2^2}$. For $n_1 = 1.5$, $n_2 = 1$, $\theta_i = 50°$, $\lambda = 500\,\mathrm{nm}$: calculate $\kappa$ and the field amplitude at $d = 100\,\mathrm{nm}$ from the surface.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.2]}
+\qspace
+
+%── Q4 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The wave packet and the distinction between phase and group velocities are illustrated below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch9_q4_phase_vs_group.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Construct a wave packet from two sinusoidal waves of amplitudes $A$, wavenumbers $k_0 \pm \delta k$ and frequencies $\omega_0 \pm \delta\omega$. Show the result is a carrier wave at $(k_0, \omega_0)$ modulated by a slowly varying envelope moving at $v_g = \delta\omega/\delta k \to d\omega/dk$.
+\item From the lower panel of the figure: for the Klein--Gordon relation, the carrier crests move faster than the envelope ($v_p > v_g$). Explain why this means the carrier crests appear to move forward through the envelope, emerging at the front and disappearing at the back.
+\item Show that for a Gaussian wave packet with $\omega(k) = \omega_0 + v_g(k-k_0) + \frac{1}{2}\beta(k-k_0)^2$ (Taylor expansion), the packet spreads in time with $\sigma(t) = \sigma_0\sqrt{1+(t\beta/(2\sigma_0^2))^2}$ where $\beta = d^2\omega/dk^2$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.3]}
+\qspace
+
+%── Q5 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Wave packet spreading in a dispersive medium is shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch9_q5_packet_spread.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item For free-particle quantum mechanics $\omega = \hbar k^2/(2m)$, calculate $v_p$, $v_g$ and $\beta = d^2\omega/dk^2$.
+\item A free electron starts as a Gaussian wave packet with $\sigma_0 = 1\,\mathrm{nm}$ and $k_0 = 10^{10}\,\mathrm{m^{-1}}$. Calculate how long it takes for the packet to double in width.
+\item The initial kinetic energy of the electron is $E_k = \hbar^2 k_0^2/(2m_e)$. Calculate this in eV and determine the phase and group velocities.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.3; quantum mechanics]}
+\qspace
+
+%── Q6 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Deep-water surface waves obey the dispersion relation $\omega^2 = gk$ (gravity waves, deep water).
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive $v_p = \sqrt{g/k} = \sqrt{g\lambda/(2\pi)}$ and $v_g = v_p/2$. Show that the group velocity is exactly half the phase velocity for deep-water gravity waves.
+\item A wave packet of ocean swell has a central wavelength $\lambda_0 = 100\,\mathrm{m}$. Calculate the phase and group velocities. After $t = 1\,\mathrm{hour}$, how far has the energy of the packet propagated?
+\item Explain the ``forerunner'' phenomenon: when a stone is dropped in deep water, the first waves to arrive at a distant point are very short waves (high $k$) or long waves (low $k$)? Justify using the group velocity formula.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S6.3; water waves]}
+\qspace
+
+%── Q7 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The dispersion relation of an EM wave in a plasma is $\omega^2 = \omega_p^2 + c^2k^2$, where $\omega_p = \sqrt{ne^2/(m_e\epsilon_0)}$ is the plasma frequency.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the plasma dispersion relation from the equation of motion of a free electron driven by the EM wave: $m_e\ddot{x} = -eE$, and the resulting polarization $P = -nex$, using the macroscopic Maxwell equations.
+\item Show that for $\omega < \omega_p$, the wave is evanescent (reflected), while for $\omega > \omega_p$, the wave propagates. This is why AM radio waves (reflected by ionosphere) can travel around the Earth, while FM waves (transmitted through ionosphere) cannot.
+\item For the solar wind plasma with electron density $n = 10^7\,\mathrm{m^{-3}}$, calculate $\omega_p$ and the corresponding plasma frequency $f_p$ in Hz.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.3; plasma physics]}
+\qspace
+
+%── Q8 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two-dimensional wave equation and normal modes of a rectangular membrane.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch10_q1_2d_modes.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Derive the 2D wave equation for a membrane under uniform tension $S$ (force per unit length): $\partial^2\psi/\partial t^2 = (S/\sigma)\nabla^2\psi$ where $\sigma$ is the surface mass density.
+\item For a rectangular membrane $L_x\times L_y$ with all edges fixed, show that the normal modes are $\psi_{mn} = A_{mn}\sin(m\pi x/L_x)\sin(n\pi y/L_y)\cos(\omega_{mn}t)$ with $\omega_{mn} = c\pi\sqrt{(m/L_x)^2+(n/L_y)^2}$.
+\item For a square membrane ($L_x = L_y = L$): identify the degenerate modes (same frequency, different shape). Show that $(m,n) = (1,2)$ and $(2,1)$ are degenerate and construct two independent linear combinations that exhibit nodal lines at different orientations.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S7.1]}
+\qspace
+
+%── Q9 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The stationary-phase approximation: for a dispersive wave packet, the dominant contribution to the integral $\psi(x,t) = \int \tilde\psi(k)e^{i(kx-\omega(k)t)}\,dk/(2\pi)$ comes from the wavenumber $k^*$ where the phase is stationary.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the phase $\phi(k) = kx - \omega(k)t$ is stationary at $k = k^*$ where $v_g(k^*) = x/t$. Interpret this result: the wave at position $x$ at time $t$ is dominated by modes with group velocity $x/t$.
+\item Apply this to deep-water waves ($\omega = \sqrt{gk}$): show that at position $x$ and time $t$, the dominant wavenumber is $k^* = gt^2/(4x^2)$ and hence the dominant frequency is $\omega^* = gt/(2x)$.
+\item Explain the qualitative behaviour: near the wave front, $k^*$ is small (long waves arrive first); as time passes, the wavenumber at a fixed observation point increases. This matches the observation of decreasing wavelength as a wave train passes.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.3; stationary phase]}
+\qspace
+
+%── Q10 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Normal dispersion vs.\ anomalous dispersion and the Kramers--Kronig relations.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item A glass prism disperses white light. Blue light is bent more than red. Show that this requires $dn/d\lambda < 0$ (normal dispersion), i.e.\ shorter wavelengths have higher refractive index.
+\item Near an absorption resonance, the refractive index $n(\omega)$ has a region where $dn/d\omega < 0$ (anomalous dispersion). Show that the group velocity $v_g > c$ in this region. Does this violate special relativity? Explain.
+\item Explain qualitatively why the Kramers--Kronig relations link the real and imaginary parts of $n(\omega)$: strong absorption at $\omega_0$ implies a large and rapid variation of $n(\omega)$ near $\omega_0$. This is a consequence of causality (the response cannot precede the stimulus).
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.3; dispersion theory]}
+\qspace
+
+%── Q11 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The Kelvin ship-wave pattern: a ship moving at speed $v$ on the surface of deep water always produces a wake at half-angle $\arcsin(1/3) \approx 19.5°$, independent of $v$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Explain qualitatively why the Kelvin angle is universal (depends only on the dispersion relation $\omega=\sqrt{gk}$, not on $v$). How does this differ from the Mach cone where the angle \emph{does} depend on $v_s/v$?
+\item Derive the half-angle $\theta_K = \arcsin(1/3)$ using the condition that the wake is the locus of points of constructive interference from the ship's path, combined with the relationship $v_g = v_p/2$.
+\item For a large ocean liner moving at $v = 15\,\mathrm{m\,s^{-1}}$, estimate the wavelength of the dominant Kelvin wake waves (those for which the ship's speed matches the phase velocity: $v = v_p$). Calculate $\omega$, $k$ and $\lambda$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S7.1; Kelvin wake]}
+\qspace
+
+%── Q12 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Dispersion in optical fibres: a pulse of light propagates through $L = 100\,\mathrm{km}$ of single-mode fibre.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item The group-velocity dispersion (GVD) is characterised by $\beta_2 = d^2k/d\omega^2 = -20\,\mathrm{ps^2\,km^{-1}}$. For a Gaussian pulse with initial duration $\tau_0 = 1\,\mathrm{ps}$ (rms half-width), show that the pulse broadens to $\tau(L) = \tau_0\sqrt{1 + (L/L_D)^2}$ where $L_D = \tau_0^2/|\beta_2|$ is the dispersion length.
+\item Calculate $L_D$ and $\tau(L)$ for the given parameters. By what factor has the pulse broadened?
+\item Explain how dispersion limits the data transmission rate in an optical communication system. If adjacent pulses must remain separated (non-overlapping), what is the maximum bit rate for the given fibre after $L = 100\,\mathrm{km}$?
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S6.3; fibre optics]}
+\qspace
+
+\newpage
+\section*{Answer Key — Chapter 9}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint}\\
+\midrule
+1(a) & Non-disp: $v_p=v_g=c$. Klein–Gordon: $v_p=\sqrt{\omega_s^2/k^2+c^2}>c$; $v_g=c^2k/\omega<c$; $v_p>v_g$. Beaded: $v_p=2\omega_0|\sin(ka/2)|/k$; $v_g=\omega_0 a|\cos(ka/2)|$; $v_p>v_g$ generally.\\
+1(b) & $v_p=(2\omega_0/k)|\sin(ka/2)|$; $v_g=\omega_0 a|\cos(ka/2)|$; ratio $v_p/v_g=2\tan(ka/2)/(ka)$; $>1$ for $ka>0$.\\
+1(c) & Non-disp: $k\to0$ or $a\to0$ limit; control: $ka$ (lattice parameter). Klein–Gordon: $\omega_s\to0$. Beaded: $a\to0$, $m/a=\mu$ const.\\
+\midrule
+2(a) & F on bead $j$: $T[(x_{j+1}-x_j)/a-(x_j-x_{j-1})/a]$; $m\ddot x_j=(T/a)(x_{j+1}-2x_j+x_{j-1})$; try $e^{i(jka-\omega t)}$: $-m\omega^2=-4(T/a)\sin^2(ka/2)$.\\
+2(b) & $\sin(ka/2)\approx ka/2$ for $ka\ll1$: $\omega^2\approx(T/m)k^2a^2$; $\omega=k\sqrt{Ta/m}=kc$.\\
+2(c) & At $ka=\pi$: adjacent beads out-of-phase; $\psi_j=A(-1)^j$; pure standing wave; group velocity $v_g=\omega_0 a\cos(\pi/2)=0$; pattern oscillates but no energy transport.\\
+\midrule
+3(a) & $\omega<\omega_c$: $k^2=(\omega^2-\omega_c^2)/c^2<0$; $k=i\kappa$; field $\propto e^{ikx}=e^{-\kappa x}$.\\
+3(b) & At $\omega=0.8\omega_c$: $\kappa=\sqrt{1-0.64}\omega_c/c=0.6\omega_c/c$; $\ell=1/\kappa=c/(0.6\omega_c)$.\\
+3(c) & Evanescent field: $k_z^2=k_0^2(n_1^2\sin^2\theta_i-n_2^2)$ purely imaginary for $\theta_i>\theta_c$; $\kappa=k_0\sqrt{n_1^2\sin^2\theta_i-n_2^2}$. Numerics: $\kappa=2\pi/\lambda\times\sqrt{1.5^2\sin^2(50°)-1}=2\pi/500\times\sqrt{2.25\times0.587-1}=2\pi/500\times\sqrt{0.320}\approx7.1\times10^6$ m$^{-1}$; at $d=100$ nm: amplitude$=e^{-7.1\times10^6\times10^{-7}}=e^{-0.71}\approx0.49$.\\
+\midrule
+4(a) & $(k_0\pm\delta k,\omega_0\pm\delta\omega)$: $A\cos(k_0x-\omega_0t)\cdot2\cos(\delta k\cdot x-\delta\omega\cdot t)$; envelope moves at $\delta\omega/\delta k=v_g$.\\
+4(b) & $v_p>v_g$: nodes of carrier at $k_0x-\omega_0t=\text{const}$; envelope centre at $x=v_gt$; carrier ``outruns'' envelope, appears to emerge from back, exit front.\\
+4(c) & $\psi(x,t)=\int A(k)e^{i(kx-\omega t)}dk$ where $A(k)=e^{-(k-k_0)^2/(4\sigma_k^2)}$; expand $\omega$ to 2nd order; complete the square; result: Gaussian with time-dependent width $\sigma(t)^2=\sigma_0^2+(\beta t/(2\sigma_0))^2$.\\
+\midrule
+5(a) & $\omega=\hbar k^2/(2m)$; $v_p=\hbar k/(2m)$; $v_g=\hbar k/m=2v_p$; $\beta=\hbar/m$.\\
+5(b) & $L_D=\sigma_0^2/|\beta|=\sigma_0^2 m/\hbar$; for $\sigma_0=10^{-9}$ m: $L_D=(10^{-9})^2\times9.11\times10^{-31}/(1.054\times10^{-34})=9.11\times10^{-18}/1.054\times10^{-34}=8.6\times10^{16}$ s... too large. Actually: for electron $\beta=\hbar/m_e=1.054\times10^{-34}/9.11\times10^{-31}=1.16\times10^{-4}$ m$^2$/s; $L_D=\sigma_0^2/\beta=(10^{-9})^2/(1.16\times10^{-4})=8.6\times10^{-15}$ s $\approx8.6$ fs.\\
+5(c) & $E_k=\hbar^2(10^{10})^2/(2\times9.11\times10^{-31})=1.054\times10^{-34}\times10^{10})^2/(1.822\times10^{-30})\approx6.1$ eV; $v_g=\hbar k/m=1.054\times10^{-34}\times10^{10}/9.11\times10^{-31}\approx1.16\times10^6$ m/s; $v_p=v_g/2\approx5.8\times10^5$ m/s.\\
+\midrule
+6(a) & $v_p=\omega/k=\sqrt{g/k}$; $v_g=d\omega/dk=\sqrt{g/k}/2=v_p/2$.\\
+6(b) & $\lambda_0=100$ m: $v_p=\sqrt{g\lambda/(2\pi)}=\sqrt{9.8\times100/(2\pi)}\approx12.5$ m/s; $v_g=6.25$ m/s; in 1 hour: $d=6.25\times3600=22.5$ km.\\
+6(c) & $v_g=\sqrt{g/(4k)}$; long waves ($k\to0$): $v_g\to\infty$; short waves ($k\to\infty$): $v_g\to0$. Long waves arrive first (forerunners have large $\lambda$).\\
+\midrule
+7(a) & $m_e\ddot x=-eE_0 e^{-i\omega t}$; $x=-eE/(m_e\omega^2)$; $P=-nex=ne^2E/(m_e\omega^2)$; $D=\epsilon_0 E+P$; from Maxwell: $k^2=\mu_0\epsilon_0\omega^2-\mu_0 ne^2/m_e=\omega^2/c^2-\omega_p^2/c^2$; $\omega^2=\omega_p^2+c^2k^2$.\\
+7(b) & $\omega<\omega_p$: $k^2<0$, imaginary $k$; exponential decay; wave reflected. $\omega>\omega_p$: propagating.\\
+7(c) & $\omega_p=\sqrt{ne^2/(m_e\epsilon_0)}=\sqrt{10^7\times(1.6\times10^{-19})^2/(9.11\times10^{-31}\times8.85\times10^{-12})}=\sqrt{10^7\times2.56\times10^{-38}/(8.07\times10^{-42})}\approx\sqrt{3.17\times10^{10}}\approx1.78\times10^5$ rad/s; $f_p\approx28$ kHz.\\
+\midrule
+8(a) & Net force on membrane element $=S(\partial^2\psi/\partial x^2+\partial^2\psi/\partial y^2)\,dA$; mass $=\sigma\,dA$; Newton gives 2D wave eq.\\
+8(b) & Separation: $\psi=X(x)Y(y)T(t)$; fixed BCs: $X=\sin(m\pi x/L_x)$; $Y=\sin(n\pi y/L_y)$; $\omega_{mn}=c\pi\sqrt{(m/L_x)^2+(n/L_y)^2}$.\\
+8(c) & $(1,2)$ and $(2,1)$: $\omega=c\pi\sqrt{5}/L$ (degenerate). Linear combinations: $\psi_+=\sin(\pi x/L)\sin(2\pi y/L)+\sin(2\pi x/L)\sin(\pi y/L)$; $\psi_-=\sin(\pi x/L)\sin(2\pi y/L)-\sin(2\pi x/L)\sin(\pi y/L)$; different nodal line orientations.\\
+\midrule
+9(a) & Phase $\phi=kx-\omega(k)t$; stationary: $d\phi/dk=x-v_g(k)t=0$; $v_g(k^*)=x/t$.\\
+9(b) & $v_g=\sqrt{g/k}/2=x/t$; $k^*=g t^2/(4x^2)$; $\omega^*=\sqrt{gk^*}=\sqrt{g^2t^2/(4x^2)}=gt/(2x)$. \checkmark\\
+9(c) & At large $t$: for fixed $x$, $k^*=gt^2/(4x^2)\to\infty$ as $t\to\infty$; shorter wavelengths arrive later; long waves (small $k$) arrive first.\\
+\midrule
+10(a) & $dn/d\lambda<0$: shorter $\lambda$ has larger $n$; more refraction; blue bent more.\\
+10(b) & $v_g=c/(n+\omega dn/d\omega)$; anomalous: $dn/d\omega<0$; denominator $<n$; $v_g>c/n$; can exceed $c$. No SR violation: energy/information travels at signal velocity, not $v_g$ in anomalous region.\\
+10(c) & K–K: $n(\omega)-1=\frac{2}{\pi}P\int_0^\infty\frac{\omega'\kappa(\omega')}{\omega'^2-\omega^2}d\omega'$ (Hilbert transform); absorption $\kappa$ determines $n$ via causality.\\
+\midrule
+11(a) & Kelvin angle: constructive interference from all previous source positions; universal because for gravity waves $v_g=v_p/2$ always; angle depends only on this ratio, not on $v$. Mach cone: $\sin\alpha=v/v_s$; depends on $v$.\\
+11(b) & Ship emits at all positions along path; constructive interference envelope: $\sin\theta=1/3$ (derived from geometry with $v_g=v_p/2$; Kelvin's result).\\
+11(c) & $v_p=v$: $k=g/v^2=9.8/225\approx0.0436$ rad/m; $\lambda=2\pi/k\approx144$ m; $\omega=\sqrt{gk}\approx\sqrt{9.8\times0.0436}\approx0.654$ rad/s.\\
+\midrule
+12(a) & Gaussian input: $A(k)=e^{-(k-k_0)^2\sigma_0^2/2}$; propagate: $e^{i\beta_2(k-k_0)^2 L/2}$ acquired; output width in $k$: same; time-domain: $\tau(L)^2=\sigma_0^2+(\beta_2 L/\sigma_0)^2$... more precisely $\tau(L)=\tau_0\sqrt{1+(L\beta_2/\tau_0^2)^2}$ where $\tau_0=\sigma_0$ (rms).\\
+12(b) & $L_D=\tau_0^2/|\beta_2|$; with $|\beta_2|=20\,\mathrm{ps^2/km}=2\times10^{-26}\,\mathrm{s^2/m}$: $L_D=(10^{-12})^2/(2\times10^{-26})=50\,\mathrm{km}$; $\tau(100)=\tau_0\sqrt{1+(100/50)^2}=\sqrt5\,\mathrm{ps}\approx2.24\,\mathrm{ps}$; broadened by factor $\sqrt5\approx2.24$.\\
+12(c) & Bit rate: adjacent bits separated by $\geq2\tau(L)$; max rate $=1/(2\tau(L))=1/(2\times2.24\times10^{-12})\approx223$ Gbps (theoretical; practical lower).\\
+\bottomrule
+\end{tabular}
+
+\bigskip\noindent\textbf{Difficulty:} Hard: Q6 (1 q); Very Hard: Q1,Q2,Q3,Q4,Q5,Q7,Q8,Q9,Q10,Q11,Q12 (11 qs). \textbf{Total:} 12 questions, 71 marks.
+\bigskip\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{Primary ref: D.~Morin, \textit{Waves}, Ch.~6--7. No official IIT Delhi endorsement.}}
+\end{document}

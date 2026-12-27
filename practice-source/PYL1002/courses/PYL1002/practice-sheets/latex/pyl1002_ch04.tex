@@ -1,0 +1,310 @@
+% PYL1002 — Waves and Oscillations | Chapter 4 Practice Sheet
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{mathptmx}\usepackage{helvet}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}\usepackage{graphicx}\usepackage{booktabs}\usepackage{enumitem}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{microtype}\usepackage{parskip}
+\usepackage{array}\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 4 Practice Sheet}}
+\lfoot{\small IIT Delhi}\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\newcounter{qnum}\setcounter{qnum}{0}
+\newcommand{\qspace}{\vspace{10pt}}
+\begin{document}
+
+\begin{center}
+{\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 4}}\\[4pt]
+{\large\textit{Mechanical Wave Fundamentals — Transverse Waves on a String}}\\[6pt]
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\small Department of Physics,\quad Indian Institute of Technology Delhi\\
+Ref: D.~Morin, \textit{Waves} Ch.~4 §§4.1--4.6;\;
+F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3}}\\[3pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+
+\smallskip\noindent\textbf{Instructions.} Attempt all questions. Show all working. Partial credit awarded.
+
+\bigskip
+
+%── Q1 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two snapshots of a transverse wave on a string are shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch4_q1_wave_snapshot.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item From the two snapshots, determine the wave speed, wavelength, angular frequency, and wave number. Write the wave function $\psi(x,t)$ explicitly.
+\item Show that any function $\psi(x,t) = f(x - vt)$ satisfies the wave equation $\partial^2\psi/\partial t^2 = v^2 \partial^2\psi/\partial x^2$, and that $\psi = g(x+vt)$ also satisfies it. What is the general solution?
+\item A particle at $x = 0.5\,\mathrm{m}$ has transverse velocity $\dot\psi = -v\,\partial\psi/\partial x$ for a right-traveling wave. Demonstrate this relationship and use it to find the transverse velocity of the string at $x = 0.5\,\mathrm{m}$, $t = 0$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S4.1--4.2]}
+\qspace
+
+%── Q2 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure below shows a small segment of a string under tension $T$ with linear mass density $\mu$.
+
+\begin{center}
+\includegraphics[width=0.70\linewidth]{../figures/ch4_q2_string_tension.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Apply Newton's second law to the string element $dx$ and derive the wave equation $\partial^2\psi/\partial t^2 = (T/\mu)\,\partial^2\psi/\partial x^2$.
+\item State all assumptions used in the derivation (small-amplitude, flexible string, uniform $T$ and $\mu$) and identify which breaks down for large-amplitude oscillations.
+\item For a guitar A-string: $T = 73\,\mathrm{N}$, $\mu = 3.8\times10^{-4}\,\mathrm{kg\,m^{-1}}$, $L = 0.65\,\mathrm{m}$. Calculate the fundamental frequency and the frequency of the third harmonic.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S4.1]}
+\qspace
+
+%── Q3 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A string of length $L$ is clamped at both ends ($\psi(0,t) = \psi(L,t) = 0$). The standing wave patterns are shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch4_q3_standing_wave.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the allowed standing-wave solutions are $\psi_n(x,t) = A_n\sin(n\pi x/L)\cos(\omega_n t + \phi_n)$ with $\omega_n = n\pi v/L$.
+\item Identify the positions of all nodes and antinodes for the $n=4$ mode and state how many of each there are.
+\item A string of length $L = 1.2\,\mathrm{m}$ and $v = 240\,\mathrm{m\,s^{-1}}$ is plucked at its midpoint with amplitude $A = 0.5\,\mathrm{mm}$. Which modes are excited? Write the first three non-zero terms of $\psi(x,0)$ and determine the amplitude of each excited mode.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Hard $\cdot$ Ref: Morin \S4.4--4.5]}
+\qspace
+
+%── Q4 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A wave pulse $\psi(x,0) = A/(1+(x/a)^2)$ (Lorentzian shape) travels to the right at speed $v$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Write $\psi(x,t)$ and show it maintains its shape (i.e.\ the string equation is satisfied).
+\item Compute the Fourier transform of the initial pulse $\psi(x,0)$ and show it has the form $\tilde\psi(k) = Aa\,e^{-|k|a}/(2)$. Explain the physical significance of the characteristic wavenumber $1/a$.
+\item At time $t$, what is the transverse velocity of the string at the peak of the pulse? Show it equals zero. Explain why.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.1--4.2; Fourier Ch.3]}
+\qspace
+
+%── Q5 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two strings with different linear mass densities $\mu_1$ and $\mu_2$ are joined and kept under the same tension $T$. The reflection/transmission coefficients and impedances are shown below.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch4_q5_impedance.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item State the two boundary conditions at the junction. Applying them to an incident wave $\psi_i = Ae^{i(k_1 x - \omega t)}$, derive the reflection coefficient $R = (\sqrt{\mu_1}-\sqrt{\mu_2})/(\sqrt{\mu_1}+\sqrt{\mu_2})$ and transmission coefficient $T_c = 2\sqrt{\mu_1}/(\sqrt{\mu_1}+\sqrt{\mu_2})$.
+\item Show that the energy is conserved: $\mathcal{R} + \mathcal{T} = 1$ where $\mathcal{R} = R^2$ and $\mathcal{T} = (\mu_2/\mu_1)^{1/2}T_c^2 = Z_1 T_c^2 / Z_2$.
+\item For $\mu_2 = 4\mu_1$: (i)~calculate $R$, $T_c$, $\mathcal{R}$, $\mathcal{T}$; (ii)~explain the phase of the reflected wave.
+\end{enumerate}
+\hfill{\small[8 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.3]}
+\qspace
+
+%── Q6 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure shows the first three modes for fixed–fixed and fixed–free strings.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{../figures/ch4_q6_string_bc.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item For a string of length $L$ free at $x = L$ (zero slope: $\partial\psi/\partial x|_{x=L} = 0$) and fixed at $x = 0$, show that the allowed wavenumbers are $k_n = (2n-1)\pi/(2L)$, $n = 1,2,3,\ldots$ and hence only odd harmonics are present.
+\item Show that the fixed–free string contains only odd harmonics (no even harmonics) and explain this physically in terms of symmetry and the lack of a node at the free end.
+\item A clarinet (approximate fixed–free boundary) has an effective length $L = 0.33\,\mathrm{m}$ and $v = 340\,\mathrm{m\,s^{-1}}$. Calculate the fundamental frequency and the first three harmonics that actually appear.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S4.4]}
+\qspace
+
+%── Q7 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A string of length $L$, tension $T$, and mass density $\mu$ satisfies $\psi(0,t) = 0$ and is driven at $x = L$ by $\psi(L,t) = A_0\cos\omega t$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Find the steady-state solution $\psi(x,t) = A(x)\cos\omega t$. Show $A(x) = A_0\sin(kx)/\sin(kL)$ where $k = \omega/v$.
+\item Show that the response diverges when $kL = n\pi$, i.e.\ $\omega = \omega_n$. Explain the physical meaning of this divergence.
+\item For $\omega$ slightly above a resonant frequency ($\omega = \omega_n + \epsilon$), use the Taylor expansion of $\sin(kL)$ to find the leading-order correction to the amplitude. What sets the amplitude in the presence of damping?
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.4--4.5]}
+\qspace
+
+%── Q8 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+The figure shows the energy density and power flow for a travelling wave on a string.
+
+\begin{center}
+\includegraphics[width=0.70\linewidth]{../figures/ch4_q8_energy_density.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the kinetic and potential energy densities of a right-travelling wave $\psi = A\cos(kx-\omega t)$ are equal: $u_K = u_P = \frac{1}{2}\mu\omega^2 A^2\sin^2(kx-\omega t)$.
+\item Show that the instantaneous power (energy flux) is $\mathcal{P}(x,t) = -T(\partial\psi/\partial x)(\partial\psi/\partial t) = \mu v\omega^2 A^2\sin^2(kx-\omega t)$.
+\item Hence show $\langle\mathcal{P}\rangle = \frac{1}{2}\mu v\omega^2 A^2 = Zv\omega^2 A^2/2$ where $Z = \sqrt{T\mu}$ is the impedance. For a guitar A-string (Q2) vibrating at the fundamental with $A = 0.5\,\mathrm{mm}$, calculate $\langle\mathcal{P}\rangle$.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.6]}
+\qspace
+
+%── Q9 ──────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+An infinite string has a point mass $M$ attached at $x = 0$. A wave $\psi_i = Ae^{i(kx-\omega t)}$ is incident from the left.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Write the boundary conditions at $x=0$: continuity of $\psi$ and Newton's second law for the mass $M\ddot\psi(0,t) = -T[\partial\psi/\partial x]_-^+$.
+\item Show that the reflection and transmission amplitudes are:
+$r = -i\omega M/(2Z + i\omega M)$ and $t = 2Z/(2Z - i\omega M)$ where $Z = \sqrt{T\mu}$.
+\item At what frequency is $|r|^2 = 1/2$ (half the energy reflected)? Determine the characteristic frequency $\omega_c = 2Z/M$ and interpret it physically.
+\end{enumerate}
+\hfill{\small[7 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.3; scattering theory]}
+\qspace
+
+%── Q10 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A string under tension $T$ has a sharp transition in mass density: $\mu_1$ for $x<0$ and $\mu_2$ for $x>0$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that an incident wave with $\omega = 400\,\mathrm{rad\,s^{-1}}$ on a string with $T = 10\,\mathrm{N}$, $\mu_1 = 0.025\,\mathrm{kg\,m^{-1}}$, $\mu_2 = 0.1\,\mathrm{kg\,m^{-1}}$ reflects with $|R| = 1/3$ and transmits with $|T_c| = 2/3$.
+\item Calculate the wavenumbers $k_1$, $k_2$ and the speed ratio $v_2/v_1$.
+\item Show that if the incident wave has amplitude $A = 1\,\mathrm{mm}$, the energy carried by the reflected wave plus the transmitted wave exactly equals the energy of the incident wave.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S4.3]}
+\qspace
+
+%── Q11 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A plucked string of length $L$ and wave speed $v$ has initial conditions $\psi(x,0)$ triangular (peak $A$ at $x=L/3$) and $\partial\psi/\partial t|_{t=0}=0$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Compute the Fourier sine coefficients $c_n$ of $\psi(x,0)$ and show $c_n = \frac{9A}{2n^2\pi^2}\sin(2n\pi/3)$.
+\item Which harmonics are absent? Give a physical explanation using the concept of a node at the plucked point.
+\item Compute the fraction of the total initial energy in the fundamental mode ($n=1$), second harmonic ($n=2$) and third harmonic ($n=3$). Comment on which modes carry most energy.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.4--4.5]}
+\qspace
+
+%── Q12 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+Two counter-propagating waves of equal amplitude on a fixed--fixed string form a standing wave.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show algebraically that $A\cos(kx-\omega t) + A\cos(kx+\omega t) = 2A\cos(kx)\cos(\omega t)$, confirming the standing-wave factored form.
+\item Demonstrate that the time-averaged power flow of a standing wave is \emph{zero}, contrasting with the travelling wave where $\langle\mathcal{P}\rangle \neq 0$.
+\item Explain why the total energy of a standing wave oscillates between kinetic and potential form at frequency $2\omega$, and show that $\langle E_K\rangle = \langle E_P\rangle = \frac{1}{2}\mu L\omega^2 A^2$ for the fundamental mode.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Hard $\cdot$ Ref: Morin \S4.4--4.6]}
+\qspace
+
+%── Q13 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+D'Alembert's solution: the general solution of the 1D wave equation for an infinite string.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the general solution with initial conditions $\psi(x,0) = \phi(x)$ and $\partial\psi/\partial t|_{t=0} = \chi(x)$ is
+$\psi(x,t) = \frac{1}{2}[\phi(x-vt)+\phi(x+vt)] + \frac{1}{2v}\int_{x-vt}^{x+vt}\chi(s)\,ds$.
+\item Apply this to $\phi(x) = e^{-x^2/a^2}$ and $\chi(x)=0$ (a Gaussian bump initially at rest) and describe qualitatively the subsequent motion for $t>0$.
+\item For $\phi(x)=0$ and $\chi(x) = v_0\delta(x)$ (a point impulse), find $\psi(x,t)$ and show it represents two pulses moving in opposite directions.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.1--4.2]}
+\qspace
+
+%── Q14 ─────────────────────────────────────────────────────────────────────────
+\stepcounter{qnum}
+\noindent\textbf{Q\theqnum.}
+A heavy flexible rope of length $L$ hangs vertically, clamped at the top.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt]
+\item Show that the tension at height $y$ from the bottom is $T(y) = \mu g y$. Derive the wave equation for transverse vibrations: $\partial^2\psi/\partial t^2 = g\partial(\,y\,\partial\psi/\partial y)/\partial y$.
+\item Show that the phase speed is not constant but equals $c(y) = \sqrt{gy}$, so waves travel faster near the top. Estimate the travel time for a pulse from the bottom to the top.
+\item For small oscillations, the normal modes are Bessel functions $J_0(2\omega\sqrt{y/g})$. For the fundamental mode, the boundary condition $J_0(2\omega\sqrt{L/g}) = 0$ gives $\omega_1 \approx 2.405\sqrt{g}/(2\sqrt{L})$. For $L = 2\,\mathrm{m}$, calculate $f_1$.
+\end{enumerate}
+\hfill{\small[6 marks $\cdot$ Very Hard $\cdot$ Ref: Morin \S4.1; rope waves]}
+\qspace
+
+\newpage
+\section*{Answer Key — Chapter 4}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint}\\
+\midrule
+1(a) & From snapshots: $\lambda=2\pi$ m, $v=1$ m/s, $\omega=1$ rad/s, $k=1$ rad/m; $\psi=\sin(x-t)$.\\
+1(b) & $\partial^2 f(x-vt)/\partial t^2=v^2f''$; $\partial^2f/\partial x^2=f''$; ratio gives $v^2$. General: $f(x-vt)+g(x+vt)$.\\
+1(c) & $\partial\psi/\partial t=-v\partial\psi/\partial x$ for $f(x-vt)$; at $x=0.5$, $t=0$: $\partial\psi/\partial x=\cos(0.5)$; $\dot\psi=-\cos(0.5)\approx-0.878$ m/s.\\
+\midrule
+2(a) & Net vertical force $=T\sin\theta_2-T\sin\theta_1\approx T(\partial\psi/\partial x|_{x+dx}-\partial\psi/\partial x|_x)=T\partial^2\psi/\partial x^2 dx$; $=\mu dx\,\ddot\psi$; wave equation follows.\\
+2(b) & Assumptions: $\sin\theta\approx\tan\theta$; constant $T$; no stretching. Breaks down when slope $|\partial\psi/\partial x|\lesssim0.1$ is violated.\\
+2(c) & $v=\sqrt{T/\mu}=\sqrt{73/3.8\times10^{-4}}\approx438$ m/s; $f_1=v/(2L)=438/1.3\approx337$ Hz; $f_3=3f_1\approx1011$ Hz.\\
+\midrule
+3(a) & Separation of variables: $X(x)T(t)$ with BCs $X(0)=X(L)=0$ gives $k_n=n\pi/L$; $\omega_n=vk_n$.\\
+3(b) & $n=4$: nodes at $x=0,L/4,L/2,3L/4,L$ (5 nodes); antinodes at $x=L/8,3L/8,5L/8,7L/8$ (4 antinodes).\\
+3(c) & $\psi(x,0)=0$ unless $\sin(n\pi/2)\neq0$: even modes have node at midpoint, so only odd modes excited. Amplitudes: $A_n=\frac{2}{L}\int_0^L\psi(x,0)\sin(n\pi x/L)\,dx=\frac{8A}{n^2\pi^2}\sin(n\pi/2)$ for odd $n$.\\
+\midrule
+4(a) & $\psi(x,t)=A/(1+((x-vt)/a)^2)$; substitute; wave eq satisfied since it's $f(x-vt)$.\\
+4(b) & FT of Lorentzian: $\tilde\psi(k)=Aa\,e^{-|k|a}/2$ (standard result, residue theorem). $1/a$ = characteristic wavenumber.\\
+4(c) & At peak of pulse ($x=vt$): $\partial\psi/\partial x=0$ (symmetric peak); $\dot\psi=-v\partial\psi/\partial x=0$.\\
+\midrule
+5(a) & BCs: $\psi_1=\psi_2$ (continuity), $T\partial\psi_1/\partial x=T\partial\psi_2/\partial x$ (force balance); $Z_j=\sqrt{T\mu_j}=\mu_j v_j$; solve: $R=(Z_1-Z_2)/(Z_1+Z_2)$, $T_c=2Z_1/(Z_1+Z_2)$.\\
+5(b) & Incident power $=Z_1\omega^2A^2/2$; reflected $=Z_1\omega^2(RA)^2/2$; transmitted $=Z_2\omega^2(T_cA)^2/2$; show $Z_1(1-R^2)=Z_2T_c^2$... equivalently $R^2+(Z_2/Z_1)T_c^2=1$. \checkmark\\
+5(c) & $\mu_2=4\mu_1$: $Z_2=2Z_1$; $R=(Z_1-2Z_1)/(3Z_1)=-1/3$; $T_c=2/3$; $\mathcal{R}=1/9$; $\mathcal{T}=8/9$. Reflected wave inverted (phase $\pi$) since $R<0$.\\
+\midrule
+6(a) & $X(0)=0$; $X'(L)=0$: $X=\sin(kx)$; $k\cos(kL)=0\Rightarrow kL=(2n-1)\pi/2$.\\
+6(b) & Even harmonics would require $X(x)\propto\sin(2n\pi x/L)$; these have $X'(L)=\pm\cos(2n\pi)\neq0$; violated. Physically: free end must be an antinode, not a node.\\
+6(c) & $f_1=v/(4L)=340/(4\times0.33)\approx258$ Hz; harmonics: $f_3\approx773$ Hz, $f_5\approx1288$ Hz, $f_7\approx1803$ Hz.\\
+\midrule
+7(a) & Try $\psi=A(x)\cos\omega t$; wave eq gives $A''+k^2A=0$; $A=\alpha\sin kx+\beta\cos kx$; BC $A(0)=0\Rightarrow\beta=0$; $A(L)=A_0\Rightarrow\alpha=A_0/\sin(kL)$.\\
+7(b) & $A(x)\to\infty$ as $\sin(kL)\to0$; physical resonance when $L=n\lambda/2$ (integer half-wavelengths fit in string).\\
+7(c) & $kL=n\pi+\epsilon L/v$; $\sin(kL)\approx\pm\epsilon L/v$; $A_{\max}\approx A_0 v/(\epsilon L)$. With damping $\gamma$: $A_{\max}\approx A_0/(k\gamma L)$.\\
+\midrule
+8(a) & $u_K=\frac{1}{2}\mu(\partial\psi/\partial t)^2=\frac{1}{2}\mu\omega^2A^2\sin^2(kx-\omega t)$; $u_P=\frac{1}{2}T(\partial\psi/\partial x)^2=\frac{1}{2}Tk^2A^2\sin^2$; $T k^2=\mu\omega^2$ (using $v^2=T/\mu$). Equal. \checkmark\\
+8(b) & $\mathcal{P}=-T(\partial\psi/\partial x)\dot\psi=-T\cdot(-kA\sin)\cdot(\omega A\sin)=T k\omega A^2\sin^2=\mu v\omega^2A^2\sin^2$. \checkmark\\
+8(c) & $\langle\mathcal{P}\rangle=\frac{1}{2}\mu v\omega_1^2A^2$; $\omega_1=\pi v/L=\pi\times438/0.65\approx2116$ rad/s; $\langle\mathcal{P}\rangle=\frac{1}{2}\times3.8\times10^{-4}\times438\times2116^2\times(0.5\times10^{-3})^2\approx1.86\times10^{-4}$ W.\\
+\midrule
+9(a) & Continuity: $\psi_L(0)=\psi_R(0)$; Newton for mass: $M\ddot\psi(0)=T(\psi'_R(0)-\psi'_L(0))$.\\
+9(b) & Incident $A$, reflected $rA$, transmitted $tA$; apply BCs at $\omega$; solve $2\times2$ system: $r=-i\omega M/(2Z+i\omega M)$; $t=2Z/(2Z+i\omega M)$.\\
+9(c) & $|r|^2=\omega^2M^2/(4Z^2+\omega^2M^2)=1/2$ when $\omega M=2Z$; $\omega_c=2Z/M$; below $\omega_c$: mostly transmitted; above: mostly reflected.\\
+\midrule
+10(a) & $Z_1=\sqrt{T\mu_1}=\sqrt{10\times0.025}=0.5$ N$\cdot$s/m; $Z_2=1.0$; $R=(0.5-1.0)/1.5=-1/3$; $T_c=1/1.5=2/3$.\\
+10(b) & $v_1=\sqrt{T/\mu_1}=20$ m/s; $v_2=10$ m/s; $k_1=400/20=20$ rad/m; $k_2=40$ rad/m; $v_2/v_1=1/2$.\\
+10(c) & $\mathcal{R}=1/9$; $\mathcal{T}=(Z_2/Z_1)(2/3)^2=(2)\times(4/9)=8/9$; $\mathcal{R}+\mathcal{T}=1$. \checkmark Energy conserved.\\
+\midrule
+11(a) & $c_n=\frac{2}{L}\int_0^L\psi(x,0)\sin(n\pi x/L)\,dx$; piecewise integral; result $c_n=\frac{9A}{2n^2\pi^2}\sin(2n\pi/3)$.\\
+11(b) & $\sin(2n\pi/3)=0$ when $n=3,6,9,\ldots$ (multiples of 3); those harmonics absent because plucking at $L/3$ places a node there for modes $n=3k$.\\
+11(c) & $E_n\propto c_n^2\omega_n^2\propto c_n^2 n^2$; $E_n/E_\text{tot}$ calculated from $c_n^2 n^2$; $n=1$: $\sin(2\pi/3)=\sqrt{3}/2$; dominant.\\
+\midrule
+12(a) & $\cos(kx-\omega t)+\cos(kx+\omega t)=2\cos(kx)\cos(\omega t)$ (sum-to-product). \checkmark\\
+12(b) & $\mathcal{P}=-T\partial\psi/\partial x\cdot\partial\psi/\partial t=-T(-2kA\sin kx\cos\omega t)($-$2A\omega\cos kx\sin\omega t)=T k\omega A^2\sin(2kx)\sin(2\omega t)$; time-average $\langle\sin(2\omega t)\rangle=0$. \checkmark\\
+12(c) & $\psi=2A\cos(kx)\cos(\omega t)$; $u_K=\frac{1}{2}\mu(2A\omega\sin\omega t\cos kx)^2$; $\langle u_K\rangle=\mu A^2\omega^2\cos^2(kx)/2$; integrate over $[0,L]$: $\mu A^2\omega^2 L/4=\frac{1}{2}\mu L\omega^2 A^2/2$. \checkmark\\
+\midrule
+13(a) & Substitute into wave eq; verify; apply ICs to determine coefficients of $f$ and $g$.\\
+13(b) & Two Gaussian bumps move in $\pm$ directions, each with amplitude $A/2$; they overlap at $t=0$ and separate symmetrically for $t>0$.\\
+13(c) & $\psi=\frac{v_0}{2v}[\theta(x+vt)-\theta(x-vt)]=\frac{v_0}{2v}$ for $|x|<vt$; two half-step functions propagating outward at $\pm v$.\\
+\midrule
+14(a) & $T(y)=\mu g y$ (weight below); F=ma for element gives $\mu\ddot\psi=g\partial(y\partial\psi/\partial y)/\partial y$.\\
+14(b) & $c(y)=\sqrt{g y}$; travel time $=\int_0^L dy/c(y)=\int_0^L dy/\sqrt{gy}=2\sqrt{L/g}$.\\
+14(c) & $f_1=\frac{2.405}{2\pi}\sqrt{g/L}=\frac{2.405}{2\pi}\sqrt{9.8/2}\approx\frac{2.405\times2.21}{6.28}\approx0.847$ Hz.\\
+\bottomrule
+\end{tabular}
+
+\bigskip\noindent\textbf{Difficulty:} Hard: Q1,Q2,Q3,Q6,Q10,Q12 (6 qs); Very Hard: Q4,Q5,Q7,Q8,Q9,Q11,Q13,Q14 (8 qs). \textbf{Total:} 14 questions, 87 marks.
+\bigskip\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{Primary ref: D.~Morin, \textit{Waves}, Ch.~4. No official IIT Delhi endorsement.}}
+\end{document}

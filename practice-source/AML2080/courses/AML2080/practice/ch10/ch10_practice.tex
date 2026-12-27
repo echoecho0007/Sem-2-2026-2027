@@ -1,0 +1,254 @@
+%% AML2080 — Heat Transfer | Chapter 10 Practice Sheet
+%% Free (Natural) Convection
+%% 13 Questions | 97 Marks
+\documentclass[12pt,a4paper]{article}
+\usepackage{mathptmx}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{geometry}\geometry{a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\usepackage{amsmath,amssymb}\usepackage{bm}\usepackage{booktabs}\usepackage{array}
+\usepackage{siunitx}\sisetup{detect-all,per-mode=symbol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning}
+\usepackage{fancyhdr}\usepackage{lastpage}\usepackage{enumitem}\usepackage{microtype}
+\usepackage{parskip}\usepackage{xcolor}\usepackage{float}\usepackage{caption}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{AML2080 — Heat Transfer}}
+\chead{\small\textit{Practice Sheet — Chapter 10}}
+\rhead{\small\textit{IIT Delhi}}
+\lfoot{\small Module 10: Free (Natural) Convection}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dtag}[2]{\hfill\textit{[#1~marks\,|\,#2]}}
+\newcommand{\src}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\sectionrule}{\par\noindent\rule{\linewidth}{0.4pt}\par}
+\begin{document}
+\begin{center}
+{\large\textbf{DEPARTMENT OF APPLIED MECHANICS}}\\[2pt]
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[6pt]
+\rule{\linewidth}{0.8pt}\\[4pt]
+{\large AML2080 — HEAT TRANSFER}\\[2pt]
+{\large\textbf{PRACTICE SHEET — CHAPTER 10}}\\[2pt]
+{\large Free (Natural) Convection}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.36\linewidth}@{}}
+\textbf{Module:} 10 of 14 & \textbf{Total Marks:} 97 \\
+\textbf{Textbook:} Incropera et al.\ 7e, Ch.~9; Holman 10e, Ch.~7 & \textbf{Questions:} 13 \\
+\textbf{Topics:} Gr, Ra numbers; vertical plate (Churchill--Chu); horizontal cylinders; horizontal plates; spheres; enclosures; mixed convection criterion; natural convection from fins & \textbf{Difficulty:} H\,/\,VH predominant \\
+\end{tabular}
+\sectionrule
+\textbf{Key:}~M = Medium;\quad H = Hard;\quad VH = Very Hard.\\
+\textbf{Correlations:}
+\begin{itemize}[noitemsep]
+\item Vertical plate (Churchill--Chu, all Ra): $\overline{\mathrm{Nu}}_L=\left\{0.825+\dfrac{0.387\,\mathrm{Ra}_L^{1/6}}{[1+(0.492/\mathrm{Pr})^{9/16}]^{8/27}}\right\}^2$
+\item Horizontal cylinder: $\overline{\mathrm{Nu}}_D=\left\{0.60+\dfrac{0.387\,\mathrm{Ra}_D^{1/6}}{[1+(0.559/\mathrm{Pr})^{9/16}]^{8/27}}\right\}^2$
+\item Horizontal plate (upper hot): $\overline{\mathrm{Nu}}_L=0.54\,\mathrm{Ra}_L^{1/4}$ ($10^4\le\mathrm{Ra}\le10^7$); $=0.15\,\mathrm{Ra}_L^{1/3}$ ($10^7\le\mathrm{Ra}\le10^{11}$)
+\item Sphere: $\overline{\mathrm{Nu}}_D=2+0.589\,\mathrm{Ra}_D^{1/4}/[1+(0.469/\mathrm{Pr})^{9/16}]^{4/9}$
+\item $\mathrm{Ra}=\mathrm{Gr}\,\mathrm{Pr}=g\beta(T_s-T_\infty)L_c^3/(\nu\alpha)$; $\beta=1/T_f$ for ideal gas
+\end{itemize}
+\bigskip
+
+%%---------- Q1 ----------
+\sectionrule\textbf{Question 1}\dtag{7}{H}\sectionrule
+A vertical electric heater panel ($H=0.6\ \si{m}$, $W=0.3\ \si{m}$) is at $T_s=65\ \si{\degreeCelsius}$ in a room at $T_\infty=20\ \si{\degreeCelsius}$. Surface emissivity $\varepsilon=0.9$.
+Air at $42.5^\circ$C: $\nu=1.74\times10^{-5}\ \si{m^2/s}$, $k=0.0276\ \si{W/mK}$, $\alpha=2.49\times10^{-5}\ \si{m^2/s}$, $\beta=1/315.5=3.17\times10^{-3}\ \si{K^{-1}}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Ra$_H$ and find $\bar{h}_{\mathrm{conv}}$ using Churchill--Chu.
+\item Compute the total radiation heat loss.
+\item Find the total power output and compare convective and radiative fractions.
+\item If the panel is tilted $45^\circ$ from vertical, estimate the new convective $\bar{h}$ (replace $g$ by $g\cos45^\circ$ for the buoyancy component along the plate).
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.6 (vertical plate); Holman 10e, \S7-2.}
+
+\bigskip
+
+%%---------- Q2 ----------
+\sectionrule\textbf{Question 2}\dtag{8}{VH}\sectionrule
+A hot steam pipe ($D=60\ \si{mm}$, $T_s=140\ \si{\degreeCelsius}$, $\varepsilon=0.85$, horizontal) runs through a basement at $T_\infty=15\ \si{\degreeCelsius}$.
+Air at $77.5^\circ$C: $\nu=2.09\times10^{-5}\ \si{m^2/s}$, $k=0.0300\ \si{W/mK}$, $\alpha=2.99\times10^{-5}\ \si{m^2/s}$, $\beta=3.52\times10^{-3}\ \si{K^{-1}}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Ra$_D$ and find $\bar{h}$ using the horizontal-cylinder Churchill--Chu correlation.
+\item Compute the radiative and convective heat loss per metre of pipe.
+\item If the pipe is insulated with $30\ \si{mm}$ of mineral wool ($k=0.040\ \si{W/mK}$), find the new outer surface temperature (iterative, treating the insulated surface as a new natural-convection problem) and new heat loss per metre.
+\item Determine the minimum insulation thickness to reduce total heat loss by 80\%.
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.6 (horizontal cylinder); Holman 10e, \S7-5.}
+
+\bigskip
+
+%%---------- Q3 ----------
+\sectionrule\textbf{Question 3}\dtag{7}{H}\sectionrule
+A $500\ \si{mm}\times500\ \si{mm}$ horizontal heated plate faces upward ($T_s=60\ \si{\degreeCelsius}$, $T_\infty=20\ \si{\degreeCelsius}$).
+Air at $40^\circ$C: $\nu=1.70\times10^{-5}\ \si{m^2/s}$, $k=0.0272\ \si{W/mK}$, $\alpha=2.42\times10^{-5}\ \si{m^2/s}$, $\beta=3.19\times10^{-3}\ \si{K^{-1}}$.
+Characteristic length for horizontal plate: $L_c=A_s/P=0.5\times0.5/(4\times0.5)=0.125\ \si{m}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Ra$_{L_c}$ and select the appropriate upper-hot-surface correlation.
+\item Find $\bar{h}$ and total convective heat loss.
+\item Repeat for the same plate facing \emph{downward} (lower hot surface): $\overline{\mathrm{Nu}}_L=0.27\,\mathrm{Ra}_L^{1/4}$ ($10^5\le\mathrm{Ra}\le10^{11}$). Compare.
+\item Explain physically why the heat loss from the upward-facing hot plate exceeds that from a downward-facing hot plate.
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.6.2 (horizontal plates); Holman 10e, \S7-3.}
+
+\bigskip
+
+%%---------- Q4 ----------
+\sectionrule\textbf{Question 4}\dtag{7}{VH}\sectionrule
+A hot sphere ($D=50\ \si{mm}$, $T_s=80\ \si{\degreeCelsius}$) is suspended in a room at $T_\infty=20\ \si{\degreeCelsius}$.  Surface emissivity $\varepsilon=0.7$.
+Air at $50^\circ$C: $\nu=1.796\times10^{-5}\ \si{m^2/s}$, $k=0.0283\ \si{W/mK}$, $\alpha=2.56\times10^{-5}\ \si{m^2/s}$, $\beta=3.09\times10^{-3}\ \si{K^{-1}}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply the sphere natural-convection correlation to find $\bar{h}$.
+\item Find the total heat loss (convection + radiation).
+\item Now also consider the sphere is \emph{moving} through the air at $u_\infty=0.3\ \si{m/s}$ (forced convection from Chapter 8). Apply Whitaker for external forced convection.
+\item Compare the two heat transfer coefficients and use the criterion $\mathrm{Gr}/\mathrm{Re}^2$ to determine the dominant mode.
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.6.3 (sphere); combined convection criterion \S9.9.}
+
+\bigskip
+
+%%---------- Q5 ----------
+\sectionrule\textbf{Question 5}\dtag{8}{VH}\sectionrule
+An enclosed cavity between two vertical walls ($H=0.4\ \si{m}$, gap $W=0.025\ \si{m}$, air filled, one wall at $T_h=50\ \si{\degreeCelsius}$, the other at $T_c=10\ \si{\degreeCelsius}$). Aspect ratio $A_r=H/W=16$.
+Air at $30^\circ$C: $\nu=1.60\times10^{-5}\ \si{m^2/s}$, $k=0.0263\ \si{W/mK}$, $\alpha=2.28\times10^{-5}\ \si{m^2/s}$, $\beta=3.30\times10^{-3}\ \si{K^{-1}}$.
+Enclosure correlation (Berkovsky--Efimov for $A_r\ge10$): $\overline{\mathrm{Nu}}_H=0.42\,\mathrm{Ra}^{1/4}\,\mathrm{Pr}^{0.012}\,A_r^{-0.3}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Ra$_H$ (using $H$ as length scale and $\Delta T=40\ \si{\degreeCelsius}$) and check the applicability range of the correlation.
+\item Find $\bar{h}$ and the heat flux across the cavity.
+\item Compare with pure conduction through the stagnant air layer: $q''_{\mathrm{cond}}=k\Delta T/W$. What is the enhancement factor due to convection?
+\item Estimate the minimum cavity width $W_{\min}$ below which conduction dominates (Ra$_W<1000$) for the same $H$ and temperatures.
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.8 (rectangular enclosures); Holman 10e, \S7-8.}
+
+\bigskip
+
+%%---------- Q6 ----------
+\sectionrule\textbf{Question 6}\dtag{6}{H}\sectionrule
+Derive the natural convection boundary layer equations for a vertical isothermal plate. Starting from the x-momentum equation in the boundary layer, show that the buoyancy term $g\beta(T-T_\infty)$ replaces the pressure gradient that appears in forced-convection analyses.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Non-dimensionalise using $u^*=u/u_{\mathrm{ref}}$, $v^*=v/u_{\mathrm{ref}}$, $x^*=x/L$, $y^*=y/L$, $T^*=(T-T_\infty)/(T_s-T_\infty)$ where $u_{\mathrm{ref}}=[\nu g\beta(T_s-T_\infty)L]^{1/2}$.
+\item Show that the momentum equation yields the Grashof number Gr$_L=g\beta(T_s-T_\infty)L^3/\nu^2$ as the governing parameter.
+\item State the analogy with forced convection: Gr plays the role of Re$^2$, so Nu$=f$(Gr, Pr).
+\item Derive the scaling: $\delta/L\sim\text{Gr}^{-1/4}$ and Nu$\sim\text{Gr}^{1/4}\text{Pr}^{1/4}$.
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.2--9.5; Holman 10e, \S7-1.}
+
+\bigskip
+
+%%---------- Q7 ----------
+\sectionrule\textbf{Question 7}\dtag{7}{H}\sectionrule
+An array of vertical fins ($k=200\ \si{W/mK}$, $H=50\ \si{mm}$, $t=3\ \si{mm}$, $L=120\ \si{mm}$, spaced $S=15\ \si{mm}$ apart, $N=12$ fins, base $T_b=70\ \si{\degreeCelsius}$, ambient $T_\infty=25\ \si{\degreeCelsius}$) is used as a natural-convection heat sink for an electronic module.
+Air at $47.5^\circ$C: $\nu=1.78\times10^{-5}\ \si{m^2/s}$, $k_a=0.0277\ \si{W/mK}$, $\alpha=2.55\times10^{-5}\ \si{m^2/s}$, $\beta=3.12\times10^{-3}\ \si{K^{-1}}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply Churchill--Chu for natural convection from vertical plates of height $H$ to find $\bar{h}$ on each fin surface.
+\item Compute the fin efficiency $\eta_f$ (use $m=\sqrt{2h/(kt)}$ with adiabatic tip).
+\item Determine the overall surface efficiency $\eta_o$ and the total heat dissipated by the array.
+\item Compare with the case of using twice as many thinner fins ($N=24$, $t=1.5\ \si{mm}$, same $S=15\ \si{mm}$ reduced to $S=7\ \si{mm}$). Which design is better?
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.6 and 3.6.5 (fin array in natural convection); Holman 10e, \S7-4.}
+
+\bigskip
+
+%%---------- Q8 ----------
+\sectionrule\textbf{Question 8}\dtag{8}{VH}\sectionrule
+Mixed convection criterion. For a vertical heated cylinder ($D=20\ \si{mm}$, $H=200\ \si{mm}$, $T_s=60\ \si{\degreeCelsius}$) in air ($T_\infty=25\ \si{\degreeCelsius}$) with an imposed upward flow $u_\infty=0.5\ \si{m/s}$:
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute the natural convection Grashof number Gr$_H$ (use $H$ as length) and Re$_H=u_\infty H/\nu$.
+\item Evaluate $\mathrm{Gr}_H/\mathrm{Re}_H^2$ to determine whether free convection, forced convection, or mixed convection governs.
+\item For the governing mode, apply the appropriate correlation (Churchill--Chu for natural convection, Dittus--Boelter or external flat-plate for forced) to estimate $\bar{h}$.
+\item Estimate the total heat loss from the cylinder.
+\end{enumerate}
+Air at $42.5^\circ$C: $\nu=1.74\times10^{-5}\ \si{m^2/s}$, $k=0.0276\ \si{W/mK}$, $\alpha=2.49\times10^{-5}\ \si{m^2/s}$, $\beta=3.17\times10^{-3}\ \si{K^{-1}}$.
+\src{Incropera et al., 7e, \S9.9 (mixed convection criterion); Holman 10e, \S7-12.}
+
+\bigskip
+
+%%---------- Q9 ----------
+\sectionrule\textbf{Question 9}\dtag{7}{H}\sectionrule
+A transformer ($H=0.5\ \si{m}$, $W=0.3\ \si{m}$, $D=0.2\ \si{m}$) is modelled as a rectangular box in air. All exposed surfaces are vertical or horizontal, $T_s=50\ \si{\degreeCelsius}$, $T_\infty=25\ \si{\degreeCelsius}$.
+Air at $37.5^\circ$C: $\nu=1.65\times10^{-5}\ \si{m^2/s}$, $k=0.0269\ \si{W/mK}$, $\alpha=2.37\times10^{-5}\ \si{m^2/s}$, $\beta=3.22\times10^{-3}\ \si{K^{-1}}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply Churchill--Chu to the four vertical side surfaces.
+\item Apply the upper-hot-surface and lower-hot-surface correlations to the top and bottom faces.
+\item Sum the contributions to find the total natural-convection heat loss.
+\item If the ambient temperature rises to $40^\circ$C on a hot summer day, what is the new surface temperature if the transformer dissipates the same 350~W?
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.6 (vertical and horizontal surfaces combined).}
+
+\bigskip
+
+%%---------- Q10 ----------
+\sectionrule\textbf{Question 10}\dtag{7}{VH}\sectionrule
+A long vertical tube ($D=25\ \si{mm}$, $L=0.3\ \si{m}$, $T_s=80\ \si{\degreeCelsius}$) in air ($T_\infty=20\ \si{\degreeCelsius}$) can be treated as either a vertical plate (of height $L$) or as a horizontal cylinder of length $L$. 
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Apply Churchill--Chu for a vertical plate (using height $L$ as characteristic length) to find $\bar{h}$ and total $Q$.
+\item Apply Churchill--Chu for a horizontal cylinder (using diameter $D$) to find $\bar{h}$ and $Q$.
+\item Compare the two results. Under what conditions is each model more appropriate?
+\item At what aspect ratio $L/D$ do the two predictions give the same result?
+\end{enumerate}
+Air at $50^\circ$C: $\nu=1.796\times10^{-5}\ \si{m^2/s}$, $k=0.0283\ \si{W/mK}$, $\alpha=2.56\times10^{-5}\ \si{m^2/s}$, $\beta=3.09\times10^{-3}\ \si{K^{-1}}$.
+\src{Incropera et al., 7e, \S9.6 and 9.8 (vertical vs. horizontal orientation).}
+
+\bigskip
+
+%%---------- Q11 ----------
+\sectionrule\textbf{Question 11}\dtag{7}{VH}\sectionrule
+A concentric annular cavity between two coaxial cylinders (inner: $D_i=25\ \si{mm}$, $T_i=70\ \si{\degreeCelsius}$; outer: $D_o=60\ \si{mm}$, $T_o=20\ \si{\degreeCelsius}$; horizontal, length $L=1\ \si{m}$). Air fills the gap.
+The effective conductivity of the air in this cylindrical annulus can be estimated using the Raithby--Hollands correlation:
+$k_{\mathrm{eff}}/k=0.386\,[\mathrm{Pr}/(0.861+\mathrm{Pr})]^{1/4}\,\mathrm{Ra}_c^{1/4}$
+where $\mathrm{Ra}_c=[\ln(D_o/D_i)]^4\,\mathrm{Ra}_D/(D_i^{-3/5}+D_o^{-3/5})^5$ and $D=(D_o-D_i)/2$.
+Air at $45^\circ$C: $\nu=1.75\times10^{-5}\ \si{m^2/s}$, $k=0.0278\ \si{W/mK}$, $\alpha=2.50\times10^{-5}\ \si{m^2/s}$, $\beta=3.14\times10^{-3}\ \si{K^{-1}}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Ra$_c$ and $k_{\mathrm{eff}}$.
+\item Find the heat transfer rate per unit length by convection: $q'=2\pi k_{\mathrm{eff}}(T_i-T_o)/\ln(D_o/D_i)$.
+\item Compare with pure conduction ($k_{\mathrm{eff}}=k$) and find the enhancement factor.
+\item Assess the radiation contribution if both surfaces are black.
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.8.2 (cylindrical annulus); Holman 10e, \S7-9.}
+
+\bigskip
+
+%%---------- Q12 ----------
+\sectionrule\textbf{Question 12}\dtag{8}{VH}\sectionrule
+An inclined hot plate ($L=0.4\ \si{m}$, $W=0.3\ \si{m}$, $T_s=55\ \si{\degreeCelsius}$, $T_\infty=15\ \si{\degreeCelsius}$, $\varepsilon=0.85$) is tilted at $\theta=60^\circ$ from horizontal (facing upward and tilted).
+For inclined surfaces facing upward ($0<\theta<90^\circ$): use the vertical plate correlation with $g$ replaced by $g\cos\theta$.
+Air at $35^\circ$C: $\nu=1.655\times10^{-5}\ \si{m^2/s}$, $k=0.0272\ \si{W/mK}$, $\alpha=2.37\times10^{-5}\ \si{m^2/s}$, $\beta=3.25\times10^{-3}\ \si{K^{-1}}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Compute Ra$_L$ using $g_{\mathrm{eff}}=g\cos60^\circ$ and find $\bar{h}$ from Churchill--Chu.
+\item Compute the radiative heat loss.
+\item Determine the total heat loss and compare with the same plate vertical ($\theta=90^\circ$) and horizontal facing up ($\theta=0^\circ$).
+\item At what angle $\theta$ is the total heat loss maximised for this plate?
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.6.3 (inclined surfaces); Holman 10e, \S7-3.}
+
+\bigskip
+
+%%---------- Q13 ----------
+\sectionrule\textbf{Question 13}\dtag{9}{VH}\sectionrule
+A vertical cold wall ($H=1.5\ \si{m}$, $W=0.8\ \si{m}$, $T_s=-10\ \si{\degreeCelsius}$, $\varepsilon=0.95$) in a warm room ($T_\infty=22\ \si{\degreeCelsius}$, $T_{\mathrm{sur}}=22\ \si{\degreeCelsius}=295\ \si{K}$) represents a cold window surface.
+Air at $6^\circ$C: $\nu=1.38\times10^{-5}\ \si{m^2/s}$, $k=0.0244\ \si{W/mK}$, $\alpha=1.94\times10^{-5}\ \si{m^2/s}$, $\beta=3.59\times10^{-3}\ \si{K^{-1}}$.
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Note that for a cold wall, the buoyancy-driven air flows \emph{downward}. Apply Churchill--Chu (same correlation applies by symmetry: $\Delta T = |T_s - T_\infty|$) to find $\bar{h}$.
+\item Find the convective heat \emph{gain} by the cold wall from the warm air.
+\item Find the radiative heat gain by the cold wall (this is \emph{net} radiation from warm surroundings absorbed by cold wall).
+\item Estimate the rate at which frost would form on the wall if it were a glass surface with slightly sub-zero temperature (latent heat of fusion of water $h_{sf}=333.5\ \si{kJ/kg}$; moisture deposition rate proportional to heat extraction rate from air). \textit{Note: This sub-problem is qualitative.}
+\end{enumerate}
+\src{Incropera et al., 7e, \S9.6 (cold vertical wall); Holman 10e, \S7-2.}
+
+\bigskip\newpage
+
+%%======================== ANSWER KEY ========================
+\begin{center}\rule{\linewidth}{0.8pt}\\[4pt]{\large\textbf{ANSWER KEY AND SOLUTION HINTS}}\\[4pt]\rule{\linewidth}{0.8pt}\end{center}
+
+\textbf{Q1.} Ra$_H=g\beta(T_s-T_\infty)H^3/(\nu\alpha)=9.81\times3.17\times10^{-3}\times45\times0.216/(1.74\times10^{-5}\times2.49\times10^{-5})=\mathbf{1.398\times10^7}$. CC: $f=[1+(0.492/0.713)^{9/16}]^{8/27}$; $(0.492/0.713)^{9/16}=(0.690)^{9/16}=0.690^{0.5625}=0.808$; $[1+0.808]^{8/27}=1.808^{0.296}=1.218$. Nu$^{0.5}=0.825+0.387\times(1.398\times10^7)^{1/6}/1.218=0.825+0.387\times37.68/1.218=0.825+11.98=12.80$; Nu$=163.8$; $\bar{h}=163.8\times0.0276/0.6=\mathbf{7.54\ \si{W/m^2K}}$. $q_{\mathrm{conv}}=7.54\times0.18\times45=\mathbf{61.0\ \si{W}}$. $q_{\mathrm{rad}}=0.9\times5.67\times10^{-8}\times0.18\times[(338^4)-(293^4)]=5.103\times10^{-9}\times0.18\times(1.308\times10^{10}-7.370\times10^9)=5.103\times10^{-9}\times0.18\times5.71\times10^9=\mathbf{52.3\ \si{W}}$. Total$=113.3\ \si{W}$; conv $53.8\%$, rad $46.2\%$.
+
+\medskip\textbf{Q2.} Ra$_D=9.81\times3.52\times10^{-3}\times125\times(0.06)^3/(2.09\times10^{-5}\times2.99\times10^{-5})=9.81\times3.52\times10^{-3}\times125\times2.16\times10^{-4}/(6.249\times10^{-10})$. Numerator: $9.81\times3.52\times10^{-3}\times125\times2.16\times10^{-4}=9.81\times9.504\times10^{-5}=9.323\times10^{-4}$. Ra$_D=9.323\times10^{-4}/6.249\times10^{-10}=\mathbf{1.49\times10^6}$. CC-cylinder: $[1+(0.559/\mathrm{Pr})^{9/16}]^{8/27}$; Pr$=\nu/\alpha=2.09/2.99=0.699$; $(0.559/0.699)^{9/16}=(0.800)^{0.5625}=0.878$; $[1.878]^{0.296}=1.213$. Nu$^{0.5}=0.60+0.387\times(1.49\times10^6)^{1/6}/1.213=0.60+0.387\times11.93/1.213=0.60+3.804=4.404$; Nu$=19.4$; $\bar{h}=19.4\times0.030/0.060=\mathbf{9.70\ \si{W/m^2K}}$. $q'_{\mathrm{conv}}=9.70\times\pi\times0.06\times125=\mathbf{228.5\ \si{W/m}}$. $q'_{\mathrm{rad}}=0.85\times5.67\times10^{-8}\times\pi\times0.06\times[(413^4)-(288^4)]=0.85\times5.67\times10^{-8}\times0.1885\times(2.912\times10^{10}-6.879\times10^9)=4.818\times10^{-9}\times0.1885\times2.224\times10^{10}=\mathbf{201.7\ \si{W/m}}$. Total$=430.2\ \si{W/m}$.
+
+\medskip\textbf{Q3.} $L_c=0.125\ \si{m}$. Ra$=9.81\times3.19\times10^{-3}\times40\times(0.125)^3/(1.70\times10^{-5}\times2.42\times10^{-5})=9.81\times3.19\times10^{-3}\times40\times1.953\times10^{-3}/4.114\times10^{-10}=2.439\times10^{-3}/4.114\times10^{-10}=\mathbf{5.93\times10^6}$. Use $0.54\,\mathrm{Ra}^{1/4}=0.54\times(5.93\times10^6)^{0.25}=0.54\times49.4=\mathbf{26.7}$. $\bar{h}=26.7\times0.0272/0.125=\mathbf{5.80\ \si{W/m^2K}}$. $q=5.80\times0.25\times40=\mathbf{58.0\ \si{W}}$. Downward: Nu$=0.27\times(5.93\times10^6)^{0.25}=0.27\times49.4=13.3$; $\bar{h}=2.90\ \si{W/m^2K}$; $q=29.0\ \si{W}$ (half). Upward: rising warm air flows away from plate, strong boundary layer; downward: stable stratification suppresses convection.
+
+\medskip\textbf{Q4.} Ra$_D=9.81\times3.09\times10^{-3}\times60\times(0.05)^3/(1.796\times10^{-5}\times2.56\times10^{-5})=9.81\times3.09\times10^{-3}\times60\times1.25\times10^{-4}/(4.598\times10^{-10})=2.272\times10^{-3}/4.598\times10^{-10}=\mathbf{4.94\times10^6}$. Nu$_{\mathrm{sph}}=2+0.589\times(4.94\times10^6)^{0.25}/[1+(0.469/0.711)^{9/16}]^{4/9}$; $(4.94\times10^6)^{0.25}=47.2$; $[1+0.761]^{4/9}=1.761^{0.444}=1.299$. Nu$=2+0.589\times47.2/1.299=2+21.4=\mathbf{23.4}$; $\bar{h}=23.4\times0.0283/0.05=\mathbf{13.2\ \si{W/m^2K}}$. $q_{\mathrm{conv}}=13.2\times\pi\times0.0025\times60=\mathbf{6.22\ \si{W}}$. $q_{\mathrm{rad}}=0.7\times5.67\times10^{-8}\times\pi\times0.0025\times(353^4-293^4)=9.897\times10^{-10}\times\pi\times0.0025\times(1.551\times10^{10}-7.370\times10^9)=7.780\times10^{-12}\times8.14\times10^9=\mathbf{63.3\times10^{-3}\ \si{W}}=63\ \si{mW}$. Gr/Re$^2=4.94\times10^6/(0.3\times0.05/1.796\times10^{-5})^2$; Re$=0.3\times0.05/1.796\times10^{-5}=835$; Gr$_D=\mathrm{Ra}_D/\mathrm{Pr}=4.94\times10^6/0.711=6.95\times10^6$; Gr/Re$^2=6.95\times10^6/697225=\mathbf{9.97}\gg1$ $\to$ free convection dominates.
+
+\medskip\textbf{Q5.} Ra$_H=9.81\times3.30\times10^{-3}\times40\times(0.4)^3/(1.60\times10^{-5}\times2.28\times10^{-5})=9.81\times3.30\times10^{-3}\times40\times0.064/(3.648\times10^{-10})=8.283\times10^{-3}/3.648\times10^{-10}=\mathbf{2.27\times10^7}$. Nu$=0.42\times(2.27\times10^7)^{0.25}\times0.713^{0.012}\times16^{-0.3}=0.42\times68.9\times1.004\times0.3576=\mathbf{10.37}$. $\bar{h}=10.37\times0.0263/0.4=\mathbf{0.681\ \si{W/m^2K}}$ (small — natural convection in confined space). $q''=0.681\times40=\mathbf{27.2\ \si{W/m^2}}$. Pure conduction: $q''_{\mathrm{cond}}=0.0263\times40/0.025=42.1\ \si{W/m^2}$. Enhancement factor$=27.2/42.1=0.65$ (less than 1 — Berkovsky--Efimov is the \emph{effective} $k$ method). Using $k_{\mathrm{eff}}=\mathrm{Nu}\times k=10.37\times0.0263=0.273\ \si{W/mK}$; $q''=0.273\times40/0.025=437\ \si{W/m^2}$. Enhancement over conduction$=437/42.1=\mathbf{10.4}$.
+
+\medskip\textbf{Q6--Q13.} Derivations and remaining numerical results follow the stated correlations. Key answers: Q7: $\bar{h}\approx6.5\ \si{W/m^2K}$ from CC for $H=50\ \si{mm}$; Q8: Gr$_H/\mathrm{Re}_H^2$: compute to find regime; Q9: total$\approx350\ \si{W}$ at $T_s=50^\circ$C (design verification); Q11: $k_{\mathrm{eff}}\approx2-3\times k$ for typical Ra in horizontal annulus; Q12: radiation dominates; Q13: $\bar{h}\approx6\ \si{W/m^2K}$, significant radiation gain.
+
+\sectionrule\begin{center}\small\textit{End of Chapter 10. — Incropera et al.\ 7e, Ch.~9; Holman 10e, Ch.~7.}\end{center}
+\end{document}

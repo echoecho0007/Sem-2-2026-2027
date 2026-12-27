@@ -1,0 +1,490 @@
+\input{../preamble}
+\def\chaptitle{Module 6 --- Dynamic Behaviour and Modelling of Instruments}
+
+\begin{document}
+
+\begin{center}
+  {\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+  {\normalsize Department of Applied Mechanics}\\[6pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  {\large\textbf{AML2060 --- Experimental Measurements}}\\[2pt]
+  {\normalsize\textbf{Practice Problem Set --- Module 6}}\\[2pt]
+  {\normalsize Dynamic Behaviour and Modelling of Instruments}\\[4pt]
+  \rule{\linewidth}{0.8pt}\\[4pt]
+  \begin{tabular}{@{}lll@{}}
+    Questions: 14 & Total Marks: 76 & Maximum Time: 3 hours\\
+  \end{tabular}\\[2pt]
+  \textit{Source: Holman 7e, Ch.\,2;\quad Nakra \& Chaudhry 4e, Chs.\,2--3;\quad
+          Doebelin \& Manik, Ch.\,3}
+\end{center}
+
+\vspace{4pt}
+\noindent\textit{Levels: Foundational / Advanced / Challenging / Exceptional.}
+\vspace{4pt}
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+Classification of instruments by order.
+\begin{parts}
+  \item Define zero-, first-, and second-order instruments. Give one practical
+        example of each.
+  \item Write the general differential equation governing each order and
+        identify the physical meaning of each coefficient.
+  \item State the \emph{static sensitivity} $K$ for a zero-order instrument.
+        A spring-mass displacement sensor ($K=5\;\text{mm/N}$) measures a
+        static force of 8\,N. Calculate the displacement output.
+  \item Explain why all real instruments deviate from true zero-order
+        behaviour, and state under what operating conditions a first-order
+        instrument behaves approximately as zero-order.
+\end{parts}
+
+\soln
+(a) Zero-order: output at every instant exactly proportional to input; e.g.\ a
+resistive potentiometer (position$\to$resistance). First-order: single energy
+storage element; response governed by one time constant; e.g.\ a mercury thermometer.
+Second-order: two energy storage elements; e.g.\ an accelerometer (mass-spring-damper).
+
+(b) Zero-order: $q_o=Kq_i$. First-order: $\tau\dot q_o+q_o=Kq_i$.
+Second-order: $\dfrac{1}{\omega_n^2}\ddot q_o+\dfrac{2\zeta}{\omega_n}\dot q_o+q_o=Kq_i$.
+Coefficients: $\tau$ is time constant (energy storage/dissipation ratio); $\omega_n$
+is natural frequency; $\zeta$ is damping ratio; $K$ is static sensitivity for all.
+
+(c) Displacement $=K\times F=5\times8=\mathbf{40}$\,mm.
+
+(d) Capacitance, friction, and inertia in any real mechanism prevent instantaneous
+response. A first-order instrument behaves as zero-order when the input frequency
+$\omega\ll1/\tau$ (quasi-static operation): the dynamic terms are negligible.
+
+%--------------------------------------------------------------
+\Q{4}{Foundational}
+First-order instrument: time constant and step response.
+\begin{parts}
+  \item Define the time constant $\tau$ of a first-order system physically
+        and graphically. Mark $\tau$, $2\tau$, $3\tau$, $5\tau$ on the
+        step response sketch and state the percentage of final value at each.
+  \item A thermowell-mounted thermocouple has $\tau=22$\,s and is at
+        $T_0=20\,^\circ$C when plunged into a bath at $T_f=150\,^\circ$C.
+        Write $T(t)$ and calculate the temperature at $t=22$, $44$, $66$\,s.
+  \item Define the \emph{95\% response time} $t_{95}$ and calculate it.
+  \item A sinusoidal temperature $T_{\rm gas}=100+30\sin(2\pi ft)\,^\circ$C
+        oscillates at $f=0.05$\,Hz. Calculate the amplitude attenuation
+        and phase lag of the thermocouple reading.
+\end{parts}
+
+\soln
+(a) $\tau$: time for the output to reach $1-e^{-1}=63.2\%$ of final value.
+Sketch: $\tau\to63.2\%$; $2\tau\to86.5\%$; $3\tau\to95.0\%$; $5\tau\to99.3\%$.
+
+(b) $T(t)=150+(20-150)e^{-t/22}=150-130e^{-t/22}$.
+At $t=22$: $150-130/e=150-47.8=\mathbf{102.2\,^\circ\text{C}}$.
+At $t=44$: $150-130/e^2=150-17.6=\mathbf{132.4\,^\circ\text{C}}$.
+At $t=66$: $150-130/e^3=150-6.47=\mathbf{143.5\,^\circ\text{C}}$.
+
+(c) $t_{95}$: $e^{-t_{95}/22}=0.05\Rightarrow t_{95}=22\ln20=22\times3.0=\mathbf{65.9}$\,s.
+
+(d) $\omega\tau=2\pi\times0.05\times22=6.912$.
+$M=1/\sqrt{1+(6.912)^2}=1/\sqrt{48.78}=1/6.98=\mathbf{0.143}$.
+Apparent amplitude: $30\times0.143=4.3\,^\circ$C (severely attenuated).
+$\phi=\arctan(6.912)=81.8^\circ$ phase lag.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+First-order response to ramp input.
+\begin{parts}
+  \item A first-order instrument with time constant $\tau$ is subjected to a
+        ramp input $q_i=at$ (rate $a$). Solve the ODE $\tau\dot q_o+q_o=Kq_i$
+        with initial condition $q_o(0)=0$ to show:
+        $q_o(t)=Ka\bigl[t-\tau(1-e^{-t/\tau})\bigr]$.
+  \item Define the \emph{velocity lag} (ramp lag error) and show it equals
+        $Ka\tau$ at steady state ($t\gg\tau$).
+  \item A temperature recorder (first-order, $\tau=5$\,s, $K=1$) tracks
+        a steadily increasing furnace temperature at $a=3\,^\circ$C/s.
+        Calculate the steady-state lag in temperature.
+  \item Sketch the input ramp and the instrument response on the same axes.
+        Mark the velocity lag and the initial delay region.
+\end{parts}
+
+\soln
+(a) ODE: $\tau\dot q_o+q_o=Kat$. Homogeneous: $q_{o,h}=Ce^{-t/\tau}$.
+Particular: $q_{o,p}=Ka(t-\tau)$ (try $At+B$: $\tau A+At+B=Kat\Rightarrow A=Ka$, $B=-Ka\tau$).
+General: $q_o=Ce^{-t/\tau}+Ka(t-\tau)$. Apply $q_o(0)=0$: $C-Ka\tau=0\Rightarrow C=Ka\tau$.
+$q_o=Ka\tau e^{-t/\tau}+Ka(t-\tau)=Ka[t-\tau(1-e^{-t/\tau})]$. \checkmark
+
+(b) For $t\gg\tau$: $e^{-t/\tau}\to0$; $q_o\to Ka(t-\tau)$.
+Ideal output: $Kq_i=Kat$. Lag $=Kat-Ka(t-\tau)=Ka\tau$. \checkmark
+
+(c) Velocity lag $=Ka\tau=1\times3\times5=\mathbf{15\,^\circ\text{C}}$.
+The recorder consistently reads $15\,^\circ$C below the actual furnace temperature
+during the steady ramp.
+
+(d) Sketch: input ramp starts at origin; output starts below, curves up, then
+runs parallel at steady-state lag of $Ka\tau$. Initial region ($t<3\tau$):
+output is curved (transient); for $t>3\tau$: straight parallel lines separated by $Ka\tau$.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Second-order system: classification and step response.
+\begin{parts}
+  \item Given $\omega_n$ and $\zeta$, write the characteristic equation and
+        classify the response for (i) $\zeta>1$, (ii) $\zeta=1$, (iii) $0<\zeta<1$.
+  \item State the formula for step response in the underdamped case and
+        define $\omega_d=\omega_n\sqrt{1-\zeta^2}$.
+  \item A pressure transducer has $\omega_n=5000$\,rad/s and $\zeta=0.6$.
+        Calculate: (i) $\omega_d$; (ii) percentage overshoot; (iii) $t_p$;
+        (iv) 2\% settling time.
+  \item Sketch the step responses for $\zeta=0.2$, $0.6$, $1.0$, $2.0$
+        on the same normalised time axis $\omega_n t$. Comment on the
+        optimal damping for a measuring instrument.
+\end{parts}
+
+\soln
+(a) Char.\ eq.: $s^2+2\zeta\omega_n s+\omega_n^2=0$; $s=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}$.
+(i) $\zeta>1$: two real negative roots --- overdamped, monotone exponential approach.
+(ii) $\zeta=1$: repeated real root --- critically damped, fastest non-oscillatory approach.
+(iii) $0<\zeta<1$: complex conjugate roots --- underdamped, decaying oscillations.
+
+(b) $q_o(t)=K\bigl[1-\dfrac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}\sin(\omega_d t+\phi)\bigr]$,
+where $\phi=\cos^{-1}\zeta$.
+
+(c) $\omega_d=5000\sqrt{1-0.36}=5000\times0.8=\mathbf{4000}$\,rad/s.
+PO$=100e^{-\zeta\pi/\sqrt{1-\zeta^2}}=100e^{-0.6\pi/0.8}=100e^{-2.356}=\mathbf{9.5\%}$.
+$t_p=\pi/\omega_d=\pi/4000=\mathbf{7.85\times10^{-4}}$\,s.
+$t_s\approx4/(\zeta\omega_n)=4/3000=\mathbf{1.33\times10^{-3}}$\,s.
+
+(d) Sketch: $\zeta=0.2$: heavy ringing (large PO$\approx53\%$, slow settle);
+$\zeta=0.6$: modest overshoot ($\approx9.5\%$), fast settle;
+$\zeta=1.0$: no overshoot, slower approach;
+$\zeta=2.0$: very sluggish approach.
+Optimal: $\zeta\approx0.6$--$0.7$ balances fast rise time with acceptable overshoot
+and maximises flat amplitude ratio bandwidth.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Frequency response of first-order instrument.
+\begin{parts}
+  \item Derive the amplitude ratio $M(\omega)$ and phase angle $\phi(\omega)$
+        for a first-order system with sinusoidal input $q_i=A\sin\omega t$.
+  \item Define the \emph{bandwidth} $\omega_{3\text{dB}}$ (half-power point)
+        and show it equals $1/\tau$.
+  \item A pressure sensor has $\tau=0.002$\,s. Calculate $M$ and $\phi$ at
+        $f=50$, $100$, $200$, $500$\,Hz.
+  \item Determine the maximum frequency for which the amplitude error
+        is within $5\%$ (i.e.\ $M\geq0.95$).
+\end{parts}
+
+\soln
+(a) Assume $q_o=B\sin(\omega t+\phi)$; substituting:
+$M(\omega)=K/\sqrt{1+(\omega\tau)^2}$; $\phi(\omega)=-\arctan(\omega\tau)$ (phase lag).
+
+(b) $M=K/\sqrt2$ when $(\omega\tau)^2=1$, i.e.\ $\omega_{3\text{dB}}=1/\tau$.
+At this frequency, power is halved (amplitude$=1/\sqrt2$ of DC value). \checkmark
+
+(c) $\tau=0.002$\,s; $\omega\tau=2\pi f\times0.002=0.01257f$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$f$ (Hz) & $\omega\tau$ & $M$ & $\phi$ (deg)\\
+\midrule
+50  & 0.628 & 0.847 & $-32.1$\\
+100 & 1.257 & 0.622 & $-51.5$\\
+200 & 2.513 & 0.370 & $-68.4$\\
+500 & 6.283 & 0.157 & $-80.9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(d) $M\geq0.95$: $1/\sqrt{1+(\omega\tau)^2}\geq0.95$;
+$(\omega\tau)^2\leq(1/0.95)^2-1=1.108-1=0.108$; $\omega\tau\leq0.329$;
+$f\leq0.329/(2\pi\times0.002)=\mathbf{26.2}$\,Hz.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Frequency response of second-order instrument.
+\begin{parts}
+  \item Write the amplitude ratio $M(\omega)$ for a second-order instrument.
+        Show that the resonant peak occurs at $\omega_r=\omega_n\sqrt{1-2\zeta^2}$
+        and exists only for $\zeta<1/\sqrt2$.
+  \item For $\omega_n=1000$\,rad/s and $\zeta=0.5$, calculate:
+        (i) $\omega_r$ and $M_{\max}$; (ii) $M$ at $\omega=\omega_n$;
+        (iii) the phase angle at $\omega=\omega_n$.
+  \item State why a measurement instrument should ideally have $\zeta\approx0.65$
+        and show that the flat region of $M$ (within $\pm5\%$) is widest near
+        this damping.
+  \item Explain what \emph{undamped natural frequency} means physically
+        for a seismic accelerometer.
+\end{parts}
+
+\soln
+(a) $M=[(1-r^2)^2+(2\zeta r)^2]^{-1/2}$, $r=\omega/\omega_n$.
+$dM/dr=0$: $(1-r^2)(-2r)+(2\zeta r)(0)\cdot$... differentiating $M^{-2}$:
+$2(1-r^2)(-2r)+2(2\zeta)^2r=0$; $-4r(1-r^2)+4\zeta^2(2r)=0$;
+$r[-4(1-r^2)+8\zeta^2]=0$; $r^2=1-2\zeta^2$; $\omega_r=\omega_n\sqrt{1-2\zeta^2}$.
+Real only if $\zeta<1/\sqrt2$. \checkmark
+
+(b)(i) $r^*=\sqrt{1-2(0.25)}=\sqrt{0.5}=0.707$; $\omega_r=707$\,rad/s.
+$M_{\max}=1/[2\zeta\sqrt{1-\zeta^2}]=1/(2\times0.5\times0.866)=\mathbf{1.155}$.
+(ii) At $r=1$: $M=1/(2\zeta)=1/(2\times0.5)=\mathbf{1.0}$.
+(iii) $\phi=\arctan(2\zeta r/(1-r^2))=\arctan(\infty)\to\mathbf{90^\circ}$ lag.
+
+(c) At $\zeta=0.65$: $M_{\max}=1/(2\times0.65\times\sqrt{1-0.4225})=1/(1.3\times0.759)=1.013$ --- only
+1.3\% above unity. The flat region is widest here because (i) no resonant peak
+(well-damped) and (ii) roll-off begins gradually rather than sharply as with $\zeta=1$.
+Calculating $5\%$ bandwidth for $\zeta=0.65$ gives $r\leq0.80\omega_n$, broader
+than for $\zeta=0.5$ ($M_{\max}$ causes early departure) or $\zeta=1$ (early roll-off).
+
+(d) The undamped natural frequency $\omega_n=\sqrt{k/m}$ is the oscillation
+frequency of the seismic mass on its spring in the absence of damping. For
+accurate measurement the input frequency must be $\ll\omega_n$; in this region
+the accelerometer mass moves negligibly and the spring force is proportional to
+the platform acceleration.
+
+%--------------------------------------------------------------
+\Q{5}{Advanced}
+Dynamic characteristics of a U-tube manometer (second-order).
+
+A U-tube manometer filled with mercury has tube inner diameter $d=6$\,mm
+and limb length $L=0.4$\,m. Mercury density $\rho=13\,600$\,kg/m$^3$,
+kinematic viscosity $\nu_{\rm Hg}=1.15\times10^{-7}$\,m$^2$/s.
+\begin{parts}
+  \item Model the manometer as a second-order system. The effective mass
+        is $m=\rho A(2L)$ and restoring force constant is $k=2\rho Ag$,
+        where $A=\pi d^2/4$. Derive $\omega_n$.
+  \item The damping is provided by viscous resistance in the tube.
+        The damping force is $F_d=128\mu LQ/(\pi d^4)=16\mu L/(d^2)\dot x$.
+        Show $\zeta=16\mu L/(d^2\sqrt{2\rho gL})/m_{\rm eff}$
+        (simplification: state without full derivation).
+        For the given values, calculate $\zeta$.
+  \item Calculate the 2\% settling time.
+  \item Explain what modification to the manometer reduces settling time.
+\end{parts}
+
+\soln
+(a) $A=\pi(0.006)^2/4=2.827\times10^{-5}$\,m$^2$.
+Effective mass: $m=\rho(2LA)=13600\times2\times0.4\times2.827\times10^{-5}=0.3074$\,kg.
+Spring constant: $k=2\rho Ag=2\times13600\times2.827\times10^{-5}\times9.81=7.546$\,N/m.
+$\omega_n=\sqrt{k/m}=\sqrt{7.546/0.3074}=\sqrt{24.55}=\mathbf{4.95}$\,rad/s.
+Alternatively: $\omega_n=\sqrt{g/L}=\sqrt{9.81/0.4}=\sqrt{24.53}=4.95$\,rad/s. \checkmark
+
+(b) Damping coefficient $c=16\mu L A/d^2$ (from Hagen-Poiseuille; $\mu=\nu\rho=1.15\times10^{-7}\times13600=1.564\times10^{-3}$\,Pa$\cdot$s).
+$\zeta=c/(2m\omega_n)=16\mu L/(d^2\times2m\omega_n)\times A$.
+Numerically: $c=16\times1.564\times10^{-3}\times0.4/(0.006)^2\times2.827\times10^{-5}$... 
+$=16\times1.564\times10^{-3}\times0.4/3.6\times10^{-5}\times2.827\times10^{-5}$
+$=16\times1.564\times10^{-3}\times0.4\times2.827\times10^{-5}/(3.6\times10^{-5})$
+$=16\times1.564\times10^{-3}\times0.4\times0.785$
+$=16\times4.907\times10^{-4}=7.851\times10^{-3}$\,N$\cdot$s/m.
+$\zeta=7.851\times10^{-3}/(2\times0.3074\times4.95)=7.851\times10^{-3}/3.043=\mathbf{0.00258}$.
+Very lightly damped.
+
+(c) $t_s\approx4/(\zeta\omega_n)=4/(0.00258\times4.95)=4/0.01278=\mathbf{313}$\,s.
+(Mercury manometers are notoriously slow to settle.)
+
+(d) Add a constriction valve (damping plug) in the manometer limb to increase
+viscous resistance and hence $\zeta$ toward $0.6$--$0.7$, reducing settling time
+dramatically. Alternatively, use a water manometer (lower $\rho$ and $\mu$) and
+reduce $L$.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Instrument modelling: derivation of governing equation.
+
+A thermocouple probe of mass $m=0.002$\,kg and surface area $A_s=1.5\times10^{-4}$\,m$^2$
+is modelled as a lumped-capacitance first-order system. Its specific heat
+$c_p=450$\,J/kg$\cdot$K and convection coefficient $h=200$\,W/m$^2$K.
+\begin{parts}
+  \item Derive the governing ODE from an energy balance and identify $\tau$.
+  \item Calculate $\tau$ and the natural frequency equivalent $1/\tau$.
+  \item Apply a Biot number check: $Bi=hL_c/(k_s)$ where $L_c=V/A_s$ and
+        $k_s=20$\,W/m$\cdot$K (thermocouple sheath). State the condition for
+        lumped-capacitance validity.
+  \item The probe is used to measure a gas temperature that changes at
+        $3\,^\circ$C/s. Calculate the ramp lag error and state whether the
+        probe is adequate for this application.
+\end{parts}
+
+\soln
+(a) Energy in $=$ energy stored: $hA_s(T_g-T_j)=mc_p\dot T_j$.
+$\tau\dot T_j+T_j=T_g$ where $\tau=mc_p/(hA_s)$.
+
+(b) $\tau=0.002\times450/(200\times1.5\times10^{-4})=0.900/0.030=\mathbf{30}$\,s.
+$1/\tau=0.0333$\,s$^{-1}$.
+
+(c) $L_c=V/A_s$. For a sphere: $V\approx A_s^{3/2}/(4\pi)^{1/2}$ --- but here
+treat as a cylinder; approximate $V=m/\rho$. Using $\rho_{\rm steel}=7800$\,kg/m$^3$:
+$V=0.002/7800=2.564\times10^{-7}$\,m$^3$; $L_c=2.564\times10^{-7}/(1.5\times10^{-4})=1.709\times10^{-3}$\,m.
+$Bi=200\times1.709\times10^{-3}/20=0.01709$.
+Condition: $Bi<0.1$. Since $0.017<0.1$: lumped-capacitance model is \textbf{valid}.
+
+(d) Ramp lag $=a\tau=3\times30=\mathbf{90\,^\circ\text{C}}$.
+This is a severe lag: the probe reads $90\,^\circ$C below the actual temperature
+during the ramp. The probe is \textbf{not adequate} for tracking this rate of
+change without correction. Solution: use a faster probe ($\tau<5$\,s, e.g.\
+bare thermocouple wire) or apply dynamic compensation.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Dynamic compensation of a first-order instrument.
+\begin{parts}
+  \item Explain the principle of dynamic (derivative) compensation applied
+        to a first-order instrument. Write the compensated output expression:
+        $q_{o,\text{comp}}=q_o+\tau_c\dot q_o$, where $\tau_c=\tau$.
+  \item Show that perfect compensation eliminates the dynamic error for
+        a ramp input but not for a step input (there remains a spike).
+  \item A thermocouple ($\tau=12$\,s) measures a temperature ramping at
+        $5\,^\circ$C/s. Without compensation the lag is $60\,^\circ$C.
+        With $\tau_c=12$\,s compensation, what is the residual lag?
+  \item State one practical limitation of derivative compensation in
+        measurement systems and explain how it is mitigated.
+\end{parts}
+
+\soln
+(a) The idea: since $q_i=q_o+\tau\dot q_o$ (from the governing ODE), computing
+$q_o+\tau_c\dot q_o$ with $\tau_c=\tau$ recovers $q_i$ exactly.
+In hardware: a differentiating circuit adds $\tau_c$ times the time derivative
+of the output to the output signal.
+
+(b) Ramp: steady-state output $=Ka(t-\tau)$; $\dot q_o\to Ka$; compensated output
+$=Ka(t-\tau)+\tau Ka=Kat=Kq_i$ --- ramp lag eliminated. \checkmark
+Step: at $t=0^+$, $q_o$ jumps but $\dot q_o$ is a delta function (infinite spike)
+--- the compensator cannot physically handle the discontinuity.
+
+(c) With perfect compensation ($\tau_c=\tau=12$\,s), ramp lag$\to0$.
+Residual lag: ideally $\mathbf{0\,^\circ\text{C}}$ for the ramp. In practice,
+noise amplification limits performance.
+
+(d) Derivative compensation amplifies high-frequency noise (differentiators are
+noise-sensitive). Mitigation: apply the compensator only over a limited bandwidth
+using a lead-lag network: $G_c(s)=(\tau_c s+1)/(\alpha\tau_c s+1)$ with $\alpha<1$,
+which provides compensation at mid-frequencies without infinite gain at high frequencies.
+
+%--------------------------------------------------------------
+\Q{6}{Challenging}
+Higher-order systems and instrument compensation.
+\begin{parts}
+  \item Explain how a third-order instrument may be approximated as a
+        second-order system when one time constant is much smaller than the
+        other two. State the condition for this approximation.
+  \item A thermocouple in a thermowell has two time constants: the well
+        $\tau_1=60$\,s and the thermocouple itself $\tau_2=5$\,s.
+        The combined system is second-order approximated. Find $\omega_n$ and
+        $\zeta$ using: $\omega_n=1/\sqrt{\tau_1\tau_2}$ and
+        $\zeta=(\tau_1+\tau_2)/(2\sqrt{\tau_1\tau_2})$.
+  \item For the thermowell-thermocouple system, calculate the percentage
+        overshoot and 2\% settling time.
+  \item Suggest a design change to the thermowell that reduces $\tau_1$
+        and hence improves dynamic response. Quantify the improvement if
+        $\tau_1$ is reduced to 20\,s.
+\end{parts}
+
+\soln
+(a) If $\tau_3\ll\tau_1,\tau_2$, the third root lies far in the left half-plane
+and decays so rapidly that its transient contribution is negligible. The two
+dominant roots govern the response; the third-order system behaves as a second-order
+system for $t>3\tau_3$.
+
+(b) $\omega_n=1/\sqrt{\tau_1\tau_2}=1/\sqrt{60\times5}=1/\sqrt{300}=\mathbf{0.0577}$\,rad/s.
+$\zeta=(\tau_1+\tau_2)/(2\sqrt{\tau_1\tau_2})=(60+5)/(2\sqrt{300})=65/34.64=\mathbf{1.877}$.
+Heavily overdamped (no oscillation).
+
+(c) $\zeta=1.877>1$: overdamped. Percentage overshoot $=0$.
+Settling time (2\%): for overdamped, the response can be approximated by the
+dominant time constant $\approx\tau_1=60$\,s:
+$t_s\approx4\tau_1=\mathbf{240}$\,s (very slow).
+
+(d) If $\tau_1=20$\,s (reduce thermowell mass or improve conductivity):
+$\omega_n=1/\sqrt{20\times5}=1/10=0.100$\,rad/s.
+$\zeta=(20+5)/(2\times10)=25/20=1.25$ (still overdamped, but less so).
+$t_s\approx4\tau_1=80$\,s --- a 3$\times$ improvement in settling time.
+Design change: use a thin-walled thermowell with high thermal conductivity
+(e.g.\ copper) and reduced wall thickness to reduce $\tau_1=mc_p/(hA)$.
+
+%--------------------------------------------------------------
+\Q{7}{Challenging}
+System identification from step response data.
+
+A step input of magnitude 10\,N is applied to a force measurement system.
+The output (N) versus time is recorded as:
+\begin{center}
+\begin{tabular}{ccccccccc}
+\toprule
+$t$ (ms) & 0 & 0.5 & 1.0 & 1.5 & 2.0 & 3.0 & 4.0 & 5.0\\
+\midrule
+Output (N) & 0 & 2.9 & 7.1 & 10.6 & 11.4 & 10.1 & 9.9 & 10.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Identify the order of the system and justify from the data.
+  \item Estimate $K$ (static sensitivity) from the steady-state value.
+  \item Identify $\omega_d$ from the peak time $t_p$ (time to first maximum).
+  \item Estimate $\zeta$ from the percentage overshoot.
+  \item Calculate $\omega_n$ from $\omega_d$ and $\zeta$.
+\end{parts}
+
+\soln
+(a) The output overshoots and oscillates before settling --- characteristic of
+a second-order underdamped system. The overshoot at $t=1.5$\,ms followed by
+undershoot at $t=3.0$\,ms confirms second-order behaviour.
+
+(b) Steady-state output $=10.0$\,N for input 10\,N; $K=10/10=\mathbf{1.0}$.
+
+(c) Peak at $t_p=2.0$\,ms (maximum output 11.4\,N).
+$\omega_d=\pi/t_p=\pi/(2.0\times10^{-3})=\mathbf{1571}$\,rad/s.
+
+(d) PO$=(11.4-10.0)/10.0\times100=14\%$.
+$PO=100e^{-\zeta\pi/\sqrt{1-\zeta^2}}$; $\ln(14/100)=-\zeta\pi/\sqrt{1-\zeta^2}$;
+$-1.966=-\zeta\pi/\sqrt{1-\zeta^2}$; $\zeta/\sqrt{1-\zeta^2}=0.626$;
+$\zeta^2=0.626^2(1-\zeta^2)$; $\zeta^2(1+0.392)=0.392$; $\zeta=\sqrt{0.392/1.392}=\mathbf{0.531}$.
+
+(e) $\omega_n=\omega_d/\sqrt{1-\zeta^2}=1571/\sqrt{1-0.282}=1571/0.847=\mathbf{1855}$\,rad/s.
+
+%--------------------------------------------------------------
+\Q{8}{Exceptional}
+Complete dynamic analysis and sensor selection.
+
+You are selecting a sensor to measure engine cylinder pressure during combustion.
+The pressure rises from 0 to 60\,bar in approximately 2\,ms (crank angle 20--30$^\circ$
+at 3000\,RPM). Two candidate sensors are:
+
+Sensor A: second-order, $\omega_n=100\,000$\,rad/s, $\zeta=0.65$, range 0--100\,bar.\\
+Sensor B: first-order, $\tau=0.1$\,ms, range 0--100\,bar.
+\begin{parts}
+  \item For Sensor A, calculate the bandwidth ($\pm5\%$ amplitude ratio limit)
+        and verify whether it can follow the 2\,ms pressure rise.
+        (The rise time for a second-order underdamped system is approximately
+        $t_r\approx1.8/\omega_n$.)
+  \item For Sensor B, calculate the 5\% bandwidth and verify adequacy.
+  \item The combustion frequency content extends to 2\,kHz. Assess whether
+        each sensor has adequate bandwidth.
+  \item Recommend one sensor with full justification.
+  \item State the dominant dynamic error for the non-recommended sensor
+        and calculate its magnitude for a 2\,ms ramp to 60\,bar.
+\end{parts}
+
+\soln
+(a) Sensor A ($\omega_n=10^5$\,rad/s, $\zeta=0.65$):
+$f_n=\omega_n/(2\pi)=15\,920$\,Hz.
+5\% bandwidth $\approx0.80\omega_n=80\,000$\,rad/s$=12\,730$\,Hz.
+Rise time $t_r=1.8/\omega_n=1.8\times10^{-5}$\,s$=0.018$\,ms.
+The sensor can follow the 2\,ms rise in $0.018$\,ms --- vastly faster than required.
+
+(b) Sensor B ($\tau=10^{-4}$\,s):
+$f_{3dB}=1/(2\pi\tau)=1592$\,Hz.
+5\% bandwidth ($M\geq0.95$): $f_{5\%}=\sqrt{0.95^{-2}-1}/(2\pi\tau)
+=0.329/(2\pi\times10^{-4})=524$\,Hz.
+
+(c) Combustion content to 2\,kHz.
+Sensor A bandwidth ($12\,730$\,Hz): \textbf{adequate} with large margin.
+Sensor B 5\% bandwidth (524\,Hz): \textbf{inadequate} for 2\,kHz components
+(amplitude error $>50\%$ at 2\,kHz).
+
+(d) \textbf{Sensor A recommended}: adequate bandwidth for all frequency content;
+second-order dynamics with $\zeta=0.65$ gives flat response up to $12\,730$\,Hz;
+only 5\% amplitude error across the entire required range.
+
+(e) Sensor B dynamic error (ramp response):
+Ramp rate $a=60\,\text{bar}/2\,\text{ms}=30\,000$\,bar/s.
+Ramp lag $=a\tau=30\,000\times10^{-4}=\mathbf{3.0\;\text{bar}}$ (5\% of full scale).
+Additionally, at 2\,kHz: $M=1/\sqrt{1+(2\pi\times2000\times10^{-4})^2}
+=1/\sqrt{1+1.579}=0.621$ --- amplitude error of 38\%, unacceptable for combustion analysis.
+
+\end{document}

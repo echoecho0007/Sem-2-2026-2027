@@ -1,0 +1,478 @@
+% PYL1002 — Waves and Oscillations
+% Practice Sheet — Chapter 1: Simple Harmonic Motion, Damped and Driven Oscillations
+% IIT Delhi | Department of Physics
+% LaTeX source — compile with pdflatex
+
+\documentclass[a4paper,11pt]{article}
+
+%──────────────────────────────────────────────────────────────────────────────
+% Packages
+%──────────────────────────────────────────────────────────────────────────────
+\usepackage[a4paper, top=22mm, bottom=22mm, left=22mm, right=22mm]{geometry}
+\usepackage{mathptmx}          % Times-style serif + maths
+\usepackage{helvet}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{calc}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}            % black only; kept for \color{black}
+
+%──────────────────────────────────────────────────────────────────────────────
+% Page style
+%──────────────────────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textit{PYL1002 — Waves and Oscillations}}
+\rhead{\small\textit{Chapter 1 Practice Sheet}}
+\lfoot{\small IIT Delhi}
+\rfoot{\small Page~\thepage\ of~\pageref{LastPage}}
+\setlength{\headheight}{14pt}
+
+%──────────────────────────────────────────────────────────────────────────────
+% Custom commands
+%──────────────────────────────────────────────────────────────────────────────
+\newcommand{\halfsp}{\vspace{4pt}}
+\newcommand{\qspace}{\vspace{10pt}}
+\newcommand{\figwidth}{0.72\linewidth}
+
+% Question counter
+\newcounter{qnum}
+\setcounter{qnum}{0}
+
+\newcommand{\question}[3]{%
+  % #1 = marks, #2 = difficulty, #3 = reference
+  \stepcounter{qnum}%
+  \noindent
+  \begin{minipage}[t]{\linewidth}
+  \noindent\textbf{Q\theqnum.}\quad%
+  \ignorespaces%
+}
+\newcommand{\qinfo}[3]{%
+  \par\noindent\hfill
+  {\small[\,#1\,marks\;$\cdot$\;#2\;$\cdot$\;Ref:\,#3\,]}%
+  \end{minipage}%
+  \qspace%
+}
+
+%──────────────────────────────────────────────────────────────────────────────
+\begin{document}
+%──────────────────────────────────────────────────────────────────────────────
+
+%── Title block ────────────────────────────────────────────────────────────────
+\begin{center}
+  {\large\textbf{PYL1002 — Waves and Oscillations}}\\[4pt]
+  {\large\textbf{Practice Sheet — Chapter 1}}\\[4pt]
+  {\large\textit{Simple Harmonic Motion, Damped and Driven Oscillations}}\\[6pt]
+  \rule{\linewidth}{0.4pt}\\[3pt]
+  {\small
+    Department of Physics,\quad Indian Institute of Technology Delhi\\
+    Prescribed Texts: D.~Morin, \textit{Waves} (Ch.~1);\;
+    F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3: Waves}
+  }\\[3pt]
+  \rule{\linewidth}{0.4pt}
+\end{center}
+
+\smallskip
+\noindent
+\textbf{Instructions.}\quad
+Attempt all questions.
+Show all working clearly.
+Partial credit is awarded for correct method.
+Answers and solution hints are provided on the final pages.
+Marks are indicated in brackets.
+
+\bigskip
+
+%══════════════════════════════════════════════════════════════════════════════
+%  QUESTIONS
+%══════════════════════════════════════════════════════════════════════════════
+
+%── Q1 ─────────────────────────────────────────────────────────────────────────
+\question{8}{Hard}{Morin Ch.1 §1.1.1}
+Consider an arbitrary one-dimensional potential $V(x)$ that possesses a local minimum at
+$x = x_0$, as illustrated below.
+
+\begin{center}
+  \includegraphics[width=0.52\linewidth]{../figures/ch1_q1_potential_well.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Using a Taylor expansion of $V(x)$ about $x_0$, show that for small displacements
+    $\xi = x - x_0$ the motion is governed by the equation
+    $\ddot{\xi} + \omega_0^2\,\xi = 0$,
+    and identify $\omega_0$ in terms of $V''(x_0)$ and the mass $m$.
+  \item Explain why all higher-order terms in the Taylor expansion may be neglected for
+    sufficiently small amplitudes and state clearly when this approximation breaks down.
+  \item For the specific potential $V(x) = V_0\bigl(e^{-2\alpha x} - 2e^{-\alpha x}\bigr)$
+    (Morse potential), locate the equilibrium position $x_0$ and determine the small-oscillation
+    angular frequency $\omega_0$ in terms of $V_0$, $\alpha$ and $m$.
+\end{enumerate}
+\qinfo{8}{Hard}{Morin \S1.1.1}
+
+%── Q2 ─────────────────────────────────────────────────────────────────────────
+\question{6}{Hard}{Morin Ch.1 §1.1.2}
+A particle of mass $m$ is attached to a horizontal spring of stiffness $k$ and executes
+SHM with amplitude $A$.
+
+\begin{center}
+  \includegraphics[width=0.60\linewidth]{../figures/ch1_q2_spring_mass.pdf}
+\end{center}
+
+The particle is released from rest at $x = A/2$ at $t = 0$.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Write the most general solution $x(t) = A\cos(\omega_0 t + \phi)$ and determine
+    $A$ and $\phi$ from the given initial conditions.
+    Express the amplitude in terms of the initial displacement.
+  \item Demonstrate, using dimensional analysis alone, that the period $T$ must be
+    independent of $A$ and proportional to $\sqrt{m/k}$.
+  \item Show that the total mechanical energy is $E = \tfrac{1}{2}kA^2$ and is therefore
+    independent of $\omega_0$.
+    At what position does the kinetic energy equal the potential energy?
+\end{enumerate}
+\qinfo{6}{Hard}{Morin \S1.1.2--1.1.4}
+
+%── Q3 ─────────────────────────────────────────────────────────────────────────
+\question{7}{Very Hard}{Morin Ch.1 §1.1.3}
+The phase-space portrait of an undamped harmonic oscillator is shown below.
+
+\begin{center}
+  \includegraphics[width=0.48\linewidth]{../figures/ch1_q3_phase_space.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Show that the trajectory in the $(x,\dot{x})$ plane is an ellipse and determine its
+    semi-axes in terms of $A$ and $\omega_0$.
+  \item A second particle starts from rest at $x = A$ but the spring constant is replaced by
+    $k' = 4k$. On the same axes, sketch (without calculating) the new phase-space trajectory
+    and justify your sketch.
+  \item Show that the area enclosed by the phase-space ellipse equals $\pi E / \nu$, where
+    $E$ is the total energy and $\nu = \omega_0/(2\pi)$ is the oscillation frequency.
+    Explain the connection of this result to the adiabatic invariant $J = \oint p\,dq$.
+\end{enumerate}
+\qinfo{7}{Very Hard}{Morin \S1.1.3--1.1.5; Crawford Ch.1}
+
+%── Q4 ─────────────────────────────────────────────────────────────────────────
+\question{8}{Very Hard}{Morin Ch.1 §1.2}
+The three graphs below show the displacement $x(t)$ of an oscillator with natural frequency
+$\omega_0 = 2\,\mathrm{rad\,s^{-1}}$ under three different damping conditions.
+
+\begin{center}
+  \includegraphics[width=0.88\linewidth]{../figures/ch1_q4_damped_envelopes.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item For the underdamped case with $\gamma = 0.5\,\mathrm{s^{-1}}$, write the solution
+    $x(t) = Ae^{-\gamma t/2}\cos(\omega_d t + \phi)$ and calculate the damped angular
+    frequency $\omega_d$ to three significant figures.
+  \item Derive the condition $\gamma = 2\omega_0$ for critical damping starting from the
+    auxiliary equation of $\ddot{x} + \gamma\dot{x} + \omega_0^2 x = 0$.
+    Show that the critically damped solution with $x(0) = x_0$, $\dot{x}(0) = 0$ is
+    $x(t) = x_0(1 + \omega_0 t)\,e^{-\omega_0 t}$.
+  \item Show that, for large $t$, the critically damped solution returns to equilibrium
+    faster than the overdamped solution (with the same $\omega_0$ and initial conditions),
+    by proving that $\mu_2 < \omega_0$ where $\mu_2 = \tfrac{\gamma}{2} - \sqrt{(\gamma/2)^2 - \omega_0^2}$.
+\end{enumerate}
+\qinfo{8}{Very Hard}{Morin \S1.2.1--1.2.3}
+
+%── Q5 ─────────────────────────────────────────────────────────────────────────
+\question{7}{Hard}{Morin Ch.1 §1.3}
+The resonance amplitude response $A(\omega)$ for a driven, damped oscillator with
+$\omega_0 = 1\,\mathrm{rad\,s^{-1}}$ and driving force amplitude $F_d/m = 1\,\mathrm{m\,s^{-2}}$
+is plotted for four values of $Q$ below.
+
+\begin{center}
+  \includegraphics[width=0.62\linewidth]{../figures/ch1_q5_resonance_amplitude.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Show that the amplitude is
+    $A(\omega) = \dfrac{F_d/m}{\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}}$
+    and find the driving frequency $\omega_{\rm res}$ at which $A$ is maximised.
+    Show that $\omega_{\rm res} = \sqrt{\omega_0^2 - \gamma^2/2}$ and hence that
+    $\omega_{\rm res} < \omega_0$.
+  \item Demonstrate that for high-$Q$ systems ($\gamma \ll \omega_0$) the peak amplitude
+    is approximately $A_{\rm res} \approx QF_d/(m\omega_0^2)$.
+  \item An oscillator has $\omega_0 = 1000\,\mathrm{rad\,s^{-1}}$, $Q = 50$ and
+    $F_d/m = 0.4\,\mathrm{m\,s^{-2}}$.
+    Calculate (i)~$\gamma$, (ii)~$A_{\rm res}$, and (iii)~the full-width at half-maximum
+    (FWHM) of the power peak.
+\end{enumerate}
+\qinfo{7}{Hard}{Morin \S1.3.1--1.3.2}
+
+\newpage
+
+%── Q6 ─────────────────────────────────────────────────────────────────────────
+\question{7}{Hard}{Morin Ch.1 §1.1.6}
+A rigid, irregular body of mass $M$ is pivoted at a point that is a distance $d$ from its
+centre of mass~(CM), as illustrated below.
+
+\begin{center}
+  \includegraphics[width=0.38\linewidth]{../figures/ch1_q6_physical_pendulum.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Show that for small angular displacements $\theta$ the torque equation gives
+    SHM with $\omega_0 = \sqrt{Mgd/I_{\rm pivot}}$, where $I_{\rm pivot}$ is the moment
+    of inertia about the pivot.
+  \item Using the parallel-axis theorem $I_{\rm pivot} = I_{\rm CM} + Md^2$, express the
+    period as $T = 2\pi\sqrt{L_{\rm eff}/g}$ and identify the effective pendulum length
+    $L_{\rm eff}$.
+    Determine the value of $d$ (in terms of $I_{\rm CM}$ and $M$) that minimises $T$.
+  \item A uniform rod of mass $M$ and length $L$ is pivoted at a distance $d$ from one end.
+    Show that $T$ is minimised when $d = L/\sqrt{12}$ from the centre of mass and calculate
+    the corresponding minimum period.
+\end{enumerate}
+\qinfo{7}{Hard}{Morin \S1.1.6; Crawford oscillations ch.}
+
+%── Q7 ─────────────────────────────────────────────────────────────────────────
+\question{8}{Very Hard}{Morin Ch.1 §1.3; Crawford}
+The figure below shows a series RLC circuit driven by an EMF
+$\mathcal{E}(t) = \mathcal{E}_0\cos\omega t$.
+
+\begin{center}
+  \includegraphics[width=0.60\linewidth]{../figures/ch1_q7_rlc_circuit.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Apply Kirchhoff's voltage law to show that the charge $q(t)$ satisfies
+    $L\ddot{q} + R\dot{q} + q/C = \mathcal{E}_0\cos\omega t$.
+    Identify the mechanical analogues of $L$, $R$, $1/C$ and $\mathcal{E}_0$.
+  \item Using the complex-amplitude method, show that the steady-state current amplitude is
+    $I_0 = \mathcal{E}_0/|Z|$ where the impedance is
+    $Z = R + i(\omega L - 1/\omega C)$.
+    At what angular frequency $\omega_{\rm res}$ does $|Z|$ reach its minimum?
+  \item For $L = 10\,\mathrm{mH}$, $C = 100\,\mu\mathrm{F}$, $R = 2\,\Omega$ and
+    $\mathcal{E}_0 = 5\,\mathrm{V}$:
+    compute $\omega_{\rm res}$, $I_0^{\rm max}$, $Q_{\rm circuit}$ and the FWHM of the
+    resonance peak in~Hz.
+\end{enumerate}
+\qinfo{8}{Very Hard}{Morin \S1.3; Crawford Ch.4}
+
+%── Q8 ─────────────────────────────────────────────────────────────────────────
+\question{6}{Hard}{Morin Ch.1 §1.1; Crawford}
+Two identical masses $m$, each connected to walls and to each other by identical springs of
+stiffness $k$ as shown below, are set in motion.
+
+\begin{center}
+  \includegraphics[width=0.78\linewidth]{../figures/ch1_q8_two_mass_spring.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Write down the equations of motion for $x_1(t)$ and $x_2(t)$ and show that the
+    normal-mode frequencies satisfy $\omega^2 = k/m$ and $\omega^2 = 3k/m$.
+  \item For the mode with $\omega^2 = 3k/m$, identify the direction of motion of each mass
+    and explain why the coupling spring is stretched further in this mode.
+  \item The system is released from rest with $x_1(0) = A$, $x_2(0) = 0$.
+    Express the subsequent motion as a superposition of the two normal modes and
+    write explicit formulas for $x_1(t)$ and $x_2(t)$.
+\end{enumerate}
+\qinfo{6}{Hard}{Morin Ch.2 preview; Crawford normal modes}
+
+%── Q9 ─────────────────────────────────────────────────────────────────────────
+\question{7}{Very Hard}{Morin Ch.1 §1.3.3}
+The normalised average driving power
+$f(\omega) = \dfrac{\gamma^2\omega^2}{(\omega_0^2-\omega^2)^2 + \gamma^2\omega^2}$
+is plotted below for three values of $Q = \omega_0/\gamma$.
+
+\begin{center}
+  \includegraphics[width=0.62\linewidth]{../figures/ch1_q9_power_lorentzian.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Show that $f(\omega)$ reaches its maximum value of unity at $\omega = \omega_0$,
+    not at $\omega_{\rm res}$ (the amplitude peak), and explain the physical distinction.
+  \item Prove that the FWHM of the power peak equals $\gamma$ exactly, independent of
+    any further approximations, and hence that $\text{FWHM} = \omega_0/Q$.
+  \item Show that, while the peak height of $\langle P\rangle$ is proportional to $1/\gamma$
+    and the width is proportional to $\gamma$, the \emph{area} under the curve
+    $\int_0^\infty \langle P\rangle\,d\omega$ is independent of $\gamma$.
+    Evaluate this area.
+\end{enumerate}
+\qinfo{7}{Very Hard}{Morin \S1.3.3}
+
+%── Q10 ────────────────────────────────────────────────────────────────────────
+\question{5}{Hard}{Morin Ch.1 §1.1.6}
+A torsion pendulum consists of a rigid disk of moment of inertia $I$ suspended by a
+wire of torsional stiffness $\kappa$ (restoring torque $= -\kappa\theta$), as shown below.
+
+\begin{center}
+  \includegraphics[width=0.38\linewidth]{../figures/ch1_q10_torsion.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Show that the oscillation frequency is $\omega_0 = \sqrt{\kappa/I}$ and write
+    the general solution $\theta(t)$.
+  \item A circular disk of radius $R = 0.15\,\mathrm{m}$ and mass $M = 0.8\,\mathrm{kg}$
+    oscillates with period $T = 3.0\,\mathrm{s}$.
+    Determine the torsional stiffness $\kappa$.
+  \item If the wire is replaced by one of double the stiffness but the disk is enlarged to
+    twice the radius (and the same surface density), by what factor does the period change?
+\end{enumerate}
+\qinfo{5}{Hard}{Morin \S1.1.6}
+
+\newpage
+
+%── Q11 ────────────────────────────────────────────────────────────────────────
+\question{7}{Hard}{Morin Ch.1 §1.1.7; Crawford Ch.4}
+An LC circuit has inductance $L$ and capacitance $C$.
+The right panel below shows the charge $q(t) = Q_0\cos(\omega_0 t)$.
+
+\begin{center}
+  \includegraphics[width=0.80\linewidth]{../figures/ch1_q11_lc_oscillation.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Starting from energy conservation ($U_L + U_C = \mathrm{const}$), derive the
+    governing equation $L\ddot{q} + q/C = 0$ and hence $\omega_0 = 1/\sqrt{LC}$.
+  \item Show that the total electromagnetic energy $U = Q_0^2/(2C)$ is constant (time-averaged)
+    and that it oscillates between purely electric and purely magnetic forms at frequency $2\omega_0$.
+  \item For $L = 50\,\mu\mathrm{H}$ and $C = 200\,\mathrm{pF}$, calculate
+    (i)~$\omega_0$, (ii)~$f_0$, and (iii)~the peak current if $Q_0 = 10\,\mathrm{nC}$.
+    Identify the mechanical analogue quantities.
+\end{enumerate}
+\qinfo{7}{Hard}{Morin \S1.1.7; Crawford Ch.4}
+
+%── Q12 ────────────────────────────────────────────────────────────────────────
+\question{8}{Very Hard}{Morin Ch.1 §1.2.2}
+The figure below shows the displacement of an underdamped oscillator with $Q = 8$ and
+natural angular frequency $\omega_0 = 2\pi\,\mathrm{rad\,s^{-1}}$.
+
+\begin{center}
+  \includegraphics[width=0.68\linewidth]{../figures/ch1_q12_q_factor_decay.pdf}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Show that the amplitude decays by a factor $e^{-\pi/Q}$ per oscillation cycle, and
+    hence that after $Q/\pi$ cycles the amplitude has decreased to $e^{-1} \approx 36.8\%$
+    of its initial value.
+  \item Derive the two steady-state $Q$-interpretations: (i)~$Q = \omega_0/\gamma$ and
+    (ii)~$Q =$ (energy stored)/(energy dissipated per radian).
+    Show these are equivalent.
+  \item An underdamped oscillator has $\omega_0 = 500\,\mathrm{rad\,s^{-1}}$ and
+    $\gamma = 10\,\mathrm{s^{-1}}$.
+    Find (i)~$Q$, (ii)~the number of complete oscillations until amplitude falls to $1\%$
+    of its initial value, and (iii)~the phase angle $\phi$ of the steady-state response
+    when driven at $\omega = 0.95\,\omega_0$.
+\end{enumerate}
+\qinfo{8}{Very Hard}{Morin \S1.2.2, \S1.3.2}
+
+%── Q13 ────────────────────────────────────────────────────────────────────────
+\question{5}{Hard}{Morin Ch.1 §1.3.1}
+A damped, driven oscillator satisfies
+$\ddot{x} + \gamma\dot{x} + \omega_0^2 x = F\cos\omega t$
+with $m = 1\,\mathrm{kg}$.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+  \item Explain carefully why the particular (steady-state) solution carries no free constants
+    and therefore cannot satisfy arbitrary initial conditions on its own.
+    What role does the homogeneous (transient) solution play?
+  \item For $\omega_0 = 10\,\mathrm{rad\,s^{-1}}$, $\gamma = 2\,\mathrm{s^{-1}}$ and
+    $F = 5\,\mathrm{m\,s^{-2}}$, the oscillator starts from rest at the origin.
+    Write the complete solution $x(t) = x_p(t) + x_h(t)$ and evaluate the two free
+    constants using the given initial conditions.
+  \item Show that for $t \gg 1/\gamma$ the total solution approaches the particular solution
+    regardless of initial conditions, and estimate the time required for the transient to
+    decay to $1\%$ of its initial amplitude.
+\end{enumerate}
+\qinfo{5}{Hard}{Morin \S1.3.1}
+
+%══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section*{Answer Key — Chapter 1}
+\addcontentsline{toc}{section}{Answer Key}
+%══════════════════════════════════════════════════════════════════════════════
+
+\renewcommand{\arraystretch}{1.4}
+
+\noindent
+\begin{tabular}{@{}p{0.06\linewidth} p{0.88\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Answer / Solution Hint} \\
+\midrule
+1(a) & $\omega_0 = \sqrt{V''(x_0)/m}$.\; Taylor: $V'(x_0)=0$ (minimum); $V(x) \approx V(x_0) + \tfrac{1}{2}V''(x_0)\xi^2$; $F = -V'(x) = -V''(x_0)\xi$; hence $m\ddot{\xi} = -V''(x_0)\xi$. \\
+1(b) & Higher-order terms are $O(\xi^3)$ versus $O(\xi^2)$; ratio $\to 0$ as $\xi \to 0$. Breaks down when $|\xi|$ is not small compared to the curvature length $\sqrt{V''/V'''}$. \\
+1(c) & Morse: $V(x)=V_0(e^{-2\alpha x}-2e^{-\alpha x})=V_0(u^2-2u)$ where $u=e^{-\alpha x}$; minimum at $u=1$, i.e.\ $x_0=0$. $V''(0)=V_0(4\alpha^2-2\alpha^2)=2V_0\alpha^2$; $\omega_0=\alpha\sqrt{2V_0/m}$. \\
+\midrule
+2(a) & $x(0)=A/2$, $\dot{x}(0)=0$: $\phi = 0$, amplitude $= A/2$; $x(t) = \tfrac{A}{2}\cos\omega_0 t$. \\
+2(b) & $[\,T\,] = \mathrm{s}$; only $\sqrt{m/k}$ has units of time; $A$ is dimensionless relative to reference length. \\
+2(c) & $E = \tfrac{1}{2}m\omega_0^2 A^2 = \tfrac{1}{2}kA^2$. $KE = PE$ at $x = \pm A/\sqrt{2}$. \\
+\midrule
+3(a) & Ellipse semi-axes: $a = A$ (along $x$), $b = A\omega_0$ (along $\dot{x}$). \\
+3(b) & Same amplitude $A$ but $\omega_0' = 2\omega_0$, so semi-axis along $\dot{x}$ doubles; ellipse is taller/narrower. \\
+3(c) & Area $= \pi A(A\omega_0) = \pi A^2\omega_0 = 2\pi E/\omega_0 = \pi E/\nu$. Adiabatic invariant $J = \oint p\,dq = 2\pi m\nu A^2 = E/\nu$ (times $2\pi$ depending on convention). \\
+\midrule
+4(a) & $\omega_d = \sqrt{\omega_0^2 - \gamma^2/4} = \sqrt{4 - 0.0625} \approx 1.969\,\mathrm{rad\,s^{-1}}$. \\
+4(b) & Auxiliary eq: $\alpha^2 + \gamma\alpha + \omega_0^2 = 0$; repeated root iff discriminant $= 0 \Rightarrow \gamma^2 = 4\omega_0^2$. Critical: $x = (C_1 + C_2 t)e^{-\omega_0 t}$; ICs $x(0)=x_0$, $\dot{x}(0)=0 \Rightarrow C_1=x_0$, $C_2=x_0\omega_0$. \\
+4(c) & $\mu_2 = \gamma/2 - \sqrt{(\gamma/2)^2 - \omega_0^2}$; for $\gamma > 2\omega_0$: let $\gamma = 2\omega_0 + \epsilon$; then $\mu_2 < \omega_0$ follows from the inequality $\sqrt{(\gamma/2)^2-\omega_0^2} > \gamma/2 - \omega_0$. \\
+\midrule
+5(a) & $dA^{-2}/d\omega^2 = 0 \Rightarrow \omega_{\rm res}^2 = \omega_0^2 - \gamma^2/2$; always $< \omega_0$. \\
+5(b) & At $\omega_{\rm res} \approx \omega_0$ (high $Q$): $A \approx F\!/(\gamma\omega_0) = QF/(m\omega_0^2)$. \\
+5(c) & $\gamma = 20\,\mathrm{rad\,s^{-1}}$;\; $A_{\rm res} = 50\times0.4/10^6 = 2\times10^{-5}\,\mathrm{m}$;\; FWHM $=\gamma/(2\pi) \approx 3.18\,\mathrm{Hz}$. \\
+\midrule
+6(a) & Torque $= -Mgd\sin\theta \approx -Mgd\theta$; $I_{\rm pivot}\ddot\theta = -Mgd\theta$; $\omega_0^2 = Mgd/I_{\rm pivot}$. \\
+6(b) & $L_{\rm eff} = I_{\rm pivot}/(Md) = (I_{\rm CM} + Md^2)/(Md)$; minimise over $d$: $dL_{\rm eff}/dd = 0 \Rightarrow d = \sqrt{I_{\rm CM}/M}$. \\
+6(c) & $I_{\rm CM} = ML^2/12$; $d_{\rm min} = L\sqrt{1/12} = L/(2\sqrt{3})$; $L_{\rm eff}^{\rm min} = L/\sqrt{3}$; $T_{\rm min} = 2\pi\sqrt{L/(\sqrt{3}\,g)}$. \\
+\midrule
+7(a) & KVL: $L\ddot{q} + R\dot{q} + q/C = \mathcal{E}_0\cos\omega t$; analogues: $L\leftrightarrow m$, $R\leftrightarrow b$, $1/C \leftrightarrow k$, $\mathcal{E}_0 \leftrightarrow F_d$. \\
+7(b) & Complex phasor: $Z = R + i(\omega L - 1/\omega C)$; $|Z|$ min at $\omega_{\rm res} = 1/\sqrt{LC}$. \\
+7(c) & $\omega_{\rm res} = 1/\sqrt{10^{-2}\times10^{-4}} = 1000\,\mathrm{rad\,s^{-1}}$;\; $I_0^{\rm max} = 5/2 = 2.5\,\mathrm{A}$;\; $Q = \omega_0 L/R = 5$;\; FWHM $= \omega_0/(2\pi Q) \approx 31.8\,\mathrm{Hz}$. \\
+\midrule
+8(a) & EOM: $m\ddot{x}_1 = -kx_1 + k(x_2-x_1)$, $m\ddot{x}_2 = -k(x_2-x_1) - kx_2$. Try $e^{i\omega t}$: matrix eigenvalue problem; $\omega^2 = k/m$ (in-phase mode) and $\omega^2 = 3k/m$ (out-of-phase). \\
+8(b) & Out-of-phase: $x_1 = -x_2$; coupling spring is compressed/extended by $2|x|$; restoring force is $3k|x|$. \\
+8(c) & $x_1(t) = \tfrac{A}{2}[\cos\omega_1 t + \cos\omega_2 t]$; $x_2(t) = \tfrac{A}{2}[\cos\omega_1 t - \cos\omega_2 t]$ where $\omega_1=\sqrt{k/m}$, $\omega_2=\sqrt{3k/m}$. \\
+\midrule
+9(a) & $df/d\omega = 0 \Rightarrow \omega = \omega_0$; power peak because $f(\omega_0) = 1$; amplitude peaks slightly below $\omega_0$ (as $\omega_{\rm res}^A < \omega_0$) because A includes a $(\omega^2)^{-1}$ factor. \\
+9(b) & $f = 1/2$ when $(\omega_0^2-\omega^2)^2 = \gamma^2\omega^2 \Rightarrow \omega_0^2-\omega^2 = \pm\gamma\omega$; two roots differ by $\gamma$; FWHM~$= \gamma = \omega_0/Q$. \\
+9(c) & $\langle P\rangle = (F_d^2/2\gamma m)f(\omega)$; area $= (F_d^2/2\gamma m)\int_0^\infty f\,d\omega = \pi F_d^2/(4m)$ (independent of $\gamma$; evaluate by residues or substitution). \\
+\midrule
+10(a) & $I\ddot\theta = -\kappa\theta$; $\omega_0 = \sqrt{\kappa/I}$; $\theta(t) = \Theta\cos(\omega_0 t + \phi)$. \\
+10(b) & $I = MR^2/2 = 0.009\,\mathrm{kg\,m^2}$; $T = 2\pi/\omega_0 \Rightarrow \kappa = 4\pi^2 I/T^2 \approx 3.95\times10^{-2}\,\mathrm{N\,m\,rad^{-1}}$. \\
+10(c) & $\kappa' = 2\kappa$; $R' = 2R \Rightarrow M' = 4M \Rightarrow I' = M'(R')^2/2 = 8I$; $T' = 2\pi\sqrt{I'/\kappa'} = 2\pi\sqrt{4I/\kappa} = 2T$; period doubles. \\
+\midrule
+11(a) & $U_C = q^2/(2C)$, $U_L = L\dot{q}^2/2$; $d(U_L+U_C)/dt = 0 \Rightarrow L\ddot{q} + q/C = 0$; $\omega_0 = 1/\sqrt{LC}$. \\
+11(b) & $U_C = Q_0^2\cos^2(\omega_0 t)/(2C)$; $U_L = Q_0^2\sin^2(\omega_0 t)/(2C)$; sum $= Q_0^2/(2C)$ = const. Each oscillates at $2\omega_0$. \\
+11(c) & $\omega_0 = 1/\sqrt{50\times10^{-6}\times200\times10^{-12}} = 10^7\,\mathrm{rad\,s^{-1}}$;\; $f_0 \approx 1.59\,\mathrm{MHz}$;\; $I_{\rm peak} = Q_0\omega_0 = 10^{-8}\times10^7 = 0.1\,\mathrm{A}$. \\
+\midrule
+12(a) & After one cycle $T_d$: $e^{-\gamma T_d/2} = e^{-\gamma\pi/\omega_d} \approx e^{-\pi\gamma/\omega_0} = e^{-\pi/Q}$. After $n$ cycles: $e^{-n\pi/Q}$; $n = Q/\pi$ gives factor $e^{-1}$. \\
+12(b) & (i)~$Q = \omega_0/\gamma$; (ii) energy $\propto A^2 \propto e^{-\gamma t}$; $\Delta E$ per radian $= E\gamma/\omega_0$; ratio $= \omega_0/\gamma = Q$. \\
+12(c) & $Q = 500/10 = 50$. Amplitude to $1\%$: $e^{-\gamma t/2}=0.01 \Rightarrow t=2\ln100/\gamma \approx 0.921\,\mathrm{s}$; cycles $\approx t\cdot f_0 \approx 73$. Phase at $\omega=0.95\omega_0$: $\tan\phi=-\gamma\omega/(\omega_0^2-\omega^2)=-10\times475/(500^2-475^2)=-4750/24375\approx-0.195$; $\phi\approx-11.0°$. \\
+\midrule
+13(a) & Particular solution determined by $\omega_0,\gamma,F,\omega$—no free constants. Homogeneous solution $x_h$ (two free constants) absorbs initial conditions. \\
+13(b) & $\omega_d = \sqrt{100-1} \approx 9.95\,\mathrm{rad\,s^{-1}}$; $\omega_{\rm res}=\sqrt{100-2}=9.90\,\mathrm{rad\,s^{-1}}$; find $A_p,\phi_p$ from formulas; set $x(0)=0,\dot x(0)=0$ to find $A_h,\phi_h$. \\
+13(c) & Transient amplitude $\propto e^{-\gamma t/2}=e^{-t}$; $1\%$ of initial: $e^{-t}=0.01 \Rightarrow t \approx 4.6\,\mathrm{s}$. \\
+\bottomrule
+\end{tabular}
+
+\bigskip\bigskip
+\noindent
+\textbf{Difficulty summary:} \,
+Hard (H):~Q2, Q5, Q6, Q8, Q10, Q11, Q13\;—\;7 questions.\quad
+Very Hard (VH):~Q1, Q3, Q4, Q7, Q9, Q12\;—\;6 questions.\\[2pt]
+\textbf{Total:} 13 questions,\; 91 marks.
+
+\bigskip
+\noindent\rule{\linewidth}{0.4pt}\\[2pt]
+{\small\textit{%
+  Primary reference: D.~Morin, \textit{Waves}, Harvard (pre-publication draft), Chapter~1.\\
+  Companion reference: F.~S.~Crawford, \textit{Berkeley Physics Course, Vol.~3: Waves},
+  McGraw-Hill, 1968.\\
+  Questions are independently worded adaptations of standard oscillation problems
+  at the IIT Delhi Minor/Major examination level.
+  No claim of official IIT Delhi institutional publication or endorsement is made.
+}}
+
+\end{document}

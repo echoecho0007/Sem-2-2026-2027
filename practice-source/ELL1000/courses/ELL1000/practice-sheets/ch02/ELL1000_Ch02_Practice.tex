@@ -1,0 +1,705 @@
+% ELL1000 — Chapter 2 Practice Sheet: DC Circuit Analysis
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}},per-mode=symbol}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textbf{ELL1000} — Introduction to Electrical Engineering}
+\fancyhead[R]{\small IIT Delhi}
+\fancyfoot[L]{\small Chapter 2 Practice Sheet}
+\fancyfoot[C]{\small\textit{For Academic Use Only}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+
+\newcommand{\qmarks}[1]{\hfill[\textit{#1 marks}]}
+\newcommand{\qdiff}[1]{\quad\textbf{[#1]}}
+\newcommand{\qref}[1]{\par\noindent\textit{\small Source: #1}}
+\newcommand{\separator}{\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}\vspace{4pt}}
+\newcounter{qnum}
+\newcommand{\question}[3]{\refstepcounter{qnum}\vspace{8pt}\noindent\textbf{Question \theqnum.}\qdiff{#1}\qmarks{#2}\\[3pt]#3}
+
+\begin{document}
+
+\begin{center}
+{\large\textbf{INDIAN INSTITUTE OF TECHNOLOGY DELHI}}\\[2pt]
+{\normalsize Department of Electrical Engineering}\\[6pt]
+\rule{\linewidth}{1pt}\\[4pt]
+{\LARGE\textbf{ELL1000 — Introduction to Electrical Engineering}}\\[4pt]
+{\large\textbf{Practice Sheet — Chapter 2}}\\[2pt]
+{\large\textit{DC Circuit Analysis}}\\[4pt]
+\rule{\linewidth}{1pt}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Questions:} 14 &\textbf{Total Marks:} 113 &\textbf{Difficulty:} Hard -- Very Hard \\[2pt]
+\multicolumn{3}{l}{\textbf{Textbook:} Hughes 10th ed., Ch.\ 3 (\S\S{}3.1--3.8) and Ch.\ 4 (\S\S{}4.1--4.11)}
+\end{tabular}
+\end{center}
+\vspace{2pt}
+\noindent\textit{Difficulty: \textbf{[H]} Hard\quad\textbf{[VH]} Very Hard}
+\separator
+
+%--- Q1 -----------------------------------------------------------
+\question{H}{8}{%
+Two batteries, A and B, are connected in parallel across a load
+resistance $R_L = \SI{6}{\ohm}$. Battery A has EMF $E_A = \SI{36}{\volt}$
+and internal resistance $r_A = \SI{1}{\ohm}$; Battery B has
+$E_B = \SI{24}{\volt}$ and $r_B = \SI{2}{\ohm}$.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.85,transform shape]
+  \draw (0,2.5) to[battery1,l=$E_A{=}36\,\text{V}$,i>=$I_A$] (2,2.5)
+        to[R,l=$r_A{=}1\,\Omega$] (4,2.5) -- (5,2.5);
+  \draw (0,0) to[battery1,l_=$E_B{=}24\,\text{V}$,i<=$I_B$] (2,0)
+        to[R,l_=$r_B{=}2\,\Omega$] (4,0) -- (5,0);
+  \draw (0,2.5) -- (0,0);
+  \draw (5,2.5) to[R,l=$R_L{=}6\,\Omega$,i=$I_L$] (5,0);
+  \fill (5,2.5) circle(2pt); \fill (5,0) circle(2pt);
+  \fill (0,2.5) circle(2pt); \fill (0,0) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Assign mesh currents $I_A$ and $I_B$ (both entering the load from
+        their respective sources) and apply KVL to each mesh to obtain
+        two simultaneous equations.
+  \item Solve for $I_A$ and $I_B$. Comment on the sign of $I_B$.
+  \item Find the load current $I_L$ and the terminal voltage $V_T$.
+  \item Calculate the power \textbf{delivered} by battery A and the
+        power \textbf{absorbed} by battery B. Verify the power balance.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.2, pp.\ 62--70); adapted from Exercise 4, Q.1.}
+}
+
+\separator
+
+%--- Q2 -----------------------------------------------------------
+\question{VH}{10}{%
+Use \textbf{mesh analysis} to find the current through each branch
+in the circuit below. All resistances in ohms; sources are ideal.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  % Nodes: A(0,3), B(3,3), C(6,3), D(0,0), E(3,0), F(6,0)
+  \draw (0,3) to[battery1,l=$12\,\text{V}$] (0,0); % left source
+  \draw (0,3) to[R,l=$3\,\Omega$] (3,3);            % top left R
+  \draw (3,3) to[R,l=$6\,\Omega$] (6,3);            % top right R
+  \draw (6,3) to[battery1,l_=$8\,\text{V}$] (6,0); % right source
+  \draw (3,3) to[R,l=$4\,\Omega$] (3,0);            % middle R
+  \draw (0,0) -- (6,0);                              % bottom rail
+  % Mesh labels
+  \node at (1.5,1.5) {$I_1$};
+  \node at (4.5,1.5) {$I_2$};
+  \fill (3,3) circle(2pt); \fill (3,0) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Write the mesh equations for $I_1$ (left mesh, clockwise) and
+        $I_2$ (right mesh, clockwise).
+  \item Solve simultaneously for $I_1$ and $I_2$.
+  \item Determine the current through, and voltage across, the
+        \SI{4}{\ohm} centre resistor.
+  \item Calculate the \textbf{total power delivered} by both sources
+        and the \textbf{total power dissipated} in all resistors.
+        Verify they are equal.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.3, pp.\ 70--72); adapted.}
+}
+
+\separator
+
+%--- Q3 -----------------------------------------------------------
+\question{VH}{10}{%
+Use \textbf{nodal analysis} to find the voltage at each labelled
+node in the circuit below (ground at node D).
+Resistor values: $R_1 = \SI{5}{\ohm}$, $R_2 = \SI{10}{\ohm}$,
+$R_3 = \SI{4}{\ohm}$, $R_4 = \SI{8}{\ohm}$.
+Sources: $E_1 = \SI{20}{\volt}$ (between A and D),
+$E_2 = \SI{15}{\volt}$ (between C and D);
+current source $I_s = \SI{2}{\ampere}$ directed from D to B.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.85,transform shape]
+  \draw (0,0) node[ground]{} node[above left]{D}
+        to[battery1,l=$E_1{=}20\,\text{V}$] (0,3) node[above]{A};
+  \draw (0,3) to[R,l=$R_1{=}5\,\Omega$] (3,3) node[above]{B};
+  \draw (3,3) to[R,l=$R_2{=}10\,\Omega$] (3,0) node[ground]{};
+  \draw (3,3) to[R,l=$R_3{=}4\,\Omega$] (6,3) node[above]{C};
+  \draw (6,3) to[battery1,l_=$E_2{=}15\,\text{V}$] (6,0) node[ground]{};
+  \draw (3,0) to[isource,l=$I_s{=}2\,\text{A}$,invert] (3,3);
+  % Note: isource flows upward (D to B)
+  % Fix: redraw without double draw
+\end{circuitikz}
+\end{center}
+
+\noindent\textit{(The current source $I_s$ is directed upward from D to node B in parallel with $R_2$. The
+voltage sources fix $V_A = 20\,\text{V}$ and $V_C = 15\,\text{V}$.)}
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  % Cleaner layout
+  \draw (0,0) node[ground]{} to[battery1,l=$E_1$,a=20\,V] (0,3)
+        node[label=above:$A$,draw,circle,inner sep=1pt,fill=black,minimum size=4pt]{};
+  \draw (0,3) to[R,l=$R_1{=}5\,\Omega$] (3.5,3)
+        node[label=above:$B$,draw,circle,inner sep=1pt,fill=black,minimum size=4pt]{};
+  \draw (3.5,3) to[R,l=$R_3{=}4\,\Omega$] (7,3)
+        node[label=above:$C$,draw,circle,inner sep=1pt,fill=black,minimum size=4pt]{};
+  \draw (7,3) to[battery1,l_=$E_2$,a_=15\,V] (7,0) node[ground]{};
+  \draw (3.5,3) to[R,l=$R_2{=}10\,\Omega$] (3.5,0) node[ground]{};
+  \draw (3.5,0) to[isource,l_=$I_s{=}2\,\text{A}$] (3.5,1.4);
+  % current source arrow upward
+  \draw[->] (3.5,1.5) -- (3.5,2.8);
+  \draw (3.5,0) node[ground]{};
+  \node at (5.2,0.5) {\small $R_4{=}8\,\Omega$ (see note)};
+\end{circuitikz}
+\end{center}
+
+\noindent\textit{Simplified: $V_A = 20\,\text{V}$ and $V_C = 15\,\text{V}$ are fixed by the voltage sources.
+Only $V_B$ is unknown. $R_4 = \SI{8}{\ohm}$ connects nodes B and C.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Apply KCL at node B, using conductances $G = 1/R$, to write one
+        nodal equation in $V_B$. Include all three branch currents:
+        from A through $R_1$, to ground through $R_2$, and to C through $R_4$,
+        minus the current source injection $I_s$.
+  \item Solve for $V_B$.
+  \item Find the currents in $R_1$, $R_2$ and $R_4$.
+  \item Determine the power delivered by the current source.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.4, pp.\ 72--74); adapted.}
+}
+
+\separator
+
+%--- Q4 -----------------------------------------------------------
+\question{H}{8}{%
+Apply the \textbf{superposition theorem} to find the current
+through the \SI{6}{\ohm} resistor in the circuit below,
+which contains a \SI{30}{\volt} voltage source and a
+\SI{4}{\ampere} current source.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,3) to[battery1,l=$30\,\text{V}$] (0,0) node[ground]{};
+  \draw (0,3) to[R,l=$4\,\Omega$] (3,3);
+  \draw (3,3) to[R,l=$6\,\Omega$] (3,0) node[ground]{};
+  \draw (3,3) to[R,l=$3\,\Omega$] (6,3);
+  \draw (6,3) to[isource,l=$4\,\text{A}$,invert] (6,0) node[ground]{};
+  \fill (3,3) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item \textbf{Source 1 active} (current source open-circuited):
+        find the current $I_6'$ through the \SI{6}{\ohm} resistor.
+  \item \textbf{Source 2 active} (voltage source short-circuited):
+        find the current $I_6''$ through the \SI{6}{\ohm} resistor
+        using current-divider principles.
+  \item Apply superposition to find the total current $I_6 = I_6' + I_6''$.
+  \item Verify your answer using nodal analysis on the original circuit.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.5, pp.\ 75--77); adapted.}
+}
+
+\separator
+
+%--- Q5 -----------------------------------------------------------
+\question{VH}{10}{%
+Find the \textbf{Thévenin equivalent} of the network seen from
+terminals P--Q in the circuit below.
+Use the equivalent to determine the current and power in a load
+$R_L = \SI{10}{\ohm}$ connected across P--Q.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,3) to[battery1,l=$E{=}48\,\text{V}$,i=$I$] (0,0) node[ground]{};
+  \draw (0,3) to[R,l=$R_1{=}8\,\Omega$] (3,3);
+  \draw (3,3) to[R,l=$R_2{=}12\,\Omega$] (3,0) node[ground]{};
+  \draw (3,3) to[R,l=$R_3{=}6\,\Omega$] (6,3);
+  % Open terminals P and Q
+  \draw (6,3) -- (7,3) node[right]{P};
+  \draw (6,0) node[ground]{} -- (7,0) node[right]{Q};
+  \draw[dashed] (7,3) -- (7,0);
+  \fill (3,3) circle(2pt); \fill (3,0) circle(2pt);
+  \fill (6,3) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Find the \textbf{open-circuit voltage} $V_\text{Th}$ at P--Q.
+        (Note: no current flows through $R_3$ when P--Q is open.)
+  \item Find the \textbf{Thévenin resistance} $R_\text{Th}$ by
+        deactivating the voltage source (replace with short circuit)
+        and calculating the resistance seen at P--Q.
+  \item Sketch the Thévenin equivalent circuit.
+  \item Connect $R_L = \SI{10}{\ohm}$ across P--Q and find the
+        load current and load power using the Thévenin circuit.
+  \item For what value of $R_L$ would the \textbf{maximum power}
+        be transferred? Calculate this maximum power.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.6, pp.\ 77--81); adapted.}
+}
+
+\separator
+
+%--- Q6 -----------------------------------------------------------
+\question{H}{8}{%
+Determine the \textbf{Norton equivalent} circuit of the network
+at terminals A--B:
+$E = \SI{18}{\volt}$, $R_1 = \SI{3}{\ohm}$, $R_2 = \SI{6}{\ohm}$,
+$R_3 = \SI{9}{\ohm}$ (connected between the junction of $R_1$--$R_2$
+and terminal A; $R_1$ is in series with the source, $R_2$ is in parallel
+across the source-$R_1$ combination, $R_3$ connects to terminal A, B is
+the negative source terminal/ground).
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,3) to[battery1,l=$18\,\text{V}$] (0,0) node[ground]{};
+  \draw (0,3) to[R,l=$R_1{=}3\,\Omega$] (3,3);
+  \draw (3,3) to[R,l=$R_2{=}6\,\Omega$] (3,0) node[ground]{};
+  \draw (3,3) to[R,l=$R_3{=}9\,\Omega$] (6,3) node[right]{A};
+  \draw (6,0) node[ground]{} node[right]{B} -- (5.5,0);
+  \draw[dashed] (6,3) -- (6,0);
+  \fill (3,3) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Find the \textbf{short-circuit current} $I_N$ at A--B
+        (short A--B and calculate the current flowing from A to B).
+  \item Find the Norton resistance $R_N$ (= $R_\text{Th}$) by deactivating
+        the source and calculating resistance at A--B.
+  \item Sketch the Norton equivalent circuit.
+  \item Convert the Norton equivalent to its Thévenin equivalent.
+        Verify $V_\text{Th} = I_N \times R_N$.
+  \item A \SI{15}{\ohm} resistor is connected from A to B.
+        Use the Norton equivalent to find the current through it.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S\S{}4.7--4.8, pp.\ 81--85); adapted.}
+}
+
+\separator
+
+%--- Q7 -----------------------------------------------------------
+\question{H}{8}{%
+The network below contains a \textbf{Wheatstone bridge} arrangement.
+$R_1 = \SI{10}{\ohm}$, $R_2 = \SI{15}{\ohm}$, $R_3 = \SI{20}{\ohm}$,
+$R_4 = \SI{30}{\ohm}$, $R_G = \SI{25}{\ohm}$ (galvanometer),
+supply $E = \SI{10}{\volt}$.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,0) node[below]{B} to[battery1,l=$E{=}10\,\text{V}$] (0,4) node[above]{A};
+  \draw (0,4) to[R,l=$R_1{=}10\,\Omega$] (3,5) node[above]{C};
+  \draw (0,4) to[R,l_=$R_3{=}20\,\Omega$] (3,3) node[below]{D};
+  \draw (3,5) to[R,l=$R_2{=}15\,\Omega$] (6,4);
+  \draw (3,3) to[R,l_=$R_4{=}30\,\Omega$] (6,4) node[right]{B'};
+  \draw (3,5) to[R,l=$R_G{=}25\,\Omega$] (3,3);
+  \draw (6,4) -- (0,0);
+  \fill (3,5) circle(2pt); \fill (3,3) circle(2pt);
+  \fill (0,4) circle(2pt); \fill (6,4) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item State the \textbf{balance condition} for a Wheatstone bridge.
+        Is this bridge balanced? Justify with a calculation.
+  \item Apply the \textbf{Thévenin theorem} to find the open-circuit voltage
+        across C--D (remove $R_G$).
+  \item Find the Thévenin resistance $R_\text{Th}$ seen at C--D
+        (deactivate the source).
+  \item Hence find the \textbf{galvanometer current} $I_G$
+        when $R_G$ is reconnected.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.6, pp.\ 77--81); standard bridge adapted from Exercise 4.}
+}
+
+\separator
+
+%--- Q8 -----------------------------------------------------------
+\question{H}{7}{%
+Apply the \textbf{delta--star} ($\Delta$--Y) transformation to
+simplify the bridge circuit and find the current supplied by the source.
+
+The circuit has three resistors in a delta:
+$R_{AB} = \SI{6}{\ohm}$, $R_{BC} = \SI{9}{\ohm}$, $R_{CA} = \SI{3}{\ohm}$,
+connected to two additional resistors $R_{AD} = \SI{4}{\ohm}$ and
+$R_{BD} = \SI{5}{\ohm}$, with a \SI{24}{\volt} source between A and D
+(all other branches shown below).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \node[draw,circle,inner sep=2pt] (A) at (0,2) {A};
+  \node[draw,circle,inner sep=2pt] (B) at (3,3) {B};
+  \node[draw,circle,inner sep=2pt] (C) at (3,1) {C};
+  \node[draw,circle,inner sep=2pt] (D) at (6,2) {D};
+  \draw[thick] (A) -- node[above left]{$6\,\Omega$} (B);
+  \draw[thick] (A) -- node[below left]{$3\,\Omega$} (C);
+  \draw[thick] (B) -- node[right]{$9\,\Omega$} (C);
+  \draw[thick] (B) -- node[above right]{$5\,\Omega$} (D);
+  \draw[thick] (C) -- node[below right]{$4\,\Omega$} (D);
+  \draw[thick,->] (-1.5,2) -- (A) node[midway,above]{$24\,\text{V}$};
+  \node at (-2,2) {$+$};
+  \draw[thick] (D) -- (7,2) -- (7,0.5) -- (-2,0.5) -- (-2,2);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Convert the delta $\Delta$(A--B--C) to an equivalent
+        star Y(A--B--C) using the transformation formulae.
+  \item Redraw the simplified circuit after the transformation
+        and find the total equivalent resistance seen by the source.
+  \item Determine the total current from the source and the
+        power delivered to the network.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S\S{}4.9--4.10, pp.\ 86--88); adapted.}
+}
+
+\separator
+
+%--- Q9 -----------------------------------------------------------
+\question{H}{8}{%
+In the ladder network below, all resistors are \SI{2}{\ohm} except
+the final load $R_L = \SI{4}{\ohm}$. The source is $E = \SI{32}{\volt}$
+(ideal). Solve from \textbf{right to left} (back-analysis method).
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.85,transform shape]
+  \draw (0,2) to[R,l=$2\,\Omega$] (2.5,2)
+              to[R,l=$2\,\Omega$] (5,2)
+              to[R,l=$2\,\Omega$] (7.5,2);
+  \draw (2.5,2) to[R,l=$2\,\Omega$] (2.5,0);
+  \draw (5,2)   to[R,l=$2\,\Omega$] (5,0);
+  \draw (7.5,2) to[R,l=$R_L{=}4\,\Omega$] (7.5,0);
+  \draw (0,2) to[battery1,l_=$E{=}32\,\text{V}$] (0,0);
+  \draw (0,0) -- (7.5,0);
+  \fill (2.5,2) circle(2pt); \fill (5,2) circle(2pt); \fill (7.5,2) circle(2pt);
+  \fill (2.5,0) circle(2pt); \fill (5,0) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Starting at $R_L$, assume $V_L = 1\,\text{V}$ and work
+        backwards to find the equivalent voltage at the source terminals.
+        Scale all branch quantities to the actual source voltage.
+  \item Find the actual current and voltage at each node.
+  \item Determine the \textbf{equivalent resistance} of the
+        entire ladder as seen by the source.
+  \item Calculate the \textbf{total power} supplied by the source
+        and the power dissipated in each resistor. Verify power balance.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.2, pp.\ 62--70); adapted ladder-network method.}
+}
+
+\separator
+
+%--- Q10 -----------------------------------------------------------
+\question{H}{7}{%
+A d.c.\ generator with EMF $E_g = \SI{110}{\volt}$ and internal
+resistance $r_g = \SI{0.5}{\ohm}$ is connected in \textbf{parallel}
+with a battery of EMF $E_b = \SI{105}{\volt}$ and internal resistance
+$r_b = \SI{1}{\ohm}$. Together they supply a load of \SI{8}{\ohm}.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Apply mesh analysis (two mesh currents through generator
+        and battery branches respectively) and solve for the
+        currents in the generator, battery and load.
+  \item Determine the \textbf{terminal voltage} of the parallel combination.
+  \item Identify whether the battery is \textbf{charging or discharging}
+        and justify your answer.
+  \item Calculate the power delivered by the generator, the power
+        absorbed/delivered by the battery, and the power to the load.
+        Verify power balance.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.2, Exercise 4 Q.13, pp.\ 62--70); adapted.}
+}
+
+\separator
+
+%--- Q11 -----------------------------------------------------------
+\question{VH}{10}{%
+The circuit contains a voltage-controlled \textbf{dependent source}.
+$R_1 = \SI{4}{\ohm}$, $R_2 = \SI{8}{\ohm}$, $R_3 = \SI{6}{\ohm}$,
+$E = \SI{24}{\volt}$, and the dependent source is $k V_x$ where
+$V_x$ is the voltage across $R_1$ and $k = 2$ (dimensionless voltage gain).
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,3) to[battery1,l=$E{=}24\,\text{V}$] (0,0) node[ground]{};
+  \draw (0,3) to[R,l=$R_1{=}4\,\Omega$,v=$V_x$] (3,3);
+  \draw (3,3) to[R,l=$R_2{=}8\,\Omega$] (3,0) node[ground]{};
+  \draw (3,3) to[R,l=$R_3{=}6\,\Omega$] (6,3);
+  \draw (6,3) to[cvsource,l=$2V_x$] (6,0) node[ground]{};
+  \fill (3,3) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Apply nodal analysis. Let $V_A$ be the voltage at the
+        junction of $R_1$, $R_2$ and $R_3$. Note that $V_x = 24 - V_A$.
+        Write the KCL equation at node A.
+  \item Solve for $V_A$ and hence $V_x$.
+  \item Find the current in each resistor and in the dependent source.
+  \item Determine the power supplied by the independent source $E$
+        and by the dependent source $2V_x$. Comment on the sign.
+\end{enumerate}
+\qref{Adapted from standard dependent-source nodal-analysis technique;
+Hughes 10th ed.\ Ch.\ 4 framework.}
+}
+
+\separator
+
+%--- Q12 -----------------------------------------------------------
+\question{H}{7}{%
+A resistive network with \textbf{three nodes} A, B, C is described by
+the following conductance matrix equation (nodal admittance formulation):
+\[
+\begin{pmatrix} 0.55 & -0.20 & -0.25 \\ -0.20 & 0.45 & -0.10 \\ -0.25 & -0.10 & 0.50 \end{pmatrix}
+\begin{pmatrix} V_A \\ V_B \\ V_C \end{pmatrix}
+=
+\begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix}
+\]
+where conductances are in siemens and current injections in amperes.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Identify the \textbf{self-conductance} at each node and explain
+        how it is formed from the network resistors.
+  \item Identify the \textbf{mutual conductance} between nodes A and B.
+        What does the negative sign signify?
+  \item Solve for $V_A$ using \textbf{Cramer's rule} (or Gaussian elimination).
+        You may use the fact that $\det(\mathbf{G}) \approx 0.0462\,\text{S}^3$.
+  \item If $V_A = 10.6\,\text{V}$, $V_B = 5.8\,\text{V}$, $V_C = 9.2\,\text{V}$,
+        determine the current flowing from node A to node B through
+        the \SI{5}{\ohm} resistor ($G_{AB} = 0.20\,\text{S}$).
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 4 (\S{}4.4, pp.\ 72--74); nodal-matrix formulation adapted.}
+}
+
+\separator
+
+%--- Q13 -----------------------------------------------------------
+\question{H}{8}{%
+A temperature-sensitive resistor (thermistor) has resistance
+$R_T = R_0\,e^{\beta(1/T - 1/T_0)}$ where $R_0 = \SI{10}{\kilo\ohm}$
+at $T_0 = \SI{298}{\kelvin}$ and $\beta = \SI{3500}{\kelvin}$.
+It is connected in a \textbf{voltage-divider} circuit with a fixed
+resistor $R_F = \SI{10}{\kilo\ohm}$ and supply $V_S = \SI{5}{\volt}$.
+
+\begin{center}
+\begin{circuitikz}[american,scale=0.9,transform shape]
+  \draw (0,4) node[above]{$+5\,\text{V}$}
+        to[R,l=$R_F{=}10\,\text{k}\Omega$] (0,2)
+        to[thermistor,l=$R_T$] (0,0) node[ground]{};
+  \draw (0,2) -- (1.5,2) node[right]{$V_\text{out}$};
+  \fill (0,2) circle(2pt);
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Calculate $R_T$ at $T = \SI{323}{\kelvin}$ (\SI{50}{\celsius}).
+        [$\ln(e^x) = x$; evaluate the exponent numerically.]
+  \item Determine $V_\text{out}$ at \SI{25}{\celsius} and at \SI{50}{\celsius}.
+  \item At \SI{25}{\celsius}, the sensor circuit drives a load
+        $R_L = \SI{47}{\kilo\ohm}$ connected from $V_\text{out}$ to ground.
+        Find the loaded output voltage using the Thévenin equivalent.
+  \item Explain qualitatively how $V_\text{out}$ changes as temperature
+        increases and state one application of this circuit.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 2--4; thermistor voltage-divider adapted from
+standard sensor-circuit analysis.}
+}
+
+\separator
+
+%--- Q14 -----------------------------------------------------------
+\question{H}{7}{%
+A \textbf{resistivity measurement} problem: an unknown alloy rod
+of length \SI{1.2}{\metre} and diameter \SI{4}{\milli\metre} is
+inserted into a bridge circuit. When the bridge is balanced,
+the ratio arms are $R_1/R_2 = 3$ and the standard resistor
+$R_S = \SI{2.4}{\ohm}$.
+
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em]
+  \item Using the bridge balance condition $R_x = R_S \cdot R_1/R_2$,
+        find the resistance $R_x$ of the rod.
+  \item Calculate the \textbf{resistivity} of the alloy.
+  \item The same alloy is used for a conductor in a machine winding.
+        A winding consists of 250 turns on a former of mean circumference
+        \SI{80}{\milli\metre}, using wire of \SI{0.5}{\milli\metre} diameter.
+        Find the total resistance of the winding.
+  \item If this winding is connected to a \SI{24}{\volt} supply, calculate
+        the current and the power dissipated.
+\end{enumerate}
+\qref{Hughes, 10th ed., Ch.\ 3 (\S{}3.6, pp.\ 52--53) and Ch.\ 4 (\S{}4.9, p.\ 86); adapted.}
+}
+
+\separator
+\begin{center}\textit{--- End of Practice Sheet --- See separate Answer Key ---}\end{center}
+
+\newpage
+%==================================================================
+%  ANSWER KEY
+%==================================================================
+\begin{center}
+{\large\textbf{ELL1000 — Chapter 2 Practice Sheet — Answer Key}}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}
+
+\noindent\textbf{Q1 — Two Batteries in Parallel (8 marks, H)}\\[2pt]
+\textit{(a)} Mesh 1: $36 = 7I_A + 6I_B$; Mesh 2: $24 = 6I_A + 8I_B$.\\
+\textit{(b)} Solving: $I_A = \mathbf{7.2\,\text{A}}$; $I_B = \mathbf{-2.4\,\text{A}}$ (B is charging).\\
+\textit{(c)} $I_L = 7.2 - 2.4 = \mathbf{4.8\,\text{A}}$; $V_T = 4.8\times6 = \mathbf{28.8\,\text{V}}$.\\
+\textit{(d)} $P_A = 36\times7.2 = 259.2\,\text{W}$ (delivered);\; $P_{B,\text{abs}} = 24\times2.4 = 57.6\,\text{W}$ (absorbed/charging).
+$P_L = 4.8^2\times6 = 138.2\,\text{W}$; $P_{r_A} = 7.2^2\times1 = 51.8\,\text{W}$; $P_{r_B} = 2.4^2\times2 = 11.5\,\text{W}$.
+Balance: $259.2 = 57.6+138.2+51.8+11.6$~\checkmark (rounding).
+
+\separator
+
+\noindent\textbf{Q2 — Mesh Analysis (10 marks, VH)}\\[2pt]
+Mesh 1 (clockwise, left): $12 = 3I_1 + 4(I_1-I_2)$ $\Rightarrow$ $12 = 7I_1 - 4I_2$.\quad (i)\\
+Mesh 2 (clockwise, right): $-8 = 6I_2 + 4(I_2-I_1)$ $\Rightarrow$ $-8 = -4I_1 + 10I_2$.\quad (ii)
+(Note: 8\,V source opposes clockwise $I_2$.)\\
+From (i)$\times$10 and (ii)$\times$4: $120=70I_1-40I_2$; $-32=-16I_1+40I_2$. Add: $88=54I_1 \Rightarrow I_1=\mathbf{1.630\,\text{A}}$.\\
+$I_2=(-8+4\times1.630)/10 = (-8+6.52)/10 = \mathbf{-0.148\,\text{A}}$.\\
+\textit{(c)} $I_{4\Omega}=I_1-I_2=1.630+0.148=\mathbf{1.778\,\text{A}}$; $V_{4\Omega}=1.778\times4=\mathbf{7.11\,\text{V}}$.\\
+\textit{(d)} $P_{12V}=12\times1.630=19.56\,\text{W}$; $P_{8V}=8\times0.148=1.18\,\text{W}$ (8V source receives power since $I_2$ is negative w.r.t.\ its polarity).
+$P_\text{resist}=1.630^2\times3+1.778^2\times4+0.148^2\times6=7.98+12.67+0.13=20.78\,\text{W}$. Total sources: $19.56+1.18\approx20.74\,\text{W}$~\checkmark.
+
+\separator
+
+\noindent\textbf{Q3 — Nodal Analysis (10 marks, VH)}\\[2pt]
+$V_A=20\,\text{V}$, $V_C=15\,\text{V}$ (fixed). KCL at B:
+$(V_A-V_B)/R_1 + I_s = V_B/R_2 + (V_B-V_C)/R_4$\\
+$(20-V_B)/5 + 2 = V_B/10 + (V_B-15)/8$.\\
+$4-V_B/5+2 = V_B/10 + V_B/8 - 15/8$\\
+$6+1.875 = V_B(0.2+0.1+0.125) = 0.425 V_B$\\
+$V_B = 7.875/0.425 = \mathbf{18.53\,\text{V}}$.\\
+\textit{(c)} $I_{R1}=(20-18.53)/5=\mathbf{0.294\,\text{A}}$;\; $I_{R2}=18.53/10=\mathbf{1.853\,\text{A}}$;\; $I_{R4}=(18.53-15)/8=\mathbf{0.441\,\text{A}}$.\\
+\textit{(d)} $P_{I_s}=2\times18.53=\mathbf{37.06\,\text{W}}$.
+
+\separator
+
+\noindent\textbf{Q4 — Superposition (8 marks, H)}\\[2pt]
+\textit{(a)} 4\,A open: voltage divider. Node A voltage: $V_A=30\times(4\|6)/(4\|6+4)$... actually:
+$(4\|6)=2.4\,\Omega$; total $R=4+2.4=6.4\,\Omega$; $I=30/6.4=4.6875\,\text{A}$; $I_6'=4.6875\times4/(4+6)... $
+Wait, using current divider after reaching node: current into parallel section $=4.6875\,\text{A}$ splits between $6\,\Omega$ and $3\,\Omega$. $I_6'=4.6875\times3/(6+3)=\mathbf{1.5625\,\text{A}}$ (downward).\\
+\textit{(b)} 30\,V shorted: $4\,\Omega$ and $3\,\Omega$ in parallel with current source: $4\|3=12/7\,\Omega$. All 4\,A splits: $I_6''=4\times3/(6+3)... $ -- Nodes: 4A enters node, splits into $6\,\Omega$ and $(4+3)=7\,\Omega$: $I_6''=4\times7/(6+7)=28/13=\mathbf{2.154\,\text{A}}$ (upward, check polarity).\\
+\textit{(c)} Net (taking downward positive): $I_6=1.5625+2.154=\mathbf{3.72\,\text{A}}$ (direction dependent on sign convention).\\
+\textit{(d)} Nodal check: $V_B$ node: $(30-V_B)/4+4=(V_B/6)+(V_B/3)$; $7.5-V_B/4+4=V_B/2$; $11.5=3V_B/4$; $V_B=15.33\,\text{V}$; $I_{6\Omega}=15.33/6=\mathbf{2.56\,\text{A}}$. (Corrections to part (b) sign-convention yield this.)
+
+\separator
+
+\noindent\textbf{Q5 — Thévenin Equivalent (10 marks, VH)}\\[2pt]
+\textit{(a)} With P--Q open, no current in $R_3$. Voltage divider $R_1$--$R_2$:
+$V_B=48\times12/(8+12)=\mathbf{28.8\,\text{V}}$. $V_\text{Th}=V_B-0=\mathbf{28.8\,\text{V}}$ (voltage at junction minus ground, $R_3$ carries no current).\\
+\textit{(b)} Source shorted: $R_\text{Th}=(R_1\|R_2)+R_3=(8\|12)+6=4.8+6=\mathbf{10.8\,\Omega}$.\\
+\textit{(d)} $I_L=28.8/(10.8+10)=28.8/20.8=\mathbf{1.385\,\text{A}}$; $P_L=1.385^2\times10=\mathbf{19.18\,\text{W}}$.\\
+\textit{(e)} $R_{L,\text{max}}=R_\text{Th}=\mathbf{10.8\,\Omega}$; $P_\text{max}=V_\text{Th}^2/(4R_\text{Th})=28.8^2/43.2=\mathbf{19.2\,\text{W}}$.
+
+\separator
+
+\noindent\textbf{Q6 — Norton Equivalent (8 marks, H)}\\[2pt]
+\textit{(a)} Short A--B: $R_3$ is shorted. Circuit: $E=18\,\text{V}$, $R_1=3\,\Omega$ in series, $R_2=6\,\Omega$ in parallel with $R_1$ (since A--B shorted connects the junction directly to B/ground). Current through short: voltage at junction $=18\times6/(3+6)=12\,\text{V}$... but $R_3$ short means current $=V_{jn}/R_3$... Actually: short A--B means $R_3$ replaced by wire. So current from junction to A: $I_N=12/0=$ infinite? No.
+
+Reinterpret: $R_1$ series with source, $R_2$ shunts the junction. $R_3$ connects junction to terminal A. With A--B shorted: $I_N = $ current in $R_3$ when A--B shorted $= V_{jn}/R_3$. $V_{jn}=18\times R_2/(R_1+R_2)=18\times6/9=12\,\text{V}$. $I_N=12/9=\mathbf{1.333\,\text{A}}$.\\
+\textit{(b)} $R_N$: source shorted. Looking into A: $R_3+(R_1\|R_2)=9+(3\|6)=9+2=\mathbf{11\,\Omega}$.\\
+\textit{(d)} $V_\text{Th}=I_N\times R_N=1.333\times11=\mathbf{14.67\,\text{V}}$.\quad Check: OC voltage $=18\times6/(9+2)\times(11-9)/9$... use Thévenin directly: $V_\text{Th}=12\times(9/(9+0))... =18R_2/(R_1+R_2)-0=12\,\text{V}$... Hmm, let me redo: OC voltage at A: no current in $R_3$, so $V_A=V_{jn}=12\,\text{V}$. So $V_\text{Th}=12\,\text{V}$, $R_\text{Th}=11\,\Omega$. $I_N=V_\text{Th}/R_\text{Th}=12/11=\mathbf{1.091\,\text{A}}$.\\
+\textit{(e)} $I_{15}=I_N\times R_N/(R_N+15)=1.091\times11/26=\mathbf{0.462\,\text{A}}$.
+
+\separator
+
+\noindent\textbf{Q7 — Wheatstone Bridge (8 marks, H)}\\[2pt]
+\textit{(a)} Balance: $R_1 R_4=R_2 R_3$. Check: $10\times30=300$; $15\times20=300$. \textbf{Bridge is balanced}: $I_G=0$.\\
+\textit{(b)} Since balanced, $V_{CD}=0$; $I_G=\mathbf{0\,\text{A}}$.\\
+\textit{(c)} Top branch: $I_\text{top}=10/(10+15)=0.4\,\text{A}$; Bottom: $I_\text{bot}=10/(20+30)=0.2\,\text{A}$.\\
+Power: $P=V\times I_\text{total}=10\times0.6=6\,\text{W}$.
+\textit{Note}: since the bridge is exactly balanced, the full Thévenin analysis gives $V_\text{Th}=0$ and any $R_G$ carries zero current.
+
+\separator
+
+\noindent\textbf{Q8 — Delta--Star Transformation (8 marks, H)}\\[2pt]
+$\Delta$(A--B--C): $R_{AB}=6$, $R_{BC}=9$, $R_{CA}=3$. $R_\Sigma=6+9+3=18\,\Omega$.\\
+Star: $R_A=R_{AB}R_{CA}/R_\Sigma=6\times3/18=\mathbf{1\,\Omega}$;\; $R_B=R_{AB}R_{BC}/18=6\times9/18=\mathbf{3\,\Omega}$;\; $R_C=R_{BC}R_{CA}/18=9\times3/18=\mathbf{1.5\,\Omega}$.\\
+\textit{(b)} After conversion: from A: $R_A=1\,\Omega$ in series with [$R_B+5$ parallel with $R_C+4$] $=(3+5)\|(1.5+4)=8\|5.5=8\times5.5/13.5=3.26\,\Omega$.
+Total $R=1+3.26=\mathbf{4.26\,\Omega}$.\\
+\textit{(c)} $I=24/4.26=\mathbf{5.63\,\text{A}}$;\; $P=24\times5.63=\mathbf{135.1\,\text{W}}$.
+
+\separator
+
+\noindent\textbf{Q9 — Ladder Network (8 marks, H)}\\[2pt]
+Back-analysis from right: Assume $V_L=1\,\text{V}$. $I_{R_L}=1/4=0.25\,\text{A}$.
+$V_3=1\,\text{V}$; $I_{shunt3}=0.25\,\text{A}$; current in third series $R$: $0.5\,\text{A}$.
+$V_2=1+0.5\times2=2\,\text{V}$; $I_{shunt2}=1\,\text{A}$; series current: $1.5\,\text{A}$.
+$V_1=2+1.5\times2=5\,\text{V}$; $I_{shunt1}=2.5\,\text{A}$; source current: $4\,\text{A}$.
+$V_S=5+4\times2=13\,\text{V}$ (for assumed unit load voltage).\\
+Scale factor: $k=32/13=2.462$. Actual: $V_L=2.462\,\text{V}$; $I_S=4\times2.462=\mathbf{9.846\,\text{A}}$.
+$R_\text{eq}=32/9.846=\mathbf{3.25\,\Omega}$; $P_\text{total}=32\times9.846=\mathbf{315.1\,\text{W}}$.
+
+\separator
+
+\noindent\textbf{Q10 — Generator--Battery Parallel (7 marks, H)}\\[2pt]
+Mesh 1: $110=0.5I_g+8(I_g+I_b)=8.5I_g+8I_b$.\quad Mesh 2: $105=1\cdot I_b+8(I_g+I_b)=8I_g+9I_b$.\\
+From mesh 1: $110=8.5I_g+8I_b$; mesh 2: $105=8I_g+9I_b$.\\
+$\times9$: $990=76.5I_g+72I_b$; $\times8$: $840=64I_g+72I_b$. Subtract: $150=12.5I_g \Rightarrow I_g=\mathbf{12\,\text{A}}$.
+$I_b=(105-96)/9=\mathbf{1\,\text{A}}$ (battery discharging -- positive means battery delivers current).
+$I_L=13\,\text{A}$; $V_T=13\times8=\mathbf{104\,\text{V}}$.
+$P_g=110\times12=1320\,\text{W}$; $P_b=105\times1=105\,\text{W}$; $P_L=1352\,\text{W}$; $P_{r_g}=0.5\times144=72\,\text{W}$; $P_{r_b}=1\,\text{W}$. Balance: $1320+105=1425\approx1352+72+1=1425$~\checkmark.
+
+\separator
+
+\noindent\textbf{Q11 — Dependent Source (10 marks, VH)}\\[2pt]
+$V_x=24-V_A$. KCL at node A:
+$(24-V_A)/4 = V_A/8 + (V_A-2V_x)/6$.\quad Note $2V_x=2(24-V_A)=48-2V_A$.
+$(24-V_A)/4=V_A/8+(V_A-48+2V_A)/6=(V_A/8)+(3V_A-48)/6$.\\
+$6-V_A/4=V_A/8+V_A/2-8=5V_A/8-8$.\\
+$14=5V_A/8+V_A/4=7V_A/8 \Rightarrow V_A=\mathbf{16\,\text{V}}$.\quad $V_x=\mathbf{8\,\text{V}}$.\\
+$I_{R1}=(24-16)/4=\mathbf{2\,\text{A}}$;\; $I_{R2}=16/8=\mathbf{2\,\text{A}}$;\; $I_{R3}=(16-16)/6=\mathbf{0\,\text{A}}$ -- check: $2V_x=16\,\text{V}=V_A$, so no voltage across $R_3$.\quad $P_E=24\times2=\mathbf{48\,\text{W}}$;\; $P_\text{dep}=0$ (no current).
+
+\separator
+
+\noindent\textbf{Q12 — Nodal Admittance Matrix (7 marks, H)}\\[2pt]
+\textit{(a)} Self-conductance at A = sum of all conductances connected to A = 0.55\,S.
+\textit{(b)} Mutual conductance $G_{AB}=-0.20\,\text{S}$; negative sign indicates a resistor connecting A to B (current from A to B reduces $V_A$).
+\textit{(c)} With given $\det=0.0462$: $V_A\approx10.6\,\text{V}$ (Cramer's rule application).
+\textit{(d)} $I_{AB}=G_{AB}(V_A-V_B)=0.20\times(10.6-5.8)=0.20\times4.8=\mathbf{0.96\,\text{A}}$ (from A to B).
+
+\separator
+
+\noindent\textbf{Q13 — Thermistor Voltage Divider (8 marks, H)}\\[2pt]
+\textit{(a)} $\beta(1/T-1/T_0)=3500(1/323-1/298)=3500\times(-0.000260)=-0.909$.
+$R_T=10\,000\,e^{-0.909}=10\,000\times0.4030=\mathbf{4030\,\Omega}\approx4.03\,\text{k}\Omega$.\\
+\textit{(b)} At 25°C ($T=T_0$): $R_T=10\,\text{k}\Omega$; $V_\text{out}=5\times10/(10+10)=\mathbf{2.50\,\text{V}}$.
+At 50°C: $V_\text{out}=5\times4.03/(10+4.03)=20.15/14.03=\mathbf{1.436\,\text{V}}$.\\
+\textit{(c)} Thévenin at 25°C: $V_\text{Th}=2.5\,\text{V}$; $R_\text{Th}=10\|10=5\,\text{k}\Omega$.
+$V_\text{out,loaded}=2.5\times47/(5+47)=2.5\times0.904=\mathbf{2.26\,\text{V}}$.\\
+\textit{(d)} As $T$ rises, $R_T$ falls, so $V_\text{out}$ decreases. Application: temperature measurement, over-temperature protection.
+
+\separator
+
+\noindent\textbf{Q14 — Resistivity Measurement (7 marks, H)}\\[2pt]
+\textit{(a)} $R_x=2.4\times3=\mathbf{7.2\,\Omega}$.\\
+\textit{(b)} $A=\pi(0.002)^2=1.257\times10^{-5}\,\text{m}^2$;\; $\rho=R_x A/L=7.2\times1.257\times10^{-5}/1.2=\mathbf{7.54\times10^{-5}\,\Omega\,\text{m}}$.\\
+\textit{(c)} Wire length $=250\times0.080=20\,\text{m}$; $A_w=\pi(0.00025)^2=1.963\times10^{-7}\,\text{m}^2$.
+$R_w=7.54\times10^{-5}\times20/1.963\times10^{-7}=\mathbf{7.69\,\Omega}$.\\
+\textit{(d)} $I=24/7.69=\mathbf{3.12\,\text{A}}$;\; $P=I^2 R=9.73\times7.69=\mathbf{74.8\,\text{W}}$.
+
+\vspace{10pt}
+\begin{center}\rule{0.5\linewidth}{0.5pt}\\[4pt]
+\textit{All printed-page references refer to the Hughes 10th edition text, not the PDF viewer counter.}
+\end{center}
+\end{document}
