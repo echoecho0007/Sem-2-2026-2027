@@ -7,7 +7,7 @@ html[data-theme=light],html[data-theme=light][data-course]{
  --ok:#23733A;--bad:#B42323;--exc:#4E5878;--shadow:0 1px 0 #0000000a,0 10px 26px #0000001a;color-scheme:light}
 html[data-theme=light] body{background:var(--bg);color:var(--ink)}
 html[data-theme=light] pre{color:#0B6B60}
-html[data-theme=light] #hub-drawer{background:#FFFFFF;box-shadow:18px 0 50px #0002}
+html[data-theme=light] #hub-drawer{background:var(--light-paper)!important;box-shadow:18px 0 50px #0002}
 html[data-theme=light] #hub-drawer::backdrop,html[data-theme=light] .hub-sheet::backdrop{background:#0004}
 html[data-theme=light] .hub-sheet{box-shadow:0 -12px 40px #0002}
 html[data-theme=light] .hub-option-thumb{background:#EEECE6}
@@ -20,46 +20,48 @@ html[data-theme=light] .pdf-library .lib-upload{color:#FFFFFF}
 /* Course cards keep their artwork and white-on-art copy. */
 html[data-theme=light] .home-course-open,html[data-theme=light] .home-course-grid .home-course-card .home-course-copy h2,html[data-theme=light] .home-course-grid .home-course-card .home-course-copy p{color:#fff!important}
 
-/* ---- Notes reader (light) ---- */
-html[data-theme=light] .notes-themed{background:#FFFFFF;color:#111114;box-shadow:0 0 0 100vmax #FFFFFF;--ink:#111114}
-html[data-theme=light] .notes-themed .chat-thread,html[data-theme=light] .notes-themed .chat-reply,html[data-theme=light] .notes-themed .chat-reply p,
-html[data-theme=light] .notes-themed .chat-reply li,html[data-theme=light] .notes-themed .chat-reply td,html[data-theme=light] .notes-themed .chat-reply th,html[data-theme=light] .notes-themed .katex{color:#111114}
-html[data-theme=light] .notes-themed .chat-bar{background:rgba(255,255,255,.9)}
-html[data-theme=light] .notes-themed .chat-reply,html[data-theme=light] .notes-themed .chat-reply p{text-shadow:none}
-/* Adaptive light surfaces: text lines carry their own soft white backing, so it stays crisp over
-   dark artwork while being invisible on the white canvas. Artwork itself is not dimmed. */
-html[data-theme=light] .notes-themed .chat-reply :is(p,li,h2,h3,h4,figcaption,.notes-label){background:rgba(255,255,255,.80);-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:6px;box-shadow:0 0 0 3px rgba(255,255,255,.80)}
-/* Procedural colour-field gradients (AML2050/2060/2070) become their light counterparts: luminance is
-   inverted and hue restored, so a violet glow on black becomes a pale violet wash on white. Generated
-   artwork (kind=art/fracture) is never filtered. */
-html[data-theme=light] .notes-themed[data-notes-kind=gradient] .notes-bg-piece{filter:invert(1) hue-rotate(180deg) saturate(1.4)}
-/* Artwork keeps its own colours; its black surround dissolves into white through a softer mask. */
-html[data-theme=light] .notes-themed .notes-bg-piece{-webkit-mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 96%);mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 62%,transparent 96%)}
+/* ---- Notes reader: intentional light paper, with continuous course artwork ---- */
+html[data-theme=light] .notes-themed{
+ --ink:var(--light-reading-ink);--quiet:var(--light-reading-muted);--muted:var(--light-reading-muted);
+ --line:var(--light-rule);--accent:var(--nt-primary);--teal:var(--nt-primary);
+ --accent-soft:color-mix(in srgb,var(--nt-primary) 9%,transparent);
+ background:var(--light-paper);color:var(--ink);box-shadow:0 0 0 100vmax var(--light-paper)
+}
+html[data-theme=light] .notes-themed .chat-thread,
+html[data-theme=light] .notes-themed .chat-reply,
+html[data-theme=light] .notes-themed .chat-reply :is(p,li,td,th,.katex){color:var(--ink);text-shadow:none}
+html[data-theme=light] .notes-themed .chat-bar{background:var(--light-toolbar);border-color:var(--light-rule)}
+/* Contrast comes from the artwork layer, not rectangles under individual lines.
+   The original image files, placements, recurrence and masks are retained. */
+html[data-theme=light] .notes-themed .notes-bg-piece{
+ opacity:var(--light-art-opacity)!important;
+ -webkit-mask-image:radial-gradient(closest-side,#000 34%,rgba(0,0,0,.65) 62%,transparent 100%);
+ mask-image:radial-gradient(closest-side,#000 34%,rgba(0,0,0,.65) 62%,transparent 100%)
+}
+html[data-theme=light] .notes-themed[data-notes-kind=gradient] .notes-bg-piece{
+ opacity:var(--light-gradient-opacity)!important;filter:invert(1) hue-rotate(180deg) saturate(.85);
+ mix-blend-mode:multiply
+}
 html[data-theme=light] .notes-themed .notes-bg-piece::after{display:none}
-/* Theme accents are darkened per course for contrast on white (identity preserved). */
-html[data-theme=light] .notes-themed[data-notes-theme=AML2050]{--nt-primary:#6A3FC8 !important;--nt-secondary:#8A6514 !important}
-html[data-theme=light] .notes-themed[data-notes-theme=AML2060]{--nt-primary:#3F5468 !important;--nt-secondary:#1F6C94 !important}
-html[data-theme=light] .notes-themed[data-notes-theme=AML2070]{--nt-primary:#0E7A55 !important;--nt-secondary:#111114 !important}
-html[data-theme=light] .notes-themed[data-notes-theme=AML2080]{--nt-primary:#C4201A !important;--nt-secondary:#111114 !important}
-html[data-theme=light] .notes-themed[data-notes-theme=AMP2090]{--nt-primary:#4A5868 !important;--nt-secondary:#A3542A !important}
-html[data-theme=light] .notes-themed[data-notes-theme=ELL1000]{--nt-primary:#00718A !important;--nt-secondary:#8F6A00 !important}
-html[data-theme=light] .notes-themed[data-notes-theme=PYL1002]{--nt-primary:#0B6E86 !important;--nt-secondary:#111114 !important}
-html[data-theme=light] .notes-themed .chat-user p{background:#EFEDE7}
+/* Course identities use darker versions of the established hues. */
+html[data-theme=light] .notes-themed[data-notes-theme=AML2050]{--nt-primary:#553497!important;--nt-secondary:#71500d!important}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2060]{--nt-primary:#384b60!important;--nt-secondary:#175a7d!important}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2070]{--nt-primary:#075d43!important;--nt-secondary:var(--ink)!important}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2080]{--nt-primary:#9f2923!important;--nt-secondary:var(--ink)!important}
+html[data-theme=light] .notes-themed[data-notes-theme=AMP2090]{--nt-primary:#394b5c!important;--nt-secondary:#86441e!important}
+html[data-theme=light] .notes-themed[data-notes-theme=ELL1000]{--nt-primary:#005c72!important;--nt-secondary:#765509!important}
+html[data-theme=light] .notes-themed[data-notes-theme=PYL1002]{--nt-primary:#075a70!important;--nt-secondary:var(--ink)!important}
+html[data-theme=light] .notes-themed .chat-user p{background:var(--light-control)}
 html[data-theme=light] .notes-themed .chat-author span:first-child{color:#fff}
-/* Scientific visuals and tools stay on their dark AMOLED panels in both themes (exact colours). */
-html[data-theme=light] .notes-themed .notes-tool,html[data-theme=light] .notes-themed .book-lab,html[data-theme=light] .notes-themed .book-figure,
-html[data-theme=light] .notes-themed .visualization,html[data-theme=light] .notes-v2 .notes-diagram,html[data-theme=light] .notes-v2 .notes-visual{text-shadow:none;color:#E2E8F0}
-html[data-theme=light] .notes-v2 .notes-visual figcaption,html[data-theme=light] .notes-v2 .notes-diagram figcaption{text-shadow:none}
-
 /* ---- Localised readability protection over artwork (both themes, no global dimming) ---- */
 .notes-themed .chat-reply button{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:none}
-html[data-theme=light] .notes-themed .chat-reply button{background:rgba(255,255,255,.86);color:#111114}
+html[data-theme=light] .notes-themed .chat-reply button{background:var(--light-control);color:var(--ink);border-color:var(--light-rule);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* Equations sit directly on the course artwork (transparent, no card); a soft glyph halo keeps them legible. */
 .notes-themed .notes-math,.notes-themed .recovered-math{background:none;border:0;box-shadow:none;border-radius:0}
 .notes-themed .notes-math .katex,.notes-themed .recovered-math .katex{text-shadow:0 0 6px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
-html[data-theme=light] .notes-themed .notes-math .katex,html[data-theme=light] .notes-themed .recovered-math .katex{text-shadow:0 0 6px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,1)}
+html[data-theme=light] .notes-themed .notes-math .katex,html[data-theme=light] .notes-themed .recovered-math .katex{text-shadow:none}
 .notes-themed .notes-table table{background:rgba(0,0,0,.62)}
-html[data-theme=light] .notes-themed .notes-table table{background:rgba(255,255,255,.85)}
+html[data-theme=light] .notes-themed .notes-table table{background:transparent}
 
 /* ---- Personal PDF libraries ---- */
 .pdf-library .lib-head{display:grid;gap:2px;margin:6px 0 16px}.pdf-library .lib-head h1{margin:0}
@@ -79,12 +81,186 @@ html[data-theme=light] .notes-themed .notes-table table{background:rgba(255,255,
 html[data-theme=light] .notes-themed h1,html[data-theme=light] .notes-themed h2,html[data-theme=light] .notes-themed h3,html[data-theme=light] .notes-themed h4,html[data-theme=light] .notes-themed strong{color:#111114}
 html[data-theme=light] .notes-themed .chat-reply .studio-topic>h2,html[data-theme=light] .notes-themed .chat-reply .studio-heading h1,html[data-theme=light] .notes-themed .notes-label,html[data-theme=light] .notes-themed .chat-bar-title small{color:var(--nt-primary)}
 html[data-theme=light] .notes-themed .chat-reply .studio-topic h3,html[data-theme=light] .notes-themed .chat-reply .studio-topic h4,html[data-theme=light] .notes-themed .notes-figure-title{color:var(--nt-secondary)}
-html[data-theme=light] .notes-themed .notes-tool figcaption strong,html[data-theme=light] .notes-themed .notes-diagram strong{color:#fff}
+html[data-theme=light] .notes-themed .notes-tool figcaption strong,html[data-theme=light] .notes-themed .notes-diagram strong{color:var(--ink)}
 
-html[data-theme=light] .notes-v2 .notes-visual.has-figure{background:rgba(255,255,255,.94)}
-html[data-theme=light] .notes-v2 .notes-figure-svg{color:#0F172A;--fig-c:#0891b2;--fig-g:#059669;--fig-a:#b45309;--fig-r:#e11d48;--fig-v:#7c3aed;--fig-b:#2563eb;--fig-p:#db2777;--fig-o:#c2410c;--fig-m:#64748b}
-html[data-theme=light] .notes-v2 .notes-visual.has-figure figcaption{color:#334155;text-shadow:none}
+
+
+
 /* Readability over bright Notes artwork: glyph halos instead of dimming the art or adding cards. */
 .notes-themed .chat-reply .studio-topic h2,.notes-themed .chat-reply .studio-topic h3,.notes-themed .notes-figure-title,.notes-themed .notes-visual figcaption{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
-html[data-theme=light] .notes-themed .chat-reply .studio-topic h2,html[data-theme=light] .notes-themed .chat-reply .studio-topic h3,html[data-theme=light] .notes-themed .notes-figure-title{text-shadow:0 0 3px #fff,0 0 10px rgba(255,255,255,.9)}
+
 .chat-bar select{max-width:100%;text-overflow:ellipsis;white-space:normal}
+
+/* Shared light-mode design tokens. Only the light root defines these values.
+   Semantic chart colours remain distinct, and graphics recolour through CSS
+   even during live theme changes; there is no per-frame renderer or DOM scan. */
+html[data-theme=light]{
+ --light-paper:#FFFFFF;--light-toolbar:#fcfcfa;
+ --light-reading-ink:#111114;--light-reading-muted:#465362;
+ --light-rule:#c4cbd0;--light-control:#f4f5f5;--light-panel:#f7f9fa;
+ --light-plot:#fff;--light-grid:#dce3e8;--light-axis:#667482;--light-label:#394756;
+ --light-art-opacity:.19;--light-gradient-opacity:.27;
+ --pg-hi:#a27b25;--pg-gold:#805b13;--pg-depth:#6e4e10;
+ --pg-metal:linear-gradient(180deg,#987027,#76520e);
+ --fig-c:#08738c;--fig-g:#147650;--fig-a:#915509;--fig-r:#b92740;
+ --fig-v:#6944af;--fig-b:#235fa6;--fig-p:#a83782;--fig-o:#af4a13;--fig-m:#526475;
+ --plot-cyan:var(--fig-c);--plot-green:var(--fig-g);--plot-amber:var(--fig-a);
+ --plot-red:var(--fig-r);--plot-violet:var(--fig-v);--plot-blue:var(--fig-b);
+ --plot-pink:var(--fig-p);--plot-orange:var(--fig-o);--plot-muted:var(--fig-m)
+}
+
+/* Editorial reading: no line-sized boxes, shadows, or equation patches.
+   Tables and proofs retain their semantic rules and spacing. */
+html[data-theme=light] .notes-themed :is(.studio-stream,.chat-reply,.studio-topic,.studio-heading,
+ .studio-topic p,.studio-topic li,.studio-topic h2,.studio-topic h3,.studio-topic h4,
+ .notes-label,figcaption,.notes-figure-title,.notes-math,.recovered-math,.equation,
+ .numbered-equation,.inline-equation,.katex,.notes-image-ref){
+ background:transparent!important;box-shadow:none!important;text-shadow:none!important;
+ -webkit-box-decoration-break:slice;box-decoration-break:slice
+}
+html[data-theme=light] .notes-themed .studio-component,
+html[data-theme=light] .notes-themed details.studio-component{background:transparent;border-color:var(--light-rule)}
+html[data-theme=light] .notes-themed .studio-component[data-type="Theorem"],
+html[data-theme=light] .notes-themed .studio-component[data-type="Definition"]{border-left-color:var(--nt-primary)}
+html[data-theme=light] .notes-themed :is(.studio-source,.notes-image-ref,.restored-note,.figure-legend,.pyl-note){color:var(--quiet)}
+html[data-theme=light] .notes-themed :is(th,td){background:transparent;border-color:var(--light-rule);color:var(--ink)}
+html[data-theme=light] .notes-themed figcaption{color:var(--quiet)}
+html[data-theme=light] .notes-themed .chat-reply figure img{background:transparent;padding:0}
+html[data-theme=light] .notes-themed .chat-reply .studio-topic-actions button[aria-pressed=true]{
+ color:var(--nt-primary);border-color:var(--nt-primary);background:var(--accent-soft)
+}
+html[data-theme=light] .notes-themed .chat-end .chat-complete{background:var(--nt-primary)!important;color:white!important}
+
+/* A single family of light interactive surfaces. Keep borders only where a
+   control, table, or scientific plot needs a visual boundary. */
+html[data-theme=light] :is(.notes-tool,.visualization,.book-lab,.pyl-lab,.pyl-figure,.book-figure,
+ .notes-diagram,.notes-visual.has-figure){
+ background:var(--light-panel)!important;color:var(--light-reading-ink);
+ border:1px solid var(--light-rule)!important;box-shadow:none;text-shadow:none
+}
+html[data-theme=light] .notes-v2 .notes-visual:not(.has-figure){
+ background:transparent;color:var(--ink);border-color:var(--nt-primary,var(--gold));box-shadow:none
+}
+html[data-theme=light] :is(.notes-tool,.visualization,.pyl-lab,.book-lab) :is(p,li,label,small,dt,figcaption){
+ color:var(--light-label);background:transparent;box-shadow:none;text-shadow:none
+}
+html[data-theme=light] :is(.notes-tool,.visualization,.pyl-lab,.book-lab) :is(h3,h4,h5,strong){
+ color:var(--light-reading-ink);text-shadow:none
+}
+html[data-theme=light] .notes-tool figcaption small{color:var(--nt-primary,var(--accent))}
+html[data-theme=light] .notes-tool .tool-controls output,
+html[data-theme=light] .visualization output,
+html[data-theme=light] .pyl-lab output{color:var(--plot-cyan);background:transparent;font-weight:650}
+html[data-theme=light] .notes-tool .tool-outputs dd{color:var(--plot-green)}
+html[data-theme=light] .notes-tool .tool-model{color:var(--light-label)}
+html[data-theme=light] .notes-tool .tool-missing{color:var(--bad)}
+html[data-theme=light] .notes-v2 .notes-diagram figcaption{color:var(--light-label)}
+html[data-theme=light] :is(.notes-tool,.visualization,.pyl-lab,.book-lab) :is(select,button,input:not([type=range]):not([type=checkbox]):not([type=radio]),.hub-control-button){
+ background:var(--light-control);color:var(--light-reading-ink);border-color:var(--light-rule)
+}
+html[data-theme=light] :is(.notes-tool,.visualization,.pyl-lab,.book-lab) input[type=range]{
+ accent-color:var(--nt-primary,var(--plot-cyan));color-scheme:light
+}
+html[data-theme=light] .pyl-metrics div{background:var(--light-control);border-color:var(--light-rule)}
+html[data-theme=light] :is(.pyl-table th,.pyl-table td){border-color:var(--light-rule)}
+html[data-theme=light] :is(.notes-tool .tool-plot,.visualization svg,.pyl-lab svg,.pyl-figure svg,
+ .notes-diagram-svg,.notes-figure-svg,.book-figure svg,.dv-stage>*){color:var(--light-reading-ink);background:var(--light-plot);border-color:var(--light-rule)}
+html[data-theme=light] :is(.notes-diagram-svg,.notes-figure-svg){background:transparent}
+html[data-theme=light] .notes-themed .book-lab .visualization{background:transparent!important;border:0!important}
+
+/* Shared navigation and overlay controls (including elements mounted outside
+   the chapter root). Selected text and icons use the accessible light gold. */
+html[data-theme=light] :is(.ed-row,.hub-option,.ps-hit,.ps-chips){border-bottom-color:var(--light-rule)!important}
+html[data-theme=light] .hub-option-thumb{background:var(--light-control);border-color:var(--light-rule)!important;color:var(--pg-gold)}
+html[data-theme=light] .hub-option[aria-selected=true]{background:var(--accent-soft)!important}
+html[data-theme=light] .ch-att-main strong[data-state=good]{color:var(--ok)!important}
+html[data-theme=light] .ch-att-main strong[data-state=warn]{color:var(--bad)!important}
+html[data-theme=light] .ch-att-main strong{color:var(--ink)}
+html[data-theme=light] .ch-att-bar{background:var(--light-grid)!important}
+html[data-theme=light] .mc-item{color:var(--ink)!important;opacity:calc(.62 + .38*var(--f,0))}
+html[data-theme=light] .notes-themed .mc-item[aria-selected=true]{color:var(--nt-primary)!important}
+html[data-theme=light] .mc-step{color:var(--nt-primary,var(--pg-gold))}
+html[data-theme=light] .mc-dots i{background:var(--light-rule)}
+html[data-theme=light] .mc-dots i.on{background:var(--nt-primary,var(--pg-gold))}
+html[data-theme=light] .cfab{background:var(--light-toolbar);border-color:var(--light-rule);box-shadow:0 3px 14px #18212c18}
+html[data-theme=light] .cfab button{color:var(--light-reading-ink)}
+html[data-theme=light] .cfab button+button{border-left-color:var(--light-rule)!important}
+html[data-theme=light] .cfab button[aria-pressed=true]{color:var(--pg-gold)}
+html[data-theme=light] :is(.ps,.dv){background:var(--light-paper);color:var(--light-reading-ink)}
+html[data-theme=light] :is(.ps-bar input,.ps-hit){color:var(--light-reading-ink)}
+html[data-theme=light] .dv-close{background:var(--light-control)!important;color:var(--light-reading-ink);border:1px solid var(--light-rule)!important}
+html[data-theme=light] .dv-hint{color:var(--light-reading-muted)}
+html[data-theme=light] :is(button,input,select,a):focus-visible{outline:2px solid var(--nt-primary,var(--pg-gold));outline-offset:2px}
+
+/* Presentation-attribute adapter for legacy SVG renderers. Data, geometry,
+   thermal gradients, raster illustrations and opacity encodings are unchanged. */
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#22d3ee" i],[fill="#38bdf8" i],[fill="#36b9d3" i],[fill="#0e91b2" i],[fill="#159f98" i]){fill:var(--plot-cyan)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#22d3ee" i],[stroke="#38bdf8" i],[stroke="#36b9d3" i],[stroke="#0e91b2" i],[stroke="#159f98" i]){stroke:var(--plot-cyan)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#34d399" i],[fill="#4ade80" i],[fill="#56af79" i],[fill="#26956d" i],[fill="#a3e635" i]){fill:var(--plot-green)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#34d399" i],[stroke="#4ade80" i],[stroke="#56af79" i],[stroke="#26956d" i],[stroke="#a3e635" i]){stroke:var(--plot-green)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#fbbf24" i],[fill="#f59e0b" i],[fill="#dfa84e" i],[fill="#d58c23" i]){fill:var(--plot-amber)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#fbbf24" i],[stroke="#f59e0b" i],[stroke="#dfa84e" i],[stroke="#d58c23" i]){stroke:var(--plot-amber)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#f87171" i],[fill="#fb7185" i],[fill="#f43f5e" i],[fill="#e17864" i],[fill="#e16a66" i]){fill:var(--plot-red)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#f87171" i],[stroke="#fb7185" i],[stroke="#f43f5e" i],[stroke="#e17864" i],[stroke="#e16a66" i]){stroke:var(--plot-red)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#a78bfa" i],[fill="#9d86e6" i],[fill="#a66ac4" i]){fill:var(--plot-violet)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#a78bfa" i],[stroke="#9d86e6" i],[stroke="#a66ac4" i]){stroke:var(--plot-violet)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#60a5fa" i],[fill="#599ad7" i]){fill:var(--plot-blue)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#60a5fa" i],[stroke="#599ad7" i]){stroke:var(--plot-blue)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#f472b6" i],[fill="#d66ca8" i],[fill="#c45f9d" i]){fill:var(--plot-pink)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#f472b6" i],[stroke="#d66ca8" i],[stroke="#c45f9d" i]){stroke:var(--plot-pink)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#fb923c" i],[fill="#f97316" i]){fill:var(--plot-orange)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#fb923c" i],[stroke="#f97316" i]){stroke:var(--plot-orange)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#94a3b8" i],[fill="#cbd5e1" i],[fill="#e2e8f0" i],[fill="#f8fafc" i]){fill:var(--light-label)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#94a3b8" i],[stroke="#cbd5e1" i],[stroke="#e2e8f0" i],[stroke="#f8fafc" i]){stroke:var(--light-label)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#64748b" i]){fill:var(--plot-muted)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#64748b" i]){stroke:var(--plot-muted)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#334155" i]){fill:var(--light-axis)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#334155" i]){stroke:var(--light-axis)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#111827" i],[fill="#1f2937" i]){fill:var(--light-grid)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#111827" i],[stroke="#1f2937" i]){stroke:var(--light-grid)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([fill="#05070c" i],[fill="#0b1220" i]){fill:var(--light-plot)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg :is([stroke="#05070c" i],[stroke="#0b1220" i]){stroke:var(--light-plot)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg [fill="#22d3ee55" i]{fill:color-mix(in srgb,var(--plot-cyan) 33%,transparent)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg [fill="#fbbf2488" i]{fill:color-mix(in srgb,var(--plot-amber) 53%,transparent)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg [fill="#a78bfa88" i]{fill:color-mix(in srgb,var(--plot-violet) 53%,transparent)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg [fill="#a78bfa99" i]{fill:color-mix(in srgb,var(--plot-violet) 60%,transparent)}
+html[data-theme=light] :where(.notes-tool,.notes-diagram-svg,.notes-figure-svg,.visualization,.pyl-lab,.pyl-figure,.book-figure,.dv,.att-panel,.analysis-workspace) svg text{paint-order:stroke;stroke:var(--light-plot);stroke-width:.65px;stroke-linejoin:round}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(34, 211, 238)"],[style*="#22d3ee" i]){background-color:var(--plot-cyan)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(56, 189, 248)"],[style*="#38bdf8" i]){background-color:var(--plot-cyan)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(54, 185, 211)"],[style*="#36b9d3" i]){background-color:var(--plot-cyan)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(14, 145, 178)"],[style*="#0e91b2" i]){background-color:var(--plot-cyan)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(21, 159, 152)"],[style*="#159f98" i]){background-color:var(--plot-cyan)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(52, 211, 153)"],[style*="#34d399" i]){background-color:var(--plot-green)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(74, 222, 128)"],[style*="#4ade80" i]){background-color:var(--plot-green)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(86, 175, 121)"],[style*="#56af79" i]){background-color:var(--plot-green)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(38, 149, 109)"],[style*="#26956d" i]){background-color:var(--plot-green)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(163, 230, 53)"],[style*="#a3e635" i]){background-color:var(--plot-green)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(251, 191, 36)"],[style*="#fbbf24" i]){background-color:var(--plot-amber)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(245, 158, 11)"],[style*="#f59e0b" i]){background-color:var(--plot-amber)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(223, 168, 78)"],[style*="#dfa84e" i]){background-color:var(--plot-amber)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(213, 140, 35)"],[style*="#d58c23" i]){background-color:var(--plot-amber)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(248, 113, 113)"],[style*="#f87171" i]){background-color:var(--plot-red)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(251, 113, 133)"],[style*="#fb7185" i]){background-color:var(--plot-red)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(244, 63, 94)"],[style*="#f43f5e" i]){background-color:var(--plot-red)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(225, 120, 100)"],[style*="#e17864" i]){background-color:var(--plot-red)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(225, 106, 102)"],[style*="#e16a66" i]){background-color:var(--plot-red)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(167, 139, 250)"],[style*="#a78bfa" i]){background-color:var(--plot-violet)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(157, 134, 230)"],[style*="#9d86e6" i]){background-color:var(--plot-violet)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(166, 106, 196)"],[style*="#a66ac4" i]){background-color:var(--plot-violet)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(96, 165, 250)"],[style*="#60a5fa" i]){background-color:var(--plot-blue)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(89, 154, 215)"],[style*="#599ad7" i]){background-color:var(--plot-blue)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(244, 114, 182)"],[style*="#f472b6" i]){background-color:var(--plot-pink)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(214, 108, 168)"],[style*="#d66ca8" i]){background-color:var(--plot-pink)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(196, 95, 157)"],[style*="#c45f9d" i]){background-color:var(--plot-pink)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(251, 146, 60)"],[style*="#fb923c" i]){background-color:var(--plot-orange)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(249, 115, 22)"],[style*="#f97316" i]){background-color:var(--plot-orange)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(148, 163, 184)"],[style*="#94a3b8" i]){background-color:var(--light-label)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(203, 213, 225)"],[style*="#cbd5e1" i]){background-color:var(--light-label)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(226, 232, 240)"],[style*="#e2e8f0" i]){background-color:var(--light-label)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(248, 250, 252)"],[style*="#f8fafc" i]){background-color:var(--light-label)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(100, 116, 139)"],[style*="#64748b" i]){background-color:var(--plot-muted)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(51, 65, 85)"],[style*="#334155" i]){background-color:var(--light-axis)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(17, 24, 39)"],[style*="#111827" i]){background-color:var(--light-grid)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(31, 41, 55)"],[style*="#1f2937" i]){background-color:var(--light-grid)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(5, 7, 12)"],[style*="#05070c" i]){background-color:var(--light-plot)!important}
+html[data-theme=light] :is(.pyl-key,.figure-legend) i:is([style*="rgb(11, 18, 32)"],[style*="#0b1220" i]){background-color:var(--light-plot)!important}

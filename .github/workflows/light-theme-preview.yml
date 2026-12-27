@@ -1,0 +1,63 @@
+name: Light theme browser validation (no APK)
+on:
+  push:
+    branches: ['theme/light-refinement']
+  workflow_dispatch:
+jobs:
+  course-audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [AML2050, AML2060, AML2070, AML2080, AMP2090, ELL1000, PYL1002]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p browser-stage/courses browser-stage/katex
+          cp -r android-pilot/app/src/main/assets/. browser-stage/
+          cp -r courses/. browser-stage/courses/
+          cp node_modules/katex/dist/katex.min.{js,css} browser-stage/katex/
+          cp -r node_modules/katex/dist/fonts browser-stage/katex/
+          git show ea7141d81506a34abdd734bde51775d25b6e6a0e:android-pilot/app/src/main/assets/theme-light.css > /tmp/ah-theme-before.css
+          AH_DARK_BASE_CSS=/tmp/ah-theme-before.css AH_COURSE=${{ matrix.course }} node tests/light-theme.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: light-theme-${{ matrix.course }}
+          path: qa-screenshots/light-theme/
+          if-no-files-found: ignore
+  interaction-regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1 pdfjs-dist@4.10.38 mammoth@1.9.0 fflate@0.8.2
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p browser-stage/courses browser-stage/katex browser-stage/pdfjs browser-stage/mammoth
+          cp -r android-pilot/app/src/main/assets/. browser-stage/
+          cp -r courses/. browser-stage/courses/
+          cp node_modules/katex/dist/katex.min.{js,css} browser-stage/katex/
+          cp -r node_modules/katex/dist/fonts browser-stage/katex/
+          cp node_modules/pdfjs-dist/legacy/build/pdf.mjs node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs browser-stage/pdfjs/
+          cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts browser-stage/pdfjs/
+          cp node_modules/mammoth/mammoth.browser.min.js browser-stage/mammoth/
+          node tests/navigation-attendance.test.mjs
+          node tests/fluid-ui.test.mjs
+          node tests/pdf-library-theme.test.mjs
+          node tests/regression-directive.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: light-theme-shared-regression
+          path: qa-screenshots/
+          if-no-files-found: ignore
