@@ -1,0 +1,238 @@
+[AML2050]
+146	Forgetting the absolute value in \(\ln|y|\).
+170	Multiplying the equation by \(\mu(x)\):
+174	Since \(\mu'=P\mu\),
+195	Steady-state value: \(b/a\).
+197	Time constant: \(1/a\).
+283	For \(n\ne0,1\), substitute
+293	Special cases: \(n=0\) and \(n=1\) already give linear equations. Check zero solutions separately when dividing by powers of \(y\).
+357	When \(M_y\ne N_x\), an appropriate integrating factor may make the equation exact.
+366	After multiplying by \(\mu\), check exactness again.
+428	Forgetting the arbitrary function of one variable when integrating with respect to the other.
+450	Homogeneous: \(f(x)=0\).
+452	Nonhomogeneous: \(f(x)\not\equiv0\).
+468	Assume \(y=e^{rx}\). Substitution gives the characteristic equation:
+478	For a repeated root of multiplicity \(m\), the independent solutions are
+522	Resonance correction: If the trial solution overlaps with the complementary solution, multiply it by \(x^m\), where \(m\) is the corresponding characteristic root's multiplicity.
+542	Given independent homogeneous solutions \(y_1,y_2\), the particular solution is
+559	For \(x>0\), assume \(y=x^r\).
+913	For pairwise disjoint events \(A_1,A_2,\ldots\),
+922	If \(A\subseteq B\), then
+1276	For independent trials, each having success probability \(p\),
+1362	For \(P(B)>0\),
+1366	The occurrence of \(B\) effectively restricts the sample space to \(B\).
+1430	\(A^c\) and \(B\).
+1432	\(A\) and \(B^c\).
+1434	\(A^c\) and \(B^c\).
+1519	Assuming each \(P(B_i)>0\),
+1646	For independent components with reliabilities \(R_i\):
+1712	Confusing \(P(A\mid B)\) with \(P(B\mid A)\).
+1842	for \(0\leq a\leq b\leq1\).
+2050	For independent \(X\) and \(Y\),
+2088	For \(0\leq y\leq1\),
+2159	For \(X\geq0\) and \(a>0\),
+2169	where \(\mu=E[X]\) and \(\sigma^2=\operatorname{Var}(X)\).
+2175	Chebyshev's inequality follows by applying Markov's inequality to the non-negative random variable \((X-\mu)^2\).
+2185	Confusing probability density with probability mass.
+2220	The binomial distribution counts successes in \(n\) independent Bernoulli trials with identical success probability \(p\).
+2226	where \(k=0,1,\ldots,n\).
+2253	where \(k=0,1,2,\ldots\).
+2267	For a Poisson process of rate \(r\), the event count over duration \(t\) satisfies
+2288	Substitute \(p=\lambda/n\):
+2295	For fixed \(k\),
+2375	where \(k=1,2,\ldots\) and \(0<p\leq1\).
+2389	Therefore, for nonnegative integers \(m,n\),
+2406	where \(k=r,r+1,\ldots\).
+2410	The geometric distribution is the special case \(r=1\).
+2434	and, for \(N>1\),
+2469	For \(a\leq c\leq d\leq b\),
+2505	for \(s,t\geq0\).
+2586	where \(\alpha>0,\lambda>0\).
+2616	Exponential distribution: \(\alpha=1\).
+2622	Waiting time until the \(r\)th event of a Poisson process: Gamma distribution with shape \(r\).
+2624	Parameterization warning: Some textbooks use scale \(\theta=1/\lambda\) instead of rate. Under that convention, the mean is \(\alpha\theta\) and variance is \(\alpha\theta^2\).
+2646	Symmetric about \(\mu\).
+3040	For sufficiently large \(np\) and \(n(1-p)\),
+3111	Using standard deviation instead of variance in the variance parameter of the normal distribution.
+2778	For two random variables \(X,Y\), a joint distribution describes their combined uncertainty.
+2893	Let \(X_1,\ldots,X_n\) be independent and identically distributed random variables with finite mean \(\mu\).
+2907	for every \(\varepsilon>0\).
+2911	Under the additional assumption of finite variance \(\sigma^2\),
+2923	For independent and identically distributed random variables with finite mean \(\mu\) and finite, positive variance \(\sigma^2\),
+2938	For sufficiently large \(n\), the sampling distribution of the mean is approximately normal:
+3394	For a fixed control volume \(V\),
+3508	For constant transport velocity \(c\),
+3530	Do not omit the additional term \(u c_x\).
+3542	For constant diffusivity \(D\),
+3562	for constant \(c,D\).
+3673	Integrating the source-free equation over \([a,b]\),
+3739	For a surface \(z=f(x,y)\):
+3747	\(f_{xy}\) measures how the \(x\)-slope changes with \(y\).
+3865	For a PDE of order \(n\):
+3893	for arbitrary constants \(c_1,c_2\).
+3915	Eliminating \(a,b\),
+3937	For a differentiable function homogeneous of degree \(n\),
+3979	Consider a curve parameterized by \(s\):
+4230	When \(A\ne0\) and \(dx\ne0\),
+4250	When \(A=0\) or \(dx=0\), use the differential characteristic equation directly to avoid division by zero and missing vertical characteristics.
+4404	Mixing the discriminant conventions \(B^2-AC\) and \(b^2-4ac\).
+4412	Forgetting vertical characteristics when dividing by \(dx\).
+4448	Cross-sectional area \(A\).
+4450	Density \(\rho\).
+4452	Specific heat capacity \(c_p\).
+4454	Thermal conductivity \(k\).
+4456	Temperature \(T(x,t)\).
+4493	\(\alpha\) is thermal diffusivity, with SI units \(\mathrm{m^2/s}\).
+4573	Higher-frequency modes decay faster because the decay rate scales with \(n^2\).
+4663	on \(0<x<L\), with homogeneous Dirichlet boundary conditions.
+4716	Constant tension \(T_0\).
+4718	Linear mass density \(\mu\).
+4720	Small transverse displacement \(u(x,t)\).
+5475	Since \(E_w(0)=0\) and \(E_w(t)\geq0\),
+5530	Confusing thermal conductivity \(k\) with thermal diffusivity \(\alpha\).
+5536	Forgetting the square on wave speed in \(u_{tt}=c^2u_{xx}\).
+5540	Reversing the directions of \(f(x-ct)\) and \(g(x+ct)\).
+5703	Not every function possesses a Laplace transform at every value of \(s\).
+5726	If \(f\) is piecewise continuous on every finite interval and is of exponential order \(a\), then its Laplace transform converges absolutely for
+5732	Write \(s=\sigma+i\omega\).
+5865	Using the substitution \(x=st\) for positive real \(s\), followed by analytic extension,
+5939	For real \(a\), their ROC is \(\operatorname{Re}(s)>|a|\).
+6013	replace \(s\) by \(s+2\):
+6130	Differentiate the transform with respect to \(s\):
+6178	For positive real \(s\), this follows by interchanging the integrals and using
+6280	We cannot directly apply the second shifting theorem because the factor is \(t\), not \(t-2\).
+6295	Consider an input that switches on at \(t=a\) and switches off at \(t=b\).
+6388	For bounded periodic functions, this derivation is valid for \(\operatorname{Re}(s)>0\).
+6438	For \(a>0\),
+6527	Setting \(s=-1\),
+6531	Setting \(s=-3\),
+6767	For rational causal transforms, a standard sufficient condition is that all poles of \(sF(s)\), after cancellation, lie strictly in the open left half-plane.
+6775	take \(s\to0^+\).
+7021	Integrate the governing equation over a small interval surrounding \(t=a\):
+7027	Taking \(\varepsilon\to0^+\), assuming bounded displacement,
+7078	Its singularities are associated with eigenvalues of the system matrix.
+7128	Consider a linear time-invariant system with input \(u(t)\) and output \(y(t)\).
+7216	At \(t=\tau\),
+7221	At \(t=5\tau\),
+7352	the zeros are the roots of \(N(s)\), while the poles are the roots of \(D(s)\), after common-factor cancellation.
+7487	At time zero, the boundary is maintained at temperature \(T_0\):
+7515	Choose the square-root branch with positive real part for \(\operatorname{Re}(s)>0\).
+7614	For the bounded outgoing solution when \(\operatorname{Re}(s)>0\),
+7738	If the imaginary axis lies inside the ROC, we may set \(s=i\omega\):
+[AML2060]
+305	For a step input of magnitude \(X\):
+311	At \(t=\tau\), response reaches 63.2% of its final value.
+317	Response is approximately complete at \(t=5\tau\).
+906	A mass \(m\).
+908	A spring of stiffness \(k\).
+910	A damper with coefficient \(c\).
+934	For a Michelson interferometer, if a reflecting surface moves through distance \(\Delta x\), the optical path difference changes by \(2\Delta x\).
+988	Thus, velocity amplitude is \(\omega x_0\), and acceleration amplitude is \(\omega^2x_0\).
+[AML2070]
+536	For three equal positive tensions, the equilibrium angle between each pair of junctions is \(120^\circ\).
+946	Hyperelastic materials are described using a strain-energy density function \(W\).
+954	where \(\mu\) is the initial shear modulus and \(I_1\) is the first strain invariant.
+1138	For an imposed small step shear strain \(\gamma_0\),
+1383	For constant excitation \(u\),
+1401	If the specific muscle tension is \(\sigma_m\),
+1934	For steady movement at speed \(v\),
+2749	where \(R\) is the radius, \(\omega\) the angular frequency, \(\rho\) the fluid density and \(\mu\) the dynamic viscosity.
+2751	Small \(\alpha\): approximately quasi-steady, parabolic response.
+2753	Large \(\alpha\): stronger unsteady inertia, flatter oscillatory core and phase differences between pressure gradient and flow.
+3067	For a planar two-link limb with segment lengths \(L_1,L_2\),
+3162	Using radius of gyration \(k_g\),
+3404	For measured observations \(y_i\) and model predictions \(\hat y_i\), least-squares estimation solves
+3473	For a quantity \(y=f(x_1,\ldots,x_n)\), first-order uncertainty propagation for independent inputs gives
+[AML2080]
+132	Steady state: \(\partial T/\partial t=0\).
+134	No heat generation: \(\dot q'''=0\).
+152	An initial condition specifies the temperature distribution at \(t=0\), which is necessary for transient conduction problems.
+360	For steady one-dimensional conduction with constant \(k\):
+366	For a symmetrical wall with half-thickness \(L\), and both surfaces maintained at \(T_s\):
+384	For a solid cylinder of radius \(R\):
+454	Then use the insulated-tip solution with \(L_c\).
+567	If \(Bi<0.1\), the lumped-capacitance method is generally valid.
+611	High thermal mass \(mc_p\): slower temperature response.
+743	For a sudden constant surface temperature \(T_s\):
+752	For a constant surface heat flux \(q_s''\):
+1014	The main challenge is determining the convection coefficient \(h\).
+1038	Average Nusselt number over length \(L\):
+1740	Heat-capacity ratio \(C_r\).
+1755	For \(C_r\ne1\):
+1763	For \(C_r=1\):
+1979	Where \(F_{ij}\) represents the fraction of radiation leaving surface \(i\) that reaches surface \(j\).
+2055	For surface \(i\):
+2090	Carbon dioxide, \(\mathrm{CO_2}\).
+2092	Water vapour, \(\mathrm{H_2O}\).
+[ELL1000]
+104	An ideal voltage source has zero internal resistance. A practical voltage source is represented by an ideal source in series with internal resistance \(r_s\).
+253	For two meshes sharing resistance \(R_3\):
+257	The shared branch carries the signed difference \(I_1-I_2\).
+299	Let \(S=R_{AB}+R_{BC}+R_{CA}\).
+306	Let \(K=R_AR_B+R_BR_C+R_CR_A\).
+392	Since \(q=Cv_C\), for constant capacitance,
+671	Mutual inductance satisfies \(|M|\leq\sqrt{L_1L_2}\).
+964	Impedance is minimum: \(Z=R\).
+1042	For an inductive load corrected from angle \(\phi_1\) to \(\phi_2\):
+1572	Star voltage relationship contains the factor \(\sqrt3\).
+1574	Delta current relationship contains the factor \(\sqrt3\).
+1608	Since \(\Phi_m=B_mA\):
+1688	Winding resistances \(R_1,R_2\).
+1690	Leakage reactances \(X_1,X_2\).
+1692	Core-loss resistance \(R_c\).
+1694	Magnetizing reactance \(X_m\).
+1743	At fractional load \(x\):
+2155	Since \(P_{\text{conv}}=T_e\omega\),
+2313	At slip \(s\):
+2428	Rotor copper loss equals \(sP_g\).
+2430	Converted mechanical power equals \((1-s)P_g\).
+2467	For an amplifier with open-loop gain \(A\) and feedback factor \(\beta\):
+2475	When \(A\beta\gg1\),
+2517	Since \(V_-=V_+=V_i\),
+2746	A non-inverting amplifier has gain \(1+R_f/R_1\).
+3336	Burden voltage: \(I_m R_A\).
+3471	For \(R_L=R_s\), the load voltage is half the open-circuit voltage.
+3480	At balance, \(V_o=0\):
+[PYL1002]
+19	At equilibrium \(x=x_0\),
+61	For initial conditions \(x(0)=x_0\) and \(\dot x(0)=v_0\),
+106	Since \(k=m\omega_0^2\),
+264	Assuming \(x=e^{rt}\), the characteristic roots are
+516	Consider two identical masses \(m\), connected to fixed walls through springs of stiffness \(k\), and to each other through a coupling spring of stiffness \(\kappa\).
+630	Using the symmetry of \(K\) and \(M\),
+752	Let the separation between adjacent masses be \(a\).
+801	Multiplying by \(\mathbf a^T\),
+872	For a function of period \(T\),
+882	Each term represents a harmonic with frequency \(n\omega_0\) (angular frequency).
+898	For positive integers \(n,m\),
+914	For functions with period \(2\pi\):
+922	Sawtooth wave, defined by \(f(x)=x\) on \((-\pi,\pi)\),
+1055	For a string of length \(L\), fixed at both ends,
+1063	The coefficients are determined by the initial displacement \(f(x)\):
+1068	For a string plucked at its midpoint to height \(h\),
+1114	Consider a small string segment of length \(dx\), tension \(\mathcal T\), and linear mass density \(\mu\).
+1146	\(f(x-ct)\) travels towards positive \(x\).
+1148	\(g(x+ct)\) travels towards negative \(x\).
+1150	For initial displacement \(F(x)\) and initial velocity \(G(x)\), d'Alembert's solution is
+1221	Instantaneous power flowing towards positive \(x\):
+1332	Using the bulk modulus \(B\),
+1342	For a fluid element with equilibrium density \(\rho_0\), Newton's second law gives
+1367	Here \(M\) is the molar mass and \(R\) is the universal gas constant.
+1383	Since \(\omega=ck\),
+1417	For a harmonic sound wave with peak pressure amplitude \(p_m\),
+1431	with reference intensity \(I_0=10^{-12}\,\mathrm{W/m^2}\).
+1553	For a junction at \(x=0\),
+2066	Unpolarized light passing through an ideal polarizer has average transmitted intensity \(I_0/2\).
+2237	For observation angle \(\theta\),
+2249	For a screen at distance \(L\), using the small-angle approximation,
+2308	For a slit of width \(a\), the far-field amplitude is proportional to
+2358	For slit width \(a\) and centre-to-centre separation \(d\),
+2421	for nonzero diffraction order \(m\).
+2593	Expanding the dispersion relation around a central wavenumber \(k_0\),
+2633	For an initially Gaussian amplitude envelope of width \(\sigma_0\), under quadratic dispersion,
+2652	Consider identical masses \(m\) separated by distance \(a\), connected by springs of stiffness \(K\).
+2672	For the positive branch with \(0\leq ka\leq\pi\),
+2764	For small-amplitude surface waves on an inviscid liquid of depth \(h\),
+2778	For \(kh\gg1\), neglecting surface tension,
+2784	For \(kh\ll1\),
+2919	For a simplified homogeneous medium and equal propagation distance \(D\),
