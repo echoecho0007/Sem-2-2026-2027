@@ -1,0 +1,25 @@
+name: Practice bundle prerequisite export (no APK)
+on:
+  push:
+    branches: ['diagnostics/practice-bundle-base']
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Export only the declared prerequisite Git history and validated staging source
+        run: |
+          git branch practice-prerequisite 82c51de019484a4f9434b48cebc4861bbbd83532
+          git bundle create practice-prerequisite.bundle practice-prerequisite
+          git bundle verify practice-prerequisite.bundle
+          git archive --format=tar.gz --output=validated-staging.tar.gz e49d9396fea58c9f18b7d70e6919f519d5121b9f
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Practice-Bundle-Prerequisite
+          path: |
+            practice-prerequisite.bundle
+            validated-staging.tar.gz
+          compression-level: 0
+          retention-days: 1
