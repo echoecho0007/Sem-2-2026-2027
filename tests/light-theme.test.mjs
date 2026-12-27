@@ -59,7 +59,7 @@ try{
     await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(150);await page.screenshot({path:out+'/'+course.code+'-ch'+i+'-light.png'});
     const control=page.locator('main :is(.notes-tool,.visualization,.pyl-lab,.book-lab) input[type=range]').first();
     const panel=page.locator('main '+visual.split(',').map(s=>s.trim()).join(',main ')).first();
-    if(await panel.count()){await panel.scrollIntoViewIfNeeded();await page.screenshot({path:out+'/'+course.code+'-ch'+i+'-panel-light.png'})}
+    if(await panel.count()){await panel.scrollIntoViewIfNeeded();await page.waitForTimeout(180);await page.screenshot({path:out+'/'+course.code+'-ch'+i+'-panel-light.png'})}
     if(await control.count()){
      const changed=await control.evaluate(e=>{let prev=e.value;let min=+e.min,max=+e.max;e.value=Number(prev)===min?max:min;e.dispatchEvent(new Event('input',{bubbles:true}));return e.value!==prev});assert(changed,course.code+' slider');interactions++;
     }

@@ -49,7 +49,7 @@ html[data-theme=light] .notes-themed[data-notes-theme=AML2060]{--nt-primary:#384
 html[data-theme=light] .notes-themed[data-notes-theme=AML2070]{--nt-primary:#075d43!important;--nt-secondary:var(--ink)!important}
 html[data-theme=light] .notes-themed[data-notes-theme=AML2080]{--nt-primary:#9f2923!important;--nt-secondary:var(--ink)!important}
 html[data-theme=light] .notes-themed[data-notes-theme=AMP2090]{--nt-primary:#394b5c!important;--nt-secondary:#86441e!important}
-html[data-theme=light] .notes-themed[data-notes-theme=ELL1000]{--nt-primary:#005c72!important;--nt-secondary:#765509!important}
+html[data-theme=light] .notes-themed[data-notes-theme=ELL1000]{--nt-primary:#005c72!important;--nt-secondary:#624506!important}
 html[data-theme=light] .notes-themed[data-notes-theme=PYL1002]{--nt-primary:#075a70!important;--nt-secondary:var(--ink)!important}
 html[data-theme=light] .notes-themed .chat-user p{background:var(--light-control)}
 html[data-theme=light] .notes-themed .chat-author span:first-child{color:#fff}
