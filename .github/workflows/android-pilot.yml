@@ -4,7 +4,146 @@ on:
     branches: ['integration/shared-runtime', 'integration/aml2060-android', 'integration/ui-refurbish', 'ui/**', 'fix/**']
   workflow_dispatch:
 jobs:
+  release-qa:
+    if: github.ref_name == 'fix/final-consolidated'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [navigation, runtime, rendered-notes, documents, light-theme, figures, offline-and-policy, course-renderers]
+    name: QA / ${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1 pdfjs-dist@4.10.38 mammoth@1.9.0 fflate@0.8.2
+      - run: |
+          mkdir -p shared-vendor/katex
+          cp node_modules/katex/dist/katex.min.js node_modules/katex/dist/katex.min.css shared-vendor/katex/
+          cp -r node_modules/katex/dist/fonts shared-vendor/katex/
+          cp node_modules/katex/LICENSE shared-vendor/katex/LICENSE
+          mkdir -p shared-vendor/pdfjs shared-vendor/mammoth
+          cp node_modules/pdfjs-dist/legacy/build/pdf.mjs node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs node_modules/pdfjs-dist/LICENSE shared-vendor/pdfjs/
+          cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts shared-vendor/pdfjs/
+          cp node_modules/mammoth/mammoth.browser.min.js node_modules/mammoth/LICENSE shared-vendor/mammoth/
+      - name: Install Chromium and browser dependencies (retry transient network errors)
+        timeout-minutes: 5
+        run: |
+          for attempt in 1 2; do
+            if timeout 125s npx playwright install --with-deps chromium; then exit 0; fi
+            echo "Chromium setup failed or timed out (attempt $attempt); retrying."
+            sleep 5
+          done
+          exit 1
+      - name: Stage browser assets
+        run: |
+          mkdir -p browser-stage/courses
+          cp -r android-pilot/app/src/main/assets/. browser-stage/
+          cp -r shared-vendor/. browser-stage/
+          cp -r courses/. browser-stage/courses/
+      - name: tests/navigation-profile.mjs
+        if: matrix.suite == 'navigation'
+        timeout-minutes: 7
+        run: node tests/navigation-profile.mjs
+      - name: tests/navigation-attendance.test.mjs
+        if: matrix.suite == 'navigation'
+        timeout-minutes: 7
+        run: node tests/navigation-attendance.test.mjs
+      - name: tests/runtime-browser.test.mjs
+        if: matrix.suite == 'runtime'
+        timeout-minutes: 7
+        run: node tests/runtime-browser.test.mjs
+      - name: tests/master-ui.test.mjs
+        if: matrix.suite == 'runtime'
+        timeout-minutes: 7
+        run: node tests/master-ui.test.mjs
+      - name: tests/fluid-ui.test.mjs
+        if: matrix.suite == 'runtime'
+        timeout-minutes: 7
+        run: node tests/fluid-ui.test.mjs
+      - name: tests/rendered-notes-audit.mjs
+        if: matrix.suite == 'rendered-notes'
+        timeout-minutes: 12
+        run: node tests/rendered-notes-audit.mjs
+      - name: tests/pdf-library-theme.test.mjs
+        if: matrix.suite == 'documents'
+        timeout-minutes: 7
+        run: node tests/pdf-library-theme.test.mjs
+      - name: tests/short-notes-data.test.mjs
+        if: matrix.suite == 'documents'
+        timeout-minutes: 7
+        run: node tests/short-notes-data.test.mjs
+      - name: tests/short-notes.test.mjs
+        if: matrix.suite == 'documents'
+        timeout-minutes: 7
+        run: node tests/short-notes.test.mjs
+      - name: tests/practice-sheets-data.test.mjs
+        if: matrix.suite == 'documents'
+        timeout-minutes: 7
+        run: AH_FINAL_RELEASE=1 node tests/practice-sheets-data.test.mjs
+      - name: tests/practice-sheets.test.mjs
+        if: matrix.suite == 'documents'
+        timeout-minutes: 7
+        run: node tests/practice-sheets.test.mjs
+      - name: tests/practice-sheets-imported.test.mjs
+        if: matrix.suite == 'documents'
+        timeout-minutes: 7
+        run: AH_FINAL_RELEASE=1 node tests/practice-sheets-imported.test.mjs
+      - name: tests/light-theme.test.mjs
+        if: matrix.suite == 'light-theme'
+        timeout-minutes: 7
+        run: node tests/light-theme.test.mjs
+      - name: tests/figures.test.mjs
+        if: matrix.suite == 'figures'
+        timeout-minutes: 12
+        run: node tests/figures.test.mjs
+      - name: tests/regression-directive.test.mjs
+        if: matrix.suite == 'offline-and-policy'
+        timeout-minutes: 7
+        run: node tests/regression-directive.test.mjs
+      - name: tests/signing-config.test.mjs
+        if: matrix.suite == 'offline-and-policy'
+        timeout-minutes: 7
+        run: node tests/signing-config.test.mjs
+      - name: tests/import-guard.test.mjs
+        if: matrix.suite == 'offline-and-policy'
+        timeout-minutes: 7
+        run: node tests/import-guard.test.mjs
+      - name: tests/offline-sweep.mjs
+        if: matrix.suite == 'offline-and-policy'
+        timeout-minutes: 7
+        run: node tests/offline-sweep.mjs
+      - name: tools/notes-import/scan-gaps.mjs
+        if: matrix.suite == 'offline-and-policy'
+        timeout-minutes: 7
+        run: |
+          node tools/notes-import/scan-gaps.mjs > /dev/null
+      - name: courses/ELL1000/studio/test-renderer.mjs
+        if: matrix.suite == 'course-renderers'
+        timeout-minutes: 7
+        run: |
+          if [ -f courses/ELL1000/studio/test-renderer.mjs ]; then node courses/ELL1000/studio/test-renderer.mjs browser-stage; fi
+      - name: tests/release-courses-browser.test.mjs;
+        if: matrix.suite == 'course-renderers'
+        timeout-minutes: 7
+        run: |
+          if [ -f tests/release-courses-browser.test.mjs ]; then node tests/release-courses-browser.test.mjs; fi
+      - name: courses/PYL1002/validate-browser.mjs;
+        if: matrix.suite == 'course-renderers'
+        timeout-minutes: 7
+        run: |
+          if [ -f courses/PYL1002/validate-browser.mjs ]; then ACADEMIC_HUB_ASSETS=browser-stage node courses/PYL1002/validate-browser.mjs; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AcademicHub-QA-${{ matrix.suite }}
+          path: qa-screenshots/
+          if-no-files-found: ignore
   build:
+    needs: [release-qa]
+    if: always() && !cancelled() && ((github.ref_name == 'fix/final-consolidated' && needs.release-qa.result == 'success') || (github.ref_name != 'fix/final-consolidated' && needs.release-qa.result == 'skipped'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -51,6 +190,7 @@ jobs:
             fi
           fi
       - name: Install Chromium and browser dependencies (retry transient network errors)
+        if: github.ref_name != 'fix/final-consolidated'
         timeout-minutes: 5
         run: |
           for attempt in 1 2; do
@@ -59,7 +199,10 @@ jobs:
             sleep 5
           done
           exit 1
-      - run: |
+      - name: Legacy branch browser regression
+        if: github.ref_name != 'fix/final-consolidated'
+        timeout-minutes: 25
+        run: |
           mkdir -p browser-stage/courses
           cp -r android-pilot/app/src/main/assets/. browser-stage/
           cp -r shared-vendor/. browser-stage/
@@ -71,14 +214,6 @@ jobs:
           node tests/fluid-ui.test.mjs
           node tests/rendered-notes-audit.mjs
           node tests/pdf-library-theme.test.mjs
-          if [ "$GITHUB_REF_NAME" = 'fix/final-consolidated' ]; then
-            node tests/short-notes-data.test.mjs
-            node tests/short-notes.test.mjs
-            AH_FINAL_RELEASE=1 node tests/practice-sheets-data.test.mjs
-            node tests/practice-sheets.test.mjs
-            AH_FINAL_RELEASE=1 node tests/practice-sheets-imported.test.mjs
-            node tests/light-theme.test.mjs
-          fi
           node tests/figures.test.mjs
           node tests/regression-directive.test.mjs
           node tests/signing-config.test.mjs
