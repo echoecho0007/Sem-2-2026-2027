@@ -3,7 +3,7 @@ export async function launch({colorScheme='dark',root='browser-stage'}={}){
  const base=resolve(root);const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};
  const srv=createServer(async(q,s)=>{try{const p=decodeURIComponent(new URL(q.url,'http://x').pathname);const b=await readFile(resolve(base,'.'+p));s.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream'});s.end(b)}catch{if(!s.headersSent)s.writeHead(404);s.end()}});
  await new Promise(o=>srv.listen(0,'127.0.0.1',o));const origin='http://127.0.0.1:'+srv.address().port;
- const browserServer=await chromium.launchServer();const browser=await chromium.connect(browserServer.wsEndpoint());const ctx=await browser.newContext({viewport:{width:393,height:852},deviceScaleFactor:2,isMobile:true,hasTouch:true,colorScheme});
+ const browserServer=await chromium.launchServer(process.env.AH_CHROMIUM?{executablePath:process.env.AH_CHROMIUM}:{});const browser=await chromium.connect(browserServer.wsEndpoint());const ctx=await browser.newContext({viewport:{width:393,height:852},deviceScaleFactor:2,isMobile:true,hasTouch:true,colorScheme});
  await ctx.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
  const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  if(process.env.FORCE_VT)await page.addInitScript(()=>{window.__forceVT=true});await page.goto(origin+'/index.html');await page.waitForFunction(()=>!!window.katex);await page.getByRole('heading',{name:'AML2050',exact:true}).waitFor();

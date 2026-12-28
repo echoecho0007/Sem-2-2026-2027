@@ -52,7 +52,10 @@ try{
     assert(result.controls>=expectedTools);assert.equal(result.invalid,false);assert(result.plots>expectedTools);
     await page.locator('main .notes-tool').first().screenshot({path:out+'/'+c.code+'-ch'+m.number+'-light-tool.png'});
    }
-   if(i===0){await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+'/'+c.code+'-light.png'});const mark=page.getByRole('button',{name:'Bookmark topic',exact:true}).first();await mark.evaluate(b=>b.click());assert(await page.evaluate(code=>JSON.parse(localStorage.getItem(code.toLowerCase()+':revision2:bookmarks')??'[]').length>0,c.code));}
+   assert.equal(await page.locator('main .studio-topic-actions,main .chat-complete').count(),0);
+   assert.equal(await page.locator('.cfab:not(.is-hidden)').count(),0);
+   assert(!/^\|[^\r\n]*\|\s*$/m.test(metrics.body),c.code+' '+i+' raw Markdown table');
+   if(i===0){await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+'/'+c.code+'-light.png'});}
    await scheme('dark');assert.equal(await page.locator('main').evaluate(x=>getComputedStyle(x).backgroundColor),'rgb(0, 0, 0)');if(i===0)await page.screenshot({path:out+'/'+c.code+'-dark.png'});if(c.code==='AML2050'&&[11,12,13].includes(m.number))await page.locator('main .notes-tool').first().screenshot({path:out+'/'+c.code+'-ch'+m.number+'-dark-tool.png'});
    await scheme('light');await page.evaluate(()=>window.academicBack());await index();
    console.log('REVISION PASS',c.code,m.number,JSON.stringify({math:metrics.math,tools:metrics.tools,figures:metrics.figures}));

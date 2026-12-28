@@ -130,7 +130,7 @@ function installContextualActions(){const bar=document.createElement('div');bar.
  const bm=mk('Bookmark','M6 3h12v18l-6-4-6 4z',()=>{markBtn(topic())?.click();setTimeout(sync,60)});
  const markBtn=t=>t&&[...t.querySelectorAll('button')].find(b=>/^(Bookmark topic|Remove bookmark)$/.test((b.getAttribute('aria-label')||b.textContent).trim()));
  const sync=()=>{const m=markBtn(topic());const b=m&&/^Remove/.test((m.getAttribute('aria-label')||m.textContent).trim());bm.lastChild.textContent=b?'Bookmarked':'Bookmark';bm.setAttribute('aria-pressed',String(!!b))};
- document.body.append(bar);let last=scrollY,acc=0,t=0;const reading=()=>['Notes','Revision'].includes(document.querySelector('main')?.dataset.page)&&document.querySelector('main .studio-topic')&&document.querySelector('main [aria-label="Choose Current section"]');
+ document.body.append(bar);let last=scrollY,acc=0,t=0;const reading=()=>document.querySelector('main')?.dataset.page==='Notes'&&document.querySelector('main .studio-topic')&&document.querySelector('main [aria-label="Choose Current section"]');
  const hide=()=>bar.classList.add('is-hidden');
  addEventListener('scroll',()=>{const y=scrollY,dy=y-last;last=y;if(!reading()||y<500||document.querySelector('dialog[open]')){hide();return}acc=(Math.sign(dy)===Math.sign(acc)?acc:0)+dy;if(acc<-40){bar.classList.remove('is-hidden');sync();clearTimeout(t);t=setTimeout(hide,3500)}else if(acc>24)hide()},{passive:true});
  document.addEventListener('academic:navigated',hide)}

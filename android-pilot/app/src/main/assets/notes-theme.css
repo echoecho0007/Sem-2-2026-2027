@@ -63,3 +63,31 @@ main .studio-topic{content-visibility:auto;contain-intrinsic-size:auto 900px}
 
 .notes-v2 .notes-visual.has-figure{border-left:0;padding:8px;border-radius:12px;border:1px solid rgba(148,163,184,.25)}
 .notes-v2 .notes-figure-svg{color:#E2E8F0;margin-bottom:6px}.notes-v2 .notes-figure-svg svg{display:block;margin:0 auto;height:auto}
+
+/* Revision uses the shared palette with a compact, opaque chapter bar. */
+main.revision-reader .chat-bar {
+ background: var(--revision-bar, #000);
+ backdrop-filter: none;
+ -webkit-backdrop-filter: none;
+}
+html[data-theme=light] main.revision-reader .chat-bar { --revision-bar: #f7f7f4; }
+body:has(main.revision-reader)>header {
+ backdrop-filter: none;
+ -webkit-backdrop-filter: none;
+}
+main.revision-reader .chat-bar-title strong {
+ white-space: normal;
+ overflow-wrap: anywhere;
+ line-height: 1.25;
+}
+main.revision-reader .studio-topic :is(h2,h3) {
+ white-space: normal;
+ overflow-wrap: anywhere;
+}
+main.revision-reader .notes-math {
+ border: 0;
+ box-shadow: none;
+ margin-block: .35rem .65rem;
+ padding-block: 0;
+}
+main.revision-reader .chat-reply .studio-topic { margin-block: .85rem; }

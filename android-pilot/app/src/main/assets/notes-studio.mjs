@@ -38,19 +38,21 @@ export function chatReader(root,ctx){
  const {course,e,button,equation,prose,get,put,index,section,marks,sectionDone,done,onMark,onComplete,onChapterComplete,openChapter,goIndex,onSection,anchor}=ctx;
  const m=course.notes.manifest.chapters[index];const savedMarks=new Set(marks),savedDone=new Set(sectionDone);let disposed=false,dispose=()=>{};ctx.registerCleanup?.(()=>{disposed=true;dispose()});
  root.classList.add('studio-workspace','chat-reader','notes-v2');
+ if(ctx.revision)root.classList.add('revision-reader');
  const toolbar=e('div',undefined,root);toolbar.className='studio-toolbar chat-bar';
  const back=button('‹',goIndex,toolbar);back.className='chat-back';back.setAttribute('aria-label','Back to chapters');
  const titleBox=e('div',undefined,toolbar);titleBox.className='chat-bar-title';e('small','Chapter '+m.number+' · '+(index+1)+' of '+course.notes.manifest.chapters.length,titleBox);e('strong',m.title,titleBox);
  const navigation=e('div',undefined,toolbar);navigation.className='studio-navigation';const nav=e('select',undefined,navigation);nav.setAttribute('aria-label','Current section');
  for(const [i,x] of m.sections.entries()){const o=e('option',x.title,nav);o.value=String(i)}nav.value=String(section);
- const progress=e('progress',undefined,root);progress.className='chat-progress';progress.max=m.sections.length;progress.value=m.sections.filter(x=>savedDone.has(x.id)).length;progress.setAttribute('aria-label',progress.value+' of '+m.sections.length+' topics completed');
+ const progress=ctx.revision?null:e('progress',undefined,root);
+ if(progress){progress.className='chat-progress';progress.max=m.sections.length;progress.value=m.sections.filter(x=>savedDone.has(x.id)).length;progress.setAttribute('aria-label',progress.value+' of '+m.sections.length+' topics completed')}
  const page=e('div',undefined,root);page.className='studio-stream chat-thread';
  const loading=e('p','Loading chapter…',page);loading.className='notes-loading';
  loadChapter(course,index).then(ch=>{if(disposed||!toolbar.isConnected)return;loading.remove();render(ch)}).catch(err=>{if(disposed)return;loading.textContent='This chapter could not be loaded: '+err.message});
 
  function render(ch){
   const theme=applyNotesTheme(root,course.code);
-  {const cur=nav.value;nav.replaceChildren();for(const [i,x] of m.sections.entries()){const o=e('option',x.title,nav);o.value=String(i)}nav.value=m.sections[+cur]?cur:'0';progress.max=m.sections.length;progress.value=m.sections.filter(x=>savedDone.has(x.id)).length}
+  {const cur=nav.value;nav.replaceChildren();for(const [i,x] of m.sections.entries()){const o=e('option',x.title,nav);o.value=String(i)}nav.value=m.sections[+cur]?cur:'0';if(progress){progress.max=m.sections.length;progress.value=m.sections.filter(x=>savedDone.has(x.id)).length}}
   const ask=e('div',undefined,page);ask.className='chat-user';e('p','Chapter '+m.number+' · '+m.title,ask);
   const reply=e('div',undefined,page);reply.className='chat-reply';
   const who=e('div',undefined,reply);who.className='chat-author';e('span','✦',who).setAttribute('aria-hidden','true');e('span',course.code,who);
@@ -61,10 +63,10 @@ export function chatReader(root,ctx){
   const filled=new Set();
   const fill=j=>{if(filled.has(j))return;filled.add(j);const s=secs[j],part=shells[j];part.style.minHeight='';
    let first=ch.blocks[s.start];let k=s.start;
-   if(first&&first.kind==='heading'){e('h2',first.value,part);k++}else e('h2',s.title,part);
+   if(first&&first.kind==='heading'){inlineMath(first.value,e('h2',undefined,part),equation);k++}else inlineMath(s.title,e('h2',undefined,part),equation);
    let list=null;
    for(;k<s.end;k++){const b=ch.blocks[k];if(b.kind!=='bullet')list=null;block(b,part,()=>{if(!list){list=e('ul',undefined,part);list.className='chat-list'}return list})}
-   actions(s,j,part);theme?.refresh();};
+   if(!ctx.revision)actions(s,j,part);theme?.refresh();};
   // Materialize intervening sections when a fast scroll skips placeholders.
   // Otherwise a long chapter can appear to reach its end before earlier
   // sections (and their figures) have been constructed.
@@ -76,7 +78,7 @@ export function chatReader(root,ctx){
   search.oninput=()=>{found.replaceChildren();const q=search.value.toLowerCase().trim();if(q.length<2)return;let n=0;for(const [j,s] of secs.entries()){if(JSON.stringify(ch.blocks.slice(s.start,s.end)).toLowerCase().includes(q)){button(s.title,()=>jump(j),found);if(++n>40)break}}if(!n)e('p','No matches in this chapter.',found)};
   const end=e('div',undefined,page);end.className='studio-end chat-end';
   if(index>0)button('‹ Previous',()=>openChapter(index-1,0),end).className='chat-nav';
-  const complete=button(done.includes(m.id)?'Mark chapter incomplete':'Mark chapter complete',()=>{complete.textContent=onChapterComplete()?'Mark chapter incomplete':'Mark chapter complete'},end);complete.className='chat-complete';
+  if(!ctx.revision){const complete=button(done.includes(m.id)?'Mark chapter incomplete':'Mark chapter complete',()=>{complete.textContent=onChapterComplete()?'Mark chapter incomplete':'Mark chapter complete'},end);complete.className='chat-complete'}
   if(index<course.notes.manifest.chapters.length-1)button('Next ›',()=>openChapter(index+1,0),end).className='chat-nav';
   function jump(j,id){for(let x=0;x<=j;x++)fill(x);nav.value=String(j);refreshControls(nav.parentElement);onSection?.(j);requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const t=document.getElementById(id??secs[j].id);if(t)t.scrollIntoView({block:'start'})})}
   nav.onchange=()=>jump(Number(nav.value));
@@ -93,12 +95,12 @@ export function chatReader(root,ctx){
  function block(b,p,listFor){
   if(b.artifact)return; // import artefact (widget snapshot / figure labels / chat meta), see tools/notes-import/restore/format.mjs
   switch(b.kind){
-   case 'heading':{const h=e('h3',b.value,p);return}
+   case 'heading':{inlineMath(b.value,e('h3',undefined,p),equation);return}
    case 'text':{const el=para(b.value,p,b.label?'notes-callout':undefined);if(b.label)el.dataset.label=b.label;return}
    case 'bullet':{const li=e('li',undefined,listFor());inlineMath(b.value,li,equation);return}
    case 'quote':{const q=e('blockquote',undefined,p);inlineMath(b.value,q,equation);return}
    case 'math':{const w=e('div',undefined,p);w.className='notes-math';equation(b.value,w,true);return}
-   case 'table':{const holder=e('div',undefined,p);holder.className='notes-table';const t=e('table',undefined,holder);for(const [i,row] of b.rows.entries()){const tr=e('tr',undefined,t);for(const cell of row){const td=e(i?'td':'th',undefined,tr);if(cell.kind==='math')equation(cell.value,td,false);else inlineMath(cell.value,td,equation)}}return}
+   case 'table':{const holder=e('div',undefined,p);holder.className='notes-table';const t=e('table',undefined,holder);for(const [i,row] of b.rows.entries()){const tr=e('tr',undefined,t);for(const cell of row){const td=e(i?'td':'th',undefined,tr);if(cell.kind==='math')equation(cell.value,td,false);else inlineMath(delimitInline(cell.value),td,equation)}}return}
    case 'diagram':{mountDiagram(b.diagram,p,e,b.value);return}
    case 'figure-title':{if(b.fig){const f=e('figure',undefined,p);f.className='notes-visual has-figure titled-figure';e('figcaption',b.value,f).className='notes-figure-title';const sv=e('div',undefined,f);sv.className='notes-figure-svg';sv.innerHTML=renderFigure(b.fig);return}e('p',b.value,p).className='notes-figure-title';return}
    case 'visual':{const f=e('figure',undefined,p);f.className='notes-visual';if(b.fig){f.classList.add('has-figure');const sv=e('div',undefined,f);sv.className='notes-figure-svg';sv.innerHTML=renderFigure(b.fig)}const cap=e('figcaption',undefined,f);inlineMath(b.value,cap,equation);return}

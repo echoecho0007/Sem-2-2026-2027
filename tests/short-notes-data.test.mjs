@@ -24,7 +24,14 @@ for(const [code,r] of Object.entries(revisions)){
    assert(Number.isInteger(b.sourceLine),context);
    assert(!['artifact-spec','image-ref'].includes(b.kind),context);
    if(b.kind==='math')verify(b.value,context);
-   if(b.kind==='table')for(const row of b.rows)for(const cell of row){assert(cell.value,context);if(cell.kind==='math')verify(cell.value,context)}
+   if(b.kind==='text')assert(!/^\|[^\r\n]*\|\s*$/m.test(b.value),context+' raw Markdown table');
+   if(b.kind==='table'){
+    assert(b.rows.length>=2&&b.rows[0].length>=2,context+' table needs heading and body');
+    for(const row of b.rows){
+     assert.equal(row.length,b.rows[0].length,context+' inconsistent column count');
+     for(const cell of row){assert(cell.value?.trim(),context);if(cell.kind==='math')verify(cell.value,context)}
+    }
+   }
    if(b.kind==='visual'){assert(b.fig,context);assert(!/="(?:NaN|Infinity|undefined)"/.test(renderFigure(b.fig)),context);figures++}
    if(b.kind==='diagram'){assert(b.diagram,context);figures++}
    if(b.kind==='revision-tool'){
