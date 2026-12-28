@@ -4,6 +4,8 @@ import {launch} from './qa-helpers.mjs';
 const qa=await launch(),{page,ctx}=qa;
 try{
  page.setDefaultTimeout(12000);
+ const solutionRequests=[];
+ page.on('request',request=>{if(request.url().endsWith('-solutions.pdf'))solutionRequests.push(request.url())});
  await qa.open('AML2050');await qa.nav('Practice sheets');
  await page.locator('main .ci-row').first().click();
  const viewport=page.locator('.practice-document-viewport'),paper=viewport.locator('.practice-paper');
@@ -11,6 +13,7 @@ try{
  const scroll=top=>viewport.evaluate((el,y)=>{el.scrollTop=y},top);
  const scrollTop=()=>viewport.evaluate(el=>el.scrollTop);
  await paper.locator('canvas').first().waitFor();
+ assert.equal(solutionRequests.length,0,'Opening questions does not load official solutions');
  await page.waitForTimeout(250);
  const [left,right]=await paper.evaluate(el=>[getComputedStyle(el).paddingLeft,getComputedStyle(el).paddingRight]);
  assert(left===right&&parseFloat(left)>=12&&parseFloat(left)<=16);
@@ -32,8 +35,20 @@ try{
  const settings=page.getByRole('group',{name:'Pen settings'});
  await settings.getByRole('button',{name:'Pencil'}).click();
  await settings.getByRole('button',{name:'Pen colour #355b9c',exact:true}).first().click();
+ await settings.getByRole('button',{name:'Spectrum',exact:true}).click();
+ const field=settings.getByRole('group',{name:/Saturation and brightness/});
+ await field.click({position:{x:Math.round((await field.boundingBox()).width*.75),y:22}});
+ await settings.getByRole('slider',{name:'Hue',exact:true}).press('ArrowRight');
+ const custom=settings.getByRole('textbox',{name:'Hex'});
+ const sampled=await custom.inputValue();
+ assert.match(sampled,/^#[0-9a-f]{6}$/);
+ assert.notEqual(sampled,'#355b9c');
+ await custom.fill('#355b9c');await custom.press('Enter');
+ assert.equal(await settings.locator('.practice-pen-colour-sample').textContent(),'#355B9C');
+ await settings.getByRole('button',{name:'Swatches',exact:true}).click();
+ assert.equal(await settings.locator('.practice-pen-palette [aria-pressed=true]').getAttribute('data-colour'),'#355b9c');
  await settings.getByRole('slider',{name:/Thickness/}).press('ArrowRight');
- assert.equal(await settings.locator('output').textContent(),'4.5');
+ assert.equal(await settings.locator('.practice-pen-width output').textContent(),'4.5');
  assert.equal(await settings.getByRole('button',{name:'Pencil'}).getAttribute('aria-pressed'),'true');
  await page.keyboard.press('Escape');
 
@@ -83,6 +98,11 @@ try{
  await toolbar.getByRole('button',{name:'Undo handwriting'}).click();
  assert.equal(await strokes.first().getAttribute('d'),replacement);
 
+ await toolbar.getByRole('button',{name:'Show official answers'}).click();
+ await q.locator('.practice-official-answer').scrollIntoViewIfNeeded();
+ await q.locator('.practice-official-answer canvas').first().waitFor();
+ assert.equal(solutionRequests.length,1,'Official solutions load only when shown');
+ await toolbar.getByRole('button',{name:'Show official answers'}).click();
  const rect=await viewport.boundingBox(),px=rect.x+rect.width/2,py=rect.y+56;
  const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
  const pair=distance=>[{x:px-distance,y:py,id:0},{x:px+distance,y:py,id:1}];

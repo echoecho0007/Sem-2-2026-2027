@@ -65,9 +65,9 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  const saved=get(posKey,{zoom:1,left:0,top:0});
  const chapterKey='practice-studio:'+entry.id;
  let zoom=clamp(Number(saved.zoom)||1,1,4),disposed=false,active=null,pinch=null,penActive=false,barrelEraser=false,timerHandle=0;
- let questionTask,solutionTask,questionPdf,solutionPdf;
- let generation=0,resizeTimer=0,frame=0,queue=Promise.resolve();
- const fragments=new Map(),workspaces=new Map();
+ let questionTask,solutionTask,questionPdf,solutionPdf,solutionLoading;
+ let generation=0,resizeTimer=0,frame=0,painting=false;
+ const fragments=new Map(),nearby=new Set(),workspaces=new Map();
  const inkPrefs={tool:'pen',color:'#17212c',size:4,...get('practice:pen',{})};
  const events=new AbortController(),signal=events.signal;
  root.classList.add('practice-studio');
@@ -139,50 +139,69 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   if(questionPdf||solutionPdf)put(posKey,{left:viewport.scrollLeft,top:viewport.scrollTop,zoom});
  }
  function report(error){if(!disposed){status.textContent=error.message??String(error);status.setAttribute('role','alert')}}
+ // Only the mount for the official solutions route loads the answer PDF up front.
+ function getSolutions(path){
+  return solutionLoading??=openPdf(path).then(async task=>{
+   if(disposed){await task.destroy();return null}
+   solutionTask=task;solutionPdf=await task.promise;return solutionPdf;
+  }).catch(error=>{solutionLoading=null;throw error});
+ }
  async function renderFragment(el,f,g){
-  if(disposed||g!==generation||!el.clientWidth||el.hidden)return;
   try{
-   const pg=await f.pdf.getPage(f.page+1);
-   if(disposed||g!==generation||!fragments.has(el))return;
+   const pdf=typeof f.pdf==='function'?await f.pdf():f.pdf;
+   if(!pdf||disposed||g!==generation||!nearby.has(el))return;
+   const pg=await pdf.getPage(f.page+1);
+   if(disposed||g!==generation||!nearby.has(el)||!el.clientWidth)return;
    const dpr=clamp(devicePixelRatio||1,1,2);
    const scale=Math.min(el.clientWidth/f.width*dpr,Math.sqrt(2700000/(f.width*f.height)));
    const position=pg.getViewport({scale,offsetX:-f.x*scale,offsetY:-f.y*scale});
    const c=make('canvas',null,{width:Math.ceil(f.width*scale),height:Math.ceil(f.height*scale)});
    const context=c.getContext('2d',{alpha:false});context.fillStyle='#fff';context.fillRect(0,0,c.width,c.height);
    f.task=pg.render({canvasContext:context,viewport:position,background:'#ffffff'});
-   await f.task.promise;f.task=null;
-   if(!disposed&&g===generation&&fragments.has(el)){el.replaceChildren(c);f.g=g}
+   await f.task.promise;
+   if(!disposed&&g===generation&&nearby.has(el))el.replaceChildren(c);
   }catch(error){if(error.name!=='RenderingCancelledException')report(error)}
+  finally{f.task=null}
  }
  function schedule(){
-  if(disposed||frame||pinch)return;
-  frame=requestAnimationFrame(()=>{
-   frame=0;const r=viewport.getBoundingClientRect(),rr=refContent.getBoundingClientRect(),g=generation;
-   const visible=[];
-   for(const [el,f] of fragments){
-    const bounds=el.getBoundingClientRect();
-    const ref=refContent.contains(el),limit=ref?rr:r;
-    if(bounds.height&&bounds.bottom>limit.top-320&&bounds.top<limit.bottom+480){
-     if(f.g!==g&&!f.scheduled)visible.push([el,f]);continue;
-    }
-    if(el.firstChild){el.firstChild.width=0;el.replaceChildren();f.g=-1}
-   }
-   for(const [,f] of visible)f.scheduled=true;
-   queue=queue.catch(()=>{}).then(async()=>{for(const [el,f] of visible){try{await renderFragment(el,f,g)}finally{f.scheduled=false}}if(g!==generation&&!disposed)schedule()});
+  if(disposed||frame||pinch||painting)return;
+  frame=requestAnimationFrame(async()=>{
+   frame=0;
+   const el=[...nearby].find(node=>fragments.get(node)?.g!==generation);
+   if(!el||pinch)return;
+   const f=fragments.get(el),g=generation;
+   f.g=g;painting=true;
+   try{await renderFragment(el,f,g)}
+   finally{painting=false;schedule()}
   });
  }
+ function observeFragments(scrollRoot){
+  return new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting,boundingClientRect} of entries){
+    const f=fragments.get(target);
+    if(!f)continue;
+    if(isIntersecting&&boundingClientRect.height>0){nearby.add(target);continue}
+    nearby.delete(target);f.task?.cancel();f.g=-1;
+    if(target.firstChild){target.firstChild.width=0;target.replaceChildren()}
+   }
+   schedule();
+  },{root:scrollRoot,rootMargin:'320px 0px 480px'});
+ }
+ const paperObserver=observeFragments(viewport),referenceObserver=observeFragments(refContent);
  function addFragment(parent,pdf,rect,anchor){
   const el=make('div',parent,{className:'practice-fragment'});
   el.dataset.anchor=anchor;
   el.style.aspectRatio=rect.width+' / '+rect.height;
   fragments.set(el,{...rect,pdf,g:-1});
+  (refContent.contains(el)?referenceObserver:paperObserver).observe(el);
  }
  function addFragments(parent,pdf,list,anchor){
   for(const [i,rect] of (list??[]).entries())addFragment(parent,pdf,rect,anchor+'-'+i);
  }
  function clearReference(){
+  if(refContent.hidden)return;
   refContent.hidden=true;refToggle.setAttribute('aria-expanded','false');
-  for(const el of refContent.querySelectorAll('.practice-fragment')){fragments.get(el)?.task?.cancel();fragments.delete(el)}
+  for(const el of refContent.querySelectorAll('.practice-fragment')){referenceObserver.unobserve(el);nearby.delete(el);fragments.get(el)?.task?.cancel();fragments.delete(el)}
   refContent.replaceChildren();
  }
  function refreshReference(){
@@ -204,8 +223,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
    refToggle.setAttribute('aria-expanded','true');schedule();
   }else clearReference();
  };
- refContent.addEventListener('scroll',schedule,{passive:true,signal});
- function addQuestion(q){
+ function addQuestion(q,answersPdf){
   const id=chapterKey+':q'+q.number,section=make('section',paper,{className:'practice-question'});
   section.dataset.question=String(q.number);
   const question=make('div',section,{className:'practice-prompt'});question.dataset.anchor=id+':question';
@@ -216,7 +234,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   addFragments(question,questionPdf,q.parts,id+':parts');
   const answer=make('aside',section,{className:'practice-official-answer',hidden:true});answers.push(answer);
   make('p',answer,{className:'practice-answer-label',textContent:q.supplemental?'Worked solution':'Official answer'});
-  if(q.answer?.length)addFragments(answer,solutionPdf,q.answer,id+':answer');
+  if(q.answer?.length)addFragments(answer,answersPdf,q.answer,id+':answer');
   else make('p',answer,{textContent:'The supplied key does not contain an answer for this question.'});
   const work=make('button',section,{type:'button',className:'practice-solution-toggle'});
   icon('pen',work);make('span',work,{textContent:'Solution'});icon('chevron',work);
@@ -237,7 +255,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   };
  }
  viewport.addEventListener('scroll',()=>{
-  clearTimeout(timerHandle);timerHandle=setTimeout(persist,200);refreshReference();schedule();
+  clearTimeout(timerHandle);timerHandle=setTimeout(persist,200);if(active)refreshReference();
  },{passive:true,signal});
  viewport.addEventListener('touchstart',ev=>{
   if(penActive){ev.preventDefault();return}
@@ -266,6 +284,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  registerCleanup(()=>{
   persist();disposed=true;events.abort();cancelAnimationFrame(frame);clearTimeout(timerHandle);clearTimeout(resizeTimer);
   for(const {ink} of workspaces.values())ink?.destroy();
+  paperObserver.disconnect();referenceObserver.disconnect();nearby.clear();
   for(const f of fragments.values())f.task?.cancel();
   for(const task of [questionTask,solutionTask])task?.destroy().catch(()=>{});
   timer.destroy();calc.destroy();
@@ -276,10 +295,10 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   const spec=await store.json();
   if(spec.questions.length!==entry.questions||spec.questions.some((q,i)=>q.number!==i+1||!q.stem?.length))throw Error('The chapter question map did not pass validation.');
   if(!solutions){questionTask=await openPdf(entry.questionsFile??entry.file);if(disposed){questionTask.destroy();return}questionPdf=await questionTask.promise}
-  solutionTask=await openPdf(spec.solutionFile);if(disposed){solutionTask.destroy();return}solutionPdf=await solutionTask.promise;
+  if(solutions)await getSolutions(spec.solutionFile);
   if(disposed)return;
   if(solutions){addFragments(paper,solutionPdf,spec.solutions,'solutions-page')}
-  else{addFragments(paper,questionPdf,spec.intro,'intro');spec.questions.forEach(addQuestion)}
+  else{addFragments(paper,questionPdf,spec.intro,'intro');spec.questions.forEach(q=>addQuestion(q,()=>getSolutions(spec.solutionFile)))}
   status.remove();setWidth();reader?.protect();viewport.scrollTop=saved.top??0;viewport.scrollLeft=saved.left??0;schedule();
  }catch(error){if(error.name!=='AbortError')report(error)}
 }

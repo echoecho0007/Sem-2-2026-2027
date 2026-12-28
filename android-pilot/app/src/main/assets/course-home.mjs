@@ -1,5 +1,5 @@
 // Course Home: Academic Hub Home → Course Home → section.
-// Exactly six primary sections; attendance uses the saved records and timetable.
+// Attendance and Notes sit above the four course-home section links.
 import {schedule,statistics,localDate,dayNames} from './attendance-core.mjs';import {animateNumber,animateWidth} from './fluid.mjs';
 
 const ICONS={
@@ -8,9 +8,6 @@ const ICONS={
  Practice:'M9 11l2 2 4-4M5 4h14v16H5zM8 17h8',
  Formulas:'M17 5H8l5 7-5 7h9',
  Revision:'M6 5h12M6 9h12M6 13h8M6 17h5',
- Materials:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
- Visuals:'M3 17c3-8 5-8 7-2s4 6 7-2 3-4 4-3',
- Analysis:'M4 20V10M10 20V4M16 20v-7M22 20H2',
 };
 const svgIcon=(name,parent)=>{const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('class','ch-icon');const p=document.createElementNS(NS,'path');p.setAttribute('d',ICONS[name]);p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.6');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.append(p);parent.append(s);return s};
 
@@ -46,15 +43,19 @@ export function courseHome(root,ctx){
  const nb=button(undefined,()=>navigate('Notes',{index:true}),notes);nb.className='ch-notes-open';svgIcon('Notes',nb);const nc=e('div',undefined,nb);e('strong','Notes',nc);
  const count=course.notes?course.notes.manifest.chapters.length:course.chapters.length;const pr=ctx.progress;e('small',count?(pr&&pr.done?pr.done+' of '+count+' chapters complete':count+' chapters')+(pr&&pr.bookmarks?' · '+pr.bookmarks+' bookmark'+(pr.bookmarks>1?'s':''):''):'Content planned',nc);if(count&&pr){const bar=e('div',undefined,nc);bar.className='ch-progress';bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuenow',String(Math.round(100*pr.done/count)));bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-label','Chapters complete');animateWidth(e('i',undefined,bar),100*Math.min(pr.done,count)/count,'notes:'+course.code)};e('span','›',nb).className='ch-go';
  if(continueReading){const cr=button(undefined,continueReading.open,notes);cr.className='ch-continue';e('small','Continue reading',cr);e('span',continueReading.label,cr)}
- // Every other available section: Editorial Command index (compact, numbered, hairline rows).
+ // Keep the same four section links in every course.
  const list=e('div',undefined,root);list.className='ch-sections';list.setAttribute('role','navigation');list.setAttribute('aria-label','Course sections');
  e('h2','Sections',list);
- const iconFor={Tutorials:'Tutorials',Practice:'Practice',PracticeProblems:'Practice',Formulas:'Formulas',Revision:'Revision',Materials:'Materials',Visuals:'Visuals',Analysis:'Analysis'};
- const labelFor={Practice:'Practice Sheets',Formulas:'Formula Sheets',Revision:'Short Notes',PracticeProblems:'Practice Problems & Mock Exams',Materials:'Study Materials'};
- for(const [n,[route,label]] of (ctx.sections??[['Tutorials'],['Practice'],['Formulas'],['Revision']]).entries()){
+ const sections=[
+  ['Tutorials','Tutorials'],
+  ['Practice','Practice Sheets'],
+  ['Formulas','Formula Sheets'],
+  ['Revision','Short Notes'],
+ ];
+ for(const [n,[route,label]] of sections.entries()){
   const b=button(undefined,()=>navigate(route),list);b.className='ed-row';b.dataset.route=route;
-  e('span',String(n+1).padStart(2,'0'),b).className='ed-num';svgIcon(iconFor[route]??'Revision',b);
-  e('span',labelFor[route]??label??route,b).className='ed-label';e('span','›',b).className='ed-meta'}
+  e('span',String(n+1).padStart(2,'0'),b).className='ed-num';svgIcon(route,b);
+  e('span',label,b).className='ed-label';e('span','›',b).className='ed-meta'}
 }
 
 // Tutorials: existing course tutorial problems plus tutorial documents stored on the device.

@@ -5,9 +5,23 @@ const brushes={
  fountain:['Fountain','M12 2l5 8-3 9h-4l-3-9zm0 0v10m-2 9h4'],
  pencil:['Pencil','M9 6l3-4 3 4v14H9zm0 0h6m-6 11h6'],
 };
-const palette=['#17212c','#505967','#355b9c','#34765d','#aa413b','#78569e','#b17729'];
+const palette=['#17212c','#505967','#808894','#c1c7d1','#355b9c','#246bd1','#007c92','#34765d',
+ '#39813b','#84690b','#b17729','#b65c31','#aa413b','#be3970','#78569e','#493a9b'];
 const hex=/^#[0-9a-f]{6}$/i;
 const ns='http://www.w3.org/2000/svg';
+
+const clamp=value=>Math.min(1,Math.max(0,value));
+function toSpectrum(colour){
+ const [r,g,b]=colour.slice(1).match(/../g).map(channel=>parseInt(channel,16)/255);
+ const v=Math.max(r,g,b),d=v-Math.min(r,g,b);
+ const sector=!d?0:v===r?(g-b)/d:v===g?2+(b-r)/d:4+(r-g)/d;
+ return {h:(sector*60+360)%360,s:v?d/v:0,v};
+}
+function fromSpectrum({h,s,v}){
+ const c=v*s,x=c*(1-Math.abs(h/60%2-1)),m=v-c;
+ const channels=[[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(h/60)%6];
+ return '#'+channels.map(n=>Math.round((n+m)*255).toString(16).padStart(2,'0')).join('');
+}
 
 export function penSettings(panel,button,prefs,save,signal){
  const add=(tag,parent,options)=>{const el=document.createElement(tag);Object.assign(el,options);parent.append(el);return el};
@@ -31,22 +45,39 @@ export function penSettings(panel,button,prefs,save,signal){
   return [key,tip];
  });
 
- label('Colour',panel);
- const swatches=add('div',panel,{className:'practice-pen-swatches'});
- const custom=add('label',swatches,{className:'practice-pen-custom',textContent:'+'});
- const color=add('input',custom,{type:'color',value:prefs.color});
- color.setAttribute('aria-label','Custom pen colour');
+ const colourHead=add('div',panel,{className:'practice-pen-colour-head'});
+ label('Colour',colourHead);
+ const sample=add('output',colourHead,{className:'practice-pen-colour-sample'});
+ sample.setAttribute('aria-label','Selected pen colour');
+ const tabs=add('div',panel,{className:'practice-pen-colour-modes'});
+ const swatchesButton=add('button',tabs,{type:'button',textContent:'Swatches',onclick:()=>showSpectrum(false)});
+ const spectrumButton=add('button',tabs,{type:'button',textContent:'Spectrum',onclick:()=>showSpectrum(true)});
+ const swatches=add('div',panel,{className:'practice-pen-swatches practice-pen-palette'});
+ const spectrum=add('div',panel,{className:'practice-pen-spectrum',hidden:true});
+ const plane=add('div',spectrum,{className:'practice-pen-plane',tabIndex:0});
+ plane.setAttribute('role','group');
+ plane.setAttribute('aria-label','Saturation and brightness, adjust with arrow keys');
+ const point=add('span',plane,{className:'practice-pen-spectrum-point'});
+ point.setAttribute('aria-hidden','true');
+ const hue=add('input',spectrum,{className:'practice-pen-hue',type:'range',min:'0',max:'359',step:'1'});
+ hue.setAttribute('aria-label','Hue');
+ const hexRow=add('label',spectrum,{className:'practice-pen-hex',textContent:'Hex'});
+ const color=add('input',hexRow,{type:'text',maxLength:7,spellcheck:false,autocomplete:'off',value:prefs.color});
  const recent=add('div',panel,{className:'practice-pen-recent',hidden:true});
  label('Recent',recent);
  const recentSwatches=add('div',recent,{className:'practice-pen-swatches'});
- function swatch(parent,value,before=null){
+ let hsv=toSpectrum(prefs.color),pointer=null;
+ function showSpectrum(show){
+  swatches.hidden=show;spectrum.hidden=!show;
+  swatchesButton.setAttribute('aria-pressed',String(!show));spectrumButton.setAttribute('aria-pressed',String(show));
+ }
+ function swatch(parent,value){
   const b=add('button',parent,{type:'button',className:'practice-pen-swatch'});
   b.style.setProperty('--swatch',value);b.setAttribute('aria-label','Pen colour '+value);
   b.dataset.colour=value;b.onclick=()=>choose(value);
-  if(before)parent.insertBefore(b,before);
-  return b;
  }
- for(const value of palette)swatch(swatches,value,custom);
+ for(const value of palette)swatch(swatches,value);
+ showSpectrum(false);
  const widthLabel=add('label',panel,{className:'practice-pen-width'});
  label('Thickness',widthLabel);
  const value=add('output',widthLabel);
@@ -58,6 +89,10 @@ export function penSettings(panel,button,prefs,save,signal){
   for(const [key,tip] of tipButtons)tip.setAttribute('aria-pressed',String(prefs.brush===key));
   for(const b of panel.querySelectorAll('[data-colour]'))b.setAttribute('aria-pressed',String(b.dataset.colour===prefs.color));
   color.value=prefs.color;value.textContent=String(prefs.size);
+  sample.textContent=prefs.color.toUpperCase();sample.style.setProperty('--swatch',prefs.color);
+  plane.style.setProperty('--hue',hsv.h);hue.value=String(Math.floor(hsv.h));
+  point.style.left=(hsv.s*100)+'%';point.style.top=((1-hsv.v)*100)+'%';
+  point.style.backgroundColor=prefs.color;
   stroke.setAttribute('d','M26 30 C82 30 65 8 114 14 S164 39 214 16');
   stroke.setAttribute('stroke',prefs.color);stroke.setAttribute('stroke-width',String(brushRadius(prefs.size,.55,prefs.brush)*2));
   stroke.setAttribute('stroke-opacity',prefs.brush==='pencil'?'.62':'1');
@@ -67,12 +102,42 @@ export function penSettings(panel,button,prefs,save,signal){
   recent.hidden=!prefs.recent.length;
   for(const item of prefs.recent)swatch(recentSwatches,item);
  }
- function choose(value){
+ function choose(value,keepSpectrum=false){
+  if(!keepSpectrum)hsv=toSpectrum(value);
   prefs.color=value;prefs.recent=[value,...prefs.recent.filter(c=>c!==value)].slice(0,5);
   drawRecents();refresh();save();
  }
- color.oninput=()=>{prefs.color=color.value;refresh()};
- color.onchange=()=>choose(color.value);
+ function updateColour(){prefs.color=fromSpectrum(hsv);refresh()}
+ function commitColour(){choose(prefs.color,true)}
+ function movePoint(event){
+  const bounds=plane.getBoundingClientRect();
+  hsv.s=clamp((event.clientX-bounds.left)/bounds.width);
+  hsv.v=1-clamp((event.clientY-bounds.top)/bounds.height);
+  updateColour();
+ }
+ plane.onpointerdown=event=>{
+  if(pointer!==null||event.button!==0)return;
+  event.preventDefault();plane.focus({preventScroll:true});
+  pointer=event.pointerId;plane.setPointerCapture(pointer);movePoint(event);
+ };
+ plane.onpointermove=event=>{if(event.pointerId===pointer)movePoint(event)};
+ plane.onpointerup=plane.onpointercancel=plane.onlostpointercapture=event=>{
+  if(event.pointerId!==pointer)return;
+  pointer=null;commitColour();
+ };
+ plane.onkeydown=event=>{
+  const step={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowDown:[0,-.05],ArrowUp:[0,.05]}[event.key];
+  if(!step)return;
+  event.preventDefault();hsv.s=clamp(hsv.s+step[0]);hsv.v=clamp(hsv.v+step[1]);
+  updateColour();commitColour();
+ };
+ hue.oninput=()=>{hsv.h=Number(hue.value);updateColour()};
+ hue.onchange=commitColour;
+ color.onchange=()=>{
+  const value=color.value.trim().replace(/^#?/,'#').toLowerCase();
+  if(hex.test(value))choose(value);else refresh();
+ };
+ color.onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();color.blur()}};
  thickness.oninput=()=>{prefs.size=Number(thickness.value);refresh();save()};
  function hide(){
   panel.hidden=true;button.setAttribute('aria-expanded','false');

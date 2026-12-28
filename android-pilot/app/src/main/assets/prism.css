@@ -114,6 +114,7 @@ html[data-nav=lateral]::view-transition-new(root){animation-name:vt-fade-in}
 html[data-nav=shared]::view-transition-old(root){animation:vt-fade-out 180ms var(--ease-exit) both}
 html[data-nav=shared]::view-transition-new(root){animation:vt-fade-in var(--t-page) var(--ease-out) both}
 ::view-transition-group(course-hero){animation-duration:var(--t-page);animation-timing-function:var(--ease-out)}
+.home-course-card:has(.home-course-open:active) .home-course-art{opacity:.84}
 @keyframes vt-in-right{from{transform:translateX(28%);opacity:0}}
 @keyframes vt-out-left{to{transform:translateX(-12%) scale(.97);opacity:0}}
 @keyframes vt-in-left{from{transform:translateX(-12%) scale(.97);opacity:0}}

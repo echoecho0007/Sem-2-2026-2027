@@ -19,8 +19,11 @@ const results=[];const ok=(name,cond)=>{results.push((cond?'PASS ':'FAIL ')+name
 for(const code of ['AML2050','AML2060','AML2070','AML2080','AMP2090','ELL1000','PYL1002']){
  await page.evaluate(()=>window.scrollTo(0,0));
  await page.click(`.home-course-card[data-code=${code}] .home-course-open`);await page.waitForSelector('.course-home');
- const tiles=await page.$$eval('.course-home .ch-attendance,.course-home .ch-notes-open,.course-home .ed-row',n=>n.map(x=>x.className.split(' ')[0]+':'+(x.dataset.route||'')));const navRoutes=await page.$$eval('#nav button[data-route]',n=>n.map(x=>x.dataset.route));
- ok(code+' Course Home: attendance, Notes, then every available section (dynamic, no placeholders)',tiles[0]==='ch-attendance:'&&tiles[1]==='ch-notes-open:'&&tiles.length>=6&&tiles.slice(2).every(t=>navRoutes.includes(t.split(':')[1])));
+ const tiles=await page.$$eval('.course-home .ch-attendance,.course-home .ch-notes-open,.course-home .ed-row',nodes=>nodes.map(node=>node.dataset.route??node.classList[0]));
+ const labels=await page.locator('.course-home .ed-label').allTextContents();
+ assert.deepEqual(tiles,['ch-attendance','ch-notes-open','Tutorials','Practice','Formulas','Revision'],code+' course home routes');
+ assert.deepEqual(labels,['Tutorials','Practice Sheets','Formula Sheets','Short Notes'],code+' course home labels');
+ assert.equal(await page.locator('.course-home .ch-sections').evaluate(list=>list.nextElementSibling===null),true,code+' course home ends with the section list');
  const attH=await page.$eval('.ch-attendance',n=>n.getBoundingClientRect().height/innerHeight);ok(code+' attendance ≈15% of viewport ('+(attH*100).toFixed(1)+'%)',attH>0.09&&attH<0.2);
  ok(code+' no Notes theme on Course Home',await page.$eval('#main',m=>!m.classList.contains('notes-themed')&&!m.querySelector('.notes-bg')));
  if(code==='AML2050'||code==='PYL1002')await shot(code+'-course-home');

@@ -97,6 +97,10 @@ jobs:
         if: matrix.suite == 'documents'
         timeout-minutes: 7
         run: node tests/practice-studio.test.mjs
+      - name: tests/practice-refinement.test.mjs
+        if: matrix.suite == 'documents'
+        timeout-minutes: 7
+        run: node tests/practice-refinement.test.mjs
       - name: tests/light-theme.test.mjs
         if: matrix.suite == 'light-theme'
         timeout-minutes: 7

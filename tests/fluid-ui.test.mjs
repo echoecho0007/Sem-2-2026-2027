@@ -19,7 +19,7 @@ await p.evaluate(()=>window.academicBack());await p.waitForTimeout(800);ok('back
 await p.click('.home-course-card[data-code=AML2080] .home-course-open');await p.locator('.course-home').waitFor();await p.waitForTimeout(700);
 ok('Course Home is isolated from Notes universes',await p.locator('.course-home .notes-bg, main.notes-themed').count()===0);
 const att=await p.$eval('.ch-attendance',e=>e.getBoundingClientRect().height/innerHeight);ok('attendance ≈15% of viewport ('+(att*100).toFixed(1)+'%)',att>0.1&&att<0.2);
-const rows=await p.$$eval('.ed-row',r=>r.map(x=>x.getBoundingClientRect().height));ok('Editorial section rows compact, ≥44px touch ('+rows.join(',')+')',rows.length>=6&&rows.every(x=>x>=44&&x<=52));
+const rows=await p.$$eval('.ed-row',r=>r.map(x=>x.getBoundingClientRect().height));ok('Editorial section rows compact, ≥44px touch ('+rows.join(',')+')',rows.length===4&&rows.every(x=>x>=44&&x<=52));
 await p.screenshot({path:out+'/course-home.png'});
 // Scroll restoration on return
 await p.evaluate(()=>window.scrollTo(0,140));await p.waitForTimeout(100);const y0=await p.evaluate(()=>scrollY);
