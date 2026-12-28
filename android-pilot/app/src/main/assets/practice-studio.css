@@ -33,17 +33,19 @@ main.practice-studio { max-width: 900px; margin-inline: auto; }
 }
 .practice-question { margin: 0; padding: 0; min-width: 0; }
 .practice-prompt { display: flow-root; position: relative; }
-.practice-check {
- display: block; margin: 0 4.5% 0 auto; appearance: none; width: 15px; height: 15px;
+.practice-paper .practice-prompt input.practice-check[type=checkbox] {
+ box-sizing: border-box; display: block; margin: .2rem 4.5% .2rem auto;
+ appearance: none; width: 15px; height: 15px; min-height: 15px !important; padding: 0;
  background: #fff; border: 1px solid #777; border-radius: 3px;
  position: relative; cursor: pointer;
 }
-.practice-check:checked { background: #47765a; border-color: #47765a; }
-.practice-check:checked::after {
+.practice-paper .practice-prompt input.practice-check[type=checkbox]:checked { background: #47765a; border-color: #47765a; }
+.practice-paper .practice-prompt input.practice-check[type=checkbox]::before { content: none; }
+.practice-paper .practice-prompt input.practice-check[type=checkbox]:checked::after {
  content: ""; position: absolute; width: 7px; height: 4px; border: solid #fff; border-width: 0 0 2px 2px;
  transform: rotate(-45deg); left: 2px; top: 3px;
 }
-.practice-check:focus-visible,.practice-solution-toggle:focus-visible { outline: 2px solid #2e5b78; outline-offset: 3px; }
+.practice-paper .practice-check:focus-visible,.practice-solution-toggle:focus-visible { outline: 2px solid #2e5b78; outline-offset: 3px; }
 .practice-official-answer { padding-block: .5em; background: #f9faf8; border-left: 2px solid #677950; }
 .practice-official-answer p { margin: .25rem 5%; color: #222; }
 .practice-official-answer .practice-answer-label { color: #425b42; font-weight: 600; font-size: .84rem; }

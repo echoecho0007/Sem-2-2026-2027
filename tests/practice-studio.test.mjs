@@ -43,6 +43,15 @@ try{
  for(const colorScheme of ['light','dark']){
   await page.emulateMedia({colorScheme});
   assert.equal(await surface.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
+  await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,colorScheme);
+  const checkStyle=await q1.getByRole('checkbox').evaluate(input=>{
+   const cb=input.getBoundingClientRect(), prompt=input.parentElement.getBoundingClientRect(),style=getComputedStyle(input);
+   return {width:cb.width,height:cb.height,right:prompt.right-cb.right,left:cb.left-prompt.left,fill:style.backgroundColor};
+  });
+  assert(checkStyle.left>checkStyle.right*4,'completion checkbox is aligned to the right');
+  assert(checkStyle.width<=16&&checkStyle.height<=16,'completion checkbox retains its compact size');
+  assert.equal(checkStyle.fill,'rgb(71, 118, 90)');
+
  }
  await page.evaluate(()=>window.academicBack());await page.locator('main .ci-row').first().waitFor();
  await page.getByRole('link',{name:'Solutions for chapter 1',exact:true}).click();
