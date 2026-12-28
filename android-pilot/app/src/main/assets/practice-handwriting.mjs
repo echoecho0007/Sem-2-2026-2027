@@ -38,15 +38,18 @@ function inside(point,polygon){
  }
  return hit;
 }
-function outline(points,size){
+export const brushRadius=(size,pressure,brush)=>size*(
+ brush==='ballpoint' ? .43+.09*pressure : brush==='pencil' ? .15+.32*pressure : .25+.45*pressure
+);
+function outline(points,size,brush){
  if(points.length===1){
-  const {x,y,p}=points[0],r=size*(.25+.45*p);
+  const {x,y,p}=points[0],r=brushRadius(size,p,brush);
   return 'M '+(x-r)+' '+y+' a '+r+' '+r+' 0 1 0 '+(2*r)+' 0 a '+r+' '+r+' 0 1 0 '+(-2*r)+' 0';
  }
  const edges=[[],[]];
  for(let i=0;i<points.length;i++){
   const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],p=points[i];
-  const length=Math.hypot(b.x-a.x,b.y-a.y)||1,r=size*(.25+.45*p.p);
+  const length=Math.hypot(b.x-a.x,b.y-a.y)||1,r=brushRadius(size,p.p,brush);
   const x=(b.y-a.y)*r/length,y=(a.x-b.x)*r/length;
   edges[0].push([p.x+x,p.y+y]);edges[1].push([p.x-x,p.y-y]);
  }
@@ -60,7 +63,7 @@ function outline(points,size){
  return 'M '+edges[0][0].join(' ')+trace(edges[0])+' L '+edges[1][0].join(' ')+trace(edges[1])+' Z';
 }
 
-export function workspace(host,{id,settings,onActivate,onError}){
+export function workspace(host,{id,settings,onActivate,onError,stylusEraser,onInteraction}){
  const svg=document.createElementNS(SVG,'svg'), layer=document.createElementNS(SVG,'g'), overlay=document.createElementNS(SVG,'g');
  const handle=document.createElement('button');
  svg.classList.add('practice-ink');svg.setAttribute('aria-label','Personal Solution handwriting surface');svg.append(layer,overlay);
@@ -84,7 +87,8 @@ export function workspace(host,{id,settings,onActivate,onError}){
  function path(stroke){
   let el=nodes.get(stroke.id);
   if(!el){el=document.createElementNS(SVG,'path');nodes.set(stroke.id,el);layer.append(el)}
-  el.setAttribute('fill',stroke.color);el.setAttribute('d',outline(stroke.points,stroke.size));
+  el.setAttribute('fill',stroke.color);el.setAttribute('d',outline(stroke.points,stroke.size,stroke.brush));
+  el.setAttribute('fill-opacity',stroke.brush==='pencil'?'.62':'1');
   el.classList.toggle('selected',selection.has(stroke.id));return el;
  }
  function draw(){
@@ -125,29 +129,53 @@ export function workspace(host,{id,settings,onActivate,onError}){
    x:Math.max(0,Math.min(pageWidth,(ev.clientX-r.left)*scale)),y:Math.max(0,(ev.clientY-r.top)*scale),p:ev.pointerType==='pen'?Math.max(.1,ev.pressure):.5
   }));
  }
+ function toolFor(ev,pref){
+  if(pref.tool==='pen'&&ev.pointerType==='pen'&&(stylusEraser()||(ev.buttons&34)))return 'eraser';
+  return pref.tool;
+ }
+ function beginStroke(a,p){
+  const {color,size,brush}=a.pref;
+  a.stroke={id:crypto.randomUUID(),color,size,brush,points:[p]};
+  record.strokes.push(a.stroke);path(a.stroke);a.changed=true;
+ }
  function start(ev){
-  if(!ready||active||ev.pointerType==='touch'||ev.button!==0)return;
+  if(!ready||active||drag||ev.pointerType==='touch')return;
+  const pref={...settings()},tool=toolFor(ev,pref);
+  if(ev.button!==0&&!(ev.pointerType==='pen'&&tool==='eraser'))return;
   ev.preventDefault();onActivate();
-  const pref=settings(),p=points(ev)[0],adjust=ev.target.dataset.adjust;
+  const p=points(ev)[0],adjust=ev.target.dataset.adjust;
   const box=bounds(record.strokes.filter(s=>selection.has(s.id)));
-  active={id:ev.pointerId,tool:adjust??pref.tool,before:snapshot(),points:[p],origin:p,box,changed:false};
+  active={id:ev.pointerId,tool:adjust??tool,adjust,pref,before:snapshot(),points:[p],origin:p,last:p,box,changed:false};
   svg.setPointerCapture(ev.pointerId);
+  onInteraction(true,ev.pointerType==='pen');
   if(active.tool==='pen'){
-   selection.clear();
-   active.stroke={id:crypto.randomUUID(),color:pref.color,size:pref.size,points:[p]};
-   record.strokes.push(active.stroke);path(active.stroke);active.changed=true;
-  }else if(active.tool==='eraser')erase(p);
-  else if(active.tool==='lasso'){selection.clear();redrawSelection()}
+   selection.clear();beginStroke(active,p);redrawSelection();
+  }else if(active.tool==='eraser'){
+   if(erase(p))draw();
+  }else if(active.tool==='lasso'){selection.clear();redrawSelection()}
  }
  function erase(p){
   const previous=record.strokes.length;
   record.strokes=record.strokes.filter(s=>!s.points.some((v,i)=>intersects(p,s.points[i-1]??v,v,s.size+14)));
-  active.changed ||= previous!==record.strokes.length;
+  const changed=previous!==record.strokes.length;
+  active.changed ||= changed;
+  return changed;
  }
  function move(ev){
   if(active?.id!==ev.pointerId)return;
   const samples=points(ev),p=samples.at(-1),a=active;
-  if(a.tool==='pen'){
+  const tool=a.adjust??toolFor(ev,a.pref);
+  if(tool!==a.tool){
+   if(a.stroke)path(a.stroke);
+   a.stroke=null;a.tool=tool;a.last=samples[0];
+   // A barrel-button release can fire a stationary pointermove.
+   if(tool==='pen')return;
+  }
+  if(tool==='pen'){
+   if(!a.stroke){
+    if(sqDistance(a.last,p)<=1)return;
+    beginStroke(a,a.last);
+   }
    for(const point of samples){
     const last=a.stroke.points.at(-1);
     if(sqDistance(last,point)>1)a.stroke.points.push(point);
@@ -156,7 +184,18 @@ export function workspace(host,{id,settings,onActivate,onError}){
    if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(active?.stroke)path(active.stroke)});
    return;
   }
-  if(a.tool==='eraser'){samples.forEach(erase);draw();return}
+  if(tool==='eraser'){
+   let changed=false;
+   for(const point of samples){
+    const from=a.last,steps=Math.max(1,Math.ceil(Math.sqrt(sqDistance(from,point))/12));
+    for(let i=1;i<=steps;i++){
+     changed=erase({x:from.x+(point.x-from.x)*i/steps,y:from.y+(point.y-from.y)*i/steps})||changed;
+    }
+    a.last=point;
+   }
+   if(changed)draw();
+   return;
+  }
   if(a.tool==='lasso'){a.points.push(...samples);redrawSelection();return}
   const box=a.box;
   const dx=Math.max(-box.left,Math.min(pageWidth-box.right,p.x-a.origin.x)),dy=Math.max(-box.top,p.y-a.origin.y);
@@ -172,7 +211,7 @@ export function workspace(host,{id,settings,onActivate,onError}){
  }
  function end(ev){
   if(active?.id!==ev.pointerId)return;
-  const a=active;active=null;
+  const a=active;active=null;onInteraction(false,ev.pointerType==='pen');
   if(ev.type==='pointercancel'){replace(a.before);return}
   if(a.tool==='lasso'&&a.points.length>=3){
    selection=new Set(record.strokes.filter(s=>s.points.some(p=>inside(p,a.points))).map(s=>s.id));
@@ -180,20 +219,22 @@ export function workspace(host,{id,settings,onActivate,onError}){
   if(a.changed)checkpoint(a.before);
   draw();
  }
+ svg.addEventListener('contextmenu',ev=>ev.preventDefault());
  svg.addEventListener('pointerdown',start);
  svg.addEventListener('pointermove',move);
  for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,end);
  handle.onpointerdown=ev=>{
-  if(active||!ready)return;onActivate();handle.setPointerCapture(ev.pointerId);
+  if(active||drag||!ready)return;onActivate();handle.setPointerCapture(ev.pointerId);onInteraction(true,false);
   drag={id:ev.pointerId,y:ev.clientY,scale:pageWidth/svg.getBoundingClientRect().width,before:snapshot()};
  };
  handle.onpointermove=ev=>{
   if(drag?.id===ev.pointerId)height(drag.before.height+(ev.clientY-drag.y)*drag.scale);
  };
  let tap=0;
- handle.onpointerup=handle.onpointercancel=ev=>{
+ handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=ev=>{
   if(drag?.id!==ev.pointerId)return;
-  const {before,y}=drag;drag=null;
+  const {before,y}=drag;drag=null;onInteraction(false,false);
+  if(ev.type!=='pointerup'){height(before.height);return}
   const now=performance.now();
   if(Math.abs(ev.clientY-y)<7){if(now-tap<330&&tap){height(minHeight);tap=0}else tap=now}
   else tap=0;

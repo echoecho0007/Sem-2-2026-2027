@@ -1,5 +1,7 @@
 import {workspace} from './practice-handwriting.mjs';
 import {calculator} from './practice-calculator.mjs';
+import {penSettings} from './practice-pen-settings.mjs';
+import {practiceReaderHeader} from './practice-reader-header.mjs';
 
 const icons={
  eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
@@ -62,7 +64,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  const posKey='practice-studio:position:'+entry.id+(solutions?':solutions':'');
  const saved=get(posKey,{zoom:1,left:0,top:0});
  const chapterKey='practice-studio:'+entry.id;
- let zoom=clamp(Number(saved.zoom)||1,1,4),disposed=false,active=null,pinch=null,penActive=false,timerHandle=0;
+ let zoom=clamp(Number(saved.zoom)||1,1,4),disposed=false,active=null,pinch=null,penActive=false,barrelEraser=false,timerHandle=0;
  let questionTask,solutionTask,questionPdf,solutionPdf;
  let generation=0,resizeTimer=0,frame=0,queue=Promise.resolve();
  const fragments=new Map(),workspaces=new Map();
@@ -82,6 +84,10 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  const viewport=make('div',root,{className:'practice-document-viewport',tabIndex:0});
  viewport.setAttribute('aria-label',solutions?'Official chapter answers':'Practice sheet document');
  const paper=make('div',viewport,{className:'practice-paper'});
+ const reader=solutions?null:practiceReaderHeader(root,header,viewport,signal);
+ window.addEventListener('academic:stylus',ev=>{barrelEraser=ev.detail?.eraser===true},{signal});
+ window.addEventListener('blur',()=>{barrelEraser=false},{signal});
+
  const refToggle=make('button',reference,{type:'button',className:'practice-reference-toggle'});
  const refTitle=make('span');icon('document',refToggle);refToggle.append(refTitle);icon('chevron',refToggle);
  const refContent=make('div',reference,{className:'practice-reference-content',hidden:true});
@@ -98,7 +104,8 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  eye.setAttribute('aria-pressed','false');
  const selectTool=name=>{
   const toggle=name==='pen'&&inkPrefs.tool==='pen';
-  inkPrefs.tool=name;settings.hidden=!toggle;
+  inkPrefs.tool=name;
+  if(toggle)penPanel.toggle();else penPanel.hide();
   for(const [id,b] of Object.entries(toolButtons))b.setAttribute('aria-pressed',String(id===name));
  };
  for(const name of ['pen','eraser','lasso'])toolButtons[name]=iconButton(toolbar,name,name.charAt(0).toUpperCase()+name.slice(1),()=>selectTool(name));
@@ -108,12 +115,8 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  iconButton(toolbar,'timer','Practice timer',()=>timer.toggle());
  iconButton(toolbar,'calculator','Scientific calculator',()=>calc.toggle());
  const timer=createTimer(controls,{get,put,key:chapterKey+':timer'});
- const calc=calculator({get,put});
- const colorRow=make('label',settings,{textContent:'Colour '});
- const color=make('input',colorRow,{type:'color',value:inkPrefs.color});
- const thickness=make('label',settings,{textContent:'Thickness '});
- const size=make('input',thickness,{type:'range',min:'1',max:'14',step:'.5',value:String(inkPrefs.size)});
- color.oninput=size.oninput=()=>{inkPrefs.color=color.value;inkPrefs.size=Number(size.value);put('practice:pen',inkPrefs)};
+ const calc=calculator({get,put,onInteraction:busy=>reader?.busy('calculator',busy)});
+ const penPanel=penSettings(settings,toolButtons.pen,inkPrefs,()=>put('practice:pen',inkPrefs),signal);
 
  function captureAnchor(x=viewport.clientWidth/2,y=32){
   const r=viewport.getBoundingClientRect(),el=document.elementFromPoint(r.left+x,r.top+y)?.closest('[data-anchor]');
@@ -121,6 +124,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
    paperX:(viewport.scrollLeft+x)/zoom,paperY:(viewport.scrollTop+y)/zoom};
  }
  function restoreAnchor(a,x=a.x,y=a.y){
+  reader?.protect();
   viewport.scrollLeft=a.paperX*zoom-x;
   if(a.element?.isConnected){
    const top=a.element.getBoundingClientRect().top-viewport.getBoundingClientRect().top;
@@ -221,7 +225,13 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   const working={host,question,data:q,ink:null};workspaces.set(id,working);
   work.onclick=()=>{
    const anchor=captureAnchor(),open=host.hidden;host.hidden=!open;work.setAttribute('aria-expanded',String(open));
-   if(open){working.ink??=workspace(host,{id,settings:()=>inkPrefs,onActivate:()=>activate(working),onError:report});activate(working)}
+   if(open){working.ink??=workspace(host,{
+     id,settings:()=>inkPrefs,onActivate:()=>activate(working),onError:report,
+     stylusEraser:()=>barrelEraser,onInteraction:(busy,pen)=>{
+      if(pen)penActive=busy;
+      reader?.busy('handwriting',busy);
+     }
+    });activate(working)}
    else if(active===working){active=null;refreshReference()}
    restoreAnchor(anchor);schedule();
   };
@@ -229,13 +239,12 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  viewport.addEventListener('scroll',()=>{
   clearTimeout(timerHandle);timerHandle=setTimeout(persist,200);refreshReference();schedule();
  },{passive:true,signal});
- viewport.addEventListener('pointerdown',ev=>{if(ev.pointerType==='pen'&&ev.target.closest('.practice-ink'))penActive=true},{signal});
- for(const event of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(event,ev=>{if(ev.pointerType==='pen')penActive=false},{signal});
  viewport.addEventListener('touchstart',ev=>{
   if(penActive){ev.preventDefault();return}
   if(ev.touches.length!==2)return;
   ev.preventDefault();
   const r=viewport.getBoundingClientRect(),m=midpoint(ev.touches);
+  reader?.busy('pinch',true);
   pinch={distance:distance(ev.touches),zoom,anchor:captureAnchor(m.x-r.left,m.y-r.top)};
  },{passive:false,signal});
  viewport.addEventListener('touchmove',ev=>{
@@ -246,7 +255,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   zoom=clamp(pinch.zoom*distance(ev.touches)/Math.max(1,pinch.distance),1,4);
   setWidth();restoreAnchor(pinch.anchor,m.x-r.left,m.y-r.top);
  },{passive:false,signal});
- function endPinch(ev){if(pinch&&ev.touches.length<2){pinch=null;generation++;persist();schedule();refreshReference()}}
+ function endPinch(ev){if(pinch&&ev.touches.length<2){pinch=null;reader?.busy('pinch',false);generation++;persist();schedule();refreshReference()}}
  viewport.addEventListener('touchend',endPinch,{passive:true,signal});
  viewport.addEventListener('touchcancel',endPinch,{passive:true,signal});
  window.addEventListener('resize',()=>{
@@ -271,6 +280,6 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   if(disposed)return;
   if(solutions){addFragments(paper,solutionPdf,spec.solutions,'solutions-page')}
   else{addFragments(paper,questionPdf,spec.intro,'intro');spec.questions.forEach(addQuestion)}
-  status.remove();setWidth();viewport.scrollTop=saved.top??0;viewport.scrollLeft=saved.left??0;schedule();
+  status.remove();setWidth();reader?.protect();viewport.scrollTop=saved.top??0;viewport.scrollLeft=saved.left??0;schedule();
  }catch(error){if(error.name!=='AbortError')report(error)}
 }

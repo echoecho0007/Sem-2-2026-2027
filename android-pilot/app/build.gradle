@@ -32,7 +32,29 @@ android { namespace 'in.academichub.pilot'; compileSdk 35
   debug { if (hasPersistentKey) signingConfig signingConfigs.persistent }
   release { minifyEnabled false; if (hasPersistentKey) signingConfig signingConfigs.persistent }
  }
- sourceSets { main { assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), '../../shared-vendor'] } }
+ sourceSets { main { assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), layout.buildDirectory.dir('generated/runtimeVendor')] } }
 }
-tasks.register('copyCourse', Copy) { from('../../courses') { exclude 'test.mjs', 'README.md' }; into(layout.buildDirectory.dir('generated/courseAssets').get().dir('courses')) }
-tasks.named('preBuild').configure { dependsOn 'copyCourse' }
+tasks.register('copyCourse', Sync) {
+ from('../../courses') {
+  exclude '**/README.md', '**/test.mjs', '**/*.test.mjs', '**/RESTORED.lock',
+   'ELL1000/transcript/**', 'ELL1000/studio/*.txt', 'ELL1000/studio/*.py',
+   'ELL1000/studio/test-renderer.mjs', 'PYL1002/source/**',
+   'PYL1002/*.py', 'PYL1002/validate.mjs', 'PYL1002/validate-math.cjs'
+ }
+ into(layout.buildDirectory.dir('generated/courseAssets').get().dir('courses'))
+}
+
+tasks.register('stageRuntimeVendor', Sync) {
+ from('../../shared-vendor') {
+  // Keep every KaTeX face in WOFF2, supported by the app's minimum Android WebView.
+  // PDF.js uses a separate set of fonts that still needs its original formats.
+  exclude 'katex/fonts/*.woff', 'katex/fonts/*.ttf'
+  filesMatching('katex/katex.min.css') {
+   filter { line ->
+    line.replaceAll(/,url\(fonts\/KaTeX_[^)]+\.(?:woff|ttf)\) format\("(?:woff|truetype)"\)/, '')
+   }
+  }
+ }
+ into(layout.buildDirectory.dir('generated/runtimeVendor'))
+}
+tasks.named('preBuild').configure { dependsOn 'copyCourse', 'stageRuntimeVendor' }

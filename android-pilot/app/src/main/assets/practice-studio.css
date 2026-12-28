@@ -91,35 +91,126 @@ main.practice-studio { max-width: 900px; margin-inline: auto; }
 }
 .practice-solutions-link:hover,.practice-solutions-link:focus-visible { color: var(--ink); text-decoration: underline; }
 .practice-calculator {
- position: fixed; z-index: 100; width: min(340px,calc(100vw - 8px)); min-width: min(230px,95vw);
- max-width: calc(100vw - 8px); max-height: 71dvh; overflow: auto; resize: none;
- border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink);
- box-shadow: 0 12px 40px #0006; padding: 0 .5rem .5rem;
+ position: fixed; z-index: 100; display: flex; flex-direction: column; gap: 0;
+ container: calculator / inline-size; overflow: hidden; border-radius: 14px;
+ border: 1px solid var(--line); background: var(--bg); color: var(--ink); box-shadow: 0 12px 36px #0006;
 }
-.practice-calculator.minimized { width: auto; min-width: 0; resize: none; padding: 0; }
-.practice-calculator.minimized :is(form,strong) { display: none; }
+.practice-calculator [hidden],.practice-calculator.minimized :is(form,strong,.practice-calc-foot) { display: none !important; }
+.practice-calculator.minimized { border-radius: 50%; }
 .practice-calc-head {
- position: sticky; top: 0; display: flex; align-items: center; gap: .3rem; padding: .25rem;
- background: var(--bg); touch-action: none; cursor: grab;
+ display: flex; align-items: center; gap: 2px; flex: none; padding: 0 5px 0 12px;
+ background: var(--bg); touch-action: none; cursor: grab; border-bottom: 1px solid var(--line);
 }
-.practice-calc-head strong { flex: 1; color: var(--gold,#b68845); }
-.practice-calculator :is(button,select,input) { margin: 0; font-size: .79rem; min-width: 0; }
-.practice-calculator label { display: grid; gap: 2px; font-size: .8rem; margin: .25rem 0; }
-.practice-calculator input { width: 100%; }
-.practice-calc-selectors { display: flex; flex-wrap: wrap; gap: 5px; margin-block: .25rem; }
-.practice-calc-keys { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; }
-.practice-calc-keys button { padding: .35rem .2rem; }
-.practice-calculator output { display: block; min-height: 1.2em; white-space: pre-wrap; overflow-wrap: anywhere; margin-block: .3em; }
-.practice-calculator output.invalid { color: var(--danger,#cf665e); }
-.practice-calculator ol { padding-inline-start: 1.4rem; }
-.practice-calculator li button { width: 100%; overflow-wrap: anywhere; text-align: start; }
-
-.practice-calc-resize {
- display: block; margin-inline-start: auto !important; touch-action: none; cursor: nwse-resize;
+.practice-calc-head strong { flex: 1; color: var(--gold); font-size: .79rem; }
+.practice-calculator :is(button,select,input) { margin: 0; min-width: 0; font-size: .82rem; }
+.practice-calculator .practice-calc-head button { min-width: 40px; min-height: 42px; padding: 0; border: 0; background: transparent; font-size: 1.2rem; }
+.practice-calculator.minimized .practice-calc-head { border: 0; padding: 0; flex: 1; justify-content: center; }
+.practice-calculator.minimized .practice-calc-head button { color: var(--gold); width: 100%; height: 100%; }
+.practice-calc-body { min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; padding: 6px 9px; }
+.practice-calc-options,.practice-calc-actions,.practice-calc-selectors { display: flex; gap: 4px; align-items: center; margin-block-end: 4px; }
+.practice-calculator :is(.practice-calc-options,.practice-calc-actions) button { flex: 1; border: 0; min-height: 40px; padding: 0 4px; background: var(--surface); }
+.practice-calc-options button[aria-expanded=true],.practice-calc-actions button[aria-pressed=true] { color: var(--gold); background: var(--surface2); }
+.practice-calc-selectors select { flex: 1; min-height: 40px; padding-inline: 5px; }
+.practice-calc-display {
+ background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+ margin-block: 6px; padding: 3px 6px 5px;
 }
-.practice-calculator.minimized .practice-calc-resize { display: none; }
+.practice-calc-display label { display: block; margin: 0; }
+.practice-calculator .practice-calc-display input {
+ width: 100%; min-height: 42px; border: 0; background: transparent; color: var(--ink);
+ text-align: end; font-family: ui-monospace,monospace; font-size: .98rem; padding-inline: 6px;
+}
+.practice-calc-display output {
+ display: block; min-height: 1.55em; padding-inline: 6px; color: var(--gold);
+ text-align: end; font-family: ui-monospace,monospace; font-size: 1.16rem;
+ white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.practice-calc-display output.invalid { color: var(--danger,#c55b52); font-size: .82rem; }
+.practice-calc-symbols,.practice-calc-numbers { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px; }
+.practice-calc-keys { display: grid; gap: 4px; }
+.practice-calc-keys button { padding: 0 2px; min-height: 43px; border-radius: 7px; border: 1px solid var(--line); }
+.practice-calc-keys .practice-key-number { font-size: 1.13rem; background: var(--surface2); }
+.practice-calc-keys :is(.practice-key-function,.practice-key-operator) { color: var(--gold); background: var(--surface); }
+.practice-calc-keys .practice-key-operator { font-size: 1.04rem; }
+.practice-calc-keys .practice-key-equals,.practice-calculator .practice-calc-run { background: var(--gold,#b68845); color: var(--bg); }
+.practice-calc-keys .practice-key-equals { font-size: 1.3rem; }
+.practice-calc-run { width: 100%; }
+.practice-calc-history { max-height: 115px; overflow: auto; color: var(--quiet); }
+.practice-calc-history ol { margin: 3px 0; padding-inline-start: 1.4rem; }
+.practice-calc-history li button { width: 100%; overflow-wrap: anywhere; text-align: start; }
+.practice-calc-foot { flex: none; height: 24px; position: relative; }
+.practice-calculator button.practice-calc-resize {
+ position: absolute; inset: auto 0 0 auto; width: 38px; height: 24px; min-height: 24px;
+ background: var(--bg); border: 0; border-radius: 9px 0 0 0; touch-action: none; cursor: nwse-resize;
+}
+.practice-calc-resize::after {
+ content: ''; position: absolute; right: 6px; bottom: 6px; width: 13px; height: 13px;
+ background: repeating-linear-gradient(135deg,transparent 0 3px,var(--quiet) 3px 4px);
+ clip-path: polygon(100% 0,100% 100%,0 100%);
+}
+@container calculator (min-width: 470px) {
+ .practice-calc-keys { grid-template-columns: 1fr 1.85fr; align-items: start; }
+ .practice-calc-symbols { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
 
 .ci-after-chapter-description {
  display: block;
  margin: -.28rem 1.1rem .55rem 3.1rem;
+}
+
+/* The document owns vertical scrolling while both app headers stay in its shell. */
+body:has(> main.practice-reading) {
+ display: flex; flex-direction: column; height: 100dvh; min-height: 0;
+ padding-block: 0; overflow: hidden;
+}
+body:has(> main.practice-reading) > header {
+ position: relative; top: auto; flex: none; margin-block: 0; margin-block-end: 0 !important;
+ transform: none; background: var(--bg) !important; backdrop-filter: none;
+ transition: margin-block-start 190ms cubic-bezier(.2,.65,.3,1);
+}
+body:has(> main.practice-headers-hidden) > header {
+ margin-block-start: calc(-1 * var(--practice-brand-height,60px));
+}
+main.practice-reading {
+ display: flex; flex-direction: column; flex: 1; min-height: 0; margin-block: 0; width: 100%;
+}
+.practice-reading .practice-pdf-head {
+ flex: none; background: var(--bg); transition: margin-block-start 190ms cubic-bezier(.2,.65,.3,1);
+}
+.practice-reading.practice-headers-hidden .practice-pdf-head {
+ margin-block-start: calc(-1 * var(--practice-chapter-height,65px));
+}
+.practice-reading .practice-controls { flex: none; background: var(--bg); }
+.practice-reading .practice-document-viewport { height: auto; min-height: 0; flex: 1 1 0; }
+.practice-paper { box-sizing: border-box; padding-inline: clamp(12px,3.6vw,16px); }
+.practice-pen-settings {
+ flex-direction: column; align-items: stretch; gap: 6px; width: min(284px,100%);
+ max-height: calc(100dvh - 70px); overflow: auto; padding: 12px;
+ box-shadow: 0 10px 28px #0004;
+}
+.practice-pen-settings[hidden],.practice-pen-recent[hidden] { display: none; }
+.practice-pen-label { color: var(--quiet); font-size: .75rem; font-weight: 600; }
+.practice-pen-tips,.practice-pen-swatches { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.practice-pen-tips button {
+ flex: 1; display: grid; justify-items: center; align-items: center; padding: 4px;
+ min-height: 48px; border: 1px solid var(--line); border-radius: 7px; font-size: .72rem; color: var(--ink);
+}
+.practice-pen-tips button[aria-pressed=true] { border-color: var(--gold); color: var(--gold); }
+.practice-pen-tips svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.practice-pen-settings :is(button.practice-pen-swatch,label.practice-pen-custom) {
+ position: relative; display: grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0;
+ background: transparent; border: 1px solid transparent; border-radius: 50%; color: var(--ink);
+}
+.practice-pen-settings .practice-pen-swatch::before {
+ content: ''; width: 22px; height: 22px; background: var(--swatch);
+ border-radius: 50%; box-shadow: 0 0 0 1px #8887;
+}
+.practice-pen-settings .practice-pen-swatch[aria-pressed=true],.practice-pen-settings label.practice-pen-custom { border-color: var(--gold); }
+.practice-pen-custom input { position: absolute; inset: 0; opacity: 0; width: 100%; min-height: 0; cursor: pointer; }
+.practice-pen-custom:focus-within { outline: 2px solid var(--gold); }
+.practice-pen-settings .practice-pen-width { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.practice-pen-width input { grid-column: 1 / -1; width: 100%; min-height: 34px; accent-color: var(--gold); }
+.practice-pen-preview { width: 100%; height: 42px; background: #fff; border-radius: 5px; }
+@media (prefers-reduced-motion: reduce) {
+ body:has(> main.practice-reading) > header,.practice-reading .practice-pdf-head { transition: none; }
 }
