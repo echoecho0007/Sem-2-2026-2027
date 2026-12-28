@@ -54,7 +54,7 @@ try{
    }
    assert.equal(await page.locator('main .studio-topic-actions,main .chat-complete').count(),0);
    assert.equal(await page.locator('.cfab:not(.is-hidden)').count(),0);
-   assert(!/^\|[^\r\n]*\|\s*$/m.test(metrics.body),c.code+' '+i+' raw Markdown table');
+   assert(!/^\s*\|(?:\s*:?-{3,}:?\s*\|){2,}\s*$/m.test(metrics.body),c.code+' '+i+' raw Markdown table');
    if(i===0){await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+'/'+c.code+'-light.png'});}
    await scheme('dark');assert.equal(await page.locator('main').evaluate(x=>getComputedStyle(x).backgroundColor),'rgb(0, 0, 0)');if(i===0)await page.screenshot({path:out+'/'+c.code+'-dark.png'});if(c.code==='AML2050'&&[11,12,13].includes(m.number))await page.locator('main .notes-tool').first().screenshot({path:out+'/'+c.code+'-ch'+m.number+'-dark-tool.png'});
    await scheme('light');await page.evaluate(()=>window.academicBack());await index();

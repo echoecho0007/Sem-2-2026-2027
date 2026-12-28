@@ -21,6 +21,10 @@ export function library(root,ctx){
    const ol=e('ol',undefined,group);ol.className='ci-list';
    for(const {c,idx} of list){const li=e('li',undefined,ol);const row=button(undefined,()=>openChapter(idx,0),li);row.className='ci-row';row.setAttribute('aria-label',(c.number??idx+1)+'. '+c.title);
     e('span',String(c.number??idx+1).padStart(2,'0'),row).className='ci-num';const body=e('span',undefined,row);body.className='ci-body';e('span',c.title,body).className='ci-title';const meta=ctx.meta?.(c,idx);if(meta&&(meta.description||meta.concepts?.length)){const d=e('span',undefined,body);d.className='ci-desc';if(meta.description)e('span',meta.description+' ',d);if(meta.concepts?.length)e('span',meta.concepts.join(' · '),d).className='ci-concepts'}const state=e('span',done.includes(c.id)?'✓':'›',row);state.className='ci-state';state.setAttribute('aria-hidden','true');if(done.includes(c.id))row.dataset.done='true';
+    if(ctx.afterChapter?.(li,c,idx)){
+     const description=body.querySelector('.ci-desc');
+     if(description){description.classList.add('ci-after-chapter-description');li.append(description)}
+    }
     if(q){const ss=sections(c,idx);for(const [j,s] of ss.entries())if(s.title.toLowerCase().includes(q)){let b=button((idx+1)+'.'+(j+1)+' '+s.title,()=>openChapter(idx,j),li);b.className='ci-topic'}}}}
   if(!results.children.length)e('p','No matching chapters or topics.',results).className='ci-empty';}
  search.oninput=draw;draw();

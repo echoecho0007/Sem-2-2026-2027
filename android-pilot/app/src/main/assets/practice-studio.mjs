@@ -1,0 +1,276 @@
+import {workspace} from './practice-handwriting.mjs';
+import {calculator} from './practice-calculator.mjs';
+
+const icons={
+ eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+ pen:'m3 21 4-1 13-13-3-3L4 17zm12-15 3 3',
+ eraser:'m7 20-4-4a2 2 0 0 1 0-3l8-8a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-6 6H7zm0-11 9 9m-4 2h9',
+ lasso:'M6 16c-3-1-4-3-4-5 0-4 4-6 10-6s10 2 10 6-4 6-9 6H8c-2 0-3 2-2 3 1 1 4 0 5-1',
+ undo:'M4 10h9a5 5 0 1 1 0 10H9m0-15-5 5 5 5',
+ redo:'M20 10h-9a5 5 0 1 0 0 10h4m0-15 5 5-5 5',
+ timer:'M12 8v5l4 2M9 2h6m-3 0v3m6 1 2-2m1 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+ calculator:'M6 3h12v18H6z M9 7h6m-6 4h1m4 0h1m-6 4h1m4 0h1m-6 3h1m4 0h1',
+ document:'M6 3h8l4 4v14H6z M14 3v5h4M9 11h6m-6 4h6',
+ chevron:'m6 9 6 6 6-6',
+};
+function make(tag,parent,options={}){
+ const el=document.createElement(tag);Object.assign(el,options);parent?.append(el);return el;
+}
+function icon(name,parent){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ path.setAttribute('d',icons[name]);svg.append(path);parent.append(svg);return svg;
+}
+function iconButton(parent,name,label,click){
+ const b=make('button',parent,{type:'button',title:label,onclick:click});b.setAttribute('aria-label',label);icon(name,b);return b;
+}
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const midpoint=touches=>({x:(touches[0].clientX+touches[1].clientX)/2,y:(touches[0].clientY+touches[1].clientY)/2});
+const distance=touches=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
+let pdfRuntime;
+async function openPdf(path){
+ const pdfjs=await (pdfRuntime??=import('./pdfjs/pdf.mjs'));
+ pdfjs.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.mjs',import.meta.url).href;
+ return pdfjs.getDocument({
+  url:new URL(path,import.meta.url).href,isEvalSupported:false,enableXfa:false,
+  cMapUrl:new URL('./pdfjs/cmaps/',import.meta.url).href,cMapPacked:true,
+  standardFontDataUrl:new URL('./pdfjs/standard_fonts/',import.meta.url).href,useSystemFonts:true
+ });
+}
+function createTimer(parent,{get,put,key}){
+ let state=get(key,{elapsed:0,since:0}),tick;
+ const now=()=>state.elapsed+(state.since?Math.max(0,Date.now()-state.since):0);
+ const panel=make('div',parent,{className:'practice-popup practice-timer',hidden:true});
+ const clock=make('output',panel);clock.setAttribute('aria-label','Elapsed practice time');
+ const toggle=make('button',panel,{type:'button',onclick:()=>{
+  if(state.since)state={elapsed:now(),since:0};else state.since=Date.now();
+  put(key,state);refresh();
+ }});
+ make('button',panel,{type:'button',textContent:'Reset',onclick:()=>{state={elapsed:0,since:0};put(key,state);refresh()}});
+ function refresh(){
+  const sec=Math.floor(now()/1000),unit=n=>String(n).padStart(2,'0');
+  clock.textContent=unit(Math.floor(sec/3600))+':'+unit(Math.floor(sec/60)%60)+':'+unit(sec%60);
+  toggle.textContent=state.since?'Pause':state.elapsed?'Resume':'Start';
+ }
+ return {toggle(){
+  panel.hidden=!panel.hidden;clearInterval(tick);
+  if(!panel.hidden){refresh();tick=setInterval(refresh,250)}
+ },destroy(){clearInterval(tick)}};
+}
+
+export async function mountPracticeStudio(root,{entry,solutions=false,get,put,goIndex,registerCleanup}){
+ const posKey='practice-studio:position:'+entry.id+(solutions?':solutions':'');
+ const saved=get(posKey,{zoom:1,left:0,top:0});
+ const chapterKey='practice-studio:'+entry.id;
+ let zoom=clamp(Number(saved.zoom)||1,1,4),disposed=false,active=null,pinch=null,penActive=false,timerHandle=0;
+ let questionTask,solutionTask,questionPdf,solutionPdf;
+ let generation=0,resizeTimer=0,frame=0,queue=Promise.resolve();
+ const fragments=new Map(),workspaces=new Map();
+ const inkPrefs={tool:'pen',color:'#17212c',size:4,...get('practice:pen',{})};
+ const events=new AbortController(),signal=events.signal;
+ root.classList.add('practice-studio');
+ const header=make('div',root,{className:'practice-pdf-head'});
+ const back=make('button',header,{type:'button',textContent:'‹',onclick:goIndex});back.setAttribute('aria-label','Back to chapters');
+ const title=make('div',header);
+ make('small',title,{textContent:'Chapter '+entry.number+' · '+(solutions?'Solutions':'Practice Sheets')});
+ make('h1',title,{textContent:entry.sourceTitle??entry.title});
+ const controls=make('div',root,{className:'practice-controls'});
+ const toolbar=make('div',controls,{className:'practice-tools',hidden:solutions});toolbar.setAttribute('role','toolbar');toolbar.setAttribute('aria-label','Practice tools');
+ const settings=make('div',controls,{className:'practice-popup practice-pen-settings',hidden:true});
+ const reference=make('div',controls,{className:'practice-reference',hidden:true});
+ const status=make('div',root,{className:'practice-status',role:'status',textContent:'Opening chapter…'});
+ const viewport=make('div',root,{className:'practice-document-viewport',tabIndex:0});
+ viewport.setAttribute('aria-label',solutions?'Official chapter answers':'Practice sheet document');
+ const paper=make('div',viewport,{className:'practice-paper'});
+ const refToggle=make('button',reference,{type:'button',className:'practice-reference-toggle'});
+ const refTitle=make('span');icon('document',refToggle);refToggle.append(refTitle);icon('chevron',refToggle);
+ const refContent=make('div',reference,{className:'practice-reference-content',hidden:true});
+ refToggle.setAttribute('aria-expanded','false');
+ const toolButtons={},answers=[];
+ let showAnswers=false;
+ const eye=iconButton(toolbar,'eye','Show official answers',()=>{
+  const focus=captureAnchor();
+  showAnswers=!showAnswers;
+  for(const answer of answers)answer.hidden=!showAnswers;
+  eye.setAttribute('aria-pressed',String(showAnswers));
+  restoreAnchor(focus);schedule();
+ });
+ eye.setAttribute('aria-pressed','false');
+ const selectTool=name=>{
+  const toggle=name==='pen'&&inkPrefs.tool==='pen';
+  inkPrefs.tool=name;settings.hidden=!toggle;
+  for(const [id,b] of Object.entries(toolButtons))b.setAttribute('aria-pressed',String(id===name));
+ };
+ for(const name of ['pen','eraser','lasso'])toolButtons[name]=iconButton(toolbar,name,name.charAt(0).toUpperCase()+name.slice(1),()=>selectTool(name));
+ toolButtons[inkPrefs.tool]?.setAttribute('aria-pressed','true');
+ iconButton(toolbar,'undo','Undo handwriting',()=>active?.ink?.undo());
+ iconButton(toolbar,'redo','Redo handwriting',()=>active?.ink?.redo());
+ iconButton(toolbar,'timer','Practice timer',()=>timer.toggle());
+ iconButton(toolbar,'calculator','Scientific calculator',()=>calc.toggle());
+ const timer=createTimer(controls,{get,put,key:chapterKey+':timer'});
+ const calc=calculator({get,put});
+ const colorRow=make('label',settings,{textContent:'Colour '});
+ const color=make('input',colorRow,{type:'color',value:inkPrefs.color});
+ const thickness=make('label',settings,{textContent:'Thickness '});
+ const size=make('input',thickness,{type:'range',min:'1',max:'14',step:'.5',value:String(inkPrefs.size)});
+ color.oninput=size.oninput=()=>{inkPrefs.color=color.value;inkPrefs.size=Number(size.value);put('practice:pen',inkPrefs)};
+
+ function captureAnchor(x=viewport.clientWidth/2,y=32){
+  const r=viewport.getBoundingClientRect(),el=document.elementFromPoint(r.left+x,r.top+y)?.closest('[data-anchor]');
+  return {element:el&&paper.contains(el)?el:null,y,x,offset:el?(r.top+y-el.getBoundingClientRect().top)/Math.max(1,el.getBoundingClientRect().height):0,
+   paperX:(viewport.scrollLeft+x)/zoom,paperY:(viewport.scrollTop+y)/zoom};
+ }
+ function restoreAnchor(a,x=a.x,y=a.y){
+  viewport.scrollLeft=a.paperX*zoom-x;
+  if(a.element?.isConnected){
+   const top=a.element.getBoundingClientRect().top-viewport.getBoundingClientRect().top;
+   viewport.scrollTop+=top+a.offset*a.element.getBoundingClientRect().height-y;
+  }else viewport.scrollTop=a.paperY*zoom-y;
+ }
+ function setWidth(){
+  const width=Math.min(viewport.clientWidth,840);
+  paper.style.width=Math.max(1,width)*zoom+'px';paper.style.setProperty('--paper-width',Math.max(1,width)*zoom+'px');
+ }
+ function persist(){
+  if(questionPdf||solutionPdf)put(posKey,{left:viewport.scrollLeft,top:viewport.scrollTop,zoom});
+ }
+ function report(error){if(!disposed){status.textContent=error.message??String(error);status.setAttribute('role','alert')}}
+ async function renderFragment(el,f,g){
+  if(disposed||g!==generation||!el.clientWidth||el.hidden)return;
+  try{
+   const pg=await f.pdf.getPage(f.page+1);
+   if(disposed||g!==generation||!fragments.has(el))return;
+   const dpr=clamp(devicePixelRatio||1,1,2);
+   const scale=Math.min(el.clientWidth/f.width*dpr,Math.sqrt(2700000/(f.width*f.height)));
+   const position=pg.getViewport({scale,offsetX:-f.x*scale,offsetY:-f.y*scale});
+   const c=make('canvas',null,{width:Math.ceil(f.width*scale),height:Math.ceil(f.height*scale)});
+   const context=c.getContext('2d',{alpha:false});context.fillStyle='#fff';context.fillRect(0,0,c.width,c.height);
+   f.task=pg.render({canvasContext:context,viewport:position,background:'#ffffff'});
+   await f.task.promise;f.task=null;
+   if(!disposed&&g===generation&&fragments.has(el)){el.replaceChildren(c);f.g=g}
+  }catch(error){if(error.name!=='RenderingCancelledException')report(error)}
+ }
+ function schedule(){
+  if(disposed||frame||pinch)return;
+  frame=requestAnimationFrame(()=>{
+   frame=0;const r=viewport.getBoundingClientRect(),rr=refContent.getBoundingClientRect(),g=generation;
+   const visible=[];
+   for(const [el,f] of fragments){
+    const bounds=el.getBoundingClientRect();
+    const ref=refContent.contains(el),limit=ref?rr:r;
+    if(bounds.height&&bounds.bottom>limit.top-320&&bounds.top<limit.bottom+480){
+     if(f.g!==g&&!f.scheduled)visible.push([el,f]);continue;
+    }
+    if(el.firstChild){el.firstChild.width=0;el.replaceChildren();f.g=-1}
+   }
+   for(const [,f] of visible)f.scheduled=true;
+   queue=queue.catch(()=>{}).then(async()=>{for(const [el,f] of visible){try{await renderFragment(el,f,g)}finally{f.scheduled=false}}if(g!==generation&&!disposed)schedule()});
+  });
+ }
+ function addFragment(parent,pdf,rect,anchor){
+  const el=make('div',parent,{className:'practice-fragment'});
+  el.dataset.anchor=anchor;
+  el.style.aspectRatio=rect.width+' / '+rect.height;
+  fragments.set(el,{...rect,pdf,g:-1});
+ }
+ function addFragments(parent,pdf,list,anchor){
+  for(const [i,rect] of (list??[]).entries())addFragment(parent,pdf,rect,anchor+'-'+i);
+ }
+ function clearReference(){
+  refContent.hidden=true;refToggle.setAttribute('aria-expanded','false');
+  for(const el of refContent.querySelectorAll('.practice-fragment')){fragments.get(el)?.task?.cancel();fragments.delete(el)}
+  refContent.replaceChildren();
+ }
+ function refreshReference(){
+  if(!active||active.host.hidden){reference.hidden=true;clearReference();return}
+  const r=viewport.getBoundingClientRect(),q=active.question.getBoundingClientRect(),w=active.host.getBoundingClientRect();
+  const show=q.bottom<=r.top+2&&w.bottom>r.top&&w.top<r.bottom;
+  if(!show){reference.hidden=true;clearReference();return}
+  refTitle.textContent='Q'+active.data.number+' · View question text';reference.hidden=false;
+ }
+ function activate(working){
+  if(active!==working)clearReference();
+  active=working;refreshReference();
+ }
+ refToggle.onclick=()=>{
+  if(refContent.hidden&&active){
+   refContent.hidden=false;
+   addFragments(refContent,questionPdf,active.data.stem,'ref-stem');
+   addFragments(refContent,questionPdf,active.data.parts,'ref-parts');
+   refToggle.setAttribute('aria-expanded','true');schedule();
+  }else clearReference();
+ };
+ refContent.addEventListener('scroll',schedule,{passive:true,signal});
+ function addQuestion(q){
+  const id=chapterKey+':q'+q.number,section=make('section',paper,{className:'practice-question'});
+  section.dataset.question=String(q.number);
+  const question=make('div',section,{className:'practice-prompt'});question.dataset.anchor=id+':question';
+  addFragments(question,questionPdf,q.stem,id+':stem');
+  const checkbox=make('input',question,{type:'checkbox',checked:get(id+':complete',false),className:'practice-check'});
+  checkbox.setAttribute('aria-label','Question '+q.number+' complete');
+  checkbox.onchange=()=>put(id+':complete',checkbox.checked);
+  addFragments(question,questionPdf,q.parts,id+':parts');
+  const answer=make('aside',section,{className:'practice-official-answer',hidden:true});answers.push(answer);
+  make('p',answer,{className:'practice-answer-label',textContent:'Official answer'});
+  if(q.answer?.length)addFragments(answer,solutionPdf,q.answer,id+':answer');
+  else make('p',answer,{textContent:'The supplied key does not contain an answer for this question.'});
+  const work=make('button',section,{type:'button',className:'practice-solution-toggle'});
+  icon('pen',work);make('span',work,{textContent:'Solution'});icon('chevron',work);
+  work.setAttribute('aria-expanded','false');work.setAttribute('aria-label','Solution for question '+q.number);
+  const host=make('div',section,{className:'practice-ink-host',hidden:true});host.dataset.anchor=id+':work';
+  const working={host,question,data:q,ink:null};workspaces.set(id,working);
+  work.onclick=()=>{
+   const anchor=captureAnchor(),open=host.hidden;host.hidden=!open;work.setAttribute('aria-expanded',String(open));
+   if(open){working.ink??=workspace(host,{id,settings:()=>inkPrefs,onActivate:()=>activate(working),onError:report});activate(working)}
+   else if(active===working){active=null;refreshReference()}
+   restoreAnchor(anchor);schedule();
+  };
+ }
+ viewport.addEventListener('scroll',()=>{
+  clearTimeout(timerHandle);timerHandle=setTimeout(persist,200);refreshReference();schedule();
+ },{passive:true,signal});
+ viewport.addEventListener('pointerdown',ev=>{if(ev.pointerType==='pen'&&ev.target.closest('.practice-ink'))penActive=true},{signal});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(event,ev=>{if(ev.pointerType==='pen')penActive=false},{signal});
+ viewport.addEventListener('touchstart',ev=>{
+  if(penActive){ev.preventDefault();return}
+  if(ev.touches.length!==2)return;
+  ev.preventDefault();
+  const r=viewport.getBoundingClientRect(),m=midpoint(ev.touches);
+  pinch={distance:distance(ev.touches),zoom,anchor:captureAnchor(m.x-r.left,m.y-r.top)};
+ },{passive:false,signal});
+ viewport.addEventListener('touchmove',ev=>{
+  if(penActive){ev.preventDefault();return}
+  if(!pinch||ev.touches.length!==2)return;
+  ev.preventDefault();
+  const r=viewport.getBoundingClientRect(),m=midpoint(ev.touches);
+  zoom=clamp(pinch.zoom*distance(ev.touches)/Math.max(1,pinch.distance),1,4);
+  setWidth();restoreAnchor(pinch.anchor,m.x-r.left,m.y-r.top);
+ },{passive:false,signal});
+ function endPinch(ev){if(pinch&&ev.touches.length<2){pinch=null;generation++;persist();schedule();refreshReference()}}
+ viewport.addEventListener('touchend',endPinch,{passive:true,signal});
+ viewport.addEventListener('touchcancel',endPinch,{passive:true,signal});
+ window.addEventListener('resize',()=>{
+  const anchor=captureAnchor();setWidth();restoreAnchor(anchor);clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{generation++;schedule()},120);
+ },{passive:true,signal});
+ window.addEventListener('pagehide',()=>{persist();for(const w of workspaces.values())w.ink?.flush()},{signal});
+ registerCleanup(()=>{
+  persist();disposed=true;events.abort();cancelAnimationFrame(frame);clearTimeout(timerHandle);clearTimeout(resizeTimer);
+  for(const {ink} of workspaces.values())ink?.destroy();
+  for(const f of fragments.values())f.task?.cancel();
+  for(const task of [questionTask,solutionTask])task?.destroy().catch(()=>{});
+  timer.destroy();calc.destroy();
+ });
+ try{
+  const store=await fetch(new URL(entry.studio,import.meta.url),{signal});
+  if(!store.ok)throw Error('The chapter document is unavailable.');
+  const spec=await store.json();
+  if(spec.questions.length!==entry.questions||spec.questions.some((q,i)=>q.number!==i+1||!q.stem?.length))throw Error('The chapter question map did not pass validation.');
+  if(!solutions){questionTask=await openPdf(entry.questionsFile??entry.file);if(disposed){questionTask.destroy();return}questionPdf=await questionTask.promise}
+  solutionTask=await openPdf(spec.solutionFile);if(disposed){solutionTask.destroy();return}solutionPdf=await solutionTask.promise;
+  if(disposed)return;
+  if(solutions){addFragments(paper,solutionPdf,spec.solutions,'solutions-page')}
+  else{addFragments(paper,questionPdf,spec.intro,'intro');spec.questions.forEach(addQuestion)}
+  status.remove();setWidth();viewport.scrollTop=saved.top??0;viewport.scrollLeft=saved.left??0;schedule();
+ }catch(error){if(error.name!=='AbortError')report(error)}
+}

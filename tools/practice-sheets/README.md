@@ -17,3 +17,19 @@ AML2050 was supplied as a combined 41-page PDF; chapter extracts include every o
 AML2050, AML2060 and PYL1002 use original bundle chapter titles where their source plans differ from Notes; the index reuses the Notes architecture, without misleadingly renaming PDFs. The index lists actual numbered questions and summed printed question marks, not potentially incorrect printed header totals. AML2060 actual question count is 117 rather than the 132 indicated by its cover totals. Some other original documents contain inconsistencies in printed total marks, which remain unchanged in the PDFs. AML2050 does not specify question marks.
 
 The final workflow validates the actual imported content and white PDF rendering in both themes, as well as the established notes, theme, navigation, attendance and academic tests before building with persistent signing. AMP2090 and personal PDF uploads retain their previous functionality.
+
+### Practice Studio authoring
+
+The original chapter and complete PDFs remain versioned with their original checksums. The interactive version uses the original LaTeX to compile a questions-only PDF and a separate answer-key PDF for each chapter. TeX shipout anchors identify question stems, subparts and individual solutions. The WebView renders bounded regions from those PDFs and places controls between regions. Worksheets and handwritten data have independent storage.
+
+With Python 3 and PyMuPDF, plus pdfLaTeX, TeX Live's LaTeX extra, graphics and science packages, and CM-Super fonts:
+
+```sh
+python tools/practice-sheets/rebuild-studio-documents.py . /tmp/academic-hub-studio
+python tools/practice-sheets/publish-studio-documents.py . /tmp/academic-hub-studio
+node tests/practice-studio-release.test.mjs
+```
+
+The source scan maps all 69 chapters and their 812 questions. The supplied AML2050 LaTeX key lacks 60 individual answers. The companion dataset has hints for these questions, including partial or inconsistent entries. AML2080 omits individual worked entries for a further 21 questions in chapters 8, 10 and 11. That source's grouped hints are retained in the chapter solution PDFs. `studio-audit.json` lists the exact chapter and question numbers. Some of the existing keyed answers still require a subpart-level accuracy review.
+
+The final-APK gate checks that every mapped question has an attached answer and rejects an incomplete collection. The development branch runs browser validation without producing an APK.

@@ -1,0 +1,153 @@
+{
+  "bundleCommit": "5413efc70e19fb25b65bf3f74106a5abbb859e22",
+  "releaseBase": "44bf6cc09c1dedc4a7ff31f12f2f0a392054aa78",
+  "chapters": 69,
+  "questions": 812,
+  "courses": {
+    "AML2050": {
+      "chapters": 14,
+      "questions": 168,
+      "unmappedSourceAnswers": {
+        "2": [
+          11
+        ],
+        "3": [
+          11
+        ],
+        "4": [
+          3,
+          4,
+          8,
+          9,
+          12
+        ],
+        "5": [
+          2,
+          6,
+          7,
+          8,
+          12
+        ],
+        "6": [
+          6,
+          8,
+          9,
+          11,
+          12
+        ],
+        "7": [
+          2,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "8": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          12
+        ],
+        "9": [
+          1,
+          2,
+          5,
+          6,
+          8,
+          12
+        ],
+        "10": [
+          2,
+          4,
+          6,
+          9,
+          10,
+          11
+        ],
+        "11": [
+          5,
+          8,
+          9,
+          10,
+          11
+        ],
+        "12": [
+          4,
+          6,
+          8,
+          11,
+          12
+        ],
+        "13": [
+          2,
+          8,
+          9,
+          10,
+          12
+        ],
+        "14": [
+          8
+        ]
+      }
+    },
+    "AML2060": {
+      "chapters": 11,
+      "questions": 117,
+      "unmappedSourceAnswers": {}
+    },
+    "AML2070": {
+      "chapters": 9,
+      "questions": 110,
+      "unmappedSourceAnswers": {}
+    },
+    "PYL1002": {
+      "chapters": 10,
+      "questions": 120,
+      "unmappedSourceAnswers": {}
+    },
+    "AML2080": {
+      "chapters": 14,
+      "questions": 168,
+      "unmappedSourceAnswers": {
+        "8": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "10": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "11": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    "ELL1000": {
+      "chapters": 11,
+      "questions": 129,
+      "unmappedSourceAnswers": {}
+    }
+  }
+}

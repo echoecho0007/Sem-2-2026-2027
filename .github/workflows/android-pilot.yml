@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1 pdfjs-dist@4.10.38 mammoth@1.9.0 fflate@0.8.2
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1 pdfjs-dist@4.10.38 mammoth@1.9.0 fflate@0.8.2 mathjs@14.9.1
       - run: |
           mkdir -p shared-vendor/katex
           cp node_modules/katex/dist/katex.min.js node_modules/katex/dist/katex.min.css shared-vendor/katex/
@@ -28,6 +28,8 @@ jobs:
           cp node_modules/pdfjs-dist/legacy/build/pdf.mjs node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs node_modules/pdfjs-dist/LICENSE shared-vendor/pdfjs/
           cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts shared-vendor/pdfjs/
           cp node_modules/mammoth/mammoth.browser.min.js node_modules/mammoth/LICENSE shared-vendor/mammoth/
+          mkdir -p shared-vendor/vendor/mathjs
+          cp node_modules/mathjs/lib/browser/math.js node_modules/mathjs/lib/browser/math.js.LICENSE.txt node_modules/mathjs/LICENSE node_modules/mathjs/NOTICE shared-vendor/vendor/mathjs/
       - name: Install Chromium and browser dependencies (retry transient network errors)
         timeout-minutes: 5
         run: |
@@ -160,7 +162,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1 pdfjs-dist@4.10.38 mammoth@1.9.0 fflate@0.8.2
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 playwright@1.51.1 pdfjs-dist@4.10.38 mammoth@1.9.0 fflate@0.8.2 mathjs@14.9.1
       - run: |
           mkdir -p shared-vendor/katex
           cp node_modules/katex/dist/katex.min.js node_modules/katex/dist/katex.min.css shared-vendor/katex/
@@ -170,6 +172,8 @@ jobs:
           cp node_modules/pdfjs-dist/legacy/build/pdf.mjs node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs node_modules/pdfjs-dist/LICENSE shared-vendor/pdfjs/
           cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts shared-vendor/pdfjs/
           cp node_modules/mammoth/mammoth.browser.min.js node_modules/mammoth/LICENSE shared-vendor/mammoth/
+          mkdir -p shared-vendor/vendor/mathjs
+          cp node_modules/mathjs/lib/browser/math.js node_modules/mathjs/lib/browser/math.js.LICENSE.txt node_modules/mathjs/LICENSE node_modules/mathjs/NOTICE shared-vendor/vendor/mathjs/
           for f in android-pilot/app/src/main/assets/*.mjs; do node --check "$f"; done
           node courses/AML2050/test.mjs
           node android-pilot/app/src/main/assets/runtime.test.mjs
@@ -245,6 +249,13 @@ jobs:
             exit 1
           fi
           keytool -list -keystore "$RUNNER_TEMP/academic-hub.jks" -storepass "$KS_PASS" -alias "$KS_ALIAS" >/dev/null || { echo "::error::Keystore cannot be opened with ACADEMIC_HUB_KEYSTORE_PASSWORD / ACADEMIC_HUB_KEY_ALIAS"; exit 1; }
+      - name: Verify Practice Studio release content
+        if: github.ref_name == 'fix/final-consolidated'
+        env:
+          AH_FINAL_RELEASE: '1'
+        run: |
+          node tests/practice-calculation.test.mjs
+          node tests/practice-studio-release.test.mjs
       - run: gradle -p android-pilot assembleDebug
         env:
           ACADEMIC_HUB_KEYSTORE_PASSWORD: ${{ secrets.ACADEMIC_HUB_KEYSTORE_PASSWORD }}

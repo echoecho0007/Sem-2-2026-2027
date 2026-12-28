@@ -17,14 +17,22 @@ export function collectionFor(course,catalog=practiceSheets){
   files.add(x.file);return Object.freeze({...x,title:x.useSourceTitle?x.sourceTitle:source[i].title,notesTitle:source[i].title,id:course.code+'-practice-'+x.number});
  });
 }
-export function openPracticeIndex(root,{course,title,modules,e,button,get,openChapter,openPersonal,openProblems,openComplete,collection}){
+export function openPracticeIndex(root,{course,title,modules,e,button,get,openChapter,openSolutions,openPersonal,openProblems,openComplete,collection}){
  const items=collection;
  const source=course.notes?notesIndexAdapter(course):null;
  const chapters=items.map((m,i)=>({...m,concepts:m.useSourceTitle?[]:source?.chapters[i]?.concepts??[]}));
  studioLibrary(root,{course:{code:course.code,title,chapters},title,modules,sections:()=>[],
   get:(k,d)=>k==='reading:chapter'?get('practice-sheets:last',null):d,e,button,openChapter,
   done:[],marks:[],documentIndex:true,referenceIndex:false,
-  meta:c=>({description:[c.questions+' questions',c.marks===null?null:c.marks+' marks'+(c.declaredMarks!==undefined&&c.declaredMarks!==c.marks?' (sum)':''),c.pages+' PDF page'+(c.pages===1?'':'s')].filter(Boolean).join(' · ')})});
+  afterChapter:(row,entry,i)=>{
+   if(!entry.studio||!openSolutions)return;
+   const link=e('a','Solutions',row);
+   link.className='practice-solutions-link';link.href='#';
+   link.setAttribute('aria-label','Solutions for chapter '+entry.number);
+   link.onclick=ev=>{ev.preventDefault();openSolutions(i)};
+   return true;
+  },
+  meta:c=>({description:[c.questions+' questions',c.marks===null?null:c.marks+' marks'+(c.declaredMarks!==undefined&&c.declaredMarks!==c.marks?' (sum)':''),(c.questionsPages??c.pages)+' PDF page'+((c.questionsPages??c.pages)===1?'':'s')].filter(Boolean).join(' · ')})});
  root.querySelector('.ci-head small').textContent=course.code+' / PRACTICE SHEETS';
  if(openComplete){const complete=button('Original complete PDF ›',openComplete,root);complete.className='ci-resume practice-personal';}
  const personal=button('Personal Practice Sheets library ›',openPersonal,root);personal.className='ci-resume practice-personal';
