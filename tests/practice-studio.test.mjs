@@ -81,6 +81,17 @@ try{
  await touch('touchEnd',[]);
  assert((await viewport.locator('.practice-paper').evaluate(p=>p.offsetWidth))>bwidth*1.3);
  assert.equal(await surface.locator('path').first().getAttribute('d'),drawing);
+ if(practiceSheets[code][1].solutionMissing?.length===0){
+  await page.evaluate(()=>window.academicBack());
+  await page.locator('main .ci-row').nth(1).click();
+  const supplemented=page.locator('main [data-question="11"] .practice-official-answer');
+  await supplemented.waitFor({state:'attached'});
+  assert.equal(await supplemented.isVisible(),false);
+  await page.getByRole('button',{name:'Show official answers'}).click();
+  assert.equal(await supplemented.locator('.practice-answer-label').textContent(),'Worked solution');
+  await supplemented.scrollIntoViewIfNeeded();
+  await supplemented.locator('canvas').first().waitFor();
+ }
  assert.deepEqual(qa.errors,[]);
  console.log('Practice Studio browser smoke test passed for AML2050 chapter 1.');
 }finally{await qa.close()}

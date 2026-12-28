@@ -1,0 +1,30 @@
+\textbf{4.3}
+\begin{enumerate}[label=(\alph*)]
+\item Fix one distinguished object. A size-$k$ subset either contains it, leaving $k-1$ choices from the other $n-1$ sites, or excludes it, leaving $k$ choices. The two classes are disjoint and exhaustive.
+\item Choose three aces and two non-aces: $\binom43\binom{48}{2}=4512$.
+\item Choose the three factors contributing $x$: $\binom73=35$.
+\end{enumerate}
+\textbf{4.4}
+\begin{enumerate}[label=(\alph*)]
+\item Choose the size-three group, then the size-four group. The remaining five form the last group, giving $\binom{12}{3}\binom94=27720$.
+\item Exactly five true answers give $\binom{12}{5}=792$. At least ten give $\binom{12}{10}+\binom{12}{11}+\binom{12}{12}=79$.
+\item Choose the placements of two $x$ factors and two $y$ factors, giving $7!/(2!2!3!)=210$.
+\end{enumerate}
+\textbf{4.8} The denominator in each case is $\binom{52}{5}$.
+\begin{enumerate}[label=(\alph*)]
+\item Choose distinct triple and pair ranks, then their suits: $13\binom43\,12\binom42/\binom{52}{5}$.
+\item Choose one suit and five of its cards: $4\binom{13}{5}/\binom{52}{5}$. The printed definition includes straight flushes.
+\item The complement has no aces, so the probability is $1-\binom{48}{5}/\binom{52}{5}$.
+\end{enumerate}
+\textbf{4.9}
+\begin{enumerate}[label=(\alph*)]
+\item The defective-site pairs that work are $(1,3),(1,4),(1,5),(2,4),(2,5),(3,5)$. The remaining pairs $(1,2),(2,3),(3,4),(4,5)$ fail.
+\item For uniformly chosen defective sites this gives $6/10=3/5$.
+\item If the defective sites are $i_1<\cdots<i_m$ with gaps at least two, the translated sites $j_k=i_k-(k-1)$ form an arbitrary $m$-subset of $\{1,\ldots,n-m+1\}$. The map is reversible. This yields $\binom{n-m+1}{m}$ when $0\le m\le\lceil n/2\rceil$, and zero otherwise.
+\end{enumerate}
+\textbf{4.12}
+\begin{enumerate}[label=(\alph*)]
+\item By inclusion--exclusion and independence, $P(A\cup B)=p+q-pq=1-(1-p)(1-q)$.
+\item The sum is $(p+1-p)^n=1$.
+\item Partition the ground set into groups of sizes $m,n$. A size-$r$ set with exactly $k$ members of the first group can be selected in $\binom{m}{k}\binom{n}{r-k}$ ways. Sum over $k$, treating out-of-range coefficients as zero.
+\end{enumerate}

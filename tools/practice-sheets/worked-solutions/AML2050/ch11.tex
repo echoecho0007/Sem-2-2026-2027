@@ -1,0 +1,9 @@
+\textbf{11.5} (a) In $b_n=(2/L)\int_0^L f(x)\sin(n\pi x/L)\,dx$, integrate by parts on both half-intervals with slopes $\pm 2h/L$. This gives $b_n=8h\sin(n\pi/2)/(n^2\pi^2)$. (b) $f$ is symmetric under $x\mapsto L-x$, but an even-index sine changes sign, so its projection vanishes. (c) The solution is $\sum_{n\ge1}b_n\sin(n\pi x/L)\cos(cn\pi t/L)$, with no even modes.
+\textbf{11.8} (a) Integrate the sine over $(\pi/4,3\pi/4)$:
+\[
+b_n=\frac{2}{n\pi}[\cos(n\pi/4)-\cos(3n\pi/4)] .
+\]
+(b) $u=\sum_{n\ge1}b_ne^{-n^2t}\sin(nx)$. All even terms vanish by midpoint symmetry and the odd cosine differences are nonzero. (c) The step is smoothed for positive time, and at late times the dominant shape is $(2\sqrt{2}/\pi)e^{-t}\sin x$.
+\textbf{11.9} (a) $b_n=(2/\pi)\int_0^\pi\sin(nx)\,dx=2(1-(-1)^n)/(n\pi)$. (b) Zero displacement gives pure sine time factors, with the coefficient of each divided by $n$ to match the initial velocity. Thus $u=\sum_{n\ {\rm odd}}4\sin(nx)\sin(nt)/(\pi n^2)$. Initial velocity matches in $L^2$ and in the interior in the sine-series sense. (c) Since $\sum_{n\ {\rm odd}}1/n^2=\pi^2/8$, the uniform bound on displacement is $\pi/2$.
+\textbf{11.10} (a) $X''+\lambda_xX=Y''+\lambda_yY=0$ with homogeneous Dirichlet conditions at their respective endpoints, and $T'+\alpha(\lambda_x+\lambda_y)T=0$. (b) The modes are $\sin(m\pi x/a)\sin(n\pi y/b)$ with eigenvalues $\pi^2(m^2/a^2+n^2/b^2)$ for $m,n\ge1$. (c) The given profile is exactly mode $(1,1)$ and is multiplied by $\exp[-\alpha\pi^2(a^{-2}+b^{-2})t]$.
+\textbf{11.11} (a) Orthogonality makes the forcing coefficient $e^{-t}$ for mode two and zero otherwise. $T_n'+n^2T_n=\delta_{n2}e^{-t}$, $T_n(0)=0$. (b) Multiply by $e^{n^2t}$ and integrate: all modes other than two vanish, and $T_2=(e^{-t}-e^{-4t})/3$. (c) Multiply this by $\sin(2x)$; the $e^{-t}\sin(2x)/3$ contribution dominates.

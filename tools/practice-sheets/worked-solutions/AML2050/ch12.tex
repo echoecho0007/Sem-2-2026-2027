@@ -1,0 +1,30 @@
+\textbf{12.4} (a) The even extension is $|x|$. $a_0/2=\pi/2$, and one integration by parts gives $a_n=2[(-1)^n-1]/(\pi n^2)$. Use $\pi/2-(4/\pi)\sum_{n\ {\rm odd}}\cos(nx)/n^2$. (b) The odd extension is $x$ on $(-\pi,\pi)$; integration by parts gives $b_n=2(-1)^{n+1}/n$. (c) The even periodic curve is a triangular wave (zero at $0$, peaks at $\pm\pi$); it is continuous and the series converges to it everywhere. The periodic odd curve is a sawtooth, rising from $-\pi$ to $\pi$ before jumping down; the series equals the midpoint zero at each odd multiple of $\pi$ and equals the sawtooth elsewhere.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=.9cm,y=.42cm]
+\draw[->] (-3.4,0)--(3.50,0) node[right] {$x$};
+\draw[->] (0,-.3)--(0,3.6);
+\draw[very thick] (-3.14,3.14)--(0,0)--(3.14,3.14);
+\node[above] at (0,3.7) {even extension};
+\node[below] at (-3.14,0) {$-\pi$};\node[below] at (3.14,0) {$\pi$};
+\begin{scope}[yshift=-2.5cm]
+\draw[->] (-3.4,0)--(3.50,0) node[right] {$x$};
+\draw[->] (0,-3.5)--(0,3.6);
+\draw[very thick] (-3.14,-3.14)--(3.14,3.14);
+\draw[densely dashed] (-3.14,-3.14)--(-3.14,3.14) (3.14,-3.14)--(3.14,3.14);
+\node[above] at (0,3.7) {odd extension};
+\node[above left] at (-3.14,0) {$-\pi$};\node[below right] at (3.14,0) {$\pi$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\textbf{12.6} (a) Product-to-sum gives $\int_0^L\sin(m\pi x/L)\sin(n\pi x/L)dx=(L/2)\delta_{mn}$, so the scaling yields orthonormality. (b) Twice integrate by parts to obtain the unnormalized sine coefficient $b_n=4L^2[1-(-1)^n]/(\pi^3n^3)$. Therefore $c_n=\sqrt{L/2}\,b_n$ for the stated orthonormal basis. (c) Squared error of the partial orthogonal projection is $\|f\|^2-\sum_{n=1}^Nc_n^2\ge0$. Take the limit. Equality holds when $f$ belongs to the closed span, which is all of $L^2(0,L)$ for the sine basis.
+\textbf{12.8} (a) $a_0=\pi$, $a_n=0$ for positive even $n$, and $a_n=-4/(\pi n^2)$ for odd $n$. (b) Each positive cosine eigenmode decays as $e^{-n^2t}$ under the Neumann condition, so
+\[
+u=\pi/2-\frac{4}{\pi}\sum_{n\ {\rm odd}}\frac{e^{-n^2t}\cos(nx)}{n^2}.
+\]
+(c) The only surviving mode is the conserved mean $\pi/2$, as expected for insulated ends.
+\textbf{12.11} (a) Integration by parts makes $a_n=-(1/(\pi n))\int_{-\pi}^{\pi} f'(x)\sin(nx)\,dx$, bounded by $\|f'\|_1/(\pi n)$. The periodic endpoint terms also cancel for $b_n$. (b) For the complex coefficient $c_n$, $k$ integrations by parts give $c_n=(in)^{-k}\widehat{f^{(k)}}_n$. The $L^1$ bound on $f^{(k)}$ yields the stated power for both real coefficients. (c) A smooth periodic function admits this for every $k$, so the decay is faster than any fixed power. Entire analyticity is stronger than needed.
+\textbf{12.12} Orient a simple closed curve positively and subtract its mean position. Write the complex position $z(s)=x(s)+iy(s)=\sum_{n\ne0} c_ne^{2\pi ins/L}$, which is equivalent to separate real Fourier series. Since $|z'|=1$, Parseval gives $L^2=4\pi^2\sum n^2|c_n|^2$. Green's theorem gives
+\[
+ A=\tfrac12\operatorname{Im}\int_0^L\overline z z'\,ds=\pi\sum n|c_n|^2.
+\]
+By Cauchy--Schwarz and $\sum |c_n|^2\le\sum n^2|c_n|^2$, we obtain $A\le\pi\sum n^2|c_n|^2=L^2/(4\pi)$. Equality for positive orientation forces only the $n=1$ harmonic: terms with $n<0$ or $n>1$ have $n<n^2$. This is a circle, which gives equality.

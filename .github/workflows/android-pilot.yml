@@ -93,6 +93,10 @@ jobs:
         if: matrix.suite == 'documents'
         timeout-minutes: 7
         run: AH_FINAL_RELEASE=1 node tests/practice-sheets-imported.test.mjs
+      - name: tests/practice-studio.test.mjs
+        if: matrix.suite == 'documents'
+        timeout-minutes: 7
+        run: node tests/practice-studio.test.mjs
       - name: tests/light-theme.test.mjs
         if: matrix.suite == 'light-theme'
         timeout-minutes: 7

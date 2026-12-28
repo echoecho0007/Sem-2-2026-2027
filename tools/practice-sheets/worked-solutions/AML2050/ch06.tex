@@ -1,0 +1,31 @@
+\textbf{6.6}
+\begin{enumerate}[label=(\alph*)]
+\item $P(X=0)=0.997^{1000}\approx0.0495631$ and $P(X=1)=1000(0.003)0.997^{999}\approx0.149137$.
+\item The Poisson values are $e^{-3}\approx0.0497871$ and $3e^{-3}\approx0.149361$. Both absolute errors are about $2.24\times10^{-4}$.
+\item The approximation improves for many independent trials with small $p$ and moderate $np$. In the standard limit $n\to\infty$, $p\to0$ with $np$ fixed, $np^2\to0$.
+\end{enumerate}
+\textbf{6.8}
+\begin{enumerate}[label=(\alph*)]
+\item For $Y=0,1,4,9,16$, the respective probabilities are $(1,4,6,4,1)/16$.
+\item The weighted sum is $(0+4+24+36+16)/16=5$.
+\item $\operatorname{Var}(X)=1$ and $E[X]=2$, so $E[X^2]=1+4=5$.
+\end{enumerate}
+\textbf{6.9}
+\begin{enumerate}[label=(\alph*)]
+\item For one Bernoulli trial the PGF is $q+pz$. Independence makes the PGF for the sum the product, $(q+pz)^n$.
+\item Termwise differentiation gives $G'(1)=E[X]$ and $G''(1)=E[X(X-1)]$, so $E[X^2]=G''(1)+G'(1)$. Subtract $(G'(1))^2$ for the variance.
+\item Two derivatives of $(q+pz)^n$ at $z=1$ give $n(n-1)p^2$.
+\end{enumerate}
+\textbf{6.11}
+\begin{enumerate}[label=(\alph*)]
+\item Write $j=k-r$ and $q=1-p$. The negative-binomial expansion gives $\sum_{j\ge0}\binom{j+r-1}{r-1}q^j=(1-q)^{-r}$ for $0<p\le1$. Multiplication by $p^r$ gives one.
+\item The waiting times between successes are independent geometric variables on $\{1,2,\ldots\}$ with means $1/p$. Their sum has mean $r/p$.
+\item $P(X=5)=\binom42(0.4)^3(0.6)^2=0.13824$ and $E[X]=7.5$.
+\end{enumerate}
+\textbf{6.12}
+\begin{enumerate}[label=(\alph*)]
+\item The sum of the six weights is $21$, so $c=1/21$.
+\item For $X=1,2$ the marginal probabilities are $(9,12)/21$. For $Y=1,2,3$ they are $(5,7,9)/21$.
+\item At $(1,1)$ the joint probability is $2/21$, unequal to $(9/21)(5/21)$. The variables are dependent.
+\item Direct sums yield $E[XY]=24/7$, $E[X]=11/7$ and $E[Y]=46/21$. The product of means is $506/147$, giving covariance $-2/147$.
+\end{enumerate}

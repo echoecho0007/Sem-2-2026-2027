@@ -211,7 +211,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   checkbox.onchange=()=>put(id+':complete',checkbox.checked);
   addFragments(question,questionPdf,q.parts,id+':parts');
   const answer=make('aside',section,{className:'practice-official-answer',hidden:true});answers.push(answer);
-  make('p',answer,{className:'practice-answer-label',textContent:'Official answer'});
+  make('p',answer,{className:'practice-answer-label',textContent:q.supplemental?'Worked solution':'Official answer'});
   if(q.answer?.length)addFragments(answer,solutionPdf,q.answer,id+':answer');
   else make('p',answer,{textContent:'The supplied key does not contain an answer for this question.'});
   const work=make('button',section,{type:'button',className:'practice-solution-toggle'});

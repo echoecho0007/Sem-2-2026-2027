@@ -30,6 +30,6 @@ python tools/practice-sheets/publish-studio-documents.py . /tmp/academic-hub-stu
 node tests/practice-studio-release.test.mjs
 ```
 
-The source scan maps all 69 chapters and their 812 questions. The supplied AML2050 LaTeX key lacks 60 individual answers. The companion dataset has hints for these questions, including partial or inconsistent entries. AML2080 omits individual worked entries for a further 21 questions in chapters 8, 10 and 11. That source's grouped hints are retained in the chapter solution PDFs. `studio-audit.json` lists the exact chapter and question numbers. Some of the existing keyed answers still require a subpart-level accuracy review.
+The source scan maps all 69 chapters and their 812 questions. Supplemental worked solutions cover the 60 AML2050 items omitted from its individual key and the 21 AML2080 items covered only by grouped source hints. The first AML2050 chapter also corrects the source key for its separable-ODE interval question. The original LaTeX and grouped source hints are retained. The added derivations are attributed in both the chapter PDF and the inline reader. `studio-audit.json` lists the supplemented questions. Some original keys provide concise answers or hints.
 
-The final-APK gate checks that every mapped question has an attached answer and rejects an incomplete collection. The development branch runs browser validation without producing an APK.
+The final-APK gate verifies origin and artifact hashes, complete question and answer mapping, and the supplemental source fingerprints. The development branch runs browser validation without producing an APK.

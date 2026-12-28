@@ -111,10 +111,12 @@ for row in actual:
                 if not first:
                     raise ValueError(f'{key}: empty question stem')
                 answer=clip(spdf,sframe,spos[key+'-start'],spos[key+'-end']) if key+'-start' in spos else []
-                questions.append(dict(number=i,stem=first,parts=parts,answer=answer))
+                questions.append(dict(number=i,stem=first,parts=parts,answer=answer,**({'supplemental':True} if i in row.get('derived',[]) else {})))
         for src,target in ((qdoc,question_file),(sdoc,solution_file)):
             p=repo/target;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,p)
         meta={"source":row['source'],"sourceSha256":row['sha256'],"questions":questions,"intro":intro,"solutions":solutions,"solutionFile":solution_file,"solutionsPages":row["solutionsPages"]}
+        if row.get('workedSource'):
+            meta['workedSource'] = row['workedSource']
         (repo/map_file).write_text(json.dumps(meta,separators=(',',':'))+'\n')
         original['studio']=map_file
         original['questionsFile']=question_file

@@ -141,6 +141,22 @@ def build(job):
             if group:
                 unassigned.append(key[group.start():])
                 keys[i]=key[:group.start()]
+    corrected_entries = {'AML2050': {1: {4}}}
+    replace = corrected_entries.get(c, {}).get(n, set())
+    derived_path = repo / 'tools/practice-sheets/worked-solutions' / c / f'ch{n:02}.tex'
+    derived = {}
+    provenance = {}
+    if derived_path.exists():
+        prefix, blocks = split_at(ANS[c], derived_path.read_text())
+        if prefix.strip():
+            raise ValueError('Worked solution file must start with a numbered answer')
+        for match, answer in blocks:
+            number = int(match[1])
+            if not 1 <= number <= expected or number in derived or ((number in keys) != (number in replace)):
+                raise ValueError(f'Conflicting worked solution number: {number}')
+            derived[number] = answer
+        keys.update(derived)
+        provenance = {'file': str(derived_path.relative_to(repo)), 'sha256': hashlib.sha256(derived_path.read_bytes()).hexdigest()}
     qbody=head+mark('intro-end')
     for i,question in enumerate(questions,1):
         body=question
@@ -151,7 +167,8 @@ def build(job):
         qbody+=mark(f'q{i}-start')+body+mark(f'q{i}-end')
     sbody=keyintro or ('\\section*{'+c+' — Chapter '+str(n)+' — Solutions}\n')
     for i,key in sorted(keys.items()):
-        sbody+=mark(f'q{i}-start')+key+mark(f'q{i}-end')
+        attribution = r'\noindent\textit{Supplemental worked solution}\par' if i in derived else ''
+        sbody+=mark(f'q{i}-start')+attribution+'\n'+key+mark(f'q{i}-end')
     if unassigned:
         sbody+=r'\subsection*{Additional source hints}'+ '\n'+'\n'.join(unassigned)
     chapter=out/c/f'ch{n:02}.pdf'
@@ -159,7 +176,7 @@ def build(job):
     qpos,pages,qframe=render(path,pre,qbody,chapter,work/c/f'ch{n:02}-q')
     spos,spages,sframe=render(path,pre,sbody,sol,work/c/f'ch{n:02}-s') if keys else ({},0,{})
     missing=[i for i in range(1,expected+1) if i not in keys]
-    return dict(course=c,number=n,source=str(path.relative_to(repo)),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),questions=expected,pages=pages,solutionsPages=spages,missing=missing,questionAnchors=qpos,solutionAnchors=spos,questionFrame=qframe,solutionFrame=sframe)
+    return dict(course=c,number=n,source=str(path.relative_to(repo)),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),questions=expected,pages=pages,solutionsPages=spages,missing=missing,derived=sorted(derived),workedSource=provenance,questionAnchors=qpos,solutionAnchors=spos,questionFrame=qframe,solutionFrame=sframe)
 
 jobs=[(c,m['number']) for c,col in catalog.items() for m in col['chapters']]
 if len(sys.argv)>3: jobs=[(c,n) for c,n in jobs if c==sys.argv[3] and (len(sys.argv)<5 or n==int(sys.argv[4]))]

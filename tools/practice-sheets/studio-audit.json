@@ -7,7 +7,8 @@
     "AML2050": {
       "chapters": 14,
       "questions": 168,
-      "unmappedSourceAnswers": {
+      "unmappedSourceAnswers": {},
+      "supplementalWorkedAnswers": {
         "2": [
           11
         ],
@@ -94,6 +95,11 @@
         "14": [
           8
         ]
+      },
+      "correctedSourceAnswers": {
+        "1": [
+          4
+        ]
       }
     },
     "AML2060": {
@@ -114,7 +120,8 @@
     "AML2080": {
       "chapters": 14,
       "questions": 168,
-      "unmappedSourceAnswers": {
+      "unmappedSourceAnswers": {},
+      "supplementalWorkedAnswers": {
         "8": [
           8,
           9,

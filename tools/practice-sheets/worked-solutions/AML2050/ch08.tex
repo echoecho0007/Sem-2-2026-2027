@@ -1,0 +1,27 @@
+\textbf{8.2} (a) $\nabla\cdot\mathbf F=2x+2y+2z$. (b) Positive divergence is positive net outward flux per unit volume in the small-volume limit. (c) Without a source, $\rho_t+\nabla\cdot(\rho\mathbf v)=0$: local density decreases where the divergence of mass flux is positive.
+\textbf{8.3} (a) For any fixed $V$, $\frac{d}{dt}\int_V\rho=-\oint_{\partial V}\rho\mathbf v\cdot\mathbf n=-\int_V\nabla\cdot(\rho\mathbf v)$. Localizing gives $\rho_t+\nabla\cdot(\rho\mathbf v)=0$. (b) A constant positive $\rho$ leaves $\nabla\cdot\mathbf v=0$. (c) With fixed $A(x)$, the mass rate on a pipe segment is $\partial_t\int_{x_1}^{x_2}\rho A\,dx=-[\rho v A]_{x_1}^{x_2}$, assuming cross-sectional averaging with no lateral mass flux. Thus $A\rho_t+(\rho v A)_x=0$.
+\textbf{8.4} (a) Energy balance gives $\partial_t(\rho c_pT)=-\nabla\cdot\mathbf q+Q$. For constant coefficients, Fourier's law gives $\rho c_p T_t=\kappa\nabla^2T+Q$. (b) With $Q=0$ and only $x$ dependence, divide by $\rho c_p$. (c) $\alpha$ is in $\mathrm{m^2/s}$, increasing with conductivity and decreasing with volumetric heat capacity $\rho c_p$; the diffusion timescale over length $L$ is of order $L^2/\alpha$.
+\textbf{8.5} (a) On the left face tension points left along the tangent and on the right it points right along the tangent:
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\draw[very thick] (0,0) .. controls (1,.2) and (2,.48) .. (3,1);
+\fill (0,0) circle (1.4pt) (3,1) circle (1.4pt);
+\draw[->,thick] (0,0)--(-1.4,-.28) node[below] {$T_0$};
+\draw[->,thick] (3,1)--(4.4,1.73) node[above] {$T_0$};
+\node[below] at (0,0) {$x$}; \node[below right] at (3,1) {$x+\Delta x$};
+\draw[->] (4,0)--(4,.65) node[above] {$u$};
+\end{tikzpicture}
+\end{center}
+Their vertical components are $-T_0\sin\theta(x)$ and $T_0\sin\theta(x+\Delta x)$. (b) Since $\sin\theta\simeq u_x$ at small slopes, the sum is approximately $T_0u_{xx}\Delta x$. (c) Divide the force by the mass $\rho\Delta x$ and take the continuum limit: $u_{tt}=(T_0/\rho)u_{xx}$.
+\textbf{8.7} (a) The rate of vehicles in a segment is inflow less outflow, $\partial_t\int_{x_1}^{x_2}\rho\,dx=q(x_1)-q(x_2)$. Localize. (b) $q'(\rho)=v_{\max}(1-2\rho/\rho_{\max})$. This is a scalar first-order hyperbolic conservation law wherever the flux is differentiable, including the stationary characteristic speed at $\rho_{\max}/2$. (c) By the chain rule, along $dx/dt=q'(\rho)$, $d\rho/dt=\rho_t+q'(\rho)\rho_x=0$ for a smooth solution.
+\textbf{8.8} (a) Set $T_t=0$ and $Q=0$, with nonzero constant conductivity. (b) Integrate $T''=0$ twice to obtain $T=T_a+(T_b-T_a)x/L$. (c) If $T_a\ne T_b$ the slope is nonzero, so extrema occur only at the endpoints. If $T_a=T_b$ the solution is constant and every point is an extremum.
+\textbf{8.10} (a) Along $dx/dt=u$, the PDE gives $du/dt=0$. Integrating gives $x=x_0+t u_0(x_0)$. (b) For the supplied interval, $x=t+(1-t)x_0$. For $0\le t<1$ the map is injective, and at $t=1$ all these lines meet at $x=1$. This is the first crossing of characteristics from the given interval. (c) The lines below run from $(x,t)=(x_0,0)$ to $(1,1)$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.7cm,y=1.3cm]
+\draw[->] (-.08,0)--(2.25,0) node[right] {$x$};
+\draw[->] (0,-.07)--(0,1.25) node[above] {$t$};
+\foreach \x in {0,.5,1,1.5,2}{\draw[->] (\x,0)--(1,1);}
+\fill (1,1) circle (1.2pt) node[above right] {$(1,1)$};
+\end{tikzpicture}
+\end{center} The gradient becomes unbounded as they focus; a compressive shock is a jump in the weak solution that replaces the multivalued characteristic continuation. Boundary or exterior data are needed to describe a global solution.
+\textbf{8.12} (a) $X''+\lambda_xX=0$, $Y''+\lambda_yY=0$ with zero endpoint values, and $T''+c^2(\lambda_x+\lambda_y)T=0$. (b) The eigenvalues are $\lambda_x=(m\pi/a)^2$, $\lambda_y=(n\pi/b)^2$, $m,n\ge1$. The frequency is $c\sqrt{\lambda_x+\lambda_y}$ and the shape is the product of sines. (c) Counting modes with multiplicity, the first five frequencies are $\pi\sqrt2,\pi\sqrt5,\pi\sqrt5,\pi\sqrt8,\pi\sqrt{10}$, with the fifth tied with the sixth. (d) On the unit square the pairs $(1,2),(2,1)$ and $(1,3),(3,1)$ give the displayed degeneracies. Generally any distinct pairs with equal $m^2/a^2+n^2/b^2$ are degenerate.

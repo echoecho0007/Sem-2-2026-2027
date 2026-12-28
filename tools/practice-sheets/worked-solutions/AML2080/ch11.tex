@@ -1,0 +1,42 @@
+\textbf{Q5.}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Each stream has $C=0.5(1005)=502.5\ \mathrm{W/K}$. Therefore $Q=C(60-T_{h,o})=C(T_{c,o}-5)$. Equal changes alone do not determine $Q$.
+\item $\mathrm{NTU}=420/502.5=0.836$. At $C^*=1$ the supplied both-unmixed relation gives $\varepsilon=0.42785$, so $Q=\varepsilon(502.5)(55)\simeq11.82\ \mathrm{kW}$.
+\item The temperature change is $Q/C\simeq23.53\ \mathrm K$. Therefore $T_{h,o}=36.47^\circ\mathrm C$ and $T_{c,o}=28.53^\circ\mathrm C$. Both terminal differences for a counterflow reference are $31.47\ \mathrm K$. The inferred correction $F=Q/(UA\Delta T_{\rm lm,cf})$ is about $0.895$.
+\item The sensible energy recovery effectiveness relative to $C_{\min}(T_{h,i}-T_{c,i})$ is $42.8\%$.
+\end{enumerate}
+\textbf{Q6.}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item Use $A$ increasing along the hot flow. For a positive local heat transfer $dq$ from hot to cold, $dT_h=-dq/C_h$ and $dT_c=-dq/C_c$ in this coordinate because the cold stream moves oppositely.
+\item With $\Delta=T_h-T_c$ and constant $U$, $d\Delta/dA=U(1/C_c-1/C_h)\Delta$. Thus $\Delta(A)=\Delta(0)e^{U(1/C_c-1/C_h)A}$, a constant in the equal-capacity limit. Integrating $dq=U\Delta\,dA$ yields $Q=UA_s(\Delta_1-\Delta_2)/\ln(\Delta_1/\Delta_2)$ for the end differences $T_{h,i}-T_{c,o}$ and $T_{h,o}-T_{c,i}$.
+\item As one positive difference approaches the other, l'Hopital's rule gives the common difference for the logarithmic mean; the arithmetic mean has the same limit.
+\item If one fluid is isothermal, reverse-flow pairing merely swaps or retains the same two terminal differences involving that constant temperature. The log mean is symmetric under swapping, so the arrangement does not change it.
+\end{enumerate}
+\textbf{Q7.}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item $Q=0.5(3800)(80-4)=144.4\ \mathrm{kW}$. Energy conservation gives $T_{h,o}=95-Q/(0.8\cdot4200)=52.0^\circ\mathrm C$.
+\item The counterflow terminal differences are $15.0$ and $48.0\ \mathrm K$. Their log mean is $28.38\ \mathrm K$, so $A=Q/(3000\Delta T_{\rm lm})=1.696\ \mathrm{m^2}$.
+\item Counting each quoted plate area once, $50(0.06)=3.0\ \mathrm{m^2}$ is sufficient. Even if two end plates contribute no heat-transfer area, $48(0.06)=2.88\ \mathrm{m^2}$ is sufficient.
+\item At doubled flow $Q=288.8\ \mathrm{kW}$ and $T_{h,o}=9.05^\circ\mathrm C$. The terminal differences are $15.0$ and $5.05\ \mathrm K$, so $\Delta T_{\rm lm}=9.14\ \mathrm K$ and $A=10.53\ \mathrm{m^2}$. At least 176 active plates are needed, or 178 total if two plates are inactive. This assumes counterflow, unchanged $U$, and the specified effective area per plate.
+\end{enumerate}
+\textbf{Q8.}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item $C_h=7000$, $C_c=16720\ \mathrm{W/K}$. For a duty $Q$, use $T_{h,o}=150-Q/C_h$, $T_{c,o}=25+Q/C_c$, and solve $Q=2700\,\operatorname{LM}(125-Q/C_c,125-Q/C_h)$. For example, bracketing the residual between $250$ and $280\ \mathrm{kW}$ and bisecting yields the duty below.
+\item $Q\simeq264.13\ \mathrm{kW}$, $T_{h,o}=112.27^\circ\mathrm C$, and $T_{c,o}=40.80^\circ\mathrm C$.
+\item $\varepsilon=264128.9/(7000\cdot125)=0.302$.
+\item The predicted rating is about $264\ \mathrm{kW}$ under the supplied conditions; suitability depends on the required duty or outlet temperatures and pressure-drop constraints. None were specified, so replacement cannot be decided from these inputs alone.
+\end{enumerate}
+\textbf{Q9.}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item $Q=(5)(1100)(400-250)=825\ \mathrm{kW}$.
+\item For saturated liquid entering at boiling temperature, $\dot m_s=Q/h_{fg}=0.4250\ \mathrm{kg/s}$.
+\item The end differences are $200$ and $50\ \mathrm K$, giving $\Delta T_{\rm lm}=150/\ln4=108.20\ \mathrm K$ and $A=825000/(350\cdot108.20)=21.78\ \mathrm{m^2}$.
+\item At fixed area and gas heat capacity rate, $\mathrm{NTU}=UA/(5500)=\ln4$ and the isothermal boiling side gives $\varepsilon=1-e^{-\mathrm{NTU}}=0.75$. For the new approach of $100\ \mathrm K$, $Q=412.5\ \mathrm{kW}$, giving $0.2125\ \mathrm{kg/s}$ of steam.
+\end{enumerate}
+\textbf{Q10.}
+\begin{enumerate}[label=(\alph*),noitemsep]
+\item The oil supplies $Q=0.05(2200)(120-80)=4400\ \mathrm W$. The air outlet is $25+4400/[0.15(1005)]=54.19^\circ\mathrm C$.
+\item Pair the counterflow end differences $120-54.19=65.81$ and $80-25=55.00\ \mathrm K$, giving $\Delta T_{\rm lm}=60.24\ \mathrm K$. Use the stipulated $F=0.78$ for this approximation.
+\item $A=4400/(65\cdot0.78\cdot60.24)=1.44\ \mathrm{m^2}$ of area on the specified $U$ basis.
+\item $54.19^\circ\mathrm C<120^\circ\mathrm C$ and the end differences are both positive. The temperature feasibility check passes. Physical feasibility still depends on fitting the required area and meeting airflow and pressure-drop targets.
+\end{enumerate}
