@@ -116,8 +116,10 @@ try{
  assert.equal(await strokes.first().getAttribute('d'),replacement);
 
  await page.setViewportSize({width:852,height:393});
- const landscape=await calc.boundingBox();
- assert(landscape.x>=0&&landscape.y>=0&&landscape.x+landscape.width<=852&&landscape.y+landscape.height<=393);
+ await page.waitForFunction(()=>{
+  const window=document.querySelector('.practice-calculator').getBoundingClientRect();
+  return window.left>=0&&window.top>=0&&window.right<=852&&window.bottom<=393;
+ });
  await page.emulateMedia({colorScheme:'light'});
  await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
  assert.equal(await paper.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');

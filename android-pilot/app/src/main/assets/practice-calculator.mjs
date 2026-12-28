@@ -75,9 +75,10 @@ export function calculator({get,put,onInteraction=()=>{}}){
   const maxWidth=Math.min(620,v.width),maxHeight=Math.min(780,v.height);
   const w=mini?48:clamp(preferred.width??(v.width>v.height?510:346),Math.min(286,maxWidth),maxWidth);
   const h=mini?48:clamp(preferred.height??538,Math.min(258,maxHeight),maxHeight);
-  pane.style.width=px(w);pane.style.height=px(h);
-  pane.style.left=px(clamp(preferred.x??v.left+v.width-w-4,v.left,v.left+v.width-w));
-  pane.style.top=px(clamp(preferred.y??v.top+42,v.top,v.top+v.height-h));
+  pane.style.setProperty('--calculator-width',px(w));
+  pane.style.setProperty('--calculator-height',px(h));
+  pane.style.setProperty('--calculator-x',px(clamp(preferred.x??v.left+v.width-w-4,v.left,v.left+v.width-w)));
+  pane.style.setProperty('--calculator-y',px(clamp(preferred.y??v.top+42,v.top,v.top+v.height-h)));
  }
  const head=elem('div',undefined,pane);head.className='practice-calc-head';
  elem('strong','Scientific calculator',head);

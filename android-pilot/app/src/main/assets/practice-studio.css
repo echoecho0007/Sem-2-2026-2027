@@ -93,6 +93,11 @@ main.practice-studio { max-width: 900px; margin-inline: auto; }
 .practice-calculator {
  position: fixed; z-index: 100; display: flex; flex-direction: column; gap: 0;
  container: calculator / inline-size; overflow: hidden; border-radius: 14px;
+ /* Keep the window accessible during rotation, before visualViewport events arrive. */
+ width: min(var(--calculator-width,346px),calc(100dvw - 12px));
+ height: min(var(--calculator-height,538px),calc(100dvh - 12px));
+ left: min(var(--calculator-x,6px),max(6px,calc(100dvw - var(--calculator-width,346px) - 6px)));
+ top: min(var(--calculator-y,6px),max(6px,calc(100dvh - var(--calculator-height,538px) - 6px)));
  border: 1px solid var(--line); background: var(--bg); color: var(--ink); box-shadow: 0 12px 36px #0006;
 }
 .practice-calculator [hidden],.practice-calculator.minimized :is(form,strong,.practice-calc-foot) { display: none !important; }
