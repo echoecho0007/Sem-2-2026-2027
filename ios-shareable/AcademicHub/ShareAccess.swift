@@ -100,17 +100,35 @@ enum ShareAccess {
             guard let email = input["email"] as? String, let password = input["password"] as? String else {
                 throw AccessIssue("Provide an email and password.")
             }
-            let base = "https://identitytoolkit.googleapis.com/v1/accounts:"
             let isNew = operation == "signUp"
-            let credential = try await request(base + (isNew ? "signUp" : "signInWithPassword") + "?key=" + apiKey,
-                                                body: ["email": email, "password": password, "returnSecureToken": true])
-            if isNew, let token = credential["idToken"] as? String {
-                _ = try await request(base + "sendOobCode?key=" + apiKey, body: ["requestType":"VERIFY_EMAIL", "idToken":token])
-            } else if let token = credential["refreshToken"] as? String {
-                revoke()
-                try setRefreshToken(token)
+            let credential = try await authRequest(isNew ? "signUp" : "signInWithPassword",
+                body: ["email": email.trimmingCharacters(in: .whitespacesAndNewlines),
+                       "password": password, "returnSecureToken": true])
+            guard let refresh = credential["refreshToken"] as? String else {
+                throw AccessIssue("Could not start the account session.")
             }
-            return [:]
+            revoke()
+            try setRefreshToken(refresh)
+            if !isNew { return [:] }
+            guard let token = credential["idToken"] as? String else { return ["emailSent": false] }
+            do {
+                try await sendVerification(token)
+                return ["emailSent": true]
+            } catch {
+                return ["emailSent": false]
+            }
+        case "verification":
+            let signedIn = try await account()
+            let result = try await authRequest("lookup", body: ["idToken": signedIn.bearer])
+            guard let user = (result["users"] as? [[String: Any]])?.first else {
+                throw AccessIssue("Could not check the account. Sign in again.")
+            }
+            let verified = user["emailVerified"] as? Bool == true
+            if !verified, input["resend"] as? Bool == true {
+                do { try await sendVerification(signedIn.bearer) }
+                catch { throw AccessIssue("Could not send a new verification email. Wait a moment and try again.") }
+            }
+            return ["verified": verified]
         case "signOut":
             try setRefreshToken(nil)
             revoke()
@@ -129,6 +147,14 @@ enum ShareAccess {
         default:
             throw AccessIssue("Unknown operation.")
         }
+    }
+
+    private static func authRequest(_ method: String, body: [String: Any]) async throws -> [String: Any] {
+        try await request("https://identitytoolkit.googleapis.com/v1/accounts:" + method + "?key=" + apiKey, body: body)
+    }
+
+    private static func sendVerification(_ token: String) async throws {
+        _ = try await authRequest("sendOobCode", body: ["requestType": "VERIFY_EMAIL", "idToken": token])
     }
 
     private struct Account {

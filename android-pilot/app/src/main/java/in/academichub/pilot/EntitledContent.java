@@ -60,12 +60,16 @@ final class EntitledContent {
         grants.edit().clear().apply();
     }
 
-    InputStream open(String relative) throws IOException {
+    File activeDirectory() throws IOException {
         File directory = active;
         long elapsed = System.currentTimeMillis() - grants.getLong("checked", 0);
         if (directory == null || elapsed < 0 || elapsed > OFFLINE_WINDOW_MS)
             throw new IOException("Entitlement unavailable.");
-        return new FileInputStream(inside(directory, relative));
+        return directory;
+    }
+
+    InputStream open(String relative) throws IOException {
+        return new FileInputStream(inside(activeDirectory(), relative));
     }
 
     interface Download {

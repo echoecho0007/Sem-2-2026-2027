@@ -14,6 +14,14 @@ try{
   globalThis.AcademicSystem={orientation:()=>localStorage.getItem('native:test-orientation')??'portrait',
    setOrientation:value=>localStorage.setItem('native:test-orientation',value)};
  });
+ await page.getByRole('button',{name:'Open navigation'}).click();
+ const sidebar=page.locator('#nav');
+ assert.deepEqual(await sidebar.locator('.drawer-course-group button').evaluateAll(
+  buttons=>buttons.map(button=>button.getAttribute('aria-label'))
+ ),['Course home','Notes','Tutorials','Practice sheets','Formula sheets','Short notes']);
+ assert.equal(await sidebar.locator('.drawer-more').count(),0);
+ await page.getByRole('button',{name:'Close navigation'}).click();
+ await page.locator('#hub-drawer').waitFor({state:'hidden'});
  await qa.nav('Settings');
  const options=page.locator('input[name=display-orientation]');
  assert.deepEqual(await options.evaluateAll(nodes=>nodes.map(x=>x.value)),['portrait','landscape']);
@@ -47,6 +55,14 @@ try{
  assert.equal(await page.locator('.practice-completion').textContent(),' · 1/12 complete');
  await complete.uncheck();
  assert.equal(await page.locator('.practice-completion').textContent(),' · 0/12 complete');
+ await qa.open('PYL1002');
+ await qa.nav('Practice sheets');
+ await page.locator('main .ci-row').nth(1).click();
+ const stem=page.locator('.practice-question[data-question="2"] .practice-stem');
+ const text=stem.locator('.practice-fragment').first();
+ const diagram=stem.locator('.practice-fragment').nth(1);
+ assert((await text.boundingBox()).height<50,'Q2 page break should leave only the statement');
+ assert((await diagram.boundingBox()).height>140,'Q2 diagram must retain its full height');
  assert.deepEqual(qa.errors,[]);
  console.log('Orientation preference, split layout, width control, ink relocation and completion counter passed.');
 }finally{await qa.close()}

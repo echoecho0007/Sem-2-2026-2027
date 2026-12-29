@@ -21,6 +21,7 @@ try{
  const page=await browser.newPage({viewport:{width:390,height:800}});
  await page.addInitScript(() => {
   const operations = [];
+  window.testEmailVerified = false;
   Object.assign(window, {
    testAccessOperations:operations,
    AcademicAccess:{
@@ -30,9 +31,14 @@ try{
      const payload = JSON.parse(input);
      operations.push({operation, payload});
      let result = {};
+     if (operation === 'verification') {
+      result = operations.some(record => record.operation === 'signIn' || record.operation === 'signUp')
+       ? {verified:window.testEmailVerified} : {error:'Sign in to continue.'};
+     }
+     if (operation === 'signUp') result = {emailSent:true};
      if (operation === 'status') {
       const approved = operations.some(record => record.operation === 'redeem' && record.payload.name === 'Aarav');
-      result = operations.some(record => record.operation === 'signIn')
+      result = operations.some(record => record.operation === 'signIn' || record.operation === 'signUp')
        ? {status:approved ? 'approved' : 'preview'} : {error:'Sign in to continue.'};
      }
      if (operation === 'redeem' && payload.name !== 'Aarav') result = {error:'Check your assigned name.'};
@@ -73,10 +79,22 @@ try{
  assert.equal(await page.getByRole('textbox',{name:'What is your name?'}).inputValue(),'Aarav');
  await page.getByRole('button',{name:'Unlock Full App'}).click();
  const access=page.locator('.access-panel');
- await access.getByLabel('Email',{exact:true}).fill('student@example.test');
- await access.getByLabel('Account password',{exact:true}).fill('test-account-password');
- await access.getByRole('button',{name:'Sign in',exact:true}).click();
- await access.getByLabel('Account password',{exact:true}).waitFor({state:'hidden'});
+ await access.getByRole('button',{name:'Create an account',exact:true}).click();
+ await access.getByLabel('Email address',{exact:true}).fill('student@example.test');
+ const newPassword=access.getByLabel('Create a password (at least 8 characters)',{exact:true});
+ assert.equal(await newPassword.getAttribute('autocomplete'),'new-password');
+ await newPassword.fill('test-account-password');
+ await access.getByRole('button',{name:'Create account',exact:true}).click();
+ await access.getByText('Verification email sent to student@example.test.',{exact:true}).waitFor();
+ assert(await newPassword.isHidden());
+ assert.equal(await access.getByLabel('Access code').count(),0);
+ await access.getByRole('button',{name:'Resend verification email',exact:true}).click();
+ await access.getByText('Verification email sent. Check your inbox and Spam folder.',{exact:true}).waitFor();
+ assert.deepEqual(await page.evaluate(()=>window.testAccessOperations.at(-1)),{
+  operation:'verification',payload:{resend:true}
+ });
+ await page.evaluate(()=>{window.testEmailVerified=true});
+ await access.getByRole('button',{name:'I’ve verified my email',exact:true}).click();
  assert.equal(await access.getByLabel('Assigned name').inputValue(),'Aarav');
  await access.getByLabel('Assigned name').fill('Wrong name');
  const fixture = 'AH-01-' + 'a'.repeat(32);
@@ -86,8 +104,9 @@ try{
  await access.getByLabel('Assigned name').fill('Aarav');
  await access.getByRole('button',{name:'Activate full access'}).click();
  await access.getByText('Downloading full course content…').waitFor();
- assert.deepEqual(await page.evaluate(() => window.testAccessOperations.slice(-3)), [
+ assert.deepEqual(await page.evaluate(() => window.testAccessOperations.slice(-4)), [
   {operation:'redeem',payload:{name:'Aarav',code:fixture}},
+  {operation:'verification',payload:{}},
   {operation:'status',payload:{}},
   {operation:'download',payload:{}}
  ]);

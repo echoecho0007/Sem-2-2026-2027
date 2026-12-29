@@ -176,10 +176,18 @@ final class PreviewAssetLoader: NSObject, WKURLSchemeHandler {
         guard archivedFile.path.hasPrefix(base.path + "/") else {
             urlSchemeTask.didFailWithError(URLError(.fileDoesNotExist)); return
         }
-        // Authorized archive keeps its academic content; use the current bundled
-        // public stylesheet so older downloaded content receives the same theme.
-        let file=entitled && relative == "crystal.css"
-            ? resources.appendingPathComponent("PreviewAssets/crystal.css") : archivedFile
+        // Apply bundled app updates after the archive entitlement check.
+        var file = archivedFile
+        if entitled {
+            switch relative {
+            case "crystal.css", "access-view.mjs":
+                file = resources.appendingPathComponent("PreviewAssets/" + relative)
+            case "pilot.mjs", "practice-studio.mjs", "practice-gaps.mjs":
+                file = resources.appendingPathComponent("PreviewAssets/entitled-ui/" + relative)
+            default:
+                break
+            }
+        }
         guard
               let data = try? Data(contentsOf: file, options: .mappedIfSafe),
               let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",

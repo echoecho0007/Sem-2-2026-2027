@@ -21,6 +21,10 @@ async function copy(source,dest){
 for(const file of ['prism.svg','math.mjs','theme.mjs','fluid.mjs','crystal.css','notes-theme.mjs','notes-theme.css','approved-art.css'])await copy(join(assets,file),file);
 await copy(join(assets,'notes-art'),'notes-art');
 await copy(join(assets,'access-view.mjs'),'access-view.mjs');
+// App code and numeric crop coordinates only. Academic files remain in the
+// verified archive and the native shells serve updates after authorization.
+for(const file of ['pilot.mjs','practice-studio.mjs','practice-gaps.mjs'])
+ await copy(join(assets,file),join('entitled-ui',file));
 for(const file of ['index.html','preview.mjs','preview.css'])await copy(join('shareable',file),file);
 for(const dep of ['katex/dist/katex.min.js','katex/dist/katex.min.css','katex/dist/fonts','pdfjs-dist/legacy/build/pdf.mjs','pdfjs-dist/legacy/build/pdf.worker.mjs','pdfjs-dist/cmaps','pdfjs-dist/standard_fonts']){
  const path=dep.startsWith('katex')?dep.replace('katex/dist/','katex/'):'pdfjs/'+dep.split('/').at(-1);

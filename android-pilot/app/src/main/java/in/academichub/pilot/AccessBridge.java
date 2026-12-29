@@ -56,15 +56,19 @@ final class AccessBridge {
     boolean shareable() { return BuildConfig.HUB_EDITION.equals("shareable"); }
 
     InputStream openContent(String relative) throws Exception {
-        // Only replace this public UI stylesheet after the existing authorization
-        // check succeeds. Academic files, archive integrity and content grants
-        // remain untouched, including for previously downloaded archives.
-        InputStream archived = content.open(relative);
-        if ("crystal.css".equals(relative)) {
-            archived.close();
-            return context.getAssets().open("crystal.css");
+        // Compatible app code updates can override older cached archives after authorization.
+        content.activeDirectory();
+        switch (relative) {
+            case "crystal.css":
+            case "access-view.mjs":
+                return context.getAssets().open(relative);
+            case "pilot.mjs":
+            case "practice-studio.mjs":
+            case "practice-gaps.mjs":
+                return context.getAssets().open("entitled-ui/" + relative);
+            default:
+                return content.open(relative);
         }
-        return archived;
     }
 
     String startPage() {
@@ -127,6 +131,9 @@ final class AccessBridge {
                 content.disable();
                 showPreview();
                 return new JSONObject();
+            case "verification":
+                if (!shareable()) throw new AccessFailure("This action is available in the Shareable edition.");
+                return verification(input.optBoolean("resend"));
             case "status":
                 FirestoreLicenses account = session();
                 return shareable() ? account.status()
@@ -167,24 +174,56 @@ final class AccessBridge {
 
     private JSONObject signIn(JSONObject input, boolean create) throws Exception {
         if (create && !BuildConfig.HUB_EDITION.equals("shareable")) throw new AccessFailure("Account creation is unavailable.");
-        final String base = "https://identitytoolkit.googleapis.com/v1/accounts:";
-        final String suffix = "?key=" + encode(BuildConfig.FIREBASE_PUBLIC_KEY);
         JSONObject credentials = new JSONObject()
                 .put("email", input.getString("email").trim())
                 .put("password", input.getString("password"))
                 .put("returnSecureToken", true);
-        JSONObject tokens = request(base + (create ? "signUp" : "signInWithPassword") + suffix, credentials, null, null);
-        if (create) {
-            request(base + "sendOobCode" + suffix, new JSONObject()
-                    .put("requestType", "VERIFY_EMAIL").put("idToken", tokens.getString("idToken")), null, null);
-        } else {
-            if(shareable()){content.disable();showPreview();}
-            saveToken(tokens.getString("refreshToken"));
+        JSONObject tokens = authRequest(create ? "signUp" : "signInWithPassword", credentials);
+        if (shareable()) {
+            content.disable();
+            showPreview();
         }
-        return new JSONObject();
+        saveToken(tokens.getString("refreshToken"));
+        if (!create) return new JSONObject();
+        try {
+            sendVerification(tokens.getString("idToken"));
+            return new JSONObject().put("emailSent", true);
+        } catch (Exception deliveryFailure) {
+            // The account already exists. Keep the session so it can retry sending.
+            return new JSONObject().put("emailSent", false);
+        }
+    }
+
+    private JSONObject authRequest(String method, JSONObject body) throws Exception {
+        String base = "https://identitytoolkit.googleapis.com/v1/accounts:";
+        return request(base + method + "?key=" + encode(BuildConfig.FIREBASE_PUBLIC_KEY), body, null, null);
+    }
+
+    private void sendVerification(String token) throws Exception {
+        authRequest("sendOobCode", new JSONObject().put("requestType", "VERIFY_EMAIL").put("idToken", token));
+    }
+
+    private JSONObject verification(boolean resend) throws Exception {
+        String token = refreshTokens().getString("id_token");
+        JSONObject user = authRequest("lookup", new JSONObject().put("idToken", token))
+                .getJSONArray("users").getJSONObject(0);
+        boolean verified = user.optBoolean("emailVerified");
+        if (resend && !verified) {
+            try {
+                sendVerification(token);
+            } catch (Exception deliveryFailure) {
+                throw new AccessFailure("Could not send a new verification email. Wait a moment and try again.");
+            }
+        }
+        return new JSONObject().put("verified", verified);
     }
 
     private FirestoreLicenses session() throws Exception {
+        JSONObject tokens = refreshTokens();
+        return new FirestoreLicenses(tokens.getString("id_token"), tokens.getString("user_id"));
+    }
+
+    private JSONObject refreshTokens() throws Exception {
         String envelope = preferences.getString(TOKEN, "");
         if (envelope.isEmpty()) throw new AccessFailure("Sign in to continue.");
         String token;
@@ -200,7 +239,7 @@ final class AccessBridge {
         final String url = "https://securetoken.googleapis.com/v1/token?key=" + encode(BuildConfig.FIREBASE_PUBLIC_KEY);
         JSONObject tokens = request(url, null, null, "grant_type=refresh_token&refresh_token=" + encode(token));
         if (!tokens.getString("refresh_token").equals(token)) saveToken(tokens.getString("refresh_token"));
-        return new FirestoreLicenses(tokens.getString("id_token"), tokens.getString("user_id"));
+        return tokens;
     }
 
     private void saveToken(String token) throws Exception {

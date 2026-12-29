@@ -47,14 +47,34 @@ function field(parent, label, properties) {
 export function accessPanel(container, {master = false, name = ''} = {}) {
  const root = add(container, 'section');
  root.className = 'access-panel';
- add(root, 'p', master ? 'Sign in as Harshit to manage licenses.'
-  : 'Sign in with your verified email and enter the access code assigned to you.');
+ const introduction = add(root, 'p', master ? 'Sign in as Harshit to manage licenses.'
+  : 'Create an Academic Hub account or sign in. Use your assigned access code after verifying your email.');
  const form = add(root, 'form');
- const email = field(form, 'Email', {type:'email', autocomplete:'username', required:true, maxLength:254});
- const password = field(form, 'Account password', {
+ const email = field(form, master ? 'Email' : 'Email address', {
+  type:'email', autocomplete:'username', required:true, maxLength:254
+ });
+ const passwordLabel = add(form, 'label');
+ const passwordText = add(passwordLabel, 'span', 'Account password');
+ const password = Object.assign(add(passwordLabel, 'input'), {
   type:'password', autocomplete:'current-password', minLength:8, maxLength:128, required:true
  });
- add(form, 'button', 'Sign in').type = 'submit';
+ const submit = add(form, 'button', 'Sign in');
+ submit.type = 'submit';
+ const switchMode = master ? null : action(form, 'Create an account', () => setMode(!creating));
+ let creating = false;
+
+ function setMode(create) {
+  creating = create;
+  password.value = '';
+  password.autocomplete = create ? 'new-password' : 'current-password';
+  passwordText.textContent = create ? 'Create a password (at least 8 characters)' : 'Account password';
+  submit.textContent = create ? 'Create account' : 'Sign in';
+  if (switchMode) switchMode.textContent = create ? 'Already have an account? Sign in' : 'Create an account';
+  introduction.textContent = create
+   ? 'Use the email address assigned to your access code. Choose a password for Academic Hub.'
+   : 'Create an Academic Hub account or sign in. Use your assigned access code after verifying your email.';
+  message.textContent = '';
+ }
  const message = add(root, 'p');
  message.setAttribute('role', 'status');
  const view = add(root, 'div');
@@ -76,32 +96,56 @@ export function accessPanel(container, {master = false, name = ''} = {}) {
  form.onsubmit = event => {
   event.preventDefault();
   void run(async () => {
+   const create = creating;
    const secret = password.value;
    password.value = '';
-   await call('signIn', {email:email.value, password:secret});
+   const result = await call(create ? 'signUp' : 'signIn', {email:email.value.trim(), password:secret});
+   if (create) {
+    showVerification(result.emailSent
+     ? 'Verification email sent to ' + email.value.trim() + '.'
+     : 'Your account was created. Tap Resend verification email to get your link.');
+    return;
+   }
    await refresh();
   });
  };
- if (!master) action(form, 'Create account', () => {
-  if (!form.reportValidity()) return;
-  void run(async () => {
-   const secret = password.value;
-   password.value = '';
-   await call('signUp', {email:email.value, password:secret});
-   message.textContent = 'A verification email was sent. Verify your email, then sign in.';
-  });
- });
- action(accountActions, 'Check access', () => run(refresh));
- action(accountActions, 'Sign out', () => run(async () => {
+
+ function showVerification(prompt) {
+  if (!root.isConnected) return;
+  form.hidden = true;
+  accountActions.hidden = true;
+  view.replaceChildren();
+  message.textContent = prompt;
+  add(view, 'p', 'Open the verification link, then return here and tap I’ve verified my email. Check Spam if the email is missing.');
+  action(view, 'I’ve verified my email', () => run(refresh));
+  action(view, 'Resend verification email', () => run(async () => {
+   const result = await call('verification', {resend:true});
+   if (result.verified) await refresh();
+   else message.textContent = 'Verification email sent. Check your inbox and Spam folder.';
+  }));
+  action(view, 'Use a different account', () => run(signOut));
+ }
+
+ async function signOut() {
   await call('signOut');
   view.replaceChildren();
   form.hidden = false;
   accountActions.hidden = true;
+  if (!master) setMode(false);
   message.textContent = 'Signed out.';
- }));
+ }
+ action(accountActions, 'Check access', () => run(refresh));
+ action(accountActions, 'Sign out', () => run(signOut));
  accountActions.hidden = true;
 
  async function refresh() {
+  if (!master) {
+   const verification = await call('verification');
+   if (!verification.verified) {
+    showVerification('Verify your email to continue.');
+    return;
+   }
+  }
   const status = await call('status');
   if (!root.isConnected) return;
   view.replaceChildren();
@@ -125,7 +169,7 @@ export function accessPanel(container, {master = false, name = ''} = {}) {
    return;
   }
   message.textContent = status.status === 'unavailable'
-   ? 'Verify your email before activating. If you previously activated, ask the administrator to check your license.'
+   ? 'Your license is unavailable. Ask the administrator to check it.'
    : 'Preview access';
   const redeem = add(view, 'form');
   const assigned = field(redeem, 'Assigned name', {value:name, required:true, maxLength:80, autocomplete:'name'});

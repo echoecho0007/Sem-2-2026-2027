@@ -229,7 +229,7 @@ function openDrawer(){if(drawerCourse!==course.code)buildNav();cs.value=course.c
 menuToggle.onclick=openDrawer;menuClose.onclick=()=>closeDrawer(true);drawer.addEventListener('close',()=>menuToggle.setAttribute('aria-expanded','false'));drawer.addEventListener('click',ev=>{if(ev.target===drawer){const r=drawer.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closeDrawer(true)}});
 // Sidebar: application-wide destinations, then the active course's sections.
 const appRoutes=[['Home','Home','⌂'],['Attendance','Attendance','▦'],['Schedule','Class schedule','◷'],['Settings','Settings','⚙']];
-const courseRouteList=[['Course','Course home','◫'],['Notes','Notes','▤'],['Tutorials','Tutorials','✎'],['Practice','Practice sheets','✓'],['Formulas','Formula sheets','∑'],['Revision','Short notes','≡'],['PracticeProblems','Practice problems & mock exams','✓']];
+const courseRouteList=[['Course','Course home','◫'],['Notes','Notes','▤'],['Tutorials','Tutorials','✎'],['Practice','Practice sheets','✓'],['Formulas','Formula sheets','∑'],['Revision','Short notes','≡']];
 function openSchedule(){put('attendance:tab','Timetable');navigate('Attendance',{advanced:true});returnTo='Schedule';markNav()}
 function navItem(parent,route,label,glyph,fn){const b=button(undefined,fn,parent);b.dataset.route=route;b.setAttribute('aria-label',label);const ic=e('span',glyph,b);ic.className='drawer-icon';ic.setAttribute('aria-hidden','true');e('span',label,b);return b}
 function markNav(){for(const b of nav.querySelectorAll('button[data-route]')){const r=b.dataset.route;const on=r==='Schedule'?(page==='Attendance'&&returnTo==='Schedule'):r==='Attendance'?(page==='Attendance'&&returnTo!=='Schedule'):r===page;b.setAttribute('aria-current',on?'page':'false')}}
@@ -239,8 +239,6 @@ function buildNav(){drawerCourse=course.code;nav.replaceChildren();
  for(const [r,l,ic] of appRoutes)navItem(g1,r,l,ic,()=>r==='Schedule'?openSchedule():navigate(r));
  const g2=e('div',undefined,nav);g2.className='drawer-group drawer-course-group';const t=e('small',course.code+' · '+(courseTitles[course.code]??course.title??''),g2);t.className='drawer-group-title';
  for(const [r,l,ic] of courseRouteList)navItem(g2,r,l,ic,()=>navigate(r));
- const more=[['Materials','Course files','▱']];if((course.code==='AML2050'?specs:(course.visualizations??[])).some(Boolean))more.push(['Visuals','Interactive models','∿']);if((course.analysisWorkspace||course.code==='AML2060')&&course.chapters.length)more.push(['Analysis',course.analysisWorkspace?'Heat transfer analysis':'Data analysis','▥']);
- const g3=e('div',undefined,nav);g3.className='drawer-group drawer-more';for(const [r,l,ic] of more)navItem(g3,r,l,ic,()=>navigate(r));
  markNav()}
 const picker=document.querySelector('#drawer-course');let l=e('label','Current course',picker);let cs=e('select',undefined,l);cs.setAttribute('aria-label','Select course');for(const c of courses){let o=e('option',c.code+' · '+(courseTitles[c.code]??''),cs);o.value=c.code}cs.value=course.code;cs.onchange=()=>chooseCourse(cs.value,'Course');
 installControls();installFluid();installSearch({courses,courseTitles,open:(code,fn)=>{if(course.code!==code)chooseCourse(code,'Course');fn()},openChapter:(i,j)=>openChapter(i,j),navigate:(r,o)=>navigate(r,o),current:()=>course});navDepth=depthNow();mountedKey=navKey=scrollKeyNow();document.dispatchEvent(new Event('academic:navigated'));render();

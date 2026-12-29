@@ -3,6 +3,7 @@ import {workspace} from './practice-handwriting.mjs';
 import {calculator} from './practice-calculator.mjs';
 import {penSettings} from './practice-pen-settings.mjs';
 import {practiceReaderHeader} from './practice-reader-header.mjs';
+import {compactPracticeRects} from './practice-gaps.mjs';
 
 const icons={
  eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
@@ -64,6 +65,7 @@ function createTimer(parent,{get,put,key}){
 export async function mountPracticeStudio(root,{entry,solutions=false,get,put,goIndex,registerCleanup}){
  const posKey='practice-studio:position:'+entry.id+(solutions?':solutions':'');
  const saved=get(posKey,{zoom:1,left:0,top:0});
+ const questionFile=entry.questionsFile??entry.file;
  const chapterKey='practice-studio:'+entry.id;
  let zoom=clamp(Number(saved.zoom)||1,1,4),disposed=false,active=null,pinch=null,penActive=false,barrelEraser=false,timerHandle=0;
  let questionTask,solutionTask,questionPdf,solutionPdf,solutionLoading;
@@ -320,11 +322,21 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   if(!store.ok)throw Error('The chapter document is unavailable.');
   const spec=await store.json();
   if(spec.questions.length!==entry.questions||spec.questions.some((q,i)=>q.number!==i+1||!q.stem?.length))throw Error('The chapter question map did not pass validation.');
-  if(!solutions){questionTask=await openPdf(entry.questionsFile??entry.file);if(disposed){questionTask.destroy();return}questionPdf=await questionTask.promise}
+  if(!solutions){questionTask=await openPdf(questionFile);if(disposed){questionTask.destroy();return}questionPdf=await questionTask.promise}
   if(solutions)await getSolutions(spec.solutionFile);
   if(disposed)return;
   if(solutions){addFragments(paper,solutionPdf,spec.solutions,'solutions-page')}
-  else{addFragments(paper,questionPdf,spec.intro,'intro');spec.questions.forEach(q=>addQuestion(q,()=>getSolutions(spec.solutionFile)))}
+  else {
+   addFragments(paper,questionPdf,compactPracticeRects(questionFile,spec.intro),'intro');
+   for(const question of spec.questions) {
+    addQuestion({
+     ...question,
+     stem:compactPracticeRects(questionFile,question.stem),
+     parts:compactPracticeRects(questionFile,question.parts),
+     answer:compactPracticeRects(spec.solutionFile,question.answer)
+    },()=>getSolutions(spec.solutionFile));
+   }
+  }
   updateCompletion();status.remove();setWidth();reader?.protect();viewport.scrollTop=saved.top??0;viewport.scrollLeft=saved.left??0;schedule();
  }catch(error){if(error.name!=='AbortError')report(error)}
 }
