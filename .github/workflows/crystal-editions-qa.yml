@@ -135,14 +135,15 @@ jobs:
           umask 077
           printf '%s' "$ACADEMIC_HUB_KEYSTORE_B64" | base64 -d > "$ACADEMIC_HUB_KEYSTORE"
           unset ACADEMIC_HUB_KEYSTORE_B64
-          gradle -p android-pilot "-PhubEdition=$APK_EDITION" :app:assembleDebug
+          gradle -p android-pilot "-PhubEdition=$APK_EDITION" :app:assembleRelease
           mkdir -p "$RUNNER_TEMP/release"
           apk="$RUNNER_TEMP/release/$APK_FILENAME"
-          cp android-pilot/app/build/outputs/apk/debug/app-debug.apk "$apk"
+          cp android-pilot/app/build/outputs/apk/release/app-release.apk "$apk"
           bin="$ANDROID_HOME/build-tools/35.0.0"
           "$bin/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/signing.txt"
           grep -q 'certificate SHA-256 digest: dd0bceae87336072ee7187500534503ce694cd20bf60a6995223957d66420afc' "$RUNNER_TEMP/signing.txt"
           "$bin/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          if grep -Fxq application-debuggable "$RUNNER_TEMP/badging.txt"; then exit 1; fi
           grep -F "package: name='$APK_PACKAGE' versionCode='$VERSION_CODE'" "$RUNNER_TEMP/badging.txt"
           if [[ "$APK_EDITION" == shareable ]]; then
             unzip -q "$apk" 'assets/*' -d "$RUNNER_TEMP/public-apk"
