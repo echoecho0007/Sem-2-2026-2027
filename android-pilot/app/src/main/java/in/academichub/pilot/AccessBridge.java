@@ -211,6 +211,7 @@ final class AccessBridge {
             request(base + "sendOobCode" + suffix, new JSONObject()
                     .put("requestType", "VERIFY_EMAIL").put("idToken", tokens.getString("idToken")), null, null);
         } else {
+            removeNotifications();
             if(shareable()){content.disable();showPreview();}
             saveToken(tokens.getString("refreshToken"));
         }

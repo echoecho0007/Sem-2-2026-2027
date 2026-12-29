@@ -44,6 +44,13 @@ html[data-theme=light] {
 .practice-calculator:is(:active,:focus-within) { backdrop-filter:none; }
 .practice-tools button[aria-pressed=true] { background:var(--bg); color:var(--gold); }
 .practice-tools button[aria-label=Pen] svg { fill:var(--pen-ink,#17212c); }
+:is(body>header,#hub-drawer,main:not(.notes-themed),.hub-sheet,.ps,.cfab) :is(button,select,input:not([type=range]),textarea,details) {
+ border-radius:0 !important;
+}
+.practice-pen-settings .practice-pen-swatch { border-radius:50% !important; }
+.practice-paper input.practice-check[type=checkbox] { border-radius:3px !important; }
+.practice-calculator.minimized { border-radius:50% !important; clip-path:none; }
+
 html:not([data-theme=light]) body { background-color:#000; }
 html[data-theme=dark] body>header,html[data-theme=dark] .chat-bar { background:#000 !important; backdrop-filter:none; }
 html[data-theme=light] body>header,html[data-theme=light] .chat-bar { background:#fff !important; backdrop-filter:none; }

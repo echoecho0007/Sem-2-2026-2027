@@ -137,6 +137,7 @@ enum ShareAccess {
             if isNew, let token = credential["idToken"] as? String {
                 _ = try await request(base + "sendOobCode?key=" + apiKey, body: ["requestType":"VERIFY_EMAIL", "idToken":token])
             } else if let token = credential["refreshToken"] as? String {
+                await removeMessagingToken()
                 revoke()
                 try setRefreshToken(token)
             }

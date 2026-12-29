@@ -4,6 +4,7 @@ import {cp,mkdir,writeFile} from 'node:fs/promises';
 import {dirname,join,resolve} from 'node:path';
 import {courses} from '../courses/registry.mjs';
 import {revisions} from '../courses/short-notes-registry.mjs';
+import {diagrams} from '../android-pilot/app/src/main/assets/notes-diagrams.mjs';
 import {renderFigure} from '../android-pilot/app/src/main/assets/notes-figures.mjs';
 import {practiceSheets} from '../android-pilot/app/src/main/assets/practice-sheets-registry.mjs';
 
@@ -17,7 +18,7 @@ async function copy(source,dest){
  await mkdir(dirname(path),{recursive:true});
  await cp(source,path,{recursive:true,errorOnExist:true,force:false});
 }
-for(const file of ['prism.svg','math.mjs','theme.mjs','fluid.mjs','crystal.css','notes-theme.mjs','notes-theme.css','approved-art.css','notes-diagrams.mjs'])await copy(join(assets,file),file);
+for(const file of ['prism.svg','math.mjs','theme.mjs','fluid.mjs','crystal.css','notes-theme.mjs','notes-theme.css','approved-art.css'])await copy(join(assets,file),file);
 await copy(join(assets,'notes-art'),'notes-art');
 await copy(join(assets,'access-view.mjs'),'access-view.mjs');
 for(const file of ['index.html','preview.mjs','preview.css'])await copy(join('shareable',file),file);
@@ -42,6 +43,9 @@ for(const c of courses){
   const name='preview/'+code+'/'+section+'.json';
   await mkdir(join(target,'preview',code),{recursive:true});
   const blocks=chapter.blocks.filter(block=>!block.artifact).map(block=>{
+   if(block.kind==='diagram'&&Object.hasOwn(diagrams,block.diagram)){
+    return {kind:'visual',value:block.value,svg:diagrams[block.diagram]()};
+   }
    if(!block.fig)return block;
    const {fig,...content}=block;
    const clean={...fig};delete clean.img;

@@ -2,7 +2,6 @@ import {catalog} from './preview-catalog.mjs';
 import {equation,smartProse} from './math.mjs';
 import {installSystemTheme} from './theme.mjs';
 import {applyNotesTheme} from './notes-theme.mjs';
-import {mountDiagram} from './notes-diagrams.mjs';
 import {accessPanel} from './access-view.mjs';
 
 installSystemTheme();
@@ -118,10 +117,6 @@ function renderBlock(parent,block){
     else smartProse(String(cell?.value??cell??''),td);
    }
   });
-  return;
- }
- if(block.kind==='diagram'){
-  mountDiagram(block.diagram,parent,(tag,value,target)=>add(target,tag,value),block.value);
   return;
  }
  if(block.kind==='visual'||block.kind==='figure-title'){
