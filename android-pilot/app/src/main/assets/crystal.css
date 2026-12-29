@@ -76,6 +76,7 @@ body>header,.chat-bar,.practice-reading .practice-pdf-head,.practice-reading .pr
 }
 @media (prefers-reduced-motion:reduce) { .practice-calculator button { transition:none; } }
 .access-panel form { display:grid; gap:8px; max-width:410px; }
+.access-panel [hidden] { display:none; }
 .access-panel label { display:grid; gap:4px; }
 .access-panel details { margin-block:8px; }
 .access-panel details details { padding-inline-start:12px; }

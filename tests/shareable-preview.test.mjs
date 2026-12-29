@@ -73,6 +73,7 @@ try{
  await access.getByLabel('Email',{exact:true}).fill('student@example.test');
  await access.getByLabel('Account password',{exact:true}).fill('test-account-password');
  await access.getByRole('button',{name:'Sign in',exact:true}).click();
+ await access.getByLabel('Account password',{exact:true}).waitFor({state:'hidden'});
  assert.equal(await access.getByLabel('Assigned name').inputValue(),'Aarav');
  await access.getByLabel('Assigned name').fill('Wrong name');
  const fixture = 'AH-01-' + 'a'.repeat(32);
