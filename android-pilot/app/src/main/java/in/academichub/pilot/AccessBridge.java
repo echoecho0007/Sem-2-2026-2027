@@ -31,6 +31,7 @@ import javax.net.ssl.HttpsURLConnection;
  */
 final class AccessBridge {
     private final WebView web;
+    private final Context context;
     private final SharedPreferences preferences;
     private final EntitledContent content;
     private static final String INDEX = "https://appassets.androidplatform.net/index.html";
@@ -41,6 +42,7 @@ final class AccessBridge {
 
     AccessBridge(Activity context, WebView web) {
         this.web = web;
+        this.context = context.getApplicationContext();
         preferences = context.getSharedPreferences("academic-account", Context.MODE_PRIVATE);
         content = new EntitledContent(context);
     }
@@ -53,7 +55,17 @@ final class AccessBridge {
 
     boolean shareable() { return BuildConfig.HUB_EDITION.equals("shareable"); }
 
-    InputStream openContent(String relative) throws Exception { return content.open(relative); }
+    InputStream openContent(String relative) throws Exception {
+        // Only replace this public UI stylesheet after the existing authorization
+        // check succeeds. Academic files, archive integrity and content grants
+        // remain untouched, including for previously downloaded archives.
+        InputStream archived = content.open(relative);
+        if ("crystal.css".equals(relative)) {
+            archived.close();
+            return context.getAssets().open("crystal.css");
+        }
+        return archived;
+    }
 
     String startPage() {
         return shareable() && !preferences.getString(TOKEN, "").isEmpty() && content.resume() ? FULL : INDEX;

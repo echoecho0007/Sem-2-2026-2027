@@ -3,6 +3,13 @@ import {launch} from './qa-helpers.mjs';
 
 const qa=await launch(),{page}=qa;
 try{
+ const homeStyle=await page.locator('.home-course-card').first().evaluate(node=>{
+  const style=getComputedStyle(node);
+  return {clip:style.clipPath,background:getComputedStyle(document.body).backgroundColor,shadow:style.boxShadow};
+ });
+ assert.equal(homeStyle.clip,'none','Course cards must not have chamfered glass clipping');
+ assert.equal(homeStyle.background,'rgb(0, 0, 0)','Royal Black uses pure AMOLED black');
+ assert(!homeStyle.shadow.includes('inset'),'No reflective glass rim');
  await page.evaluate(()=>{
   globalThis.AcademicSystem={orientation:()=>localStorage.getItem('native:test-orientation')??'portrait',
    setOrientation:value=>localStorage.setItem('native:test-orientation',value)};

@@ -1,68 +1,22 @@
-/* Optical overlays use bounded compositor surfaces. Scrolling feeds and the
-   academic canvas stay unfiltered; their reflective edges are painted once. */
-:root {
- --crystal-plate:rgba(5,8,10,.79);
- --crystal-menu:rgba(10,13,17,.91);
- --crystal-edge:rgba(229,243,255,.27);
- --crystal-rim:rgba(246,252,255,.14);
- --crystal-flash:rgba(231,247,255,.1);
- --crystal-cut:polygon(0 9px,9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
-}
-html[data-theme=light] {
- --crystal-plate:rgba(250,253,255,.76);
- --crystal-menu:rgba(249,252,254,.94);
- --crystal-edge:rgba(36,51,66,.28);
- --crystal-rim:rgba(255,255,255,.92);
- --crystal-flash:rgba(255,255,255,.65);
-}
-:where(body>header,main:not(.notes-themed) article,dialog,.hub-control-trigger,.ci-row,.ed-row,
- .practice-calculator,.practice-calc-display,.practice-popup,.practice-controls,.practice-reference,
- .chat-bar,.studio-toolbar,.ps,.ps-bar,.ps-hit,.cfab,.drawer-course-group,.settings-panel) {
- border-radius:0 !important;
-}
-:is(.home-course-card,.settings-panel,.hub-control-trigger,.practice-calculator,.practice-popup,.hub-sheet,.ps,
- .ci-row,.ed-row,.cfab,.practice-reference) {
- border-radius:0 !important;
- border-color:var(--crystal-edge);
- box-shadow:inset 0 1px var(--crystal-rim),inset 1px 0 var(--crystal-flash);
-}
-:is(.home-course-card,.practice-popup,.practice-calculator,.hub-sheet,.ps,.cfab) { clip-path:var(--crystal-cut); }
-:is(.practice-popup,.practice-calculator,.hub-sheet,#hub-drawer,.ps,.cfab) {
- background:linear-gradient(146deg,var(--crystal-flash),transparent 32%),var(--crystal-menu) !important;
-}
-@supports (backdrop-filter:blur(8px)) {
- :is(.practice-popup,.practice-calculator,.hub-sheet,#hub-drawer,.ps,.cfab) {
-  backdrop-filter:blur(8px) saturate(1.18);
- }
-}
-:is(.practice-popup,.practice-calculator) :is(input,button,select,output,.practice-calc-display) {
- border-radius:0;
-}
-.practice-pen-settings :is(.practice-pen-swatch,.practice-pen-spectrum-point) { border-radius:50%; }
+/* Royal Black / Prism compatibility stylesheet.
+   The historical filename is retained for previously downloaded authorized content.
+   The original Prism and Royal Black styles define the visual system; this file
+   preserves later responsive layouts, solid headers and academic formatting. */
 .practice-calculator button { transition:transform 85ms cubic-bezier(.2,.75,.3,1),background-color 85ms; }
 .practice-calculator button:active { transform:scale(.94); }
-.practice-calculator:is(:active,:focus-within) { backdrop-filter:none; }
 .practice-tools button[aria-pressed=true] { background:var(--bg); color:var(--gold); }
 .practice-tools button[aria-label=Pen] svg { fill:var(--pen-ink,#17212c); }
-:is(body>header,#hub-drawer,main:not(.notes-themed),.hub-sheet,.ps,.cfab) :is(button,select,input:not([type=range]),textarea,details) {
- border-radius:0 !important;
-}
 .practice-pen-settings .practice-pen-swatch { border-radius:50% !important; }
 .practice-paper input.practice-check[type=checkbox] { border-radius:3px !important; }
-.practice-calculator.minimized { border-radius:50% !important; clip-path:none; }
-
 html:not([data-theme=light]) body { background-color:#000; }
-html[data-theme=dark] body>header,html[data-theme=dark] .chat-bar { background:#000 !important; backdrop-filter:none; }
-html[data-theme=light] body>header,html[data-theme=light] .chat-bar { background:#fff !important; backdrop-filter:none; }
-body>header,.chat-bar,.practice-reading .practice-pdf-head,.practice-reading .practice-controls {
- border-radius:0 !important; box-shadow:inset 0 1px var(--crystal-rim);
-}
+html[data-theme=dark] body>header,html[data-theme=dark] .chat-bar { background:#000 !important; backdrop-filter:none; -webkit-backdrop-filter:none; }
+html[data-theme=light] body>header,html[data-theme=light] .chat-bar { background:#fff !important; backdrop-filter:none; -webkit-backdrop-filter:none; }
 .chat-reply :is(.equation,.notes-math,.recovered-math) {
  background:transparent !important; border:0 !important; box-shadow:none !important;
  padding-block:.2rem; margin-block:.45rem;
 }
 .orientation-preference {
- border:1px solid var(--crystal-edge); display:flex; gap:12px;
+ border:1px solid var(--line); display:flex; gap:12px;
  flex-wrap:wrap; margin:0 0 1rem; padding:7px 12px;
 }
 .orientation-preference label { display:flex; gap:8px; align-items:center; }
@@ -88,10 +42,10 @@ body>header,.chat-bar,.practice-reading .practice-pdf-head,.practice-reading .pr
  .chat-reader .notes-wide-nav {
   display:block; position:sticky; z-index:2; top:calc(var(--hdr-h,56px) + 64px);
   float:inline-start; width:clamp(190px,24%,270px); max-height:calc(100dvh - 160px);
-  overflow:auto; margin:0 18px 0 0; border:1px solid var(--crystal-edge);
-  border-radius:0; background:var(--crystal-menu);
+  overflow:auto; margin:0 18px 0 0; border:1px solid var(--line);
+  border-radius:12px; background:var(--bg);
  }
- .notes-wide-nav button { display:block; width:100%; margin:3px 0; border-radius:0; font-size:.78rem; text-align:start; }
+ .notes-wide-nav button { display:block; width:100%; margin:3px 0; border-radius:8px; font-size:.78rem; text-align:start; }
  .notes-wide-nav [aria-current=page] { color:var(--gold); }
  .chat-reader .chat-thread:has(.notes-wide-nav) > :is(.chat-reply,.chat-user,.chat-tools,.chat-end) { margin-inline-start:clamp(210px,27%,292px); }
 }

@@ -44,6 +44,9 @@ try{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
  await page.goto(origin+'/index.html');
+ await page.evaluate(()=>document.documentElement.dataset.theme='dark');
+ assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 0, 0)');
+ assert.equal(await page.locator('header').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
  const input=page.getByRole('textbox',{name:'What is your name?'});
  await input.fill('   ');await page.getByRole('button',{name:'Continue'}).click();
  assert(await input.isVisible());

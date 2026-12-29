@@ -172,8 +172,15 @@ final class PreviewAssetLoader: NSObject, WKURLSchemeHandler {
         let root=entitled ? ShareAccess.authorizedDirectory() : resources.appendingPathComponent("PreviewAssets",isDirectory:true)
         guard let base=root?.resolvingSymlinksInPath() else { urlSchemeTask.didFailWithError(URLError(.resourceUnavailable));return }
         let relative=String(url.path.dropFirst(entitled ? 10 : 1))
-        let file=base.appendingPathComponent(relative).resolvingSymlinksInPath()
-        guard file.path.hasPrefix(base.path + "/"),
+        let archivedFile=base.appendingPathComponent(relative).resolvingSymlinksInPath()
+        guard archivedFile.path.hasPrefix(base.path + "/") else {
+            urlSchemeTask.didFailWithError(URLError(.fileDoesNotExist)); return
+        }
+        // Authorized archive keeps its academic content; use the current bundled
+        // public stylesheet so older downloaded content receives the same theme.
+        let file=entitled && relative == "crystal.css"
+            ? resources.appendingPathComponent("PreviewAssets/crystal.css") : archivedFile
+        guard
               let data = try? Data(contentsOf: file, options: .mappedIfSafe),
               let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
                   headerFields: ["Content-Type": mime[file.pathExtension] ?? "application/octet-stream",
