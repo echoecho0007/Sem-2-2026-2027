@@ -1,3 +1,4 @@
+import {practiceLandscape} from './practice-landscape.mjs';
 import {workspace} from './practice-handwriting.mjs';
 import {calculator} from './practice-calculator.mjs';
 import {penSettings} from './practice-pen-settings.mjs';
@@ -74,7 +75,11 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  const header=make('div',root,{className:'practice-pdf-head'});
  const back=make('button',header,{type:'button',textContent:'‹',onclick:goIndex});back.setAttribute('aria-label','Back to chapters');
  const title=make('div',header);
- make('small',title,{textContent:'Chapter '+entry.number+' · '+(solutions?'Solutions':'Practice Sheets')});
+ const subtitle=make('small',title,{textContent:'Chapter '+entry.number+' · '+(solutions?'Solutions':'Practice Sheets')});
+ const completion=solutions?null:make('span',subtitle,{className:'practice-completion'});
+ let completed=0;
+ function updateCompletion(){if(completion)completion.textContent=' · '+completed+'/'+entry.questions+' complete'}
+ updateCompletion();
  make('h1',title,{textContent:entry.sourceTitle??entry.title});
  const controls=make('div',root,{className:'practice-controls'});
  const toolbar=make('div',controls,{className:'practice-tools',hidden:solutions});toolbar.setAttribute('role','toolbar');toolbar.setAttribute('aria-label','Practice tools');
@@ -84,6 +89,15 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  const viewport=make('div',root,{className:'practice-document-viewport',tabIndex:0});
  viewport.setAttribute('aria-label',solutions?'Official chapter answers':'Practice sheet document');
  const paper=make('div',viewport,{className:'practice-paper'});
+ let hiddenPaperAnchor=null;
+ const landscape=solutions?null:practiceLandscape({
+  viewport,header,signal,get,put,onResize:()=>active,onLayout:change=>{
+   const anchor=hiddenPaperAnchor??captureAnchor();change();
+   if(!viewport.clientWidth){hiddenPaperAnchor=anchor;return}
+   hiddenPaperAnchor=null;setWidth();restoreAnchor(anchor);
+   clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{generation++;schedule()},100);
+  }
+ });
  const reader=solutions?null:practiceReaderHeader(root,header,viewport,signal);
  window.addEventListener('academic:stylus',ev=>{barrelEraser=ev.detail?.eraser===true},{signal});
  window.addEventListener('blur',()=>{barrelEraser=false},{signal});
@@ -152,8 +166,8 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
    if(!pdf||disposed||g!==generation||!nearby.has(el))return;
    const pg=await pdf.getPage(f.page+1);
    if(disposed||g!==generation||!nearby.has(el)||!el.clientWidth)return;
-   const dpr=clamp(devicePixelRatio||1,1,2);
-   const scale=Math.min(el.clientWidth/f.width*dpr,Math.sqrt(2700000/(f.width*f.height)));
+   const dpr=clamp(devicePixelRatio||1,1,4);
+   const scale=Math.min(el.clientWidth/f.width*dpr,8192/f.width,8192/f.height,Math.sqrt(4000000/(f.width*f.height)));
    const position=pg.getViewport({scale,offsetX:-f.x*scale,offsetY:-f.y*scale});
    const c=make('canvas',null,{width:Math.ceil(f.width*scale),height:Math.ceil(f.height*scale)});
    const context=c.getContext('2d',{alpha:false});context.fillStyle='#fff';context.fillRect(0,0,c.width,c.height);
@@ -205,7 +219,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   refContent.replaceChildren();
  }
  function refreshReference(){
-  if(!active||active.host.hidden){reference.hidden=true;clearReference();return}
+  if(landscape?.split||!active||active.host.hidden){reference.hidden=true;clearReference();return}
   const r=viewport.getBoundingClientRect(),q=active.question.getBoundingClientRect(),w=active.host.getBoundingClientRect();
   const show=q.bottom<=r.top+2&&w.bottom>r.top&&w.top<r.bottom;
   if(!show){reference.hidden=true;clearReference();return}
@@ -213,7 +227,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  }
  function activate(working){
   if(active!==working)clearReference();
-  active=working;refreshReference();
+  active=working;landscape?.sync(active);refreshReference();
  }
  refToggle.onclick=()=>{
   if(refContent.hidden&&active){
@@ -227,10 +241,12 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   const id=chapterKey+':q'+q.number,section=make('section',paper,{className:'practice-question'});
   section.dataset.question=String(q.number);
   const question=make('div',section,{className:'practice-prompt'});question.dataset.anchor=id+':question';
-  addFragments(question,questionPdf,q.stem,id+':stem');
-  const checkbox=make('input',question,{type:'checkbox',checked:get(id+':complete',false),className:'practice-check'});
+  const stem=make('div',question,{className:'practice-stem'});
+  addFragments(stem,questionPdf,q.stem,id+':stem');
+  const checkbox=make('input',stem,{type:'checkbox',checked:get(id+':complete',false),className:'practice-check'});
   checkbox.setAttribute('aria-label','Question '+q.number+' complete');
-  checkbox.onchange=()=>put(id+':complete',checkbox.checked);
+  if(checkbox.checked)completed++;
+  checkbox.onchange=()=>{put(id+':complete',checkbox.checked);completed+=checkbox.checked?1:-1;updateCompletion()};
   addFragments(question,questionPdf,q.parts,id+':parts');
   const answer=make('aside',section,{className:'practice-official-answer',hidden:true});answers.push(answer);
   make('p',answer,{className:'practice-answer-label',textContent:q.supplemental?'Worked solution':'Official answer'});
@@ -241,16 +257,21 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   work.setAttribute('aria-expanded','false');work.setAttribute('aria-label','Solution for question '+q.number);
   const host=make('div',section,{className:'practice-ink-host',hidden:true});host.dataset.anchor=id+':work';
   const working={host,question,data:q,ink:null};workspaces.set(id,working);
+  question.addEventListener('click',event=>{
+   if(landscape?.split&&!event.target.closest('input,button')&&(host.hidden||active!==working)){
+    if(host.hidden)work.click();else activate(working);
+   }
+  },{signal});
   work.onclick=()=>{
    const anchor=captureAnchor(),open=host.hidden;host.hidden=!open;work.setAttribute('aria-expanded',String(open));
    if(open){working.ink??=workspace(host,{
      id,settings:()=>inkPrefs,onActivate:()=>activate(working),onError:report,
-     stylusEraser:()=>barrelEraser,onInteraction:(busy,pen)=>{
+     stylusEraser:()=>globalThis.AcademicStylus?.eraserActive?.()??barrelEraser,onInteraction:(busy,pen)=>{
       if(pen)penActive=busy;
       reader?.busy('handwriting',busy);
      }
     });activate(working)}
-   else if(active===working){active=null;refreshReference()}
+   else if(active===working){active=null;landscape?.sync(null);refreshReference()}
    restoreAnchor(anchor);schedule();
   };
  }
@@ -277,6 +298,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  viewport.addEventListener('touchend',endPinch,{passive:true,signal});
  viewport.addEventListener('touchcancel',endPinch,{passive:true,signal});
  window.addEventListener('resize',()=>{
+  if(!viewport.clientWidth)return;
   const anchor=captureAnchor();setWidth();restoreAnchor(anchor);clearTimeout(resizeTimer);
   resizeTimer=setTimeout(()=>{generation++;schedule()},120);
  },{passive:true,signal});
@@ -299,6 +321,6 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   if(disposed)return;
   if(solutions){addFragments(paper,solutionPdf,spec.solutions,'solutions-page')}
   else{addFragments(paper,questionPdf,spec.intro,'intro');spec.questions.forEach(q=>addQuestion(q,()=>getSolutions(spec.solutionFile)))}
-  status.remove();setWidth();reader?.protect();viewport.scrollTop=saved.top??0;viewport.scrollLeft=saved.left??0;schedule();
+  updateCompletion();status.remove();setWidth();reader?.protect();viewport.scrollTop=saved.top??0;viewport.scrollLeft=saved.left??0;schedule();
  }catch(error){if(error.name!=='AbortError')report(error)}
 }

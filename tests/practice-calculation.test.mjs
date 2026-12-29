@@ -11,6 +11,12 @@ near(run('sin(30)+cos(60)',{degrees:true}),1);
 near(run('asin(0.5)',{degrees:true}),30);
 near(run('cosh(0)+ln(e)+recip(2)'),2.5);
 assert.equal(run('ans+(1/2)',{ans:3}),3.5);
+for(const [input,text] of [
+ ['1.2e8','120 × 10⁶'],['4.7e-5','47 × 10⁻⁶'],['6.6743e-11','66.743 × 10⁻¹²'],
+ ['2.5e9','2.5 × 10⁹'],['-2.5e9','-2.5 × 10⁹'],['0','0'],['1234.5','1234.5'],
+ ['5e-324','5 × 10⁻³²⁴']
+])assert.equal(calculate(math,{input}).text,text,input);
+assert.match(calculate(math,{input:'complex(2.5e9,-4.7e-5)',mode:'complex'}).text,/2\.5 × 10⁹.*47 × 10⁻⁶i/);
 assert.deepEqual(run('[[1,2],[3,4]]',{mode:'matrix',op:'multiply',secondary:'[[1,0],[0,2]]'}),[[1,4],[3,8]]);
 assert.deepEqual(run('[[1,2],[3,4]]',{mode:'matrix',op:'add',secondary:'[[1,0],[0,2]]'}),[[2,2],[3,6]]);
 assert.equal(run('[[1,2],[3,4]]',{mode:'matrix',op:'determinant'}),-2);
@@ -26,7 +32,7 @@ near(run('x^2-2',{mode:'equation',op:'bracket',secondary:'0',bounds:'2'}),Math.S
 near(run('x^3',{mode:'calculus',op:'differentiate',secondary:'2'}),12);
 near(run('x^2',{mode:'calculus',op:'integrate',secondary:'0',bounds:'1'}),1/3);
 assert.equal(run('2.5',{mode:'engineering',op:'convert',secondary:'km',bounds:'m'}).toNumber(),2500);
-assert.equal(calculate(math,{mode:'engineering',op:'notation',input:'1.3e-5'}).text,'13e-6');
+assert.equal(calculate(math,{mode:'engineering',op:'notation',input:'1.3e-5'}).text,'13 × 10⁻⁶');
 assert.equal(run('[1,2,3]',{mode:'statistics',op:'mean'}),2);
 assert.equal(run('[1,2,3]',{mode:'statistics',op:'variance'}),1);
 assert.equal(run('[1,2,3]',{mode:'statistics',op:'deviation'}),1);

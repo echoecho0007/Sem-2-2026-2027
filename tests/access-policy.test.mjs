@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {DAY,decisionChange,displayName,isMaster,requestChange,requireMaster} from '../access-backend/functions/policy.mjs';
+
+const now=Date.UTC(2026,11,29),body={name:' Rahul ',platform:'Android'};
+const admin={uid:'master-uid',email_verified:true,auth_time:now/1000};
+assert.equal(isMaster(admin,'master-uid'),true);
+assert.equal(isMaster({...admin,uid:'wrong',name:'Harshit'},'master-uid'),false);
+assert.equal(isMaster({...admin,email_verified:false},'master-uid'),false);
+assert.throws(()=>requireMaster({...admin,auth_time:0},'master-uid',now));
+assert.throws(()=>requireMaster({...admin,uid:'wrong'},'master-uid',now));
+assert.doesNotThrow(()=>requireMaster(admin,'master-uid',now));
+assert.throws(()=>displayName('   '));
+assert.throws(()=>displayName('A\u202eB'));
+const pending=requestChange(null,body,'viewer',now);
+assert.equal(pending.name,'Rahul');
+assert.equal(requestChange(pending,body,'viewer',now),null);
+const denied=decisionChange(pending,'deny',now+1);
+assert.equal(denied.status,'denied');
+assert.throws(()=>requestChange(denied,body,'viewer',now+50));
+assert.throws(()=>decisionChange(denied,'restore',now+1));
+const approved=decisionChange(requestChange(denied,body,'viewer',now+DAY),'approve',now+DAY);
+assert.equal(approved.status,'approved');
+const revoked=decisionChange(approved,'revoke',now+DAY+1);
+assert.throws(()=>requestChange(revoked,body,'viewer',now+2*DAY));
+assert.equal(decisionChange(revoked,'restore',now+DAY+2).status,'approved');
+console.log('Access request, deny, approve, revoke, restore, duplicate and sole administrator policies passed.');

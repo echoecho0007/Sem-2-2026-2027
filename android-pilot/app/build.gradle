@@ -16,8 +16,27 @@ if (requireKey) {
 }
 // Monotonic version code: CI passes VERSION_CODE = 1000 + GITHUB_RUN_NUMBER (always > historical 11).
 def vCode = (System.getenv('VERSION_CODE') ?: '11') as int
+def edition = providers.gradleProperty('hubEdition').getOrElse('master')
+if (!(edition in ['master', 'shareable'])) throw new GradleException('hubEdition must be master or shareable.')
+def shareable = edition == 'shareable'
+def publicKey = System.getenv('ACADEMIC_HUB_FIREBASE_PUBLIC_KEY') ?: ''
+def apiUrl = System.getenv('ACADEMIC_HUB_ACCESS_API') ?: ''
+if (!(publicKey ==~ /[A-Za-z0-9_-]*/) || (apiUrl && !(apiUrl ==~ /https:\/\/[a-zA-Z0-9.-]+(?:\/[a-zA-Z0-9._-]+)*/))) {
+ throw new GradleException('Invalid public Firebase access configuration.')
+}
 android { namespace 'in.academichub.pilot'; compileSdk 35
- defaultConfig { applicationId 'in.academichub.pilot'; minSdk 26; targetSdk 35; versionCode vCode; versionName '0.15-practice-studio' }
+ buildFeatures { buildConfig true }
+ defaultConfig {
+  applicationId(shareable ? 'in.academichub.shareable' : 'in.academichub.pilot')
+  minSdk 26
+  targetSdk 35
+  versionCode vCode
+  versionName '0.16-crystal'
+  manifestPlaceholders = [hubLabel: shareable ? 'Academic Hub' : 'Academic Hub Master']
+  buildConfigField 'String', 'HUB_EDITION', '"' + edition + '"'
+  buildConfigField 'String', 'FIREBASE_PUBLIC_KEY', '"' + publicKey + '"'
+  buildConfigField 'String', 'ACCESS_API', '"' + apiUrl + '"'
+ }
  signingConfigs {
   if (hasPersistentKey) {
    persistent {
@@ -32,7 +51,7 @@ android { namespace 'in.academichub.pilot'; compileSdk 35
   debug { if (hasPersistentKey) signingConfig signingConfigs.persistent }
   release { minifyEnabled false; if (hasPersistentKey) signingConfig signingConfigs.persistent }
  }
- sourceSets { main { assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), layout.buildDirectory.dir('generated/runtimeVendor')] } }
+ sourceSets { main { assets.srcDirs = shareable ? [layout.buildDirectory.dir('generated/shareablePreview')] : ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), layout.buildDirectory.dir('generated/runtimeVendor')] } }
 }
 tasks.register('copyCourse', Sync) {
  from('../../courses') {
@@ -57,4 +76,13 @@ tasks.register('stageRuntimeVendor', Sync) {
  }
  into(layout.buildDirectory.dir('generated/runtimeVendor'))
 }
-tasks.named('preBuild').configure { dependsOn 'copyCourse', 'stageRuntimeVendor' }
+tasks.register('stageShareable', Exec) {
+ workingDir '../..'
+ def output = layout.buildDirectory.dir('generated/shareablePreview')
+ doFirst { delete(output.get().asFile); output.get().asFile.parentFile.mkdirs() }
+ commandLine 'node', 'tools/stage-shareable.mjs', output.get().asFile.absolutePath
+}
+tasks.named('preBuild').configure {
+ if (shareable) dependsOn 'stageShareable'
+ else dependsOn 'copyCourse', 'stageRuntimeVendor'
+}

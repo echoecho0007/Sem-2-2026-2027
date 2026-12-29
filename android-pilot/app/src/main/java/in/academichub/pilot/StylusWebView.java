@@ -2,14 +2,25 @@ package in.academichub.pilot;
 
 import android.content.Context;
 import android.view.MotionEvent;
+import android.view.InputDevice;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
 /** Publishes the physical eraser state while forwarding every event to WebView. */
 final class StylusWebView extends WebView {
-    private boolean eraser;
+    private volatile boolean eraser;
+    private static final int BARREL_BUTTONS = MotionEvent.BUTTON_STYLUS_PRIMARY
+            | MotionEvent.BUTTON_STYLUS_SECONDARY | MotionEvent.BUTTON_SECONDARY;
+
+    final class StylusBridge {
+        @JavascriptInterface public boolean eraserActive() {
+            return eraser;
+        }
+    }
 
     StylusWebView(Context context) {
         super(context);
+        addJavascriptInterface(new StylusBridge(), "AcademicStylus");
     }
 
     private void publishEraser(boolean active) {
@@ -25,16 +36,24 @@ final class StylusWebView extends WebView {
             publishEraser(false);
             return;
         }
-        int tool = event.getToolType(event.getActionIndex());
-        if (tool != MotionEvent.TOOL_TYPE_STYLUS && tool != MotionEvent.TOOL_TYPE_ERASER) return;
+        boolean stylus = event.isFromSource(InputDevice.SOURCE_STYLUS);
+        boolean inverted = false;
+        for (int index = 0; index < event.getPointerCount(); index++) {
+            int tool = event.getToolType(index);
+            stylus |= tool == MotionEvent.TOOL_TYPE_STYLUS || tool == MotionEvent.TOOL_TYPE_ERASER;
+            inverted |= tool == MotionEvent.TOOL_TYPE_ERASER;
+        }
+        if (!stylus) return;
 
-        boolean pressed = (event.getButtonState() & MotionEvent.BUTTON_STYLUS_PRIMARY) != 0;
+        boolean pressed = (event.getButtonState() & BARREL_BUTTONS) != 0;
         if (action == MotionEvent.ACTION_BUTTON_PRESS || action == MotionEvent.ACTION_BUTTON_RELEASE) {
-            if (event.getActionButton() == MotionEvent.BUTTON_STYLUS_PRIMARY) {
-                pressed = action == MotionEvent.ACTION_BUTTON_PRESS;
+            int changed = event.getActionButton() & BARREL_BUTTONS;
+            if (changed != 0) {
+                pressed = action == MotionEvent.ACTION_BUTTON_PRESS
+                        || (event.getButtonState() & BARREL_BUTTONS & ~changed) != 0;
             }
         }
-        publishEraser(tool == MotionEvent.TOOL_TYPE_ERASER || pressed);
+        publishEraser(inverted || pressed);
     }
 
     @Override public boolean dispatchTouchEvent(MotionEvent event) {

@@ -53,6 +53,9 @@ export function penSettings(panel,button,prefs,save,signal){
  const swatchesButton=add('button',tabs,{type:'button',textContent:'Swatches',onclick:()=>showSpectrum(false)});
  const spectrumButton=add('button',tabs,{type:'button',textContent:'Spectrum',onclick:()=>showSpectrum(true)});
  const swatches=add('div',panel,{className:'practice-pen-swatches practice-pen-palette'});
+ const track=add('div',swatches,{className:'practice-pen-palette-track',tabIndex:0});
+ track.setAttribute('aria-label','Swipe through pen palettes');
+ const dots=add('div',swatches,{className:'practice-pen-palette-dots'});
  const spectrum=add('div',panel,{className:'practice-pen-spectrum',hidden:true});
  const plane=add('div',spectrum,{className:'practice-pen-plane',tabIndex:0});
  plane.setAttribute('role','group');
@@ -73,10 +76,25 @@ export function penSettings(panel,button,prefs,save,signal){
  }
  function swatch(parent,value){
   const b=add('button',parent,{type:'button',className:'practice-pen-swatch'});
-  b.style.setProperty('--swatch',value);b.setAttribute('aria-label','Pen colour '+value);
+  const [r,g,blue]=value.slice(1).match(/../g).map(channel=>parseInt(channel,16));
+  b.style.setProperty('--swatch',value);
+  b.style.setProperty('--swatch-check',r*.299+g*.587+blue*.114>155?'#101010':'#fff');
+  b.setAttribute('aria-label','Pen colour '+value);
   b.dataset.colour=value;b.onclick=()=>choose(value);
  }
- for(const value of palette)swatch(swatches,value);
+ const pages=[];
+ for(let i=0;i<palette.length;i+=8){
+  const row=add('div',track,{className:'practice-pen-palette-page'});
+  for(const value of palette.slice(i,i+8))swatch(row,value);
+  const dot=add('button',dots,{type:'button',onclick:()=>track.scrollTo({left:row.offsetLeft,behavior:'smooth'})});
+  dot.setAttribute('aria-label','Colour palette '+(pages.length+1));
+  pages.push(dot);
+ }
+ function markPage(){
+  const index=Math.round(track.scrollLeft/Math.max(track.clientWidth,1));
+  pages.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));
+ }
+ track.addEventListener('scroll',markPage,{passive:true,signal});markPage();
  showSpectrum(false);
  const widthLabel=add('label',panel,{className:'practice-pen-width'});
  label('Thickness',widthLabel);
@@ -89,6 +107,7 @@ export function penSettings(panel,button,prefs,save,signal){
   for(const [key,tip] of tipButtons)tip.setAttribute('aria-pressed',String(prefs.brush===key));
   for(const b of panel.querySelectorAll('[data-colour]'))b.setAttribute('aria-pressed',String(b.dataset.colour===prefs.color));
   color.value=prefs.color;value.textContent=String(prefs.size);
+  button.style.setProperty('--pen-ink',prefs.color);
   sample.textContent=prefs.color.toUpperCase();sample.style.setProperty('--swatch',prefs.color);
   plane.style.setProperty('--hue',hsv.h);hue.value=String(Math.floor(hsv.h));
   point.style.left=(hsv.s*100)+'%';point.style.top=((1-hsv.v)*100)+'%';

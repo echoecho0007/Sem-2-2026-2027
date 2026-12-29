@@ -20,9 +20,29 @@ const vector = (value,min=1) => {
  if(!Array.isArray(value)||value.length<min||value.length>250)throw Error('Enter a list in brackets.');
  value.forEach(number);return value;
 };
-function format(math,value,engineering=false) {
- const text=math.format(value,{precision:12,notation:engineering?'engineering':'auto'});
- return engineering?text.replace(/(\.\d*?[1-9])0+e|\.0+e/g,(_,digits)=>(digits??'')+'e'):text;
+// Rewrite exponential display strings only; the numerical value stays untouched.
+export function engineeringDisplay(text) {
+ return String(text).replace(/(-?\d+(?:\.\d+)?)[eE]([+-]?\d+)(?!\d)/g,(token,mantissa,exponent)=>{
+  const power=Number(exponent);
+  if(!Number.isSafeInteger(power)||Math.abs(power)>324)return token;
+  const engineeringPower=Math.floor(power/3)*3;
+  const scaled=Number((Number(mantissa)*10**(power-engineeringPower)).toPrecision(12));
+  if(!engineeringPower)return String(scaled);
+  const superscript=String(engineeringPower).replace(/[-0-9]/g,d=>d==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]);
+  return scaled+' × 10'+superscript;
+ });
+}
+function format(math,value,forceExponential=false) {
+ if(Array.isArray(value))return '['+value.map(item=>format(math,item,forceExponential)).join(', ')+']';
+ if(value?.isMatrix)return format(math,value.toArray(),forceExponential);
+ if(value?.isComplex){
+  const real=format(math,value.re,forceExponential);
+  if(!value.im)return real;
+  const magnitude=Math.abs(value.im);
+  const imaginary=(magnitude===1?'':format(math,magnitude,forceExponential))+'i';
+  return value.re?real+(value.im<0?' − ':' + ')+imaginary:(value.im<0?'−':'')+imaginary;
+ }
+ return engineeringDisplay(math.format(value,{precision:12,notation:forceExponential?'exponential':'auto',lowerExp:-4,upperExp:6}));
 }
 const valid = (x) => {
  if(typeof x==='number'){number(x);return x}

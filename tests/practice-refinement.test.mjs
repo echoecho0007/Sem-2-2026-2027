@@ -46,7 +46,7 @@ try{
  await custom.fill('#355b9c');await custom.press('Enter');
  assert.equal(await settings.locator('.practice-pen-colour-sample').textContent(),'#355B9C');
  await settings.getByRole('button',{name:'Swatches',exact:true}).click();
- assert.equal(await settings.locator('.practice-pen-palette [aria-pressed=true]').getAttribute('data-colour'),'#355b9c');
+ assert.equal(await settings.locator('.practice-pen-palette [data-colour][aria-pressed=true]').getAttribute('data-colour'),'#355b9c');
  await settings.getByRole('slider',{name:/Thickness/}).press('ArrowRight');
  assert.equal(await settings.locator('.practice-pen-width output').textContent(),'4.5');
  assert.equal(await settings.getByRole('button',{name:'Pencil'}).getAttribute('aria-pressed'),'true');

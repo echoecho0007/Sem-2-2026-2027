@@ -32,12 +32,12 @@ main.practice-studio { max-width: 900px; margin-inline: auto; }
  filter: none; mix-blend-mode: normal; opacity: 1; border: 0; border-radius: 0;
 }
 .practice-question { margin: 0; padding: 0; min-width: 0; }
-.practice-prompt { display: flow-root; position: relative; }
+.practice-prompt,.practice-stem { display: flow-root; position: relative; }
 .practice-paper .practice-prompt input.practice-check[type=checkbox] {
- box-sizing: border-box; display: block; margin: .2rem 4.5% .2rem auto;
+ box-sizing: border-box; display: block; margin: 0;
  appearance: none; width: 15px; height: 15px; min-height: 15px !important; padding: 0;
  background: #fff; border: 1px solid #777; border-radius: 3px;
- position: relative; cursor: pointer;
+ position: absolute; cursor: pointer; right: -10px; bottom: 2px;
 }
 .practice-paper .practice-prompt input.practice-check[type=checkbox]:checked { background: #47765a; border-color: #47765a; }
 .practice-paper .practice-prompt input.practice-check[type=checkbox]::before { content: none; }
@@ -213,16 +213,32 @@ main.practice-reading {
  border: 1px solid var(--line); border-radius: 8px; font-size: .76rem;
 }
 .practice-pen-colour-modes button[aria-pressed=true] { color: var(--gold); border-color: var(--gold); }
-.practice-pen-palette { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); }
+.practice-pen-palette { display:grid; gap:3px; min-width:0; }
+.practice-pen-palette-track {
+ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-inline:contain;
+}
+.practice-pen-palette-page {
+ display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); justify-items:center;
+ flex:0 0 100%; scroll-snap-align:start;
+}
 .practice-pen-settings .practice-pen-swatch {
- display: grid; place-items: center; min-width: 31px; min-height: 33px; padding: 3px;
- background: transparent; border: 1px solid transparent; border-radius: 9px;
+ position:relative; display:grid; place-items:center; width:33px; min-height:33px; padding:3px;
+ background:transparent; border:1px solid transparent; border-radius:50%;
 }
 .practice-pen-settings .practice-pen-swatch::before {
- content: ''; width: 100%; min-width: 22px; height: 23px; background: var(--swatch);
- border-radius: 6px; box-shadow: 0 0 0 1px #8887;
+ content:''; width:23px; height:23px; background:var(--swatch); border-radius:50%; box-shadow:0 0 0 1px #8887;
 }
-.practice-pen-settings .practice-pen-swatch[aria-pressed=true] { border-color: var(--gold); }
+.practice-pen-settings .practice-pen-swatch[aria-pressed=true]::after {
+ content:''; position:absolute; width:8px; height:4px; border:solid var(--swatch-check);
+ border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg);
+}
+.practice-pen-palette-dots { display:flex; justify-content:center; }
+.practice-pen-settings .practice-pen-palette-dots button {
+ display:grid; place-items:center; width:26px; min-height:22px; padding:0; border:0; background:transparent;
+}
+.practice-pen-palette-dots button::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--quiet); }
+.practice-pen-palette-dots button[aria-pressed=true]::before { background:var(--gold); }
+.practice-tools button[aria-label=Pen] svg { fill:var(--pen-ink,#17212c); stroke:var(--quiet); stroke-width:1.25; }
 .practice-pen-spectrum { display: grid; gap: 5px; }
 .practice-pen-settings :is(.practice-pen-palette,.practice-pen-spectrum)[hidden] { display: none; }
 .practice-pen-plane {
@@ -252,4 +268,38 @@ input.practice-pen-hue[type=range]::-webkit-slider-thumb {
  body:has(> main.practice-reading) > header,.practice-reading .practice-pdf-head { transition: none; }
 }
 
-@media (max-width: 330px) { .practice-pen-palette { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (max-width:330px) { .practice-pen-settings .practice-pen-swatch { width:28px; min-height:28px; } }
+
+.practice-reading .practice-split { display:flex; flex:1; min-block-size:0; min-inline-size:0; }
+.practice-split .practice-document-viewport { min-inline-size:0; }
+.practice-split-active .practice-document-viewport { flex:0 0 var(--question-width,50%); }
+.practice-split > [hidden],.practice-pdf-head > [hidden],.practice-writing-label > [hidden] { display:none; }
+.practice-divider {
+ flex:0 0 16px; cursor:col-resize; touch-action:none; display:grid; place-items:center; background:var(--bg);
+}
+.practice-divider::after { content:''; inline-size:2px; block-size:35px; background:var(--gold); }
+.practice-writing-pane { display:flex; flex:1; flex-direction:column; min-width:0; color:var(--ink); }
+.practice-writing-label { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:0 10px; }
+.practice-writing-label button,.practice-pdf-head button.practice-split-toggle { min-height:40px; font-size:.76rem; flex:none; }
+.practice-writing-scroll { flex:1; overflow:auto; min-height:0; background:#fff; color:#262626; padding-inline:12px; }
+.practice-writing-scroll p { margin:1rem; }
+.practice-write-full :is(.practice-document-viewport,.practice-divider) { display:none; }
+.practice-reading .practice-pdf-head { padding:3px 0 5px; gap:8px; }
+.practice-reading .practice-pdf-head button { min-height:40px; min-width:40px; padding:0 6px; }
+.practice-pdf-head .practice-split-toggle { margin-inline-start:auto; }
+.practice-pdf-head h1 { font-size:.94rem; }
+.practice-completion { color:var(--quiet); font-variant-numeric:tabular-nums; }
+.practice-paper button.practice-solution-toggle {
+ margin-block:.05rem .25rem; min-height:29px; gap:5px; justify-content:center; font-size:.73rem; border:0;
+}
+.practice-solution-toggle::before,.practice-solution-toggle::after { content:''; block-size:1px; flex:1; background:#d9dcd9; }
+.practice-solution-toggle span { flex:none; }
+.practice-solution-toggle svg { width:12px; height:12px; }
+.practice-ink-host button.practice-resize { min-height:38px; font-size:0; width:100%; border:0; background:#fff; color:#222; }
+@media (min-width:720px) and (orientation:landscape) {
+ main.practice-reading { max-width:1600px; }
+}
+@media (max-width:600px) {
+ .practice-reading .practice-split { margin-inline:calc(-1 * clamp(14px,4vw,28px)); }
+ main.practice-reading .practice-document-viewport { margin-inline:0; }
+}

@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {launch} from './qa-helpers.mjs';
+
+const qa=await launch(),{page}=qa;
+try{
+ await page.evaluate(()=>{
+  globalThis.AcademicSystem={orientation:()=>localStorage.getItem('native:test-orientation')??'portrait',
+   setOrientation:value=>localStorage.setItem('native:test-orientation',value)};
+ });
+ await qa.nav('Settings');
+ const options=page.locator('input[name=display-orientation]');
+ assert.deepEqual(await options.evaluateAll(nodes=>nodes.map(x=>x.value)),['portrait','landscape']);
+ await page.getByRole('radio',{name:'Landscape',exact:true}).check();
+ await qa.open('AML2050');await qa.nav('Settings');
+ assert(await page.getByRole('radio',{name:'Landscape',exact:true}).isChecked());
+
+ await page.setViewportSize({width:1120,height:680});
+ await qa.nav('Practice sheets');await page.locator('main .ci-row').first().click();
+ const document=page.getByRole('complementary',{name:'Solution workspace'});
+ const shell=page.locator('.practice-split');
+ await shell.locator('canvas').first().waitFor();
+ assert(await document.isVisible());
+ const one=page.getByRole('button',{name:'Solution for question 1',exact:true});
+ await one.click();
+ const ink=document.locator('.practice-ink');
+ assert(await ink.isVisible());
+ await ink.evaluate(e=>e.dataset.testIdentity='same workspace');
+ await page.getByRole('separator',{name:'Resize question and Solution panels'}).press('ArrowRight');
+ assert.equal(await page.getByRole('separator',{name:'Resize question and Solution panels'}).getAttribute('aria-valuenow'),'53');
+ await document.getByRole('button',{name:'Full width'}).click();
+ assert(await shell.locator('.practice-document-viewport').isHidden());
+ await document.getByRole('button',{name:'Split view',exact:true}).click();
+ assert(await shell.locator('.practice-document-viewport').isVisible());
+ await page.setViewportSize({width:393,height:852});
+ await page.locator('.practice-paper .practice-ink').waitFor();
+ assert.equal(await page.locator('.practice-paper .practice-ink').getAttribute('data-test-identity'),'same workspace');
+ assert(await document.isHidden());
+ const complete=page.getByRole('checkbox',{name:'Question 1 complete'});
+ await complete.check();
+ assert.equal(await page.locator('.practice-completion').textContent(),' · 1/12 complete');
+ await complete.uncheck();
+ assert.equal(await page.locator('.practice-completion').textContent(),' · 0/12 complete');
+ assert.deepEqual(qa.errors,[]);
+ console.log('Orientation preference, split layout, width control, ink relocation and completion counter passed.');
+}finally{await qa.close()}

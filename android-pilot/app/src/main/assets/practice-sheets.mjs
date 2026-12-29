@@ -47,6 +47,12 @@ export async function mountPracticePdf(root,{entry,e,button,get,put,goIndex,regi
  const minus=button('−',()=>zoomTo(zoom/1.25),toolbar);minus.setAttribute('aria-label','Zoom out');
  const fit=button('Fit width',()=>zoomTo(1),toolbar);fit.setAttribute('aria-label','Fit width');
  const plus=button('+',()=>zoomTo(zoom*1.25),toolbar);plus.setAttribute('aria-label','Zoom in');
+ const wide=matchMedia('(orientation:landscape) and (min-width:740px)');
+ let pair=get('practice:two-page',false);
+ const spread=button('Two pages',()=>{
+  pair=!pair;put('practice:two-page',pair);resize();
+ },toolbar);
+ spread.hidden=!wide.matches;
  const status=e('span','Opening PDF…',toolbar);status.setAttribute('role','status');
  const viewport=e('div',undefined,root);viewport.className='practice-pdf-viewport';viewport.tabIndex=0;viewport.setAttribute('aria-label','Practice sheet PDF pages');
  const pages=e('div',undefined,viewport);pages.className='practice-pdf-pages';
@@ -58,7 +64,13 @@ export async function mountPracticePdf(root,{entry,e,button,get,put,goIndex,regi
  const mark=()=>{if(!loaded||disposed)return;active=nearest();status.textContent='Page '+(active+1)+' / '+slots.length+' · '+Math.round(100*zoom)+'%';refreshButtons()};
  const readAnchor=()=>{const i=nearest(),s=slots[i]?.el;return {page:i,offset:s?Math.max(0,(viewport.scrollTop-s.offsetTop)/Math.max(1,s.offsetHeight)):0,x:viewport.scrollLeft/Math.max(1,viewport.scrollWidth-viewport.clientWidth),zoom}};
  const persist=()=>{if(loaded&&!disposed)put(storageKey,readAnchor())};
- const layout=()=>{for(const s of slots){const w=Math.max(1,viewport.clientWidth-12)*zoom;s.el.style.width=w+'px';s.el.style.height=w*s.ratio+'px'}};
+ const layout=()=>{
+  const columns=wide.matches&&pair?2:1;
+  spread.hidden=!wide.matches;spread.setAttribute('aria-pressed',String(columns===2));spread.textContent=columns===2?'One page':'Two pages';
+  pages.classList.toggle('practice-pdf-spread',columns===2);
+  const width=Math.max(1,viewport.clientWidth/columns-12)*zoom;
+  for(const s of slots){s.el.style.width=width+'px';s.el.style.height=width*s.ratio+'px'}
+ };
  const restore=(a)=>{const s=slots[Math.min(slots.length-1,Math.max(0,a.page||0))]?.el;if(s)viewport.scrollTop=s.offsetTop+(a.offset||0)*s.offsetHeight;viewport.scrollLeft=(a.x||0)*Math.max(0,viewport.scrollWidth-viewport.clientWidth)};
  let pinchFrame=0;
  function zoomTo(v,{preview=false,anchor=null}={}){
@@ -72,7 +84,7 @@ export async function mountPracticePdf(root,{entry,e,button,get,put,goIndex,regi
    const g=generation,serial=++requestSerial;
    queue=queue.catch(()=>{}).then(async()=>{for(const {s,k} of visible){if(disposed||g!==generation||serial!==requestSerial||!keep.has(k))return;if(s.generation===g)continue;
      try{const pg=await pdf.getPage(k+1);if(disposed||g!==generation||serial!==requestSerial||Math.abs(nearest()-k)>3)return;
-      const base=pg.getViewport({scale:1}),cssScale=s.el.clientWidth/base.width,dpr=Math.max(1,Math.min(devicePixelRatio||1,2)),
+      const base=pg.getViewport({scale:1}),cssScale=s.el.clientWidth/base.width,dpr=Math.max(1,Math.min(devicePixelRatio||1,4)),
        scale=Math.min(cssScale*dpr,Math.sqrt(3500000/(base.width*base.height))),view=pg.getViewport({scale});
       discard(s);const c=document.createElement('canvas');c.className='practice-original-page';c.setAttribute('role','img');c.setAttribute('aria-label','Original PDF page '+(k+1));c.width=Math.ceil(view.width);c.height=Math.ceil(view.height);s.canvas=c;s.el.append(c);
       const context=c.getContext('2d',{alpha:false});context.fillStyle='#fff';context.fillRect(0,0,c.width,c.height);

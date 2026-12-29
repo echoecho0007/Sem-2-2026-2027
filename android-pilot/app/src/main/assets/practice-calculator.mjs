@@ -1,4 +1,5 @@
-import {calculate} from './practice-calculation.mjs';
+import {calculate,engineeringDisplay} from './practice-calculation.mjs';
+import {haptic} from './fluid.mjs';
 
 const modes={
  scientific:{label:'Scientific',ops:{evaluate:['Evaluate','Expression']}},
@@ -56,7 +57,7 @@ function elem(tag,text,parent){
  return e;
 }
 function control(label,content,parent,callback){
- const b=elem('button',content,parent);b.type='button';b.setAttribute('aria-label',label);b.onclick=callback;return b;
+ const b=elem('button',content,parent);b.type='button';b.setAttribute('aria-label',label);b.onclick=()=>{haptic('tick');callback()};return b;
 }
 export function calculator({get,put,onInteraction=()=>{}}){
  const state={...get('practice:calculator',{})};
@@ -149,7 +150,7 @@ export function calculator({get,put,onInteraction=()=>{}}){
  for(const [mode,config] of Object.entries(modes)){const opt=elem('option',config.label,modeSelect);opt.value=mode}
  const display=elem('div',undefined,form);display.className='practice-calc-display';
  const fieldGroup=elem('div',undefined,display);
- const result=elem('output',state.result??'',display);result.setAttribute('aria-live','polite');result.setAttribute('aria-label','Calculation result');
+ const result=elem('output',engineeringDisplay(state.result??''),display);result.setAttribute('aria-live','polite');result.setAttribute('aria-label','Calculation result');
  const history=elem('div',undefined,form);history.hidden=true;history.className='practice-calc-history';
  historyToggle.setAttribute('aria-expanded','false');
  const list=elem('ol',undefined,history);
@@ -208,10 +209,10 @@ export function calculator({get,put,onInteraction=()=>{}}){
   if(!state.history?.length)elem('li','No calculations yet',list);
   for(const h of [...(state.history??[])].reverse()){
    const li=elem('li',undefined,list);
-   control('Recall '+h.input,h.input+' = '+h.result,li,()=>{
+   control('Recall '+h.input,h.input+' = '+engineeringDisplay(h.result),li,()=>{
     Object.assign(state,h);selectors.hidden=h.mode==='scientific';
     advanced.setAttribute('aria-expanded',String(!selectors.hidden));
-    result.textContent=h.result;result.classList.remove('invalid');configure();save();
+    result.textContent=engineeringDisplay(h.result);result.classList.remove('invalid');configure();save();
    });
   }
  }
@@ -219,7 +220,7 @@ export function calculator({get,put,onInteraction=()=>{}}){
  operation.onchange=()=>{state.op=operation.value;configure();save()};
  let calculating=false;
  form.onsubmit=async ev=>{
-  ev.preventDefault();if(calculating)return;calculating=true;
+  ev.preventDefault();if(calculating)return;haptic('tick');calculating=true;
   try{
    math??=await (mathPromise??=mathRuntime());
    const ans=state.last==null?0:JSON.parse(JSON.stringify(state.last),math.reviver);

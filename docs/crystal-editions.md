@@ -1,0 +1,33 @@
+# Academic Hub editions
+
+The Android project uses the same source and persistent release-signing configuration for both editions. The Gradle property `hubEdition` selects the asset stage and application ID.
+
+| Edition | Application ID | Assets |
+|---|---|---|
+| Android Master | `in.academichub.pilot` | Full existing Academic Hub course tree |
+| Android Shareable | `in.academichub.shareable` | Generated preview files and chapter indexes |
+| iOS Shareable | `in.academichub.shareable` | Generated preview files and chapter indexes |
+
+The preview stage is an allowlist. Run `node tools/stage-shareable.mjs <new-directory>` after installing the dependency versions in the CI workflow. Run `node tests/shareable-assets.test.mjs <directory>` to verify the restricted payload. The Android processor stages each edition into its own generated asset tree.
+
+## Online access setup
+
+1. Enable Firebase Authentication email/password sign-in, and configure the verification email template and authorized domains. Create and verify Harshit's account through the Firebase console. Use its Auth UID for `ACADEMIC_HUB_MASTER_UID` on the server. The display name Harshit is never used to authorize requests. Do not create other administrators.
+2. Configure Firestore and a private Cloud Storage bucket. Deploy the rules, composite index, and Functions in `access-backend` to the intended project. Use the runtime service account for Firestore and Messaging. Grant it only the necessary object-read and signed-URL permissions for the content bucket.
+3. Package the verified Master web asset tree as a private ZIP with `index.html`, `pilot.mjs` and supporting directories at the archive root. Upload the ZIP privately and set `ACADEMIC_HUB_CONTENT_BUCKET`, `ACADEMIC_HUB_CONTENT_OBJECT` and `ACADEMIC_HUB_CONTENT_SHA256` in the Functions environment. Never include this archive in a Shareable artifact or public release asset.
+4. Set the public Firebase web API key and access Function HTTPS URL as `ACADEMIC_HUB_FIREBASE_PUBLIC_KEY` and `ACADEMIC_HUB_ACCESS_API` in the Android build environment. The Firebase API key identifies the public project; the server enforces authentication and authorization. Keep signing material and service credentials in the respective secret stores.
+5. Verify the real access flow on separate accounts and both application IDs before release. The server accepts decisions only from the configured UID with a recently authenticated, verified session. Firebase direct Firestore and Storage operations are denied to clients.
+
+The Android app keeps its account refresh token encrypted with Android Keystore. The downloaded course archive is checked against the approved digest and installed into app-private storage. The Android client checks status on foreground activation and every 15 minutes while active. Offline content remains available for up to seven days from the last successful verification. Revocation blocks the next successful online verification and does not remove personal handwriting, attendance or documents. Local offline protection does not promise resistance to extraction from a device the user controls.
+
+The notification service can send request and decision messages to registered device tokens. Production Android and iOS notification registration, actionable notifications and live delivery require platform configuration and verification. Avoid exposing complete user data to the notification service.
+
+## iPhone and iPad
+
+Generate the Xcode project with XcodeGen after staging the preview into `ios-shareable/PreviewAssets`. The compile-only workflow uses an unsigned simulator build to validate the native shell. The initial shell includes the offline preview, system appearance, orientation requests and a haptic bridge. Online account integration, approved-content installation and platform notification registration require dedicated iOS integration and acceptance tests.
+
+An installable iOS build needs a registered bundle ID, a valid Apple signing identity, a matching provisioning profile and a supported distribution route such as TestFlight or managed/ad hoc distribution for eligible devices. Store credentials in the signing runner. Do not distribute simulator or unsigned artifacts as an IPA.
+
+## Validation
+
+Run the Android compile-only and iOS simulator checks in `.github/workflows/crystal-editions-qa.yml`. Run the existing signed-release QA before shipping either edition. A Samsung device is required to confirm the physical S Pen button and profile high-refresh scrolling.

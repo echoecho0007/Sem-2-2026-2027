@@ -57,6 +57,14 @@ export function chatReader(root,ctx){
   const reply=e('div',undefined,page);reply.className='chat-reply';
   const who=e('div',undefined,reply);who.className='chat-author';e('span','✦',who).setAttribute('aria-hidden','true');e('span',course.code,who);
   const lead=e('div',undefined,reply);lead.className='studio-heading';e('h1',m.title,lead);
+  const chapterNav=e('details',undefined,page);chapterNav.className='notes-wide-nav';chapterNav.open=true;
+  e('summary','Chapter navigation',chapterNav);
+  for(const [chapterIndex,chapter] of course.notes.manifest.chapters.entries()){
+   const entry=button(chapter.number+' · '+chapter.title,()=>openChapter(chapterIndex,0),chapterNav);
+   if(chapterIndex===index)entry.setAttribute('aria-current','page');
+  }
+  page.prepend(chapterNav);
+
   if(ch.retained)e('p','This chapter was not present in the supplied transcript; the previous Notes chapter is retained so that no topic is lost.',lead).className='studio-source';
   const secs=ch.sections.map((s,j)=>({...s,end:ch.sections[j+1]?.start??ch.blocks.length}));
   const shells=secs.map((s,j)=>{const part=e('section',undefined,reply);part.className='studio-topic';part.id=s.id;part.dataset.index=j;const est=Math.min(40000,(s.end-s.start)*46);part.style.minHeight=est+'px';return part});

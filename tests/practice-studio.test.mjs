@@ -12,7 +12,7 @@ try{
  assert.equal(await page.getByRole('toolbar',{name:'Practice tools'}).getByRole('button').count(),8);
  const q1=page.locator('[data-question="1"]'),q2=page.locator('[data-question="2"]');
  assert.equal(await page.locator('main input[type=checkbox]').count(),chapter.questions);
- assert.equal(await q1.locator('.practice-check').evaluate(c=>c.previousElementSibling.matches('.practice-fragment')&&c.nextElementSibling.matches('.practice-fragment')),true);
+ assert.equal(await q1.locator('.practice-check').evaluate(c=>c.previousElementSibling.matches('.practice-fragment')&&c.parentElement.nextElementSibling.matches('.practice-fragment')),true);
  assert(!await q1.locator('.practice-official-answer').isVisible());
  await q1.getByRole('checkbox').check();
  assert(!await q2.getByRole('checkbox').isChecked());
@@ -48,7 +48,7 @@ try{
    const cb=input.getBoundingClientRect(), prompt=input.parentElement.getBoundingClientRect(),style=getComputedStyle(input);
    return {width:cb.width,height:cb.height,right:prompt.right-cb.right,left:cb.left-prompt.left,fill:style.backgroundColor};
   });
-  assert(checkStyle.left>checkStyle.right*4,'completion checkbox is aligned to the right');
+  assert(Math.abs(checkStyle.right)<=12&&checkStyle.left>0,'completion checkbox is anchored to the final stem line');
   assert(checkStyle.width<=16&&checkStyle.height<=16,'completion checkbox retains its compact size');
   assert.equal(checkStyle.fill,'rgb(71, 118, 90)');
 

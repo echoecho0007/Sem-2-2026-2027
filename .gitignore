@@ -12,3 +12,7 @@ __pycache__/
 *.jks
 *.keystore
 *.p12
+ios-shareable/PreviewAssets/
+ios-shareable/*.xcodeproj/
+ios-shareable/DerivedData/
+*.ipa
