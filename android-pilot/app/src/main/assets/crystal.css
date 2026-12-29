@@ -77,7 +77,9 @@ body>header,.chat-bar,.practice-reading .practice-pdf-head,.practice-reading .pr
 @media (prefers-reduced-motion:reduce) { .practice-calculator button { transition:none; } }
 .access-panel form { display:grid; gap:8px; max-width:410px; }
 .access-panel label { display:grid; gap:4px; }
-.access-panel article { padding:10px; margin-block:6px; }
+.access-panel details { margin-block:8px; }
+.access-panel details details { padding-inline-start:12px; }
+.access-panel code { display:block; overflow-wrap:anywhere; user-select:all; margin-block:6px; }
 .access-panel button { margin-inline-end:6px; }
 .notes-wide-nav { display:none; }
 @media (orientation:landscape) and (min-width:900px) {

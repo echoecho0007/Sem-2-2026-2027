@@ -20,15 +20,9 @@ def edition = providers.gradleProperty('hubEdition').getOrElse('master')
 if (!(edition in ['master', 'shareable'])) throw new GradleException('hubEdition must be master or shareable.')
 def shareable = edition == 'shareable'
 def publicKey = System.getenv('ACADEMIC_HUB_FIREBASE_PUBLIC_KEY') ?: ''
-def apiUrl = System.getenv('ACADEMIC_HUB_ACCESS_API') ?: ''
-if (!(publicKey ==~ /[A-Za-z0-9_-]*/) || (apiUrl && !(apiUrl ==~ /https:\/\/[a-zA-Z0-9.-]+(?:\/[a-zA-Z0-9._-]+)*/))) {
- throw new GradleException('Invalid public Firebase access configuration.')
-}
-def firebaseAppId = System.getenv(shareable ? 'ACADEMIC_HUB_FIREBASE_SHAREABLE_ID' : 'ACADEMIC_HUB_FIREBASE_MASTER_ID') ?: ''
 def firebaseProject = System.getenv('ACADEMIC_HUB_FIREBASE_PROJECT_ID') ?: ''
-def firebaseSender = System.getenv('ACADEMIC_HUB_FIREBASE_SENDER_ID') ?: ''
-if (!(firebaseAppId ==~ /[A-Za-z0-9:]*/) || !(firebaseProject ==~ /[a-z0-9-]*/) || !(firebaseSender ==~ /[0-9]*/)) {
- throw new GradleException('Invalid public Firebase Messaging configuration.')
+if (!(publicKey ==~ /[A-Za-z0-9_-]*/) || !(firebaseProject ==~ /[a-z0-9-]*/)) {
+ throw new GradleException('Invalid Firebase client configuration.')
 }
 android { namespace 'in.academichub.pilot'; compileSdk 35
  buildFeatures { buildConfig true }
@@ -41,10 +35,7 @@ android { namespace 'in.academichub.pilot'; compileSdk 35
   manifestPlaceholders = [hubLabel: shareable ? 'Academic Hub' : 'Academic Hub Master']
   buildConfigField 'String', 'HUB_EDITION', '"' + edition + '"'
   buildConfigField 'String', 'FIREBASE_PUBLIC_KEY', '"' + publicKey + '"'
-  buildConfigField 'String', 'ACCESS_API', '"' + apiUrl + '"'
-  buildConfigField 'String', 'FIREBASE_APP_ID', '"' + firebaseAppId + '"'
   buildConfigField 'String', 'FIREBASE_PROJECT_ID', '"' + firebaseProject + '"'
-  buildConfigField 'String', 'FIREBASE_SENDER_ID', '"' + firebaseSender + '"'
  }
  signingConfigs {
   if (hasPersistentKey) {
@@ -95,5 +86,3 @@ tasks.named('preBuild').configure {
  if (shareable) dependsOn 'stageShareable'
  else dependsOn 'copyCourse', 'stageRuntimeVendor'
 }
-
-dependencies { implementation 'com.google.firebase:firebase-messaging:24.1.2' }

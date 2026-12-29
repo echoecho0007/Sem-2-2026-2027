@@ -1,9 +1,5 @@
 import CryptoKit
 import Foundation
-import FirebaseCore
-import FirebaseMessaging
-import UIKit
-import UserNotifications
 import Security
 import ZIPFoundation
 
@@ -31,38 +27,12 @@ enum ShareAccess {
     private static let session = URLSession(configuration: .ephemeral, delegate: SafeRedirects(), delegateQueue: nil)
     private static func setting(_ key: String) -> String { Bundle.main.object(forInfoDictionaryKey: key) as? String ?? "" }
     private static var apiKey: String { setting("HubFirebasePublicKey") }
-    private static var endpoint: String { setting("HubAccessAPI").trimmingCharacters(in: CharacterSet(charactersIn: "/")) }
+    private static var project: String { setting("HubFirebaseProjectID") }
+    private static var documents: String { "projects/\(project)/databases/(default)/documents" }
+    private static let chunkBytes = 512 * 1024
     static var configured: Bool {
-        !apiKey.isEmpty && !apiKey.contains("$") && URL(string: endpoint)?.scheme == "https"
-    }
-    static var notificationsConfigured: Bool {
-        configured && !setting("HubFirebaseAppID").isEmpty && !setting("HubFirebaseSenderID").isEmpty
-        && !setting("HubFirebaseProjectID").isEmpty
-    }
-    @MainActor static func initializeMessaging() {
-        guard notificationsConfigured, FirebaseApp.app() == nil else { return }
-        let options=FirebaseOptions(googleAppID:setting("HubFirebaseAppID"),gcmSenderID:setting("HubFirebaseSenderID"))
-        options.apiKey=apiKey;options.projectID=setting("HubFirebaseProjectID")
-        FirebaseApp.configure(options:options)
-    }
-    @MainActor static func enableNotifications() async throws {
-        guard notificationsConfigured,refreshToken() != nil else { throw AccessIssue("Sign in before enabling notifications.") }
-        guard try await UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.badge,.sound]) else {
-            throw AccessIssue("Notifications are disabled for Academic Hub.")
-        }
-        UIApplication.shared.registerForRemoteNotifications()
-    }
-    static func storeMessagingToken(_ token: String) async {
-        guard refreshToken() != nil else { return }
-        do {
-            _=try await request(endpoint + "/device",body:["token":token],bearer:try await bearer())
-            defaults.set(token,forKey:"academic.messaging.token")
-        } catch { }
-    }
-    private static func removeMessagingToken() async {
-        guard let token=defaults.string(forKey:"academic.messaging.token") else { return }
-        _=try? await request(endpoint + "/device/remove",body:["token":token],bearer:try await bearer())
-        defaults.removeObject(forKey:"academic.messaging.token")
+        apiKey.range(of:"^[A-Za-z0-9_-]+$",options:.regularExpression) != nil &&
+        project.range(of:"^[a-z0-9-]+$",options:.regularExpression) != nil
     }
     private static var cache: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -98,7 +68,7 @@ enum ShareAccess {
 
     static func authorizedDirectory() -> URL? {
         let elapsed = Date().timeIntervalSince1970 - defaults.double(forKey: "entitlement.checked")
-        guard elapsed >= 0, elapsed <= sevenDays,
+        guard refreshToken() != nil, elapsed >= 0, elapsed <= sevenDays,
               let digest = defaults.string(forKey: "entitlement.digest"),
               validDigest(digest) else { return nil }
         return cache.appendingPathComponent(digest, isDirectory: true)
@@ -109,7 +79,7 @@ enum ShareAccess {
     static func synchronize() async -> Bool {
         guard configured, refreshToken() != nil else { return false }
         do {
-            let status = try await request(endpoint + "/status", bearer: try await bearer())
+            let status = try await licenseStatus(account: try await account())
             guard status["status"] as? String == "approved",
                   let uid = status["uid"] as? String,
                   uid == defaults.string(forKey: "entitlement.owner") else { revoke(); return false }
@@ -137,46 +107,84 @@ enum ShareAccess {
             if isNew, let token = credential["idToken"] as? String {
                 _ = try await request(base + "sendOobCode?key=" + apiKey, body: ["requestType":"VERIFY_EMAIL", "idToken":token])
             } else if let token = credential["refreshToken"] as? String {
-                await removeMessagingToken()
                 revoke()
                 try setRefreshToken(token)
             }
             return [:]
         case "signOut":
-            await removeMessagingToken()
             try setRefreshToken(nil)
             revoke()
             return [:]
-        case "notifications":
-            try await enableNotifications()
-            return [:]
         case "status":
-            return try await request(endpoint + "/status", bearer: try await bearer())
-        case "request":
-            guard let name = input["name"] as? String else { throw AccessIssue("Enter a display name.") }
-            return try await request(endpoint + "/request", body:["name": name, "platform":"iOS"], bearer: try await bearer())
+            return try await licenseStatus(account: try await account())
+        case "redeem":
+            let authenticated = try await account()
+            try await redeem(input, account: authenticated)
+            return [:]
         case "download":
-            let token = try await bearer()
-            let status = try await request(endpoint + "/status", bearer: token)
-            guard status["status"] as? String == "approved", let owner = status["uid"] as? String else {
-                throw AccessIssue("Full access is required.")
-            }
-            let content = try await request(endpoint + "/content", bearer: token)
-            try await install(content, owner: owner)
+            let authenticated = try await account()
+            let descriptor = try await firestore("/protectedContent/current", account: authenticated)
+            try await install(descriptor, account: authenticated)
             return [:]
         default:
             throw AccessIssue("Unknown operation.")
         }
     }
 
-    private static func bearer() async throws -> String {
+    private struct Account {
+        let uid: String
+        let bearer: String
+    }
+
+    private static func account() async throws -> Account {
         guard let refresh = refreshToken() else { throw AccessIssue("Sign in to continue.",401) }
         let encoded = refresh.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
         let result = try await request("https://securetoken.googleapis.com/v1/token?key=" + apiKey,
                                        form:"grant_type=refresh_token&refresh_token=" + encoded)
-        guard let token = result["id_token"] as? String else { throw AccessIssue("Sign in again.",401) }
+        guard let token = result["id_token"] as? String, let uid = result["user_id"] as? String,
+              uid.range(of:"^[A-Za-z0-9:_-]{1,128}$",options:.regularExpression) != nil else {
+            throw AccessIssue("Sign in again.",401)
+        }
         if let updated = result["refresh_token"] as? String, updated != refresh { try setRefreshToken(updated) }
-        return token
+        return Account(uid:uid,bearer:token)
+    }
+
+    private static func firestore(_ path: String, account: Account, body: [String: Any]? = nil) async throws -> [String: Any] {
+        try await request("https://firestore.googleapis.com/v1/" + documents + path, body:body, bearer:account.bearer)
+    }
+
+    private static func licenseStatus(account: Account) async throws -> [String: Any] {
+        do {
+            _ = try await firestore("/licenseGrants/" + account.uid, account:account)
+            return ["status":"approved","uid":account.uid]
+        } catch let issue as AccessIssue where issue.code == 403 || issue.code == 404 {
+            return ["status":issue.code == 403 ? "unavailable" : "preview"]
+        }
+    }
+
+    private static func redeem(_ input: [String: Any], account: Account) async throws {
+        let code = (input["code"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines).lowercased()
+        let name = (input["name"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
+        guard code.range(of:"^ah-(0[1-9]|[1-3][0-9]|40)-[0-9a-f]{32}$",options:.regularExpression) != nil,
+              !name.isEmpty, name.count <= 80 else {
+            throw AccessIssue("Enter your assigned name and the complete access code.")
+        }
+        let pieces = code.split(separator:"-")
+        let slot = String(pieces[1])
+        let proof = String(pieces[2])
+        let writes: [[String: Any]] = [
+            ["update":["name":documents + "/licenses/" + slot,
+                       "fields":["owner":["stringValue":account.uid],"state":["stringValue":"active"]]],
+             "updateMask":["fieldPaths":["owner","state"]],
+             "currentDocument":["exists":true]],
+            ["update":["name":documents + "/licenseGrants/" + account.uid,
+                       "fields":["slot":["stringValue":slot],"code":["stringValue":proof],"name":["stringValue":name]]]]
+        ]
+        do {
+            _ = try await firestore(":commit", account:account, body:["writes":writes])
+        } catch let issue as AccessIssue where issue.code == 403 {
+            throw AccessIssue("Check your verified email, assigned name and access code.")
+        }
     }
     private static func request(_ path: String, body: [String: Any]? = nil, bearer: String? = nil, form: String? = nil) async throws -> [String: Any] {
         guard let url = URL(string: path), url.scheme == "https" else { throw AccessIssue("Invalid service configuration.") }
@@ -192,7 +200,7 @@ enum ShareAccess {
             request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField:"Content-Type")
         }
         let (data,response) = try await session.data(for:request)
-        guard let http = response as? HTTPURLResponse, data.count<=131072 else { throw AccessIssue("Unexpected server response.") }
+        guard let http = response as? HTTPURLResponse, data.count<=800000 else { throw AccessIssue("Unexpected server response.") }
         let value = (try? JSONSerialization.jsonObject(with:data)) as? [String:Any] ?? [:]
         guard (200..<300).contains(http.statusCode) else {
             throw AccessIssue(value["message"] as? String ?? "Could not verify your account.",http.statusCode)
@@ -203,22 +211,34 @@ enum ShareAccess {
     private static func validDigest(_ value: String) -> Bool {
         value.count==64 && value.range(of:"^[0-9a-f]{64}$",options:.regularExpression) != nil
     }
-    private static func install(_ result: [String:Any],owner: String) async throws {
-        guard let digest=result["sha256"] as? String,validDigest(digest),
-              let address=result["url"] as? String,let url=URL(string:address),url.scheme=="https",
-              let host=url.host,host=="storage.googleapis.com" || host.hasSuffix(".storage.googleapis.com") else {
-            throw AccessIssue("The download descriptor was invalid.")
+    private static func install(_ result: [String:Any], account: Account) async throws {
+        let fields = result["fields"] as? [String:[String:String]] ?? [:]
+        guard let digest = fields["sha256"]?["stringValue"], validDigest(digest),
+              let sizeText = fields["size"]?["integerValue"], let size = Int(sizeText), (1...110_000_000).contains(size),
+              let countText = fields["parts"]?["integerValue"], let count = Int(countText),
+              count == (size + chunkBytes - 1) / chunkBytes else {
+            throw AccessIssue("The course download manifest was invalid.")
         }
-        let fm=FileManager.default
+        let fm = FileManager.default
         try fm.createDirectory(at:cache,withIntermediateDirectories:true)
-        let destination=cache.appendingPathComponent(digest,isDirectory:true)
+        let destination = cache.appendingPathComponent(digest,isDirectory:true)
         if !fm.fileExists(atPath:destination.appendingPathComponent("index.html").path) {
-            let (archiveFile,response)=try await session.download(from:url)
+            let archiveFile = cache.appendingPathComponent(UUID().uuidString + ".zip")
+            guard fm.createFile(atPath:archiveFile.path, contents:nil) else { throw AccessIssue("Cannot create the course download.") }
             defer { try? fm.removeItem(at:archiveFile) }
-            guard (response as? HTTPURLResponse)?.statusCode==200,
-                  let size=try archiveFile.resourceValues(forKeys:[.fileSizeKey]).fileSize,size<110_000_000 else {
-                throw AccessIssue("Content download failed.")
+            let output = try FileHandle(forWritingTo:archiveFile)
+            defer { try? output.close() }
+            for part in 0..<count {
+                let path = "/protectedContent/" + digest + "/parts/" + String(format:"%04d",part)
+                let chunk = try await firestore(path, account:account)
+                guard let fields = chunk["fields"] as? [String:[String:String]],
+                      let bytes = fields["payload"]?["bytesValue"], let data = Data(base64Encoded:bytes),
+                      data.count == min(chunkBytes, size - part * chunkBytes) else {
+                    throw AccessIssue("Course download is incomplete.")
+                }
+                try output.write(contentsOf:data)
             }
+            try output.synchronize()
             let handle=try FileHandle(forReadingFrom:archiveFile);defer { try? handle.close() }
             var hash=SHA256()
             while let data=try handle.read(upToCount:65536),!data.isEmpty { hash.update(data:data) }
@@ -246,7 +266,7 @@ enum ShareAccess {
         var noBackup=URLResourceValues();noBackup.isExcludedFromBackup=true
         var cacheRoot=cache;try cacheRoot.setResourceValues(noBackup)
         defaults.set(digest,forKey:"entitlement.digest")
-        defaults.set(owner,forKey:"entitlement.owner")
+        defaults.set(account.uid,forKey:"entitlement.owner")
         defaults.set(Date().timeIntervalSince1970,forKey:"entitlement.checked")
     }
 }

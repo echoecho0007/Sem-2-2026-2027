@@ -19,6 +19,28 @@ const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch(process.env.AH_CHROMIUM?{executablePath:process.env.AH_CHROMIUM}:{});
 try{
  const page=await browser.newPage({viewport:{width:390,height:800}});
+ await page.addInitScript(() => {
+  const operations = [];
+  Object.assign(window, {
+   testAccessOperations:operations,
+   AcademicAccess:{
+    configured:() => true,
+    edition:() => 'shareable',
+    send:(id, operation, input) => {
+     const payload = JSON.parse(input);
+     operations.push({operation, payload});
+     let result = {};
+     if (operation === 'status') {
+      const approved = operations.some(record => record.operation === 'redeem' && record.payload.name === 'Aarav');
+      result = operations.some(record => record.operation === 'signIn')
+       ? {status:approved ? 'approved' : 'preview'} : {error:'Sign in to continue.'};
+     }
+     if (operation === 'redeem' && payload.name !== 'Aarav') result = {error:'Check your assigned name.'};
+     queueMicrotask(() => window.__academicAccessReply(id,result));
+    }
+   }
+  });
+ });
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
  await page.goto(origin+'/index.html');
@@ -46,6 +68,27 @@ try{
  assert.deepEqual(errors,[]);
  await page.getByRole('button',{name:'Settings',exact:true}).click();
  assert.equal(await page.getByRole('textbox',{name:'What is your name?'}).inputValue(),'Aarav');
+ await page.getByRole('button',{name:'Unlock Full App'}).click();
+ const access=page.locator('.access-panel');
+ await access.getByLabel('Email',{exact:true}).fill('student@example.test');
+ await access.getByLabel('Account password',{exact:true}).fill('test-account-password');
+ await access.getByRole('button',{name:'Sign in',exact:true}).click();
+ assert.equal(await access.getByLabel('Assigned name').inputValue(),'Aarav');
+ await access.getByLabel('Assigned name').fill('Wrong name');
+ const fixture = 'AH-01-' + 'a'.repeat(32);
+ await access.getByLabel('Access code').fill(fixture);
+ await access.getByRole('button',{name:'Activate full access'}).click();
+ await access.getByText('Check your assigned name.').waitFor();
+ await access.getByLabel('Assigned name').fill('Aarav');
+ await access.getByRole('button',{name:'Activate full access'}).click();
+ await access.getByText('Downloading full course content…').waitFor();
+ assert.deepEqual(await page.evaluate(() => window.testAccessOperations.slice(-3)), [
+  {operation:'redeem',payload:{name:'Aarav',code:fixture}},
+  {operation:'status',payload:{}},
+  {operation:'download',payload:{}}
+ ]);
+ assert.deepEqual(errors,[]);
+ console.log('License form activation, incorrect name and full download entry passed against the native bridge contract.');
  console.log('Offline preview onboarding, chapter gating, math, original PDF and persisted name passed.');
 }finally{
  await browser.close();server.closeAllConnections();server.close();

@@ -1,7 +1,7 @@
 name: Crystal iOS simulator validation
 on:
   push:
-    branches: ['development/crystal-editions']
+    branches: ['development/crystal-editions', 'development/access-licenses']
   workflow_dispatch:
 jobs:
   ios-compile:

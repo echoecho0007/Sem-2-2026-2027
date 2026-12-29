@@ -1,41 +1,49 @@
 # Academic Hub editions
 
-The Android project uses the same source and persistent release-signing configuration for both editions. The Gradle property `hubEdition` selects the asset stage and application ID.
+The Android editions use the same source and persistent signing configuration. The Gradle property `hubEdition` selects the application ID and assets.
 
-| Edition | Application ID | Assets |
+| Edition | Application ID | Assets at installation |
 |---|---|---|
-| Android Master | `in.academichub.pilot` | Full existing Academic Hub course tree |
-| Android Shareable | `in.academichub.shareable` | Generated preview files and chapter indexes |
-| iOS Shareable | `in.academichub.shareable` | Generated preview files and chapter indexes |
+| Android Master | `in.academichub.pilot` | Current full course content |
+| Android Shareable | `in.academichub.shareable` | Preview chapters and chapter indexes |
+| iOS Shareable | `in.academichub.shareable` | Preview chapters and chapter indexes |
 
-The preview stage is an allowlist. Run `node tools/stage-shareable.mjs <new-directory>` after installing the dependency versions in the CI workflow. Run `node tests/shareable-assets.test.mjs <directory>` to verify the restricted payload. The Android processor stages each edition into its own generated asset tree.
+## License management
 
-## Online access setup
+1. In Master Settings, open **Access Management**. Sign in with Harshit's verified Firebase account. The Firestore rules bind administration to the configured account UID.
+2. Select **Generate 40 license slots**. Assign a slot to each recipient's exact name and email address. Open the assigned slot to copy its code and send it privately.
+3. The recipient opens **Unlock Full App**, creates a Firebase account with the assigned email if needed, verifies their email and signs in. They enter the assigned name and code. An atomic Firestore commit binds the license to their account and makes the full course download available.
+4. An active license can be revoked or restored. To reuse a slot, revoke it and select **Release and replace code**. This generates a new code and keeps old access revoked.
 
-1. Enable Firebase Authentication email/password sign-in, and configure the verification email template and authorized domains. Create and verify Harshit's account through the Firebase console. Use its Auth UID for `ACADEMIC_HUB_MASTER_UID` on the server. The display name Harshit is never used to authorize requests. Do not create other administrators.
-2. Configure Firestore and a private Cloud Storage bucket. Deploy the rules, composite index, and Functions in `access-backend` to the intended project. Use the runtime service account for Firestore and Messaging. Grant it only the necessary object-read and signed-URL permissions for the content bucket.
-3. Package the verified Master web asset tree as a private ZIP with `index.html`, `pilot.mjs` and supporting directories at the archive root. Upload the ZIP privately and set `ACADEMIC_HUB_CONTENT_BUCKET`, `ACADEMIC_HUB_CONTENT_OBJECT` and `ACADEMIC_HUB_CONTENT_SHA256` in the Functions environment. Never include this archive in a Shareable artifact or public release asset.
-4. Set the public Firebase web API key and access Function HTTPS URL as `ACADEMIC_HUB_FIREBASE_PUBLIC_KEY` and `ACADEMIC_HUB_ACCESS_API` in the Android build environment. The Firebase API key identifies the public project; the server enforces authentication and authorization. Keep signing material and service credentials in the respective secret stores.
-5. Verify the real access flow on separate accounts and both application IDs before release. The server accepts decisions only from the configured UID with a recently authenticated, verified session. Firebase direct Firestore and Storage operations are denied to clients.
+A successful verification permits seven days of offline use. The apps check active access on foreground resume and every 15 minutes while in use. Revoked access takes effect when a check succeeds. Personal work remains stored locally. The downloaded archive is cached privately and verified before installation.
 
-The Android app keeps its account refresh token encrypted with Android Keystore. The downloaded course archive is checked against the approved digest and installed into app-private storage. The Android client checks status on foreground activation and every 15 minutes while active. Offline content remains available for up to seven days from the last successful verification. Revocation blocks the next successful online verification and does not remove personal handwriting, attendance or documents. Local offline protection does not promise resistance to extraction from a device the user controls.
+## Firebase Spark setup
 
-Clients register device tokens only after the user enables access notifications. Configure the public Firebase project ID and sender ID, the per-edition Firebase Android app IDs, and the iOS Firebase app ID. For iOS, register the bundle with the Apple team, enable Push Notifications, provide an `aps-environment` entitlement for signing, and configure the APNs credential in the Firebase console. Android Master notification actions open a live request and require an authenticated confirmation. No device token can authorize that decision.
+Use the existing default Firestore database and Email/Password Authentication. Deploy only the rules and indexes from `access-backend` with an authorized Firebase project owner session:
 
-## iPhone and iPad
+```sh
+cd access-backend
+firebase deploy --only firestore --project academic-hub-3cb31
+```
 
-Generate the Xcode project with XcodeGen after staging the preview into `ios-shareable/PreviewAssets`. The compile-only workflow uses an unsigned simulator build to validate the native shell. The shell includes account authentication, device-local Keychain storage, HTTP entitlement checks, digest-checked offline assets, native file export, orientation requests, and a haptic bridge. Verify these on a signed iOS installation with the configured Apple and Firebase services.
+Build or stage the Master edition and create the archive from its verified merged assets. Write the archive outside the app and repository staging trees:
 
-An installable iOS build needs a registered bundle ID, a valid Apple signing identity, a matching provisioning profile and a supported distribution route such as TestFlight or managed/ad hoc distribution for eligible devices. Store credentials in the signing runner. Do not distribute simulator or unsigned artifacts as an IPA.
+```sh
+python3 tools/pack-authorized-content.py <merged-Master-assets> <private-path>/academic-hub-content.zip
+python3 tools/publish-protected-content.py academic-hub-3cb31 <private-path>/academic-hub-content.zip
+python3 tools/publish-protected-content.py academic-hub-3cb31 <private-path>/academic-hub-content.zip --publish
+```
 
-## Validation
+The final command uses the active authorized Google Cloud CLI login. It writes private versioned Firestore documents, then updates their manifest. Retire superseded versions after the new one is verified to manage Firestore storage. Use a private environment for every copy of the archive. Firebase Cloud Functions, Cloud Storage and device notifications are unnecessary for this flow.
 
-Run the Android compile-only checks in `.github/workflows/crystal-editions-qa.yml` and the iOS simulator checks in `.github/workflows/crystal-ios-qa.yml`. Run the existing signed-release QA before shipping either edition. A Samsung device is required to confirm the physical S Pen button and profile high-refresh scrolling.
+Supply `ACADEMIC_HUB_FIREBASE_PUBLIC_KEY` and `ACADEMIC_HUB_FIREBASE_PROJECT_ID` to the Android and iOS builds. Keep the Android keystore and its passwords in GitHub Actions secrets. Keep iOS signing credentials in the authorized macOS runner.
 
-Use `sh ios-shareable/archive.sh` on the provisioned macOS runner. The script requires a matching export options plist and APNs entitlement file from the Apple signing setup. The simulator workflow performs neither archive signing nor export.
+## Verification and signing
 
-The Firebase acceptance test uses the production HTTP handler with isolated demo Auth and Firestore emulators. It never connects to production. Start it with `sh tools/test-access-emulator.sh`.
+Run `sh tools/test-access-emulator.sh` to test the exact Firestore rules with isolated accounts. `.github/workflows/crystal-editions-qa.yml` also validates the two Android asset stages and browser routing. Use a real Firebase project to test a pilot license before distributing signed apps.
 
-Create the private authorized ZIP with `python3 tools/pack-authorized-content.py <merged-Master-assets> <fresh-output.zip>` and configure the printed digest on the server. The script accepts the merged assets from the verified Master build only. The Shareable APK and IPA must use the generated preview stage and never ingest this ZIP at build time.
+For Android, build both editions using `-PhubEdition=master` or `-PhubEdition=shareable`, the existing signing configuration and a version code higher than the user's installed version. Verify the certificate, package ID, version code and asset inventory of each APK. Save the Master APK before building Shareable because the output directories are shared.
 
-For Android signing, use the same version code greater than the installed Master code for both builds, and keep the persistent signing environment enabled. Run the validated `assembleDebug` target once per edition using `-PhubEdition=master` or `-PhubEdition=shareable`. The output directories are shared, so save and verify the Master APK before building Shareable. The existing persistent-key guard rejects an unsigned or randomly signed release. Verify both certificates, package IDs, version codes and content inventories before release.
+The iOS simulator workflow builds and launches the preview without distribution signing. Use `sh ios-shareable/archive.sh` on a provisioned macOS runner with the appropriate Apple team, profile, signing key and export-options file to produce an installable build.
+
+After the live license test, the Android signing job can run with the repository secret `ACADEMIC_HUB_FIREBASE_PUBLIC_KEY` and repository variable `ACADEMIC_HUB_SIGNED_RELEASE_READY=true`. It verifies each APK against the installed Master signing certificate and checks the Shareable APK's actual bundled assets.

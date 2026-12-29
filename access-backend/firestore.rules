@@ -1,8 +1,97 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function administrator() {
+      return verified() && request.auth.uid == 'G9UsmCTEbFVqlKMAtaqURRdwVBC3';
+    }
+    function recentAdministrator() {
+      return administrator() && request.time.toMillis() - request.auth.token.auth_time * 1000 < 3600000;
+    }
+    function slotId(slot) {
+      return slot.matches('^(0[1-9]|[1-3][0-9]|40)$');
+    }
+    function slotPath(slot) {
+      return /databases/$(database)/documents/licenses/$(slot);
+    }
+    function grantPath(uid) {
+      return /databases/$(database)/documents/licenseGrants/$(uid);
+    }
+    function activeSlot(slot, uid) {
+      let license = get(slotPath(slot)).data;
+      return license.state == 'active' && license.owner == uid;
+    }
+    function entitled() {
+      return verified() && exists(grantPath(request.auth.uid))
+        && activeSlot(get(grantPath(request.auth.uid)).data.slot, request.auth.uid);
+    }
+    function validLicense(data) {
+      return data.keys().hasOnly(['code', 'name', 'email', 'state', 'owner'])
+        && data.code.matches('^[0-9a-f]{32}$') && data.name.size() <= 80
+        && data.email.size() <= 254 && data.owner is string;
+    }
+
+    match /licenses/{slot} {
+      function available(data) {
+        return data.state == 'available' && data.name == '' && data.email == '' && data.owner == '';
+      }
+      function assign(before, after) {
+        return before.state == 'available' && after.state == 'issued'
+          && before.code == after.code && after.name.size() > 0
+          && after.email.matches('^[^ @]+@[^ @]+[.][^ @]+$') && after.owner == '';
+      }
+      function toggle(before, after) {
+        return after.diff(before).affectedKeys().hasOnly(['state'])
+          && ((before.state == 'active' && after.state == 'revoked')
+            || (before.state == 'revoked' && after.state == 'active'
+              && get(grantPath(before.owner)).data.slot == slot));
+      }
+      function redeem(before, after) {
+        return verified() && request.auth.uid != 'G9UsmCTEbFVqlKMAtaqURRdwVBC3'
+          && before.state == 'issued' && before.email == request.auth.token.email.lower()
+          && after.state == 'active' && after.owner == request.auth.uid
+          && after.diff(before).affectedKeys().hasOnly(['owner', 'state'])
+          && getAfter(grantPath(request.auth.uid)).data.slot == slot
+          && getAfter(grantPath(request.auth.uid)).data.code == before.code
+          && getAfter(grantPath(request.auth.uid)).data.name == before.name;
+      }
+
+      allow get, list: if administrator();
+      allow create: if recentAdministrator() && slotId(slot)
+        && validLicense(request.resource.data) && available(request.resource.data);
+      allow update: if slotId(slot) && validLicense(request.resource.data) && (
+        (recentAdministrator() && (assign(resource.data, request.resource.data)
+          || toggle(resource.data, request.resource.data)
+          || (resource.data.state in ['issued', 'revoked'] && available(request.resource.data)
+            && resource.data.code != request.resource.data.code)))
+        || redeem(resource.data, request.resource.data));
+    }
+
+    match /licenseGrants/{uid} {
+      function matchingRedemption() {
+        let grant = request.resource.data;
+        let before = get(slotPath(grant.slot)).data;
+        let after = getAfter(slotPath(grant.slot)).data;
+        return verified() && request.auth.uid == uid
+          && grant.keys().hasOnly(['slot', 'code', 'name']) && slotId(grant.slot)
+          && before.state == 'issued' && before.email == request.auth.token.email.lower()
+          && before.code == grant.code && before.name == grant.name
+          && after.state == 'active' && after.owner == uid;
+      }
+      allow get: if verified() && request.auth.uid == uid
+        && (resource == null || activeSlot(resource.data.slot, uid));
+      allow create: if matchingRedemption();
+      allow update: if !activeSlot(resource.data.slot, uid) && matchingRedemption();
+    }
+
+    match /protectedContent/current {
+      allow get: if administrator() || entitled();
+    }
+    match /protectedContent/{digest}/parts/{part} {
+      allow get: if administrator() || (entitled()
+        && get(/databases/$(database)/documents/protectedContent/current).data.sha256 == digest);
     }
   }
 }

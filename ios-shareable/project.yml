@@ -12,19 +12,12 @@ packages:
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation.git
     exactVersion: 0.9.21
-  FirebaseSDK:
-    url: https://github.com/firebase/firebase-ios-sdk.git
-    exactVersion: 11.15.0
 targets:
   AcademicHub:
     type: application
     platform: iOS
     dependencies:
       - package: ZIPFoundation
-      - package: FirebaseSDK
-        product: FirebaseMessaging
-      - package: FirebaseSDK
-        product: FirebaseCore
     sources:
       - AcademicHub
       - path: PreviewAssets

@@ -10,7 +10,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
@@ -18,7 +17,6 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
-import javax.net.ssl.HttpsURLConnection;
 
 /** Installs only the digest approved by the authenticated access service.
  * The cache is app-private. No entitlement or token is read from WebView storage.
@@ -70,19 +68,22 @@ final class EntitledContent {
         return new FileInputStream(inside(directory, relative));
     }
 
-    void install(String owner, String url, String digest) throws Exception {
+    interface Download {
+        void write(java.io.OutputStream destination) throws Exception;
+    }
+
+    void install(String owner, String digest, Download download) throws Exception {
         if (!digest.matches("[a-f0-9]{64}")) throw new IOException("Invalid content digest.");
-        URL source = new URL(url);
-        if (!source.getProtocol().equals("https") || source.getUserInfo() != null
-                || !(source.getHost().equals("storage.googleapis.com") || source.getHost().endsWith(".storage.googleapis.com")))
-            throw new IOException("Unexpected content host.");
         if (!cache.isDirectory() && !cache.mkdirs()) throw new IOException("Cannot create content cache.");
         File release = new File(cache, digest);
         if (!new File(release, "index.html").isFile()) {
             File zip = File.createTempFile("content-", ".zip", cache);
             File staging = Files.createTempDirectory(cache.toPath(), "install-").toFile();
             try {
-                download(source, zip, digest);
+                try (BufferedOutputStream output = new BufferedOutputStream(new FileOutputStream(zip))) {
+                    download.write(output);
+                }
+                verify(zip, digest);
                 extract(zip, staging);
                 if (!new File(staging, "index.html").isFile() || !new File(staging, "pilot.mjs").isFile())
                     throw new IOException("Incomplete content bundle.");
@@ -99,26 +100,12 @@ final class EntitledContent {
         if (older != null) for (File child : older) if (!child.equals(release)) remove(child);
     }
 
-    private static void download(URL url, File zip, String expected) throws Exception {
-        HttpsURLConnection connection = (HttpsURLConnection) url.openConnection();
-        connection.setInstanceFollowRedirects(false);
-        connection.setConnectTimeout(12000);
-        connection.setReadTimeout(16000);
+    private static void verify(File zip, String expected) throws Exception {
+        if (zip.length() <= 0 || zip.length() > MAX_ZIP) throw new IOException("Invalid course archive size.");
         MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
-        try {
-            if (connection.getResponseCode() != 200) throw new IOException("Download unavailable.");
-            try (InputStream input = new BufferedInputStream(connection.getInputStream());
-                 BufferedOutputStream output = new BufferedOutputStream(new FileOutputStream(zip))) {
-                long written = 0;
-                byte[] data = new byte[32768];
-                for (int n; (n = input.read(data)) != -1;) {
-                    if ((written += n) > MAX_ZIP) throw new IOException("Content bundle is too large.");
-                    sha256.update(data, 0, n);
-                    output.write(data, 0, n);
-                }
-            }
-        } finally {
-            connection.disconnect();
+        try (InputStream input = new BufferedInputStream(new FileInputStream(zip))) {
+            byte[] data = new byte[32768];
+            for (int n; (n = input.read(data)) != -1;) sha256.update(data, 0, n);
         }
         StringBuilder actual = new StringBuilder(64);
         for (byte b : sha256.digest()) {

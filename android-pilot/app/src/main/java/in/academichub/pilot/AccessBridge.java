@@ -1,9 +1,6 @@
 package in.academichub.pilot;
 
-import android.Manifest;
 import android.app.Activity;
-import android.content.pm.PackageManager;
-import android.os.Build;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.security.keystore.KeyGenParameterSpec;
@@ -12,9 +9,6 @@ import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
-import com.google.firebase.FirebaseApp;
-import com.google.firebase.FirebaseOptions;
-import com.google.firebase.messaging.FirebaseMessaging;
 
 import org.json.JSONObject;
 
@@ -32,11 +26,10 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.net.ssl.HttpsURLConnection;
 
-/** Firebase public project identifier and HTTPS API URL are build configuration.
+/** Firebase public API key and project identifier are build configuration.
  * Credentials go directly to Firebase Auth; the refresh token stays in the native keystore envelope.
  */
 final class AccessBridge {
-    private final Activity activity;
     private final WebView web;
     private final SharedPreferences preferences;
     private final EntitledContent content;
@@ -47,58 +40,13 @@ final class AccessBridge {
     private static final String TOKEN = "account.refresh";
 
     AccessBridge(Activity context, WebView web) {
-        activity = context;this.web = web;
+        this.web = web;
         preferences = context.getSharedPreferences("academic-account", Context.MODE_PRIVATE);
         content = new EntitledContent(context);
-        if(notificationsConfigured() && FirebaseApp.getApps(context).isEmpty()){
-            FirebaseApp.initializeApp(context,new FirebaseOptions.Builder()
-                .setApplicationId(BuildConfig.FIREBASE_APP_ID).setProjectId(BuildConfig.FIREBASE_PROJECT_ID)
-                .setGcmSenderId(BuildConfig.FIREBASE_SENDER_ID).setApiKey(BuildConfig.FIREBASE_PUBLIC_KEY).build());
-        }
     }
 
     @JavascriptInterface public boolean configured() {
-        return !BuildConfig.FIREBASE_PUBLIC_KEY.isEmpty() && !BuildConfig.ACCESS_API.isEmpty();
-    }
-
-    @JavascriptInterface public boolean notificationsConfigured() {
-        return configured() && !BuildConfig.FIREBASE_APP_ID.isEmpty() && !BuildConfig.FIREBASE_PROJECT_ID.isEmpty()
-                && !BuildConfig.FIREBASE_SENDER_ID.isEmpty();
-    }
-
-    @JavascriptInterface public void enableNotifications() {
-        if (!notificationsConfigured() || preferences.getString(TOKEN, "").isEmpty()) return;
-        activity.runOnUiThread(() -> {
-            if (Build.VERSION.SDK_INT >= 33 && activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
-                activity.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},27);
-            else registerNotifications();
-        });
-    }
-
-    void registerNotifications() {
-        if(!notificationsConfigured() || !FirebaseMessaging.getInstance().isAutoInitEnabled()) {
-            if(!notificationsConfigured())return;
-            FirebaseMessaging.getInstance().setAutoInitEnabled(true);
-        }
-        FirebaseMessaging.getInstance().getToken().addOnSuccessListener(token -> {
-            if(background.isShutdown())return;
-            background.execute(()->{
-                try{
-                    request(BuildConfig.ACCESS_API + "/device",new JSONObject().put("token",token),refresh(),null);
-                    preferences.edit().putString("notification.device",token).apply();
-                }catch(Exception ignored){}
-            });
-        });
-    }
-
-    private void removeNotifications() {
-        String token=preferences.getString("notification.device","");
-        if(!token.isEmpty()) {
-            try{request(BuildConfig.ACCESS_API + "/device/remove",new JSONObject().put("token",token),refresh(),null);}
-            catch(Exception unavailable) { if(notificationsConfigured()) FirebaseMessaging.getInstance().deleteToken(); }
-        }
-        preferences.edit().remove("notification.device").apply();
-        if(notificationsConfigured())FirebaseMessaging.getInstance().setAutoInitEnabled(false);
+        return !BuildConfig.FIREBASE_PUBLIC_KEY.isEmpty() && !BuildConfig.FIREBASE_PROJECT_ID.isEmpty();
     }
 
     @JavascriptInterface public String edition() { return BuildConfig.HUB_EDITION; }
@@ -115,11 +63,16 @@ final class AccessBridge {
         if (!configured() || !shareable() || preferences.getString(TOKEN, "").isEmpty()) return;
         background.execute(() -> {
             try {
-                JSONObject status = request(BuildConfig.ACCESS_API + "/status", null, refresh(), null);
+                JSONObject status = session().status();
                 if (!content.refresh(status.optString("uid"), "approved".equals(status.optString("status")))) showPreview();
             } catch (AccessFailure denied) {
                 // An explicit access error from the service ends the local grant.
-                if (denied.status == 400 || denied.status == 401 || denied.status == 403) { content.disable(); showPreview(); }
+                if (denied.status == 400 || denied.status == 401 || denied.status == 403) {
+                    content.disable();
+                    showPreview();
+                } else if (!content.resume()) {
+                    showPreview();
+                }
             } catch (Exception unavailable) {
                 if (!content.resume()) showPreview();
             }
@@ -158,37 +111,39 @@ final class AccessBridge {
             case "signUp":
                 return signIn(input, "signUp".equals(action));
             case "signOut":
-                removeNotifications();
                 preferences.edit().remove(TOKEN).apply();
-                content.disable();showPreview();
+                content.disable();
+                showPreview();
                 return new JSONObject();
             case "status":
-                return request(BuildConfig.ACCESS_API + "/status", null, refresh(), null);
-            case "request":
-                if (!BuildConfig.HUB_EDITION.equals("shareable")) throw new AccessFailure("Use the Shareable edition to request access.");
-                return request(BuildConfig.ACCESS_API + "/request",
-                        new JSONObject().put("name", input.getString("name")).put("platform", platform()), refresh(), null);
+                FirestoreLicenses account = session();
+                return shareable() ? account.status()
+                    : new JSONObject().put("administrator", account.administrator());
+            case "redeem":
+                if (!shareable()) throw new AccessFailure("Activate licenses in the Shareable edition.");
+                session().redeem(input);
+                return new JSONObject();
             case "download":
                 if (!shareable()) throw new AccessFailure("This edition already includes course material.");
-                String bearer = refresh();
-                JSONObject status = request(BuildConfig.ACCESS_API + "/status", null, bearer, null);
-                if (!"approved".equals(status.optString("status"))) throw new AccessFailure("Full access is required.");
-                JSONObject source = request(BuildConfig.ACCESS_API + "/content", null, bearer, null);
-                content.install(status.getString("uid"), source.getString("url"), source.getString("sha256"));
+                FirestoreLicenses reader = session();
+                JSONObject manifest = reader.manifest();
+                content.install(reader.uid, manifest.getString("sha256"), destination -> reader.download(manifest, destination));
                 web.post(() -> web.loadUrl(FULL));
                 return new JSONObject();
-            case "requests":
+            case "licenses":
                 requireMasterEdition();
-                String url = BuildConfig.ACCESS_API + "/requests?status=" + encode(input.getString("status"));
-                if (!input.isNull("cursor")) url += "&cursor=" + encode(input.getString("cursor"));
-                return request(url, null, refresh(), null);
-            case "requestDetail":
+                return new JSONObject().put("licenses", session().list());
+            case "initialize":
                 requireMasterEdition();
-                return request(BuildConfig.ACCESS_API + "/request-detail?uid=" + encode(input.getString("uid")), null, refresh(), null);
-            case "decision":
+                session().initialize();
+                return new JSONObject();
+            case "assign":
+            case "revoke":
+            case "restore":
+            case "reset":
                 requireMasterEdition();
-                return request(BuildConfig.ACCESS_API + "/decision",
-                        new JSONObject().put("uid", input.getString("uid")).put("decision", input.getString("decision")), refresh(), null);
+                session().manage(action, input);
+                return new JSONObject();
             default:
                 throw new AccessFailure("Unknown operation.");
         }
@@ -211,14 +166,13 @@ final class AccessBridge {
             request(base + "sendOobCode" + suffix, new JSONObject()
                     .put("requestType", "VERIFY_EMAIL").put("idToken", tokens.getString("idToken")), null, null);
         } else {
-            removeNotifications();
             if(shareable()){content.disable();showPreview();}
             saveToken(tokens.getString("refreshToken"));
         }
         return new JSONObject();
     }
 
-    private String refresh() throws Exception {
+    private FirestoreLicenses session() throws Exception {
         String envelope = preferences.getString(TOKEN, "");
         if (envelope.isEmpty()) throw new AccessFailure("Sign in to continue.");
         String token;
@@ -234,7 +188,7 @@ final class AccessBridge {
         final String url = "https://securetoken.googleapis.com/v1/token?key=" + encode(BuildConfig.FIREBASE_PUBLIC_KEY);
         JSONObject tokens = request(url, null, null, "grant_type=refresh_token&refresh_token=" + encode(token));
         if (!tokens.getString("refresh_token").equals(token)) saveToken(tokens.getString("refresh_token"));
-        return tokens.getString("id_token");
+        return new FirestoreLicenses(tokens.getString("id_token"), tokens.getString("user_id"));
     }
 
     private void saveToken(String token) throws Exception {
@@ -261,7 +215,7 @@ final class AccessBridge {
         return URLEncoder.encode(value, "UTF-8");
     }
 
-    private static JSONObject request(String url, JSONObject body, String bearer, String form) throws Exception {
+    static JSONObject request(String url, JSONObject body, String bearer, String form) throws Exception {
         HttpsURLConnection connection = (HttpsURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(9000);
         connection.setReadTimeout(9000);
@@ -282,13 +236,13 @@ final class AccessBridge {
                 ByteArrayOutputStream response = new ByteArrayOutputStream();
                 byte[] chunk = new byte[4096];
                 if (stream != null) for (int count; (count = stream.read(chunk)) != -1;) {
-                    if (response.size() + count > 131072) throw new AccessFailure("Response exceeded the allowed size.");
+                    if (response.size() + count > 800000) throw new AccessFailure("Response exceeded the allowed size.");
                     response.write(chunk, 0, count);
                 }
                 JSONObject parsed = response.size() == 0 ? new JSONObject() : new JSONObject(response.toString("UTF-8"));
                 if (status >= 200 && status < 300) return parsed;
                 throw new AccessFailure(bearer == null ? "Could not sign in or verify this account." :
-                        parsed.optString("message", "Access request failed."), status);
+                        "Access could not be verified. Check your sign-in and try again.", status);
             }
         } finally {
             connection.disconnect();
@@ -297,7 +251,7 @@ final class AccessBridge {
 
     void destroy() { background.shutdownNow(); }
 
-    private static final class AccessFailure extends Exception {
+    static final class AccessFailure extends Exception {
         final int status;
         AccessFailure(String message) { this(message,0); }
         AccessFailure(String message,int status) { super(message);this.status=status; }

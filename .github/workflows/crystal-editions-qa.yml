@@ -1,7 +1,7 @@
 name: Crystal editions validation
 on:
   push:
-    branches: ['development/crystal-editions']
+    branches: ['development/crystal-editions', 'development/access-licenses']
   workflow_dispatch:
 jobs:
   android:
@@ -33,7 +33,6 @@ jobs:
           cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts shared-vendor/pdfjs/
           cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts browser-stage/pdfjs/
           node tests/practice-calculation.test.mjs
-          node tests/access-policy.test.mjs
       - name: Compile and stage
         shell: bash
         run: |
@@ -76,3 +75,80 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: sh tools/test-access-emulator.sh
+  android-signed:
+    needs: [android, access-lifecycle]
+    if: github.ref_name == 'development/access-licenses' && vars.ACADEMIC_HUB_SIGNED_RELEASE_READY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: master
+            filename: AcademicHub-Master.apk
+            package: in.academichub.pilot
+          - edition: shareable
+            filename: AcademicHub-Shareable.apk
+            package: in.academichub.shareable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 pdfjs-dist@4.10.38 mammoth@1.9.0 mathjs@14.9.1
+      - run: |
+          sh tools/stage.sh
+          cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts shared-vendor/pdfjs/
+      - name: Sign and verify the edition
+        env:
+          ACADEMIC_HUB_FIREBASE_PUBLIC_KEY: ${{ secrets.ACADEMIC_HUB_FIREBASE_PUBLIC_KEY }}
+          ACADEMIC_HUB_FIREBASE_PROJECT_ID: academic-hub-3cb31
+          ACADEMIC_HUB_KEYSTORE_B64: ${{ secrets.ACADEMIC_HUB_KEYSTORE_B64 }}
+          ACADEMIC_HUB_KEYSTORE_PASSWORD: ${{ secrets.ACADEMIC_HUB_KEYSTORE_PASSWORD }}
+          ACADEMIC_HUB_KEY_ALIAS: ${{ secrets.ACADEMIC_HUB_KEY_ALIAS }}
+          ACADEMIC_HUB_KEY_PASSWORD: ${{ secrets.ACADEMIC_HUB_KEY_PASSWORD }}
+          APK_EDITION: ${{ matrix.edition }}
+          APK_FILENAME: ${{ matrix.filename }}
+          APK_PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          test -n "$ACADEMIC_HUB_FIREBASE_PUBLIC_KEY"
+          test -n "$ACADEMIC_HUB_KEYSTORE_B64"
+          export VERSION_CODE=$((2000 + GITHUB_RUN_NUMBER))
+          export ACADEMIC_HUB_REQUIRE_SIGNING=true
+          export ACADEMIC_HUB_KEYSTORE="$RUNNER_TEMP/academic-hub.keystore"
+          trap 'rm -f "$ACADEMIC_HUB_KEYSTORE"' EXIT
+          umask 077
+          printf '%s' "$ACADEMIC_HUB_KEYSTORE_B64" | base64 -d > "$ACADEMIC_HUB_KEYSTORE"
+          unset ACADEMIC_HUB_KEYSTORE_B64
+          gradle -p android-pilot "-PhubEdition=$APK_EDITION" :app:assembleDebug
+          mkdir -p "$RUNNER_TEMP/release"
+          apk="$RUNNER_TEMP/release/$APK_FILENAME"
+          cp android-pilot/app/build/outputs/apk/debug/app-debug.apk "$apk"
+          bin="$ANDROID_HOME/build-tools/35.0.0"
+          "$bin/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/signing.txt"
+          grep -q 'certificate SHA-256 digest: dd0bceae87336072ee7187500534503ce694cd20bf60a6995223957d66420afc' "$RUNNER_TEMP/signing.txt"
+          "$bin/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          grep -F "package: name='$APK_PACKAGE' versionCode='$VERSION_CODE'" "$RUNNER_TEMP/badging.txt"
+          if [[ "$APK_EDITION" == shareable ]]; then
+            unzip -q "$apk" 'assets/*' -d "$RUNNER_TEMP/public-apk"
+            node tests/shareable-assets.test.mjs "$RUNNER_TEMP/public-apk/assets"
+          else
+            node tests/android-runtime-assets.test.mjs
+          fi
+          (cd "$RUNNER_TEMP/release" && sha256sum "$APK_FILENAME" > SHA256.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.edition }}-signed-apk
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error

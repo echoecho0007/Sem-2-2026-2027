@@ -1,8 +1,6 @@
 import SwiftUI
 import UIKit
 import WebKit
-import FirebaseMessaging
-import UserNotifications
 
 @main
 struct AcademicHubApp: App {
@@ -12,24 +10,7 @@ struct AcademicHubApp: App {
     }
 }
 
-final class HubDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
-    func application(_ application:UIApplication,didFinishLaunchingWithOptions launchOptions:[UIApplication.LaunchOptionsKey:Any]?=nil)->Bool {
-        ShareAccess.initializeMessaging()
-        UNUserNotificationCenter.current().delegate=self
-        return true
-    }
-    func application(_ application:UIApplication,didRegisterForRemoteNotificationsWithDeviceToken token:Data) {
-        guard ShareAccess.notificationsConfigured else { return }
-        Messaging.messaging().apnsToken=token
-        Messaging.messaging().token { token,_ in
-            if let token { Task { await ShareAccess.storeMessagingToken(token) } }
-        }
-    }
-    func userNotificationCenter(_ center:UNUserNotificationCenter,didReceive response:UNNotificationResponse,
-                                withCompletionHandler finish:@escaping ()->Void) {
-        NotificationCenter.default.post(name:.init("AcademicAccessNotice"),object:nil)
-        finish()
-    }
+final class HubDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
         // Let Stage Manager and iPad multitasking determine the available space.
         if UIDevice.current.userInterfaceIdiom == .pad { return .all }
@@ -57,10 +38,9 @@ struct HubReader: UIViewRepresentable {
         configuration.userContentController.add(context.coordinator, name: "hub")
         let orientation = Orientation.value == "landscape" ? "landscape" : "portrait"
         let accessConfigured = ShareAccess.configured ? "true" : "false"
-        let notifications = ShareAccess.notificationsConfigured ? "true" : "false"
         let script = """
         (() => {
-          let orientation = '(orientation)';
+          let orientation = '\(orientation)';
           window.AcademicSystem = {
             orientation: () => orientation,
             setOrientation: value => {
@@ -73,8 +53,6 @@ struct HubReader: UIViewRepresentable {
             configured: () => \(accessConfigured),
             edition: () => 'shareable',
             platform: () => 'iOS',
-            notificationsConfigured: () => \(notifications),
-            enableNotifications: () => window.webkit.messageHandlers.hub.postMessage({type:'allow-notifications'}),
             send: (id, operation, payload) => window.webkit.messageHandlers.hub.postMessage({type:'access', id, operation, payload})
           };
           window.AcademicFiles = {
@@ -103,22 +81,17 @@ struct HubReader: UIViewRepresentable {
         weak var web: WKWebView?
         private var observer: NSObjectProtocol?
         private var timer: Timer?
-        private var noticeObserver: NSObjectProtocol?
         func load(full: Bool) {
             let path = full ? "/entitled/index.html" : "/index.html"
             if let url = URL(string:"academic-preview://hub" + path) { web?.load(URLRequest(url:url)) }
         }
         func watchAccess() {
-            noticeObserver=NotificationCenter.default.addObserver(forName:.init("AcademicAccessNotice"),object:nil,queue:.main){[weak self] _ in
-                self?.web?.evaluateJavaScript("window.__academicOpenAccess?.('', '')")
-            }
             observer=NotificationCenter.default.addObserver(forName:UIApplication.didBecomeActiveNotification,object:nil,queue:.main){[weak self] _ in self?.verifyAccess()}
             timer=Timer.scheduledTimer(withTimeInterval: 15*60,repeats:true){[weak self] _ in self?.verifyAccess()}
             verifyAccess()
         }
         func stopWatching() {
             if let observer { NotificationCenter.default.removeObserver(observer) }
-            if let noticeObserver { NotificationCenter.default.removeObserver(noticeObserver) }
             timer?.invalidate()
         }
         private func verifyAccess() {
@@ -138,10 +111,6 @@ struct HubReader: UIViewRepresentable {
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme == "academic-preview",
                   let body = message.body as? [String: String] else { return }
-            if body["type"] == "allow-notifications" {
-                Task { try? await ShareAccess.enableNotifications() }
-                return
-            }
             if body["type"] == "export",let name=body["name"],let encoded=body["data"],
                encoded.utf8.count<=90_000_000,let data=Data(base64Encoded:encoded),let window=web?.window {
                 let fileName=String(name.split(separator:"/").last ?? "AcademicHub-export")

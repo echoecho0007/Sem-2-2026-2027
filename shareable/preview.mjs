@@ -146,6 +146,5 @@ function unlock(){
  screen('Unlock Full App',showSettings);
  accessPanel(main,{name:readName()});
 }
-window.__academicOpenAccess=unlock;
 settings.onclick=showSettings;
 if(readName())dashboard();else welcome();
