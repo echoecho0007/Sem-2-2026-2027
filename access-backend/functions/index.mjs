@@ -47,7 +47,7 @@ async function notice(record){
 // request never creates another notice; the stable event ID is used for throttling.
 export const notifyAccess=onDocumentCreated({document:'accessNotices/{event}',retry:false},async event=>{
  const value=event.data?.data();
- if(value)await notice(value);
+ if(value){await notice(value);await event.data.ref.delete();}
 });
 
 export const access=onRequest({cors:false,maxInstances:6,timeoutSeconds:25},async(req,res)=>{

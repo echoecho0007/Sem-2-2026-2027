@@ -31,3 +31,17 @@ An installable iOS build needs a registered bundle ID, a valid Apple signing ide
 ## Validation
 
 Run the Android compile-only and iOS simulator checks in `.github/workflows/crystal-editions-qa.yml`. Run the existing signed-release QA before shipping either edition. A Samsung device is required to confirm the physical S Pen button and profile high-refresh scrolling.
+
+Use `sh ios-shareable/archive.sh` on the provisioned macOS runner. The script requires a matching export options plist and APNs entitlement file from the Apple signing setup. The simulator workflow performs neither archive signing nor export.
+
+The optional Firebase emulator acceptance test uses demo accounts and must run with a demo project, never against production. Start it with:
+
+```sh
+npm --prefix access-backend/functions ci
+ACADEMIC_HUB_MASTER_UID=emulated-harshit \
+ACADEMIC_HUB_CONTENT_BUCKET=demo-academic-hub.appspot.com \
+ACADEMIC_HUB_CONTENT_OBJECT=unused.zip ACADEMIC_HUB_CONTENT_SHA256=unused \
+npx --yes --package firebase-tools@14.27.0 -- firebase emulators:exec \
+  --config access-backend/firebase.json --project demo-academic-hub \
+  --only auth,firestore,functions "node '$PWD/access-backend/functions/emulator.test.mjs'"
+```
