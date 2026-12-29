@@ -9,6 +9,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         edition: [master, shareable]
     steps:
@@ -34,7 +35,18 @@ jobs:
           node tests/practice-calculation.test.mjs
           node tests/access-policy.test.mjs
       - name: Compile and stage
-        run: gradle -p android-pilot -PhubEdition=${{ matrix.edition }} :app:compileDebugJavaWithJavac :app:mergeDebugAssets
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2; do
+            if gradle -p android-pilot -PhubEdition=${{ matrix.edition }} :app:compileDebugJavaWithJavac :app:mergeDebugAssets 2>&1 | tee "$RUNNER_TEMP/crystal-compile.log"; then
+              exit 0
+            fi
+            if [[ "$attempt" == 2 ]] || ! grep -q 'Received status code 429' "$RUNNER_TEMP/crystal-compile.log"; then
+              exit 1
+            fi
+            sleep 35
+          done
         env:
           CI: 'false'
       - if: matrix.edition == 'shareable'
@@ -51,22 +63,6 @@ jobs:
           node tests/short-notes-data.test.mjs
       - if: matrix.edition == 'shareable'
         run: node tests/shareable-preview.test.mjs android-pilot/app/build/generated/shareablePreview
-  ios-compile:
-    runs-on: macos-15
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: |
-          npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 pdfjs-dist@4.10.38
-          node tools/stage-shareable.mjs ios-shareable/PreviewAssets
-          node tests/shareable-assets.test.mjs ios-shareable/PreviewAssets
-          brew install xcodegen
-          cd ios-shareable
-          xcodegen generate
-          xcodebuild -project AcademicHubShareable.xcodeproj -scheme AcademicHub -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
   access-lifecycle:
     runs-on: ubuntu-24.04
     timeout-minutes: 8

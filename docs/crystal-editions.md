@@ -30,7 +30,7 @@ An installable iOS build needs a registered bundle ID, a valid Apple signing ide
 
 ## Validation
 
-Run the Android compile-only and iOS simulator checks in `.github/workflows/crystal-editions-qa.yml`. Run the existing signed-release QA before shipping either edition. A Samsung device is required to confirm the physical S Pen button and profile high-refresh scrolling.
+Run the Android compile-only checks in `.github/workflows/crystal-editions-qa.yml` and the iOS simulator checks in `.github/workflows/crystal-ios-qa.yml`. Run the existing signed-release QA before shipping either edition. A Samsung device is required to confirm the physical S Pen button and profile high-refresh scrolling.
 
 Use `sh ios-shareable/archive.sh` on the provisioned macOS runner. The script requires a matching export options plist and APNs entitlement file from the Apple signing setup. The simulator workflow performs neither archive signing nor export.
 

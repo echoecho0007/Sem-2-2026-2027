@@ -1,0 +1,22 @@
+name: Crystal iOS simulator validation
+on:
+  push:
+    branches: ['development/crystal-editions']
+  workflow_dispatch:
+jobs:
+  ios-compile:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --no-package-lock --ignore-scripts katex@0.16.22 pdfjs-dist@4.10.38
+          node tools/stage-shareable.mjs ios-shareable/PreviewAssets
+          node tests/shareable-assets.test.mjs ios-shareable/PreviewAssets
+          brew install xcodegen
+          cd ios-shareable
+          xcodegen generate
+          xcodebuild -project AcademicHubShareable.xcodeproj -scheme AcademicHub -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
