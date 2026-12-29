@@ -46,4 +46,4 @@ For Android, build both editions using `-PhubEdition=master` or `-PhubEdition=sh
 
 The iOS simulator workflow builds and launches the preview without distribution signing. Use `sh ios-shareable/archive.sh` on a provisioned macOS runner with the appropriate Apple team, profile, signing key and export-options file to produce an installable build.
 
-After the live license test, the Android signing job can run with the repository secret `ACADEMIC_HUB_FIREBASE_PUBLIC_KEY` and repository variable `ACADEMIC_HUB_SIGNED_RELEASE_READY=true`. It verifies each APK against the installed Master signing certificate and checks the Shareable APK's actual bundled assets.
+The Android signing job runs when authorized with `[sign-android]` on the release branch or the repository variable `ACADEMIC_HUB_SIGNED_RELEASE_READY=true`. Its Firebase client identifiers come from the project's generated Android config. A repository secret named `ACADEMIC_HUB_FIREBASE_PUBLIC_KEY` may override that config. The job verifies each APK against the installed Master signing certificate and checks the Shareable APK's bundled assets. Test a live license on the signed APKs before wider distribution.
