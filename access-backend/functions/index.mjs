@@ -50,7 +50,7 @@ export const notifyAccess=onDocumentCreated({document:'accessNotices/{event}',re
  if(value){await notice(value);await event.data.ref.delete();}
 });
 
-export const access=onRequest({cors:false,maxInstances:6,timeoutSeconds:25},async(req,res)=>{
+export async function handleAccess(req,res){
  res.set('Cache-Control','no-store');
  try{
   if(!['GET','POST'].includes(req.method))throw new AccessError(405,'Method unavailable.');
@@ -137,4 +137,6 @@ export const access=onRequest({cors:false,maxInstances:6,timeoutSeconds:25},asyn
   console.error('Access service',error?.code??error?.name);
   return res.status(503).json({message:'Access service temporarily unavailable.'});
  }
-});
+}
+
+export const access=onRequest({cors:false,maxInstances:6,timeoutSeconds:25},handleAccess);

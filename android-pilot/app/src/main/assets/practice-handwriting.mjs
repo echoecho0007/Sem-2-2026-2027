@@ -166,7 +166,12 @@ export function workspace(host,{id,settings,onActivate,onError,stylusEraser,onIn
   const samples=points(ev),p=samples.at(-1),a=active;
   const tool=a.adjust??toolFor(ev,a.pref);
   if(tool!==a.tool){
-   if(a.stroke)path(a.stroke);
+   // A button press immediately after tip contact must not leave a pen dot.
+   if(tool==='eraser'&&a.stroke?.points.length===1){
+    record.strokes=record.strokes.filter(stroke=>stroke!==a.stroke);
+    nodes.get(a.stroke.id)?.remove();nodes.delete(a.stroke.id);
+    a.changed=record.height!==a.before.height||record.strokes.some((stroke,i)=>stroke!==a.before.strokes[i])||record.strokes.length!==a.before.strokes.length;
+   }else if(a.stroke)path(a.stroke);
    a.stroke=null;a.tool=tool;a.last=samples[0];
    // A barrel-button release can fire a stationary pointermove.
    if(tool==='pen')return;

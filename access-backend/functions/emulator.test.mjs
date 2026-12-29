@@ -1,14 +1,30 @@
 import assert from 'node:assert/strict';
-import {initializeApp,deleteApp} from 'firebase-admin/app';
+import {getApp,deleteApp} from 'firebase-admin/app';
+import {createServer} from 'node:http';
+import {handleAccess} from './index.mjs';
 import {getAuth} from 'firebase-admin/auth';
 
 const projectId='demo-academic-hub';
 const localHost=process.env.FIREBASE_AUTH_EMULATOR_HOST;
 if(!/^127\.0\.0\.1:\d+$/.test(localHost??'')||process.env.ACADEMIC_HUB_MASTER_UID!=='emulated-harshit')
  throw Error('Use only the isolated Academic Hub Firebase emulator.');
-const app=initializeApp({projectId});
+const app=getApp();
+assert.equal(process.env.GCLOUD_PROJECT,projectId);
 const auth=getAuth(app);
-const api='http://127.0.0.1:5001/'+projectId+'/us-central1/access';
+// Exercise the production HTTP handler against real Auth and Firestore
+// emulators. The tiny adapter avoids Functions emulator domain sockets.
+const server=createServer(async(req,res)=>{
+ const u=new URL(req.url,'http://127.0.0.1');
+ const chunks=[];for await(const chunk of req)chunks.push(chunk);
+ const rawBody=Buffer.concat(chunks);
+ const request={method:req.method,path:u.pathname,query:Object.fromEntries(u.searchParams),
+  rawBody,body:rawBody.length?JSON.parse(rawBody):{},get:name=>req.headers[name.toLowerCase()]};
+ const response={set:(name,value)=>res.setHeader(name,value),status:code=>{res.statusCode=code;return response},
+  json:value=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify(value))}};
+ await handleAccess(request,response);
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const api='http://127.0.0.1:'+server.address().port;
 const seed=Date.now().toString(36);
 const password='OfflineTest!'+seed;
 async function account(uid,emailVerified=true){
@@ -56,4 +72,4 @@ try{
  assert.equal((await call('/content',denied))[0],403);
  assert.equal((await call('/status',viewer))[1].status,'approved');
  console.log('Firebase emulator: verified sessions, duplicate requests, sole administrator, approval, denial, revocation and restoration passed.');
-}finally{await deleteApp(app)}
+}finally{await deleteApp(app);server.closeAllConnections();server.close()}

@@ -34,14 +34,8 @@ Run the Android compile-only and iOS simulator checks in `.github/workflows/crys
 
 Use `sh ios-shareable/archive.sh` on the provisioned macOS runner. The script requires a matching export options plist and APNs entitlement file from the Apple signing setup. The simulator workflow performs neither archive signing nor export.
 
-The optional Firebase emulator acceptance test uses demo accounts and must run with a demo project, never against production. Start it with:
+The Firebase acceptance test uses the production HTTP handler with isolated demo Auth and Firestore emulators. It never connects to production. Start it with `sh tools/test-access-emulator.sh`.
 
-```sh
-npm --prefix access-backend/functions ci
-ACADEMIC_HUB_MASTER_UID=emulated-harshit \
-ACADEMIC_HUB_CONTENT_BUCKET=demo-academic-hub.appspot.com \
-ACADEMIC_HUB_CONTENT_OBJECT=unused.zip ACADEMIC_HUB_CONTENT_SHA256=unused \
-npx --yes --package firebase-tools@14.27.0 -- firebase emulators:exec \
-  --config access-backend/firebase.json --project demo-academic-hub \
-  --only auth,firestore,functions "node '$PWD/access-backend/functions/emulator.test.mjs'"
-```
+Create the private authorized ZIP with `python3 tools/pack-authorized-content.py <merged-Master-assets> <fresh-output.zip>` and configure the printed digest on the server. The script accepts the merged assets from the verified Master build only. The Shareable APK and IPA must use the generated preview stage and never ingest this ZIP at build time.
+
+For Android signing, use the same version code greater than the installed Master code for both builds, and keep the persistent signing environment enabled. Run the validated `assembleDebug` target once per edition using `-PhubEdition=master` or `-PhubEdition=shareable`. The output directories are shared, so save and verify the Master APK before building Shareable. The existing persistent-key guard rejects an unsigned or randomly signed release. Verify both certificates, package IDs, version codes and content inventories before release.
