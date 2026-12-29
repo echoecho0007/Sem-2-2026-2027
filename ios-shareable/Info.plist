@@ -7,6 +7,13 @@
  <key>CFBundlePackageType</key><string>APPL</string>
  <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
  <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+ <key>HubFirebasePublicKey</key><string>$(ACADEMIC_HUB_FIREBASE_PUBLIC_KEY)</string>
+ <key>HubAccessAPI</key><string>$(ACADEMIC_HUB_ACCESS_API)</string>
+ <key>HubFirebaseAppID</key><string>$(ACADEMIC_HUB_FIREBASE_IOS_ID)</string>
+ <key>HubFirebaseProjectID</key><string>$(ACADEMIC_HUB_FIREBASE_PROJECT_ID)</string>
+ <key>HubFirebaseSenderID</key><string>$(ACADEMIC_HUB_FIREBASE_SENDER_ID)</string>
+ <key>FirebaseMessagingAutoInitEnabled</key><false/>
+ <key>FirebaseAppDelegateProxyEnabled</key><false/>
  <key>UILaunchScreen</key><dict/>
  <key>UISupportedInterfaceOrientations</key><array>
   <string>UIInterfaceOrientationPortrait</string>

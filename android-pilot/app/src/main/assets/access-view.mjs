@@ -23,7 +23,7 @@ function add(parent,tag,text){
 function action(parent,label,fn){
  const b=add(parent,'button',label);b.type='button';b.onclick=fn;return b;
 }
-export function accessPanel(container,{master=false,name='' }={}){
+export function accessPanel(container,{master=false,name='',notice=null }={}){
  const root=add(container,'section');
  root.className='access-panel';
  if(master)add(root,'p','Harshit · Administrator sign-in');
@@ -66,6 +66,18 @@ export function accessPanel(container,{master=false,name='' }={}){
   if(master){
    if(!status.administrator){form.hidden=false;message.textContent='This account has no administrator access.';return}
    message.textContent='Signed in as Harshit.';
+   if(globalThis.AcademicAccess?.notificationsConfigured?.())action(view,'Enable access notifications',()=>globalThis.AcademicAccess.enableNotifications());
+   if(notice?.uid){
+    const focused=await call('requestDetail',{uid:notice.uid});
+    const card=add(view,'article');
+    add(card,'strong',focused.name);
+    add(card,'p',statusLabels[focused.status]+' · '+focused.platform);
+    if(focused.status==='pending'&&['approve','deny'].includes(notice.decision)){
+     action(card,'Confirm '+labels[notice.decision].toLowerCase(),()=>run(async()=>{
+      await call('decision',{uid:focused.uid,decision:notice.decision});notice=null;await refresh();
+     }));
+    }
+   }
    const toolbar=add(view,'div');
    for(const state of ['pending','approved','denied','revoked']){
     const filter=action(toolbar,statusLabels[state],()=>run(async()=>{currentState=state;records=[];cursor=null;await loadRequests(list,search,more)}));
@@ -79,6 +91,7 @@ export function accessPanel(container,{master=false,name='' }={}){
    return;
   }
   message.textContent=statusLabels[status.status]??'Not requested';
+  if(globalThis.AcademicAccess?.notificationsConfigured?.())action(view,'Enable access notifications',()=>globalThis.AcademicAccess.enableNotifications());
   if(status.status==='approved'&&globalThis.AcademicAccess?.edition?.()==='shareable'){
    action(view,'Download full app content',()=>run(async()=>{message.textContent='Downloading course content…';await call('download')}));
   }

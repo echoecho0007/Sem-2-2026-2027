@@ -2,6 +2,7 @@ import {catalog} from './preview-catalog.mjs';
 import {equation,smartProse} from './math.mjs';
 import {installSystemTheme} from './theme.mjs';
 import {applyNotesTheme} from './notes-theme.mjs';
+import {mountDiagram} from './notes-diagrams.mjs';
 import {accessPanel} from './access-view.mjs';
 
 installSystemTheme();
@@ -75,7 +76,11 @@ async function openChapter(course,section,chapter){
   if(chapter.source.endsWith('.pdf')){
    const pdfjs=await import('./pdfjs/pdf.mjs');
    pdfjs.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.mjs',import.meta.url).href;
-   const loader=pdfjs.getDocument({url:chapter.source,isEvalSupported:false});
+   const loader=pdfjs.getDocument({
+    url:new URL(chapter.source,import.meta.url).href,isEvalSupported:false,
+    cMapPacked:true,cMapUrl:new URL('./pdfjs/cmaps/',import.meta.url).href,
+    standardFontDataUrl:new URL('./pdfjs/standard_fonts/',import.meta.url).href
+   });
    cleanup=()=>void loader.destroy();
    const pdf=await loader.promise;
    if(current!==epoch)return;
@@ -105,7 +110,24 @@ function renderBlock(parent,block){
  if(block.kind==='math'){equation(block.value,parent);return}
  if(block.kind==='table'&&Array.isArray(block.rows)){
   const table=add(parent,'table');
-  block.rows.forEach((row,i)=>{const tr=add(table,'tr');for(const cell of row)smartProse(String(cell??''),add(tr,i?'td':'th'))});
+  block.rows.forEach((row,i)=>{
+   const tr=add(table,'tr');
+   for(const cell of row){
+    const td=add(tr,i?'td':'th');
+    if(cell?.kind==='math')equation(cell.value,td,false);
+    else smartProse(String(cell?.value??cell??''),td);
+   }
+  });
+  return;
+ }
+ if(block.kind==='diagram'){
+  mountDiagram(block.diagram,parent,(tag,value,target)=>add(target,tag,value),block.value);
+  return;
+ }
+ if(block.kind==='visual'||block.kind==='figure-title'){
+  const figure=add(parent,'figure');
+  if(block.svg)add(figure,'div').innerHTML=block.svg; // Generated from the packaged chapter figure spec.
+  if(block.value)smartProse(block.value,add(figure,'figcaption'));
   return;
  }
  if(block.kind==='component')for(const child of block.blocks??[])renderBlock(parent,child);
@@ -129,5 +151,6 @@ function unlock(){
  screen('Unlock Full App',showSettings);
  accessPanel(main,{name:readName()});
 }
+window.__academicOpenAccess=unlock;
 settings.onclick=showSettings;
 if(readName())dashboard();else welcome();

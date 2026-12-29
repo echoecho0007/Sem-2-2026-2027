@@ -150,7 +150,11 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   paper.style.width=Math.max(1,width)*zoom+'px';paper.style.setProperty('--paper-width',Math.max(1,width)*zoom+'px');
  }
  function persist(){
-  if(questionPdf||solutionPdf)put(posKey,{left:viewport.scrollLeft,top:viewport.scrollTop,zoom});
+  if(questionPdf||solutionPdf)put(posKey,{
+   left:hiddenPaperAnchor?hiddenPaperAnchor.paperX*zoom-hiddenPaperAnchor.x:viewport.scrollLeft,
+   top:hiddenPaperAnchor?hiddenPaperAnchor.paperY*zoom-hiddenPaperAnchor.y:viewport.scrollTop,
+   zoom
+  });
  }
  function report(error){if(!disposed){status.textContent=error.message??String(error);status.setAttribute('role','alert')}}
  // Only the mount for the official solutions route loads the answer PDF up front.

@@ -1,12 +1,19 @@
 package in.academichub.pilot;
 
-import android.content.Context;
+import android.Manifest;
+import android.app.Activity;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.content.SharedPreferences;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
+
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.FirebaseOptions;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 import org.json.JSONObject;
 
@@ -28,6 +35,7 @@ import javax.net.ssl.HttpsURLConnection;
  * Credentials go directly to Firebase Auth; the refresh token stays in the native keystore envelope.
  */
 final class AccessBridge {
+    private final Activity activity;
     private final WebView web;
     private final SharedPreferences preferences;
     private final EntitledContent content;
@@ -37,14 +45,59 @@ final class AccessBridge {
     private static final String ALIAS = "academic-hub-account";
     private static final String TOKEN = "account.refresh";
 
-    AccessBridge(Context context, WebView web) {
-        this.web = web;
+    AccessBridge(Activity context, WebView web) {
+        activity = context;this.web = web;
         preferences = context.getSharedPreferences("academic-account", Context.MODE_PRIVATE);
         content = new EntitledContent(context);
+        if(notificationsConfigured() && FirebaseApp.getApps(context).isEmpty()){
+            FirebaseApp.initializeApp(context,new FirebaseOptions.Builder()
+                .setApplicationId(BuildConfig.FIREBASE_APP_ID).setProjectId(BuildConfig.FIREBASE_PROJECT_ID)
+                .setGcmSenderId(BuildConfig.FIREBASE_SENDER_ID).setApiKey(BuildConfig.FIREBASE_PUBLIC_KEY).build());
+        }
     }
 
     @JavascriptInterface public boolean configured() {
         return !BuildConfig.FIREBASE_PUBLIC_KEY.isEmpty() && !BuildConfig.ACCESS_API.isEmpty();
+    }
+
+    @JavascriptInterface public boolean notificationsConfigured() {
+        return configured() && !BuildConfig.FIREBASE_APP_ID.isEmpty() && !BuildConfig.FIREBASE_PROJECT_ID.isEmpty()
+                && !BuildConfig.FIREBASE_SENDER_ID.isEmpty();
+    }
+
+    @JavascriptInterface public void enableNotifications() {
+        if (!notificationsConfigured() || preferences.getString(TOKEN, "").isEmpty()) return;
+        activity.runOnUiThread(() -> {
+            if (Build.VERSION.SDK_INT >= 33 && activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                activity.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},27);
+            else registerNotifications();
+        });
+    }
+
+    void registerNotifications() {
+        if(!notificationsConfigured() || !FirebaseMessaging.getInstance().isAutoInitEnabled()) {
+            if(!notificationsConfigured())return;
+            FirebaseMessaging.getInstance().setAutoInitEnabled(true);
+        }
+        FirebaseMessaging.getInstance().getToken().addOnSuccessListener(token -> {
+            if(background.isShutdown())return;
+            background.execute(()->{
+                try{
+                    request(BuildConfig.ACCESS_API + "/device",new JSONObject().put("token",token),refresh(),null);
+                    preferences.edit().putString("notification.device",token).apply();
+                }catch(Exception ignored){}
+            });
+        });
+    }
+
+    private void removeNotifications() {
+        String token=preferences.getString("notification.device","");
+        if(!token.isEmpty()) {
+            try{request(BuildConfig.ACCESS_API + "/device/remove",new JSONObject().put("token",token),refresh(),null);}
+            catch(Exception unavailable) { if(notificationsConfigured()) FirebaseMessaging.getInstance().deleteToken(); }
+        }
+        preferences.edit().remove("notification.device").apply();
+        if(notificationsConfigured())FirebaseMessaging.getInstance().setAutoInitEnabled(false);
     }
 
     @JavascriptInterface public String edition() { return BuildConfig.HUB_EDITION; }
@@ -65,7 +118,7 @@ final class AccessBridge {
                 if (!content.refresh(status.optString("uid"), "approved".equals(status.optString("status")))) showPreview();
             } catch (AccessFailure denied) {
                 // An explicit access error from the service ends the local grant.
-                if (denied.status == 401 || denied.status == 403) { content.disable(); showPreview(); }
+                if (denied.status == 400 || denied.status == 401 || denied.status == 403) { content.disable(); showPreview(); }
             } catch (Exception unavailable) {
                 if (!content.resume()) showPreview();
             }
@@ -104,6 +157,7 @@ final class AccessBridge {
             case "signUp":
                 return signIn(input, "signUp".equals(action));
             case "signOut":
+                removeNotifications();
                 preferences.edit().remove(TOKEN).apply();
                 content.disable();showPreview();
                 return new JSONObject();
@@ -127,6 +181,9 @@ final class AccessBridge {
                 String url = BuildConfig.ACCESS_API + "/requests?status=" + encode(input.getString("status"));
                 if (!input.isNull("cursor")) url += "&cursor=" + encode(input.getString("cursor"));
                 return request(url, null, refresh(), null);
+            case "requestDetail":
+                requireMasterEdition();
+                return request(BuildConfig.ACCESS_API + "/request-detail?uid=" + encode(input.getString("uid")), null, refresh(), null);
             case "decision":
                 requireMasterEdition();
                 return request(BuildConfig.ACCESS_API + "/decision",

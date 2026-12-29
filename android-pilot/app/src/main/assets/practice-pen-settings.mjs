@@ -86,7 +86,8 @@ export function penSettings(panel,button,prefs,save,signal){
  for(let i=0;i<palette.length;i+=8){
   const row=add('div',track,{className:'practice-pen-palette-page'});
   for(const value of palette.slice(i,i+8))swatch(row,value);
-  const dot=add('button',dots,{type:'button',onclick:()=>track.scrollTo({left:row.offsetLeft,behavior:'smooth'})});
+  const pageIndex=pages.length;
+  const dot=add('button',dots,{type:'button',onclick:()=>track.scrollTo({left:track.clientWidth*pageIndex,behavior:'smooth'})});
   dot.setAttribute('aria-label','Colour palette '+(pages.length+1));
   pages.push(dot);
  }

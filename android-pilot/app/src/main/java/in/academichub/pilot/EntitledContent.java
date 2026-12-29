@@ -2,7 +2,6 @@ package in.academichub.pilot;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.os.Build;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;

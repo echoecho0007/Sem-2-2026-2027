@@ -40,6 +40,16 @@ jobs:
         run: node tests/shareable-assets.test.mjs android-pilot/app/build/generated/shareablePreview
       - if: matrix.edition == 'master'
         run: node tests/android-runtime-assets.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - if: matrix.edition == 'master'
+        run: |
+          node tests/crystal-layout.test.mjs
+          node tests/practice-refinement.test.mjs
+          node tests/practice-studio.test.mjs
+          AH_FINAL_RELEASE=1 node tests/practice-studio-release.test.mjs
+          node tests/short-notes-data.test.mjs
+      - if: matrix.edition == 'shareable'
+        run: node tests/shareable-preview.test.mjs android-pilot/app/build/generated/shareablePreview
   ios-compile:
     runs-on: macos-15
     timeout-minutes: 20

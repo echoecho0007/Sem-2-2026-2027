@@ -28,7 +28,7 @@ import {previewDocument} from './document-preview.mjs';
 import {attendance} from './attendance-center.mjs';
 import {simpleAttendance} from './attendance-simple.mjs';
 const courseTitles={AML2050:'Applied Mathematics for Engineers',AML2060:'Experimental Methods',AML2070:'Biomechanics',AML2080:'Heat Transfer',AMP2090:'Experiments in Solid and Fluid Mechanics',ELL1000:'Introduction to Electrical Engineering',PYL1002:'Waves and Oscillations'};
-let attendanceAdvanced=false;
+let attendanceAdvanced=false,pendingAccessNotice=null;
 import {schedule,statistics,localDate} from './attendance-core.mjs';
 import {visualization} from './visualizations.mjs';
 const main=document.querySelector('#main'),nav=document.querySelector('#nav');let key=course.code.toLowerCase()+':';
@@ -200,7 +200,9 @@ if(page==='Settings'){e('h1','Reading preferences');
 if(globalThis.AcademicAccess?.configured?.()){
  const access=e('details',undefined,main),master=globalThis.AcademicAccess.edition?.()==='master';
  e('summary',master?'Administrator sign-in':'Unlock Full App',access);
- access.addEventListener('toggle',()=>{if(access.open&&!access.querySelector('.access-panel'))accessPanel(access,{master,name:localStorage.getItem('academic:display-name')??''})});
+ const notice=pendingAccessNotice;pendingAccessNotice=null;
+ access.addEventListener('toggle',()=>{if(access.open&&!access.querySelector('.access-panel'))accessPanel(access,{master,notice,name:localStorage.getItem('academic:display-name')??''})});
+ if(notice)access.open=true;
 }
 let p=card();p.className='settings-panel';e('h2','Appearance',p);const layout=e('fieldset',undefined,p);layout.className='orientation-preference';
 e('legend','Display orientation',layout);
@@ -213,6 +215,7 @@ for(const [value,label] of [['portrait','Portrait'],['landscape','Landscape']]){
 }
 let size=e('input',undefined,p);size.type='range';size.min=14;size.max=24;size.value=get('fontSize',16);e('p','Reading font size',p);size.oninput=()=>{put('fontSize',Number(size.value));document.documentElement.style.fontSize=size.value+'px'};e('small','Light and dark appearance follow your device setting automatically.',p);let settings=card();settings.className='settings-panel';e('h2','Course information',settings);let info=get('courseInfo',{});let professor=e('input',undefined,settings);professor.placeholder='Instructor name (optional)';professor.value=info.professor||'';let timing=e('input',undefined,settings);timing.placeholder='Timetable description (optional)';timing.value=info.timing||'';button('Save course information',()=>put('courseInfo',{...info,professor:professor.value,timing:timing.value}),settings);let cover=e('input',undefined,settings);cover.type='file';cover.accept='image/*';button('Set cover',safe(async()=>{if(!cover.files[0])return;let f=cover.files[0];if(!f.type.startsWith('image/')||f.size>1024*1024)throw Error('Choose an image under 1 MB');let data='data:'+f.type+';base64,'+await fileBase64(f);put('courseInfo',{...get('courseInfo',{}),cover:data});}),settings);let data=card();data.className='settings-panel';e('h2','Local data backup',data);e('p','Export attendance, progress, annotations, saved answers and documents. Restore merges records with matching identifiers.',data);button('Export backup',safe(backup),data);let f=e('input',undefined,data);f.type='file';f.accept='.json,application/json';button('Restore backup',safe(async()=>{if(f.files[0])await restore(f.files[0])}),data);}
 }
+window.__academicOpenAccess=(uid,decision)=>{pendingAccessNotice={uid,decision};navigate('Settings',{dir:'none'})};
 window.academicBack=()=>{if(window.__academicCloseViewer?.())return true;if(window.__academicCloseSearch?.())return true;if(closeHubDialog())return true;if(drawer.open){closeDrawer(true);return true}if(page==='Attendance'&&attendanceAdvanced&&returnTo!=='Schedule'){attendanceAdvanced=false;mountedKey=navKey=scrollKeyNow();render();return true}if(page==='Practice'&&practiceSheets[course.code]&&(practiceOpen!==null||practicePersonal)){navigate('Practice');return true}if(page==='Revision'&&revOpen!==null&&revisions[course.code]){revOpen=null;navigate('Revision');return true}if(page==='Notes'&&(course.notes?n2open!==null:selected!==null)){selected=null;n2open=null;navigate('Notes');return true}if(page==='Notes'||['Tutorials','Practice','PracticeProblems','Formulas','Revision','Materials','Visuals','Analysis'].includes(page)){navigate('Course');return true}if(page==='Attendance'){navigate(returnTo==='Course'?'Course':'Home');return true}if(page!=='Home'){navigate('Home');return true}return false};let scrollFrame=0,saveReadingTimer=0,pendingReading=null;
 function flushReading(){clearTimeout(saveReadingTimer);if(pendingReading){const {storageKey,y}=pendingReading;localStorage.setItem(storageKey,JSON.stringify(y));pendingReading=null}}
 window.addEventListener('pagehide',flushReading);

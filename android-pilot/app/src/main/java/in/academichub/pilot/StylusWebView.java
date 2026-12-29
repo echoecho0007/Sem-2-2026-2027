@@ -9,6 +9,7 @@ import android.webkit.WebView;
 /** Publishes the physical eraser state while forwarding every event to WebView. */
 final class StylusWebView extends WebView {
     private volatile boolean eraser;
+    private boolean stylusKeyHeld;
     private static final int BARREL_BUTTONS = MotionEvent.BUTTON_STYLUS_PRIMARY
             | MotionEvent.BUTTON_STYLUS_SECONDARY | MotionEvent.BUTTON_SECONDARY;
 
@@ -53,7 +54,7 @@ final class StylusWebView extends WebView {
                         || (event.getButtonState() & BARREL_BUTTONS & ~changed) != 0;
             }
         }
-        publishEraser(inverted || pressed);
+        publishEraser(inverted || pressed || stylusKeyHeld);
     }
 
     @Override public boolean dispatchTouchEvent(MotionEvent event) {
@@ -71,8 +72,17 @@ final class StylusWebView extends WebView {
         return super.dispatchGenericMotionEvent(event);
     }
 
+    boolean handleStylusKey(android.view.KeyEvent event) {
+        final int key = event.getKeyCode();
+        if (key != android.view.KeyEvent.KEYCODE_STYLUS_BUTTON_PRIMARY
+                && key != android.view.KeyEvent.KEYCODE_STYLUS_BUTTON_SECONDARY) return false;
+        stylusKeyHeld = event.getAction() == android.view.KeyEvent.ACTION_DOWN && !event.isCanceled();
+        publishEraser(stylusKeyHeld);
+        return true;
+    }
+
     @Override public void onWindowFocusChanged(boolean hasWindowFocus) {
-        if (!hasWindowFocus) publishEraser(false);
+        if (!hasWindowFocus) { stylusKeyHeld=false; publishEraser(false); }
         super.onWindowFocusChanged(hasWindowFocus);
     }
 }

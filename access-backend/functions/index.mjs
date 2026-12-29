@@ -36,9 +36,10 @@ async function notice(record){
  const pending=record.status==='pending';
  const result=await getMessaging().sendEachForMulticast({
   tokens:devices.docs.map(doc=>doc.get('token')),
-  notification:pending?{title:'New access request',body:record.name+' has requested full access to Academic Hub.'}:
-   {title:'Academic Hub access',body:'Your access status is '+record.status+'.'},
-  data:pending?{screen:'access-management',requestUid:record.uid}:{screen:'unlock',status:record.status}
+  android:{priority:'high'},
+  apns:{payload:{aps:{alert:pending?{title:'New access request',body:record.name+' has requested full access to Academic Hub.'}:
+   {title:'Academic Hub access',body:'Your access status is '+record.status+'.'}}}},
+  data:pending?{screen:'access-management',requestUid:record.uid,name:record.name}:{screen:'unlock',status:record.status}
  });
  await Promise.all(result.responses.map((item,i)=>['messaging/registration-token-not-registered','messaging/invalid-registration-token'].includes(item.error?.code)?devices.docs[i].ref.delete():null));
 }
@@ -86,6 +87,14 @@ export const access=onRequest({cors:false,maxInstances:6,timeoutSeconds:25},asyn
    const records=await query.get();
    return res.json({records:records.docs.map(doc=>doc.data()),next:records.size===50?records.docs.at(-1).id:null});
   }
+  if(req.method==='GET'&&route==='/request-detail'){
+   if(!isMaster(user,adminUid))throw new AccessError(403,'Administrator access required.');
+   const id=req.query.uid;
+   if(typeof id!=='string'||!uidPattern.test(id))throw new AccessError(400,'Invalid account.');
+   const record=(await requests.doc(id).get()).data();
+   if(!record)throw new AccessError(404,'Access request unavailable.');
+   return res.json(record);
+  }
   if(req.method==='POST'&&route==='/decision'){
    requireMaster(user,adminUid,now);
    const target=req.body?.uid,decision=req.body?.decision;
@@ -100,10 +109,11 @@ export const access=onRequest({cors:false,maxInstances:6,timeoutSeconds:25},asyn
    });
    return res.json(result);
   }
-  if(req.method==='POST'&&route==='/device'){
+  if(req.method==='POST'&&['/device','/device/remove'].includes(route)){
    const token=req.body?.token;
    if(typeof token!=='string'||token.length<30||token.length>512||!/^[-\w:]+$/.test(token))throw new AccessError(400,'Invalid device token.');
    const id=createHash('sha256').update(token).digest('hex');
+   if(route==='/device/remove'){await tokens(uid).doc(id).delete();return res.json({registered:false});}
    await db.runTransaction(async tx=>{
     const recent=await tx.get(tokens(uid).orderBy('updatedAt','desc').limit(8));
     if(recent.docs.some(doc=>doc.id===id))return;
