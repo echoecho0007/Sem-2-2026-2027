@@ -168,7 +168,7 @@ struct HubReader: UIViewRepresentable {
                     if let data=try? JSONSerialization.data(withJSONObject:result),
                        let json=String(data:data,encoding:.utf8) {
                         let safe=json.replacingOccurrences(of:"\u{2028}",with:"\\u2028").replacingOccurrences(of:"\u{2029}",with:"\\u2029")
-                        web?.evaluateJavaScript("window.__academicAccessReply?.('"+id+"',"+safe+")")
+                        _ = try? await web?.evaluateJavaScript("window.__academicAccessReply?.('"+id+"',"+safe+")")
                     }
                     if result["error"]==nil {
                         if operation=="download" { load(full:true) }

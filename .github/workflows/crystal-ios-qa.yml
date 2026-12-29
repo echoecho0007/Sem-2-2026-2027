@@ -19,4 +19,25 @@ jobs:
           brew install xcodegen
           cd ios-shareable
           xcodegen generate
-          xcodebuild -project AcademicHubShareable.xcodeproj -scheme AcademicHub -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project AcademicHubShareable.xcodeproj -scheme AcademicHub -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/ah-ios" CODE_SIGNING_ALLOWED=NO build
+      - name: Launch the offline preview on a simulator
+        timeout-minutes: 5
+        run: |
+          device=$(xcrun simctl list devices available --json | python3 -c 'import json,sys; devices=json.load(sys.stdin)["devices"]; print(next((d["udid"] for group in devices.values() for d in group if d["name"].startswith("iPhone") and d["isAvailable"]), ""))')
+          if [[ -z "$device" ]]; then
+            echo "No iPhone simulator runtime is installed on this runner."
+            exit 0
+          fi
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl status_bar "$device" override --time "10:09"
+          xcrun simctl install "$device" "$RUNNER_TEMP/ah-ios/Build/Products/Debug-iphonesimulator/Academic Hub.app"
+          xcrun simctl launch "$device" in.academichub.shareable
+          sleep 4
+          mkdir -p ios-qa
+          xcrun simctl io "$device" screenshot ios-qa/preview-onboarding.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AcademicHub-iOS-Simulator-QA
+          path: ios-qa/
+          if-no-files-found: ignore
