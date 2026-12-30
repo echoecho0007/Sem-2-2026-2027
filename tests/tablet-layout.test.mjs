@@ -108,8 +108,8 @@ try{
  await page.emulateMedia({colorScheme:'light'});
  await qa.open('AML2080');await qa.chapter(1);
  await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
- await page.locator('.notes-diagram').first().waitFor();
- assert.equal(await page.locator('.notes-diagram').first().evaluate(node=>getComputedStyle(node).backgroundColor),'rgba(0, 0, 0, 0)');
+ await page.locator('.notes-diagram, .notes-visual.has-figure').first().waitFor();
+ assert.equal(await page.locator('.notes-diagram, .notes-visual.has-figure').first().evaluate(node=>getComputedStyle(node).backgroundColor),'rgba(0, 0, 0, 0)');
  await screenshot('learning-studio-light');
  assert.deepEqual(qa.errors,[]);
  console.log('Responsive shell, seven course readers, topic rail, Practice split and synthetic native stylus transitions passed.');
