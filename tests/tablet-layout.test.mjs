@@ -54,9 +54,9 @@ try{
    assert(collapsed.width>opened.width+150,'Collapsing the topics frees the reading width');
    await nav.locator('summary').click();
   }
-  const surfaces=await page.locator('.chat-reply :is(.notes-diagram,.notes-visual,.book-figure,figure img,.notes-math)').evaluateAll(nodes=>
-   nodes.map(node=>[getComputedStyle(node).backgroundColor,getComputedStyle(node).backgroundImage]));
-  assert(surfaces.every(([color,image])=>color==='rgba(0, 0, 0, 0)'&&image==='none'),course+' has a boxed reading surface');
+  const prose=await page.locator('.chat-reply :is(.studio-topic>p,.notes-math,.equation)').evaluateAll(nodes=>
+   nodes.filter(node=>!node.closest('[data-gallery]')).map(node=>[getComputedStyle(node).backgroundColor,getComputedStyle(node).backgroundImage]));
+  assert(prose.every(([color,image])=>color==='rgba(0, 0, 0, 0)'&&image==='none'),course+' has boxed prose or equations');
  }
  await qa.open('AML2050');
  for(const screen of ['Tutorials','Formula sheets','Attendance','Settings','Short notes','Practice sheets']){
@@ -108,8 +108,9 @@ try{
  await page.emulateMedia({colorScheme:'light'});
  await qa.open('AML2080');await qa.chapter(1);
  await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
- await page.locator('.notes-diagram, .notes-visual.has-figure').first().waitFor();
- assert.equal(await page.locator('.notes-diagram, .notes-visual.has-figure').first().evaluate(node=>getComputedStyle(node).backgroundColor),'rgba(0, 0, 0, 0)');
+ const figure=page.locator('[data-gallery=figure]').first();
+ await figure.waitFor();
+ assert.equal(await figure.evaluate(node=>getComputedStyle(node).backgroundColor),'rgba(246, 248, 251, 0.96)','A light gallery protects the labels from the artwork');
  await screenshot('learning-studio-light');
  assert.deepEqual(qa.errors,[]);
  console.log('Responsive shell, seven course readers, topic rail, Practice split and synthetic native stylus transitions passed.');

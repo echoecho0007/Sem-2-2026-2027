@@ -77,6 +77,22 @@ try{
  await viewer.waitFor({state:'detached'});
  assert.equal(Math.round(await page.evaluate(()=>scrollY)),Math.round(y));
  assert(await button.evaluate(n=>n===document.activeElement));
+ await page.setViewportSize({width:393,height:852});
+ await button.click();await viewer.waitFor();
+ const cdp=await qa.ctx.newCDPSession(page);
+ const touch=(type,points)=>cdp.send('Input.dispatchTouchEvent',{
+  type,touchPoints:points.map(([x,y,id])=>({x,y,id}))
+ });
+ await touch('touchStart',[[150,300,1],[230,300,2]]);
+ await touch('touchMove',[[93,300,1],[290,300,2]]);
+ await touch('touchEnd',[]);
+ assert(await viewer.locator('.dv-stage').evaluate(n=>new DOMMatrix(getComputedStyle(n).transform).a>1.25),'pinch zoom');
+ await page.keyboard.press('0');
+ await touch('touchStart',[[180,300,1]]);
+ await touch('touchMove',[[180,363,1]]);
+ await touch('touchMove',[[180,472,1]]);
+ await touch('touchEnd',[]);
+ await viewer.waitFor({state:'detached'});
  assert.deepEqual(qa.errors,[]);
  console.log('Heat Transfer energy labels, cached diagrams, layered backgrounds, compact/tablet screens and expanded viewer passed.');
 }finally{await qa.close()}
