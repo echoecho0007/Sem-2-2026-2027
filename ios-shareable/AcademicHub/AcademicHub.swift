@@ -198,7 +198,8 @@ final class PreviewAssetLoader: NSObject, WKURLSchemeHandler {
             switch relative {
             case "crystal.css", "access-view.mjs", "course-cards.mjs":
                 file = resources.appendingPathComponent("PreviewAssets/" + relative)
-            case "pilot.mjs", "practice-studio.mjs", "practice-gaps.mjs":
+            case "pilot.mjs", "practice-studio.mjs", "practice-gaps.mjs", "notes-studio.mjs", "learning-studio.mjs",
+                 "chapter-topics.mjs", "practice-landscape.mjs", "practice-pen-settings.mjs", "practice-handwriting.mjs":
                 file = resources.appendingPathComponent("PreviewAssets/entitled-ui/" + relative)
             default:
                 break

@@ -18,6 +18,9 @@ export function practiceLandscape({viewport,header,signal,get,put,onLayout,onRes
  const empty=document.createElement('p');empty.textContent='Select Solution below a question to write here.';scroll.append(empty);
  shell.append(divider,pane);
  const toggle=document.createElement('button');
+ const questions=document.createElement('button');
+ questions.type='button';questions.hidden=true;questions.className='practice-questions-full';
+ header.append(questions);
  toggle.type='button';toggle.className='practice-split-toggle';toggle.hidden=true;header.append(toggle);
  let inline=get('practice:landscape-inline',false),width=Number(get('practice:split-width',50))||50;
  let current=null,placeholder=null,drag=null,frame=0;
@@ -38,10 +41,23 @@ export function practiceLandscape({viewport,header,signal,get,put,onLayout,onRes
   shell.classList.toggle('practice-write-full',value);expand.textContent=value?'Split view':'Full width';
   expand.setAttribute('aria-pressed',String(value));
  }
- expand.onclick=()=>onLayout(()=>full(!shell.classList.contains('practice-write-full')));
+ function questionFull(value){
+  shell.classList.toggle('practice-question-full',value);
+  questions.textContent=value?'Show Solution':'Full questions';
+  questions.setAttribute('aria-pressed',String(value));
+ }
+ questionFull(false);
+ questions.onclick=()=>onLayout(()=>{
+  full(false);questionFull(!shell.classList.contains('practice-question-full'));
+ });
+ expand.onclick=()=>onLayout(()=>{
+  questionFull(false);full(!shell.classList.contains('practice-write-full'));
+ });
  function sync(active){
   const split=media.matches&&!inline;
   toggle.hidden=!media.matches;toggle.textContent=inline?'Split view':'Inline solutions';
+  questions.hidden=!split;
+  if(!split)questionFull(false);
   pane.hidden=divider.hidden=!split;shell.classList.toggle('practice-split-active',split);
   if(!split||!active)full(false);
   relocate(split&&active&&!active.host.hidden?active:null);

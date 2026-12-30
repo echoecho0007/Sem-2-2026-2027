@@ -37,6 +37,9 @@ final class AccessBridge {
     private static final String INDEX = "https://appassets.androidplatform.net/index.html";
     private static final String FULL = "https://appassets.androidplatform.net/entitled/index.html";
     private final ExecutorService background = Executors.newSingleThreadExecutor();
+    // Accessed only on background, which serializes the account operations.
+    private JSONObject currentTokens;
+    private long currentTokensUntil;
     private static final String ALIAS = "academic-hub-account";
     private static final String TOKEN = "account.refresh";
 
@@ -65,6 +68,12 @@ final class AccessBridge {
                 return context.getAssets().open(relative);
             case "pilot.mjs":
             case "practice-studio.mjs":
+            case "notes-studio.mjs":
+            case "learning-studio.mjs":
+            case "chapter-topics.mjs":
+            case "practice-landscape.mjs":
+            case "practice-pen-settings.mjs":
+            case "practice-handwriting.mjs":
             case "practice-gaps.mjs":
                 return context.getAssets().open("entitled-ui/" + relative);
             default:
@@ -116,13 +125,25 @@ final class AccessBridge {
                 result = execute(id, operation, new JSONObject(data));
             } catch (Exception failure) {
                 result = new JSONObject();
-                try { result.put("error", failure instanceof AccessFailure ? failure.getMessage() :
-                        "Could not connect. Please try again."); } catch (Exception ignored) {}
+                try { result.put("error", accountError(failure)); } catch (Exception ignored) {}
             }
             final String javascript = "window.__academicAccessReply?.(" + JSONObject.quote(id) + ","
                     + result.toString().replace("\u2028", "\\u2028").replace("\u2029", "\\u2029") + ")";
             web.post(() -> web.evaluateJavascript(javascript, null));
         });
+    }
+
+    private static String accountError(Exception failure) {
+        if (failure instanceof AccessFailure) return failure.getMessage();
+        if (failure instanceof java.net.UnknownHostException)
+            return "Could not reach Firebase. Check your connection or private DNS settings.";
+        if (failure instanceof java.net.SocketTimeoutException)
+            return "Firebase did not respond in time. Try again.";
+        if (failure instanceof javax.net.ssl.SSLException)
+            return "Could not establish a secure connection. Check your device date and time.";
+        if (failure instanceof java.security.GeneralSecurityException)
+            return "Android could not save or read the secure account session.";
+        return "The account request failed. Please try again.";
     }
 
     private JSONObject execute(String id, String action, JSONObject input) throws Exception {
@@ -132,6 +153,7 @@ final class AccessBridge {
             case "signUp":
                 return signIn(input, "signUp".equals(action));
             case "signOut":
+                currentTokens = null;
                 preferences.edit().remove(TOKEN).apply();
                 content.disable();
                 showPreview();
@@ -219,6 +241,11 @@ final class AccessBridge {
             showPreview();
         }
         saveToken(tokens.getString("refreshToken"));
+        // Use the token we just received for the first dashboard request.
+        rememberTokens(new JSONObject()
+                .put("id_token", tokens.getString("idToken"))
+                .put("user_id", tokens.getString("localId"))
+                .put("expires_in", tokens.optString("expiresIn", "0")));
         if (!create) return new JSONObject();
         try {
             sendVerification(tokens.getString("idToken"));
@@ -243,6 +270,7 @@ final class AccessBridge {
     }
 
     private JSONObject verification(boolean resend) throws Exception {
+        currentTokens = null;
         String token = refreshTokens().getString("id_token");
         JSONObject user = lookup(token);
         boolean verified = user.optBoolean("emailVerified");
@@ -261,7 +289,15 @@ final class AccessBridge {
         return new FirestoreLicenses(tokens.getString("id_token"), tokens.getString("user_id"));
     }
 
+    private void rememberTokens(JSONObject tokens) {
+        currentTokens = tokens;
+        currentTokensUntil = android.os.SystemClock.elapsedRealtime()
+                + Math.max(0, Math.min(120, tokens.optLong("expires_in") - 60)) * 1000;
+    }
+
     private JSONObject refreshTokens() throws Exception {
+        if (currentTokens != null && android.os.SystemClock.elapsedRealtime() < currentTokensUntil)
+            return currentTokens;
         String envelope = preferences.getString(TOKEN, "");
         if (envelope.isEmpty()) throw new AccessFailure("Sign in to continue.");
         String token;
@@ -279,13 +315,15 @@ final class AccessBridge {
         try {
             tokens = request(url, null, null, "grant_type=refresh_token&refresh_token=" + encode(token));
         } catch (AccessFailure failure) {
-            if (failure.status == 400 || failure.status == 401) {
+            if (failure.invalidSession) {
+                currentTokens = null;
                 preferences.edit().remove(TOKEN).apply();
                 throw new AccessFailure("Sign in again to continue.", 401);
             }
             throw failure;
         }
         if (!tokens.getString("refresh_token").equals(token)) saveToken(tokens.getString("refresh_token"));
+        rememberTokens(tokens);
         return tokens;
     }
 
@@ -341,6 +379,12 @@ final class AccessBridge {
                 if (status >= 200 && status < 300) return parsed;
                 JSONObject error = parsed.optJSONObject("error");
                 String reason = error == null ? "" : error.optString("message").split("[ :]", 2)[0];
+                if ("TOKEN_EXPIRED".equals(reason) || "USER_DISABLED".equals(reason)
+                        || "USER_NOT_FOUND".equals(reason) || "INVALID_REFRESH_TOKEN".equals(reason)) {
+                    throw new AccessFailure("Sign in again to continue.", 401, true);
+                }
+                if (reason.startsWith("API_KEY_") || "PROJECT_NUMBER_MISMATCH".equals(reason))
+                    throw new AccessFailure("Firebase rejected this build's account configuration.", status);
                 if (status == 429 || "TOO_MANY_ATTEMPTS_TRY_LATER".equals(reason))
                     throw new AccessFailure("Too many attempts. Wait a moment and try again.", status);
                 if (status >= 500) throw new AccessFailure("The service is temporarily unavailable. Try again.", status);
@@ -364,6 +408,12 @@ final class AccessBridge {
     static final class AccessFailure extends Exception {
         final int status;
         AccessFailure(String message) { this(message,0); }
-        AccessFailure(String message,int status) { super(message);this.status=status; }
+        final boolean invalidSession;
+        AccessFailure(String message,int status) { this(message, status, false); }
+        AccessFailure(String message,int status,boolean invalidSession) {
+            super(message);
+            this.status = status;
+            this.invalidSession = invalidSession;
+        }
     }
 }

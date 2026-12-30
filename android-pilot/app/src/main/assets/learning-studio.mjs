@@ -1,3 +1,4 @@
+import {chapterTopics} from './chapter-topics.mjs';
 import {chapterIndex} from './chapter-index.mjs';
 import {isBareTex,normTex,splitTexCaption,delimitInline} from './math.mjs';
 import {staticFigure} from './book-figure-renderer.mjs';
@@ -23,7 +24,7 @@ export function reader(root,ctx){
  for(const [i,x] of ss.entries()){let o=e('option',x.title,nav);o.value=String(i)}
  nav.value=String(section);
  const progress=e('progress',undefined,root);progress.className='chat-progress';progress.max=ss.length;progress.value=ss.filter(x=>sectionDone.includes(x.id)).length;progress.setAttribute('aria-label',progress.value+' of '+ss.length+' topics completed');
- function jump(i,id=ss[i].id){nav.value=String(i);ctx.onSection?.(i);const target=document.getElementById(id);if(target){for(let el=target;el&&el!==root;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;target.scrollIntoView({block:'start'})}}
+ function jump(i,id=ss[i].id,smooth=false){nav.value=String(i);ctx.onSection?.(i);const target=document.getElementById(id);if(target){for(let el=target;el&&el!==root;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;target.scrollIntoView({block:'start',behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})}}
  nav.onchange=()=>jump(Number(nav.value));
  const page=e('div',undefined,root);page.className='studio-stream chat-thread';
  const ask=e('div',undefined,page);ask.className='chat-user';e('p','Chapter '+(selected+1)+' · '+c.title,ask);
@@ -73,5 +74,7 @@ export function reader(root,ctx){
  if(selected>0)button('‹ Previous',()=>openChapter(selected-1,0),end).className='chat-nav';
  const complete=button(done.includes(c.id)?'Mark chapter incomplete':'Mark chapter complete',()=>{complete.textContent=onChapterComplete()?'Mark chapter incomplete':'Mark chapter complete'},end);complete.className='chat-complete';
  if(selected<course.chapters.length-1)button('Next ›',()=>openChapter(selected+1,0),end).className='chat-nav';
+ const clearTopics=chapterTopics({page,toolbar,topics:ss,initial:section,jump:j=>jump(j,undefined,true)});
  requestAnimationFrame(()=>{if(!toolbar.isConnected)return;if(anchor)jump(section,anchor);else if(section>0)jump(section);else window.scrollTo(0,0)});
+ return clearTopics;
 }

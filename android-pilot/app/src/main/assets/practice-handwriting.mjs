@@ -63,7 +63,13 @@ function outline(points,size,brush){
  return 'M '+edges[0][0].join(' ')+trace(edges[0])+' L '+edges[1][0].join(' ')+trace(edges[1])+' Z';
 }
 
-export function workspace(host,{id,settings,onActivate,onError,stylusEraser,onInteraction}){
+export function workspace(host,{id,settings,onActivate,onError,onInteraction,signal}){
+ const nativeContact=globalThis.AcademicStylus?.nativeContactEvents?.()===true;
+ let legacyBarrel=false;
+ if(!nativeContact){
+  window.addEventListener('academic:stylus',ev=>{legacyBarrel=ev.detail?.eraser===true},{signal});
+  window.addEventListener('blur',()=>{legacyBarrel=false},{signal});
+ }
  const svg=document.createElementNS(SVG,'svg'), layer=document.createElementNS(SVG,'g'), overlay=document.createElementNS(SVG,'g');
  const handle=document.createElement('button');
  svg.classList.add('practice-ink');svg.setAttribute('aria-label','Personal Solution handwriting surface');svg.append(layer,overlay);
@@ -125,12 +131,13 @@ export function workspace(host,{id,settings,onActivate,onError,stylusEraser,onIn
  }
  function points(event){
   const r=svg.getBoundingClientRect(),scale=pageWidth/r.width;
-  return (event.getCoalescedEvents?.().length?event.getCoalescedEvents():[event]).map(ev=>({
+  const samples=event.getCoalescedEvents?.();
+  return (samples?.length?samples:[event]).map(ev=>({
    x:Math.max(0,Math.min(pageWidth,(ev.clientX-r.left)*scale)),y:Math.max(0,(ev.clientY-r.top)*scale),p:ev.pointerType==='pen'?Math.max(.1,ev.pressure):.5
   }));
  }
  function toolFor(ev,pref){
-  if(pref.tool==='pen'&&ev.pointerType==='pen'&&(stylusEraser()||(ev.buttons&34)))return 'eraser';
+  if(pref.tool==='pen'&&ev.pointerType==='pen'&&(ev.nativeEraser||(!ev.native&&legacyBarrel)||(ev.buttons&34)))return 'eraser';
   return pref.tool;
  }
  function beginStroke(a,p){
@@ -143,10 +150,10 @@ export function workspace(host,{id,settings,onActivate,onError,stylusEraser,onIn
   const pref={...settings()},tool=toolFor(ev,pref);
   if(ev.button!==0&&!(ev.pointerType==='pen'&&tool==='eraser'))return;
   ev.preventDefault();onActivate();
-  const p=points(ev)[0],adjust=ev.target.dataset.adjust;
+  const p=points(ev)[0],adjust=tool==='eraser'?undefined:ev.target.dataset.adjust;
   const box=bounds(record.strokes.filter(s=>selection.has(s.id)));
   active={id:ev.pointerId,tool:adjust??tool,adjust,pref,before:snapshot(),points:[p],origin:p,last:p,box,changed:false};
-  svg.setPointerCapture(ev.pointerId);
+  if(!ev.native)svg.setPointerCapture(ev.pointerId);
   onInteraction(true,ev.pointerType==='pen');
   if(active.tool==='pen'){
    selection.clear();beginStroke(active,p);redrawSelection();
@@ -225,9 +232,31 @@ export function workspace(host,{id,settings,onActivate,onError,stylusEraser,onIn
   draw();
  }
  svg.addEventListener('contextmenu',ev=>ev.preventDefault());
- svg.addEventListener('pointerdown',start);
- svg.addEventListener('pointermove',move);
- for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,end);
+ function domPointer(handler){
+  return ev=>{if(!nativeContact||ev.pointerType!=='pen')handler(ev)};
+ }
+ svg.addEventListener('pointerdown',domPointer(start));
+ svg.addEventListener('pointermove',domPointer(move));
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,domPointer(end));
+ if(nativeContact)window.addEventListener('academic:stylus-contact',ev=>{
+  const {phase,pointer,samples,eraser}=ev.detail;
+  const [x,y,p]=samples.at(-1)??[];
+  if(phase==='down'&&!svg.contains(document.elementFromPoint(x,y)))return;
+  if(phase!=='down'&&active?.id!==pointer)return;
+  const input={native:true,pointerId:pointer,pointerType:'pen',nativeEraser:eraser,button:0,
+   clientX:x,clientY:y,pressure:p,target:document.elementFromPoint(x??0,y??0)??svg,preventDefault(){},
+   getCoalescedEvents:()=>samples.map(([clientX,clientY,pressure])=>({clientX,clientY,pressure,pointerType:'pen'}))};
+  const previous=record.strokes.length,tool=active?.tool;
+  if(phase==='down')start(input);
+  else if(phase==='move'||(phase==='button'&&samples.length))move(input);
+  else if(phase==='up'||phase==='cancel')end({...input,type:phase==='cancel'?'pointercancel':'pointerup'});
+  if(samples.length&&((active&&tool!==active.tool)||record.strokes.length<previous)){
+   const local=points(input).at(-1);
+   window.dispatchEvent(new CustomEvent('academic:ink-diagnostic',{detail:
+    'Canvas '+(active?.tool??phase)+' · '+Math.round(local.x)+', '+Math.round(local.y)+
+    ' · strokes '+previous+' → '+record.strokes.length}));
+  }
+ },{signal});
  handle.onpointerdown=ev=>{
   if(active||drag||!ready)return;onActivate();handle.setPointerCapture(ev.pointerId);onInteraction(true,false);
   drag={id:ev.pointerId,y:ev.clientY,scale:pageWidth/svg.getBoundingClientRect().width,before:snapshot()};

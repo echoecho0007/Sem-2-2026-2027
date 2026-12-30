@@ -31,7 +31,7 @@ android { namespace 'in.academichub.pilot'; compileSdk 35
   minSdk 26
   targetSdk 35
   versionCode vCode
-  versionName '0.19-royal-black'
+  versionName '0.20-tablet'
   manifestPlaceholders = [hubLabel: shareable ? 'Academic Hub' : 'Academic Hub Master']
   buildConfigField 'String', 'HUB_EDITION', '"' + edition + '"'
   buildConfigField 'String', 'FIREBASE_PUBLIC_KEY', '"' + publicKey + '"'

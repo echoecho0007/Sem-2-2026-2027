@@ -104,6 +104,24 @@ export function penSettings(panel,button,prefs,save,signal){
  thickness.setAttribute('aria-label','Thickness');
  const preview=svg(panel,'0 0 240 46');preview.classList.add('practice-pen-preview');
  const stroke=document.createElementNS(ns,'path');stroke.setAttribute('fill','none');stroke.setAttribute('stroke-linecap','round');preview.append(stroke);
+ if(globalThis.AcademicStylus?.nativeContactEvents?.()){
+  const diagnostics=add('details',panel,{className:'practice-stylus-diagnostics'});
+  add('summary',diagnostics,{textContent:'S Pen diagnostics'});
+  const report=add('pre',diagnostics,{textContent:'Write or erase on a Solution, then open Pen settings to review.'});
+  const events=[];
+  const log=line=>{
+   if(events.at(-1)!==line){events.push(line);if(events.length>12)events.shift()}
+   if(diagnostics.open)report.textContent=events.join('\n');
+  };
+  diagnostics.ontoggle=()=>{if(events.length)report.textContent=events.join('\n')};
+  window.addEventListener('academic:stylus-contact',({detail:d})=>{
+   const sample=d.samples.at(-1);
+   if(d.phase==='move')return;
+   log(d.device+' · '+d.phase+' · tool '+d.tool+' · buttons '+d.buttons+' · keys '+d.keys+
+    (d.eraser?' · eraser':'')+(sample?' · screen '+sample.slice(0,2).map(Math.round).join(', '):''));
+  },{signal});
+  window.addEventListener('academic:ink-diagnostic',({detail})=>log(detail),{signal});
+ }
  function refresh(){
   for(const [key,tip] of tipButtons)tip.setAttribute('aria-pressed',String(prefs.brush===key));
   for(const b of panel.querySelectorAll('[data-colour]'))b.setAttribute('aria-pressed',String(b.dataset.colour===prefs.color));

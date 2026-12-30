@@ -36,20 +36,6 @@ html[data-theme=light] body>header,html[data-theme=light] .chat-bar { background
 .access-panel details details { padding-inline-start:12px; }
 .access-panel code { display:block; overflow-wrap:anywhere; user-select:all; margin-block:6px; }
 .access-panel button { margin-inline-end:6px; }
-.notes-wide-nav { display:none; }
-@media (orientation:landscape) and (min-width:900px) {
- .chat-reader .chat-thread { width:min(100%,1240px); max-width:none; }
- .chat-reader .notes-wide-nav {
-  display:block; position:sticky; z-index:2; top:calc(var(--hdr-h,56px) + 64px);
-  float:inline-start; width:clamp(190px,24%,270px); max-height:calc(100dvh - 160px);
-  overflow:auto; margin:0 18px 0 0; border:1px solid var(--line);
-  border-radius:12px; background:var(--bg);
- }
- .notes-wide-nav button { display:block; width:100%; margin:3px 0; border-radius:8px; font-size:.78rem; text-align:start; }
- .notes-wide-nav [aria-current=page] { color:var(--gold); }
- .chat-reader .chat-thread:has(.notes-wide-nav) > :is(.chat-reply,.chat-user,.chat-tools,.chat-end) { margin-inline-start:clamp(210px,27%,292px); }
-}
-
 .practice-pdf-toolbar button[hidden] { display:none; }
 .practice-pdf-pages.practice-pdf-spread {
  display:grid; grid-template-columns:repeat(2,max-content); justify-content:center; align-items:start; gap:8px 0;
@@ -77,3 +63,79 @@ html[data-theme=light] body>header,html[data-theme=light] .chat-bar { background
 .access-lock-mark path { transform-box:fill-box; transform-origin:100% 100%; transition:transform 320ms ease; }
 .access-lock-mark.is-open path { transform:rotate(32deg); }
 @media (prefers-reduced-motion:reduce) { .access-lock-mark path { transition:none; } }
+
+/* The shared shell, including the restricted preview, uses the full safe viewport. */
+html body, html:has(.studio-workspace) body { width:100%; max-width:none; margin-inline:0; }
+body > main, body > header { min-width:0; max-width:none; }
+body > main:is(.chapter-index,.att-simple,.practice-pdf,.studio-library),
+body > main :is(.chapter-index,.att-simple,.practice-pdf,.studio-library,.studio-stream) {
+ max-width:none; min-width:0;
+}
+body > main:is(.practice-studio,.practice-reading), body > main :is(.home-v4,.ch-home) { max-width:none; }
+body > main .chat-thread { max-width:none !important; width:100%; }
+#main .home-course-card, #main .home-course-open { border-radius:18px !important; clip-path:none; }
+@media (min-width:740px) {
+ .home-course-grid,.home-courses { grid-template-columns:repeat(auto-fill,minmax(min(100%,295px),1fr)); }
+ .home-course-grid .home-course-card .home-course-open { height:auto; min-height:0; aspect-ratio:1.85; }
+ .home-course-grid .home-course-card .home-course-copy { padding:clamp(14px,2vw,24px); }
+ .home-course-grid .home-course-copy h2 { font-size:clamp(1rem,1.7vw,1.35rem); }
+ main[data-page=Settings] .settings-panel { max-width:none; }
+ .preview-paper { width:100%; }
+ .access-panel form { max-width:none; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+ .access-panel form :is(button,p,small) { justify-self:start; }
+}
+.notes-wide-nav { display:none; }
+.notes-reading-column { min-width:0; }
+html[data-theme] .chat-reader.notes-themed .chat-reply :is(p,li,figure,figcaption,img,table,td,th,.studio-topic,.studio-component,.notes-math,.numbered-equation,.notes-diagram-svg,.notes-figure-svg,.notes-diagram,.notes-visual,.book-figure,.book-lab,.visualization,.notes-tool,.pyl-figure,.pyl-lab) {
+ background:transparent !important; box-shadow:none !important;
+}
+html[data-theme] .chat-reader.notes-themed .chat-reply :is(figure,img,.notes-visual,.notes-diagram,.book-figure,.book-lab,.notes-tool,.pyl-figure,.pyl-lab) {
+ border:0 !important; border-radius:0 !important;
+}
+.notes-themed .chat-reply figure img { padding:0; }
+.notes-themed .chat-reply :is(.notes-diagram,.notes-visual,.book-figure,.book-lab) { padding-inline:0; }
+.notes-themed .chat-reply figure svg { max-inline-size:100%; }
+html[data-theme=dark] .notes-themed[data-notes-kind=gradient] .notes-bg-piece {
+ -webkit-mask-image:radial-gradient(closest-side,#0009 12%,#0005 50%,transparent 100%);
+ mask-image:radial-gradient(closest-side,#0009 12%,#0005 50%,transparent 100%);
+}
+@media (orientation:landscape) and (min-width:900px) {
+ .chat-thread.has-chapter-topics { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(12px,2vw,26px); }
+ .chat-thread.has-chapter-topics:has(.notes-wide-nav[open]) {
+  grid-template-columns:clamp(185px,21vw,290px) minmax(0,1fr);
+ }
+ .chat-thread .notes-wide-nav {
+  display:block; position:sticky; align-self:start; top:calc(var(--hdr-h,56px) + 70px);
+  max-height:calc(100dvh - 150px); overflow:auto;
+ }
+ .notes-wide-nav summary { cursor:pointer; padding:9px 0; color:var(--nt-primary,var(--gold)); }
+ .notes-wide-nav, .notes-wide-nav nav { background:transparent; box-shadow:none; border:0; }
+ .notes-wide-nav nav { display:block; padding-inline-end:8px; border-inline-end:1px solid var(--line); }
+ .notes-wide-nav nav button {
+  display:block; width:100%; padding:8px; margin:0; border:0; border-radius:0;
+  border-block-end:1px solid var(--line); background:transparent; box-shadow:none;
+  color:var(--ink); white-space:normal; text-align:start; overflow-wrap:anywhere;
+ }
+ .notes-wide-nav [aria-current=location] { color:var(--nt-primary,var(--gold)); }
+ .chat-reader .chat-user { display:none; }
+ .chat-reader .chat-bar .studio-navigation { flex:0 1 clamp(220px,27vw,420px); }
+ .chat-reader .chat-reply { font-size:clamp(1rem,1.35vw,1.15rem); }
+ .chat-reader .chat-reply p { max-inline-size:88ch; }
+}
+main.practice-reading .practice-split {
+ width:auto; min-width:0; margin-inline:calc(-1 * clamp(14px,4vw,28px));
+}
+.practice-split .practice-document-viewport { min-width:0; }
+.practice-writing-pane .practice-writing-scroll { padding-inline:clamp(8px,1vw,16px); }
+.practice-pdf-head button.practice-questions-full { font-size:.76rem; margin:0; }
+.practice-question-full :is(.practice-divider,.practice-writing-pane) { display:none; }
+.practice-split-active.practice-question-full .practice-document-viewport { flex-basis:100%; }
+
+.practice-stylus-diagnostics pre { max-height:10rem; overflow:auto; font-size:.72rem; }
+
+/* Keep the final course row useful without a large blank band beside it. */
+@media (min-width:1220px) {
+ .home-course-grid { grid-template-columns:repeat(12,minmax(0,1fr)); }
+ .home-course-grid > .home-course-card { grid-column:span 3; }
+ .home-course-grid > .home-course-card:nth-child(n+5) { grid-column:span 4; }
+}

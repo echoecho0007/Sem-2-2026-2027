@@ -1,3 +1,4 @@
+import {chapterTopics} from './chapter-topics.mjs';
 // Learning Studio reader for imported ChatGPT-style chapters (format "chat-v2").
 // Chapters are loaded lazily per chapter and sections are rendered lazily as they
 // approach the viewport, so long chapters with thousands of equations stay smooth.
@@ -55,14 +56,6 @@ export function chatReader(root,ctx){
   const reply=e('div',undefined,page);reply.className='chat-reply';
   const who=e('div',undefined,reply);who.className='chat-author';e('span','✦',who).setAttribute('aria-hidden','true');e('span',course.code,who);
   const lead=e('div',undefined,reply);lead.className='studio-heading';e('h1',m.title,lead);
-  const chapterNav=e('details',undefined,page);chapterNav.className='notes-wide-nav';chapterNav.open=true;
-  e('summary','Chapter navigation',chapterNav);
-  for(const [chapterIndex,chapter] of course.notes.manifest.chapters.entries()){
-   const entry=button(chapter.number+' · '+chapter.title,()=>openChapter(chapterIndex,0),chapterNav);
-   if(chapterIndex===index)entry.setAttribute('aria-current','page');
-  }
-  page.prepend(chapterNav);
-
   if(ch.retained)e('p','This chapter was not present in the supplied transcript; the previous Notes chapter is retained so that no topic is lost.',lead).className='studio-source';
   const secs=ch.sections.map((s,j)=>({...s,end:ch.sections[j+1]?.start??ch.blocks.length}));
   const shells=secs.map((s,j)=>{const part=e('section',undefined,reply);part.className='studio-topic';part.id=s.id;part.dataset.index=j;const est=Math.min(40000,(s.end-s.start)*46);part.style.minHeight=est+'px';return part});
@@ -78,7 +71,7 @@ export function chatReader(root,ctx){
   // sections (and their figures) have been constructed.
   const io=new IntersectionObserver(entries=>{if(disposed)return;let furthest=-1;for(const en of entries)if(en.isIntersecting)furthest=Math.max(furthest,Number(en.target.dataset.index));for(let j=0;j<=furthest;j++)fill(j)},{rootMargin:'1800px 0px 1800px 0px'});
   shells.forEach(s=>io.observe(s));
-  dispose=()=>{io.disconnect();theme?.destroy()};
+
   const tools=e('details',undefined,page);tools.className='chat-tools';e('summary','Find in chapter',tools);
   const search=e('input',undefined,tools);search.type='search';search.placeholder='Find in chapter';search.setAttribute('aria-label','Find in chapter');const found=e('div',undefined,tools);
   search.oninput=()=>{found.replaceChildren();const q=search.value.toLowerCase().trim();if(q.length<2)return;let n=0;for(const [j,s] of secs.entries()){if(JSON.stringify(ch.blocks.slice(s.start,s.end)).toLowerCase().includes(q)){button(s.title,()=>jump(j),found);if(++n>40)break}}if(!n)e('p','No matches in this chapter.',found)};
@@ -86,7 +79,9 @@ export function chatReader(root,ctx){
   if(index>0)button('‹ Previous',()=>openChapter(index-1,0),end).className='chat-nav';
   if(!ctx.revision){const complete=button(done.includes(m.id)?'Mark chapter incomplete':'Mark chapter complete',()=>{complete.textContent=onChapterComplete()?'Mark chapter incomplete':'Mark chapter complete'},end);complete.className='chat-complete'}
   if(index<course.notes.manifest.chapters.length-1)button('Next ›',()=>openChapter(index+1,0),end).className='chat-nav';
-  function jump(j,id){for(let x=0;x<=j;x++)fill(x);nav.value=String(j);refreshControls(nav.parentElement);onSection?.(j);requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const t=document.getElementById(id??secs[j].id);if(t)t.scrollIntoView({block:'start'})})}
+  const clearTopics=chapterTopics({page,toolbar,topics:secs,initial:section,jump:j=>jump(j,undefined,true)});
+  dispose=()=>{io.disconnect();theme?.destroy();clearTopics()};
+  function jump(j,id,smooth=false){for(let x=0;x<=j;x++)fill(x);nav.value=String(j);refreshControls(nav.parentElement);onSection?.(j);requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const t=document.getElementById(id??secs[j].id);if(t)t.scrollIntoView({block:'start',behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})})}
   nav.onchange=()=>jump(Number(nav.value));
   root.notesJump=jump;
   requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const saved=get('notes2:scroll:'+m.sections[section]?.id,null);if(anchor)jump(section,anchor);else if(section>0){for(let x=0;x<=section;x++)fill(x);if(saved!==null)window.scrollTo(0,saved);else document.getElementById(secs[section].id)?.scrollIntoView({block:'start'})}else{fill(0);window.scrollTo(0,ctx.revision&&saved!==null?saved:0)}});

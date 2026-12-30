@@ -23,14 +23,15 @@ const ui = [
  'prism.svg','math.mjs','theme.mjs','fluid.mjs','crystal.css','notes-theme.mjs','notes-theme.css','approved-art.css',
  'hub-design.css','hub-experience.css','hub-controls.css','learning-studio.css','royal-theme.css',
  'course-home.css','prism.css','theme-light.css','access-view.mjs','course-cards.mjs','course-home.mjs',
- 'chapter-index.mjs','attendance-core.mjs','hub-controls.mjs','magnetic-carousel.mjs','notes-studio.mjs',
+ 'chapter-index.mjs','attendance-core.mjs','hub-controls.mjs','magnetic-carousel.mjs','notes-studio.mjs','chapter-topics.mjs',
  'notes-diagrams.mjs','notes-figures.mjs','notes-tools.mjs','revision-models.mjs','search.mjs'
 ];
 for(const file of new Set(ui))await copy(join(assets,file),file);
 await copy(join(assets,'notes-art'),'notes-art');
 await copy(join(assets,'artwork'),'artwork');
 for(const code of ['AML2050','AML2060'])await copy('courses/'+code+'/assets/cover.svg','preview-art/'+code+'.svg');
-for(const file of ['pilot.mjs','practice-studio.mjs','practice-gaps.mjs'])
+for(const file of ['pilot.mjs','practice-studio.mjs','practice-gaps.mjs','notes-studio.mjs','learning-studio.mjs',
+ 'chapter-topics.mjs','practice-landscape.mjs','practice-pen-settings.mjs','practice-handwriting.mjs'])
  await copy(join(assets,file),join('entitled-ui',file));
 for(const file of ['preview.mjs','preview.css'])await copy(join('shareable',file),file);
 const shell=await readFile(join(assets,'index.html'),'utf8');

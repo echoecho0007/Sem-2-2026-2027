@@ -67,7 +67,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
  const saved=get(posKey,{zoom:1,left:0,top:0});
  const questionFile=entry.questionsFile??entry.file;
  const chapterKey='practice-studio:'+entry.id;
- let zoom=clamp(Number(saved.zoom)||1,1,4),disposed=false,active=null,pinch=null,penActive=false,barrelEraser=false,timerHandle=0;
+ let zoom=clamp(Number(saved.zoom)||1,1,4),disposed=false,active=null,pinch=null,penActive=false,timerHandle=0;
  let questionTask,solutionTask,questionPdf,solutionPdf,solutionLoading;
  let generation=0,resizeTimer=0,frame=0,painting=false;
  const fragments=new Map(),nearby=new Set(),workspaces=new Map();
@@ -101,8 +101,8 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
   }
  });
  const reader=solutions?null:practiceReaderHeader(root,header,viewport,signal);
- window.addEventListener('academic:stylus',ev=>{barrelEraser=ev.detail?.eraser===true},{signal});
- window.addEventListener('blur',()=>{barrelEraser=false},{signal});
+
+
 
  const refToggle=make('button',reference,{type:'button',className:'practice-reference-toggle'});
  const refTitle=make('span');icon('document',refToggle);refToggle.append(refTitle);icon('chevron',refToggle);
@@ -272,7 +272,7 @@ export async function mountPracticeStudio(root,{entry,solutions=false,get,put,go
    const anchor=captureAnchor(),open=host.hidden;host.hidden=!open;work.setAttribute('aria-expanded',String(open));
    if(open){working.ink??=workspace(host,{
      id,settings:()=>inkPrefs,onActivate:()=>activate(working),onError:report,
-     stylusEraser:()=>globalThis.AcademicStylus?.eraserActive?.()??barrelEraser,onInteraction:(busy,pen)=>{
+     signal,onInteraction:(busy,pen)=>{
       if(pen)penActive=busy;
       reader?.busy('handwriting',busy);
      }

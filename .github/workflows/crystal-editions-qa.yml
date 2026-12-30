@@ -56,6 +56,7 @@ jobs:
       - if: matrix.edition == 'master'
         run: |
           node tests/crystal-layout.test.mjs
+          node tests/tablet-layout.test.mjs
           node tests/practice-refinement.test.mjs
           node tests/practice-studio.test.mjs
           AH_FINAL_RELEASE=1 node tests/practice-studio-release.test.mjs
