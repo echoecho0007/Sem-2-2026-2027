@@ -1,11 +1,12 @@
 // Build the public preview from an explicit allowlist. Never copy the full course
 // tree, full registry, APK assets directory, captured course transcripts or keys.
-import {cp,mkdir,writeFile} from 'node:fs/promises';
+import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname,join,resolve} from 'node:path';
 import {courses} from '../courses/registry.mjs';
 import {revisions} from '../courses/short-notes-registry.mjs';
-import {diagrams} from '../android-pilot/app/src/main/assets/notes-diagrams.mjs';
-import {renderFigure} from '../android-pilot/app/src/main/assets/notes-figures.mjs';
+import {modules as mathModules} from '../courses/AML2050/structure.mjs';
+import {courseTitles} from '../android-pilot/app/src/main/assets/course-cards.mjs';
+import electricalPreview from '../courses/ELL1000/studio/ch01.mjs';
 import {practiceSheets} from '../android-pilot/app/src/main/assets/practice-sheets-registry.mjs';
 
 const args=process.argv.slice(2);
@@ -18,23 +19,72 @@ async function copy(source,dest){
  await mkdir(dirname(path),{recursive:true});
  await cp(source,path,{recursive:true,errorOnExist:true,force:false});
 }
-for(const file of ['prism.svg','math.mjs','theme.mjs','fluid.mjs','crystal.css','notes-theme.mjs','notes-theme.css','approved-art.css'])await copy(join(assets,file),file);
+const ui = [
+ 'prism.svg','math.mjs','theme.mjs','fluid.mjs','crystal.css','notes-theme.mjs','notes-theme.css','approved-art.css',
+ 'hub-design.css','hub-experience.css','hub-controls.css','learning-studio.css','royal-theme.css',
+ 'course-home.css','prism.css','theme-light.css','access-view.mjs','course-cards.mjs','course-home.mjs',
+ 'chapter-index.mjs','attendance-core.mjs','hub-controls.mjs','magnetic-carousel.mjs','notes-studio.mjs',
+ 'notes-diagrams.mjs','notes-figures.mjs','notes-tools.mjs','revision-models.mjs','search.mjs'
+];
+for(const file of new Set(ui))await copy(join(assets,file),file);
 await copy(join(assets,'notes-art'),'notes-art');
-await copy(join(assets,'access-view.mjs'),'access-view.mjs');
-// App code and numeric crop coordinates only. Academic files remain in the
-// verified archive and the native shells serve updates after authorization.
+await copy(join(assets,'artwork'),'artwork');
+for(const code of ['AML2050','AML2060'])await copy('courses/'+code+'/assets/cover.svg','preview-art/'+code+'.svg');
 for(const file of ['pilot.mjs','practice-studio.mjs','practice-gaps.mjs'])
  await copy(join(assets,file),join('entitled-ui',file));
-for(const file of ['index.html','preview.mjs','preview.css'])await copy(join('shareable',file),file);
+for(const file of ['preview.mjs','preview.css'])await copy(join('shareable',file),file);
+const shell=await readFile(join(assets,'index.html'),'utf8');
+if(!shell.includes('src="pilot.mjs"'))throw Error('Master HTML entry point changed.');
+await writeFile(join(target,'index.html'),shell
+ .replace(/<link rel="stylesheet" href="(?:attendance-center|practice-studio|practice-sheets)\.css">/g,'')
+ .replace('<header>','<link rel="stylesheet" href="preview.css"><header>')
+ .replace('src="pilot.mjs"','src="preview.mjs"'));
+
+const pylModels=await readFile('courses/PYL1002/labs.mjs','utf8');
+const pylPrefix=pylModels.split('export const labs=[')[0];
+const pylChapter=pylModels.split('\n').filter(line=>line.startsWith('L(1,'));
+if(pylChapter.length!==4)throw Error('PYL1002 preview model inventory changed.');
+await writeFile(join(target,'preview-pyl-models.mjs'),pylPrefix+'export const labs=[\n'+pylChapter.join('\n')+'];\n');
+const pylReader=await readFile('courses/PYL1002/studio.mjs','utf8');
+await writeFile(join(target,'preview-pyl-render.mjs'),pylReader.slice(0,pylReader.indexOf('function replace('))
+  .replace("import {labs} from './labs.mjs';","")
+  +'\nexport function installStyle(){if(document.getElementById("preview-pyl-style"))return;const style=document.createElement("style");style.id="preview-pyl-style";style.textContent=sty;document.head.append(style); }\n');
+const electricalTools=await readFile('courses/ELL1000/studio/artifacts.mjs','utf8');
+const firstEnd=electricalTools.indexOf('\n],[',electricalTools.indexOf('const configs='));
+const renderer=electricalTools.indexOf('const ns=');
+if(firstEnd<0 || renderer<0 || electricalPreview.artifacts.length!==1)throw Error('ELL1000 preview model inventory changed.');
+await writeFile(join(target,'preview-ell-tool.mjs'),electricalTools.slice(0,firstEnd)+'\n]];\n'
+ +electricalTools.slice(renderer)
+ +'\nexport const sample='+JSON.stringify(electricalPreview.artifacts[0])+';\n'
+ +'export const previewConfig=configs[0][0];\n');
 for(const dep of ['katex/dist/katex.min.js','katex/dist/katex.min.css','katex/dist/fonts','pdfjs-dist/legacy/build/pdf.mjs','pdfjs-dist/legacy/build/pdf.worker.mjs','pdfjs-dist/cmaps','pdfjs-dist/standard_fonts']){
  const path=dep.startsWith('katex')?dep.replace('katex/dist/','katex/'):'pdfjs/'+dep.split('/').at(-1);
  await copy(join('node_modules',dep),path);
 }
 const meta=(chapter,index)=>({
- number:chapter.number??index+1,title:chapter.title,
+ id:chapter.id??String(index+1),number:chapter.number??index+1,title:chapter.title,
  description:chapter.description??(chapter.concepts??[]).slice(0,5).join(' · ')
 });
-const catalog=[];
+function legacyChapter(chapter, sourceSections) {
+ const sections=[], blocks=[];
+ const points=sourceSections?.length ? sourceSections : [[0,chapter.title]];
+ for (const [index,[start,title]] of points.entries()) {
+  sections.push({id:(chapter.id??'preview')+'-s'+index,title,start:blocks.length});
+  blocks.push({kind:'heading',value:title});
+  for (const original of chapter.blocks.slice(start,points[index+1]?.[0]??chapter.blocks.length)) {
+   if (original.kind==='component') {
+    if (original.title) blocks.push({kind:'heading',value:original.title});
+    blocks.push(...original.blocks);
+   } else if (original.kind==='subheading') blocks.push({...original,kind:'heading'});
+   else if (original.kind==='diagram' && !original.diagram) blocks.push({kind:'visual',value:original.caption??original.value});
+   else if (original.kind==='artifact') blocks.push({kind:'revision-tool',modelId:original.value,value:original.value});
+   else if (original.kind==='table') blocks.push({kind:'table',rows:(original.rows??original.cells??[]).map(row=>row.map(cell=>typeof cell==='string'?{kind:'text',value:cell}:cell))});
+   else blocks.push(original);
+  }
+ }
+ return {sections,blocks};
+}
+const catalog=[],figures=new Set();
 for(const c of courses){
  const code=c.code;
  const notes=c.notes?.manifest.chapters??c.chapters;
@@ -46,26 +96,27 @@ for(const c of courses){
  const writeChapter=async(section,chapter)=>{
   const name='preview/'+code+'/'+section+'.json';
   await mkdir(join(target,'preview',code),{recursive:true});
-  const blocks=chapter.blocks.filter(block=>!block.artifact).map(block=>{
-   if(block.kind==='diagram'&&Object.hasOwn(diagrams,block.diagram)){
-    return {kind:'visual',value:block.value,svg:diagrams[block.diagram]()};
+  for (const block of chapter.blocks) {
+   const image=block.fig?.img;
+   if (!image) continue;
+   if (!/^figs\/[A-Za-z0-9-]+\.webp$/.test(image))throw Error('Unexpected preview figure path: '+image);
+   if (!figures.has(image)) {
+    await copy(join(assets,image),image);
+    figures.add(image);
    }
-   if(!block.fig)return block;
-   const {fig,...content}=block;
-   const clean={...fig};delete clean.img;
-   return {...content,svg:renderFigure(clean)};
-  });
-  await writeFile(join(target,name),JSON.stringify({blocks}));
+  }
+  await writeFile(join(target,name),JSON.stringify({sections:chapter.sections,blocks:chapter.blocks}));
   return name;
  };
  if(notes.length){
-  const first=notes[0],chapter=c.notes?(await c.notes.load(first.file)).default:first;
-  sections.Notes[0].source=await writeChapter('notes',{blocks:chapter.blocks});
+  const first=notes[0];
+  const chapter=c.notes?(await c.notes.load(first.file)).default:legacyChapter(first,c.sections?.[0]);
+  sections.Notes[0].source=await writeChapter('notes',chapter);
  }
  if(revision){
   const first=revision.manifest.chapters[0];
   const chapter=(await revision.load(first.file)).default;
-  sections['Short Notes'][0].source=await writeChapter('revision',{blocks:chapter.blocks});
+  sections['Short Notes'][0].source=await writeChapter('revision',chapter);
  }
  if(worksheets.length){
   const original=worksheets[0].questionsFile;
@@ -82,9 +133,10 @@ for(const c of courses){
  })).filter(chapter=>chapter.items.length);
  sections.Tutorials=tutorials.map(({items,...chapter})=>chapter);
  if(tutorials.length){
-  sections.Tutorials[0].source=await writeChapter('tutorials',{blocks:tutorials[0].items.map(item=>({kind:'text',value:item.question}))});
+  sections.Tutorials[0].source=await writeChapter('tutorials',{sections:[{id:'tutorial-1',title:'Tutorial problems',start:0}],blocks:tutorials[0].items.map(item=>({kind:'text',value:item.question}))});
  }
- catalog.push({code,title:c.title,sections});
+ const modules=code==='AML2050'?mathModules:c.notes?.manifest.modules??c.modules;
+ catalog.push({code,title:courseTitles[code]??c.title??code,sections,modules,theme:['AML2050','AML2060'].includes(code)?{cover:'preview-art/'+code+'.svg'}:undefined});
 }
 await writeFile(join(target,'preview-catalog.mjs'),'export const catalog='+JSON.stringify(catalog)+';\n');
 console.log('Staged public preview for',catalog.length,'courses.');

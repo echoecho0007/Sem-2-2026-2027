@@ -73,35 +73,57 @@ final class EntitledContent {
     }
 
     interface Download {
-        void write(java.io.OutputStream destination) throws Exception;
+        void write(java.io.OutputStream destination, int startPart) throws Exception;
     }
 
-    void install(String owner, String digest, Download download) throws Exception {
-        if (!digest.matches("[a-f0-9]{64}")) throw new IOException("Invalid content digest.");
+    interface Progress {
+        void send(String stage, long received, long total);
+    }
+
+    void install(String owner, String digest, long size, Progress progress, Download download) throws Exception {
+        if (!digest.matches("[0-9a-f]{64}") || size <= 0 || size > MAX_ZIP)
+            throw new IOException("Invalid course download manifest.");
         if (!cache.isDirectory() && !cache.mkdirs()) throw new IOException("Cannot create content cache.");
         File release = new File(cache, digest);
         if (!new File(release, "index.html").isFile()) {
-            File zip = File.createTempFile("content-", ".zip", cache);
+            File zip = new File(cache, digest + ".partial");
+            long previous = zip.length();
+            long offset = previous == size ? size : previous < size
+                    ? previous - previous % FirestoreLicenses.CHUNK_BYTES : 0;
+            try (java.io.RandomAccessFile partial = new java.io.RandomAccessFile(zip, "rw")) {
+                partial.setLength(offset);
+            }
+            if (offset < size) {
+                progress.send("downloading", offset, size);
+                try (BufferedOutputStream output = new BufferedOutputStream(new FileOutputStream(zip, true))) {
+                    download.write(output, (int) (offset / FirestoreLicenses.CHUNK_BYTES));
+                }
+            }
+            progress.send("verifying", size, size);
+            try {
+                verify(zip, digest);
+            } catch (IOException invalid) {
+                zip.delete();
+                throw invalid;
+            }
+            progress.send("preparing", size, size);
             File staging = Files.createTempDirectory(cache.toPath(), "install-").toFile();
             try {
-                try (BufferedOutputStream output = new BufferedOutputStream(new FileOutputStream(zip))) {
-                    download.write(output);
-                }
-                verify(zip, digest);
                 extract(zip, staging);
                 if (!new File(staging, "index.html").isFile() || !new File(staging, "pilot.mjs").isFile())
                     throw new IOException("Incomplete content bundle.");
                 Files.move(staging.toPath(), release.toPath(), StandardCopyOption.ATOMIC_MOVE);
             } finally {
-                zip.delete();
                 remove(staging);
             }
+            zip.delete();
         }
         grants.edit().putString("owner", owner).putString("digest", digest)
                 .putLong("checked", System.currentTimeMillis()).apply();
         active = release;
         File[] older = cache.listFiles();
         if (older != null) for (File child : older) if (!child.equals(release)) remove(child);
+        progress.send("ready", size, size);
     }
 
     private static void verify(File zip, String expected) throws Exception {

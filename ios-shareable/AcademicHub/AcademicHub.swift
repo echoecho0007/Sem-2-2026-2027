@@ -81,6 +81,7 @@ struct HubReader: UIViewRepresentable {
         weak var web: WKWebView?
         private var observer: NSObjectProtocol?
         private var timer: Timer?
+        private var downloading = false
         func load(full: Bool) {
             let path = full ? "/entitled/index.html" : "/index.html"
             if let url = URL(string:"academic-preview://hub" + path) { web?.load(URLRequest(url:url)) }
@@ -107,7 +108,13 @@ struct HubReader: UIViewRepresentable {
             let url = navigationAction.request.url
             decisionHandler(url?.scheme == "academic-preview" && url?.host == "hub" ? .allow : .cancel)
         }
-        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { Orientation.apply(webView.window);verifyAccess() }
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            Orientation.apply(webView.window)
+            verifyAccess()
+            if webView.url?.path == "/index.html", ShareAccess.hasSession() {
+                webView.evaluateJavaScript("window.__academicRestoreSession?.()")
+            }
+        }
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme == "academic-preview",
                   let body = message.body as? [String: String] else { return }
@@ -132,15 +139,24 @@ struct HubReader: UIViewRepresentable {
                let input=(try? JSONSerialization.jsonObject(with:Data(payload.utf8))) as? [String:Any] {
                 Task { @MainActor in
                     var result:[String:Any]
-                    do { result=try await ShareAccess.handle(operation,input:input) }
-                    catch { result=["error":error.localizedDescription] }
+                    do {
+                        if operation == "download" && downloading { throw AccessIssue("A download is already in progress.") }
+                        if operation == "download" { downloading = true }
+                        defer { if operation == "download" { downloading = false } }
+                        result = try await ShareAccess.handle(operation, input:input) { [weak self] stage, received, total in
+                            Task { @MainActor in
+                                _ = try? await self?.web?.evaluateJavaScript(
+                                    "window.__academicAccessProgress?.('"+id+"','"+stage+"',"+String(received)+","+String(total)+")")
+                            }
+                        }
+                    } catch { result=["error":error.localizedDescription] }
                     if let data=try? JSONSerialization.data(withJSONObject:result),
                        let json=String(data:data,encoding:.utf8) {
                         let safe=json.replacingOccurrences(of:"\u{2028}",with:"\\u2028").replacingOccurrences(of:"\u{2029}",with:"\\u2029")
                         _ = try? await web?.evaluateJavaScript("window.__academicAccessReply?.('"+id+"',"+safe+")")
                     }
                     if result["error"]==nil {
-                        if operation=="download" { load(full:true) }
+                        if operation=="openFull" { load(full:true) }
                         if operation=="signOut" || operation=="signIn" && web?.url?.path.hasPrefix("/entitled/")==true { load(full:false) }
                     }
                 }
@@ -180,7 +196,7 @@ final class PreviewAssetLoader: NSObject, WKURLSchemeHandler {
         var file = archivedFile
         if entitled {
             switch relative {
-            case "crystal.css", "access-view.mjs":
+            case "crystal.css", "access-view.mjs", "course-cards.mjs":
                 file = resources.appendingPathComponent("PreviewAssets/" + relative)
             case "pilot.mjs", "practice-studio.mjs", "practice-gaps.mjs":
                 file = resources.appendingPathComponent("PreviewAssets/entitled-ui/" + relative)

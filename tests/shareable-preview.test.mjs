@@ -18,101 +18,94 @@ await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch(process.env.AH_CHROMIUM?{executablePath:process.env.AH_CHROMIUM}:{});
 try{
- const page=await browser.newPage({viewport:{width:390,height:800}});
- await page.addInitScript(() => {
-  const operations = [];
-  window.testEmailVerified = false;
-  Object.assign(window, {
-   testAccessOperations:operations,
-   AcademicAccess:{
-    configured:() => true,
-    edition:() => 'shareable',
-    send:(id, operation, input) => {
-     const payload = JSON.parse(input);
-     operations.push({operation, payload});
-     let result = {};
-     if (operation === 'verification') {
-      result = operations.some(record => record.operation === 'signIn' || record.operation === 'signUp')
-       ? {verified:window.testEmailVerified} : {error:'Sign in to continue.'};
+ const page=await browser.newPage({viewport:{width:390,height:800},colorScheme:'dark',reducedMotion:'reduce'});
+ await page.addInitScript(()=>{
+  let signed=false;
+  const trace=[];
+  window.trace=trace;
+  window.verified=false;
+  window.accessState='preview';
+  window.failDownload=true;
+  window.AcademicAccess={
+   configured:()=>true,edition:()=>'shareable',hasSession:()=>signed,
+   send:(id,operation,input)=>{
+    const payload=JSON.parse(input);
+    trace.push({operation,payload:operation==='signUp'?{email:payload.email}:payload});
+    let result={};
+    if(operation==='signUp'){signed=true;result={emailSent:true};}
+    if(operation==='verification')result={verified:window.verified};
+    if(operation==='requestAccess')window.accessState='pending';
+    if(operation==='status')result={status:window.accessState};
+    if(operation==='download'){
+     window.__academicAccessProgress(id,'downloading',9700000,41400000);
+     if(window.failDownload)result={error:'Connection lost.'};
+     else{
+      window.__academicAccessProgress(id,'verifying',41400000,41400000);
+      window.__academicAccessProgress(id,'preparing',41400000,41400000);
      }
-     if (operation === 'signUp') result = {emailSent:true};
-     if (operation === 'status') {
-      const approved = operations.some(record => record.operation === 'redeem' && record.payload.name === 'Aarav');
-      result = operations.some(record => record.operation === 'signIn' || record.operation === 'signUp')
-       ? {status:approved ? 'approved' : 'preview'} : {error:'Sign in to continue.'};
-     }
-     if (operation === 'redeem' && payload.name !== 'Aarav') result = {error:'Check your assigned name.'};
-     queueMicrotask(() => window.__academicAccessReply(id,result));
     }
+    queueMicrotask(()=>window.__academicAccessReply(id,result));
    }
-  });
+  };
  });
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
  await page.goto(origin+'/index.html');
- await page.evaluate(()=>document.documentElement.dataset.theme='dark');
+ await page.getByRole('textbox',{name:'What is your name?'}).fill('Aarav');
+ await page.getByRole('button',{name:'Continue'}).click();
+ await page.getByRole('heading',{name:'Your courses'}).waitFor();
+ assert.equal(await page.locator('.home-course-card').count(),7);
  assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 0, 0)');
- assert.equal(await page.locator('header').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
- const input=page.getByRole('textbox',{name:'What is your name?'});
- await input.fill('   ');await page.getByRole('button',{name:'Continue'}).click();
- assert(await input.isVisible());
- await input.fill('Aarav');await page.getByRole('button',{name:'Continue'}).click();
- await page.getByRole('button',{name:/AML2050/}).click();
- await page.getByRole('button',{name:'Notes',exact:true}).click();
- const entries=page.locator('.preview-row');
- await entries.nth(1).click();
- await page.getByRole('heading',{name:'Full access required'}).waitFor();
- await page.getByRole('button',{name:'‹ Back'}).click();
- await entries.first().click();
- await page.locator('.chat-reply .katex').first().waitFor();
- assert(!await page.locator('main').textContent().then(text=>text.includes('[object Object]')));
- await page.getByRole('button',{name:'‹ Back'}).click();
- await page.getByRole('button',{name:'‹ Back'}).click();
- await page.getByRole('button',{name:'Practice Sheets',exact:true}).click();
- await entries.first().click();
+ for(const code of ['AML2050','AML2060','AML2070','AML2080','AMP2090','ELL1000','PYL1002']){
+  await page.getByRole('button',{name:'Open '+code,exact:true}).click();
+  assert(await page.locator('main.course-home').waitFor().then(()=>true));
+  await page.getByRole('button',{name:/^Notes/}).click();
+  await page.getByRole('heading',{name:'Notes',exact:true}).waitFor();
+  if(code!=='AMP2090'){
+   await page.locator('.ci-row').nth(1).click();
+   await page.getByRole('dialog',{name:'Full access required'}).waitFor();
+   assert(await page.locator('.ci-row .academic-lock').count()>0);
+   await page.getByRole('button',{name:'Back to preview'}).click();
+   await page.locator('.ci-row').first().click();
+   await page.locator('.studio-topic h2').first().waitFor({timeout:10000});
+   if(code==='AML2050')assert(await page.locator('.chat-reply .katex').count()>0);
+  }
+  await page.getByRole('button',{name:'Open navigation'}).click();
+  await page.getByRole('button',{name:'Home',exact:true}).click();
+  await page.locator('#hub-drawer').waitFor({state:'hidden'});
+  await page.getByRole('heading',{name:'Your courses'}).waitFor();
+ }
+ await page.emulateMedia({colorScheme:'light'});
+ await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
+ await page.getByRole('button',{name:'Open AML2050'}).click();
+ await page.getByRole('button',{name:/Practice Sheets/}).click();
+ await page.locator('.ci-row').first().click();
  await page.locator('canvas.preview-paper').first().waitFor();
- await page.reload();
- await page.getByRole('heading',{name:'Courses'}).waitFor();
- assert.equal(await page.locator('.preview-courses button').count(),7);
- assert.deepEqual(errors,[]);
- await page.getByRole('button',{name:'Settings',exact:true}).click();
- assert.equal(await page.getByRole('textbox',{name:'What is your name?'}).inputValue(),'Aarav');
- await page.getByRole('button',{name:'Unlock Full App'}).click();
+ await page.getByRole('button',{name:'Open navigation'}).click();
+ await page.getByRole('button',{name:'Full access',exact:true}).click();
  const access=page.locator('.access-panel');
  await access.getByRole('button',{name:'Create an account',exact:true}).click();
- await access.getByLabel('Email address',{exact:true}).fill('student@example.test');
- const newPassword=access.getByLabel('Create a password (at least 8 characters)',{exact:true});
- assert.equal(await newPassword.getAttribute('autocomplete'),'new-password');
- await newPassword.fill('test-account-password');
+ await access.getByLabel('Email address').fill('student@example.test');
+ await access.getByLabel('Create an Academic Hub password',{exact:true}).fill('test-account-password');
+ await access.getByLabel('Confirm your Academic Hub password',{exact:true}).fill('test-account-password');
  await access.getByRole('button',{name:'Create account',exact:true}).click();
  await access.getByText('Verification email sent to student@example.test.',{exact:true}).waitFor();
- assert(await newPassword.isHidden());
- assert.equal(await access.getByLabel('Access code').count(),0);
  await access.getByRole('button',{name:'Resend verification email',exact:true}).click();
  await access.getByText('Verification email sent. Check your inbox and Spam folder.',{exact:true}).waitFor();
- assert.deepEqual(await page.evaluate(()=>window.testAccessOperations.at(-1)),{
-  operation:'verification',payload:{resend:true}
- });
- await page.evaluate(()=>{window.testEmailVerified=true});
+ await page.evaluate(()=>{window.verified=true});
  await access.getByRole('button',{name:'I’ve verified my email',exact:true}).click();
- assert.equal(await access.getByLabel('Assigned name').inputValue(),'Aarav');
- await access.getByLabel('Assigned name').fill('Wrong name');
- const fixture = 'AH-01-' + 'a'.repeat(32);
- await access.getByLabel('Access code').fill(fixture);
- await access.getByRole('button',{name:'Activate full access'}).click();
- await access.getByText('Check your assigned name.').waitFor();
- await access.getByLabel('Assigned name').fill('Aarav');
- await access.getByRole('button',{name:'Activate full access'}).click();
- await access.getByText('Downloading full course content…').waitFor();
- assert.deepEqual(await page.evaluate(() => window.testAccessOperations.slice(-4)), [
-  {operation:'redeem',payload:{name:'Aarav',code:fixture}},
-  {operation:'verification',payload:{}},
-  {operation:'status',payload:{}},
-  {operation:'download',payload:{}}
- ]);
+ await access.getByRole('button',{name:'Request full access',exact:true}).click();
+ await access.getByText('Awaiting administrator approval',{exact:true}).waitFor();
+ assert.deepEqual(await page.evaluate(()=>window.trace.at(-1)),{operation:'requestAccess',payload:{name:'Aarav'}});
+ await page.evaluate(()=>{window.accessState='approved';window.dispatchEvent(new Event('focus'));});
+ const activation=page.getByRole('dialog',{name:'Academic Hub activation'});
+ await activation.getByText(/Download paused/).waitFor();
+ await activation.getByText('23% · 9.7 MB of 41.4 MB').waitFor();
+ await page.evaluate(()=>{window.failDownload=false});
+ await activation.getByRole('button',{name:'Resume download'}).click();
+ await page.waitForFunction(()=>window.trace.some(x=>x.operation==='openFull'));
  assert.deepEqual(errors,[]);
- console.log('License form activation, incorrect name and full download entry passed against the native bridge contract.');
- console.log('Offline preview onboarding, chapter gating, math, original PDF and persisted name passed.');
+ console.log('Shareable preview, seven course indexes, theme parity, registration, approval detection and progress/retry passed.');
 }finally{
  await browser.close();server.closeAllConnections();server.close();
 }

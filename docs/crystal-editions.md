@@ -10,10 +10,11 @@ The Android editions use the same source and persistent signing configuration. T
 
 ## License management
 
-1. In Master Settings, open **Access Management**. Sign in with Harshit's verified Firebase account. The Firestore rules bind administration to the configured account UID.
-2. Select **Generate 40 license slots**. Assign a slot to each recipient's exact name and email address. Open the assigned slot to copy its code and send it privately.
-3. The recipient opens **Unlock Full App**, creates a Firebase account with the assigned email if needed, verifies their email and signs in. They enter the assigned name and code. An atomic Firestore commit binds the license to their account and makes the full course download available.
-4. An active license can be revoked or restored. To reuse a slot, revoke it and select **Release and replace code**. This generates a new code and keeps old access revoked.
+1. Open **Access Management** from the Master drawer. Sign in to Harshit's verified Firebase account once. Its Firebase UID and verified email claim are required by the rules.
+2. In Shareable, open **Full access**, create an account, confirm your email, and select **Request full access**. The request is keyed by the authenticated UID and carries the applicant's own name and verified address.
+3. Approve or reject the request from the Master dashboard. An approval updates one of the 40 existing slots and the request in one atomic Firestore commit. Revocation releases the slot. Restoring access allocates an available slot.
+4. The Shareable app checks pending requests on foreground return and periodically while waiting, with an increasing delay between checks. On approval it verifies the downloaded bytes, installs the offline archive, and displays the unlock animation.
+5. Existing code-based licenses remain valid. Previously issued codes can still be redeemed. Master can release an unused legacy reservation from the dashboard.
 
 A successful verification permits seven days of offline use. The apps check active access on foreground resume and every 15 minutes while in use. Revoked access takes effect when a check succeeds. Personal work remains stored locally. The downloaded archive is cached privately and verified before installation.
 
@@ -26,7 +27,7 @@ cd access-backend
 firebase deploy --only firestore --project academic-hub-3cb31
 ```
 
-Build or stage the Master edition and create the archive from its verified merged assets. Write the archive outside the app and repository staging trees:
+The existing protected archive can be reused for this access update. For future academic content releases, build or stage the Master edition and create the archive from its verified merged assets. Write the archive outside the app and repository staging trees:
 
 ```sh
 python3 tools/pack-authorized-content.py <merged-Master-assets> <private-path>/academic-hub-content.zip
@@ -37,6 +38,10 @@ python3 tools/publish-protected-content.py academic-hub-3cb31 <private-path>/aca
 The final command uses the active authorized Google Cloud CLI login. It writes private versioned Firestore documents, then updates their manifest. Retire superseded versions after the new one is verified to manage Firestore storage. Use a private environment for every copy of the archive. Firebase Cloud Functions, Cloud Storage and device notifications are unnecessary for this flow.
 
 Supply `ACADEMIC_HUB_FIREBASE_PUBLIC_KEY` and `ACADEMIC_HUB_FIREBASE_PROJECT_ID` to the Android and iOS builds. Keep the Android keystore and its passwords in GitHub Actions secrets. Keep iOS signing credentials in the authorized macOS runner.
+
+## Verification email
+
+In Firebase Authentication → Templates → Email address verification, use **Team Academic Hub** as the sender display name and **Verify your Academic Hub account** as the subject. The built-in verification email body is managed by Firebase. For a project with Google Sign-In already enabled, check the configured OAuth public-facing name. An authenticated custom sending domain can improve delivery, but inbox placement is decided by the recipient's email provider. Google Sign-In also needs separately validated platform OAuth registrations before an in-app button can be enabled.
 
 ## Verification and signing
 

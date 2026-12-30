@@ -37,10 +37,14 @@ final class FirestoreLicenses {
         return fields.getJSONObject(key).getString("stringValue");
     }
 
+    private static JSONObject stringField(String value) throws Exception {
+        return new JSONObject().put("stringValue", value);
+    }
+
     private static JSONObject strings(String... pairs) throws Exception {
         JSONObject fields = new JSONObject();
         for (int i = 0; i < pairs.length; i += 2) {
-            fields.put(pairs[i], new JSONObject().put("stringValue", pairs[i + 1]));
+            fields.put(pairs[i], stringField(pairs[i + 1]));
         }
         return fields;
     }
@@ -65,12 +69,124 @@ final class FirestoreLicenses {
     }
 
     JSONObject status() throws Exception {
+        JSONObject application = null;
+        try {
+            application = fields(request("/accessRequests/" + uid, null));
+        } catch (AccessBridge.AccessFailure missing) {
+            if (missing.status != 404 && missing.status != 403) throw missing;
+        }
+        if (application != null && "approved".equals(value(application, "status")))
+            return new JSONObject().put("status", "approved").put("uid", uid);
         try {
             request("/licenseGrants/" + uid, null);
             return new JSONObject().put("status", "approved").put("uid", uid);
+        } catch (AccessBridge.AccessFailure unavailable) {
+            if (unavailable.status != 403 && unavailable.status != 404) throw unavailable;
+            return new JSONObject().put("status", application == null
+                    ? unavailable.status == 404 ? "preview" : "unavailable"
+                    : value(application, "status"));
+        }
+    }
+
+    void apply(String name, String email) throws Exception {
+        if (name.isEmpty() || name.length() > 80)
+            throw new AccessBridge.AccessFailure("Enter your full name.");
+        JSONObject application = write("accessRequests/" + uid,
+                strings("name", name, "email", email, "slot", "", "status", "pending"),
+                new JSONObject().put("exists", false));
+        commit(new JSONArray().put(timestamps(application, "requestedAt", "changedAt")));
+    }
+
+    JSONObject applications() throws Exception {
+        JSONArray applications = new JSONArray();
+        String page = "";
+        do {
+            JSONObject response = request("/accessRequests?pageSize=80" + page, null);
+            JSONArray rows = response.optJSONArray("documents");
+            for (int i = 0; rows != null && i < rows.length(); i++) {
+                JSONObject doc = rows.getJSONObject(i), data = fields(doc);
+                String path = doc.getString("name");
+                JSONObject row = new JSONObject().put("uid", path.substring(path.lastIndexOf('/') + 1));
+                for (String key : new String[]{"name", "email", "status", "slot"}) row.put(key, value(data, key));
+                for (String key : new String[]{"requestedAt", "approvedAt", "changedAt"}) {
+                    if (data.has(key)) row.put(key, data.getJSONObject(key).getString("timestampValue"));
+                }
+                applications.put(row);
+            }
+            String next = response.optString("nextPageToken");
+            page = next.isEmpty() ? "" : "&pageToken=" + java.net.URLEncoder.encode(next, "UTF-8");
+        } while (!page.isEmpty());
+        return new JSONObject().put("requests", applications).put("licenses", list());
+    }
+
+    private JSONObject timestamps(JSONObject write, String... names) throws Exception {
+        JSONArray transforms = new JSONArray();
+        for (String name : names)
+            transforms.put(new JSONObject().put("fieldPath", name).put("setToServerValue", "REQUEST_TIME"));
+        return write.put("updateTransforms", transforms);
+    }
+
+    private JSONObject atVersion(JSONObject doc) throws Exception {
+        return new JSONObject().put("updateTime", doc.getString("updateTime"));
+    }
+
+    private JSONObject freeSlot() throws Exception {
+        JSONArray licenses = list();
+        if (licenses.length() < SLOT_COUNT) {
+            initialize();
+            licenses = list();
+        }
+        for (String state : new String[]{"available", "revoked"}) {
+            for (int i = 0; i < licenses.length(); i++) {
+                JSONObject record = licenses.getJSONObject(i);
+                if (!state.equals(record.getString("state"))) continue;
+                JSONObject fresh = request("/licenses/" + record.getString("slot"), null);
+                if (state.equals(value(fields(fresh), "state"))) return fresh;
+            }
+        }
+        throw new AccessBridge.AccessFailure("All license slots are active or reserved.");
+    }
+
+    void decide(String action, String applicant) throws Exception {
+        if (!applicant.matches("[A-Za-z0-9:_-]{1,128}")) throw new AccessBridge.AccessFailure("Invalid applicant.");
+        String path = "accessRequests/" + applicant;
+        JSONObject doc = request("/" + path, null);
+        JSONObject current = fields(doc);
+        String state = value(current, "status");
+        JSONArray writes = new JSONArray();
+        JSONObject next = strings("name", value(current, "name"), "email", value(current, "email"));
+        next.put("requestedAt", current.getJSONObject("requestedAt"));
+        if ("grant".equals(action) && ("pending".equals(state) || "revoked".equals(state))) {
+            JSONObject slot = freeSlot(), slotData = fields(slot);
+            String slotPath = slot.getString("name");
+            String id = slotPath.substring(slotPath.lastIndexOf('/') + 1);
+            writes.put(write("licenses/" + id, strings("code", value(slotData, "code"), "state", "approved",
+                    "owner", applicant, "email", value(current, "email"), "name", value(current, "name")),
+                    atVersion(slot)));
+            next.put("status", stringField("approved"));
+            next.put("slot", stringField(id));
+            writes.put(timestamps(write(path, next, atVersion(doc)), "changedAt", "approvedAt"));
+        } else if ("block".equals(action) && "approved".equals(state)) {
+            String slotPath = "licenses/" + value(current, "slot");
+            JSONObject slot = request("/" + slotPath, null);
+            writes.put(write(slotPath, available(), atVersion(slot)));
+            next.put("status", stringField("revoked"));
+            next.put("slot", stringField(""));
+            next.put("approvedAt", current.getJSONObject("approvedAt"));
+            writes.put(timestamps(write(path, next, atVersion(doc)), "changedAt"));
+        } else if ("reject".equals(action) && "pending".equals(state)) {
+            next.put("status", stringField("rejected"));
+            next.put("slot", stringField(""));
+            writes.put(timestamps(write(path, next, atVersion(doc)), "changedAt"));
+        } else {
+            throw new AccessBridge.AccessFailure("This request has already changed. Refresh the list.");
+        }
+        try {
+            // The atomic commit compares both document versions before changing either record.
+            commit(writes);
         } catch (AccessBridge.AccessFailure failure) {
-            if (failure.status == 403) return new JSONObject().put("status", "unavailable");
-            if (failure.status == 404) return new JSONObject().put("status", "preview");
+            if (failure.status == 409 || failure.status == 400 || failure.status == 412)
+                throw new AccessBridge.AccessFailure("Another decision changed this request or slot. Refresh and try again.");
             throw failure;
         }
     }
@@ -85,7 +201,7 @@ final class FirestoreLicenses {
             JSONObject data = fields(document);
             String path = document.getString("name");
             JSONObject license = new JSONObject().put("slot", path.substring(path.lastIndexOf('/') + 1));
-            for (String key : new String[]{"code", "name", "email", "state"}) license.put(key, value(data, key));
+            for (String key : new String[]{"name", "email", "state"}) license.put(key, value(data, key));
             result.put(license);
         }
         return result;
@@ -120,11 +236,6 @@ final class FirestoreLicenses {
         JSONObject document = request("/" + path, null);
         JSONObject data = fields(document);
         switch (action) {
-            case "assign":
-                data.put("state", new JSONObject().put("stringValue", "issued"));
-                data.put("name", new JSONObject().put("stringValue", input.getString("name").trim()));
-                data.put("email", new JSONObject().put("stringValue", input.getString("email").trim().toLowerCase(Locale.ROOT)));
-                break;
             case "revoke":
             case "restore":
                 data.put("state", new JSONObject().put("stringValue", action.equals("revoke") ? "revoked" : "active"));
@@ -167,20 +278,21 @@ final class FirestoreLicenses {
             .put("parts", data.getJSONObject("parts").getInt("integerValue"));
     }
 
-    void download(JSONObject manifest, OutputStream destination) throws Exception {
+    void download(JSONObject manifest, OutputStream destination, int startPart, EntitledContent.Progress progress) throws Exception {
         String digest = manifest.getString("sha256");
         long size = manifest.getLong("size");
         int count = manifest.getInt("parts");
         if (!digest.matches("[0-9a-f]{64}") || size <= 0 || size > 110_000_000
                 || count != (size + CHUNK_BYTES - 1) / CHUNK_BYTES)
             throw new AccessBridge.AccessFailure("Invalid course download manifest.");
-        for (int part = 0; part < count; part++) {
+        for (int part = startPart; part < count; part++) {
             String path = "/protectedContent/" + digest + "/parts/" + String.format(Locale.ROOT, "%04d", part);
             JSONObject payload = fields(request(path, null)).getJSONObject("payload");
             byte[] bytes = Base64.decode(payload.getString("bytesValue"), Base64.DEFAULT);
             if (bytes.length != Math.min(CHUNK_BYTES, size - (long) part * CHUNK_BYTES))
                 throw new AccessBridge.AccessFailure("Course download is incomplete.");
             destination.write(bytes);
+            progress.send("downloading", Math.min(size, (long) (part + 1) * CHUNK_BYTES), size);
         }
     }
 }

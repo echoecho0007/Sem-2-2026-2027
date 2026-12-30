@@ -63,6 +63,31 @@ try{
  const diagram=stem.locator('.practice-fragment').nth(1);
  assert((await text.boundingBox()).height<50,'Q2 page break should leave only the statement');
  assert((await diagram.boundingBox()).height>140,'Q2 diagram must retain its full height');
+ await page.evaluate(()=>{
+  const states=[{uid:'preview-user',name:'Sample Applicant',email:'sample@example.test',
+   requestedAt:'2026-12-29T10:00:00Z',status:'pending',slot:''}];
+  globalThis.AcademicAccess={
+   configured:()=>true,edition:()=>'master',hasSession:()=>true,
+   send(id,operation,input){
+    if(operation==='grant'){
+     const row=states.find(x=>x.uid===JSON.parse(input).uid);
+     row.status='approved';row.approvedAt='2026-12-29T10:10:00Z';
+    }
+    const licenses=states[0].status==='approved'?[{state:'approved'}]:[];
+    const payload=operation==='status'?{administrator:true}:{requests:states,licenses};
+    queueMicrotask(()=>window.__academicAccessReply(id,payload));
+   }
+  };
+ });
+ await qa.nav('Settings');
+ await page.getByRole('button',{name:'Access Management',exact:true}).click();
+ await page.getByRole('heading',{name:'Harshit · Administrator'}).waitFor();
+ await page.getByRole('heading',{name:'Sample Applicant'}).waitFor();
+ assert(await page.getByLabel('Account password').isHidden());
+ await page.getByRole('button',{name:'Approve',exact:true}).click();
+ await page.getByText('1 / 40 active · 39 available',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Approved (1)',exact:true}).click();
+ await page.getByRole('button',{name:'Revoke access',exact:true}).waitFor();
  assert.deepEqual(qa.errors,[]);
  console.log('Orientation preference, split layout, width control, ink relocation and completion counter passed.');
 }finally{await qa.close()}

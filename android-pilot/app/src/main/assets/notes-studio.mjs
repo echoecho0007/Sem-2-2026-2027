@@ -2,19 +2,17 @@
 // Chapters are loaded lazily per chapter and sections are rendered lazily as they
 // approach the viewport, so long chapters with thousands of equations stay smooth.
 import {mountTool} from './notes-tools.mjs';
-import {mountRevisionTool} from './revision-render.mjs';
 import {mountDiagram} from './notes-diagrams.mjs';
 import {renderFigure} from './notes-figures.mjs';
 import {isBareTex,splitTexCaption,delimitInline,normTex} from './math.mjs';
 import {applyNotesTheme} from './notes-theme.mjs';
-import {purifyChat} from './courses/purify.mjs';
 import {refreshControls} from './hub-controls.mjs';
 
 const cache=new Map();
 export async function loadChapter(course,i){
  const m=course.notes.manifest.chapters[i];const key=course.code+':'+m.id;
  if(cache.has(key))return cache.get(key);
- const ch=m.legacyIndex!==undefined?purifyChat(legacyToChat(course,m),course.code):(await course.notes.load(m.file)).default;
+ const ch=m.legacyIndex!==undefined?(await import('./courses/purify.mjs')).purifyChat(legacyToChat(course,m),course.code):(await course.notes.load(m.file)).default;
  // The purified chapter defines the real section list (navigation, progress, search).
  m.sections=ch.sections.map(s=>({id:s.id,title:s.title}));
  cache.set(key,ch);if(cache.size>4)cache.delete(cache.keys().next().value);return ch;
@@ -115,7 +113,13 @@ export function chatReader(root,ctx){
    // 'image-ref' blocks are titles of web image-search results the chat showed (e.g. "CellMech Package | Bruker");
    // the images were never part of the transcript, so the bare titles are import artefacts and are not rendered.
    case 'image-ref':return;
-   case 'revision-tool':{mountRevisionTool(b,p,e,(t,parent)=>para(t,parent));return}
+   case 'revision-tool':{
+    if(ctx.mountRevisionTool) ctx.mountRevisionTool(b,p,e,(t,parent)=>para(t,parent));
+    else import('./revision-render.mjs').then(({mountRevisionTool})=>{
+     if(p.isConnected)mountRevisionTool(b,p,e,(t,parent)=>para(t,parent));
+    }).catch(()=>{if(p.isConnected)e('p','This tool could not be loaded.',p);});
+    return;
+   }
    case 'tool':{mountTool(b,p,e,(t,parent)=>para(t,parent));return}
   }
  }

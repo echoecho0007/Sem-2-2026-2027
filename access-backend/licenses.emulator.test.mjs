@@ -117,3 +117,86 @@ await expect(200, commit(master.idToken, write(unverifiedPath,{...issued,email:'
 await expect(403, redemption(unverified,{slot:'03'}));
 
 console.log('License rules passed: administrator-only inventory, atomic redemption, verified recipient, replay prevention, revocation, restoration and protected content.');
+
+function timestamped(write, ...fields) {
+ return {...write,updateTransforms:fields.map(fieldPath=>({fieldPath,setToServerValue:'REQUEST_TIME'}))};
+}
+function application(user,name,email) {
+ return {...timestamped(write('accessRequests/'+user.localId,{name,email,status:'pending',slot:''}),
+  'requestedAt','changedAt'),currentDocument:{exists:false}};
+}
+function approve(user, name, email, id, secret) {
+ return [
+  timestamped(patch('accessRequests/'+user.localId,{status:'approved',slot:id}),'approvedAt','changedAt'),
+  write('licenses/'+id,{code:secret,name,email,state:'approved',owner:user.localId})
+ ];
+}
+const requestPath='accessRequests/'+secondRecipient.localId;
+const ordinaryApplication=application(secondRecipient,'Other applicant','other@example.test');
+await expect(403,commit(unverified.idToken,application(unverified,'Unverified','unverified@example.test')));
+await expect(403,commit(secondRecipient.idToken,application(secondRecipient,'Other applicant','spoofed@example.test')));
+await expect(403,commit(recipient.idToken,ordinaryApplication));
+await expect(403,commit(recipient.idToken,application(recipient,'Recipient','recipient@example.test')));
+await expect(200,commit(secondRecipient.idToken,ordinaryApplication));
+assert.equal(await code(recipient.idToken,requestPath),403);
+assert.equal(await code(secondRecipient.idToken,'accessRequests?pageSize=40'),403);
+assert.equal(await code(master.idToken,'accessRequests?pageSize=40'),200);
+assert.equal(await code(secondRecipient.idToken,'protectedContent/current'),403);
+assert.notEqual((await commit(secondRecipient.idToken,ordinaryApplication))[0],200);
+const slot04='04', requestSlot='licenses/'+slot04;
+const pendingSlot={...available,code:'d'.repeat(32)};
+await expect(200,commit(master.idToken,write(requestSlot,pendingSlot)));
+const approval=approve(secondRecipient,'Other applicant','other@example.test',slot04,pendingSlot.code);
+await expect(403,commit(secondRecipient.idToken,...approval));
+await expect(403,commit(master.idToken,approval[0]));
+await expect(403,commit(master.idToken,approval[1]));
+await expect(403,commit(master.idToken,...approve(secondRecipient,'Wrong name','other@example.test',slot04,pendingSlot.code)));
+
+const third=await account('third@example.test');
+await expect(200,commit(third.idToken,application(third,'Third','third@example.test')));
+const thirdApproval=approve(third,'Third','third@example.test',slot04,pendingSlot.code);
+const decisions=await Promise.all([commit(master.idToken,...approval),commit(master.idToken,...thirdApproval)]);
+assert.deepEqual(decisions.map(([status])=>status).sort(),[200,403]);
+const firstWon=decisions[0][0]===200;
+const grantee=firstWon?secondRecipient:third;
+const blocked=firstWon?third:secondRecipient;
+const granteeName=firstWon?'Other applicant':'Third';
+const granteeEmail=firstWon?'other@example.test':'third@example.test';
+const approvedPath='accessRequests/'+grantee.localId;
+assert.equal(await code(grantee.idToken,'protectedContent/current'),200);
+assert.equal(await code(blocked.idToken,'protectedContent/current'),403);
+await expect(403,commit(master.idToken,patch(requestSlot,{state:'revoked'})));
+await expect(403,commit(master.idToken,timestamped(patch(approvedPath,{status:'revoked',slot:''}),'changedAt')));
+const revocation=timestamped(patch(approvedPath,{status:'revoked',slot:''}),'changedAt');
+await expect(200,commit(master.idToken,revocation,write(requestSlot,{...available,code:replacement})));
+assert.equal(await code(grantee.idToken,'protectedContent/current'),403);
+await expect(200,commit(master.idToken,...approve(grantee,granteeName,granteeEmail,slot04,replacement)));
+assert.equal(await code(grantee.idToken,'protectedContent/current'),200);
+
+const rejectedPath='accessRequests/'+blocked.localId;
+await expect(403,commit(blocked.idToken,timestamped(patch(rejectedPath,{status:'rejected'}),'changedAt')));
+await expect(200,commit(master.idToken,timestamped(patch(rejectedPath,{status:'rejected'}),'changedAt')));
+assert.equal(await code(blocked.idToken,'protectedContent/current'),403);
+
+// The valid inventory namespace contains exactly 40 possible slots.
+const writes=Array.from({length:36},(_,i)=>write('licenses/'+String(i+5).padStart(2,'0'),available));
+await expect(200,commit(master.idToken,...writes));
+await expect(403,commit(master.idToken,write('licenses/41',available)));
+await expect(403,commit(master.idToken,write('licenses/00',available)));
+console.log('Approval rules passed: verified identity, privacy, duplicate requests, concurrent allocation, revoke, restore and rejection.');
+
+const pendingMail=await account('mail-flow@example.test',false);
+await expect(200,post(auth+'sendOobCode?key=demo',{requestType:'VERIFY_EMAIL',idToken:pendingMail.idToken}));
+await expect(200,post(auth+'sendOobCode?key=demo',{requestType:'PASSWORD_RESET',email:'mail-flow@example.test'}));
+const outbox=await fetch('http://'+process.env.FIREBASE_AUTH_EMULATOR_HOST+'/emulator/v1/projects/'+project+'/oobCodes');
+assert.equal(outbox.status,200);
+const {oobCodes}=await outbox.json();
+const verification=oobCodes.find(entry=>entry.email==='mail-flow@example.test'&&entry.requestType==='VERIFY_EMAIL');
+const reset=oobCodes.find(entry=>entry.email==='mail-flow@example.test'&&entry.requestType==='PASSWORD_RESET');
+assert(verification?.oobCode && reset?.oobCode);
+await expect(200,post(auth+'update?key=demo',{oobCode:verification.oobCode}));
+await expect(200,post(auth+'resetPassword?key=demo',{oobCode:reset.oobCode,newPassword:'replacement-password-2026'}));
+await expect(200,post(auth+'signInWithPassword?key=demo',{
+ email:'mail-flow@example.test',password:'replacement-password-2026',returnSecureToken:true
+}));
+console.log('Firebase authentication emulator passed: verification link, password reset, and sign-in.');

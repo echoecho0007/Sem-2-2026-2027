@@ -1,3 +1,4 @@
+import {courseTitles,renderCourseCards} from './course-cards.mjs';
 import {accessPanel} from './access-view.mjs';
 import {installControls,refreshControls,closeHubDialog,hubConfirm as confirm,hubAlert as alert,hubPrompt as prompt} from './hub-controls.mjs';
 import {courses} from './courses/registry.mjs';
@@ -27,7 +28,6 @@ import {practiceMeta} from './courses/AML2050/practice-meta.mjs';
 import {previewDocument} from './document-preview.mjs';
 import {attendance} from './attendance-center.mjs';
 import {simpleAttendance} from './attendance-simple.mjs';
-const courseTitles={AML2050:'Applied Mathematics for Engineers',AML2060:'Experimental Methods',AML2070:'Biomechanics',AML2080:'Heat Transfer',AMP2090:'Experiments in Solid and Fluid Mechanics',ELL1000:'Introduction to Electrical Engineering',PYL1002:'Waves and Oscillations'};
 let attendanceAdvanced=false;
 import {schedule,statistics,localDate} from './attendance-core.mjs';
 import {visualization} from './visualizations.mjs';
@@ -46,7 +46,7 @@ const courseRoutes=new Set(['Course','Notes','Tutorials','Practice','PracticePro
 // Fluid navigation: direction from hierarchy depth, View Transition, per-destination scroll memory.
 let navDepth=0,navKey='Home',mountedKey='Home',pendingShared=null,navSerial=0,mountedCourse=course.code;
 const scrollKeyNow=()=>page==='Home'?'Home':course.code+':'+page+(page==='Attendance'?(attendanceAdvanced?':a':':s'):page==='Notes'?':'+((course.notes?n2open:selected)??'index'):page==='Revision'&&revisions[course.code]?':'+(revOpen??'index'):page==='Practice'&&practiceSheets[course.code]?':'+(practicePersonal?'personal':practiceOpen??'index'):'');
-const depthNow=()=>page==='Home'?0:page==='Notes'?((course.notes?n2open:selected)!==null?3:2):page==='Revision'&&revisions[course.code]?(revOpen!==null?3:2):page==='Practice'&&practiceSheets[course.code]?(practiceOpen!==null||practicePersonal?3:2):['Course','Attendance','Settings'].includes(page)?1:2;
+const depthNow=()=>page==='Home'?0:page==='Notes'?((course.notes?n2open:selected)!==null?3:2):page==='Revision'&&revisions[course.code]?(revOpen!==null?3:2):page==='Practice'&&practiceSheets[course.code]?(practiceOpen!==null||practicePersonal?3:2):['Course','Attendance','Settings','Access'].includes(page)?1:2;
 // Only small, inert screens are retained. Chapters, PDF viewers and simulations
 // always dispose their live observers/timers. A raw storage-key signature prevents
 // stale attendance/reading data; no course content is copied or preloaded.
@@ -141,7 +141,8 @@ async function render({navigation=false}={}){const epoch=++renderEpoch,renderPag
  const courseSection=e('section',undefined,dash);courseSection.className='home-courses';e('h1','Your courses',courseSection);const cards=e('div',undefined,courseSection);cards.className='home-course-grid';
  const visible=courses;const titles=courseTitles;
  const readFor=(code,k,d)=>{try{return JSON.parse(localStorage.getItem(code.toLowerCase()+':'+k))??d}catch{return d}};
- for(const c of visible){let item=e('article',undefined,cards);item.className='home-course-card';item.dataset.code=c.code;let b=button(undefined,()=>{pendingShared=art;haptic('tick');chooseCourse(c.code,'Course')},item);b.className='home-course-open';b.setAttribute('aria-label','Open '+c.code);let art=e('div',undefined,b);art.className='home-course-art';const info=readFor(c.code,'courseInfo',{});const approved=["AML2070","AML2080","AMP2090","ELL1000","PYL1002"].includes(c.code)?'artwork/'+c.code+'.svg':null;const cover=info.cover||approved||c.theme?.cover;if(cover){if(approved&&!info.cover){art.classList.add('approved-art');art.dataset.art=c.code;}image(cover,art);art.lastElementChild.alt='';art.lastElementChild.decoding='async';if(cards.children.length>2)art.lastElementChild.loading='lazy';art.setAttribute('aria-hidden','true');}else art.setAttribute('aria-hidden','true');let copy=e('div',undefined,b);copy.className='home-course-copy';e('h2',c.code,copy);e('p',titles[c.code]??c.title??c.code,copy);if(!c.chapters.length)e('small','Content planned',copy);e('span','↗',b).className='home-course-arrow';}
+ renderCourseCards(cards,visible,{e,button,title:c=>titles[c.code]??c.title,cover:c=>readFor(c.code,'courseInfo',{}).cover,
+   open:(c,art)=>{pendingShared=art;haptic('tick');chooseCourse(c.code,'Course')}});
  const attSection=e('section',undefined,dash);attSection.className='home-attendance';const titleRow=e('div',undefined,attSection);titleRow.className='home-section-head';e('h2','Attendance',titleRow);button('Manage attendance',()=>navigate('Attendance'),titleRow);
  const attendanceCard=e('article',undefined,attSection);attendanceCard.className='home-att-card';e('small','F, B, D and E lecture timings are provisional; lab and X groups need confirmation. Existing schedules are retained.',attendanceCard);
  for(const c of courses){const slots=readFor(c.code,'attendance:slots',[]),records=readFor(c.code,'attendance:records',{}),extras=readFor(c.code,'attendance:extras',[]),overrides=readFor(c.code,'attendance:overrides',{}),target=readFor(c.code,'attendance:target',null),policy=readFor(c.code,'attendance:policy','exclude');if(!visible.includes(c)&&!slots.length&&!extras.length&&!Object.keys(records).length)continue;let stat=statistics(schedule(slots,records,extras,{...c.calendarDefaults,...overrides}),localDate(),target,policy);let row=button(undefined,()=>chooseCourse(c.code,'Attendance'),attendanceCard);row.className='home-att-row';row.setAttribute('aria-label','Attendance '+c.code);let left=e('div',undefined,row);e('strong',c.code,left);e('small',stat.percent===null?'No marked classes':stat.p+'/'+stat.n+' counted classes attended',left);let right=e('div',undefined,row);right.className='home-att-value';e('strong',stat.percent===null?'—':stat.percent.toFixed(1)+'%',right);if(stat.percent!==null&&target!==null)right.dataset.state=stat.percent>=target?'good':'warn';}
@@ -196,11 +197,19 @@ if(page==='Materials'){
 if(page==='Visuals'){e('h1',course.code==='AML2050'?'Interactive mathematics':'Interactive learning');const plots=course.code==='AML2050'?specs:(course.visualizations??[]);if(!plots.some(Boolean)){e('p','No interactive visualizations have been authored for this course.');return}let sel=e('select');for(const [i,s] of plots.entries()){if(!s)continue;let o=e('option',course.chapters[i]?.title??s[0],sel);o.value=i}let holder=e('article');const draw=()=>{holder.replaceChildren();visualization(plots[Number(sel.value)],holder)};sel.onchange=draw;draw()}
 if(page==='Analysis'&&course.analysisWorkspace){course.analysisWorkspace(main,{e,button,get,put,exportFile,equation});}
 else if(page==='Analysis'){if(course.code!=='AML2060'||!course.chapters.length)return navigate('Home');const {analysisWorkspace}=await import('./analysis-workspace.mjs');if(epoch===renderEpoch&&page==='Analysis'&&course.code==='AML2060')analysisWorkspace(main,{e,button,get,put,exportFile,equation});}
+if(page==='Access' && globalThis.AcademicAccess?.edition?.()==='master'){
+ e('h1','Access Management');
+ accessPanel(main,{master:true});
+}
 if(page==='Settings'){e('h1','Reading preferences');
 if(globalThis.AcademicAccess?.configured?.()){
- const access=e('details',undefined,main),master=globalThis.AcademicAccess.edition?.()==='master';
- e('summary',master?'Access Management':'Unlock Full App',access);
- access.addEventListener('toggle',()=>{if(access.open&&!access.querySelector('.access-panel'))accessPanel(access,{master,name:localStorage.getItem('academic:display-name')??''})});
+ const master=globalThis.AcademicAccess.edition?.()==='master';
+ if(master)button('Access Management',()=>navigate('Access'));
+ else{
+  const access=e('details',undefined,main);
+  e('summary','Full access',access);
+  access.addEventListener('toggle',()=>{if(access.open&&!access.querySelector('.access-panel'))accessPanel(access,{name:localStorage.getItem('academic:display-name')??''})});
+ }
 }
 let p=card();p.className='settings-panel';e('h2','Appearance',p);const layout=e('fieldset',undefined,p);layout.className='orientation-preference';
 e('legend','Display orientation',layout);
@@ -213,7 +222,7 @@ for(const [value,label] of [['portrait','Portrait'],['landscape','Landscape']]){
 }
 let size=e('input',undefined,p);size.type='range';size.min=14;size.max=24;size.value=get('fontSize',16);e('p','Reading font size',p);size.oninput=()=>{put('fontSize',Number(size.value));document.documentElement.style.fontSize=size.value+'px'};e('small','Light and dark appearance follow your device setting automatically.',p);let settings=card();settings.className='settings-panel';e('h2','Course information',settings);let info=get('courseInfo',{});let professor=e('input',undefined,settings);professor.placeholder='Instructor name (optional)';professor.value=info.professor||'';let timing=e('input',undefined,settings);timing.placeholder='Timetable description (optional)';timing.value=info.timing||'';button('Save course information',()=>put('courseInfo',{...info,professor:professor.value,timing:timing.value}),settings);let cover=e('input',undefined,settings);cover.type='file';cover.accept='image/*';button('Set cover',safe(async()=>{if(!cover.files[0])return;let f=cover.files[0];if(!f.type.startsWith('image/')||f.size>1024*1024)throw Error('Choose an image under 1 MB');let data='data:'+f.type+';base64,'+await fileBase64(f);put('courseInfo',{...get('courseInfo',{}),cover:data});}),settings);let data=card();data.className='settings-panel';e('h2','Local data backup',data);e('p','Export attendance, progress, annotations, saved answers and documents. Restore merges records with matching identifiers.',data);button('Export backup',safe(backup),data);let f=e('input',undefined,data);f.type='file';f.accept='.json,application/json';button('Restore backup',safe(async()=>{if(f.files[0])await restore(f.files[0])}),data);}
 }
-window.academicBack=()=>{if(window.__academicCloseViewer?.())return true;if(window.__academicCloseSearch?.())return true;if(closeHubDialog())return true;if(drawer.open){closeDrawer(true);return true}if(page==='Attendance'&&attendanceAdvanced&&returnTo!=='Schedule'){attendanceAdvanced=false;mountedKey=navKey=scrollKeyNow();render();return true}if(page==='Practice'&&practiceSheets[course.code]&&(practiceOpen!==null||practicePersonal)){navigate('Practice');return true}if(page==='Revision'&&revOpen!==null&&revisions[course.code]){revOpen=null;navigate('Revision');return true}if(page==='Notes'&&(course.notes?n2open!==null:selected!==null)){selected=null;n2open=null;navigate('Notes');return true}if(page==='Notes'||['Tutorials','Practice','PracticeProblems','Formulas','Revision','Materials','Visuals','Analysis'].includes(page)){navigate('Course');return true}if(page==='Attendance'){navigate(returnTo==='Course'?'Course':'Home');return true}if(page!=='Home'){navigate('Home');return true}return false};let scrollFrame=0,saveReadingTimer=0,pendingReading=null;
+window.academicBack=()=>{if(window.__academicCloseViewer?.())return true;if(window.__academicCloseSearch?.())return true;if(closeHubDialog())return true;if(drawer.open){closeDrawer(true);return true}if(page==='Attendance'&&attendanceAdvanced&&returnTo!=='Schedule'){attendanceAdvanced=false;mountedKey=navKey=scrollKeyNow();render();return true}if(page==='Practice'&&practiceSheets[course.code]&&(practiceOpen!==null||practicePersonal)){navigate('Practice');return true}if(page==='Revision'&&revOpen!==null&&revisions[course.code]){revOpen=null;navigate('Revision');return true}if(page==='Notes'&&(course.notes?n2open!==null:selected!==null)){selected=null;n2open=null;navigate('Notes');return true}if(page==='Notes'||['Tutorials','Practice','PracticeProblems','Formulas','Revision','Materials','Visuals','Analysis'].includes(page)){navigate('Course');return true}if(page==='Access'){navigate('Settings');return true}if(page==='Attendance'){navigate(returnTo==='Course'?'Course':'Home');return true}if(page!=='Home'){navigate('Home');return true}return false};let scrollFrame=0,saveReadingTimer=0,pendingReading=null;
 function flushReading(){clearTimeout(saveReadingTimer);if(pendingReading){const {storageKey,y}=pendingReading;localStorage.setItem(storageKey,JSON.stringify(y));pendingReading=null}}
 window.addEventListener('pagehide',flushReading);
 window.addEventListener('scroll',()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;const revision=page==='Revision'&&!!revisions[course.code];if((page!=='Notes'&&!revision)||main.dataset.page!==page||mountedKey!==navKey)return;
@@ -229,6 +238,7 @@ function openDrawer(){if(drawerCourse!==course.code)buildNav();cs.value=course.c
 menuToggle.onclick=openDrawer;menuClose.onclick=()=>closeDrawer(true);drawer.addEventListener('close',()=>menuToggle.setAttribute('aria-expanded','false'));drawer.addEventListener('click',ev=>{if(ev.target===drawer){const r=drawer.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closeDrawer(true)}});
 // Sidebar: application-wide destinations, then the active course's sections.
 const appRoutes=[['Home','Home','⌂'],['Attendance','Attendance','▦'],['Schedule','Class schedule','◷'],['Settings','Settings','⚙']];
+if(globalThis.AcademicAccess?.edition?.()==='master')appRoutes.push(['Access','Access Management','◇']);
 const courseRouteList=[['Course','Course home','◫'],['Notes','Notes','▤'],['Tutorials','Tutorials','✎'],['Practice','Practice sheets','✓'],['Formulas','Formula sheets','∑'],['Revision','Short notes','≡']];
 function openSchedule(){put('attendance:tab','Timetable');navigate('Attendance',{advanced:true});returnTo='Schedule';markNav()}
 function navItem(parent,route,label,glyph,fn){const b=button(undefined,fn,parent);b.dataset.route=route;b.setAttribute('aria-label',label);const ic=e('span',glyph,b);ic.className='drawer-icon';ic.setAttribute('aria-hidden','true');e('span',label,b);return b}

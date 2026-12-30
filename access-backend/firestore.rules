@@ -7,9 +7,6 @@ service cloud.firestore {
     function administrator() {
       return verified() && request.auth.uid == 'G9UsmCTEbFVqlKMAtaqURRdwVBC3';
     }
-    function recentAdministrator() {
-      return administrator() && request.time.toMillis() - request.auth.token.auth_time * 1000 < 3600000;
-    }
     function slotId(slot) {
       return slot.matches('^(0[1-9]|[1-3][0-9]|40)$');
     }
@@ -23,9 +20,23 @@ service cloud.firestore {
       let license = get(slotPath(slot)).data;
       return license.state == 'active' && license.owner == uid;
     }
+    function applicationPath(uid) {
+      return /databases/$(database)/documents/accessRequests/$(uid);
+    }
+    function legacyEntitled(uid) {
+      return exists(grantPath(uid)) && activeSlot(get(grantPath(uid)).data.slot, uid);
+    }
+    function approvedApplication(uid) {
+      return exists(applicationPath(uid)) && get(applicationPath(uid)).data.status == 'approved';
+    }
+    function requestEntitled(uid) {
+      let application = get(applicationPath(uid)).data;
+      let license = get(slotPath(application.slot)).data;
+      return license.owner == uid && license.state == 'approved';
+    }
     function entitled() {
-      return verified() && exists(grantPath(request.auth.uid))
-        && activeSlot(get(grantPath(request.auth.uid)).data.slot, request.auth.uid);
+      return verified() && ((approvedApplication(request.auth.uid) && requestEntitled(request.auth.uid))
+        || legacyEntitled(request.auth.uid));
     }
     function validLicense(data) {
       return data.keys().hasOnly(['code', 'name', 'email', 'state', 'owner'])
@@ -46,11 +57,11 @@ service cloud.firestore {
         return after.diff(before).affectedKeys().hasOnly(['state'])
           && ((before.state == 'active' && after.state == 'revoked')
             || (before.state == 'revoked' && after.state == 'active'
-              && get(grantPath(before.owner)).data.slot == slot));
+              && !approvedApplication(before.owner) && get(grantPath(before.owner)).data.slot == slot));
       }
       function redeem(before, after) {
         return verified() && request.auth.uid != 'G9UsmCTEbFVqlKMAtaqURRdwVBC3'
-          && before.state == 'issued' && before.email == request.auth.token.email.lower()
+          && !approvedApplication(request.auth.uid) && before.state == 'issued' && before.email == request.auth.token.email.lower()
           && after.state == 'active' && after.owner == request.auth.uid
           && after.diff(before).affectedKeys().hasOnly(['owner', 'state'])
           && getAfter(grantPath(request.auth.uid)).data.slot == slot
@@ -58,12 +69,32 @@ service cloud.firestore {
           && getAfter(grantPath(request.auth.uid)).data.name == before.name;
       }
 
+      function approve(before, after) {
+        let oldRequest = get(applicationPath(after.owner)).data;
+        let newRequest = getAfter(applicationPath(after.owner)).data;
+        return before.state in ['available', 'revoked'] && after.state == 'approved'
+          && after.code == before.code && oldRequest.status in ['pending', 'revoked']
+          && newRequest.status == 'approved' && newRequest.slot == slot
+          && newRequest.changedAt == request.time
+          && after.name == newRequest.name && after.email == newRequest.email;
+      }
+      function release(before, after) {
+        let oldRequest = get(applicationPath(before.owner)).data;
+        let newRequest = getAfter(applicationPath(before.owner)).data;
+        return before.state == 'approved' && available(after) && after.code != before.code
+          && oldRequest.status == 'approved' && oldRequest.slot == slot
+          && newRequest.status == 'revoked' && newRequest.slot == ''
+          && newRequest.changedAt == request.time;
+      }
+
       allow get, list: if administrator();
-      allow create: if recentAdministrator() && slotId(slot)
+      allow create: if administrator() && slotId(slot)
         && validLicense(request.resource.data) && available(request.resource.data);
       allow update: if slotId(slot) && validLicense(request.resource.data) && (
-        (recentAdministrator() && (assign(resource.data, request.resource.data)
+        (administrator() && (assign(resource.data, request.resource.data)
           || toggle(resource.data, request.resource.data)
+          || (request.resource.data.state == 'approved' && approve(resource.data, request.resource.data))
+          || (resource.data.state == 'approved' && release(resource.data, request.resource.data))
           || (resource.data.state in ['issued', 'revoked'] && available(request.resource.data)
             && resource.data.code != request.resource.data.code)))
         || redeem(resource.data, request.resource.data));
@@ -76,7 +107,7 @@ service cloud.firestore {
         let after = getAfter(slotPath(grant.slot)).data;
         return verified() && request.auth.uid == uid
           && grant.keys().hasOnly(['slot', 'code', 'name']) && slotId(grant.slot)
-          && before.state == 'issued' && before.email == request.auth.token.email.lower()
+          && !approvedApplication(request.auth.uid) && before.state == 'issued' && before.email == request.auth.token.email.lower()
           && before.code == grant.code && before.name == grant.name
           && after.state == 'active' && after.owner == uid;
       }
@@ -84,6 +115,52 @@ service cloud.firestore {
         && (resource == null || activeSlot(resource.data.slot, uid));
       allow create: if matchingRedemption();
       allow update: if !activeSlot(resource.data.slot, uid) && matchingRedemption();
+    }
+
+    match /accessRequests/{uid} {
+      function applicant() {
+        return verified() && request.auth.uid == uid && !administrator();
+      }
+      function validRequest(data) {
+        return data.keys().hasAll(['name', 'email', 'status', 'slot', 'requestedAt', 'changedAt'])
+          && data.keys().hasOnly(['name', 'email', 'status', 'slot', 'requestedAt', 'changedAt', 'approvedAt'])
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 80
+          && data.email is string && data.email.size() <= 254
+          && data.changedAt == request.time;
+      }
+      function userRequest(data) {
+        return validRequest(data) && data.email == request.auth.token.email
+          && data.status == 'pending' && data.slot == '' && data.requestedAt == request.time
+          && !('approvedAt' in data) && !legacyEntitled(uid);
+      }
+      function approve(before, after) {
+        let oldSlot = get(slotPath(after.slot)).data;
+        let newSlot = getAfter(slotPath(after.slot)).data;
+        return before.status in ['pending', 'revoked'] && after.status == 'approved'
+          && slotId(after.slot) && after.approvedAt == request.time && !legacyEntitled(uid)
+          && oldSlot.state in ['available', 'revoked'] && newSlot.state == 'approved'
+          && newSlot.owner == uid && newSlot.email == before.email && newSlot.name == before.name;
+      }
+      function revoke(before, after) {
+        let oldSlot = get(slotPath(before.slot)).data;
+        let newSlot = getAfter(slotPath(before.slot)).data;
+        return before.status == 'approved' && after.status == 'revoked' && after.slot == ''
+          && after.approvedAt == before.approvedAt && oldSlot.owner == uid && oldSlot.state == 'approved'
+          && newSlot.state == 'available' && newSlot.owner == '';
+      }
+      function reject(before, after) {
+        return before.status == 'pending' && after.status == 'rejected' && after.slot == ''
+          && !('approvedAt' in after);
+      }
+      allow get: if applicant() || administrator();
+      allow list: if administrator();
+      allow create: if applicant() && userRequest(request.resource.data);
+      allow update: if administrator() && validRequest(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'slot', 'changedAt', 'approvedAt'])
+        && ((request.resource.data.status == 'approved' && approve(resource.data, request.resource.data))
+          || (request.resource.data.status == 'revoked' && revoke(resource.data, request.resource.data))
+          || reject(resource.data, request.resource.data));
     }
 
     match /protectedContent/current {

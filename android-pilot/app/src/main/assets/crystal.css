@@ -61,3 +61,19 @@ html[data-theme=light] body>header,html[data-theme=light] .chat-bar { background
  .att-simple > .as-days { grid-column:2; }
  .att-simple > :not(.as-head,.as-courses,.as-summary,.as-days) { grid-column:1/-1; }
 }
+
+.access-download { width:min(90vw,430px); padding:28px 22px; margin:auto; text-align:center; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:16px; }
+.access-download::backdrop { background:#000c; }
+.access-download img { display:block; width:86px; height:86px; margin:0 auto 12px; }
+.access-download progress { width:100%; height:5px; accent-color:var(--gold); }
+.access-download small { display:block; margin-block:6px 14px; }
+.access-filters { display:flex; flex-wrap:wrap; margin:8px 0; }
+.access-filters button[aria-pressed=true] { color:var(--gold); border-color:var(--gold); }
+.access-request-row { padding:12px 0; border-block-end:1px solid var(--line); }
+.access-request-row :is(h3,p) { margin:2px 0; overflow-wrap:anywhere; }
+.access-request-row small { display:block; }
+
+.access-lock-mark { width:18px; height:18px; fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linecap:round; }
+.access-lock-mark path { transform-box:fill-box; transform-origin:100% 100%; transition:transform 320ms ease; }
+.access-lock-mark.is-open path { transform:rotate(32deg); }
+@media (prefers-reduced-motion:reduce) { .access-lock-mark path { transition:none; } }

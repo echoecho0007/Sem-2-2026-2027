@@ -3,7 +3,7 @@ import Foundation
 import Security
 import ZIPFoundation
 
-private struct AccessIssue: LocalizedError {
+struct AccessIssue: LocalizedError {
     let message: String
     let code: Int
     init(_ message: String, _ code: Int = 0) {
@@ -93,7 +93,10 @@ enum ShareAccess {
         }
     }
 
-    static func handle(_ operation: String, input: [String: Any]) async throws -> [String: Any] {
+    static func hasSession() -> Bool { refreshToken() != nil }
+
+    static func handle(_ operation: String, input: [String: Any],
+                       progress: (String, Int, Int) -> Void) async throws -> [String: Any] {
         guard configured else { throw AccessIssue("Online access is unavailable in this build.") }
         switch operation {
         case "signIn", "signUp":
@@ -139,10 +142,33 @@ enum ShareAccess {
             let authenticated = try await account()
             try await redeem(input, account: authenticated)
             return [:]
+        case "requestAccess":
+            let authenticated = try await account()
+            let name = (input["name"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !name.isEmpty, name.count <= 80 else { throw AccessIssue("Enter your full name.") }
+            let response = try await authRequest("lookup", body: ["idToken": authenticated.bearer])
+            guard let user = (response["users"] as? [[String: Any]])?.first, user["emailVerified"] as? Bool == true,
+                  let email = user["email"] as? String else { throw AccessIssue("Verify your email to continue.") }
+            let fields = ["name":name,"email":email,"status":"pending","slot":""].mapValues { ["stringValue":$0] }
+            let timestamps = ["requestedAt","changedAt"].map { ["fieldPath":$0,"setToServerValue":"REQUEST_TIME"] }
+            let write: [String:Any] = [
+                "update":["name":documents + "/accessRequests/" + authenticated.uid,"fields":fields],
+                "currentDocument":["exists":false], "updateTransforms":timestamps
+            ]
+            _ = try await firestore(":commit", account:authenticated, body:["writes":[write]])
+            return [:]
+        case "resetPassword":
+            let email = (input["email"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            do { _ = try await authRequest("sendOobCode", body: ["requestType":"PASSWORD_RESET","email":email]) }
+            catch let issue as AccessIssue where issue.code == 400 { }
+            return [:]
         case "download":
             let authenticated = try await account()
             let descriptor = try await firestore("/protectedContent/current", account: authenticated)
-            try await install(descriptor, account: authenticated)
+            try await install(descriptor, account: authenticated, progress: progress)
+            return [:]
+        case "openFull":
+            guard authorizedDirectory() != nil else { throw AccessIssue("Download the course content first.") }
             return [:]
         default:
             throw AccessIssue("Unknown operation.")
@@ -180,11 +206,17 @@ enum ShareAccess {
     }
 
     private static func licenseStatus(account: Account) async throws -> [String: Any] {
+        var application: String?
+        do {
+            let document = try await firestore("/accessRequests/" + account.uid, account:account)
+            application = (document["fields"] as? [String:[String:String]])?["status"]?["stringValue"]
+        } catch let issue as AccessIssue where issue.code == 403 || issue.code == 404 { }
+        if application == "approved" { return ["status":"approved","uid":account.uid] }
         do {
             _ = try await firestore("/licenseGrants/" + account.uid, account:account)
             return ["status":"approved","uid":account.uid]
         } catch let issue as AccessIssue where issue.code == 403 || issue.code == 404 {
-            return ["status":issue.code == 403 ? "unavailable" : "preview"]
+            return ["status":application ?? (issue.code == 403 ? "unavailable" : "preview")]
         }
     }
 
@@ -237,7 +269,8 @@ enum ShareAccess {
     private static func validDigest(_ value: String) -> Bool {
         value.count==64 && value.range(of:"^[0-9a-f]{64}$",options:.regularExpression) != nil
     }
-    private static func install(_ result: [String:Any], account: Account) async throws {
+    private static func install(_ result: [String:Any], account: Account,
+                                progress: (String, Int, Int) -> Void) async throws {
         let fields = result["fields"] as? [String:[String:String]] ?? [:]
         guard let digest = fields["sha256"]?["stringValue"], validDigest(digest),
               let sizeText = fields["size"]?["integerValue"], let size = Int(sizeText), (1...110_000_000).contains(size),
@@ -249,28 +282,40 @@ enum ShareAccess {
         try fm.createDirectory(at:cache,withIntermediateDirectories:true)
         let destination = cache.appendingPathComponent(digest,isDirectory:true)
         if !fm.fileExists(atPath:destination.appendingPathComponent("index.html").path) {
-            let archiveFile = cache.appendingPathComponent(UUID().uuidString + ".zip")
-            guard fm.createFile(atPath:archiveFile.path, contents:nil) else { throw AccessIssue("Cannot create the course download.") }
-            defer { try? fm.removeItem(at:archiveFile) }
+            let archiveFile = cache.appendingPathComponent(digest + ".partial")
+            if !fm.fileExists(atPath:archiveFile.path) {
+                guard fm.createFile(atPath:archiveFile.path, contents:nil) else { throw AccessIssue("Cannot create the course download.") }
+            }
             let output = try FileHandle(forWritingTo:archiveFile)
             defer { try? output.close() }
-            for part in 0..<count {
-                let path = "/protectedContent/" + digest + "/parts/" + String(format:"%04d",part)
-                let chunk = try await firestore(path, account:account)
-                guard let fields = chunk["fields"] as? [String:[String:String]],
-                      let bytes = fields["payload"]?["bytesValue"], let data = Data(base64Encoded:bytes),
-                      data.count == min(chunkBytes, size - part * chunkBytes) else {
-                    throw AccessIssue("Course download is incomplete.")
+            let existing = Int(try output.seekToEnd())
+            let offset = existing == size ? size : (existing < size ? existing - existing % chunkBytes : 0)
+            try output.truncate(atOffset:UInt64(offset))
+            try output.seek(toOffset:UInt64(offset))
+            if offset < size {
+                progress("downloading", offset, size)
+                for part in (offset / chunkBytes)..<count {
+                    let path = "/protectedContent/" + digest + "/parts/" + String(format:"%04d",part)
+                    let chunk = try await firestore(path, account:account)
+                    guard let fields = chunk["fields"] as? [String:[String:String]],
+                          let bytes = fields["payload"]?["bytesValue"], let data = Data(base64Encoded:bytes),
+                          data.count == min(chunkBytes, size - part * chunkBytes) else {
+                        throw AccessIssue("Course download is incomplete.")
+                    }
+                    try output.write(contentsOf:data)
+                    progress("downloading", min(size, (part + 1) * chunkBytes), size)
                 }
-                try output.write(contentsOf:data)
             }
             try output.synchronize()
+            progress("verifying", size, size)
             let handle=try FileHandle(forReadingFrom:archiveFile);defer { try? handle.close() }
             var hash=SHA256()
             while let data=try handle.read(upToCount:65536),!data.isEmpty { hash.update(data:data) }
             guard hash.finalize().map({String(format:"%02x",$0)}).joined()==digest else {
+                try? fm.removeItem(at:archiveFile)
                 throw AccessIssue("Content digest did not match.")
             }
+            progress("preparing", size, size)
             let staging=cache.appendingPathComponent(UUID().uuidString,isDirectory:true)
             try fm.createDirectory(at:staging,withIntermediateDirectories:true)
             defer { try? fm.removeItem(at:staging) }
@@ -288,11 +333,13 @@ enum ShareAccess {
             guard fm.fileExists(atPath:staging.appendingPathComponent("index.html").path),
                   fm.fileExists(atPath:staging.appendingPathComponent("pilot.mjs").path) else { throw AccessIssue("Incomplete content bundle.") }
             try fm.moveItem(at:staging,to:destination)
+            try? fm.removeItem(at:archiveFile)
         }
         var noBackup=URLResourceValues();noBackup.isExcludedFromBackup=true
         var cacheRoot=cache;try cacheRoot.setResourceValues(noBackup)
         defaults.set(digest,forKey:"entitlement.digest")
         defaults.set(account.uid,forKey:"entitlement.owner")
         defaults.set(Date().timeIntervalSince1970,forKey:"entitlement.checked")
+        progress("ready", size, size)
     }
 }

@@ -61,6 +61,7 @@ final class AccessBridge {
         switch (relative) {
             case "crystal.css":
             case "access-view.mjs":
+            case "course-cards.mjs":
                 return context.getAssets().open(relative);
             case "pilot.mjs":
             case "practice-studio.mjs":
@@ -76,7 +77,7 @@ final class AccessBridge {
     }
 
     void verifyCachedAccess() {
-        if (!configured() || !shareable() || preferences.getString(TOKEN, "").isEmpty()) return;
+        if (!configured() || !shareable() || !hasSession() || !FULL.equals(web.getUrl())) return;
         background.execute(() -> {
             try {
                 JSONObject status = session().status();
@@ -99,6 +100,10 @@ final class AccessBridge {
         web.post(() -> { if (FULL.equals(web.getUrl())) web.loadUrl(INDEX); });
     }
 
+    @JavascriptInterface public boolean hasSession() {
+        return !preferences.getString(TOKEN, "").isEmpty();
+    }
+
     @JavascriptInterface public String platform() {
         return "Android";
     }
@@ -108,7 +113,7 @@ final class AccessBridge {
         background.execute(() -> {
             JSONObject result;
             try {
-                result = execute(operation, new JSONObject(data));
+                result = execute(id, operation, new JSONObject(data));
             } catch (Exception failure) {
                 result = new JSONObject();
                 try { result.put("error", failure instanceof AccessFailure ? failure.getMessage() :
@@ -120,7 +125,7 @@ final class AccessBridge {
         });
     }
 
-    private JSONObject execute(String action, JSONObject input) throws Exception {
+    private JSONObject execute(String id, String action, JSONObject input) throws Exception {
         if (!configured()) throw new AccessFailure("Online access is unavailable in this build.");
         switch (action) {
             case "signIn":
@@ -142,21 +147,45 @@ final class AccessBridge {
                 if (!shareable()) throw new AccessFailure("Activate licenses in the Shareable edition.");
                 session().redeem(input);
                 return new JSONObject();
+            case "requestAccess":
+                if (!shareable()) throw new AccessFailure("Apply from the Shareable edition.");
+                JSONObject tokens = refreshTokens();
+                String identityToken = tokens.getString("id_token");
+                JSONObject profile = lookup(identityToken);
+                if (!profile.optBoolean("emailVerified")) throw new AccessFailure("Verify your email to continue.");
+                new FirestoreLicenses(identityToken, tokens.getString("user_id"))
+                        .apply(input.getString("name").trim(), profile.getString("email"));
+                return new JSONObject();
+            case "applications":
+                requireMasterEdition();
+                return session().applications();
+            case "grant":
+            case "block":
+            case "reject":
+                requireMasterEdition();
+                session().decide(action, input.getString("uid"));
+                return new JSONObject();
+            case "resetPassword":
+                if (!shareable()) throw new AccessFailure("Password reset is available in the Shareable edition.");
+                String email = input.getString("email").trim();
+                try {
+                    authRequest("sendOobCode", new JSONObject().put("requestType", "PASSWORD_RESET").put("email", email));
+                } catch (AccessFailure failure) {
+                    if (failure.status != 400) throw failure;
+                }
+                return new JSONObject();
             case "download":
                 if (!shareable()) throw new AccessFailure("This edition already includes course material.");
                 FirestoreLicenses reader = session();
                 JSONObject manifest = reader.manifest();
-                content.install(reader.uid, manifest.getString("sha256"), destination -> reader.download(manifest, destination));
+                EntitledContent.Progress progress = (stage, received, total) -> publishProgress(id, stage, received, total);
+                content.install(reader.uid, manifest.getString("sha256"), manifest.getLong("size"), progress,
+                        (destination, startPart) -> reader.download(manifest, destination, startPart, progress));
+                return new JSONObject();
+            case "openFull":
+                if (!shareable() || !content.resume()) throw new AccessFailure("Download the course content first.");
                 web.post(() -> web.loadUrl(FULL));
                 return new JSONObject();
-            case "licenses":
-                requireMasterEdition();
-                return new JSONObject().put("licenses", session().list());
-            case "initialize":
-                requireMasterEdition();
-                session().initialize();
-                return new JSONObject();
-            case "assign":
             case "revoke":
             case "restore":
             case "reset":
@@ -166,6 +195,12 @@ final class AccessBridge {
             default:
                 throw new AccessFailure("Unknown operation.");
         }
+    }
+
+    private void publishProgress(String id, String stage, long received, long total) {
+        String event = "window.__academicAccessProgress?.(" + JSONObject.quote(id) + ","
+                + JSONObject.quote(stage) + "," + received + "," + total + ")";
+        web.post(() -> web.evaluateJavascript(event, null));
     }
 
     private void requireMasterEdition() throws AccessFailure {
@@ -203,10 +238,13 @@ final class AccessBridge {
         authRequest("sendOobCode", new JSONObject().put("requestType", "VERIFY_EMAIL").put("idToken", token));
     }
 
+    private JSONObject lookup(String token) throws Exception {
+        return authRequest("lookup", new JSONObject().put("idToken", token)).getJSONArray("users").getJSONObject(0);
+    }
+
     private JSONObject verification(boolean resend) throws Exception {
         String token = refreshTokens().getString("id_token");
-        JSONObject user = authRequest("lookup", new JSONObject().put("idToken", token))
-                .getJSONArray("users").getJSONObject(0);
+        JSONObject user = lookup(token);
         boolean verified = user.optBoolean("emailVerified");
         if (resend && !verified) {
             try {
@@ -237,7 +275,16 @@ final class AccessBridge {
             throw new AccessFailure("Sign in again to continue.");
         }
         final String url = "https://securetoken.googleapis.com/v1/token?key=" + encode(BuildConfig.FIREBASE_PUBLIC_KEY);
-        JSONObject tokens = request(url, null, null, "grant_type=refresh_token&refresh_token=" + encode(token));
+        JSONObject tokens;
+        try {
+            tokens = request(url, null, null, "grant_type=refresh_token&refresh_token=" + encode(token));
+        } catch (AccessFailure failure) {
+            if (failure.status == 400 || failure.status == 401) {
+                preferences.edit().remove(TOKEN).apply();
+                throw new AccessFailure("Sign in again to continue.", 401);
+            }
+            throw failure;
+        }
         if (!tokens.getString("refresh_token").equals(token)) saveToken(tokens.getString("refresh_token"));
         return tokens;
     }
@@ -292,8 +339,20 @@ final class AccessBridge {
                 }
                 JSONObject parsed = response.size() == 0 ? new JSONObject() : new JSONObject(response.toString("UTF-8"));
                 if (status >= 200 && status < 300) return parsed;
-                throw new AccessFailure(bearer == null ? "Could not sign in or verify this account." :
-                        "Access could not be verified. Check your sign-in and try again.", status);
+                JSONObject error = parsed.optJSONObject("error");
+                String reason = error == null ? "" : error.optString("message").split("[ :]", 2)[0];
+                if (status == 429 || "TOO_MANY_ATTEMPTS_TRY_LATER".equals(reason))
+                    throw new AccessFailure("Too many attempts. Wait a moment and try again.", status);
+                if (status >= 500) throw new AccessFailure("The service is temporarily unavailable. Try again.", status);
+                if ("EMAIL_EXISTS".equals(reason))
+                    throw new AccessFailure("An account already uses this address. Sign in or reset your password.", status);
+                if (reason.startsWith("WEAK_PASSWORD"))
+                    throw new AccessFailure("Choose a stronger password and try again.", status);
+                if ("INVALID_LOGIN_CREDENTIALS".equals(reason) || "INVALID_PASSWORD".equals(reason)
+                        || "EMAIL_NOT_FOUND".equals(reason))
+                    throw new AccessFailure("Check your email address and Academic Hub password.", status);
+                throw new AccessFailure(bearer == null ? "The account request could not be completed." :
+                        "Access could not be verified. Check your account or try again.", status);
             }
         } finally {
             connection.disconnect();
