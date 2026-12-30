@@ -2,6 +2,7 @@
 // tree, full registry, APK assets directory, captured course transcripts or keys.
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname,join,resolve} from 'node:path';
+import {writeMonoliths} from './artwork/monoliths.mjs';
 import {courses} from '../courses/registry.mjs';
 import {revisions} from '../courses/short-notes-registry.mjs';
 import {modules as mathModules} from '../courses/AML2050/structure.mjs';
@@ -20,7 +21,7 @@ async function copy(source,dest){
  await cp(source,path,{recursive:true,errorOnExist:true,force:false});
 }
 const ui = [
- 'prism.svg','math.mjs','theme.mjs','fluid.mjs','crystal.css','notes-theme.mjs','notes-theme.css','approved-art.css',
+ 'prism.svg','math.mjs','theme.mjs','fluid.mjs','crystal.css','notes-theme.mjs','visual-gallery.mjs','notes-theme.css','approved-art.css',
  'hub-design.css','hub-experience.css','hub-controls.css','learning-studio.css','royal-theme.css',
  'course-home.css','prism.css','theme-light.css','access-view.mjs','course-cards.mjs','course-home.mjs',
  'chapter-index.mjs','attendance-core.mjs','hub-controls.mjs','magnetic-carousel.mjs','notes-studio.mjs','chapter-topics.mjs',
@@ -28,6 +29,7 @@ const ui = [
 ];
 for(const file of new Set(ui))await copy(join(assets,file),file);
 await copy(join(assets,'notes-art'),'notes-art');
+await writeMonoliths(join(target,'monoliths'));
 await copy(join(assets,'artwork'),'artwork');
 for(const code of ['AML2050','AML2060'])await copy('courses/'+code+'/assets/cover.svg','preview-art/'+code+'.svg');
 for(const file of ['pilot.mjs','practice-studio.mjs','practice-gaps.mjs','notes-studio.mjs','learning-studio.mjs',

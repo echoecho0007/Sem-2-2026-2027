@@ -1,3 +1,4 @@
+import {installVisualGallery} from './visual-gallery.mjs';
 // Course-specific Notes (chapter-reading) themes.  Scope: ONLY the chapter reader
 // root receives the theme class and background layer; no global tokens change.
 const fam=(...names)=>names;
@@ -27,22 +28,84 @@ export function applyNotesTheme(root,code){
  root.style.setProperty('--nt-primary',t.primary);root.style.setProperty('--nt-secondary',t.secondary??'#FFFFFF');
  const layer=document.createElement('div');layer.className='notes-bg';layer.setAttribute('aria-hidden','true');root.prepend(layer);
  const pool=t.kind==='fracture'?fractureImages(t):t.images;
- const rand=seeded(code+':'+(root.querySelector('.chat-bar-title strong')?.textContent??''));
- let bag=[],last=null;const next=()=>{if(!bag.length){bag=[...pool];for(let i=bag.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}if(bag[0]===last)bag.push(bag.shift())}last=bag.shift();return last};
- const pieces=[];let cursor=0,side=rand()<0.5?-1:1;
+ const stopGallery=installVisualGallery(root);
+ const seed=code+':'+(root.querySelector('.chat-bar-title strong')?.textContent??'');
+ let rand=seeded(seed),bag=[],last=null,cursor=0,side=rand()<.5?-1:1;
+ const next=()=>{
+  if(!bag.length){
+   bag=[...pool];
+   for(let i=bag.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+   if(bag[0]===last)bag.push(bag.shift());
+  }
+  last=bag.shift();return last;
+ };
+ const pieces=[],near=new Set();
+ let hd=null,paintFrame=0,lastSize='',pending=0;
  const vh=()=>Math.max(560,window.innerHeight),vw=()=>root.clientWidth||window.innerWidth;
- const io=new IntersectionObserver(entries=>{for(const en of entries){const el=en.target;if(en.isIntersecting){if(!el.style.backgroundImage)el.style.backgroundImage=`url("${el.dataset.src}")`}else if(el.style.backgroundImage&&Math.abs(en.boundingClientRect.top)>vh()*5)el.style.backgroundImage=''}},{rootMargin:'150% 0px 150% 0px'});
- function extend(){const H=root.scrollHeight;const unit=vh(),W=vw(),frag=document.createDocumentFragment(),added=[];if(!cursor)cursor=unit*0.35;
-  while(cursor<H-unit*0.4){const big=rand()<0.18;const w=W*t.scale*(big?1.5:0.95+rand()*0.45);const h=w*(0.85+rand()*0.35);
-   const el=document.createElement('div');el.className='notes-bg-piece';const name=next();el.dataset.src='notes-art/'+code+'/'+name+'.webp';el.dataset.name=name;
-   const centre=W/2+side*W*(big?0.05:0.18+rand()*0.22);side=-side;if(rand()<0.25)side=-side;
-   el.style.cssText=`top:${Math.round(cursor-h*0.25)}px;left:${Math.round(centre-w/2)}px;width:${Math.round(w)}px;height:${Math.round(h)}px;transform:rotate(${Math.round((rand()-0.5)*(t.kind==='gradient'?160:50))}deg) scale(${rand()<0.5?-1:1},1);opacity:${t.intensity}`;
-   frag.append(el);added.push(el);pieces.push(el);
-   cursor+=unit*(1.5+rand()*1.0)*t.spacing*RECURRENCE;}
-  layer.append(frag);for(const el of added)io.observe(el);layer.style.height=H+'px'}
+ const imageUrl=path=>'url("'+path+'")';
+ function pickDetail(){
+  paintFrame=0;
+  // At most one 3840 px gradient is referenced at once; preserve the small
+  // raster under it while decoding. On phones the original gradient suffices.
+  let closest=null,distance=Infinity;
+  if(t.kind==='gradient'&&window.innerWidth>=880&&window.devicePixelRatio*vw()>1400){
+   const center=window.innerHeight*.55;
+   for(const el of near){
+    const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height*.5-center);
+    if(d<distance){distance=d;closest=el}
+   }
+   if(distance>window.innerHeight*.8)closest=null;
+  }
+  if(closest===hd)return;
+  if(hd&&near.has(hd))hd.style.backgroundImage=imageUrl(hd.dataset.src);
+  hd=closest;
+  if(hd)hd.style.backgroundImage=imageUrl('notes-art/hd/'+code+'/'+hd.dataset.name+'.webp')+', '+imageUrl(hd.dataset.src);
+ }
+ function scheduleDetail(){if(!paintFrame)paintFrame=requestAnimationFrame(pickDetail)}
+ const io=new IntersectionObserver(entries=>{
+  for(const en of entries){
+   const el=en.target;
+   if(en.isIntersecting){
+    near.add(el);
+    if(!el.style.backgroundImage)el.style.backgroundImage=imageUrl(el.dataset.src);
+   }else{
+    near.delete(el);el.style.backgroundImage='';
+   }
+  }
+  scheduleDetail();
+ },{rootMargin:'95% 0px 95% 0px'});
+ function extend(){
+  const H=root.offsetHeight,unit=vh(),W=vw();
+  const size=W+':'+unit;
+  if(lastSize!==size){
+   io.disconnect();near.clear();pieces.length=0;layer.replaceChildren();hd=null;cursor=0;
+   rand=seeded(seed);side=rand()<.5?-1:1;bag=[];last=null;lastSize=size;
+  }
+  layer.style.height=H+'px';
+  if(!cursor)cursor=unit*.35;
+  const fragment=document.createDocumentFragment(),added=[];
+  while(cursor<H-unit*.4){
+   const big=rand()<.18,w=W*t.scale*(big?1.5:.95+rand()*.45),h=w*(.85+rand()*.35);
+   const el=document.createElement('div');el.className='notes-bg-piece';
+   const name=next();el.dataset.src='notes-art/'+code+'/'+name+'.webp';el.dataset.name=name;
+   const centre=W/2+side*W*(big?.05:.18+rand()*.22);side=-side;if(rand()<.25)side=-side;
+   el.style.cssText=`top:${Math.round(cursor-h*.25)}px;left:${Math.round(centre-w/2)}px;width:${Math.round(w)}px;height:${Math.round(h)}px;transform:rotate(${Math.round((rand()-.5)*(t.kind==='gradient'?160:50))}deg) scale(${rand()<.5?-1:1},1);opacity:${t.intensity}`;
+   fragment.append(el);added.push(el);pieces.push(el);
+   cursor+=unit*(1.5+rand())*t.spacing*RECURRENCE;
+  }
+  layer.append(fragment);
+  for(const el of added)io.observe(el);
+ }
+ function refresh(){
+  if(!pending)pending=requestAnimationFrame(()=>{pending=0;extend()});
+ }
  extend();
- const ro=new ResizeObserver(()=>extend());ro.observe(root);
- let pend=0;
- // Coalesced: lazy section fills call refresh() repeatedly; one post-frame extend avoids forced synchronous layouts.
- return {pieces,refresh(){if(!pend)pend=requestAnimationFrame(()=>{pend=0;extend()})},destroy(){cancelAnimationFrame(pend);io.disconnect();ro.disconnect();layer.remove()}};
+ const ro=new ResizeObserver(refresh);ro.observe(root);
+ window.addEventListener('scroll',scheduleDetail,{passive:true});
+ window.addEventListener('resize',refresh);
+ return {pieces,refresh,destroy(){
+  stopGallery();cancelAnimationFrame(pending);cancelAnimationFrame(paintFrame);
+  window.removeEventListener('scroll',scheduleDetail);window.removeEventListener('resize',refresh);
+  io.disconnect();ro.disconnect();layer.remove();
+ }};
 }

@@ -90,7 +90,7 @@ export function animatedClose(d,cls='is-closing',ms=210){if(!d?.open)return;if(r
 
 // ---- Diagram viewer: shared expansion, pinch-zoom, pan, double-tap, dismiss; reading position preserved ----
 const FIG='.notes-figure-svg, .notes-diagram-svg, .notes-visual img, .book-figure svg, .book-figure img';
-function openViewer(src){const y=scrollY;const dv=document.createElement('div');dv.className='dv';dv.setAttribute('role','dialog');dv.setAttribute('aria-label','Expanded diagram');
+export function openViewer(src){const y=scrollY;const dv=document.createElement('div');dv.className='dv';dv.setAttribute('role','dialog');dv.setAttribute('aria-label','Expanded diagram');
  const stage=document.createElement('div');stage.className='dv-stage';const clone=src.cloneNode(true);clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(n=>{if(!n.closest('defs'))n.removeAttribute('id')});stage.append(clone);
  const close=document.createElement('button');close.className='dv-close';close.textContent='×';close.setAttribute('aria-label','Close diagram');
  const hint=document.createElement('div');hint.className='dv-hint';hint.textContent='Pinch or double-tap to zoom · drag to pan';

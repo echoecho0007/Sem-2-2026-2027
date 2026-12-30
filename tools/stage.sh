@@ -14,3 +14,5 @@ rm -rf browser-stage; mkdir -p browser-stage/courses
 cp -r android-pilot/app/src/main/assets/. browser-stage/
 cp -r shared-vendor/. browser-stage/
 cp -r courses/. browser-stage/courses/
+
+node tools/artwork/monoliths.mjs browser-stage/monoliths

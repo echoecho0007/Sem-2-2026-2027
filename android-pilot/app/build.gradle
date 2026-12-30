@@ -31,7 +31,7 @@ android { namespace 'in.academichub.pilot'; compileSdk 35
   minSdk 26
   targetSdk 35
   versionCode vCode
-  versionName '0.20-tablet'
+  versionName '0.21-visuals'
   manifestPlaceholders = [hubLabel: shareable ? 'Academic Hub' : 'Academic Hub Master']
   buildConfigField 'String', 'HUB_EDITION', '"' + edition + '"'
   buildConfigField 'String', 'FIREBASE_PUBLIC_KEY', '"' + publicKey + '"'
@@ -51,7 +51,7 @@ android { namespace 'in.academichub.pilot'; compileSdk 35
   debug { if (hasPersistentKey) signingConfig signingConfigs.persistent }
   release { minifyEnabled false; if (hasPersistentKey) signingConfig signingConfigs.persistent }
  }
- sourceSets { main { assets.srcDirs = shareable ? [layout.buildDirectory.dir('generated/shareablePreview')] : ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), layout.buildDirectory.dir('generated/runtimeVendor')] } }
+ sourceSets { main { assets.srcDirs = shareable ? [layout.buildDirectory.dir('generated/shareablePreview')] : ['src/main/assets', layout.buildDirectory.dir('generated/courseAssets'), layout.buildDirectory.dir('generated/runtimeVendor'), layout.buildDirectory.dir('generated/monolithAssets')] } }
 }
 tasks.register('copyCourse', Sync) {
  from('../../courses') {
@@ -82,7 +82,14 @@ tasks.register('stageShareable', Exec) {
  doFirst { delete(output.get().asFile); output.get().asFile.parentFile.mkdirs() }
  commandLine 'node', 'tools/stage-shareable.mjs', output.get().asFile.absolutePath
 }
+tasks.register('stageMonoliths', Exec) {
+ workingDir '../..'
+ def output = layout.buildDirectory.dir('generated/monolithAssets/monoliths')
+ inputs.file('../../tools/artwork/monoliths.mjs')
+ outputs.dir(output)
+ commandLine 'node', 'tools/artwork/monoliths.mjs', output.get().asFile.absolutePath
+}
 tasks.named('preBuild').configure {
  if (shareable) dependsOn 'stageShareable'
- else dependsOn 'copyCourse', 'stageRuntimeVendor'
+ else dependsOn 'copyCourse', 'stageRuntimeVendor', 'stageMonoliths'
 }

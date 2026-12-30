@@ -61,10 +61,17 @@ final class AccessBridge {
     InputStream openContent(String relative) throws Exception {
         // Compatible app code updates can override older cached archives after authorization.
         content.activeDirectory();
+        if (relative.matches("monoliths/[A-Z]{3}[0-9]{4}\\.svg")
+                || relative.matches("notes-art/hd/AML20[567]0/g[1-6]\\.webp")) {
+            return context.getAssets().open(relative);
+        }
         switch (relative) {
             case "crystal.css":
             case "access-view.mjs":
             case "course-cards.mjs":
+            case "fluid.mjs":
+            case "notes-theme.mjs":
+            case "visual-gallery.mjs":
                 return context.getAssets().open(relative);
             case "pilot.mjs":
             case "practice-studio.mjs":

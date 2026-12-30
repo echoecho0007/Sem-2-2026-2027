@@ -218,14 +218,16 @@ final class PreviewAssetLoader: NSObject, WKURLSchemeHandler {
         // Apply bundled app updates after the archive entitlement check.
         var file = archivedFile
         if entitled {
+            let publicArt = relative.range(of: #"^(monoliths/[A-Z]{3}[0-9]{4}\.svg|notes-art/hd/AML20[567]0/g[1-6]\.webp)$"#,
+                                          options: .regularExpression) != nil
             switch relative {
-            case "crystal.css", "access-view.mjs", "course-cards.mjs":
+            case "crystal.css", "access-view.mjs", "course-cards.mjs", "fluid.mjs", "notes-theme.mjs", "visual-gallery.mjs":
                 file = resources.appendingPathComponent("PreviewAssets/" + relative)
             case "pilot.mjs", "practice-studio.mjs", "practice-gaps.mjs", "notes-studio.mjs", "learning-studio.mjs",
                  "chapter-topics.mjs", "practice-landscape.mjs", "practice-pen-settings.mjs", "practice-handwriting.mjs":
                 file = resources.appendingPathComponent("PreviewAssets/entitled-ui/" + relative)
             default:
-                break
+                if publicArt { file = resources.appendingPathComponent("PreviewAssets/" + relative) }
             }
         }
         guard

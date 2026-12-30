@@ -9,6 +9,9 @@ Produces, fully offline and deterministically (seeded):
 All images are rendered on pure black so they merge seamlessly into the AMOLED
 reading canvas.  Output: android-pilot/app/src/main/assets/notes-art/<COURSE>/*.webp
 Usage: python3 tools/artwork/render_art.py [COURSE ...] [--size 1280]
+Keep the shippable 1024 px gradients intact by choosing a separate --output.
+For the optional UHD layer render AML2050 with --size 3840. Render AML2060 and
+AML2070 with --size 3840 --fast-texture. --variant 1..6 selects one gradient.
 """
 import sys, math, json, pathlib
 import numpy as np
@@ -19,9 +22,15 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / 'android-pilot/app/src/main/assets/notes-art'
 N = 1280
+VARIANT = None
+FAST_TEXTURE = "--fast-texture" in sys.argv
 for i, a in enumerate(sys.argv):
     if a == '--size':
         N = int(sys.argv[i + 1])
+    if a == '--output':
+        OUT = pathlib.Path(sys.argv[i + 1])
+    if a == '--variant':
+        VARIANT = int(sys.argv[i + 1])
 
 # ---------------------------------------------------------------- utilities
 def grid(n=None):
@@ -34,7 +43,14 @@ def noise(rng, n, scale, octaves=5, persistence=0.5):
     for o in range(octaves):
         g = max(2, int(scale * 2 ** o))
         base = rng.random((g + 3, g + 3)).astype(np.float32)
-        z = ndimage.zoom(base, (n + 3 * n / g) / (g + 3), order=3)[:n, :n]
+        factor = (n + 3 * n / g) / (g + 3)
+        if FAST_TEXTURE:
+            # Resample only the random field used as procedural texture. The
+            # geometry, shading and complete artwork are still computed at n.
+            span = round((g + 3) * factor)
+            z = np.asarray(Image.fromarray(base).resize((span, span), Image.Resampling.BICUBIC))[:n, :n]
+        else:
+            z = ndimage.zoom(base, factor, order=3)[:n, :n]
         out += amp * z; tot += amp; amp *= persistence
     out /= tot
     return (out - out.min()) / (np.ptp(out) + 1e-9)
@@ -146,17 +162,18 @@ def save(img, course, name, alpha=None):
     d = OUT / course; d.mkdir(parents=True, exist_ok=True)
     if alpha is not None:
         a = (np.clip(alpha, 0, 1) * 255).astype(np.uint8)
-        Image.fromarray(np.dstack([arr, a]), 'RGBA').save(d / f'{name}.webp', 'WEBP', quality=84, method=6)
+        Image.fromarray(np.dstack([arr, a]), 'RGBA').save(d / f'{name}.webp', 'WEBP', quality=84, method=4 if FAST_TEXTURE else 6)
     else:
-        Image.fromarray(arr, 'RGB').save(d / f'{name}.webp', 'WEBP', quality=84, method=6)
+        Image.fromarray(arr, 'RGB').save(d / f'{name}.webp', 'WEBP', quality=84, method=4 if FAST_TEXTURE else 6)
     print(course, name, (d / f'{name}.webp').stat().st_size // 1024, 'KB')
 
 # ------------------------------------------------- gradient compositions
 def gradient_set(course, c1, c2, geometry, count=6, seed=1):
     a = np.array([int(c1[i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
     b = np.array([int(c2[i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
-    n = 1024
-    for k in range(count):
+    n = N if "--size" in sys.argv else 1024
+    variants = range(count) if VARIANT is None else [VARIANT - 1]
+    for k in variants:
         rng = np.random.default_rng(seed * 100 + k)
         x, y = grid(n); img = np.zeros((n, n, 3), np.float32)
         tex = noise(rng, n, 2.5, 4)

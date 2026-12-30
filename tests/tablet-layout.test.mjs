@@ -23,7 +23,7 @@ try{
   if(width>=740)for(const card of await page.locator('.home-course-card').all()){
    const box=await card.boundingBox();
    assert(box.width/box.height>=1.65,'Course cards retain their landscape aspect ratio');
-   assert(Number.parseFloat(await card.evaluate(e=>getComputedStyle(e).borderTopLeftRadius))>0);
+   assert.equal(await card.evaluate(e=>getComputedStyle(e).borderTopLeftRadius),'0px');
   }
  }
  await screenshot('dashboard-dark');

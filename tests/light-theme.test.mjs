@@ -17,14 +17,16 @@ const inspect=()=>page.evaluate(({visual})=>{
  const transparent=s=>s==='transparent'||(rgba(s).length===4&&rgba(s)[3]===0);
  const nodes=[...main.querySelectorAll('.studio-topic :is(p,li,h2,h3,h4,figcaption,.notes-label,.notes-math,.recovered-math,.equation,.katex),.studio-heading h1')].filter(e=>e.textContent.trim()&&e.getClientRects().length);
  const tools=[...main.querySelectorAll(visual)];
+ const unframed=tools.filter(e=>!e.matches('.book-lab')&&!e.querySelector('.tool-missing')&&e.querySelector('svg,canvas,img,input,select')&&!e.dataset.gallery).map(e=>e.className);
+ const framed=tools.filter(e=>e.dataset.gallery);
  const svgs=[...main.querySelectorAll('.tool-plot,.notes-diagram-svg svg,.notes-figure-svg svg,.visualization svg,.pyl-lab svg,.pyl-figure svg,.book-figure svg')];
  const badPatches=nodes.filter(e=>!transparent(style(e,'backgroundColor'))||style(e,'backgroundImage')!=='none'||style(e,'boxShadow')!=='none').slice(0,6).map(e=>[e.className,e.tagName,e.textContent.slice(0,45),style(e,'backgroundColor')]);
  const surface=e=>{for(let n=e;n;n=n.parentElement){const c=style(n,'backgroundColor');if(!transparent(c))return c}return 'rgb(255,255,255)'};
  const darkPanels=tools.filter(e=>luminance(surface(e))<.62).slice(0,8).map(e=>[e.className,surface(e)]);
  const lowInk=nodes.filter(e=>!e.closest('svg')&&contrast(style(e,'color'),'rgb(207,207,207)')<4.5).slice(0,8).map(e=>[e.tagName,e.className,e.textContent.slice(0,45),style(e,'color')]);
  const lowLabels=svgs.flatMap(s=>[...s.querySelectorAll('text')]).filter(e=>e.textContent.trim()&&contrast(style(e,'fill'),'rgb(255,255,255)')<3).slice(0,8).map(e=>[e.textContent.slice(0,40),style(e,'fill')]);
- const plots=[...main.querySelectorAll('.tool-plot rect[fill="#05070c" i]')].filter(e=>luminance(style(e,'fill'))<.7).length;
- return {topics:main.querySelectorAll('.studio-topic').length,nodes:nodes.length,tools:tools.length,svgs:svgs.length,badPatches,darkPanels,lowInk,lowLabels,plots,art:[...main.querySelectorAll('.notes-bg-piece')].slice(0,2).map(e=>+style(e,'opacity')),paper:style(main,'backgroundColor'),primary:style(main,'color'),math:main.querySelectorAll('.katex').length,errors:main.querySelectorAll('.math-error,.katex-error').length};
+ const plots=[...main.querySelectorAll('.tool-plot rect[fill="#05070c" i]')].filter(e=>style(e,'fill')!=='none'&&!transparent(style(e,'fill'))&&luminance(style(e,'fill'))<.7).length;
+ return {topics:main.querySelectorAll('.studio-topic').length,nodes:nodes.length,tools:tools.length,framed:framed.length,unframed,svgs:svgs.length,badPatches,darkPanels,lowInk,lowLabels,plots,art:[...main.querySelectorAll('.notes-bg-piece')].slice(0,2).map(e=>+style(e,'opacity')),paper:style(main,'backgroundColor'),primary:style(main,'color'),math:main.querySelectorAll('.katex').length,errors:main.querySelectorAll('.math-error,.katex-error').length};
 },{visual});
 const darkSnapshot=()=>page.evaluate(({visual})=>{
  const selectors=['main','.notes-bg-piece','.studio-topic p','.studio-topic h2','.notes-math .katex','.equation',visual,'.tool-plot rect','.tool-plot text','.mc-item','.cfab','.chat-bar','.notes-figure-svg svg text'];
@@ -49,9 +51,11 @@ try{
    }
    // Existing PYL extras are inserted by its live observer.
    if(course.code==='PYL1002')await page.waitForTimeout(120);
+   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    const result=await inspect();assert(result.topics&&result.nodes,course.code+' ch'+i+' empty');
    assert.deepEqual(result.badPatches,[],course.code+' ch'+i+' text patches');assert.deepEqual(result.darkPanels,[],course.code+' ch'+i+' dark panels');
    assert.deepEqual(result.lowInk,[],course.code+' ch'+i+' low-contrast prose');assert.deepEqual(result.lowLabels,[],course.code+' ch'+i+' low-contrast SVG labels');
+   assert.deepEqual(result.unframed,[],course.code+' ch'+i+' unframed scientific visuals');
    assert.equal(result.plots,0,course.code+' ch'+i+' dark plot');assert.equal(result.errors,0);
    assert(result.art.every(a=>a>0&&a<=.3),course.code+' ch'+i+' light artwork intensity');
    count+=result.nodes;tools+=result.tools;svgs+=result.svgs;math+=result.math;

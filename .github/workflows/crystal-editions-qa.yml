@@ -57,6 +57,8 @@ jobs:
         run: |
           node tests/crystal-layout.test.mjs
           node tests/tablet-layout.test.mjs
+          node tests/visual-gallery.test.mjs
+          node tests/light-theme.test.mjs
           node tests/practice-refinement.test.mjs
           node tests/practice-studio.test.mjs
           AH_FINAL_RELEASE=1 node tests/practice-studio-release.test.mjs
