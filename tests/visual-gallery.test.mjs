@@ -74,9 +74,11 @@ try{
   await qa.chapter(1);
   await page.locator('.studio-topic [data-gallery]').first().waitFor();
   const panels=await page.locator('.studio-topic [data-gallery]').evaluateAll(nodes=>nodes.map(node=>{
-   const s=getComputedStyle(node);return [s.backgroundColor,s.borderRadius,node.clientWidth,node.parentNode.clientWidth];
+   const s=getComputedStyle(node),ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+   ctx.fillStyle=s.backgroundColor;ctx.fillRect(0,0,1,1);
+   return [ctx.getImageData(0,0,1,1).data[3],s.borderRadius,node.clientWidth,node.parentNode.clientWidth];
   }));
-  assert(panels.every(([fill,radius,w,parent])=>fill==='rgba(0, 0, 0, 0)'&&radius==='0px'&&w<=parent+2),code+' gallery');
+  assert(panels.every(([fill,radius,w,parent])=>fill>=240&&radius==='0px'&&w<=parent+2),code+' gallery');
   if(code==='PYL1002'){await page.locator('.pyl-lab').first().scrollIntoViewIfNeeded();if(path)await page.locator('.pyl-lab').first().screenshot({path:join(path,'physics-gallery.png')});}
  }
  assert.deepEqual(qa.errors,[]);

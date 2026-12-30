@@ -26,7 +26,7 @@ await navTo('Practice sheets');if(practiceSheets.AML2080){await page.locator('ma
 await page.locator('main input[type=file]').first().setInputFiles([pdf('Practice-A')]);await page.locator('main .lib-item').first().waitFor();
 await navTo('Formula sheets');ok('category separation: Formula Sheets still empty',await page.locator('main .lib-item').count()===0);
 await q.open('ELL1000');await navTo('Tutorials');ok('course separation: ELL1000 Tutorials empty',await page.locator('main .lib-item').count()===0);
-await navTo('Practice problems & mock exams');await page.getByText(/matching questions/).first().waitFor();ok('interactive practice problems preserved',true);
+ok('obsolete Practice Problems entry is absent from the sidebar',await page.locator('#nav').getByRole('button',{name:'Practice problems & mock exams',exact:true}).count()===0);
 await page.reload();await page.waitForFunction(()=>!!window.katex);await q.open('AML2080');await navTo('Tutorials');ok('persists across reload',(await items()).length===3);
 await navTo('Practice sheets');if(practiceSheets.AML2080){await page.locator('main .ci-row').first().waitFor();await personalPractice()}ok('practice sheet persisted',(await items())[0]==='Practice-A.pdf');
 // ---- theme ----

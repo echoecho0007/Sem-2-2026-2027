@@ -72,6 +72,7 @@ final class AccessBridge {
             case "fluid.mjs":
             case "notes-theme.mjs":
             case "visual-gallery.mjs":
+            case "notes-figures.mjs":
                 return context.getAssets().open(relative);
             case "pilot.mjs":
             case "practice-studio.mjs":

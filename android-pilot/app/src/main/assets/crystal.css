@@ -271,3 +271,47 @@ html[data-theme=light] body .dv,html[data-theme=light] .dv-stage>* { background:
 html[data-theme] .chat-reader.notes-themed [data-gallery] .tool-plot rect[fill="#05070c" i] {
  fill:none!important;
 }
+
+/* Keep the full-color chapter art around the gallery. A neutral, softly tinted
+   surface only under the visual prevents bright artwork shifting its contrast. */
+.chat-reader.notes-themed {
+ --gallery-paper:#171b22;
+ --gallery-surface:rgba(23,27,34,.96);
+ --gallery-raise:#202631;
+ --gallery-ink:#f4f6fa;
+}
+html[data-theme=light] .chat-reader.notes-themed {
+ --gallery-paper:#f6f8fb;
+ --gallery-surface:rgba(246,248,251,.96);
+ --gallery-raise:#fff;
+ --gallery-ink:#192433;
+}
+html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] {
+ color:var(--gallery-ink);
+ background:
+  linear-gradient(155deg,color-mix(in srgb,var(--gallery-accent) 7%,var(--gallery-raise)),transparent 70%),
+  var(--gallery-surface)!important;
+ border-inline:1px solid var(--gallery-line)!important;
+ text-shadow:none;
+}
+html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] :is(figcaption,h3,h4,h5,label) {
+ text-shadow:none!important;
+}
+html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] > .gallery-expand {
+ color:var(--gallery-ink);
+ background:color-mix(in srgb,var(--gallery-accent) 10%,var(--gallery-paper))!important;
+}
+html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] :is(.tool-plot,.visualization svg,.pyl-lab svg) {
+ background:none!important;
+}
+
+dialog.dv {
+ inline-size:100%;block-size:100%;max-inline-size:none;max-block-size:none;
+ padding:0;margin:0;border:0;color:var(--ink);
+}
+dialog.dv:not([open]) { display:none; }
+dialog.dv .dv-stage { position:absolute;inset:0 auto auto 0;max-block-size:none; }
+dialog.dv .dv-stage > :is(svg,img) {
+ inline-size:min(100vw,1000px)!important;
+ max-block-size:calc(100dvh - 76px);object-fit:contain;
+}

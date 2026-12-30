@@ -58,6 +58,8 @@ jobs:
           node tests/crystal-layout.test.mjs
           node tests/tablet-layout.test.mjs
           node tests/visual-gallery.test.mjs
+          node tests/figure-readability.test.mjs
+          node tests/figure-label-audit.test.mjs
           node tests/light-theme.test.mjs
           node tests/practice-refinement.test.mjs
           node tests/practice-studio.test.mjs
