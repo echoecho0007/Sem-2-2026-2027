@@ -138,27 +138,7 @@ struct HubReader: UIViewRepresentable {
                let operation=body["operation"],let payload=body["payload"],payload.utf8.count<=4096,
                let input=(try? JSONSerialization.jsonObject(with:Data(payload.utf8))) as? [String:Any] {
                 Task { @MainActor in
-                    var result:[String:Any]
-                    do {
-                        if operation == "download" && downloading { throw AccessIssue("A download is already in progress.") }
-                        if operation == "download" { downloading = true }
-                        defer { if operation == "download" { downloading = false } }
-                        result = try await ShareAccess.handle(operation, input:input) { [weak self] stage, received, total in
-                            Task { @MainActor in
-                                _ = try? await self?.web?.evaluateJavaScript(
-                                    "window.__academicAccessProgress?.('"+id+"','"+stage+"',"+String(received)+","+String(total)+")")
-                            }
-                        }
-                    } catch { result=["error":error.localizedDescription] }
-                    if let data=try? JSONSerialization.data(withJSONObject:result),
-                       let json=String(data:data,encoding:.utf8) {
-                        let safe=json.replacingOccurrences(of:"\u{2028}",with:"\\u2028").replacingOccurrences(of:"\u{2029}",with:"\\u2029")
-                        _ = try? await web?.evaluateJavaScript("window.__academicAccessReply?.('"+id+"',"+safe+")")
-                    }
-                    if result["error"]==nil {
-                        if operation=="openFull" { load(full:true) }
-                        if operation=="signOut" || operation=="signIn" && web?.url?.path.hasPrefix("/entitled/")==true { load(full:false) }
-                    }
+                    await runAccess(id: id, operation: operation, input: input)
                 }
                 return
             }
@@ -168,6 +148,49 @@ struct HubReader: UIViewRepresentable {
                 Orientation.apply(web?.window)
             }
         }
+
+        @MainActor
+        private func runAccess(id: String, operation: String, input: [String: Any]) async {
+            let isDownload = operation == "download"
+            let result: [String: Any]
+            do {
+                if isDownload && downloading {
+                    throw AccessIssue("A download is already in progress.")
+                }
+                if isDownload { downloading = true }
+                defer { if isDownload { downloading = false } }
+                result = try await ShareAccess.handle(operation, input: input) { [weak self] stage, received, total in
+                    Task { @MainActor in
+                        self?.sendProgress(id: id, stage: stage, received: received, total: total)
+                    }
+                }
+            } catch {
+                await sendReply(id: id, result: ["error": error.localizedDescription])
+                return
+            }
+            await sendReply(id: id, result: result)
+            if operation == "openFull" { load(full: true) }
+            if operation == "signOut" || (operation == "signIn" && web?.url?.path.hasPrefix("/entitled/") == true) {
+                load(full: false)
+            }
+        }
+
+        @MainActor
+        private func sendProgress(id: String, stage: String, received: Int, total: Int) {
+            let script = "window.__academicAccessProgress?.('\(id)','\(stage)',\(received),\(total))"
+            web?.evaluateJavaScript(script, completionHandler: nil)
+        }
+
+        @MainActor
+        private func sendReply(id: String, result: [String: Any]) async {
+            guard let data = try? JSONSerialization.data(withJSONObject: result),
+                  let json = String(data: data, encoding: .utf8) else { return }
+            let safe = json.replacingOccurrences(of: "\u{2028}", with: "\\u2028")
+                .replacingOccurrences(of: "\u{2029}", with: "\\u2029")
+            let script = "window.__academicAccessReply?.('\(id)',\(safe))"
+            _ = try? await web?.evaluateJavaScript(script)
+        }
+
     }
 }
 
