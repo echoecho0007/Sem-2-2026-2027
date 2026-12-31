@@ -20,6 +20,7 @@ for t in runtime-browser master-ui pdf-library-theme figures regression-directiv
 run node tests/fluid-ui.test.mjs
 run node tests/tool-specs.test.mjs
 run node tests/mobile-visual-tools.test.mjs
+run node tests/tablet-plot-labels.test.mjs
 run node tests/short-notes-residue.test.mjs
 run node tests/math-glyph-audit.mjs
 run node tests/rendered-notes-audit.mjs
