@@ -1,8 +1,21 @@
 """Package merged Master assets as a private, reproducible content archive."""
 from argparse import ArgumentParser
+from fnmatch import fnmatchcase
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+
+# The browser stage retains import sources for QA. Match the Android runtime
+# exclusions when it is used to assemble the protected content archive.
+AUTHORING_ASSETS = (
+    "courses/*/README.md", "courses/*/test.mjs", "courses/*/*.test.mjs",
+    "courses/*/RESTORED.lock", "courses/ELL1000/transcript/*",
+    "courses/ELL1000/studio/*.txt", "courses/ELL1000/studio/*.py",
+    "courses/ELL1000/studio/test-renderer.mjs", "courses/PYL1002/source/*",
+    "courses/PYL1002/*.py", "courses/PYL1002/validate.mjs",
+    "courses/PYL1002/validate-math.cjs",
+)
 
 
 def main():
@@ -16,7 +29,12 @@ def main():
     for name in ("index.html", "pilot.mjs", "courses/registry.mjs"):
         if not (assets / name).is_file():
             parser.error(f"Missing Master asset: {name}")
-    files = sorted(path for path in assets.rglob("*") if path.is_file())
+    files = sorted(
+        path for path in assets.rglob("*")
+        if path.is_file() and not any(
+            fnmatchcase(path.relative_to(assets).as_posix(), pattern) for pattern in AUTHORING_ASSETS
+        )
+    )
     if len(files) > 5000 or sum(path.stat().st_size for path in files) > 200_000_000:
         parser.error("Archive exceeds the supported client limits.")
     if any(path.is_symlink() or assets not in path.resolve().parents for path in files):

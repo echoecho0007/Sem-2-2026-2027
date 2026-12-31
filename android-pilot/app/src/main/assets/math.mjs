@@ -16,6 +16,17 @@ export function prose(value,parent){const el=document.createElement('p');parent.
 const tryTex=(tex,display)=>{try{if(!globalThis.katex)return false;globalThis.katex.renderToString(tex,{displayMode:display,throwOnError:true,strict:'ignore',trust:false});return true}catch{return false}};
 const plainWords=s=>s.replace(/\\(?:text|mathrm|operatorname|mathbf|rm)\s*\{[^}]*\}/g,' ').replace(/\\[a-zA-Z]+/g,' ').match(/(?:^|\s)[A-Za-z]{4,}(?=[\s.,;:!?]|$)/g)?.length??0;
 export const normTex=s=>String(s??'').replace(/\\\\(?=[a-zA-Z])/g,'\\');
+// These transcript cards pasted adjacent values without a separator. Keep
+// the original blocks in storage and render the verified expressions separately.
+const joinedCards=new Map([
+ [String.raw`r\ll1Z_0\approx\frac{A_0}{\omega_n^2}Relative movement is proportional to input acceleration.`,
+  String.raw`\(r\ll 1\), \(Z_0\approx\frac{A_0}{\omega_n^2}\). Relative movement is proportional to input acceleration.`],
+ [String.raw`r\gg1Z_0\approx X_0Relative movement is approximately equal to input displacement.`,
+  String.raw`\(r\gg 1\), \(Z_0\approx X_0\). Relative movement is approximately equal to input displacement.`],
+ [String.raw`y_{tt}=c^2y_{xx}Transverse waves, energy and standing waves`,
+  String.raw`\(y_{tt}=c^2y_{xx}\) — Transverse waves, energy and standing waves`]
+]);
+export const formatJoinedMath = text => joinedCards.get(text)??text;
 export function isBareTex(s){s=normTex(s).trim();if(!s||s.length>600||/\\\(|\\\[/.test(s))return false;if(!/\\[a-zA-Z]+|[_^]\{?/.test(s))return false;if(plainWords(s)>0)return false;return tryTex(s,true)}
 // "\sigma=E\varepsilonDeformation is visually exaggerated" -> ["\sigma=E\varepsilon","Deformation is ..."]
 export function splitTexCaption(s){s=String(s??'');if(/\\\(|\\\[/.test(s))return null;const m=s.match(/^(.*?(?:[}\d)a-z]|\\[a-zA-Z]+))([A-Z][a-z]+(?:[ ,][a-z][\s\S]*|[ ,][\s\S]*)?)$/);if(!m)return null;const tex=m[1].trim();if(!/\\[a-zA-Z]|[_^]/.test(tex)||plainWords(tex)>0||!/\s[a-z]{3,}/.test(m[2]))return null;return tryTex(tex,true)?[tex,m[2]]:null}

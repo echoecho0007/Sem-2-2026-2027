@@ -56,11 +56,11 @@ function rememberPending(value) {
  else localStorage.removeItem(pendingKey);
 }
 
-function approvedDownload() {
- if (activation || location.pathname.startsWith('/entitled/')) return activation;
+function approvedDownload({update=false}={}) {
+ if (activation || (!update && location.pathname.startsWith('/entitled/'))) return activation;
  const modal = add(document.body, 'dialog');
  modal.className = 'access-download';
- modal.setAttribute('aria-label', 'Academic Hub activation');
+ modal.setAttribute('aria-label', update?'Update offline content':'Academic Hub activation');
  const mark = add(modal, 'img');
  mark.src = new URL('prism.svg', import.meta.url).href;
  mark.alt = '';
@@ -74,7 +74,7 @@ function approvedDownload() {
  for(const [key,value] of Object.entries({x:4,y:11,width:16,height:10,rx:2})) body.setAttribute(key,String(value));
  lock.append(shackle,body);
  modal.append(lock);
- add(modal, 'h2', 'Access approved');
+ add(modal, 'h2', update?'Update offline content':'Access approved');
  const status = add(modal, 'p', 'Preparing the download…');
  status.setAttribute('role', 'status');
  const progress = add(modal, 'progress');
@@ -117,7 +117,7 @@ function approvedDownload() {
   } catch (error) {
    status.textContent = 'Download paused. ' + error.message;
    action(actions, 'Resume download', () => { activation = install(); });
-   action(actions, 'Return to preview', () => { activation = null; modal.close(); modal.remove(); });
+   action(actions, update?'Back to Academic Hub':'Return to preview', () => { activation = null; modal.close(); modal.remove(); });
   }
  }
  activation = install();
@@ -304,7 +304,9 @@ export function accessPanel(container, {master = false, name = ''} = {}) {
   accountActions.hidden = false;
   if (status === 'approved') {
    message.textContent = 'Your account has full access.';
-   if (!location.pathname.startsWith('/entitled/')) void approvedDownload();
+   if (location.pathname.startsWith('/entitled/')) {
+    action(view, 'Update offline content', () => void approvedDownload({update:true}));
+   } else void approvedDownload();
    return;
   }
   rememberPending(status === 'pending');

@@ -2,6 +2,7 @@
 // Each tool spec defines parameters (sliders / selects), computed outputs and a
 // plot.  Every control re-computes the outputs and redraws the SVG plot.
 // Tools are matched to the ChatGPT tool descriptions by title + description.
+import {setHtmlLabel,setSvgLabel} from './scientific-labels.mjs';
 const C=['#22D3EE','#FBBF24','#F472B6','#4ADE80','#A78BFA','#F87171','#60A5FA','#FB923C'];
 const f3=(x,d=3)=>!Number.isFinite(x)?'—':Math.abs(x)>=1e5||(Math.abs(x)<1e-3&&x!==0)?x.toExponential(2):(+x.toFixed(d)).toString();
 const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -254,8 +255,9 @@ export const specs={
   out:p=>{const k=p.k*1000,w=Math.sqrt(k/p.m),tc=Math.PI/w,Fp=p.m*9.81+p.m*p.v*w;return[['Contact time π√(m/k)',f3(tc*1000,1)+' ms'],['Peak GRF (≈)',f3(Fp,0)+' N = '+f3(Fp/(p.m*9.81),2)+' BW'],['Max compression',f3(p.v/w*100,2)+' cm']]},
   plot:p=>{const k=p.k*1000,w=Math.sqrt(k/p.m),tc=Math.PI/w,Fp=p.m*p.v*w;return{x:'t (ms)',y:'GRF (BW)',series:[fn(t=>(p.m*9.81+Fp*Math.sin(w*t/1000))/(p.m*9.81),0,tc*1000,'running (half-sine)',C[0]),fn(t=>1+0.2*Math.sin(Math.PI*t/(tc*1000))-0.25*Math.sin(2*Math.PI*t/(tc*1000))**2,0,tc*1000,'walking-like (double hump, schematic)',C[1])]}}},
  projectile:{title:'Airborne point-mass trajectory (jumping)',params:[P('v','Take-off speed',0.5,12,0.1,3,'m/s'),P('a','Take-off angle',5,90,1,45,'°'),P('g','g',1,25,0.01,9.81,'m/s²')],
-  out:p=>{const r=p.a*Math.PI/180,vx=p.v*Math.cos(r),vy=p.v*Math.sin(r),T=2*vy/p.g;return[['Flight time',f3(T,3)+' s'],['Peak height v_y²/2g',f3(vy*vy/(2*p.g),3)+' m'],['Range',f3(vx*T,3)+' m']]},
-  plot:p=>{const r=p.a*Math.PI/180,vx=p.v*Math.cos(r),vy=p.v*Math.sin(r),T=2*vy/p.g;return{x:'x (m)',y:'y (m)',series:[{name:'centre of mass',color:C[0],points:range(0,T,100).map(t=>[vx*t,vy*t-0.5*p.g*t*t])}]}}},
+  velocity:p=>{const r=p.a*Math.PI/180;return [p.a===90?0:p.v*Math.cos(r),p.v*Math.sin(r)]},
+  out:p=>{const [vx,vy]=specs.projectile.velocity(p),T=2*vy/p.g;return[['Flight time',f3(T,3)+' s'],['Peak height v_y²/2g',f3(vy*vy/(2*p.g),3)+' m'],['Range',f3(vx*T,3)+' m']]},
+  plot:p=>{const [vx,vy]=specs.projectile.velocity(p),T=2*vy/p.g;return{x:'x (m)',y:'y (m)',series:[{name:'centre of mass',color:C[0],points:range(0,T,100).map(t=>[vx*t,vy*t-0.5*p.g*t*t])}]}}},
  gait:{title:'Gait cycle parameters',params:[P('cad','Cadence',40,200,1,110,'steps/min'),P('sl','Step length',0.2,2,0.01,0.7,'m'),P('stance','Stance phase',30,70,1,60,'% of cycle')],
   out:p=>{const T=120/p.cad;return[['Walking speed',f3(p.sl*p.cad/60,3)+' m/s'],['Stride length',f3(2*p.sl,2)+' m'],['Gait cycle time',f3(T,3)+' s'],['Double support',p.stance>50?f3(2*(p.stance-50),0)+' % of cycle':'none (flight phase → running)']]},
   plot:p=>({x:'% gait cycle',y:'',xr:[0,100],yr:[0,2.5],series:[{name:'right stance',color:C[0],points:[[0,1.5],[p.stance,1.5]]},{name:'right swing',color:C[0]+'55',points:[[p.stance,1.5],[100,1.5]]},{name:'left stance',color:C[2],points:[[50,0.8],[Math.min(100,50+p.stance),0.8]]},{name:'',color:C[2],points:[[0,0.8],[Math.max(0,p.stance-50),0.8]]}]})},
@@ -594,6 +596,19 @@ export function matchTool(title,description=''){
  const t=title.toLowerCase();for(const [re,id] of RULES)if(re.test(t))return id;
  const d=(title+' '+description).toLowerCase();for(const [re,id] of RULES)if(re.test(d))return id;return null}
 
+export function plotTicks(min,max){
+ const target=(max-min)/4;
+ if(!Number.isFinite(target)||target<=0)return [];
+ const magnitude=10**Math.floor(Math.log10(target));
+ const step=[1,2,2.5,5,10].map(factor=>factor*magnitude).find(size=>size>=target);
+ if(!Number.isFinite(step)||step<=0)return [min,max];
+ // Compare dimensionless grid indices. An absolute epsilon can create
+ // millions of ticks for tiny domains (such as a nominally vertical jump).
+ const first=Math.ceil(min/step-1e-9),last=Math.floor(max/step+1e-9);
+ const count=Math.min(8,last-first+1);
+ return Array.from({length:count},(_,i)=>+((first+i)*step).toPrecision(10));
+}
+
 function drawPlot(svg,spec,width=360,height=220){
  const NS='http://www.w3.org/2000/svg',mk=(tag,attrs,p=svg)=>{const el=document.createElementNS(NS,tag);for(const k in attrs)el.setAttribute(k,attrs[k]);p.append(el);return el};
  svg.replaceChildren();if(!spec)return;svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
@@ -602,14 +617,15 @@ function drawPlot(svg,spec,width=360,height=220){
  if(spec.segments)for(const [[a,b],[c,d]] of spec.segments.list){xs.push(a,c);ys.push(b,d)}
  let [x0,x1]=spec.xr??[Math.min(...xs),Math.max(...xs)],[y0,y1]=spec.yr??[Math.min(0,...ys),Math.max(...ys)];
  if(spec.ymax!==undefined)y1=Math.min(y1,spec.ymax);if(spec.series?.some(s=>s.bars)&&!spec.xr){x0-=0.6;x1+=0.6}
+ if(!Number.isFinite(x0)||!Number.isFinite(x1))[x0,x1]=[-1,1];
+ if(!Number.isFinite(y0)||!Number.isFinite(y1))[y0,y1]=[-1,1];
  if(!(x1>x0)){x0-=1;x1+=1}if(!(y1>y0)){y0-=1;y1+=1}const pad=(y1-y0)*0.06;if(!spec.yr){y1+=pad;if(y0<0)y0-=pad}
  const X=x=>m.l+(x-x0)/(x1-x0)*W,Y=y=>m.t+H-(Math.max(y0,Math.min(y1,y))-y0)/(y1-y0)*H;
  mk('rect',{x:m.l,y:m.t,width:W,height:H,fill:'#05070c',stroke:'#1f2937'});
- const tick=(a,b)=>{const s=(b-a)/4,p=10**Math.floor(Math.log10(Math.abs(s)||1)),n=[1,2,2.5,5,10].find(k=>k*p>=s)*p;const out=[];for(let v=Math.ceil(a/n)*n;v<=b+1e-9;v+=n)out.push(+v.toPrecision(10));return out};
- for(const v of tick(x0,x1)){mk('line',{x1:X(v),x2:X(v),y1:m.t,y2:m.t+H,stroke:'#111827'});const t=mk('text',{x:X(v),y:height-14,fill:'#94a3b8','font-size':10,'text-anchor':'middle'});t.textContent=+v.toPrecision(4)}
- for(const v of tick(y0,y1)){mk('line',{x1:m.l,x2:m.l+W,y1:Y(v),y2:Y(v),stroke:'#111827'});const t=mk('text',{x:m.l-4,y:Y(v)+3,fill:'#94a3b8','font-size':10,'text-anchor':'end'});t.textContent=Math.abs(v)>=1e4||(Math.abs(v)<1e-2&&v)?v.toExponential(1):+v.toPrecision(4)}
+ for(const v of plotTicks(x0,x1)){mk('line',{x1:X(v),x2:X(v),y1:m.t,y2:m.t+H,stroke:'#111827'});const t=mk('text',{x:X(v),y:height-14,fill:'#94a3b8','font-size':10,'text-anchor':'middle'});t.textContent=+v.toPrecision(4)}
+ for(const v of plotTicks(y0,y1)){mk('line',{x1:m.l,x2:m.l+W,y1:Y(v),y2:Y(v),stroke:'#111827'});const t=mk('text',{x:m.l-4,y:Y(v)+3,fill:'#94a3b8','font-size':10,'text-anchor':'end'});t.textContent=Math.abs(v)>=1e4||(Math.abs(v)<1e-2&&v)?v.toExponential(1):+v.toPrecision(4)}
  if(x0<0&&x1>0)mk('line',{x1:X(0),x2:X(0),y1:m.t,y2:m.t+H,stroke:'#334155'});if(y0<0&&y1>0)mk('line',{x1:m.l,x2:m.l+W,y1:Y(0),y2:Y(0),stroke:'#334155'});
- const lab=(s,x,y,anchor='middle',rot)=>{if(!s)return;const t=mk('text',{x,y,fill:'#cbd5e1','font-size':10.5,'text-anchor':anchor,...(rot?{transform:`rotate(-90 ${x} ${y})`}:{})});t.textContent=s};
+ const lab=(s,x,y,anchor='middle',rot)=>{if(!s)return;const t=mk('text',{x,y,fill:'#cbd5e1','font-size':10.5,'text-anchor':anchor,...(rot?{transform:`rotate(-90 ${x} ${y})`}:{})});setSvgLabel(t,s)};
  lab(spec.x,m.l+W/2,height-2);lab(spec.y,11,m.t+H/2,'middle',true);
  if(spec.heat){const {nx,ny,f,min,max}=spec.heat;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=x0+(i+0.5)/nx*(x1-x0),y=y0+(j+0.5)/ny*(y1-y0),v=Math.max(0,Math.min(1,(f(x,y)-min)/(max-min)));const r=Math.round(255*Math.min(1,v*1.8)),g=Math.round(255*Math.max(0,Math.min(1,v*1.6-0.4))),b=Math.round(255*Math.max(0,0.6-v));mk('rect',{x:X(x0+i/nx*(x1-x0)),y:Y(y0+(j+1)/ny*(y1-y0)),width:W/nx+0.5,height:H/ny+0.5,fill:`rgb(${r},${g},${b})`})}}
  if(spec.segments)for(const [[a,b],[c,d]] of spec.segments.list)mk('line',{x1:X(a),y1:Y(b),x2:X(c),y2:Y(d),stroke:spec.segments.color,'stroke-width':1.2});
@@ -619,20 +635,20 @@ function drawPlot(svg,spec,width=360,height=220){
   else if(s.fill){mk('path',{d:`M${X(pts[0][0])},${Y(0)}`+pts.map(([x,y])=>`L${X(x)},${Y(y)}`).join('')+`L${X(pts.at(-1)[0])},${Y(0)}Z`,fill:s.color,stroke:'none'})}
   else mk('path',{d:pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)).join(''),fill:'none',stroke:s.color,'stroke-width':s.thick?6:2,'stroke-linecap':'round','stroke-linejoin':'round',...(s.dash?{'stroke-dasharray':'5 4'}:{})});
   if(s.name)legend.push(s)}
- legend.slice(0,5).forEach((s,i)=>{mk('rect',{x:m.l+8,y:m.t+6+i*13,width:10,height:3,fill:s.color.slice(0,7)});const t=mk('text',{x:m.l+22,y:m.t+10+i*13,fill:'#e2e8f0','font-size':9.5});t.textContent=s.name});
+ legend.slice(0,5).forEach((s,i)=>{mk('rect',{x:m.l+8,y:m.t+6+i*13,width:10,height:3,fill:s.color.slice(0,7)});const t=mk('text',{x:m.l+22,y:m.t+10+i*13,fill:'#e2e8f0','font-size':9.5});setSvgLabel(t,s.name)});
 }
 
 // Render one imported tool block.  Returns the root element.
 export function mountTool(block,parent,e,prose){
  const id=block.toolId&&specs[block.toolId]?block.toolId:matchTool(block.title,(block.description||[]).join(' '));
  const wrap=e('figure',undefined,parent);wrap.className='notes-tool';wrap.dataset.tool=id??'unmatched';
- const head=e('figcaption',undefined,wrap);e('small','Interactive tool',head);e('strong',block.title.replace(/^\d+(\.\d+)*\.?\s*/,''),head);
+ const head=e('figcaption',undefined,wrap);e('small','Interactive tool',head);setHtmlLabel(e('strong',undefined,head),block.title.replace(/^\d+(\.\d+)*\.?\s*/,''));
  for(const t of block.intro??[])prose(t,wrap);
  const spec=id&&specs[id];
  if(spec){const p={};const controls=e('div',undefined,wrap);controls.className='tool-controls';const outs=e('dl',undefined,wrap);outs.className='tool-outputs';
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','tool-plot');svg.setAttribute('role','img');svg.setAttribute('aria-label',spec.title);
-  const extra=[];const update=()=>{outs.replaceChildren();for(const [k,v] of spec.out(p)){e('dt',k,outs);e('dd',v,outs)}const pl=spec.plot(p);svg.style.display=pl?'':'none';drawPlot(svg,pl);if(spec.extraPlots){const panels=spec.extraPlots(p);for(let i=0;i<panels.length;i++){if(!extra[i]){extra[i]=svg.cloneNode(false);extra[i].setAttribute('aria-label',panels[i].y);wrap.insertBefore(extra[i],outs)}drawPlot(extra[i],panels[i],360,panels[i].height??220)}}};
-  for(const q of spec.params){const row=e('label',undefined,controls);const name=e('span',q.label,row);if(q.options){const sel=e('select',undefined,row);for(const o of q.options)e('option',o,sel).value=o;sel.value=q.v;p[q.k]=q.v;sel.onchange=()=>{p[q.k]=sel.value;update()};continue}
+  const extra=[];const update=()=>{outs.replaceChildren();for(const [k,v] of spec.out(p)){setHtmlLabel(e('dt',undefined,outs),k);e('dd',v,outs)}const pl=spec.plot(p);svg.style.display=pl?'':'none';drawPlot(svg,pl);if(spec.extraPlots){const panels=spec.extraPlots(p);for(let i=0;i<panels.length;i++){if(!extra[i]){extra[i]=svg.cloneNode(false);extra[i].setAttribute('aria-label',panels[i].y);wrap.insertBefore(extra[i],outs)}drawPlot(extra[i],panels[i],360,panels[i].height??220)}}};
+  for(const q of spec.params){const row=e('label',undefined,controls);const name=e('span',undefined,row);setHtmlLabel(name,q.label);if(q.options){const sel=e('select',undefined,row);for(const o of q.options)e('option',o,sel).value=o;sel.value=q.v;p[q.k]=q.v;sel.onchange=()=>{p[q.k]=sel.value;update()};continue}
    const val=e('output',undefined,row);const r=e('input',undefined,row);r.type='range';r.min=q.min;r.max=q.max;r.step=q.step;r.value=q.v;p[q.k]=q.v;const show=()=>{const s=(+p[q.k]).toPrecision(4);val.textContent=(s.includes('.')?s.replace(/\.?0+$/,''):s)+(q.unit?' '+q.unit:'')};show();r.oninput=()=>{p[q.k]=+r.value;show();update()};name.setAttribute('id','');}
   wrap.insertBefore(svg,outs);update();
   }

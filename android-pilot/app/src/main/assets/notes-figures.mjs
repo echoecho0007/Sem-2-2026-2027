@@ -1,24 +1,52 @@
 // Compact, spec-driven SVG figure engine for reconstructed Notes visuals.
 // Spec: {t:title?, ax:[x0,x1,y0,y1,xlab,ylab]?, img:'file'?, h:height?, el:[[op,...],...]}
 // With ax, element coordinates are data units; otherwise raw units in a 400 x (h||260) box (y down).
+import {escapeLabel as esc,labelFraction,svgLabelRuns} from './scientific-labels.mjs';
+
 const C=Object.fromEntries(Object.entries({c:'#22d3ee',g:'#34d399',a:'#f59e0b',r:'#f43f5e',v:'#a78bfa',b:'#60a5fa',p:'#f472b6',o:'#fb923c',m:'#94a3b8'}).map(([k,v])=>[k,'var(--fig-'+k+','+v+')']));C.f='currentColor';
 const col=k=>C[k]??k??C.f;
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const fn=(args,body)=>{try{return new Function(...args,'with(Math){return ('+body+')}')}catch{return ()=>NaN}};
+const labelWidth=(text,size)=>Array.from(String(text),c=>/[ilI.,:|]/.test(c)?.28:/[MW@]/.test(c)?.91:/\s/.test(c)?.33:.58).reduce((a,b)=>a+b,0)*size;
+function flowLines(label, width, size){
+ const lines=[];
+ let line='';
+ for(const part of String(label).split(/\s+|(?<=[–-])/u)){
+  const next=line+(line&&!/[–-]$/.test(line)?' ':'')+part;
+  if(line&&labelWidth(next,size)>width){lines.push(line);line=part;}else line=next;
+ }
+ if(line)lines.push(line);
+ return lines;
+}
 let figSeq=0;
 export function renderFigure(s){const cid='pc'+(++figSeq);
- const W=400,H=s.h||260,P=s.ax?{l:46,r:12,t:12,b:34}:null;let o='',defs=new Set();
+ const flow=s.el?.length===1&&s.el[0][0]==='flow'&&s.el[0][2]==='h';
+ const W=400,H=flow?Math.min(s.h||260,98):s.h||260,P=s.ax?{l:46,r:12,t:s.ax[5]?26:12,b:labelFraction(s.ax[4])?43:34}:null;let o='',defs=new Set();
  let X=x=>x,Y=y=>y;
  if(s.ax){const[x0,x1,y0,y1]=s.ax;X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r);Y=y=>H-P.b-(y-y0)/(y1-y0)*(H-P.t-P.b)}
  const markerId=c=>cid+'-arrow-'+c.replace(/\W/g,'');
  const mk=c=>{defs.add(c);return 'url(#'+markerId(c)+')'};
  const line=(x1,y1,x2,y2,c,d,w)=>'<line x1="'+X(x1)+'" y1="'+Y(y1)+'" x2="'+X(x2)+'" y2="'+Y(y2)+'" stroke="'+col(c)+'" stroke-width="'+(w||1.6)+'"'+(d?' stroke-dasharray="5 4"':'');
- const txt=(x,y,t,c,sz,an)=>'<text x="'+x+'" y="'+y+'" fill="'+col(c)+'" font-size="'+(sz||11)+'" text-anchor="'+(an||'middle')+'" dominant-baseline="middle">'+esc(t)+'</text>';
+ const txt=(x,y,t,c,sz=11,an='middle',extra='')=>'<text x="'+x+'" y="'+y+'" fill="'+col(c)+'" font-size="'+sz+'" text-anchor="'+an+'" dominant-baseline="middle"'+extra+'>'+svgLabelRuns(t)+'</text>';
+ function mathLabel(x,y,t,c='f',sz=11,an='middle'){
+  const ratio=labelFraction(t);
+  if(!ratio)return txt(x,y,t,c,sz,an);
+  const [numerator,denominator,prefix]=ratio;
+  const size=sz*.86,width=Math.max(labelWidth(numerator,size),labelWidth(denominator,size))+3;
+  const lead=prefix?labelWidth(prefix,sz)+5:0;
+  const start=x-(an==='start'?0:an==='end'?width+lead:(width+lead)/2);
+  const cx=start+lead+width/2;
+  return '<g role="img" aria-label="'+esc(t.replace(/_/g,' '))+'" class="figure-fraction">'+
+   (prefix?txt(start,y,prefix,c,sz,'start'):'')+
+   txt(cx,y-6,numerator,c,size)+txt(cx,y+6,denominator,c,size)+
+   '<line x1="'+(cx-width/2)+'" x2="'+(cx+width/2)+'" y1="'+y+'" y2="'+y+'" stroke="'+col(c)+'"/></g>';
+ }
  if(s.img)o+='<image href="'+s.img+'" x="0" y="0" width="'+W+'" height="'+H+'" preserveAspectRatio="xMidYMid slice"/>';
  if(s.ax){const[x0,x1,y0,y1,xl,yl]=s.ax;const zx=Math.min(Math.max(0,x0),x1),zy=Math.min(Math.max(0,y0),y1);
   o+=line(x0,zy,x1,zy,'m')+'/>'+line(zx,y0,zx,y1,'m')+'/>';
-  for(const[v,isx]of [[x0,1],[x1,1],[y0,0],[y1,0]])o+=isx?txt(X(v),H-P.b+12,+v.toFixed(2),'m',9):txt(P.l-4,Y(v),+v.toFixed(2),'m',9,'end');
-  if(xl)o+=txt(W-P.r,H-6,xl,'f',11,'end');if(yl)o+=txt(6,8,yl,'f',11,'start')}
+  const ticks=' class="figure-axis-tick"';
+  for(const v of s.ticks?.x??[x0,x1])o+=txt(X(v),H-P.b+12,+v.toFixed(2),'m',9,'middle',ticks);
+  for(const v of s.ticks?.y??[y0,y1])o+=txt(P.l-4,Y(v),+v.toFixed(2),'m',9,'end',ticks);
+  if(xl)o+=mathLabel(W-P.r,H-(labelFraction(xl)?12:7),xl,'f',11,'end');if(yl)o+=mathLabel(6,labelFraction(yl)?14:9,yl,'f',11,'start')}
  const elements=s.el??[];
  const explicitLabels=elements.filter(([op])=>op==='t');
  const rectangles=elements.filter(([op,,,,,,,label])=>op==='r'&&label);
@@ -62,15 +90,28 @@ export function renderFigure(s){const cid='pc'+(++figSeq);
   else if(op==='l')o+=line(a[0],a[1],a[2],a[3],a[4],a[5],a[6])+'/>';
   else if(op==='ar'){o+=line(a[0],a[1],a[2],a[3],a[4],a[6],a[7]||2)+' marker-end="'+mk(col(a[4]))+'"/>';if(a[5])o+=txt((X(a[0])+X(a[2]))/2+(a[8]||0),(Y(a[1])+Y(a[3]))/2-(a[9]??8),a[5],a[4],11)}
   else if(op==='pt'){o+='<circle cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="3.5" fill="'+col(a[3]||'a')+'"/>';if(a[2])o+=txt(X(a[0])+(a[4]??0),Y(a[1])-(a[5]??11),a[2],a[3]||'a',11)}
-  else if(op==='t')o+=txt(X(a[0]),Y(a[1]),a[2],a[3],a[4],a[5]);
+  else if(op==='t')o+=mathLabel(X(a[0]),Y(a[1]),a[2],a[3],a[4],a[5]);
   else if(op==='r'){o+='<rect x="'+Math.min(X(a[0]),X(a[0]+a[2]))+'" y="'+Math.min(Y(a[1]),Y(a[1]+a[3]))+'" width="'+Math.abs(X(a[0]+a[2])-X(a[0]))+'" height="'+Math.abs(Y(a[1]+a[3])-Y(a[1]))+'" rx="'+(a[7]??4)+'" fill="'+(a[5]?col(a[5]):'none')+'" fill-opacity="'+(a[5]?.22:0)+'" stroke="'+col(a[4])+'" stroke-width="1.6"/>';if(a[6])o+=rectLabel(a[0],a[1],a[2],a[3],a[6])}
   else if(op==='c'){o+='<circle cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="'+(s.ax?Math.abs(X(a[0]+a[2])-X(a[0])):a[2])+'" fill="'+(a[4]?col(a[4]):'none')+'" fill-opacity=".25" stroke="'+col(a[3])+'" stroke-width="1.6"/>';if(a[5])o+=txt(X(a[0]),Y(a[1]),a[5],'f',11)}
   else if(op==='pg'){o+='<polygon points="'+a[0].map((v,i)=>i%2?Y(v):X(v)).join(' ')+'" fill="'+(a[2]?col(a[2]):'none')+'" fill-opacity=".25" stroke="'+col(a[1])+'" stroke-width="1.6"/>'}
   else if(op==='pl'){o+='<polyline points="'+a[0].map((v,i)=>i%2?Y(v):X(v)).join(' ')+'" fill="none" stroke="'+col(a[1])+'" stroke-width="'+(a[3]||2)+'"'+(a[2]?' stroke-dasharray="5 4"':'')+'/>'}
-  else if(op==='flow'){const[labs,dir,c]=a;const n=labs.length,v=dir!=='h',bw=v?Math.min(300,W-40):(W-20)/n-14,bh=v?Math.min(34,(H-10)/n-12):46;
-   labs.forEach((t,i)=>{const x=v?(W-bw)/2:10+i*(bw+14),y=v?6+i*(bh+12):(H-bh)/2;const cc=Array.isArray(c)?c[i%c.length]:(c||'c');
-    o+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="7" fill="'+col(cc)+'" fill-opacity=".18" stroke="'+col(cc)+'" stroke-width="1.5"/>'+txt(x+bw/2,y+bh/2,t,'f',v?11:10);
-    if(i<n-1)o+=v?line(W/2,y+bh,W/2,y+bh+11,'m')+' marker-end="'+mk(C.m)+'"/>':line(x+bw,H/2,x+bw+13,H/2,'m')+' marker-end="'+mk(C.m)+'"/>'})}
+  else if(op==='flow'){
+   const [labs,dir,c]=a,n=labs.length,v=dir!=='h',gap=13;
+   const bw=v?Math.min(300,W-40):(W-16-(n-1)*gap)/n;
+   const bh=v?Math.min(34,(H-12-(n-1)*gap)/n):Math.min(66,H-12);
+   labs.forEach((label,i)=>{
+    const x=v?(W-bw)/2:8+i*(bw+gap);
+    const y=v?(H-(n*bh+(n-1)*gap))/2+i*(bh+gap):(H-bh)/2;
+    const cc=Array.isArray(c)?c[i%c.length]:(c||'c');
+    const size=v?11:10, rows=flowLines(label,bw-11,size);
+    o+='<rect class="figure-flow-node" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+col(cc)+'" fill-opacity=".14" stroke="'+col(cc)+'" stroke-width="1.25"/>';
+    rows.forEach((part,j)=>{
+     const length=labelWidth(part,size)>bw-10?' textLength="'+(bw-10)+'" lengthAdjust="spacingAndGlyphs"':'';
+     o+=txt(x+bw/2,y+bh/2+(j-(rows.length-1)/2)*(size+7),part,'f',size,'middle',' class="figure-flow-label"'+length);
+    });
+    if(i<n-1)o+=v?line(W/2,y+bh+1,W/2,y+bh+gap-2,'m',0,1.1)+' marker-end="'+mk(C.m)+'"/>':line(x+bw+1,H/2,x+bw+gap-2,H/2,'m',0,1.1)+' marker-end="'+mk(C.m)+'"/>';
+   });
+  }
   else if(op==='spring'||op==='res'){const[x1,y,x2,c,lab]=a,n=op==='res'?6:8,w=(x2-x1),amp=op==='res'?6:8;let d='M'+X(x1)+' '+Y(y)+' L'+X(x1+w*.12)+' '+Y(y);for(let i=0;i<n;i++)d+=' L'+X(x1+w*(.12+.76*(i+.5)/n))+' '+(Y(y)+(i%2?amp:-amp));d+=' L'+X(x1+w*.88)+' '+Y(y)+' L'+X(x2)+' '+Y(y);
    o+='<path d="'+d+'" fill="none" stroke="'+col(c||'c')+'" stroke-width="1.8"/>';if(lab)o+=txt((X(x1)+X(x2))/2,Y(y)-16,lab,c||'c',11)}
   else if(op==='damper'){const[x1,y,x2,c,lab]=a,m=(X(x1)+X(x2))/2;o+=line(x1,y,(x1+x2)/2,y,c||'o')+'/><rect x="'+(m-14)+'" y="'+(Y(y)-9)+'" width="26" height="18" fill="none" stroke="'+col(c||'o')+'" stroke-width="1.8"/><line x1="'+(m-4)+'" y1="'+(Y(y)-7)+'" x2="'+(m-4)+'" y2="'+(Y(y)+7)+'" stroke="'+col(c||'o')+'" stroke-width="2.5"/>'+line(x2,y,x2,y,c||'o')+'/><line x1="'+(m-4)+'" y1="'+Y(y)+'" x2="'+X(x2)+'" y2="'+Y(y)+'" stroke="'+col(c||'o')+'" stroke-width="1.8"/>';if(lab)o+=txt(m,Y(y)+20,lab,c||'o',11)}
@@ -83,10 +124,85 @@ export function renderFigure(s){const cid='pc'+(++figSeq);
   else if(op==='shade'){const f=fn(['x'],a[0]),g=fn(['x'],a[1]);const[x0,x1]=[a[2],a[3]];let up=[],dn=[];for(let i=0;i<=120;i++){const x=x0+(x1-x0)*i/120;up.push(X(x).toFixed(1)+','+Y(f(x)).toFixed(1));dn.unshift(X(x).toFixed(1)+','+Y(g(x)).toFixed(1))}o+='<polygon points="'+up.concat(dn).join(' ')+'" fill="'+col(a[4]||'c')+'" fill-opacity=".28" stroke="none"/>';if(a[5])o+=txt(X((x0+x1)/2),Y((f((x0+x1)/2)+g((x0+x1)/2))/2),a[5],'f',11)}
   else if(op==='sc'){const[n,fx,fy,c,seed]=a;let s0=seed||7;const rnd=()=>(s0=(s0*16807)%2147483647)/2147483647;const gx=fn(['i','u','v','w'],fx),gy=fn(['i','u','v','w','x'],fy);for(let i=0;i<n;i++){const u=rnd(),v=rnd(),w=rnd(),x=gx(i,u,v,w);o+='<circle cx="'+X(x).toFixed(1)+'" cy="'+Y(gy(i,u,v,w,x)).toFixed(1)+'" r="2.6" fill="'+col(c||'c')+'" fill-opacity=".8"/>'}}
   else if(op==='tbl'){const[rows,x0,y0,cw,rh]=a;rows.forEach((r,i)=>r.forEach((t,j)=>{const x=(x0||10)+j*(cw||60),y=(y0||10)+i*(rh||22);o+='<rect x="'+x+'" y="'+y+'" width="'+(cw||60)+'" height="'+(rh||22)+'" fill="'+(i===0?C.v:'none')+'" fill-opacity=".18" stroke="'+C.m+'"/>'+txt(x+(cw||60)/2,y+(rh||22)/2,t,'f',10)}))}
-  else if(op==='lab'){const[x,y,t,an]=a;const w=String(t).length*6+12;const x0=an==='start'?x:an==='end'?x-w:x-w/2;o+='<rect x="'+x0+'" y="'+(y-10)+'" width="'+w+'" height="20" rx="5" fill="#0b1220" fill-opacity=".78"/>'+'<text x="'+(x0+w/2)+'" y="'+y+'" fill="#f8fafc" font-size="11" text-anchor="middle" dominant-baseline="middle">'+esc(t)+'</text>'}
+  else if(op==='lab'){const[x,y,t,an]=a;const w=labelWidth(t,11)+12;const x0=an==='start'?x:an==='end'?x-w:x-w/2;o+='<rect x="'+x0+'" y="'+(y-10)+'" width="'+w+'" height="20" rx="5" fill="var(--gallery-paper,#171b22)" stroke="'+C.m+'"/>'+txt(x0+w/2,y,t,'f',11)}
   else if(op==='leg'){a[0].forEach(([c,t],i)=>{o+='<rect x="'+(W-120)+'" y="'+(16+i*15)+'" width="10" height="3" fill="'+col(c)+'"/>'+txt(W-104,17+i*15,t,'f',10,'start')})}
  }
  const d=[...defs].map(c=>'<marker id="'+markerId(c)+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+c+'"/></marker>').join('');
  const clip=s.ax?'<clipPath id="'+cid+'"><rect x="'+P.l+'" y="'+P.t+'" width="'+(W-P.l-P.r)+'" height="'+(H-P.t-P.b)+'"/></clipPath>':'';
  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(s.t||'figure')+'" style="max-width:560px;font-family:system-ui,sans-serif"><defs>'+d+clip+'</defs>'+o+'</svg>';
+}
+
+const slidePositions=[0,7,-7,14,-14,22,-22,31,-31];
+const bounds=(box,dx,dy)=>({x:box.x+dx,y:box.y+dy,width:box.width,height:box.height});
+function interference(a,b){
+ const width=Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x);
+ const height=Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y);
+ return width>1&&height>2?width*height:0;
+}
+function touchesArrow(rect,line){
+ const [x1,y1,x2,y2]=line;
+ // Slab intersection against the visible segment, including the arrow tip.
+ let lo=0,hi=1;
+ for(const [start,delta,min,max] of [[x1,x2-x1,rect.x-2,rect.x+rect.width+2],[y1,y2-y1,rect.y-2,rect.y+rect.height+2]]){
+  if(!delta){if(start<min||start>max)return false;continue;}
+  const ta=(min-start)/delta,tb=(max-start)/delta;
+  lo=Math.max(lo,Math.min(ta,tb));hi=Math.min(hi,Math.max(ta,tb));
+  if(hi<lo)return false;
+ }
+ return true;
+}
+
+// Read actual glyph bounds because author-space estimates miss subscripts,
+// font differences and nearby labels. Shift text only, keeping geometry fixed.
+export function measureFigureLabels(svg){
+ const box=svg.viewBox.baseVal;
+ const occupancy=[];
+ const shifts=[];
+ const points=[...svg.querySelectorAll('line[marker-end]')].map(n=>['x1','y1','x2','y2'].map(k=>+n.getAttribute(k)));
+ const arrows=points.length<=36?points:[];
+ const labels=[...svg.querySelectorAll('.figure-axis-tick,.figure-flow-label,.figure-fraction'),
+  ...svg.querySelectorAll('text:not(.figure-axis-tick,.figure-flow-label,.figure-fraction text)')];
+ for(const node of labels){
+  const shape=node.getBBox();
+  if(!shape.width||!shape.height)continue;
+  if(node.matches('.figure-flow-label, .figure-axis-tick')){
+   occupancy.push(shape);continue;
+  }
+  const xMin=box.x+2,xMax=box.x+box.width-shape.width-2;
+  const yMin=box.y+2,yMax=box.y+box.height-shape.height-2;
+  const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+  const candidates=[];
+  for(const dy of slidePositions)for(const dx of [0,-8,8,-16,16]){
+   const moveX=clamp(shape.x+dx,xMin,xMax)-shape.x;
+   const moveY=clamp(shape.y+dy,yMin,yMax)-shape.y;
+   candidates.push([moveX,moveY]);
+  }
+  let bestCost=Infinity,best=candidates[0];
+  for(const [dx,dy] of candidates){
+   const next=bounds(shape,dx,dy);
+   const distance=Math.hypot(dx,dy);
+   const cost=distance+occupancy.reduce((sum,other)=>sum+interference(next,other)*4,0)+
+    arrows.reduce((sum,arrow)=>sum+(touchesArrow(next,arrow)?32:0),0);
+   if(cost<bestCost){bestCost=cost;best=[dx,dy];}
+   if(!cost)break;
+  }
+  const [dx,dy]=best;
+  occupancy.push(bounds(shape,dx,dy));
+  if(Math.abs(dx)>.1||Math.abs(dy)>.1)shifts.push([node,dx,dy]);
+ }
+ return shifts;
+}
+
+let figureFrame=0;
+const pendingFigures=new Set();
+export function mountFigure(spec,host){
+ host.innerHTML=renderFigure(spec);
+ pendingFigures.add(host.firstElementChild);
+ if(figureFrame)return;
+ figureFrame=requestAnimationFrame(()=>{
+  figureFrame=0;
+  const shifts=[...pendingFigures].filter(svg=>svg?.isConnected).flatMap(measureFigureLabels);
+  pendingFigures.clear();
+  for(const [label,x,y] of shifts)label.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+')');
+ });
 }

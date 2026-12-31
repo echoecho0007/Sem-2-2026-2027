@@ -4,8 +4,9 @@ import {chapterTopics} from './chapter-topics.mjs';
 // approach the viewport, so long chapters with thousands of equations stay smooth.
 import {mountTool} from './notes-tools.mjs';
 import {mountDiagram} from './notes-diagrams.mjs';
-import {renderFigure} from './notes-figures.mjs';
-import {isBareTex,splitTexCaption,delimitInline,normTex} from './math.mjs';
+import {mountFigure} from './notes-figures.mjs';
+import {isReplacedSvgSource} from './notes-figure-source.mjs';
+import {isBareTex,splitTexCaption,delimitInline,normTex,formatJoinedMath} from './math.mjs';
 import {applyNotesTheme} from './notes-theme.mjs';
 import {refreshControls} from './hub-controls.mjs';
 
@@ -13,7 +14,12 @@ const cache=new Map();
 export async function loadChapter(course,i){
  const m=course.notes.manifest.chapters[i];const key=course.code+':'+m.id;
  if(cache.has(key))return cache.get(key);
- const ch=m.legacyIndex!==undefined?(await import('./courses/purify.mjs')).purifyChat(legacyToChat(course,m),course.code):(await course.notes.load(m.file)).default;
+ let ch=m.legacyIndex!==undefined?(await import('./courses/purify.mjs')).purifyChat(legacyToChat(course,m),course.code):(await course.notes.load(m.file)).default;
+ // Older entitled archives contain the original text blocks. Project them
+ // exactly as the repaired import does, without changing section offsets.
+ if(ch.blocks.some((b,j)=>!b.artifact&&isReplacedSvgSource(ch.id,b,ch.blocks[j+1]))){
+  ch={...ch,blocks:ch.blocks.map((b,j)=>isReplacedSvgSource(ch.id,b,ch.blocks[j+1])?{...b,artifact:'replaced-svg-source'}:b)};
+ }
  // The purified chapter defines the real section list (navigation, progress, search).
  m.sections=ch.sections.map(s=>({id:s.id,title:s.title}));
  cache.set(key,ch);if(cache.size>4)cache.delete(cache.keys().next().value);return ch;
@@ -29,8 +35,11 @@ function legacyToChat(course,m){
 }
 
 function inlineMath(text,parent,equation){
- // Inline TeX from the transcripts is delimited by \( \); everything else is plain text.
- const parts=text.split(/(\\\([\s\S]*?\\\))/g);for(const part of parts){if(part.startsWith('\\('))equation(part.slice(2,-2),parent,false);else if(part)parent.append(document.createTextNode(part))}
+ const parts=text.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g);
+ for(const [i,part] of parts.entries()){
+  if(i%2)equation(part.slice(2,-2),parent,false);
+  else if(part)parent.append(document.createTextNode(part));
+ }
 }
 
 export function chatReader(root,ctx){
@@ -92,7 +101,7 @@ export function chatReader(root,ctx){
   const b=button(savedMarks.has(s.id)?'Remove bookmark':'Bookmark topic',()=>{onSection?.(j);const on=onMark(s.id);if(on)savedMarks.add(s.id);else savedMarks.delete(s.id);b.textContent=on?'Remove bookmark':'Bookmark topic';b.setAttribute('aria-pressed',String(on))},row);b.dataset.icon='mark';if(savedMarks.has(s.id))b.setAttribute('aria-pressed','true');
   // "My notes" annotation UI removed by request; previously saved 'reading:annotation:*' data is left untouched in storage.
  }
- function para(text,p,cls){text=String(text??'');if(!cls&&isBareTex(text)){const w=e('div',undefined,p);w.className='notes-math recovered-math';equation(normTex(text).trim(),w,true);return w}const sp=!cls&&splitTexCaption(text);if(sp){const w=e('div',undefined,p);w.className='notes-math recovered-math';equation(sp[0],w,true);text=sp[1]}text=delimitInline(text);const el=e('p',undefined,p);if(cls)el.className=cls;const lm=/^([A-Z][A-Za-z ]{1,40}?(?:\s[\d.]+)?\s*[:.—])\s/.exec(text);if(lm&&lm[1].length<44){const strong=e('strong',lm[1],el);strong.className='notes-label';inlineMath(text.slice(lm[1].length),el,equation)}else inlineMath(text,el,equation);return el}
+ function para(text,p,cls){text=formatJoinedMath(String(text??''));if(!cls&&isBareTex(text)){const w=e('div',undefined,p);w.className='notes-math recovered-math';equation(normTex(text).trim(),w,true);return w}const sp=!cls&&splitTexCaption(text);if(sp){const w=e('div',undefined,p);w.className='notes-math recovered-math';equation(sp[0],w,true);text=sp[1]}text=delimitInline(text);const el=e('p',undefined,p);if(cls)el.className=cls;const lm=/^([A-Z][A-Za-z ]{1,40}?(?:\s[\d.]+)?\s*[:.—])\s/.exec(text);if(lm&&lm[1].length<44){const strong=e('strong',lm[1],el);strong.className='notes-label';inlineMath(text.slice(lm[1].length),el,equation)}else inlineMath(text,el,equation);return el}
  function block(b,p,listFor){
   if(b.artifact)return; // import artefact (widget snapshot / figure labels / chat meta), see tools/notes-import/restore/format.mjs
   switch(b.kind){
@@ -103,8 +112,8 @@ export function chatReader(root,ctx){
    case 'math':{const w=e('div',undefined,p);w.className='notes-math';equation(b.value,w,true);return}
    case 'table':{const holder=e('div',undefined,p);holder.className='notes-table';const t=e('table',undefined,holder);for(const [i,row] of b.rows.entries()){const tr=e('tr',undefined,t);for(const cell of row){const td=e(i?'td':'th',undefined,tr);if(cell.kind==='math')equation(cell.value,td,false);else inlineMath(delimitInline(cell.value),td,equation)}}return}
    case 'diagram':{mountDiagram(b.diagram,p,e,b.value);return}
-   case 'figure-title':{if(b.fig){const f=e('figure',undefined,p);f.className='notes-visual has-figure titled-figure';e('figcaption',b.value,f).className='notes-figure-title';const sv=e('div',undefined,f);sv.className='notes-figure-svg';sv.innerHTML=renderFigure(b.fig);return}e('p',b.value,p).className='notes-figure-title';return}
-   case 'visual':{const f=e('figure',undefined,p);f.className='notes-visual';if(b.fig){f.classList.add('has-figure');const sv=e('div',undefined,f);sv.className='notes-figure-svg';sv.innerHTML=renderFigure(b.fig)}const cap=e('figcaption',undefined,f);inlineMath(b.value,cap,equation);return}
+   case 'figure-title':{if(b.fig){const f=e('figure',undefined,p);f.className='notes-visual has-figure titled-figure';const cap=e('figcaption',undefined,f);cap.className='notes-figure-title';inlineMath(delimitInline(b.value),cap,equation);const sv=e('div',undefined,f);sv.className='notes-figure-svg';mountFigure(b.fig,sv);return}const title=e('p',undefined,p);title.className='notes-figure-title';inlineMath(delimitInline(b.value),title,equation);return}
+   case 'visual':{const f=e('figure',undefined,p);f.className='notes-visual';if(b.fig){f.classList.add('has-figure');const sv=e('div',undefined,f);sv.className='notes-figure-svg';mountFigure(b.fig,sv)}const cap=e('figcaption',undefined,f);inlineMath(delimitInline(b.value),cap,equation);return}
    // 'image-ref' blocks are titles of web image-search results the chat showed (e.g. "CellMech Package | Bruker");
    // the images were never part of the transcript, so the bare titles are import artefacts and are not rendered.
    case 'image-ref':return;

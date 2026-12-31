@@ -25,7 +25,7 @@ const ui = [
  'hub-design.css','hub-experience.css','hub-controls.css','learning-studio.css','royal-theme.css',
  'course-home.css','prism.css','theme-light.css','access-view.mjs','course-cards.mjs','course-home.mjs',
  'chapter-index.mjs','attendance-core.mjs','hub-controls.mjs','magnetic-carousel.mjs','notes-studio.mjs','chapter-topics.mjs',
- 'notes-diagrams.mjs','notes-figures.mjs','notes-tools.mjs','revision-models.mjs','search.mjs'
+ 'notes-diagrams.mjs','notes-figures.mjs','notes-tools.mjs','notes-figure-source.mjs','scientific-labels.mjs','revision-models.mjs','search.mjs'
 ];
 for(const file of new Set(ui))await copy(join(assets,file),file);
 await copy(join(assets,'notes-art'),'notes-art');

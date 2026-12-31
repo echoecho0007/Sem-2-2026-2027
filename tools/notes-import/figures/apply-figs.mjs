@@ -1,9 +1,11 @@
 // Apply figure specs (tools/notes-import/figures/<COURSE>.mjs: {"ch:block": spec}) to visual blocks.
 import {readFileSync,writeFileSync} from 'node:fs';
 const root=new URL('../../../',import.meta.url).pathname;
-for(const code of process.argv.slice(2)){
+const args=process.argv.slice(2);
+const only=args.find(a=>a.startsWith('--only='))?.slice(7).split(',');
+for(const code of args.filter(a=>!a.startsWith('--only='))){
  const specs=(await import(root+'tools/notes-import/figures/'+code+'.mjs')).default;
- const by={};for(const[k,s]of Object.entries(specs)){const[ch,bl]=k.split(':');(by[ch]??=[]).push([+bl,s])}
+ const by={};for(const[k,s]of Object.entries(specs)){if(only&&!only.includes(k))continue;const[ch,bl]=k.split(':');(by[ch]??=[]).push([+bl,s])}
  let n=0,bad=[];
  for(const[ch,list]of Object.entries(by)){
   const file=root+'courses/'+code+'/notes/ch'+String(ch).padStart(2,'0')+'.mjs';const src=readFileSync(file,'utf8');

@@ -297,6 +297,18 @@ html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] {
 html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] :is(figcaption,h3,h4,h5,label) {
  text-shadow:none!important;
 }
+html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] .figure-flow-label {
+ fill:var(--gallery-ink);stroke:none;font-weight:600;
+}
+html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] .figure-flow-node {
+ fill-opacity:.14;
+}
+.chat-reply [data-gallery] :is(dt,label) :is(sub,sup) {
+ font-size:.72em;line-height:0;
+}
+.chat-reply [data-gallery] .scientific-model {
+ max-inline-size:100%;overflow-x:auto;padding-block:.12em;
+}
 html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] > .gallery-expand {
  color:var(--gallery-ink);
  background:color-mix(in srgb,var(--gallery-accent) 10%,var(--gallery-paper))!important;

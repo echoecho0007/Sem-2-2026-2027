@@ -18,7 +18,7 @@ const panel=page.locator('[data-gallery=figure]').filter({hasText:'Energy enteri
 const measure=element=>element.evaluate(node=>{
  const labels=[...node.querySelectorAll('svg text')];
  const find=text=>labels.find(n=>n.textContent===text)?.getBoundingClientRect().toJSON();
- return [find('control volume'),find('E_g (generation)')];
+ return [find('control volume'),find('Eg (generation)')];
 });
 try{
  await page.setViewportSize({width:1440,height:900});
@@ -49,7 +49,7 @@ try{
   const host=document.createElement('div');host.innerHTML=renderFigure(spec)+renderFigure(spec);
   document.body.append(host);
   const [first,second]=host.querySelectorAll('svg');
-  const center=[...first.querySelectorAll('text')].filter(n=>['control volume','E_g (generation)'].includes(n.textContent));
+  const center=[...first.querySelectorAll('text')].filter(n=>['control volume','Eg (generation)'].includes(n.textContent));
   const ok=Math.abs(Number(center[0].getAttribute('y'))-Number(center[1].getAttribute('y')))>=15;
   const isolated=first.querySelector('marker').id!==second.querySelector('marker').id;
   host.remove();

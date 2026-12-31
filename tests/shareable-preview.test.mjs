@@ -104,8 +104,33 @@ try{
  await page.evaluate(()=>{window.failDownload=false});
  await activation.getByRole('button',{name:'Resume download'}).click();
  await page.waitForFunction(()=>window.trace.some(x=>x.operation==='openFull'));
+
+ // A previously activated user can update without signing out or losing the
+ // offline reader when the connection drops.
+ await page.reload();
+ await page.evaluate(async()=>{
+  window.accessState='approved';
+  window.verified=true;
+  window.AcademicAccess.hasSession=()=>true;
+  history.replaceState(null,'','/entitled/index.html');
+  const {accessPanel}=await import('/access-view.mjs');
+  document.body.replaceChildren();
+  accessPanel(document.body);
+ });
+ const update=page.getByRole('button',{name:'Update offline content'});
+ await update.click();
+ const updater=page.getByRole('dialog',{name:'Update offline content'});
+ await updater.getByText(/Download paused/).waitFor();
+ await updater.getByRole('button',{name:'Back to Academic Hub'}).click();
+ await updater.waitFor({state:'detached'});
+ assert.equal(new URL(page.url()).pathname,'/entitled/index.html');
+ await update.click();
+ await updater.getByText(/Download paused/).waitFor();
+ await page.evaluate(()=>{window.failDownload=false});
+ await updater.getByRole('button',{name:'Resume download'}).click();
+ await page.waitForFunction(()=>window.trace.some(x=>x.operation==='openFull'));
  assert.deepEqual(errors,[]);
- console.log('Shareable preview, seven course indexes, theme parity, registration, approval detection and progress/retry passed.');
+ console.log('Shareable previews, theme parity, registration, approval, activation and interrupted content updates passed.');
 }finally{
  await browser.close();server.closeAllConnections();server.close();
 }
