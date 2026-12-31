@@ -44,8 +44,8 @@ export function renderFigure(s){const cid='pc'+(++figSeq);
  if(s.ax){const[x0,x1,y0,y1,xl,yl]=s.ax;const zx=Math.min(Math.max(0,x0),x1),zy=Math.min(Math.max(0,y0),y1);
   o+=line(x0,zy,x1,zy,'m')+'/>'+line(zx,y0,zx,y1,'m')+'/>';
   const ticks=' class="figure-axis-tick"';
-  for(const v of s.ticks?.x??[x0,x1])o+=txt(X(v),H-P.b+12,+v.toFixed(2),'m',9,'middle',ticks);
-  for(const v of s.ticks?.y??[y0,y1])o+=txt(P.l-4,Y(v),+v.toFixed(2),'m',9,'end',ticks);
+  for(const v of s.ticks?.x??[x0,x1])o+=txt(X(v),H-P.b+12,+v.toFixed(2),'m',10,'middle',ticks);
+  for(const v of s.ticks?.y??[y0,y1])o+=txt(P.l-4,Y(v),+v.toFixed(2),'m',10,'end',ticks);
   if(xl)o+='<g class="figure-axis-label">'+mathLabel(W-P.r,H-(labelFraction(xl)?12:7),xl,'f',11,'end')+'</g>';
   if(yl)o+='<g class="figure-axis-label">'+mathLabel(6,labelFraction(yl)?14:9,yl,'f',11,'start')+'</g>'}
  const elements=s.el??[];

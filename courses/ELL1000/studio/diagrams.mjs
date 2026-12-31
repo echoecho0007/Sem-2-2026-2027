@@ -78,9 +78,9 @@ const figures={
   d.arrow(58,30,100,30,C.c);d.text(105,18,'R_c = '+num(r),C.a);d.text(62,114,'MMF',C.f,'start');d.text(105,197,'Total flux '+num(f)+' µWb',C.c);
   d.text(176,104,'R_1',C.a,'end');d.text(176,122,num(f1)+' µWb',C.g,'end');d.text(299,104,'R_2',C.a,'start');d.text(299,122,num(f2),C.g,'start');d.text(299,138,'µWb',C.g,'start')},
  '06-493'(d,[V,R]){const Is=V/Math.sqrt(3)/R,Id=Math.sqrt(3)*V/R;const O=[82,108];for(const [ex,ey,n] of [[82,30,'R'],[20,158,'Y'],[144,158,'B']]){d.resistor(O[0],O[1],ex,ey,C.c);d.dot(ex,ey);d.text(ex+(ex<82?-10:10),ey+4,n)}d.dot(...O);
-  d.text(82,190,'Star: I_L = '+num(Is)+' A',C.c);d.text(82,208,'P = '+num(3*Is*Is*R)+' W',C.c);
+  d.text(82,183,'Star: I_L = '+num(Is)+' A',C.c);d.text(82,210,'P = '+num(3*Is*Is*R)+' W',C.c);
   const A=[258,30],Bb=[196,158],Cc=[320,158];d.resistor(...A,...Bb,C.a);d.resistor(...Bb,...Cc,C.a);d.resistor(...Cc,...A,C.a);d.dot(...A);d.dot(...Bb);d.dot(...Cc);d.text(272,26,'R');d.text(186,162,'Y');d.text(330,162,'B');
-  d.text(258,190,'Delta: I_L = '+num(Id)+' A',C.a);d.text(258,208,'P = '+num(V*V*3/R)+' W',C.a)},
+  d.text(258,183,'Delta: I_L = '+num(Id)+' A',C.a);d.text(258,210,'P = '+num(V*V*3/R)+' W',C.a)},
  '06-760'(d,[a,b,c]){const O=[170,108],I=[12/a,12/b,12/c],ang=[0,-120,120],k=68/Math.max(...I),cols=[C.c,C.a,C.p],names=['I_R','I_Y','I_B'];let sx=0,sy=0;
   I.forEach((m,i)=>{const x=Math.cos(rad(ang[i]))*m,y=Math.sin(rad(ang[i]))*m;sx+=x;sy+=y;const ex=O[0]+x*k,ey=O[1]-y*k;d.arrow(O[0],O[1],ex,ey,cols[i]);d.text(O[0]+Math.cos(rad(ang[i]))*(m*k+17),O[1]-Math.sin(rad(ang[i]))*(m*k+17)+4,names[i],cols[i])});
   const n=Math.hypot(sx,sy);if(n>1e-6){d.arrow(O[0],O[1],O[0]+sx*k,O[1]-sy*k,C.g,3)}

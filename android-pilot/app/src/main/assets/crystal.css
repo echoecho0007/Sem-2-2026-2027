@@ -367,18 +367,16 @@ html[data-theme] .sim .sim-graphic:has(>svg~svg~svg)>svg{max-block-size:min(22vh
    KaTeX's own box model once, here, for every container. */
 .katex svg{display:block!important;width:100%!important;height:inherit!important;min-height:0!important;max-height:none!important;max-inline-size:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important}
 
-/* Compact reading layouts. Wide screen diagrams keep their native geometry on
-   phones. The bounded diagram region can be panned without widening the page. */
-.figure-detail-scroll{min-inline-size:0;max-inline-size:100%;overscroll-behavior-inline:contain}
-.figure-detail-scroll:focus-visible,.sim-graphic:focus-visible{outline:1px solid var(--gallery-accent);outline-offset:2px}
+/* Fit the whole scientific figure before zooming in the expanded viewer.
+   A narrow paper-colored stroke keeps diagram glyphs clear of nearby curves. */
+html[data-theme] .chat-reader [data-gallery=figure] svg:not(.katex *) text {
+ paint-order:stroke fill;stroke:var(--gallery-paper);stroke-width:2.8px;stroke-linejoin:round;
+}
+.sim-graphic:focus-visible{outline:1px solid var(--gallery-accent);outline-offset:2px}
 @media(max-width:600px){
- .figure-detail-scroll,.sim .sim-graphic{
+ .sim .sim-graphic{
   overflow:auto;max-block-size: min(65dvh,480px);overscroll-behavior-inline:contain;
   scrollbar-width:thin;scrollbar-gutter:stable;
- }
- html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] .figure-detail-scroll>svg:not(.katex *){
-  min-inline-size:var(--figure-readable-width,0px);max-inline-size:none!important;
-  width:100%;height:auto;max-block-size:none!important;
  }
  html[data-theme] .sim .sim-graphic>svg:not(.katex *){
   min-inline-size:0;max-block-size:none!important;

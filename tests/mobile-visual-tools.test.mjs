@@ -64,6 +64,13 @@ try{
     await page.locator('main .ci-row').nth(chapter-1).click();
    }
    await materialize();
+   assert(await page.evaluate(()=>{
+    const figures=[...document.querySelectorAll('.notes-figure-svg>svg')];
+    return figures.length&&figures.every(svg=>{
+     const a=svg.getBoundingClientRect(),b=svg.parentElement.getBoundingClientRect();
+     return a.width>0&&a.left>=b.left-1&&a.right<=b.right+1;
+    });
+   }),code+' chapter '+chapter+' shows whole figures on the phone');
    const figure=await page.evaluate(pageAudit);
    const matching=figure.components.filter(c=>pattern.test(c.title));
    assert(matching.length,code+' chapter '+chapter+' figure audit matched no visual');

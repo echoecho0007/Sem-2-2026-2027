@@ -22,7 +22,7 @@ export function pageAudit(){
   for(const svg of svgs){
    if(!vis(svg)){if(svg.style.display!=='none')flaw('invisible-svg');continue}
    c.svg++;
-   const box=svg.getBoundingClientRect(),viewport=svg.closest('.figure-detail-scroll,.sim-graphic');
+   const box=svg.getBoundingClientRect(),viewport=svg.closest('.sim-graphic');
    const frame=viewport?.getBoundingClientRect();
    const scrollable=frame&&/(auto|scroll)/.test(getComputedStyle(viewport).overflow);
    c.svgW=Math.max(c.svgW??0,Math.round(scrollable?Math.min(box.width,frame.width):box.width));

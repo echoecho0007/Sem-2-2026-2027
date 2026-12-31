@@ -636,11 +636,11 @@ function drawPlot(svg,spec,width=360,height=220){
  m.l=Math.max(40,24+6*Math.max(0,...plotTicks(y0,y1).map(v=>tickText(v).length)));const W=width-m.l-m.r;
  const X=x=>m.l+(x-x0)/(x1-x0)*W,Y=y=>m.t+H-(Math.max(y0,Math.min(y1,y))-y0)/(y1-y0)*H;
  mk('rect',{x:m.l,y:m.t,width:W,height:H,fill:'#05070c',stroke:'#1f2937'});
- for(const v of plotTicks(x0,x1)){mk('line',{x1:X(v),x2:X(v),y1:m.t,y2:m.t+H,stroke:'#111827'});const t=mk('text',{x:X(v),y:height-14,fill:'#94a3b8','font-size':10,'text-anchor':'middle'});t.textContent=+v.toPrecision(4)}
- for(const v of plotTicks(y0,y1)){mk('line',{x1:m.l,x2:m.l+W,y1:Y(v),y2:Y(v),stroke:'#111827'});const t=mk('text',{x:m.l-4,y:Y(v)+3,fill:'#94a3b8','font-size':10,'text-anchor':'end'});t.textContent=Math.abs(v)>=1e4||(Math.abs(v)<1e-2&&v)?v.toExponential(1):+v.toPrecision(4)}
+ for(const v of spec.xTicks??plotTicks(x0,x1)){mk('line',{x1:X(v),x2:X(v),y1:m.t,y2:m.t+H,stroke:'#111827'});const t=mk('text',{x:X(v),y:height-14,fill:'#94a3b8','font-size':10,'text-anchor':'middle'});t.textContent=+v.toPrecision(4)}
+ for(const v of spec.yTicks??plotTicks(y0,y1)){mk('line',{x1:m.l,x2:m.l+W,y1:Y(v),y2:Y(v),stroke:'#111827'});const t=mk('text',{x:m.l-4,y:Y(v)+3,fill:'#94a3b8','font-size':10,'text-anchor':'end'});t.textContent=Math.abs(v)>=1e4||(Math.abs(v)<1e-2&&v)?v.toExponential(1):+v.toPrecision(4)}
  if(x0<0&&x1>0)mk('line',{x1:X(0),x2:X(0),y1:m.t,y2:m.t+H,stroke:'#334155'});if(y0<0&&y1>0)mk('line',{x1:m.l,x2:m.l+W,y1:Y(0),y2:Y(0),stroke:'#334155'});
  const lab=(s,x,y,anchor='middle',rot)=>{if(!s)return;const t=mk('text',{x,y,fill:'#cbd5e1','font-size':10.5,'text-anchor':anchor,...(rot?{transform:`rotate(-90 ${x} ${y})`}:{})});setSvgLabel(t,s)};
- lab(spec.x,m.l+W/2,height-2);lab(spec.y,11,m.t+H/2,'middle',true);
+ lab(spec.x,m.l+W/2,height-4);lab(spec.y,11,m.t+H/2,'middle',true);
  if(spec.heat){const {nx,ny,f,min,max}=spec.heat;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=x0+(i+0.5)/nx*(x1-x0),y=y0+(j+0.5)/ny*(y1-y0),v=Math.max(0,Math.min(1,(f(x,y)-min)/(max-min)));const r=Math.round(255*Math.min(1,v*1.8)),g=Math.round(255*Math.max(0,Math.min(1,v*1.6-0.4))),b=Math.round(255*Math.max(0,0.6-v));mk('rect',{x:X(x0+i/nx*(x1-x0)),y:Y(y0+(j+1)/ny*(y1-y0)),width:W/nx+0.5,height:H/ny+0.5,fill:`rgb(${r},${g},${b})`})}}
  if(spec.segments)for(const [[a,b],[c,d]] of spec.segments.list)mk('line',{x1:X(a),y1:Y(b),x2:X(c),y2:Y(d),stroke:spec.segments.color,'stroke-width':1.2});
  for(const s of spec.series??[]){const pts=s.points.filter(([x,y])=>Number.isFinite(x)&&Number.isFinite(y));if(!pts.length)continue;

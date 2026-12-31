@@ -140,7 +140,7 @@ add('AML2070',337,F('Cellular mechanics: four measurement techniques',
  T(99,12,'Atomic force microscopy'),R(25,30,110,8,'m'),C(130,51,12,'a','a'),C(130,85,23,'g','g'),A(130,15,130,38,'a','F'),A(65,48,95,34,'c','Laser'),A(95,34,115,16,'c','Detector'),
  T(300,12,'Micropipette aspiration'),C(274,70,30,'g','g'),L(295,58,381,58),L(295,81,381,81),R(298,60,36,19,'g','','g'),A(335,70,375,70,'a','ΔP'),T(325,94,'Aspiration length'),
  T(99,126,'Optical tweezers'),['pg',[45,152,145,152,95,201],'c','c'],['pg',[45,248,145,248,95,201],'c','c'],C(107,201,10,'a','a'),L(95,182,95,220,'m'),A(107,201,95,201,'g','F'),
- T(300,126,'Magnetic microrheometry'),C(302,216,34,'g','g'),C(302,181,11,'a','a'),L(302,192,280,233,'m'),L(302,192,325,233,'m'),A(268,154,353,154,'c','B'),['par','302+18*cos(t)','181+18*sin(t)',-2.7,1,'a','Torque',1],h=260))
+ T(300,126,'Magnetic microrheometry'),C(302,216,34,'g','g'),C(302,181,11,'a','a'),L(302,192,280,233,'m'),L(302,192,325,233,'m'),A(268,154,353,154,'c'),T(368,154,'B','c'),['par','302+18*cos(t)','181+18*sin(t)',-2.7,1,'a','Torque',1],h=260))
 # Four distinct response curves, with the hysteresis return path separated.
 def graph_panel(i,lab,paths):
  x=15+(i%2)*200;y=85+(i//2)*100
