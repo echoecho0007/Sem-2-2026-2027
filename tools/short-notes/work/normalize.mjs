@@ -11,6 +11,12 @@ const replace={
  'PYL1002:1802':['R+T=1','f_o=f_s\\frac{c+v_o}{c-v_s}','Reflection, transmission and frequency shifts'],
  'PYL1002:3:609':['M=m\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}','K=\\begin{pmatrix}k+\\kappa&-\\kappa\\\\-\\kappa&k+\\kappa\\end{pmatrix}']
 };
+// These source lines are copied labels from adjacent, reconstructed widgets.
+const rebuiltWidgetLabels=new Set([741,2309,2954,2956,2960,2962,2966,3566,3568,3572,3576,3580,3584]);
+const restoredWidgetProse={
+ 2952:'Choose the exponential population with rate 1 and 4,000 simulated sample means. Compare sample sizes 1, 5, 10, 30 and 100.',
+ 2970:'As the sample size increases, the standardized sampling distribution becomes increasingly symmetric and approximately Gaussian.'
+};
 let recovered=0,unknown=[];const clean=s=>s.replace(/\\\[/g,'[').replace(/\\\]/g,']');
 for(const code of fs.readdirSync(root).filter(x=>x!=='short-notes-registry.mjs')){
  const dir=path.join(root,code,'short-notes');
@@ -19,6 +25,8 @@ for(const code of fs.readdirSync(root).filter(x=>x!=='short-notes-registry.mjs')
   const blocks=[],starts=new Map();
   for(const [i,b] of doc.blocks.entries()){
    starts.set(i,blocks.length);const id=code+':'+b.sourceLine;
+   if(code==='AML2050'&&rebuiltWidgetLabels.has(b.sourceLine)){blocks.push({...b,artifact:'widget-snapshot'});continue}
+   if(code==='AML2050'&&restoredWidgetProse[b.sourceLine]){blocks.push({...b,originalValue:b.value,value:restoredWidgetProse[b.sourceLine]});continue}
    if(b.kind==='math'){b.value=clean(b.value);blocks.push(b);continue}
    if(b.kind!=='text'&&b.kind!=='bullet'){blocks.push(b);continue}
    const s=b.value;

@@ -13,7 +13,20 @@ const def=(title,params,output,graph)=>({title,params,out:output,plot:graph??(()
 const pi=Math.PI;
 const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(x)/x;
 const err=x=>{let t=1/(1+.3275911*Math.abs(x));return Math.sign(x)*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const transportWidth=p=>Math.sqrt(p.sigma0**2+2*p.D*p.t);
+const normalDensity=(x,center,width)=>Math.exp(-0.5*((x-center)/width)**2)/(width*Math.sqrt(2*pi));
 export const revisionModels={
+ revGaussianTransport:def('Advection and diffusion of a Gaussian pulse',[
+  P('c','Advection velocity c',-2,2,0.05,0.7),
+  P('D','Diffusivity D',0,2,0.02,0.4),
+  P('t','Elapsed time t',0,5,0.05,1),
+  P('sigma0','Initial width σ₀',0.3,1.5,0.05,0.6)
+ ],p=>out(['Profile center ct',p.c*p.t],['Profile width σ',transportWidth(p)],['Integral over the real line',1]),p=>{
+  const center=p.c*p.t,width=transportWidth(p);
+  const lo=Math.min(-4*p.sigma0,center-4*width),hi=Math.max(4*p.sigma0,center+4*width);
+  const initial={...line('Initial profile',x=>normalDensity(x,0,p.sigma0),lo,hi,3),dash:true};
+  return plot('x','u(x,t)',initial,line('Current profile',x=>normalDensity(x,center,width),lo,hi));
+ }),
  revPdf:def('Triangular probability density and CDF',[P('a','Lower bound a',0,1,.01,.2),P('b','Upper bound b',0,1,.01,.8)],p=>out(['P(min ≤ X ≤ max)',Math.abs(p.b*p.b-p.a*p.a)],['Mean',2/3],['Variance',1/18]),p=>plot('x','density / probability',line('PDF: 2x',x=>2*x,0,1),line('CDF: x²',x=>x*x,0,1,1),{name:'Probability interval',points:pts(x=>2*x,Math.min(p.a,p.b),Math.max(p.a,p.b)),fill:true,color:'#22d3ee55'})),
  revDivergence:def('Divergence of a planar radial field',[P('a','Field coefficient a',-2,2,.1,1)],p=>out(['∇·J',2*p.a],['Local accumulation (source = 0)',-2*p.a]),p=>{let list=[];for(let x=-2;x<=2;x+=.5)for(let y=-2;y<=2;y+=.5){let h=.16*p.a;list.push([[x,y],[x+h*x,y+h*y]])}return {x:'x',y:'y',xr:[-2.5,2.5],yr:[-2.5,2.5],segments:{list,color:C[0]},series:[]}}),
  revPartial:def('Partial derivatives of a quadratic surface',[P('x','Position x',-2,2,.05,1),P('y','Position y',-2,2,.05,.5)],p=>out(['uₓ',.8*p.x+.3*p.y],['uᵧ',.3*p.x+.5*p.y],['uₓₓ',.8],['uᵧᵧ',.5],['uₓᵧ',.3]),p=>plot('coordinate','u',line('x section',x=>.4*x*x+.3*x*p.y+.25*p.y*p.y,-2,2),line('y section',y=>.4*p.x*p.x+.3*p.x*y+.25*y*y,-2,2,1))),

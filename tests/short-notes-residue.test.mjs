@@ -7,7 +7,7 @@ const qa=await launch();const {page}=qa;
 let tools=0;
 try{
  await page.setViewportSize({width:1280,height:800});
- for(const [code,chapters] of [['AML2050',[1,10]],['AML2060',[1,2,3]],['AML2070',[8,9]]]){
+ for(const [code,chapters] of [['AML2050',[1,3,6,7,8,10]],['AML2060',[1,2,3]],['AML2070',[8,9]]]){
   await qa.open(code);
   for(const n of chapters){
    await qa.nav('Short notes');
@@ -22,6 +22,7 @@ try{
    const where=code+' short ch'+n;
    assert.deepEqual(r.buttons,[],where+' bookmark/complete controls');
    assert(!/Learning objective:/.test(r.text),where+' tool-spec text visible');
+   assert(!/[━┄■]|ResampleAs|n=1n=5/.test(r.text),where+' copied widget readouts visible');
    for(const t of r.titles){tools++;assert(!/^specification/i.test(t)&&/[A-Za-z]{3}/.test(t),where+' tool title '+JSON.stringify(t))}
   }
  }

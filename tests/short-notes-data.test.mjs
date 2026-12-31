@@ -50,6 +50,10 @@ console.log(JSON.stringify({chapters,math,figures,tools,missing}));
 // The supplemental revision models use analytical, not screenshot-derived, values.
 const defaults=id=>Object.fromEntries(revisionModels[id].params.map(q=>[q.k,q.v]));
 const result=(id,over={})=>Object.fromEntries(revisionModels[id].out({...defaults(id),...over}));
+assert.equal(+result('revGaussianTransport',{c:2,D:0,t:4,sigma0:.6})['Profile center ct'],8);
+assert.equal(+result('revGaussianTransport',{c:2,D:0,t:4,sigma0:.6})['Profile width σ'],.6);
+assert.equal(+result('revGaussianTransport',{c:0,D:.5,t:3,sigma0:1})['Profile width σ'],2);
+assert.equal(+result('revGaussianTransport',{c:0,D:.5,t:3,sigma0:1})['Integral over the real line'],1);
 assert.equal(+result('rev11Eigen',{bc:'Neumann',n:1})['λL²'],0);
 assert.equal(+result('rev11Orth',{m:3,n:4})['Normalized integral'],0);
 assert.equal(+result('rev11Orth',{m:3,n:3})['Normalized integral'],.5);

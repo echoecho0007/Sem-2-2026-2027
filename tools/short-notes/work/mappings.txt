@@ -16,7 +16,7 @@
 2972 clt
 3341 energyBalance
 3445 revDivergence
-3592 heatKernel
+3592 revGaussianTransport
 3773 revPartial
 4042 revCharacteristic
 4180 revPDE
