@@ -222,7 +222,7 @@ final class PreviewAssetLoader: NSObject, WKURLSchemeHandler {
                                           options: .regularExpression) != nil
             switch relative {
             case "crystal.css", "access-view.mjs", "course-cards.mjs", "fluid.mjs", "math.mjs", "notes-theme.mjs", "visual-gallery.mjs",
-                 "notes-figures.mjs", "notes-tools.mjs", "notes-figure-source.mjs", "scientific-labels.mjs":
+                 "notes-figures.mjs", "notes-tools.mjs", "notes-tools-extra.mjs", "svg-pen.mjs", "revision-models.mjs", "notes-figure-source.mjs", "scientific-labels.mjs":
                 file = resources.appendingPathComponent("PreviewAssets/" + relative)
             case "pilot.mjs", "practice-studio.mjs", "practice-gaps.mjs", "notes-studio.mjs", "learning-studio.mjs",
                  "chapter-topics.mjs", "practice-landscape.mjs", "practice-pen-settings.mjs", "practice-handwriting.mjs":

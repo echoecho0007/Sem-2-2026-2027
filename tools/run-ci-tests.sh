@@ -18,6 +18,10 @@ run node courses/PYL1002/validate-math.cjs
 sh tools/stage.sh
 for t in runtime-browser master-ui pdf-library-theme figures regression-directive signing-config import-guard release-courses-browser; do run node tests/$t.test.mjs; done
 run node tests/fluid-ui.test.mjs
+run node tests/tool-specs.test.mjs
+run node tests/mobile-visual-tools.test.mjs
+run node tests/short-notes-residue.test.mjs
+run node tests/math-glyph-audit.mjs
 run node tests/rendered-notes-audit.mjs
 run node tests/offline-sweep.mjs
 run node courses/ELL1000/studio/test-renderer.mjs browser-stage

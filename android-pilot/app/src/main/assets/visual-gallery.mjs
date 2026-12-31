@@ -8,10 +8,10 @@ const heading='figcaption strong, h3, h4, figcaption';
 
 function classify(node){
  if(!node.matches(interactive))return 'figure';
- const plots=node.querySelectorAll('svg[viewBox],canvas').length;
+ const plots=node.querySelectorAll('svg[viewBox]:not(.katex *,[style*="display: none"]),canvas').length;
  const controls=node.querySelectorAll(allowedControls).length;
  if(plots>1||controls>4||node.querySelector('canvas,table'))return 'extended';
- return controls<=1?'compact':'standard';
+ return controls<=2?'compact':'standard';
 }
 
 function trimStaticSvg(svg){
@@ -29,14 +29,41 @@ function trimStaticSvg(svg){
  svg.setAttribute('viewBox',[x,y,right-x,bottom-y].join(' '));
 }
 
+// Preserve authored label geometry. When the reading column is too narrow
+// for a diagram's smallest primary labels, allow horizontal exploration.
+function diagramViewport(svg){
+ if(svg.closest('.figure-detail-scroll'))return;
+ const detail=document.createElement('div');
+ detail.className='figure-detail-scroll';
+ detail.tabIndex=0;
+ detail.setAttribute('role','region');
+ detail.setAttribute('aria-label','Diagram. Swipe horizontally if needed, or choose Expand.');
+ svg.before(detail);
+ detail.append(svg);
+ const measure=()=>{
+  const width=svg.viewBox?.baseVal.width;
+  if(!width)return;
+  let min=Infinity;
+  for(const text of svg.querySelectorAll('text')){
+   const size=Number.parseFloat(text.getAttribute('font-size'))||Number.parseFloat(getComputedStyle(text).fontSize);
+   if(size>0)min=Math.min(min,size);
+  }
+  if(Number.isFinite(min))detail.style.setProperty('--figure-readable-width',Math.ceil(width*10/min)+'px');
+ };
+ measure();
+ return measure;
+}
+
 export function installVisualGallery(root){
  let expansion=null;
  const seen=new WeakSet();
  const queue=new Set();
+ const viewportMeasures=new WeakMap();
  const staticObserver=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
    staticObserver.unobserve(entry.target);
    trimStaticSvg(entry.target);
+   viewportMeasures.get(entry.target)?.();
   }
  },{rootMargin:'120px'});
  let frame=0;
@@ -84,10 +111,13 @@ export function installVisualGallery(root){
   const type=classify(node);
   node.dataset.gallery=type;
   const isFigure=type==='figure';
-  const graphic=isFigure&&node.querySelector('svg,img');
+  const graphic=isFigure&&node.querySelector('svg:not(.katex *),img');
   if(isFigure&&!graphic)return;
-  if(graphic&&graphic.localName==='svg')staticObserver.observe(graphic);
-  if(type==='compact')return;
+  if(graphic?.localName==='svg'){
+   viewportMeasures.set(graphic,diagramViewport(graphic));staticObserver.observe(graphic);
+  }
+  const plots=node.querySelector('.sim-graphic');
+  if(plots){plots.tabIndex=0;plots.setAttribute('role','region');plots.setAttribute('aria-label','Simulation graphics');}
   const trigger=document.createElement('button');
   trigger.className='gallery-expand';
   trigger.type='button';

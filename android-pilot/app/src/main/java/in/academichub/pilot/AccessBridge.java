@@ -75,6 +75,9 @@ final class AccessBridge {
             case "visual-gallery.mjs":
             case "notes-figures.mjs":
             case "notes-tools.mjs":
+            case "notes-tools-extra.mjs":
+            case "svg-pen.mjs":
+            case "revision-models.mjs":
             case "notes-figure-source.mjs":
             case "scientific-labels.mjs":
                 return context.getAssets().open(relative);

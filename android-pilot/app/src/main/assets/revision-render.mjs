@@ -9,5 +9,8 @@ export function mountRevisionTool(b,p,e,prose){
  if(id.startsWith('pyl:'))return renderLab(labs[Number(id.slice(4))],p);
  if(revisionModels[id]&&!specs[id])specs[id]=revisionModels[id];
  if(!specs[id])throw Error('Unknown revision model: '+id);
- return mountTool({toolId:id,title:b.value,description:[]},p,e,prose);
+ // Imported titles can carry the authoring word "specification" or be a widget readout ("4.16×").
+ let title=String(b.value).replace(/^specification\s*[—:-]\s*/i,'');
+ if(!/[A-Za-z]{3}/.test(title))title=specs[id].title;
+ return mountTool({toolId:id,title,description:[]},p,e,prose);
 }

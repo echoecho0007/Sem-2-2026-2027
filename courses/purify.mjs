@@ -72,6 +72,7 @@ export function classify(blocks,sections,{code,number}={}){
  const ttl=(blocks.title||'').toLowerCase();
  // E. block rules
  for(let i=0;i<N;i++){if(act[i])continue;const b=nb[i],t=b.text.trim();if(b.artifact||b.kind==='math'||b.kind==='tool')continue;
+  if(/\]\\?\(https?:\/\/images\.openai\.com/.test(t)){mark(i,'remove','image-search residue');continue}
   if(i>3&&b.kind==='text'&&ov.title&&(t.toLowerCase()===ov.title.toLowerCase()||t.toLowerCase().replace(/^[a-z]{3}\d{4} — /,'')===ov.title.toLowerCase())){mark(i,'remove','chapter title repeated in a statistics card');continue}
   if(b.kind==='image-ref'){mark(i,'remove','web image title placeholder (image not bundled)');continue}
   if(!t&&(b.kind==='text'||b.kind==='heading')){mark(i,'remove','empty block');continue}

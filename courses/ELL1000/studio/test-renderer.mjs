@@ -9,9 +9,9 @@ const {default:course}=await load('courses/ELL1000/index.mjs');
 const {reader}=await load('learning-studio.mjs');
 const {chapterSections,componentType}=await load('notes-structure.mjs');
 let mathCount=0,mathFailures=[],rendered=0;
-class Node{constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.attrs={};this.style={};this.dataset={};this.classList={add(){},toggle(){},contains(){return false}};this.textContent=''}append(e){this.children.push(e);e.parentElement=this}setAttribute(k,v){this.attrs[k]=String(v)}replaceChildren(){this.children=[]}scrollIntoView(){}}
+class Node{constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.attrs={};this.style={};this.dataset={};this.classList={add(){},toggle(){},contains(){return false}};this.textContent=''}append(...es){for(const e of es){this.children.push(e);if(e&&typeof e==='object')e.parentElement=this}}setAttribute(k,v){this.attrs[k]=String(v)}replaceChildren(){this.children=[]}get childNodes(){return this.children}scrollIntoView(){}}
 globalThis.document={createElement:t=>new Node(t),createElementNS:(ns,t)=>new Node(t),getElementById:()=>null};
-globalThis.innerWidth=390;globalThis.requestAnimationFrame=f=>f();globalThis.window={scrollTo(){}};
+globalThis.innerWidth=390;globalThis.requestAnimationFrame=f=>f();globalThis.window={scrollTo(){},addEventListener(){},removeEventListener(){}};
 const walk=(root,tag)=>[...(root.tagName===tag.toUpperCase()?[root]:[]),...root.children.flatMap(x=>walk(x,tag))];
 const e=(tag,text,parent)=>{let x=new Node(tag);if(text!==undefined)x.textContent=text;parent?.append(x);return x};
 const equation=(tex,parent,display=true)=>{try{katex.renderToString(tex,{displayMode:display,throwOnError:true,trust:false,strict:'ignore'});mathCount++}catch(err){mathFailures.push([tex,err.message])}return e('div','math',parent)};

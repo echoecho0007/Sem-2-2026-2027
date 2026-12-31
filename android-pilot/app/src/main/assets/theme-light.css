@@ -163,7 +163,7 @@ html[data-theme=light] :is(.notes-tool,.visualization,.pyl-lab,.book-lab) input[
 }
 html[data-theme=light] .pyl-metrics div{background:var(--light-control);border-color:var(--light-rule)}
 html[data-theme=light] :is(.pyl-table th,.pyl-table td){border-color:var(--light-rule)}
-html[data-theme=light] :is(.notes-tool .tool-plot,.visualization svg,.pyl-lab svg,.pyl-figure svg,
+html[data-theme=light] :is(.notes-tool .tool-plot,.visualization svg:where(:not(.katex *)),.pyl-lab svg:where(:not(.katex *)),.pyl-figure svg,
  .notes-diagram-svg,.notes-figure-svg,.book-figure svg,.dv-stage>*){color:var(--light-reading-ink);background:var(--light-plot);border-color:var(--light-rule)}
 html[data-theme=light] :is(.notes-diagram-svg,.notes-figure-svg){background:transparent}
 html[data-theme=light] .notes-themed .book-lab .visualization{background:transparent!important;border:0!important}

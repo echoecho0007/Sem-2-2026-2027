@@ -94,7 +94,7 @@ html[data-theme] .chat-reader.notes-themed .chat-reply :is(figure,img,.notes-vis
 }
 .notes-themed .chat-reply figure img { padding:0; }
 .notes-themed .chat-reply :is(.notes-diagram,.notes-visual,.book-figure,.book-lab) { padding-inline:0; }
-.notes-themed .chat-reply figure svg { max-inline-size:100%; }
+.notes-themed .chat-reply figure svg:where(:not(.katex *)) { max-inline-size:100%; }
 html[data-theme=dark] .notes-themed[data-notes-kind=gradient] .notes-bg-piece {
  -webkit-mask-image:radial-gradient(closest-side,#0009 12%,#0005 50%,transparent 100%);
  mask-image:radial-gradient(closest-side,#0009 12%,#0005 50%,transparent 100%);
@@ -210,10 +210,10 @@ html[data-theme] .chat-reader.notes-themed .chat-reply :is([data-gallery=standar
   linear-gradient(var(--gallery-accent),var(--gallery-accent)) right bottom / 1px 9px;
  background-repeat:no-repeat; opacity:.74;
 }
-html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] :is(figure,img,svg) { max-inline-size:100%; }
-.chat-reply [data-gallery] svg:where([viewBox]) { display:block; inline-size:100%; block-size:auto; max-block-size:none; }
-.chat-reply [data-gallery] svg:not([viewBox]) { max-inline-size:100%; }
-.chat-reply [data-gallery=compact] svg:where([viewBox]) { max-block-size:19rem; }
+html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] :is(figure,img,svg):where(:not(.katex *)) { max-inline-size:100%; }
+.chat-reply [data-gallery] svg:where([viewBox]):where(:not(.katex *)) { display:block; inline-size:100%; block-size:auto; max-block-size:none; }
+.chat-reply [data-gallery] svg:not([viewBox]):where(:not(.katex *)) { max-inline-size:100%; }
+.chat-reply [data-gallery=compact] svg:where([viewBox]):where(:not(.katex *)) { max-block-size:19rem; }
 .chat-reply [data-gallery] :is(input[type=range],select) { min-block-size:40px; max-inline-size:100%; }
 .chat-reply [data-gallery] figcaption { font-size:.86rem; line-height:1.48; }
 .chat-reply [data-gallery] > .gallery-expand {
@@ -264,7 +264,7 @@ html[data-theme=light] body .dv,html[data-theme=light] .dv-stage>* { background:
  background:currentColor; transform-origin:top; transform:rotate(45deg);
 }
 
-.chat-reply [data-gallery] :is(.tool-plot,.visualization svg,.pyl-lab svg) {
+.chat-reply [data-gallery] :is(.tool-plot,.visualization svg:where(:not(.katex *)),.pyl-lab svg:where(:not(.katex *))) {
  margin-inline:auto; max-inline-size:min(100%,55rem)!important;
  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--bg) 62%,transparent),transparent 72%)!important;
 }
@@ -313,7 +313,7 @@ html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] > .gallery
  color:var(--gallery-ink);
  background:color-mix(in srgb,var(--gallery-accent) 10%,var(--gallery-paper))!important;
 }
-html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] :is(.tool-plot,.visualization svg,.pyl-lab svg) {
+html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] :is(.tool-plot,.visualization svg:where(:not(.katex *)),.pyl-lab svg:where(:not(.katex *))) {
  background:none!important;
 }
 
@@ -326,4 +326,74 @@ dialog.dv .dv-stage { position:absolute;inset:0 auto auto 0;max-block-size:none;
 dialog.dv .dv-stage > :is(svg,img) {
  inline-size:min(100vw,1000px)!important;
  max-block-size:calc(100dvh - 76px);object-fit:contain;
+}
+
+/* Scientific simulators: the figure sits beside its controls whenever the frame is wide
+   enough, and graphics are bounded by viewport height so a simple tool never fills a screen. */
+.sim{container-type:inline-size;min-width:0}
+.sim .sim-body{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 20px;align-items:start;min-width:0}
+.sim .sim-graphic,.sim .sim-panel{min-width:0}
+html[data-theme] .sim .sim-graphic>svg{display:block;box-sizing:border-box;inline-size:100%!important;width:100%!important;max-width:100%!important;block-size:auto;height:auto;max-block-size:min(46vh,400px)!important;margin:0 auto}
+html[data-theme] .sim .sim-graphic>svg~svg{max-block-size:min(36vh,300px)!important}
+html[data-theme] .sim .sim-graphic:has(>svg~svg)>svg{max-block-size:min(36vh,300px)!important}
+html .sim .sim-panel :is(.tool-controls,.sim-controls){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px 16px;margin:0}
+html .sim .sim-panel label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;margin:2px 0;font-size:.82rem}
+html .sim .sim-panel label :is(input[type=range],select){grid-column:1/-1;width:100%;max-width:420px;min-height:34px;margin:0}
+html .sim .sim-panel :is(.sim-outputs,.tool-outputs){margin:8px 0 2px;font-size:.84rem}
+html .sim .sim-panel .tool-outputs{display:grid;grid-template-columns:minmax(0,auto) minmax(7.5em,1fr);gap:3px 12px}
+html .sim .sim-panel .tool-outputs dd{margin:0;overflow-wrap:break-word;word-break:normal}
+.sim .sim-outputs p{margin:2px 0}
+.sim .sim-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sim .sim-panel>button{margin:6px 0 0}
+.sim figcaption,.sim>h3,.sim>h4{margin-block:0 6px}
+.sim .scientific-model{margin:4px 0;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.sim>p{margin:4px 0}
+@container (min-width:540px){
+ html .sim .sim-body:has(>.sim-graphic):has(.sim-panel label:nth-of-type(5)){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+ html .sim .sim-body:has(>.sim-graphic) .sim-panel :is(.tool-controls,.sim-controls):has(>label:nth-of-type(5)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sim .sim-body:has(>.sim-graphic){grid-template-columns:minmax(0,1.4fr) minmax(190px,1fr)}
+ html .sim .sim-body:has(>.sim-graphic) :is(.tool-controls,.sim-controls):not(:has(>label:nth-of-type(5))){grid-template-columns:minmax(0,1fr)}
+}
+html[data-theme] .chat-reader.notes-themed .chat-reply :is([data-gallery=compact],[data-gallery=standard]).sim,
+html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery=compact]:has(.sim){--gallery-width:min(100%,clamp(36rem,78cqi,56rem))}
+html[data-theme] .sim .sim-graphic:has(>svg~svg~svg)>svg{max-block-size:min(22vh,200px)!important}
+@media(max-height:900px){html[data-theme] .sim .sim-graphic:has(>svg~svg)>svg{max-block-size:min(29vh,240px)!important}}
+.gallery-dialog .sim .sim-graphic>svg{max-block-size:72vh!important}
+/* Narrow phones: give static figures the reading column so authored labels stay legible. */
+@media(max-width:420px){html[data-theme] .chat-reader.notes-themed .chat-reply .notes-visual.has-figure{padding-inline:2px!important}}
+
+/* KaTeX draws radicals, wide accents and long arrows with SVG. Figure, tool and visualization rules
+   above target "… svg" broadly and collapsed those glyphs (missing square-root signs), so restore
+   KaTeX's own box model once, here, for every container. */
+.katex svg{display:block!important;width:100%!important;height:inherit!important;min-height:0!important;max-height:none!important;max-inline-size:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important}
+
+/* Compact reading layouts. Wide screen diagrams keep their native geometry on
+   phones. The bounded diagram region can be panned without widening the page. */
+.figure-detail-scroll{min-inline-size:0;max-inline-size:100%;overscroll-behavior-inline:contain}
+.figure-detail-scroll:focus-visible,.sim-graphic:focus-visible{outline:1px solid var(--gallery-accent);outline-offset:2px}
+@media(max-width:600px){
+ .figure-detail-scroll,.sim .sim-graphic{
+  overflow:auto;max-block-size: min(65dvh,480px);overscroll-behavior-inline:contain;
+  scrollbar-width:thin;scrollbar-gutter:stable;
+ }
+ html[data-theme] .chat-reader.notes-themed .chat-reply [data-gallery] .figure-detail-scroll>svg:not(.katex *){
+  min-inline-size:var(--figure-readable-width,0px);max-inline-size:none!important;
+  width:100%;height:auto;max-block-size:none!important;
+ }
+ html[data-theme] .sim .sim-graphic>svg:not(.katex *){
+  min-inline-size:0;max-block-size:none!important;
+ }
+ .sim .sim-graphic:has(>svg+svg):not(.pyl-result){
+  display:grid;grid-auto-flow:column;grid-auto-columns:100%;
+  gap:16px;scroll-snap-type:x proximity;
+ }
+ .sim .sim-graphic:has(>svg+svg)>svg{scroll-snap-align:start}
+ html[data-theme] .sim .sim-panel :is(.tool-controls,.sim-controls){
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;
+ }
+ html .sim .sim-panel :is(.tool-controls,.sim-controls)>label:has(select){grid-column:1/-1}
+ html .sim .sim-panel label :is(input[type=range],select){min-height:40px}
+ html .sim .sim-panel .tool-outputs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 10px}
+ html .sim :is(label,.tool-outputs,.sim-outputs){overflow-wrap:anywhere}
+ .sim .sim-body{gap:7px}
 }

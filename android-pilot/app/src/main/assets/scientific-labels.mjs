@@ -42,6 +42,7 @@ export function setSvgLabel(node, value) {
 
 export function setHtmlLabel(node, value) {
  const document = node.ownerDocument;
+ if (!document) { node.textContent = String(value); return; }
  for (const {text, script} of labelRuns(value)) {
   if (!script) node.append(document.createTextNode(text));
   else {

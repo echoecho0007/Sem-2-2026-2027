@@ -200,6 +200,7 @@ main.back-release{transition:transform var(--t-expand) var(--ease-out),border-ra
 .cfab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:30;display:flex;gap:0;background:rgba(0,0,0,.9);border:var(--hair) solid #2a2a2a;border-radius:22px;overflow:hidden;transition:transform var(--t-expand) var(--ease-out),opacity var(--t-expand) var(--ease-out)}
 .cfab.is-hidden{transform:translateY(140%);opacity:0;pointer-events:none}
 .cfab button{margin:0;min-height:44px;min-width:44px;padding:0 12px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff;font-size:.78rem;display:flex;align-items:center;gap:6px}
+.cfab button[hidden]{display:none!important}
 .cfab button+button{border-left:var(--hair) solid #222!important}
 .cfab svg{width:18px;height:18px}
 

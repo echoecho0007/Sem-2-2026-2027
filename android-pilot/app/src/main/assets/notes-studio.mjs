@@ -11,6 +11,9 @@ import {applyNotesTheme} from './notes-theme.mjs';
 import {refreshControls} from './hub-controls.mjs';
 
 const cache=new Map();
+const isSearchResidue=b=>b.kind==='text'&&/\]\\?\(https?:\/\/images\.openai\.com|was not directly consulted in this installment/.test(b.value??'');
+// Markdown links are shown as their title and plain address, without tracking parameters.
+const plainLinks=b=>b.kind==='text'&&/\]\\?\(https?:/.test(b.value??'')?{...b,value:b.value.replace(/\[([^\]]+)\]\\?\((https?:[^)\s]+?)\\?\)/g,(_,title,url)=>title+' — '+url.replace(/\?utm_source=chatgpt\.com/,''))}:b;
 export async function loadChapter(course,i){
  const m=course.notes.manifest.chapters[i];const key=course.code+':'+m.id;
  if(cache.has(key))return cache.get(key);
@@ -20,6 +23,8 @@ export async function loadChapter(course,i){
  if(ch.blocks.some((b,j)=>!b.artifact&&isReplacedSvgSource(ch.id,b,ch.blocks[j+1]))){
   ch={...ch,blocks:ch.blocks.map((b,j)=>isReplacedSvgSource(ch.id,b,ch.blocks[j+1])?{...b,artifact:'replaced-svg-source'}:b)};
  }
+ // Image-search residue copied with a transcript points at remote pictures the offline app never had.
+ ch={...ch,blocks:ch.blocks.map(b=>isSearchResidue(b)?{...b,artifact:'image-search-residue'}:plainLinks(b))};
  // The purified chapter defines the real section list (navigation, progress, search).
  m.sections=ch.sections.map(s=>({id:s.id,title:s.title}));
  cache.set(key,ch);if(cache.size>4)cache.delete(cache.keys().next().value);return ch;
@@ -89,7 +94,7 @@ export function chatReader(root,ctx){
   if(!ctx.revision){const complete=button(done.includes(m.id)?'Mark chapter incomplete':'Mark chapter complete',()=>{complete.textContent=onChapterComplete()?'Mark chapter incomplete':'Mark chapter complete'},end);complete.className='chat-complete'}
   if(index<course.notes.manifest.chapters.length-1)button('Next ›',()=>openChapter(index+1,0),end).className='chat-nav';
   const clearTopics=chapterTopics({page,toolbar,topics:secs,initial:section,jump:j=>jump(j,undefined,true)});
-  dispose=()=>{io.disconnect();theme?.destroy();clearTopics()};
+  dispose=()=>{io.disconnect();theme?.destroy();clearTopics();if(root.notesJump===jump)delete root.notesJump};
   function jump(j,id,smooth=false){for(let x=0;x<=j;x++)fill(x);nav.value=String(j);refreshControls(nav.parentElement);onSection?.(j);requestAnimationFrame(()=>{if(disposed||!toolbar.isConnected)return;const t=document.getElementById(id??secs[j].id);if(t)t.scrollIntoView({block:'start',behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})})}
   nav.onchange=()=>jump(Number(nav.value));
   root.notesJump=jump;

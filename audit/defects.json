@@ -1,0 +1,281 @@
+{
+ "baseline": "5b9f7a1da5f75626ace888db840f3e61b5e2f432",
+ "note": "Grouped by root cause; component-level advisory flags are in coverage.json.",
+ "defects": [
+  {
+   "id": "D01",
+   "severity": "critical",
+   "category": "missing-diagram",
+   "scope": "ELL1000 Notes",
+   "description": "35 numerical explorers rendered controls and outputs with no diagram.",
+   "rootCause": "Calculator models had no graphics.",
+   "fix": "courses/ELL1000/studio/diagrams.mjs plus layout changes.",
+   "status": "Fixed",
+   "verification": "ELL renderer test, inventory, contact-sheet review."
+  },
+  {
+   "id": "D02",
+   "severity": "critical",
+   "category": "wrong-simulator",
+   "scope": "AML2050-AML2080 Notes/Short Notes",
+   "description": "Tool blocks showed unrelated generic simulators.",
+   "rootCause": "Keyword matching in notes-tools.",
+   "fix": "Purpose-built specs and exact-title overrides (notes-tools-extra.mjs). 88 of 461 comparable tool blocks now resolve to a different simulator than at baseline.",
+   "status": "Fixed",
+   "verification": "tool-specs test; contact-sheet review. Formulas were not reviewed by a subject expert."
+  },
+  {
+   "id": "D03",
+   "severity": "critical",
+   "category": "wrong-simulator",
+   "scope": "AML2070 laboratories",
+   "description": "About 22 laboratories showed a simulator that contradicted the laboratory description (e.g. kinematics shown as inverse dynamics, prestress shown as hyperelasticity).",
+   "rootCause": "Same keyword matching.",
+   "fix": "New specs built from each description.",
+   "status": "Fixed",
+   "verification": "tool-specs min/default/max; screenshots of all new labs reviewed."
+  },
+  {
+   "id": "D04",
+   "severity": "major",
+   "category": "source-leakage",
+   "scope": "Several courses",
+   "description": "images.openai.com links, utm parameters, AI provenance note.",
+   "rootCause": "Imported chat residue.",
+   "fix": "Removed/hidden.",
+   "status": "Fixed",
+   "verification": "inventory leak scan: 0."
+  },
+  {
+   "id": "D05",
+   "severity": "major",
+   "category": "source-leakage",
+   "scope": "Notes",
+   "description": "Widget-snapshot lines, dead quiz buttons, tool-authoring instructions shown as prose.",
+   "rootCause": "Import of rendered chat widgets and specifications.",
+   "fix": "Flagged artifact / filtered at render.",
+   "status": "Fixed",
+   "verification": "leak scan, visual review."
+  },
+  {
+   "id": "D06",
+   "severity": "major",
+   "category": "source-leakage",
+   "scope": "Short Notes",
+   "description": "Widget readout lines before tools, \"Learning objective:\" tool-spec text, titles \"specification — ...\" and readouts such as \"4.16×\" used as tool titles.",
+   "rootCause": "Same import path.",
+   "fix": "Blocks flagged artifact; title normalisation in revision-render.mjs.",
+   "status": "Fixed",
+   "verification": "tests/short-notes-residue.test.mjs (sampled chapters), short-notes-data test."
+  },
+  {
+   "id": "D07",
+   "severity": "major",
+   "category": "math-rendering",
+   "scope": "AML2060, ELL1000, PYL1002",
+   "description": "Glued or raw equations; PYL equations parsed as tables.",
+   "rootCause": "Import format.",
+   "fix": "Math blocks / delimiters.",
+   "status": "Fixed",
+   "verification": "KaTeX error count 0; math tests."
+  },
+  {
+   "id": "D08",
+   "severity": "major",
+   "category": "math-rendering",
+   "scope": "Gallery SVG CSS",
+   "description": "Square-root radicals disappeared inside framed figures.",
+   "rootCause": "Gallery SVG sizing rules also matched KaTeX radical SVGs.",
+   "fix": "Selector excludes .katex.",
+   "status": "Fixed",
+   "verification": "Visual check."
+  },
+  {
+   "id": "D09",
+   "severity": "major",
+   "category": "label-geometry",
+   "scope": "Static figures",
+   "description": "Label collisions, arrows through text, clipped shapes.",
+   "rootCause": "Fixed label placement in figure renderer and specs.",
+   "fix": "Renderer and spec edits.",
+   "status": "Fixed",
+   "verification": "871 static figures viewed on contact sheets; figure geometry/label tests."
+  },
+  {
+   "id": "D10",
+   "severity": "major",
+   "category": "scientific",
+   "scope": "AML2080 radiosity, circuit figures",
+   "description": "Emissive power E_b rendered as a subscript beta; current sources drawn with +/- voltage symbol.",
+   "rootCause": "Unicode pseudo-subscript; shared source glyph.",
+   "fix": "Corrected symbol and glyph.",
+   "status": "Fixed",
+   "verification": "Visual check."
+  },
+  {
+   "id": "D11",
+   "severity": "major",
+   "category": "responsive-sizing",
+   "scope": "Interactive tools, PYL labs",
+   "description": "Desktop components taller than the viewport (287 flagged at baseline at 1280x800).",
+   "rootCause": "Stacked layout at all widths.",
+   "fix": "Side-by-side layout.",
+   "status": "Fixed",
+   "verification": "Flagged oversized tools at 1280x800: 287 before, 1 after."
+  },
+  {
+   "id": "D12",
+   "severity": "major",
+   "category": "short-notes-actions",
+   "scope": "Short Notes",
+   "description": "Floating \"Bookmark\" action appeared in Short Notes and did nothing.",
+   "rootCause": "fluid.mjs always created the button.",
+   "fix": "Hidden where the topic has no bookmark control.",
+   "status": "Fixed",
+   "verification": "tests/short-notes-residue.test.mjs with Notes positive control."
+  },
+  {
+   "id": "D13",
+   "severity": "minor",
+   "category": "captions",
+   "scope": "PYL1002, ELL1000",
+   "description": "Irrelevant web-image captions / web-page titles as captions; duplicate schematics.",
+   "rootCause": "Import residue.",
+   "fix": "Replaced captions; duplicates hidden.",
+   "status": "Fixed",
+   "verification": "Visual review."
+  },
+  {
+   "id": "D20",
+   "severity": "major",
+   "category": "responsive-sizing",
+   "scope": "360x800 phone",
+   "description": "Many tools are taller than one viewport because plot, controls and outputs stack; dense figures have 6.5-8.5 px labels.",
+   "rootCause": "Single-column phone layout and fixed figure viewBoxes.",
+   "fix": "Not fixed. Expand view is the workaround.",
+   "status": "Open",
+   "verification": "See phone flags in coverage.json."
+  },
+  {
+   "id": "D21",
+   "severity": "minor",
+   "category": "description-mismatch",
+   "scope": "AML2070 and others",
+   "description": "Some imported descriptions mention features the simulator does not have (animation, specific arrows, sliders), and AML2070 lab 16 calls its curve illustrative while the simulator plots the Pries et al. 1992 fit. Some specs are reused for related instruments (Vernier for micrometer; pressure selector for elastic/vacuum comparisons). Eight components are marked Failed in coverage.json.",
+   "rootCause": "Academic text was not rewritten.",
+   "fix": "None.",
+   "status": "Open",
+   "verification": "Manual observation; not an exhaustive description-by-description comparison."
+  },
+  {
+   "id": "D22",
+   "severity": "minor",
+   "category": "quizzes",
+   "scope": "AML2050/2060/2070/2080 Notes",
+   "description": "Flattened assessment quizzes are non-interactive multiple-choice text with no answer key.",
+   "rootCause": "Source import lost the widget and answers.",
+   "fix": "Dead buttons hidden; answers not invented.",
+   "status": "Open",
+   "verification": "Manual observation."
+  },
+  {
+   "id": "D23",
+   "severity": "minor",
+   "category": "test-debt",
+   "scope": "CI",
+   "description": "runtime-browser, release-courses-browser and PYL1002 validate-browser fail: they assert navigation and elements that the baseline app no longer has.",
+   "rootCause": "Stale tests at baseline.",
+   "fix": "Not changed (tests not weakened).",
+   "status": "Open",
+   "verification": "Local CI run; all other steps pass."
+  },
+  {
+   "id": "D24",
+   "severity": "minor",
+   "category": "navigation",
+   "scope": "AML2080",
+   "description": "The \"Heat transfer analysis\" view (courses/AML2080/thermal.mjs) is not reachable from navigation.",
+   "rootCause": "Baseline behaviour.",
+   "fix": "Not changed.",
+   "status": "Open",
+   "verification": "Code/navigation observation."
+  },
+  {
+   "id": "D25",
+   "severity": "minor",
+   "category": "missing-diagram",
+   "scope": "AML2050, AML2060 selectors",
+   "description": "10 text classifiers/comparison selectors have no graphic.",
+   "rootCause": "Textual by design.",
+   "fix": "Not applicable.",
+   "status": "Accepted (N/A)",
+   "verification": "Listed in coverage.json."
+  },
+  {
+   "id": "D26",
+   "severity": "minor",
+   "category": "content-reconstruction",
+   "scope": "PYL1002",
+   "description": "Schematics and labs are generic offline reconstructions, not the originals.",
+   "rootCause": "Originals not in repository.",
+   "fix": "None.",
+   "status": "Open",
+   "verification": "Labelled in app."
+  },
+  {
+   "id": "D14",
+   "severity": "critical",
+   "category": "math-rendering",
+   "scope": "Gallery figures, ELL1000 and PYL1002 visualizations, tool descriptions",
+   "description": "Square-root signs collapsed to zero height (e.g. |z| = sqrt(a^2+b^2) read as |z| = a^2+b^2). D08 was only a partial fix.",
+   "rootCause": "Figure and visualization CSS rules targeting \"svg\" also matched KaTeX glyph SVGs.",
+   "fix": "One central .katex svg rule in crystal.css plus selector exclusions.",
+   "status": "Fixed",
+   "verification": "tests/math-glyph-audit.mjs: 1570 glyphs in 138 chapters, 0 problems."
+  },
+  {
+   "id": "D15",
+   "severity": "minor",
+   "category": "label-geometry",
+   "scope": "ELL1000 machine figures (16 SVG files), AML2060 two figures, AML2050 heat tool, ELL phasor triangles",
+   "description": "Arrow or axis line through a label; clipped axis labels.",
+   "rootCause": "Fixed coordinates.",
+   "fix": "Coordinates and labels adjusted.",
+   "status": "Fixed",
+   "verification": "Screenshots re-viewed; figure tests."
+  },
+  {
+   "id": "D16",
+   "severity": "major",
+   "category": "scientific",
+   "scope": "AML2070 Short Notes ch4",
+   "description": "A brain MRI/tractography image was captioned \"Ventricular wall stress\".",
+   "rootCause": "Caption taken from the neighbouring tool title.",
+   "fix": "Caption describes the image labels.",
+   "status": "Fixed",
+   "verification": "Screenshot."
+  },
+  {
+   "id": "D17",
+   "severity": "major",
+   "category": "scientific",
+   "scope": "AML2070 figs/AML2070-4-384.webp",
+   "description": "The \"DTI tractography\" overlay is straight lines radiating from one point, which does not depict real fibre tracts.",
+   "rootCause": "Supplied artwork.",
+   "fix": "Not changed (artwork preservation). Needs a content owner decision.",
+   "status": "Open",
+   "verification": "Visual observation."
+  },
+  {
+   "id": "D18",
+   "severity": "minor",
+   "category": "label-geometry",
+   "scope": "Various figures and plots",
+   "description": "23 desktop components still carry the automated line-through-label advisory flag, plus a few overlap/tiny/huge flags.",
+   "rootCause": "Mostly gridlines or reference lines passing behind text.",
+   "fix": "None.",
+   "status": "Open",
+   "verification": "Listed per component in coverage.json; the figures were viewed."
+  }
+ ]
+}

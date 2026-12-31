@@ -112,19 +112,23 @@ const create=(p,tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.
 const svg=(p,tag,attrs={})=>{let el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);p.append(el);return el};
 function fmt(x){return typeof x==='number'?(Math.abs(x)>0&&Math.abs(x)<.0001?x.toExponential(3):Number(x.toPrecision(5)).toString()):String(x)}
 export function renderArtifact(config,title,parent){
- const box=create(parent,'section');box.className='visualization';create(box,'h3',title);
+ const box=create(parent,'section');box.className='visualization sim';create(box,'h3',title);
  if(typeof config.model==='string')create(box,'p',config.model);
  else {
   const model=create(box,'p');model.className='scientific-model';
   try{globalThis.katex.render(config.model.tex,model,{throwOnError:true,trust:false,strict:'ignore'});}
   catch(error){model.classList.add('math-error');model.textContent='Model equation unavailable';console.error(error);}
  }
- create(box,'p',config.describe+' Virtual mathematical exploration.');
+ const about=create(box,'p');(config.describe+' Virtual mathematical exploration.').split(/(_[A-Za-z0-9]+)/).forEach(part=>{if(part[0]==='_')create(about,'sub',part.slice(1));else if(part)create(about,'span',part)});
  const state={};let values=config.params.map(x=>x.value),controls=[];
- const result=create(box,'div');const opts=create(box,'div');let chart;
- if(config.series)chart=svg(box,'svg',{viewBox:'0 0 340 230',role:'img','aria-label':title,style:'width:100%;max-width:600px'});
+ const body=create(box,'div');body.className='sim-body';const graphic=create(body,'div');graphic.className='sim-graphic';
+ const panel=create(body,'div');panel.className='sim-panel';const opts=create(panel,'div');opts.className='sim-controls';const result=create(panel,'div');result.className='sim-outputs';let chart,diagram;
+ if(config.series)chart=svg(graphic,'svg',{viewBox:'0 0 340 230',role:'img','aria-label':title});
+ else if(config.diagram)diagram=svg(graphic,'svg',{viewBox:'0 0 340 220',role:'img','aria-label':title+' diagram',class:'sim-diagram'});
+ else graphic.remove();
  function draw(){
   result.replaceChildren();for(const m of computeArtifact(config,values,state))create(result,'p',m.name+': '+fmt(m.value)+(m.unit?' '+m.unit:''));
+  if(diagram)config.diagram(diagram,values,state);
   if(!chart)return;
   chart.replaceChildren();const [a,b]=config.range;const curves=config.series.map(z=>({name:z.name,pts:Array.from({length:241},(_,i)=>{let t=a+(b-a)*i/240;return [config.xy?config.xy(t,values):t,z.fn(t,values)]})}));
   // R2-002: Filter nonfinite values for bounds and polyline rendering
@@ -133,13 +137,17 @@ export function renderArtifact(config,title,parent){
   if(!Number.isFinite(y0)||!Number.isFinite(y1)||y0===y1){y0=Number.isFinite(y0)?y0:-1;y1=Number.isFinite(y1)?y1:1;if(y0===y1){y0-=1;y1+=1}}
   const X=x=>45+(x-x0)/(x1-x0)*275,Y=y=>185-(y-y0)/(y1-y0)*150;
   const label=(x,y,t,fill='currentColor')=>svg(chart,'text',{x,y,fill,'font-size':10}).textContent=t;
-  for(let i=0;i<=4;i++){let x=x0+(x1-x0)*i/4,y=y0+(y1-y0)*i/4;svg(chart,'path',{d:'M'+X(x)+' 35V185 M45 '+Y(y)+'H320',stroke:'currentColor',opacity:.2,fill:'none'});label(X(x)-10,200,fmt(x));label(2,Y(y)+4,fmt(y))}
+  // Round tick values (1, 2, 2.5 or 5 times a power of ten) inside the plotted range.
+  const ticks=(lo,hi)=>{const raw=(hi-lo)/4,m=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(f=>f*m).find(v=>v>=raw),out=[];for(let k=Math.ceil(lo/step-1e-9);k*step<=hi+step*1e-9&&out.length<9;k++)out.push(+(k*step).toPrecision(10));return out};
+  for(const x of ticks(x0,x1)){svg(chart,'path',{d:'M'+X(x)+' 35V185',stroke:'currentColor',opacity:.2,fill:'none'});label(X(x)-7,200,fmt(x))}
+  for(const y of ticks(y0,y1)){svg(chart,'path',{d:'M45 '+Y(y)+'H320',stroke:'currentColor',opacity:.2,fill:'none'});label(2,Y(y)+4,fmt(y))}
   label(105,221,config.xlabel);label(5,14,config.ylabel);const colors=['#22d3ee','#f59e0b','#a3e635','#f472b6'];
   // Break polyline at nonfinite points to avoid spurious path connections
   curves.forEach((c,i)=>{let d='',started=false;for(const [px,py] of c.pts){if(!Number.isFinite(px)||!Number.isFinite(py)){started=false;continue}const sx=X(px).toFixed(1),sy=Y(py).toFixed(1);d+=started?` L${sx},${sy}`:`M${sx},${sy}`;started=true}if(d)svg(chart,'path',{d,stroke:colors[i%4],'stroke-width':2,fill:'none'});label(48+i*70,28,c.name,colors[i%4])});
  }
  config.params.forEach((q,i)=>{let wrap=create(opts,'label',q.name+' '),input=create(wrap,'input'),out=create(wrap,'output');input.type='range';input.min=q.min;input.max=q.max;input.step=q.step;input.value=q.value;input.setAttribute('aria-label',q.name);const show=()=>out.textContent=fmt(values[i])+' '+q.unit;input.oninput=()=>{values[i]=Number(input.value);if(config.stateful==='sar')state.steps=0;show();draw()};controls.push({input,show});show()});
- if(config.stateful==='sar'){state.steps=0;create(box,'button','Next comparison').onclick=()=>{state.steps=Math.min(4,state.steps+1);draw()}}
- create(box,'button','Reset').onclick=()=>{values=config.params.map(q=>q.value);state.output=5;state.steps=0;controls.forEach(({input,show},i)=>{input.value=values[i];show()});draw()};
+ const actions=create(panel,'div');actions.className='sim-actions';
+ if(config.stateful==='sar'){state.steps=0;create(actions,'button','Next comparison').onclick=()=>{state.steps=Math.min(4,state.steps+1);draw()}}
+ create(actions,'button','Reset').onclick=()=>{values=config.params.map(q=>q.value);state.output=5;state.steps=0;controls.forEach(({input,show},i)=>{input.value=values[i];show()});draw()};
  draw();
 }

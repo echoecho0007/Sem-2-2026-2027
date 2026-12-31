@@ -37,7 +37,7 @@ export function renderFigure(s){const cid='pc'+(++figSeq);
   const cx=start+lead+width/2;
   return '<g role="img" aria-label="'+esc(t.replace(/_/g,' '))+'" class="figure-fraction">'+
    (prefix?txt(start,y,prefix,c,sz,'start'):'')+
-   txt(cx,y-6,numerator,c,size)+txt(cx,y+6,denominator,c,size)+
+   txt(cx,y-(/_/.test(numerator)?9:6),numerator,c,size)+txt(cx,y+7,denominator,c,size)+
    '<line x1="'+(cx-width/2)+'" x2="'+(cx+width/2)+'" y1="'+y+'" y2="'+y+'" stroke="'+col(c)+'"/></g>';
  }
  if(s.img)o+='<image href="'+s.img+'" x="0" y="0" width="'+W+'" height="'+H+'" preserveAspectRatio="xMidYMid slice"/>';
@@ -62,7 +62,8 @@ export function renderFigure(s){const cid='pc'+(++figSeq);
   const explicit=explicitLabels.some(([,tx,ty,text])=>
    text!==label&&Math.abs(X(tx)-px)<1&&Math.abs(Y(ty)-py)<1);
   const offset=Math.max(nestedOffset,explicit?(halfHeight>=27?17:halfHeight+9):0);
-  return txt(px,py-offset,label,'f',11);
+  const room=Math.abs(X(x+w)-X(x))-8,need=labelWidth(label,11);
+  return txt(px,py-offset,label,'f',need>room?Math.max(8,+(11*room/need).toFixed(1)):11);
  }
  function curveLabel(f,x0,x1,preferred,label,color){
   const positions=[preferred,...[.64,.39,.22,.54,.12].map(t=>x0+(x1-x0)*t)];
@@ -118,8 +119,8 @@ export function renderFigure(s){const cid='pc'+(++figSeq);
   else if(op==='wall'){const[x,y0,y1]=a;o+=line(x,y0,x,y1,'f',0,3)+'/>';for(let y=Y(y0);y<Y(y1);y+=8)o+='<line x1="'+X(x)+'" y1="'+y+'" x2="'+(X(x)-7)+'" y2="'+(y+7)+'" stroke="'+C.m+'"/>'}
   else if(op==='cap'){const[x,y,c,lab]=a;o+='<line x1="'+(X(x)-12)+'" y1="'+(Y(y)-4)+'" x2="'+(X(x)+12)+'" y2="'+(Y(y)-4)+'" stroke="'+col(c||'c')+'" stroke-width="2.5"/><line x1="'+(X(x)-12)+'" y1="'+(Y(y)+4)+'" x2="'+(X(x)+12)+'" y2="'+(Y(y)+4)+'" stroke="'+col(c||'c')+'" stroke-width="2.5"/>';if(lab)o+=txt(X(x)+26,Y(y),lab,c||'c',11)}
   else if(op==='ind'){const[x1,y,x2,c,lab]=a,n=4,w=(X(x2)-X(x1))/n;let d='M'+X(x1)+' '+Y(y);for(let i=0;i<n;i++)d+=' a'+w/2+' '+w/2+' 0 0 1 '+w+' 0';o+='<path d="'+d+'" fill="none" stroke="'+col(c||'g')+'" stroke-width="1.8"/>';if(lab)o+=txt((X(x1)+X(x2))/2,Y(y)-w/2-10,lab,c||'g',11)}
-  else if(op==='src'){const[x,y,lab,ac]=a;o+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/>'+txt(X(x),Y(y),ac?'~':'±','f',12)+(lab?txt(X(x)-30,Y(y),lab,'f',11):'')}
-  else if(op==='bars'){const[items,max,unit]=a;const bh=Math.min(22,(H-20)/items.length-6);items.forEach(([lab,v,c],i)=>{const y=10+i*(bh+6),w=(W-150)*v/max;o+=txt(96,y+bh/2,lab,'f',10,'end')+'<rect x="102" y="'+y+'" width="'+(W-150)+'" height="'+bh+'" rx="4" fill="'+C.m+'" fill-opacity=".15"/><rect x="102" y="'+y+'" width="'+w+'" height="'+bh+'" rx="4" fill="'+col(c||'c')+'" fill-opacity=".75"/>'+txt(106+w,y+bh/2,v+(unit||''),'f',10,'start')})}
+  else if(op==='src'){const[x,y,lab,ac]=a,current=/^(I|Current)/.test(lab||'');o+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/>'+(current&&!ac?line(x,y+8,x,y-8,'f',1.6)+' marker-end="'+mk(col('f'))+'"/>':txt(X(x),Y(y),ac?'~':'±','f',12))+(lab?txt(X(x)-19,Y(y),lab,'f',11,'end'):'')}
+  else if(op==='bars'){const[items,max,unit]=a;const bh=Math.min(22,(H-20)/items.length-6),left=Math.max(102,...items.map(([lab])=>labelWidth(lab,10)+14)),span=W-left-Math.max(48,...items.map(([,v])=>labelWidth(v+(unit||''),10)+12));items.forEach(([lab,v,c],i)=>{const y=10+i*(bh+6),w=span*v/max;o+=txt(left-6,y+bh/2,lab,'f',10,'end')+'<rect x="'+left+'" y="'+y+'" width="'+span+'" height="'+bh+'" rx="4" fill="'+C.m+'" fill-opacity=".15"/><rect x="'+left+'" y="'+y+'" width="'+w+'" height="'+bh+'" rx="4" fill="'+col(c||'c')+'" fill-opacity=".75"/>'+txt(left+4+w,y+bh/2,v+(unit||''),'f',10,'start')})}
   else if(op==='stem'){const[pts,c]=a;for(const[x,y]of pts)o+=line(x,0,x,y,c||'v')+'/><circle cx="'+X(x)+'" cy="'+Y(y)+'" r="3.5" fill="'+col(c||'v')+'"/>'}
   else if(op==='shade'){const f=fn(['x'],a[0]),g=fn(['x'],a[1]);const[x0,x1]=[a[2],a[3]];let up=[],dn=[];for(let i=0;i<=120;i++){const x=x0+(x1-x0)*i/120;up.push(X(x).toFixed(1)+','+Y(f(x)).toFixed(1));dn.unshift(X(x).toFixed(1)+','+Y(g(x)).toFixed(1))}o+='<polygon points="'+up.concat(dn).join(' ')+'" fill="'+col(a[4]||'c')+'" fill-opacity=".28" stroke="none"/>';if(a[5])o+=txt(X((x0+x1)/2),Y((f((x0+x1)/2)+g((x0+x1)/2))/2),a[5],'f',11)}
   else if(op==='sc'){const[n,fx,fy,c,seed]=a;let s0=seed||7;const rnd=()=>(s0=(s0*16807)%2147483647)/2147483647;const gx=fn(['i','u','v','w'],fx),gy=fn(['i','u','v','w','x'],fy);for(let i=0;i<n;i++){const u=rnd(),v=rnd(),w=rnd(),x=gx(i,u,v,w);o+='<circle cx="'+X(x).toFixed(1)+'" cy="'+Y(gy(i,u,v,w,x)).toFixed(1)+'" r="2.6" fill="'+col(c||'c')+'" fill-opacity=".8"/>'}}
@@ -132,7 +133,21 @@ export function renderFigure(s){const cid='pc'+(++figSeq);
  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(s.t||'figure')+'" style="max-width:560px;font-family:system-ui,sans-serif"><defs>'+d+clip+'</defs>'+o+'</svg>';
 }
 
-const slidePositions=[0,7,-7,14,-14,22,-22,31,-31];
+const slidePositions=[0,7,-7,14,-14,22,-22,31,-31,42,-42];
+// Sample curves and connectors so labels can be moved off them. Thin grid strokes are ignored.
+function strokeSamples(svg){
+ const out=[];
+ for(const n of svg.querySelectorAll('path,polyline,line,circle,ellipse,rect,polygon')){
+  if(n.closest('defs,marker,.figure-fraction')||!n.getTotalLength)continue;
+  if(n.getAttribute('stroke')==='none'||+(n.getAttribute('stroke-width')??0)<1.05)continue;
+  let length=0;try{length=n.getTotalLength()}catch{continue}
+  const count=Math.min(160,Math.ceil(length/5));
+  for(let i=0;i<=count&&length;i++){const q=n.getPointAtLength(length*i/count);out.push([q.x,q.y])}
+  if(out.length>2500)break;
+ }
+ return out;
+}
+const crossings=(r,samples)=>{let hits=0;for(const [x,y] of samples)if(x>r.x+1&&x<r.x+r.width-1&&y>r.y+r.height*.2&&y<r.y+r.height*.8)hits++;return hits};
 const bounds=(box,dx,dy)=>({x:box.x+dx,y:box.y+dy,width:box.width,height:box.height});
 function interference(a,b){
  const width=Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x);
@@ -160,6 +175,7 @@ export function measureFigureLabels(svg){
  const shifts=[];
  const points=[...svg.querySelectorAll('line[marker-end]')].map(n=>['x1','y1','x2','y2'].map(k=>+n.getAttribute(k)));
  const arrows=points.length<=36?points:[];
+ const samples=strokeSamples(svg);
  const labels=[...svg.querySelectorAll('.figure-axis-tick,.figure-flow-label,.figure-fraction'),
   ...svg.querySelectorAll('text:not(.figure-axis-tick,.figure-flow-label,.figure-fraction text)')];
  for(const node of labels){
@@ -172,7 +188,7 @@ export function measureFigureLabels(svg){
   const yMin=box.y+2,yMax=box.y+box.height-shape.height-2;
   const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
   const candidates=[];
-  for(const dy of slidePositions)for(const dx of [0,-8,8,-16,16]){
+  for(const dy of slidePositions)for(const dx of [0,-8,8,-16,16,-28,28,-42,42]){
    const moveX=clamp(shape.x+dx,xMin,xMax)-shape.x;
    const moveY=clamp(shape.y+dy,yMin,yMax)-shape.y;
    candidates.push([moveX,moveY]);
@@ -182,7 +198,8 @@ export function measureFigureLabels(svg){
    const next=bounds(shape,dx,dy);
    const distance=Math.hypot(dx,dy);
    const cost=distance+occupancy.reduce((sum,other)=>sum+interference(next,other)*4,0)+
-    arrows.reduce((sum,arrow)=>sum+(touchesArrow(next,arrow)?32:0),0);
+    arrows.reduce((sum,arrow)=>sum+(touchesArrow(next,arrow)?32:0),0)+
+    Math.min(10,crossings(next,samples))*24;
    if(cost<bestCost){bestCost=cost;best=[dx,dy];}
    if(!cost)break;
   }
@@ -195,13 +212,29 @@ export function measureFigureLabels(svg){
 
 let figureFrame=0;
 const pendingFigures=new Set();
+// A label centred in a box must stay inside it: reduce its size (never below 8 units).
+export function fitBoxLabels(svg){
+ const rects=[...svg.querySelectorAll('rect')].filter(r=>!r.closest('defs,marker')&&+(r.getAttribute('stroke-width')??0)>=1.05).map(r=>r.getBBox());
+ const sizes=[];
+ for(const node of svg.querySelectorAll('text:not(.figure-axis-tick,.figure-flow-label,.figure-fraction text)')){
+  const t=node.getBBox();if(!t.width)continue;
+  const cx=t.x+t.width/2,cy=t.y+t.height/2;
+  const host=rects.filter(r=>cx>r.x&&cx<r.x+r.width&&cy>r.y&&cy<r.y+r.height&&Math.abs(cx-r.x-r.width/2)<8)
+   .sort((a,b)=>a.width*a.height-b.width*b.height)[0];
+  if(!host||host.height<14||t.width<=host.width-4)continue;
+  const size=+(node.getAttribute('font-size')??11);
+  sizes.push([node,Math.max(8,size*(host.width-6)/t.width)]);
+ }
+ for(const [node,size] of sizes)node.setAttribute('font-size',size.toFixed(1));
+}
 export function mountFigure(spec,host){
  host.innerHTML=renderFigure(spec);
  pendingFigures.add(host.firstElementChild);
  if(figureFrame)return;
  figureFrame=requestAnimationFrame(()=>{
   figureFrame=0;
-  const shifts=[...pendingFigures].filter(svg=>svg?.isConnected).flatMap(measureFigureLabels);
+  const figures=[...pendingFigures].filter(svg=>svg?.isConnected);figures.forEach(fitBoxLabels);
+  const shifts=figures.flatMap(measureFigureLabels);
   pendingFigures.clear();
   for(const [label,x,y] of shifts)label.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+')');
  });

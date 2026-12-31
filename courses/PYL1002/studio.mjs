@@ -6,13 +6,13 @@ const el=(tag,text,parent)=>{const x=document.createElement(tag);if(text!==null&
 const svg=(tag,attrs,p)=>{const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);p.append(x);return x};
 const sty=`
 html[data-course="PYL1002"] .pyl-lab {border:1px solid color-mix(in srgb,var(--accent,#c45f9d) 45%,transparent);border-radius:12px;padding:14px;margin:18px 0;min-width:0;max-width:100%;box-sizing:border-box}
-html[data-course="PYL1002"] .pyl-lab > div {display:block;width:100%;min-width:0;}
+html[data-course="PYL1002"] .pyl-lab > div:not(.sim-body) {display:block;width:100%;min-width:0;}
 html[data-course="PYL1002"] .pyl-lab h4 {margin:5px 0 10px}
-html[data-course="PYL1002"] .pyl-lab label {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin:12px 0}
+html[data-course="PYL1002"] .pyl-lab label {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:4px 0}
 html[data-course="PYL1002"] .pyl-lab label input,html[data-course="PYL1002"] .pyl-lab label select {grid-column:1/-1;width:100%;min-width:0}
-html[data-course="PYL1002"] .pyl-lab svg,html[data-course="PYL1002"] .pyl-figure svg {display:block;width:100%;height:auto;max-width:100%;overflow:hidden}
-html[data-course="PYL1002"] .pyl-lab .pyl-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}
-html[data-course="PYL1002"] .pyl-metrics div {padding:8px;border:1px solid #8884;border-radius:8px;overflow-wrap:anywhere}
+html[data-course="PYL1002"] .pyl-lab svg:where(:not(.katex *)),html[data-course="PYL1002"] .pyl-figure svg:where(:not(.katex *)) {display:block;width:100%;height:auto;max-width:100%;overflow:hidden}
+html[data-course="PYL1002"] .pyl-lab .pyl-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px;margin:8px 0 0}
+html[data-course="PYL1002"] .pyl-metrics div {padding:5px 8px;border:1px solid #8884;border-radius:8px;overflow-wrap:anywhere}
 html[data-course="PYL1002"] .pyl-metrics strong {display:block;font-size:1.05em;margin-top:3px}
 html[data-course="PYL1002"] .pyl-key {display:flex;flex-wrap:wrap;gap:5px 14px;font-size:.8em;margin-bottom:10px}
 html[data-course="PYL1002"] .pyl-key span {display:inline-flex;gap:6px;align-items:center}
@@ -26,9 +26,10 @@ html[data-course="PYL1002"] .pyl-figure {margin:15px 0;border:1px solid #8885;bo
 html[data-course="PYL1002"] .pyl-figure figcaption,html[data-course="PYL1002"] .pyl-note {font-size:.8em;opacity:.8;overflow-wrap:anywhere}
 html[data-course="PYL1002"] .studio-stream p {white-space:pre-line;overflow-wrap:anywhere}
 html[data-course="PYL1002"] .pyl-reveal {margin:10px 0}
+html[data-course="PYL1002"] .pyl-figure[hidden] {display:none}
 html[data-course="PYL1002"] .pyl-audit {border-left:3px solid #c45f9d;padding:9px 12px;margin:10px 0;font-size:.88em}
 `;
-function drawPlot(p,root,cursor){el('h5',p.title,root);const chart=svg('svg',{viewBox:'0 0 360 235',role:'img','aria-label':p.title},root);
+function drawPlot(p,root,cursor){el('h5',p.title,root).style.margin='0 0 4px';const chart=svg('svg',{viewBox:'0 0 360 235',role:'img','aria-label':p.title},root);
  const X=x=>44+(x-p.xMin)/(p.xMax-p.xMin)*302,Y=y=>196-(y-p.yMin)/(p.yMax-p.yMin)*170;
  const label=(x,y,t,anchor='start')=>{let a=svg('text',{x,y,fill:'currentColor','font-size':10,'text-anchor':anchor},chart);a.textContent=t};
  const defs=svg('defs',{},chart),clip=svg('clipPath',{id:'pyl-clip-'+(++plotId)},defs);
@@ -45,26 +46,25 @@ function drawPlot(p,root,cursor){el('h5',p.title,root);const chart=svg('svg',{vi
 }
 let plotId=0;
 export function renderLab(model,parent){
- const box=el('section',null,parent);box.className='pyl-lab';box.dataset.lab=model.title;el('small','OFFLINE INTERACTIVE RECONSTRUCTION',box);el('h4',model.title,box);
- const state={},inputs={},outputs={},controls=el('div',null,box);
+ const box=el('section',null,parent);box.className='pyl-lab sim';box.dataset.lab=model.title;el('small','OFFLINE INTERACTIVE RECONSTRUCTION',box);el('h4',model.title,box);
+ const state={},inputs={},outputs={},body=el('div',null,box),result=el('div',null,body),panel=el('div',null,body),controls=el('div',null,panel),actions=el('div',null,panel),readings=el('div',null,panel);body.className='sim-body';result.className='pyl-result sim-graphic';panel.className='sim-panel';controls.className='sim-controls';actions.className='sim-actions';
  for(const c of model.controls){state[c.id]=c.value;const label=el('label',null,controls);el('span',c.label,label);const out=el('output',null,label);outputs[c.id]=out;let input=el(c.options?'select':'input',null,label);input.setAttribute('aria-label',c.label);if(c.options){for(const option of c.options){let o=el('option',option,input);o.value=option}}else{input.type='range';input.min=c.min;input.max=c.max;input.step=c.step}input.value=c.value;inputs[c.id]=input;input.oninput=()=>{state[c.id]=c.options?input.value:Number(input.value);draw()};input.onchange=input.oninput}
- const reset=el('button','Reset',box);reset.type='button';reset.onclick=()=>{for(const c of model.controls){inputs[c.id].value=c.value;state[c.id]=c.value}draw()};
+ const reset=el('button','Reset',actions);reset.type='button';reset.onclick=()=>{for(const c of model.controls){inputs[c.id].value=c.value;state[c.id]=c.value}draw()};
  const presets=model.title==='Interactive damping simulator'?[['Underdamped',{z:.25}],['Critical',{z:1}],['Overdamped',{z:1.5}]]:model.title==='Polarization explorer'?[['Linear',{a:1,b:.65,d:0}],['Circular',{a:1,b:1,d:90}],['Elliptical',{a:1,b:.65,d:65}]]:[];
- for(const [name,changes] of presets){const b=el('button',name,box);b.type='button';b.onclick=()=>{for(const [id,v] of Object.entries(changes)){state[id]=v;inputs[id].value=v}draw()}}
+ for(const [name,changes] of presets){const b=el('button',name,actions);b.type='button';b.onclick=()=>{for(const [id,v] of Object.entries(changes)){state[id]=v;inputs[id].value=v}draw()}}
  const motion=model.controls.find(c=>!c.options&&(c.id==='t'||c.id==='p')&&/time|phase/i.test(c.label));
- if(motion){let running=false,last=0;const b=el('button','Play',box);b.type='button';const tick=now=>{if(!running||!box.isConnected){running=false;b.textContent='Play';return}if(!last||now-last>80){last=now;let next=state[motion.id]+Math.max(motion.step,(motion.max-motion.min)/120);if(next>motion.max)next=motion.min;state[motion.id]=Number(next.toFixed(5));inputs[motion.id].value=state[motion.id];draw()}requestAnimationFrame(tick)};b.onclick=()=>{running=!running;b.textContent=running?'Pause':'Play';last=0;if(running)requestAnimationFrame(tick)}}
- const result=el('div',null,box);result.className='pyl-result';
- function draw(){result.replaceChildren();const data=model.compute(state);
+ if(motion){let running=false,last=0;const b=el('button','Play',actions);b.type='button';const tick=now=>{if(!running||!box.isConnected){running=false;b.textContent='Play';return}if(!last||now-last>80){last=now;let next=state[motion.id]+Math.max(motion.step,(motion.max-motion.min)/120);if(next>motion.max)next=motion.min;state[motion.id]=Number(next.toFixed(5));inputs[motion.id].value=state[motion.id];draw()}requestAnimationFrame(tick)};b.onclick=()=>{running=!running;b.textContent=running?'Pause':'Play';last=0;if(running)requestAnimationFrame(tick)}}
+  function draw(){result.replaceChildren();const data=model.compute(state);
   // Apply controlConstraints before updating display (R2-003: synchronize clamped controls)
   if(data.controlConstraints){for(const [id,con] of Object.entries(data.controlConstraints)){if(inputs[id]){if(con.max!==undefined){inputs[id].max=con.max;if(Number(state[id])>con.max){state[id]=con.max;inputs[id].value=con.max}}if(con.value!==undefined&&Number(state[id])!==con.value){state[id]=con.value;inputs[id].value=con.value}}}}
   for(const c of model.controls)outputs[c.id].textContent=String(state[c.id])+(c.unit?' '+c.unit:'');
-  for(const p of data.plots)drawPlot(p,result,data.cursor);const metrics=el('div',null,result);metrics.className='pyl-metrics';for(const m of data.metrics??[]){let cell=el('div',null,metrics);el('small',m.label,cell);el('strong',String(m.value)+(m.unit?' '+m.unit:''),cell)}}draw();return box;
+  for(const p of data.plots)drawPlot(p,result,data.cursor);readings.replaceChildren();const metrics=el('div',null,readings);metrics.className='pyl-metrics';for(const m of data.metrics??[]){let cell=el('div',null,metrics);el('small',m.label,cell);el('strong',String(m.value)+(m.unit?' '+m.unit:''),cell)}}draw();return box;
 }
 function replace(old,tag,cls){const node=el(tag);node.id=old.id;if(cls)node.className=cls;old.replaceWith(node);return node}
 function reconstructImage(old,info,chapter){
  // New educational schematics for missing source pixels (never request/cache original remote URLs).
- const f=replace(old,'figure','pyl-figure');const caption=el('figcaption',info.alt||'Original image reference: no caption supplied',f);
- const subject=(info.section+' '+info.alt).toLowerCase();const chart=svg('svg',{viewBox:'0 0 360 170',role:'img','aria-label':'Reconstructed schematic: '+(info.alt||info.section)},f);
+ const f=replace(old,'figure','pyl-figure');const title='Schematic: '+String(info.section).replace(/^[\d.]+\s*/,'');const caption=el('figcaption',title,f);
+ const subject=(info.section+' '+info.alt).toLowerCase();const chart=svg('svg',{viewBox:'0 0 360 170',role:'img','aria-label':'Reconstructed '+title},f);
  const line=(x1,y1,x2,y2,color='currentColor',w=1.6)=>svg('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w},chart);
  const label=(x,y,t)=>{let a=svg('text',{x,y,'font-size':11,fill:'currentColor','text-anchor':'middle'},chart);a.textContent=t};
  const circle=(cx,cy,r,color=palette[0])=>svg('circle',{cx,cy,r,stroke:color,'stroke-width':1.6,fill:'none'},chart);
@@ -72,16 +72,18 @@ function reconstructImage(old,info,chapter){
  function wave(x1,x2,y,a,k,phi,color){let d='';for(let i=0;i<=180;i++){let x=x1+(x2-x1)*i/180;d+=(i?'L':'M')+x+' '+(y+a*Math.sin(k*(x-x1)+phi))}path(d,color)}
  if(chapter===2){line(40,32,40,142);for(let i=0;i<6;i++)line(28,36+i*18,40,25+i*18);path('M40 50 H67 L78 34 L95 66 L112 34 L129 66 L146 34 L163 66 L178 50 H230');path('M40 115 H95 V95 H145 V135 H95 V115 M145 115 H230',palette[1]);svg('rect',{x:230,y:35,width:62,height:96,fill:'#8883',stroke:'currentColor'},chart);label(183,24,'spring');label(140,154,'damper');label(260,85,'mass')}
  else if(chapter===6){const closed=/clarinet/.test(subject);line(35,38,325,38);line(35,132,325,132);if(closed)line(35,38,35,132,'currentColor',5);wave(35,325,85,40,closed?Math.PI/580:Math.PI/290,closed?0:Math.PI/2,palette[0]);label(184,18,closed?'Closed–open pipe':'Open pipe');label(45,151,closed?'Closed':'Open');label(311,151,'Open')}
- else if(/film|bubble|thin layer|oil/.test(subject)){line(35,65,325,65);line(35,105,325,105);path('M65 15 L130 65 L195 15',palette[0]);path('M130 65 L175 105 L220 65 L285 15',palette[1]);label(180,90,'thin film');label(180,151,'reflected rays interfere')}
+ else if(/film|bubble|thin layer|oil/.test(subject)){line(35,65,325,65);line(35,105,325,105);path('M65 15 L130 65 L195 15',palette[0]);path('M130 65 L175 105 L220 65 L285 15',palette[1]);label(318,90,'thin film');label(180,151,'reflected rays interfere')}
  else if(/grating|espectro|optoelektroniky|spectrum|dispersion of light|colors are/.test(subject)){line(30,85,125,85);line(125,28,125,142);for(let i=-3;i<=3;i++)line(127,85,325,85+i*20,palette[(i+3)%palette.length],2.8);label(125,20,'dispersive element');label(275,161,'wavelength separation')}
  else if(/resolution|microscop|photolith|fraunhofer/.test(subject)){wave(15,345,138,0,0,0,'currentColor');for(let j=0;j<2;j++){let d='';for(let x=24;x<=336;x++){let z=(x-(j?200:150))/26,y=137-98*(Math.abs(z)<1e-6?1:Math.sin(z)/z)**2;d+=(x===24?'M':'L')+x+' '+y}path(d,palette[j])}label(180,17,'Overlapping diffraction peaks');label(180,157,'screen position')}
- else if(chapter===9){const slit=/slit|diffraction/.test(subject);for(let i=1;i<=5;i++){circle(115,60,i*24,palette[0]);if(!slit)circle(115,110,i*24,palette[1])}circle(115,60,3);if(!slit)circle(115,110,3,palette[1]);line(280,20,280,150);label(115,17,slit?'Aperture wavefronts':'Coherent sources');label(304,160,'screen')}
+ else if(chapter===9){const slit=/slit|diffraction/.test(subject);for(let i=1;i<=5;i++){circle(115,slit?92:74,i*(slit?13:11),palette[0]);if(!slit)circle(115,108,i*11,palette[1])}circle(115,slit?92:74,3);if(!slit)circle(115,108,3,palette[1]);line(280,20,280,150);label(115,13,slit?'Aperture wavefronts':'Coherent sources');label(304,160,'screen')}
  else if(/seismic|earthquake|ondas sísimicas/.test(subject)){wave(30,325,50,17,.10,0,palette[0]);wave(30,325,112,25,.08,0,palette[1]);for(let x=30;x<330;x+=25)circle(x,50,2);label(180,19,'P wave: compression');label(180,160,'S wave: shear')}
  else if(/fibre|fiber|chromatic|wavepacket|wave packet/.test(subject)){for(let j=0;j<2;j++){let d='';for(let x=25;x<=335;x++){let a=35*Math.exp(-(((x-179)/(j?67:26))**2)),y=(j?112:47)+a*Math.cos(x*.32);d+=(x===25?'M':'L')+x+' '+y}path(d,palette[j])}label(178,14,'Initial packet');label(178,164,'Dispersed packet')}
  else if(/piano|string/.test(subject)){for(let j=0;j<4;j++)wave(30,330,35+j*33,14,Math.PI*(j+1)/300,0,palette[j]);label(180,16,'String modes')}
  else if(/mach|neworbit|technology/.test(subject)){for(let j=1;j<=5;j++)circle(275-28*j,85,13*j,palette[1]);path('M275 85 L53 0 M275 85 L53 170');label(276,65,'source')}
  else {for(let j=0;j<4;j++)wave(15,345,35+j*33,12,.05+j*.025,0,palette[j]);label(180,16,'Waves of different wavelengths')}
  el('small','Reconstructed schematic — original image pixels were not present in the supplied transcript.',f).className='pyl-note';
+ const topic=f.closest('.studio-topic'),shape=chart.innerHTML;
+ if(topic&&[...topic.querySelectorAll('.pyl-figure')].some(o=>o!==f&&o.querySelector('svg')?.innerHTML===shape)){f.replaceChildren();f.className='pyl-figure pyl-duplicate';f.hidden=true}
 }
 // Render explicit inline math only, with the same KaTeX settings as the host renderer.
 function inlineContent(parent,value){for(const p of value.split(/(\\\([\s\S]*?\\\))/g)){if(p.startsWith('\\(')&&p.endsWith('\\)')){const span=el('span',null,parent);span.className='inline-equation';try{globalThis.katex.render(p.slice(2,-2),span,{displayMode:false,throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'})}catch(e){span.classList.add('math-error');span.textContent='Equation unavailable — rendering error';console.error(e)}}else parent.append(document.createTextNode(p))}}

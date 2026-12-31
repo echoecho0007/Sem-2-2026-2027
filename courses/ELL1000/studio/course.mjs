@@ -1,6 +1,7 @@
 import raw01 from './ch01.mjs';import raw02 from './ch02.mjs';import raw03 from './ch03.mjs';import raw04 from './ch04.mjs';import raw05 from './ch05.mjs';import raw06 from './ch06.mjs';import raw07 from './ch07.mjs';import raw08 from './ch08.mjs';import raw09 from './ch09.mjs';import raw10 from './ch10.mjs';import raw11 from './ch11.mjs';
 import assessments from './assessment.mjs';
 import {artifactConfigs,renderArtifact} from './artifacts.mjs';
+import {diagramFor} from './diagrams.mjs';
 export const transcripts=[raw01,raw02,raw03,raw04,raw05,raw06,raw07,raw08,raw09,raw10,raw11];
 export const artifactRegistry=new Map();
 const legacyMapping=[
@@ -55,7 +56,7 @@ export function buildChapters(syllabus,legacy){
    blocks.push({kind:'text',type:'Section',value:sec.title,sourceLine:sec.sourceLine});
    const originals=raw.blocks.slice(sec.start+1,raw.sections[j+1]?.start??raw.blocks.length);
    for(const b of originals){
-    if(b.kind==='artifact'){const pos=raw.artifacts.findIndex(a=>a.id===b.value),cfg=artifactConfigs[i][pos];if(!cfg)throw Error('Missing reconstructed tool '+b.value);artifactRegistry.set(b.value,{config:cfg,title:raw.artifacts[pos].title});blocks.push(b);continue}
+    if(b.kind==='artifact'){const pos=raw.artifacts.findIndex(a=>a.id===b.value),cfg=artifactConfigs[i][pos];if(!cfg)throw Error('Missing reconstructed tool '+b.value);artifactRegistry.set(b.value,{config:cfg.series?cfg:{...cfg,diagram:diagramFor(b.value)},title:raw.artifacts[pos].title});blocks.push(b);continue}
     if(b.kind==='answer'){const n=Number(b.value.slice(1));const q=questions.find(q=>q.kind==='concept'&&q.number===n);if(q)blocks.push({kind:'component',type:'Solution',title:'Reconstructed answer',scope:'Original reveal answer not included in the copied text',collapsed:true,blocks:[{kind:'text',value:q.answer}],sourceLine:b.sourceLine});continue}
     if(b.kind==='text'&&b.value==='HintSolution'){exam++;const q=questions.find(q=>q.kind==='examination'&&q.number===exam);if(q)blocks.push({kind:'component',type:'Solution',title:'Hint and reconstructed solution',scope:'Original solution widget unavailable in export',collapsed:true,blocks:[{kind:'text',value:'Hint: '+q.hint},{kind:'text',value:q.answer}],sourceLine:b.sourceLine});continue}
     blocks.push(b);
