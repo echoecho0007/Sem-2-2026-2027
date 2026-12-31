@@ -10,7 +10,7 @@ const labelWidth=(text,size)=>Array.from(String(text),c=>/[ilI.,:|]/.test(c)?.28
 function flowLines(label, width, size){
  const lines=[];
  let line='';
- for(const part of String(label).split(/\s+|(?<=[–-])/u)){
+ for(const part of String(label).match(/[^\s–-]+[–-]?|[–-]/gu)??[]){
   const next=line+(line&&!/[–-]$/.test(line)?' ':'')+part;
   if(line&&labelWidth(next,size)>width){lines.push(line);line=part;}else line=next;
  }

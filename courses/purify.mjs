@@ -31,7 +31,10 @@ const norm=b=>({kind:b.kind==='subheading'?'heading':b.kind,text:typeof b.value=
 
 export function cleanText(t){let out=t;for(const [r,s] of REWRITE)out=out.replace(r,s);
  // Split only at sentence ends followed by whitespace (decimals such as 63.2 or 1.5 never split).
- const parts=out.split(/(?<=[.!?])(?=\s+[A-Z(\\])/);const keep=parts.filter(p=>!CONVO.some(r=>r.test(p.trim())));
+ const pieces=out.split(/([.!?])(?=\s+[A-Z(\\])/);
+ const parts=[];
+ for(let i=0;i<pieces.length;i+=2)parts.push(pieces[i]+(pieces[i+1]??''));
+ const keep=parts.filter(p=>!CONVO.some(r=>r.test(p.trim())));
  if(keep.length===parts.length)return out===t?t:out.trim();let res=keep.join('').trim();
  if(keep.length&&keep[0]!==parts[0])res=res.replace(/^(However|Therefore|Accordingly|Consequently),\s+(\w)/,(m,a,c)=>c.toUpperCase());return res}
 

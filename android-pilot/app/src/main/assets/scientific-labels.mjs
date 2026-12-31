@@ -1,6 +1,7 @@
 // Legacy scientific labels use a compact notation. Parse scripts only in these
 // trusted, authored labels. Prose, filenames and source code use other renderers.
-const scripts = /(?<=[\p{L}\p{Nd}′″‴\u0300-\u036f])([_^])(?:\{([^{}]+)\}|\(([^()]*(?:\([^()]*\)[^()]*)*)\)|([\p{L}\p{Nd}∞]+(?:,(?:in|out)\b)?))/gu;
+const scripts = /([_^])(?:\{([^{}]+)\}|\(([^()]*(?:\([^()]*\)[^()]*)*)\)|([\p{L}\p{Nd}∞]+(?:,(?:in|out)\b)?))/gu;
+const scriptBase = /[\p{L}\p{Nd}′″‴\u0300-\u036f]/u;
 const greek = {alpha:'α', beta:'β', gamma:'γ', delta:'δ', theta:'θ', lambda:'λ', mu:'μ', omega:'ω', rho:'ρ', sigma:'σ', tau:'τ', phi:'φ'};
 export const escapeLabel = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 
@@ -9,6 +10,7 @@ export function labelRuns(value) {
  const runs = [];
  let end = 0;
  for (const match of text.matchAll(scripts)) {
+  if (!scriptBase.test(text[match.index-1]??'') && !(end && end===match.index)) continue;
   const base = text.slice(end, match.index).replace(/\b[a-z]+$/, name => greek[name] ?? name);
   if (base) runs.push({text: base});
   runs.push({text: match[2] ?? match[3] ?? match[4], script: match[1] === '_' ? 'sub' : 'sup'});

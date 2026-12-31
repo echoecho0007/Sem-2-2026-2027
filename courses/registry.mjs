@@ -24,7 +24,7 @@ attach(c3,n3,f=>import('./AML2080/notes/'+f));
 {const legacy=c3.chapters.findIndex(c=>c.id==='aml2080-generation');
  if(legacy>=0&&!c3.notes.manifest.chapters.some(c=>c.number===4)){const lc=c3.chapters[legacy];const secs=(c3.sections?.[legacy]??[]).map(([,t],j)=>({id:'aml2080-notes-ch04-s'+String(j+1).padStart(2,'0'),title:t}));
   const at=c3.notes.manifest.chapters.findIndex(c=>c.number>4);
-  c3.notes.manifest.chapters.splice(at<0?c3.notes.manifest.chapters.length:at,0,{id:'aml2080-notes-ch04',number:4,legacyIndex:legacy,title:lc.title+' (retained from previous Notes)',description:(Array.isArray(lc.shortNotes)?lc.shortNotes.join(' '):String(lc.shortNotes??'')).split(/(?<=\.)\s/).slice(0,2).join(' ').slice(0,210),concepts:secs.map(s=>s.title).slice(0,6),sections:secs,stats:{retained:true}});}}
+  c3.notes.manifest.chapters.splice(at<0?c3.notes.manifest.chapters.length:at,0,{id:'aml2080-notes-ch04',number:4,legacyIndex:legacy,title:lc.title+' (retained from previous Notes)',description:(Array.isArray(lc.shortNotes)?lc.shortNotes.join(' '):String(lc.shortNotes??'')).split(/(\.)\s/).slice(0,4).reduce((text,part,j)=>text+(j===2?' ':'')+part,'').slice(0,210),concepts:secs.map(s=>s.title).slice(0,6),sections:secs,stats:{retained:true}});}}
 for(const c of [c5,c6])c.chapters.forEach((ch,i)=>{const b=c.sections?.[i]??[[0,ch.title]];const out=purifyLegacy(ch,b,c.code,i+1);
  // Mutate in place so course studios holding the same chapter object (e.g. PYL1002 enhanceReader) see purified blocks.
  const map=out.chapter.purified?.map;Object.assign(ch,out.chapter);if(c.sections)c.sections[i]=out.bounds;

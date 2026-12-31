@@ -12,6 +12,7 @@ Baseline: v0.22 on `development/access-licenses` at `bd5a37834c4c0aedeca033fefeb
 | AML2060 Notes 7 and PYL1002 Short Notes 7 | Adjacent equations or prose had been pasted together | Split the three reviewed source strings into explicitly delimited mathematics and prose. Preserve the stored transcripts. |
 | ELL1000 circuit simulations | Model formulas used flat strings with ambiguous divisions, exponent notation and subscripts | Use offline KaTeX for 76 explicit formulas. Leave their simulation functions intact. |
 | Activated Shareable edition | The installed archive had no update entry point inside the approved account screen | Reuse the authenticated, checksum-verified content downloader from the approved account. Test interrupted updates, return to the offline reader, retry and activation with a simulated native bridge. |
+| Shareable on early iOS 16 WebKit | Lookbehind syntax prevented affected modules from parsing before Safari 16.4 | Use equivalent token and sentence splitting that avoids lookbehind. Compare transcript-cleanup output with the baseline across stored chapters. |
 
 The offline browser sweep covered 69 Notes chapters and 69 Short Notes chapters. It checked 1,534 rendered gallery instances and operated 1,976 controls across 662 mounted tool instances, with 7,686 tested input transitions. AMP2090 has an intentionally empty built-in Notes collection. The 765-spec geometry gate passed without flagged clipping or overlapping text.
 
