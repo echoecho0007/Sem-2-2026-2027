@@ -52,11 +52,24 @@ try{
   for(const id of ids)await check(id);
   await page.evaluate(()=>window.academicBack());
  }
- await qa.chapter(2);
- await materialize();
- const figure=await page.evaluate(pageAudit);
- const response=figure.components.find(c=>c.title.includes('Linear and nonlinear response'));
- assert(response&&!response.defects.some(d=>d.startsWith('label-overlap')),JSON.stringify(response));
+ for(const [code,chapters] of [
+  ['AML2060',[[2,'Notes',/Sensitivity from|Linear and nonlinear response/],[3,'Notes',/First-order step response/],[4,'Notes',/differential output/],[3,'Short notes',/First-order step response/]]],
+  ['AML2080',[[5,'Notes',/Thermal penetration into/],[6,'Notes',/Semi-infinite solid/],[6,'Short notes',/Transient temperature penetration/]]]
+ ]){
+  await qa.open(code);
+  for(const [chapter,section,pattern] of chapters){
+   if(section==='Notes')await qa.chapter(chapter);
+   else{
+    await qa.nav(section);
+    await page.locator('main .ci-row').nth(chapter-1).click();
+   }
+   await materialize();
+   const figure=await page.evaluate(pageAudit);
+   const matching=figure.components.filter(c=>pattern.test(c.title));
+   assert(matching.length,code+' chapter '+chapter+' figure audit matched no visual');
+   for(const component of matching)assert(!component.defects.some(d=>d.startsWith('label-overlap')),JSON.stringify(component));
+  }
+ }
  await qa.open('AML2070');
  for(const [chapter,id] of [[1,'jointKinematics'],[5,'muscleGeometry'],[6,'jointPower'],[8,'priesViscosity'],[9,'markerAngle']]){
   await qa.chapter(chapter);

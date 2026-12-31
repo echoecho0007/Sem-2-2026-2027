@@ -54,7 +54,7 @@ main .studio-topic{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .notes-tool .tool-outputs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 4px;font-size:.82rem}
 .notes-tool .tool-outputs dt{color:#94A3B8}.notes-tool .tool-outputs dd{margin:0;color:#4ADE80;font-variant-numeric:tabular-nums}
 .notes-tool .tool-model{display:block;color:#64748B;font-size:.68rem;margin-top:4px}
-.notes-tool .tool-description{font-size:.86rem;color:#E2E8F0;margin:8px 0 0!important}
+.chat-reply .tool-description{margin-block:6px 12px}
 .notes-tool .tool-missing{color:#FCA5A5;font-size:.85rem}
 .notes-v2 .notes-diagram{margin:12px 0 6px;padding:12px;border:1px solid rgba(148,163,184,.25);border-radius:12px;background:rgba(6,8,12,.86)}
 .notes-v2 .notes-diagram figcaption{margin-top:6px;font-size:.82rem;letter-spacing:.04em;color:#FBBF24;text-transform:uppercase}

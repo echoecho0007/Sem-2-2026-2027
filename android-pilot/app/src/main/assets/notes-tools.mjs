@@ -695,6 +695,6 @@ export function mountTool(block,parent,e,prose){
   if(spec.textOnly){wrap.dataset.graphic='text-only';graphic.remove();}
   }
  else{e('p','This interactive tool could not be reconstructed as a working simulator; its original description is preserved below.',wrap).className='tool-missing'}
- for(const d of (block.description??[]).map(readerText).filter(Boolean))prose(d,wrap).className='tool-description';
+ for(const d of (block.description??[]).map(readerText).filter(Boolean))prose(d,parent).classList.add('tool-description');
  return wrap;
 }

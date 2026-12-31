@@ -92,7 +92,7 @@ export const extraSpecs={
  samplingTree:schematic('Two-stage sampling tree',[P('g','Acceptable components',1,12,1,5),P('b','Defective components',2,8,1,3),S('rep','Sampling',['Without replacement','With replacement'])],
   p=>{const N=+p.g+ +p.b,w=p.rep==='With replacement',bb=p.b/N*(w?p.b/N:(p.b-1)/(N-1)),gg=p.g/N*(w?p.g/N:(p.g-1)/(N-1));return[['Both defective',f(bb,4)],['At least one defective',f(1-gg,4)]]},
   (d,p)=>{const g=+p.g,b=+p.b,N=g+b,w=p.rep==='With replacement',p1=g/N,q=[w?g/N:(g-1)/(N-1),w?g/N:g/(N-1)],A=[25,115],M=[[118,60],[118,170]],E=[[222,30],[222,90],[222,140],[222,200]];
-   const br=(u,v,c,t)=>{d.line(...u,...v,c,2);d.dot(...v,c);d.text((u[0]+v[0])/2-4,(u[1]+v[1])/2-7,t,c,'end')};br(A,M[0],K.g,f(p1,2));br(A,M[1],K.a,f(1-p1,2));d.dot(...A);
+   const br=(u,v,c,t)=>{d.line(...u,...v,c,2);d.dot(...v,c);d.text((u[0]+v[0])/2,(u[1]+v[1])/2+(v[1]<u[1]?-13:18),t,c)};br(A,M[0],K.g,f(p1,2));br(A,M[1],K.a,f(1-p1,2));d.dot(...A);
    br(M[0],E[0],K.g,f(q[0],2));br(M[0],E[1],K.a,f(1-q[0],2));br(M[1],E[2],K.g,f(q[1],2));br(M[1],E[3],K.a,f(1-q[1],2));
    [['good, good',p1*q[0]],['good, defective',p1*(1-q[0])],['defective, good',(1-p1)*q[1]],['defective, defective',(1-p1)*(1-q[1])]].forEach(([n,v],i)=>d.text(232,E[i][1]+4,n+' '+f(v,3),K.f,'start',9.5))}),
  independence:schematic('Independence laboratory',[P('pa','P(A)',.05,.95,.05,.5),P('pb','P(B)',0,1,.05,.5),P('pab','P(A ∩ B), limited to feasible values',0,1,.01,.25)],

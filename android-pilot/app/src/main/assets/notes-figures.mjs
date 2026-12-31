@@ -20,7 +20,7 @@ function flowLines(label, width, size){
 let figSeq=0;
 export function renderFigure(s){const cid='pc'+(++figSeq);
  const flow=s.el?.length===1&&s.el[0][0]==='flow'&&s.el[0][2]==='h';
- const W=400,H=flow?Math.min(s.h||260,98):s.h||260,P=s.ax?{l:46,r:12,t:s.ax[5]?26:12,b:labelFraction(s.ax[4])?43:34}:null;let o='',defs=new Set();
+ const W=400,H=flow?Math.min(s.h||260,98):s.h||260,P=s.ax?{l:46,r:12,t:s.ax[5]?(labelFraction(s.ax[5])?38:34):12,b:labelFraction(s.ax[4])?43:34}:null;let o='',defs=new Set();
  let X=x=>x,Y=y=>y;
  if(s.ax){const[x0,x1,y0,y1]=s.ax;X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r);Y=y=>H-P.b-(y-y0)/(y1-y0)*(H-P.t-P.b)}
  const markerId=c=>cid+'-arrow-'+c.replace(/\W/g,'');
@@ -46,7 +46,8 @@ export function renderFigure(s){const cid='pc'+(++figSeq);
   const ticks=' class="figure-axis-tick"';
   for(const v of s.ticks?.x??[x0,x1])o+=txt(X(v),H-P.b+12,+v.toFixed(2),'m',9,'middle',ticks);
   for(const v of s.ticks?.y??[y0,y1])o+=txt(P.l-4,Y(v),+v.toFixed(2),'m',9,'end',ticks);
-  if(xl)o+=mathLabel(W-P.r,H-(labelFraction(xl)?12:7),xl,'f',11,'end');if(yl)o+=mathLabel(6,labelFraction(yl)?14:9,yl,'f',11,'start')}
+  if(xl)o+='<g class="figure-axis-label">'+mathLabel(W-P.r,H-(labelFraction(xl)?12:7),xl,'f',11,'end')+'</g>';
+  if(yl)o+='<g class="figure-axis-label">'+mathLabel(6,labelFraction(yl)?14:9,yl,'f',11,'start')+'</g>'}
  const elements=s.el??[];
  const explicitLabels=elements.filter(([op])=>op==='t');
  const rectangles=elements.filter(([op,,,,,,,label])=>op==='r'&&label);
@@ -176,12 +177,12 @@ export function measureFigureLabels(svg){
  const points=[...svg.querySelectorAll('line[marker-end]')].map(n=>['x1','y1','x2','y2'].map(k=>+n.getAttribute(k)));
  const arrows=points.length<=36?points:[];
  const samples=strokeSamples(svg);
- const labels=[...svg.querySelectorAll('.figure-axis-tick,.figure-flow-label,.figure-fraction'),
-  ...svg.querySelectorAll('text:not(.figure-axis-tick,.figure-flow-label,.figure-fraction text)')];
+ const labels=[...svg.querySelectorAll('.figure-axis-tick,.figure-flow-label,.figure-axis-label,.figure-fraction:not(.figure-axis-label *)'),
+  ...svg.querySelectorAll('text:not(.figure-axis-tick,.figure-flow-label,.figure-axis-label text,.figure-fraction text)')];
  for(const node of labels){
   const shape=node.getBBox();
   if(!shape.width||!shape.height)continue;
-  if(node.matches('.figure-flow-label, .figure-axis-tick')){
+  if(node.matches('.figure-flow-label, .figure-axis-tick,.figure-axis-label')){
    occupancy.push(shape);continue;
   }
   const xMin=box.x+2,xMax=box.x+box.width-shape.width-2;
@@ -216,7 +217,7 @@ const pendingFigures=new Set();
 export function fitBoxLabels(svg){
  const rects=[...svg.querySelectorAll('rect')].filter(r=>!r.closest('defs,marker')&&+(r.getAttribute('stroke-width')??0)>=1.05).map(r=>r.getBBox());
  const sizes=[];
- for(const node of svg.querySelectorAll('text:not(.figure-axis-tick,.figure-flow-label,.figure-fraction text)')){
+ for(const node of svg.querySelectorAll('text:not(.figure-axis-tick,.figure-flow-label,.figure-axis-label text,.figure-fraction text)')){
   const t=node.getBBox();if(!t.width)continue;
   const cx=t.x+t.width/2,cy=t.y+t.height/2;
   const host=rects.filter(r=>cx>r.x&&cx<r.x+r.width&&cy>r.y&&cy<r.y+r.height&&Math.abs(cx-r.x-r.width/2)<8)
