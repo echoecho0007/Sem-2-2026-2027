@@ -61,13 +61,13 @@ const figures={
   d.text(256,24,'Parallel',C.c);d.line(198,55,198,105);d.line(314,55,314,105);d.capacitor(198,55,314,55,C.c);d.capacitor(198,105,314,105,C.a);d.line(182,80,198,80);d.line(314,80,330,80);d.dot(182,80);d.dot(330,80);
   d.text(256,38,'C_1',C.c);d.text(256,134,'C_2',C.a);d.text(256,160,'C_{eq} = '+num(a+b)+' µF',C.g)},
  '04-389'(d,[a,b]){const O=[170,110],k=9,x=O[0]+a*k,y=O[1]-b*k;d.arrow(60,O[1],292,O[1]);d.arrow(O[0],212,O[0],8);d.text(312,114,'Re');d.text(188,14,'Im',C.f,'start');
-  d.dash(x,y,x,O[1],C.a);d.dash(x,y,O[0],y,C.c);d.arrow(O[0],O[1],x,y,C.g,2.6);d.angle(O[0],O[1],22,0,Math.atan2(b,a)*180/Math.PI);
+  d.dash(x,y,x,O[1],C.a);d.dash(x,y,O[0],y,C.c);d.arrow(O[0],O[1],x,y,C.g,2.6);if(a!==0||b!==0)d.angle(O[0],O[1],22,0,Math.atan2(b,a)*180/Math.PI);
   d.text(x,b>=0?y-10:y+18,num(a)+(b<0?' − j':' + j')+num(Math.abs(b)),C.g)},
  '04-838'(d,[R,L,Cap,f]){const w=2*Math.PI*f,X=w*L/1000-1/(w*Cap*1e-6);d.triangle(R,X,['R = '+num(R)+' Ω','X = '+num(X)+' Ω','|Z| = '+num(Math.hypot(R,X))+' Ω']);
-  d.text(170,214,X>.5?'Net inductive: current lags voltage':X<-.5?'Net capacitive: current leads voltage':'Near resonance: current in phase with voltage')},
+  d.text(170,214,X>1e-9?'Net inductive: current lags voltage':X< -1e-9?'Net capacitive: current leads voltage':'At resonance: voltage and current in phase')},
  '04-1443'(d,[S,a]){const P=S*Math.cos(rad(a)),Q=S*Math.sin(rad(a));d.triangle(P,Q,['P = '+num(P)+' W','Q = '+num(Q)+' var','S = '+num(S)+' VA']);
   d.text(170,214,a>0?'Lagging (inductive) load, φ = '+num(a)+'°':a<0?'Leading (capacitive) load, φ = '+num(a)+'°':'Unity power factor')},
- '04-1598'(d,[pf]){const bar=(y,name,ref,val,c)=>{d.text(10,y-8,name,C.f,'start');d.rect(10,y,ref*11,12,C.f,C.f,.25);d.rect(10,y+15,val*11,12,c,c,.8);d.text(16+ref*11,y+10,'1 (unity PF)',C.f,'start');d.text(16+val*11,y+25,num(val),c,'start')};
+ '04-1598'(d,[pf]){const scale=245/Math.max(1,1/pf**2);const bar=(y,name,ref,val,c)=>{d.text(10,y-8,name,C.f,'start');d.rect(10,y,ref*scale,12,C.f,C.f,.25);d.rect(10,y+15,val*scale,12,c,c,.8);d.text(16+ref*scale,y+10,'1 (unity PF)',C.f,'start');d.text(Math.min(276,16+val*scale),y+25,num(val),c,'start')};
   bar(40,'Current for the same real power',1,1/pf,C.c);bar(120,'Copper loss (current squared)',1,1/pf**2,C.a);d.text(170,200,'Power factor '+num(pf))},
  '05-113'(d,[B,A,t]){for(let y=50;y<=170;y+=30)d.arrow(25,y,315,y,C.c,.6+B*.9);const h=30+Math.sqrt(A)*5.5,a=rad(t),cx=170,cy=110;
   const tx=Math.sin(a)*h,ty=Math.cos(a)*h;d.line(cx-tx,cy-ty,cx+tx,cy+ty,C.a,6);d.arrow(cx,cy,cx+Math.cos(a)*72,cy-Math.sin(a)*72,C.g,2.6);d.angle(cx,cy,32,0,t);

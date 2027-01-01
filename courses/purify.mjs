@@ -124,7 +124,7 @@ export function purifyLegacy(chapter,bounds,code,number){
  const sections=bounds.map(([start,title])=>({start,title}));
  const {act,why,rew}=classify(chapter.blocks.map(flat),sections,{code,number,title:chapter.title});
  const blocks=[],map=new Array(chapter.blocks.length),log=[],practice=[];
- chapter.blocks.forEach((b,i)=>{if(act[i]&&b.kind!=='quiz'){log.push({i,action:act[i],reason:why[i],kind:b.kind,text:String(b.value??b.title??'').slice(0,160)});if(act[i]==='practice')practice.push(b);return}
+ chapter.blocks.forEach((b,i)=>{if(b.artifact==='reviewed-interface-residue'||act[i]&&b.kind!=='quiz'){log.push({i,action:act[i],reason:why[i],kind:b.kind,text:String(b.value??b.title??'').slice(0,160)});if(act[i]==='practice')practice.push(b);return}
   map[i]=blocks.length;if(rew.has(i)&&typeof b.value==='string'){log.push({i,action:'rewrite',reason:'conversational phrasing removed',kind:b.kind,text:b.value.slice(0,160),to:rew.get(i).slice(0,160)});blocks.push({...b,value:rew.get(i)})}else blocks.push(b)});
  const nbounds=[];bounds.forEach(([start,title,...rest],k)=>{const end=k+1<bounds.length?bounds[k+1][0]:chapter.blocks.length;let st=-1,real=0;for(let i=start;i<end;i++)if(map[i]!==undefined){if(st<0)st=map[i];if(chapter.blocks[i].type!=='Section'&&chapter.blocks[i].kind!=='subheading')real++}
   if(st<0||!real){log.push({section:k,action:'remove-section',reason:'no academic content left',text:title});return}

@@ -101,7 +101,7 @@ export default chapter("statistics",
     6,
     "Prove that every point between the middle two observations minimizes sum of absolute deviations for even sample size.",
     "Use slopes of the piecewise-linear objective.",
-    "For a between ordered x_(k),x_(k+1), derivative is k−(n−k)=2k−n. It is negative below the middle interval, zero inside, and positive above; continuity extends the minimizers to endpoints."
+    "For sorted observations x₍₁₎ ≤ ⋯ ≤ x₍ₙ₎, set F(a)=Σ|a−xᵢ|. If L,G,E count observations strictly below, strictly above and equal to a, the subgradient interval is [L−G−E,L−G+E]. Convexity implies a minimizes F exactly when zero lies in this interval, i.e. L≤n/2 and G≤n/2. For odd n this is the middle observation; for even n it is the closed interval between the middle two. Repeated observations and endpoints are included."
   ],
   [
     "variance",

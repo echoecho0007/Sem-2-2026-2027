@@ -137,7 +137,7 @@ export default chapter("regression",
     7,
     "Prove SST=SSR+SSE for OLS with intercept and state one situation where r² identity fails.",
     "Expand y−ȳ as fitted centered value plus residual.",
-    "Cross term =2bΣ(x−x̄)r=0 by normal equations. Thus Syy=b²Sxx+SSE, R²=r². A no-intercept or out-of-sample fit need not satisfy this."
+    "Cross term =2bΣ(x−x̄)r=0 by normal equations. Thus Syy=b²Sxx+SSE. In ordinary simple linear least-squares regression with an intercept on the fitting data, R²=r² when Sxx>0 and Syy>0. A constant predictor or response makes the corresponding correlation undefined; do not apply the identity. A no-intercept or out-of-sample fit need not satisfy this."
   ],
   [
     "nonlinear",
@@ -192,7 +192,7 @@ export default chapter("regression",
   "State error direction and whether intercept is fitted.",
   "Derive normal equations and use centered sums to avoid algebraic mistakes.",
   "For intercept OLS check Σr=Σxr=0.",
-  "R²=r² only under the simple intercept model on fitting data; not an accuracy measure.",
+  "R²=r² for simple ordinary least squares with intercept on fitting data and nonzero predictor and response variances; not an accuracy measure.",
   "Inspect residuals and validate independently before inversion.",
   "Confidence/prediction and weighted fitting are supplementary."
 ]);

@@ -3,6 +3,7 @@ import {chapterTopics} from './chapter-topics.mjs';
 // Chapters are loaded lazily per chapter and sections are rendered lazily as they
 // approach the viewport, so long chapters with thousands of equations stay smooth.
 import {mountTool} from './notes-tools.mjs';
+import {mountAssessment} from './notes-assessment.mjs';
 import {mountDiagram} from './notes-diagrams.mjs';
 import {mountFigure} from './notes-figures.mjs';
 import {isReplacedSvgSource} from './notes-figure-source.mjs';
@@ -141,6 +142,7 @@ export function chatReader(root,ctx){
     }).catch(()=>{if(p.isConnected)e('p','This tool could not be loaded.',p);});
     return;
    }
+   case 'assessment':{mountAssessment(b,p,e,(t,parent)=>para(t,parent));return}
    case 'tool':{mountTool(b,p,e,(t,parent)=>para(t,parent));return}
   }
  }

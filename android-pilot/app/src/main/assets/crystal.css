@@ -25,7 +25,7 @@ html[data-theme=light] body>header,html[data-theme=light] .chat-bar { background
  .home-course-grid,.home-courses { grid-template-columns:repeat(3,minmax(0,1fr)); }
  .ch-sections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
  .ch-sections h2 { grid-column:1/-1; }
- .chat-reader .chat-reply p { max-inline-size:74ch; }
+ .chat-reader .chat-reply p { max-inline-size:none; }
  .chat-reader .chat-reply .katex-display { max-inline-size:100%; }
 }
 @media (prefers-reduced-motion:reduce) { .practice-calculator button { transition:none; } }
@@ -120,7 +120,7 @@ html[data-theme=dark] .notes-themed[data-notes-kind=gradient] .notes-bg-piece {
  .chat-reader .chat-user { display:none; }
  .chat-reader .chat-bar .studio-navigation { flex:0 1 clamp(220px,27vw,420px); }
  .chat-reader .chat-reply { font-size:clamp(1rem,1.35vw,1.15rem); }
- .chat-reader .chat-reply p { max-inline-size:88ch; }
+ .chat-reader .chat-reply p { max-inline-size:none; }
 }
 main.practice-reading .practice-split {
  width:auto; min-width:0; margin-inline:calc(-1 * clamp(14px,4vw,28px));
@@ -394,4 +394,13 @@ html[data-theme] .chat-reader [data-gallery=figure] svg:not(.katex *) text {
  html .sim .sim-panel .tool-outputs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 10px}
  html .sim :is(label,.tool-outputs,.sim-outputs){overflow-wrap:anywhere}
  .sim .sim-body{gap:7px}
+}
+
+/* Reading content follows the available landscape column, not a portrait measure.
+   Keep intrinsic gallery and PDF sizing; only text and reading shells expand. */
+@media (orientation:landscape) {
+ .chat-reader :is(.chat-thread,.notes-reading-column,.chat-reply,.studio-topic,.studio-stream) { min-inline-size:0; max-inline-size:none; }
+ .chat-reader .chat-reply :is(p,ul,ol,blockquote,h1,h2,h3,h4) { max-inline-size:none; }
+ .chat-reader .chat-reply :is(.notes-math,.notes-table,.equation,.pyl-table) { max-inline-size:100%; overflow-x:auto; }
+ body > main[data-page="Tutorials"], body > main[data-page="Formula sheets"], body > main:is(.practice-reading,.practice-studio) { max-inline-size:none; min-inline-size:0; }
 }

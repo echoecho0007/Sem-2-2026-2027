@@ -4,6 +4,7 @@
 // Tools are matched to the ChatGPT tool descriptions by title + description.
 import {setHtmlLabel,setSvgLabel} from './scientific-labels.mjs';
 import {extraSpecs,overrideFor,pen,drawChain} from './notes-tools-extra.mjs';
+import {aml2060Models} from './aml2060-models.mjs';
 const C=['#22D3EE','#FBBF24','#F472B6','#4ADE80','#A78BFA','#F87171','#60A5FA','#FB923C'];
 const f3=(x,d=3)=>!Number.isFinite(x)?'—':Math.abs(x)>=1e5||(Math.abs(x)<1e-3&&x!==0)?x.toExponential(2):(+x.toFixed(d)).toString();
 const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -276,7 +277,7 @@ export const specs={
   plot:p=>({x:'x (cm)',y:'y (cm)',xr:[-25,25],yr:[-30,30],series:[{name:'plate',color:'#64748B',points:[[-20,-25],[20,-25],[20,25],[-20,25],[-20,-25]]},{name:'COP',color:C[1],dots:true,points:[[-p.My/p.Fz*100,p.Mx/p.Fz*100]]}]})},
  sampling:{title:'Sampling and aliasing',params:[P('f','Signal frequency',0.5,50,0.1,7,'Hz'),P('fs','Sampling rate',2,100,0.5,10,'Hz')],
   out:p=>{const k=Math.round(p.f/p.fs),fa=Math.abs(p.f-k*p.fs);return[['Nyquist frequency',f3(p.fs/2,2)+' Hz'],['Apparent (aliased) frequency',f3(fa,3)+' Hz'],['Aliasing?',p.f>p.fs/2?'Yes':'No']]},
-  plot:p=>{const k=Math.round(p.f/p.fs),fa=p.f-k*p.fs;return{x:'t (s)',y:'',yr:[-1.3,1.3],series:[fn(t=>Math.sin(2*Math.PI*p.f*t),0,1,'true signal',C[0],800),fn(t=>Math.sin(2*Math.PI*fa*t),0,1,'alias',C[2],300),{name:'samples',color:C[1],dots:true,points:range(0,1,Math.round(p.fs)).map(t=>[t,Math.sin(2*Math.PI*p.f*t)])}]}}},
+  plot:p=>{const k=Math.round(p.f/p.fs),fa=p.f-k*p.fs;return{x:'t (s)',y:'',yr:[-1.3,1.3],series:[fn(t=>Math.sin(2*Math.PI*p.f*t),0,1,'true signal',C[0],800),fn(t=>Math.sin(2*Math.PI*fa*t),0,1,'alias',C[2],300),{name:'samples',color:C[1],dots:true,points:Array.from({length:Math.floor(p.fs)+1},(_,i)=>{const t=i/p.fs;return[t,Math.sin(2*Math.PI*p.f*t)]})}]}}},
  lowpass:{title:'Low-pass filter response',params:[P('fc','Cut-off frequency f_c',0.5,100,0.5,6,'Hz'),P('n','Filter order (Butterworth)',1,8,1,2),P('f','Signal frequency',0.1,200,0.1,10,'Hz'),P('R','R (for RC)',100,100000,100,10000,'Ω'),P('Cn','C (for RC)',1,10000,1,100,'nF')],
   out:p=>{const g=1/Math.sqrt(1+(p.f/p.fc)**(2*p.n));return[['Gain at f',f3(g,4)],['Attenuation',f3(20*Math.log10(g),2)+' dB'],['RC cut-off 1/(2πRC)',f3(1/(2*Math.PI*p.R*p.Cn*1e-9),2)+' Hz'],['Roll-off',20*p.n+' dB/decade']]},
   plot:p=>({x:'log₁₀ f (Hz)',y:'gain (dB)',series:[fn(lg=>20*Math.log10(1/Math.sqrt(1+(10**lg/p.fc)**(2*p.n))),-1,2.5,'|H(f)|',C[0]),fn(()=>-3,-1,2.5,'−3 dB',C[1],2)]})},
@@ -314,8 +315,8 @@ export const specs={
   out:p=>[['Decibels',f3((p.kind.startsWith('Amp')?20:10)*Math.log10(p.r),3)+' dB'],['Binary',Math.round(p.dec).toString(2)],['Hexadecimal',Math.round(p.dec).toString(16).toUpperCase()]],
   plot:p=>({x:'log₁₀ ratio',y:'dB',series:[fn(lg=>20*lg,-3,3,'amplitude',C[0]),fn(lg=>10*lg,-3,3,'power',C[2])]})},
  transmitter:{title:'4–20 mA transmitter scaling',params:[P('lo','Range minimum',-100,100,1,0),P('hi','Range maximum',1,1000,1,100),P('x','Measured value',-100,1000,0.5,40)],
-  out:p=>{const I=4+16*(p.x-p.lo)/(p.hi-p.lo);return[['Loop current',f3(I,3)+' mA'],['Status',I<3.8?'below range / fault':I>20.5?'over range':'normal'],['Live zero','4 mA distinguishes zero from a broken loop']]},
-  plot:p=>({x:'measured value',y:'current (mA)',series:[fn(x=>4+16*(x-p.lo)/(p.hi-p.lo),p.lo,p.hi,'I(x)',C[0]),{name:'reading',color:C[1],dots:true,points:[[p.x,4+16*(p.x-p.lo)/(p.hi-p.lo)]]}]})},
+  out:p=>{if(p.hi<=p.lo)return[['Invalid range','Upper limit must exceed lower limit.']];const I=4+16*(p.x-p.lo)/(p.hi-p.lo);return[['Loop current',f3(I,3)+' mA'],['Status',I<3.8?'below range / fault':I>20.5?'over range':'normal'],['Live zero','4 mA distinguishes zero from a broken loop']]},
+  plot:p=>p.hi<=p.lo?null:({x:'measured value',y:'current (mA)',series:[fn(x=>4+16*(x-p.lo)/(p.hi-p.lo),p.lo,p.hi,'I(x)',C[0]),{name:'reading',color:C[1],dots:true,points:[[p.x,4+16*(p.x-p.lo)/(p.hi-p.lo)]]}]})},
  manometer:{title:'Manometer and pressure conversion',params:[P('rhom','Manometer fluid density',500,14000,10,13600,'kg/m³'),P('rho','Process fluid density',0,1500,1,1000,'kg/m³'),P('h','Reading h',0,1000,1,100,'mm'),P('patm','Atmospheric pressure',80,110,0.1,101.3,'kPa')],
   out:p=>{const dp=(p.rhom-p.rho)*9.81*p.h/1000;return[['ΔP = (ρ_m − ρ)gh',f3(dp,1)+' Pa = '+f3(dp/1000,3)+' kPa'],['Gauge → absolute',f3(p.patm+dp/1000,3)+' kPa(abs)'],['In mmHg',f3(dp/133.322,2)],['In bar',f3(dp/1e5,5)]]},
   plot:p=>({x:'reading h (mm)',y:'ΔP (kPa)',series:[fn(h=>(p.rhom-p.rho)*9.81*h/1e6,0,1000,'ΔP(h)',C[0])]})},
@@ -471,10 +472,10 @@ export const specs={
   out:p=>{const w=2*Math.PI*p.f;return[['Angular frequency ω = 2πf',f3(w,3)+' rad/s'],['Peak velocity ωA',f3(w*p.A,3)+' mm/s'],['Peak acceleration ω²A',f3(w*w*p.A,3)+' mm/s²'],['Peak acceleration',f3(w*w*p.A/9810,4)+' g']]},
   plot:p=>{const w=2*Math.PI*p.f,T=1/p.f;return{x:'t (s)',y:'normalised (1 = peak)',yr:[-1.4,1.4],series:[fn(t=>Math.sin(w*t),0,2*T,'x/A (disp.)',C[0],300),fn(t=>Math.cos(w*t),0,2*T,'v/ωA (vel.)',C[1],300),fn(t=>-Math.sin(w*t),0,2*T,'−a/ω²A (accel.)',C[2],300)]}}},
  pneumaticGauge:{title:'Pneumatic back-pressure gauge',params:[P('Ps','Supply pressure Ps',1,500,1,100,'kPa'),P('Pb','Back pressure Pb',0,500,1,60,'kPa')],
-  out:p=>{if(p.Ps<=0)return[['Supply pressure must be positive','—']];const r=p.Pb/p.Ps;return[['Pressure ratio Pb/Ps',f3(r,4)],['Back pressure Pb',f3(p.Pb)+' kPa'],['Supply pressure Ps',f3(p.Ps)+' kPa'],['Pressure drop Ps − Pb',f3(p.Ps-p.Pb,1)+' kPa']]},
-  plot:p=>{if(p.Ps<=0)return null;return{x:'Pb (kPa)',y:'Pb/Ps',yr:[0,1],series:[fn(pb=>pb/p.Ps,0,p.Ps,'Pb/Ps',C[0]),{name:'current',color:C[1],dots:true,points:[[p.Pb,p.Pb/p.Ps]]}]}}},
+  out:p=>{if(p.Ps<=0||p.Pb>p.Ps)return[['Invalid pressure','Back pressure must not exceed positive supply pressure.']];const r=p.Pb/p.Ps;return[['Pressure ratio Pb/Ps',f3(r,4)],['Back pressure Pb',f3(p.Pb)+' kPa'],['Supply pressure Ps',f3(p.Ps)+' kPa'],['Pressure drop Ps − Pb',f3(p.Ps-p.Pb,1)+' kPa']]},
+  plot:p=>{if(p.Ps<=0||p.Pb>p.Ps)return null;return{x:'Pb (kPa)',y:'Pb/Ps',yr:[0,1],series:[fn(pb=>pb/p.Ps,0,p.Ps,'Pb/Ps',C[0]),{name:'current',color:C[1],dots:true,points:[[p.Pb,p.Pb/p.Ps]]}]}}},
  torsionMeter:{title:'Torsion meter — shaft torque from angular twist',params:[P('G','Shear modulus G',10,250,1,80,'GPa'),P('L','Gauge length L',0.01,1,0.01,0.3,'m'),P('theta','Twist angle θ',0.01,15,0.01,0.5,'°'),P('ro','Outer radius rₒ',1,200,0.5,20,'mm'),P('ri','Inner radius rᵢ (0 = solid)',0,199,0.5,0,'mm')],
-  out:p=>{const ro=p.ro/1000,ri=Math.min(p.ri,p.ro-0.5)/1000,G=p.G*1e9,th=p.theta*Math.PI/180;const J=Math.PI/2*(Math.pow(ro,4)-Math.pow(ri,4));const T=G*J*th/p.L;return[['Polar moment J = π(rₒ⁴ − rᵢ⁴)/2',f3(J*1e9,4)+' mm⁴'],['Torque T = GJθ/L',f3(T,3)+' N·m'],['Shear stress at rₒ: Trₒ/J',f3(T*ro/J/1e6,3)+' MPa']]},
+  out:p=>{const ro=p.ro/1000,ri=Math.min(p.ri,p.ro-0.5)/1000,G=p.G*1e9,th=p.theta*Math.PI/180;const J=Math.PI/2*(Math.pow(ro,4)-Math.pow(ri,4));const T=G*J*th/p.L;return[['Polar moment J = π(rₒ⁴ − rᵢ⁴)/2',f3(J*1e12,4)+' mm⁴'],['Torque T = GJθ/L',f3(T,3)+' N·m'],['Shear stress at rₒ: Trₒ/J',f3(T*ro/J/1e6,3)+' MPa']]},
   plot:p=>{const ro=p.ro/1000,ri=Math.min(p.ri,p.ro-0.5)/1000,G=p.G*1e9,J=Math.PI/2*(Math.pow(ro,4)-Math.pow(ri,4));return{x:'θ (°)',y:'T (N·m)',series:[fn(th=>G*J*(th*Math.PI/180)/p.L,0,15,'T(θ)',C[0]),{name:'current',color:C[1],dots:true,points:[[p.theta,G*J*(p.theta*Math.PI/180)/p.L]]}]}}},
  pressureSelect:{title:'Pressure measurement instrument selection',textOnly:true,params:[S('range','Pressure range',['< 1 Pa (high vacuum)','1 Pa – 1 kPa (low pressure)','1 kPa – 1 MPa (process)','> 1 MPa (high pressure)']),S('medium','Fluid medium',['Gas (clean)','Liquid','Corrosive or aggressive','Vacuum / special'])],
   out:p=>{const tbl={'< 1 Pa (high vacuum)':{'Gas (clean)':'Ionisation gauge','Liquid':'McLeod gauge','Corrosive or aggressive':'Ionisation gauge (metal envelope)','Vacuum / special':'McLeod gauge or Pirani (> 10⁻⁵ mmHg)'},'1 Pa – 1 kPa (low pressure)':{'Gas (clean)':'Pirani gauge','Liquid':'Capacitance manometer','Corrosive or aggressive':'Capacitance manometer','Vacuum / special':'Pirani gauge'},'1 kPa – 1 MPa (process)':{'Gas (clean)':'Bourdon tube or dead-weight tester','Liquid':'Bourdon tube or diaphragm gauge','Corrosive or aggressive':'Sealed diaphragm transducer','Vacuum / special':'Differential pressure transducer'},'> 1 MPa (high pressure)':{'Gas (clean)':'Dead-weight tester or Bourdon tube','Liquid':'Strain-gauge transducer','Corrosive or aggressive':'Strain-gauge transducer (flush)','Vacuum / special':'Not applicable'}};return[['Recommended instrument',tbl[p.range]?.[p.medium]??'—'],['Pressure range',p.range],['Medium',p.medium]]},
@@ -593,7 +594,7 @@ const RULES=[
  [/centre of pressure|force plate/i,'cop'],[/joint (angle|kinematics)|inverse kinematics|joint-angle/i,'inverseDynamics'],[/model validation/i,'regression'],
  [/heat/i,'heatRod'],[/probability|distribution/i,'normal'],
 ];
-Object.assign(specs,extraSpecs);
+Object.assign(specs,extraSpecs,aml2060Models);
 specs.functionalElements.draw=(d,p)=>drawChain(d,specs.functionalElements.out(p));
 specs.functionalElements.plot=()=>null;
 // Some imported descriptions carry instructions addressed to whoever builds the tool
@@ -634,20 +635,22 @@ function drawPlot(svg,spec,width=360,height=220){
  if(!(x1>x0)){x0-=1;x1+=1}if(!(y1>y0)){y0-=1;y1+=1}const pad=(y1-y0)*0.06;if(!spec.yr){y1+=pad;if(y0<0)y0-=pad}
  const tickText=v=>Math.abs(v)>=1e4||(Math.abs(v)<1e-2&&v)?v.toExponential(1):String(+v.toPrecision(4));
  m.l=Math.max(40,24+6*Math.max(0,...plotTicks(y0,y1).map(v=>tickText(v).length)));const W=width-m.l-m.r;
- const X=x=>m.l+(x-x0)/(x1-x0)*W,Y=y=>m.t+H-(Math.max(y0,Math.min(y1,y))-y0)/(y1-y0)*H;
+ const X=x=>m.l+(x-x0)/(x1-x0)*W,Y=y=>m.t+H-(y-y0)/(y1-y0)*H;
  mk('rect',{x:m.l,y:m.t,width:W,height:H,fill:'#05070c',stroke:'#1f2937'});
  for(const v of spec.xTicks??plotTicks(x0,x1)){mk('line',{x1:X(v),x2:X(v),y1:m.t,y2:m.t+H,stroke:'#111827'});const t=mk('text',{x:X(v),y:height-22,fill:'#94a3b8','font-size':10,'text-anchor':'middle'});t.textContent=+v.toPrecision(4)}
  for(const v of spec.yTicks??plotTicks(y0,y1)){mk('line',{x1:m.l,x2:m.l+W,y1:Y(v),y2:Y(v),stroke:'#111827'});const t=mk('text',{x:m.l-4,y:Y(v)+3,fill:'#94a3b8','font-size':10,'text-anchor':'end'});t.textContent=Math.abs(v)>=1e4||(Math.abs(v)<1e-2&&v)?v.toExponential(1):+v.toPrecision(4)}
  if(x0<0&&x1>0)mk('line',{x1:X(0),x2:X(0),y1:m.t,y2:m.t+H,stroke:'#334155'});if(y0<0&&y1>0)mk('line',{x1:m.l,x2:m.l+W,y1:Y(0),y2:Y(0),stroke:'#334155'});
  const lab=(s,x,y,anchor='middle',rot)=>{if(!s)return;const t=mk('text',{x,y,fill:'#cbd5e1','font-size':10.5,'text-anchor':anchor,...(rot?{transform:`rotate(-90 ${x} ${y})`}:{})});setSvgLabel(t,s)};
  lab(spec.x,m.l+W/2,height-6);lab(spec.y,11,m.t+H/2,'middle',true);
- if(spec.heat){const {nx,ny,f,min,max}=spec.heat;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=x0+(i+0.5)/nx*(x1-x0),y=y0+(j+0.5)/ny*(y1-y0),v=Math.max(0,Math.min(1,(f(x,y)-min)/(max-min)));const r=Math.round(255*Math.min(1,v*1.8)),g=Math.round(255*Math.max(0,Math.min(1,v*1.6-0.4))),b=Math.round(255*Math.max(0,0.6-v));mk('rect',{x:X(x0+i/nx*(x1-x0)),y:Y(y0+(j+1)/ny*(y1-y0)),width:W/nx+0.5,height:H/ny+0.5,fill:`rgb(${r},${g},${b})`})}}
- if(spec.segments)for(const [[a,b],[c,d]] of spec.segments.list)mk('line',{x1:X(a),y1:Y(b),x2:X(c),y2:Y(d),stroke:spec.segments.color,'stroke-width':1.2});
+ const plot=mk('svg',{x:m.l,y:m.t,width:W,height:H,viewBox:`${m.l} ${m.t} ${W} ${H}`,overflow:'hidden'});
+ const draw=(tag,attrs)=>mk(tag,attrs,plot);
+ if(spec.heat){const {nx,ny,f,min,max}=spec.heat;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=x0+(i+0.5)/nx*(x1-x0),y=y0+(j+0.5)/ny*(y1-y0),v=Math.max(0,Math.min(1,(f(x,y)-min)/(max-min)));const r=Math.round(255*Math.min(1,v*1.8)),g=Math.round(255*Math.max(0,Math.min(1,v*1.6-0.4))),b=Math.round(255*Math.max(0,0.6-v));draw('rect',{x:X(x0+i/nx*(x1-x0)),y:Y(y0+(j+1)/ny*(y1-y0)),width:W/nx+0.5,height:H/ny+0.5,fill:`rgb(${r},${g},${b})`})}}
+ if(spec.segments)for(const [[a,b],[c,d]] of spec.segments.list)draw('line',{x1:X(a),y1:Y(b),x2:X(c),y2:Y(d),stroke:spec.segments.color,'stroke-width':1.2});
  for(const s of spec.series??[]){const pts=s.points.filter(([x,y])=>Number.isFinite(x)&&Number.isFinite(y));if(!pts.length)continue;
-  if(s.bars){const bw=Math.max(2,Math.min(28,W/Math.max(1,(x1-x0))*0.7));for(const [x,y] of pts)mk('rect',{x:X(x)-bw/2,y:Math.min(Y(y),Y(0)),width:bw,height:Math.abs(Y(0)-Y(y)),fill:s.color,opacity:0.85})}
-  else if(s.dots){for(const [x,y] of pts)mk('circle',{cx:X(x),cy:Y(y),r:s.small?1.6:3.4,fill:s.color})}
-  else if(s.fill){mk('path',{d:`M${X(pts[0][0])},${Y(0)}`+pts.map(([x,y])=>`L${X(x)},${Y(y)}`).join('')+`L${X(pts.at(-1)[0])},${Y(0)}Z`,fill:s.color,stroke:'none'})}
-  else mk('path',{d:pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)).join(''),fill:'none',stroke:s.color,'stroke-width':s.thick?6:2,'stroke-linecap':'round','stroke-linejoin':'round',...(s.faint?{'stroke-width':1.1,opacity:.7}:{}),...(s.dash?{'stroke-dasharray':'5 4'}:{})});
+  if(s.bars){const bw=Math.max(2,Math.min(28,W/Math.max(1,(x1-x0))*0.7));for(const [x,y] of pts)draw('rect',{x:X(x)-bw/2,y:Math.min(Y(y),Y(0)),width:bw,height:Math.abs(Y(0)-Y(y)),fill:s.color,opacity:0.85})}
+  else if(s.dots){for(const [x,y] of pts)draw('circle',{cx:X(x),cy:Y(y),r:s.small?1.6:3.4,fill:s.color})}
+  else if(s.fill){draw('path',{d:`M${X(pts[0][0])},${Y(0)}`+pts.map(([x,y])=>`L${X(x)},${Y(y)}`).join('')+`L${X(pts.at(-1)[0])},${Y(0)}Z`,fill:s.color,stroke:'none'})}
+  else draw('path',{d:pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)).join(''),fill:'none',stroke:s.color,'stroke-width':s.thick?6:2,'stroke-linecap':'round','stroke-linejoin':'round',...(s.faint?{'stroke-width':1.1,opacity:.7}:{}),...(s.dash?{'stroke-dasharray':'5 4'}:{})});
   }
  for(const {s,x,y} of keys){mk('rect',{x,y:y-4,width:12,height:3,fill:s.color.slice(0,7)});const t=mk('text',{x:x+16,y,fill:'var(--gallery-ink,#e2e8f0)','font-size':10});setSvgLabel(t,s.name)}
 }
@@ -655,14 +658,15 @@ function drawPlot(svg,spec,width=360,height=220){
 export function resolveToolId(block){
  // Revision models are explicit. Exact titles can correct obsolete imported assignments.
  const explicit=Object.hasOwn(specs,block.toolId)?block.toolId:null;
- if(explicit?.startsWith('rev'))return explicit;
+ if(explicit?.startsWith('rev')||explicit?.startsWith('aml'))return explicit;
  return overrideFor(block.title)??explicit??matchTool(block.title,(block.description??[]).join(' '));
 }
 
 // Render one imported tool block. Returns the root element.
 export function mountTool(block,parent,e,prose){
  const id=resolveToolId(block);
- const wrap=e('figure',undefined,parent);wrap.className='notes-tool';wrap.dataset.tool=id??'unmatched';wrap.classList.add('sim');
+ const wrap=e('figure',undefined,parent);wrap.className='notes-tool';
+wrap.dataset.tool=id??'unmatched';wrap.classList.add('sim');
  const head=e('figcaption',undefined,wrap);e('small','Interactive tool',head);setHtmlLabel(e('strong',undefined,head),block.title.replace(/^\d+(\.\d+)*\.?\s+/,''));
  for(const t of block.intro??[])prose(t,wrap);
  const spec=id&&specs[id];

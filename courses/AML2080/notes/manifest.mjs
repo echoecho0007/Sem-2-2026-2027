@@ -60,7 +60,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch01-s13",
-     "title": "1.10 Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch01-s14",
@@ -123,7 +123,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch02-s09",
-     "title": "2.7 Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch02-s10",
@@ -362,7 +362,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch05-s20",
-     "title": "13. Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch05-s21",
@@ -450,7 +450,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch06-s13",
-     "title": "12. Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch06-s14",
@@ -558,7 +558,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch07-s18",
-     "title": "17. Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch07-s19",
@@ -638,7 +638,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch08-s11",
-     "title": "11. Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch08-s12",
@@ -726,7 +726,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch09-s13",
-     "title": "13. Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch09-s14",
@@ -826,7 +826,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch10-s16",
-     "title": "16. Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch10-s17",
@@ -906,7 +906,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch11-s11",
-     "title": "10. Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch11-s12",
@@ -1002,7 +1002,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch12-s15",
-     "title": "15. Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch12-s16",
@@ -1094,7 +1094,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch13-s15",
-     "title": "14. Test your understanding"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch13-s16",
@@ -1170,7 +1170,7 @@ export default {
     },
     {
      "id": "aml2080-notes-ch14-s11",
-     "title": "11. Chapter 14 MCQ quiz"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2080-notes-ch14-s12",

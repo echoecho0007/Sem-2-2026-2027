@@ -91,3 +91,23 @@ main.revision-reader .notes-math {
  padding-block: 0;
 }
 main.revision-reader .chat-reply .studio-topic { margin-block: .85rem; }
+
+/* AML2060 offline assessment: inherit the current course and device palette. */
+.notes-assessment { min-width:0; max-width:100%; box-sizing:border-box; padding:12px; }
+.notes-assessment fieldset { min-width:0; border:0; padding:0; margin:0 0 12px; }
+.notes-assessment legend { margin-bottom:8px; }
+.notes-assessment .assessment-choices label { display:flex; align-items:flex-start; gap:10px; padding:8px 0; }
+.notes-assessment .assessment-choices label p { margin:0; min-width:0; overflow-wrap:anywhere; }
+.notes-assessment input[type=radio], .notes-assessment input[type=checkbox] { flex:0 0 auto; accent-color:var(--notes-accent,#5D9CBF); }
+.notes-assessment input[type=number], .notes-assessment input:not([type]) { box-sizing:border-box; max-width:100%; }
+.notes-assessment .assessment-nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.notes-assessment .assessment-feedback { margin-top:8px; }
+
+.notes-themed[data-notes-theme=AML2060] .notes-tool figcaption small,
+.notes-themed[data-notes-theme=AML2060] .notes-tool .tool-controls output,
+.notes-themed[data-notes-theme=AML2060] .notes-tool .tool-outputs dd {color:var(--nt-secondary);}
+.notes-themed[data-notes-theme=AML2060] .notes-tool .tool-controls input[type=range] {accent-color:var(--nt-secondary);}
+.notes-themed[data-notes-theme=AML2060] .notes-tool .tool-controls {grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));}
+.notes-themed[data-notes-theme=AML2060] .notes-tool .sim-panel,
+.notes-themed[data-notes-theme=AML2060] .notes-tool .sim-graphic {min-width:0;max-width:100%;}
+html[data-theme=light] .notes-themed[data-notes-theme=AML2060] .notes-assessment {background:transparent!important;color:inherit;}

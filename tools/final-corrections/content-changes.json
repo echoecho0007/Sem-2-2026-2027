@@ -1,0 +1,4464 @@
+[
+  {
+    "id": "AH2070-001",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 1,
+    "sourceLine": 190,
+    "before": {
+      "kind": "math",
+      "sourceLine": 190,
+      "value": "W=\\int\\mathbf F\\cdot d\\mathbf xK=\\frac12mv^2"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}W=\\int\\mathbf F\\cdot d\\mathbf x\\\\ K=\\frac12mv^2\\end{gathered}",
+      "sourceLine": 190
+    }
+  },
+  {
+    "id": "AH2070-002",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 2,
+    "sourceLine": 389,
+    "before": {
+      "kind": "math",
+      "sourceLine": 389,
+      "value": "\\text{Spring:}\\quad \\sigma=E\\varepsilon\\text{Dashpot:}\\quad \\sigma=\\eta\\dot\\varepsilon"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\text{Spring: }\\sigma=E\\varepsilon\\\\ \\text{Dashpot: }\\sigma=\\eta\\dot\\varepsilon\\end{gathered}",
+      "sourceLine": 389
+    }
+  },
+  {
+    "id": "AH2070-003",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 2,
+    "sourceLine": 406,
+    "before": {
+      "kind": "math",
+      "sourceLine": 406,
+      "value": "\\sigma(t)=E\\varepsilon_0e^{-t/\\tau}\\tau=\\frac{\\eta}{E}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\sigma(t)=E\\varepsilon_0e^{-t/\\tau}\\\\ \\tau=\\frac{\\eta}{E}\\end{gathered}",
+      "sourceLine": 406
+    }
+  },
+  {
+    "id": "AH2070-004",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 3,
+    "sourceLine": 566,
+    "before": {
+      "kind": "math",
+      "sourceLine": 566,
+      "value": "F_x=T_1-\\frac{T_2+T_3}{2}F_y=\\frac{\\sqrt3}{2}(T_2-T_3)F_R=\\sqrt{F_x^2+F_y^2}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}F_x=T_1-\\frac{T_2+T_3}{2}\\\\ F_y=\\frac{\\sqrt3}{2}(T_2-T_3)\\\\ F_R=\\sqrt{F_x^2+F_y^2}\\end{gathered}",
+      "sourceLine": 566
+    }
+  },
+  {
+    "id": "AH2070-005",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 3,
+    "sourceLine": 654,
+    "before": {
+      "kind": "math",
+      "sourceLine": 654,
+      "value": "A=\\frac{ns^2}{4\\tan(\\pi/n)},\\qquad P=nsU=\\frac12(A-1)^2+\\frac12(P-P_0)^2"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}A=\\frac{ns^2}{4\\tan(\\pi/n)}\\\\ P=ns\\\\ U=\\frac12(A-1)^2+\\frac12(P-P_0)^2\\end{gathered}",
+      "sourceLine": 654
+    }
+  },
+  {
+    "id": "AH2070-006",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 4,
+    "sourceLine": 1154,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1154,
+      "value": "G'=G_\\infty+\n\\sum_iG_i\\frac{(\\omega\\tau_i)^2}\n{1+(\\omega\\tau_i)^2}G''=\\sum_iG_i\\frac{\\omega\\tau_i}\n{1+(\\omega\\tau_i)^2}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}G'=G_\\infty+\\sum_iG_i\\frac{(\\omega\\tau_i)^2}{1+(\\omega\\tau_i)^2}\\\\ G''=\\sum_iG_i\\frac{\\omega\\tau_i}{1+(\\omega\\tau_i)^2}\\end{gathered}",
+      "sourceLine": 1154
+    }
+  },
+  {
+    "id": "AH2070-007",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 5,
+    "sourceLine": 1484,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1484,
+      "value": "I=\\frac{\\pi}{4}(R_o^4-R_i^4)J_p=\\frac{\\pi}{2}(R_o^4-R_i^4)"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}I=\\frac{\\pi}{4}(R_o^4-R_i^4)\\\\ J_p=\\frac{\\pi}{2}(R_o^4-R_i^4)\\end{gathered}",
+      "sourceLine": 1484
+    }
+  },
+  {
+    "id": "AH2070-008",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 5,
+    "sourceLine": 1594,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1594,
+      "value": "l=\\sqrt{a^2+b^2-2ab\\cos\\theta}|r|=\\frac{ab\\sin\\theta}{l}|M|=F_t|r|"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}l=\\sqrt{a^2+b^2-2ab\\cos\\theta}\\\\ |r|=\\frac{|ab\\sin\\theta|}{l}\\\\ |M|=F_t|r|\\end{gathered}",
+      "sourceLine": 1594
+    }
+  },
+  {
+    "id": "AH2070-009",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 6,
+    "sourceLine": 1644,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1644,
+      "value": "\\mathbf v_B=\n\\mathbf v_A+\\boldsymbol\\omega\\times\\mathbf r_{B/A}\\mathbf a_B=\n\\mathbf a_A+\n\\boldsymbol\\alpha\\times\\mathbf r_{B/A}\n+\\boldsymbol\\omega\\times\n(\\boldsymbol\\omega\\times\\mathbf r_{B/A})"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\mathbf v_B=\\mathbf v_A+\\boldsymbol\\omega\\times\\mathbf r_{B/A}\\\\ \\mathbf a_B=\\mathbf a_A+\\boldsymbol\\alpha\\times\\mathbf r_{B/A}+\\boldsymbol\\omega\\times(\\boldsymbol\\omega\\times\\mathbf r_{B/A})\\end{gathered}",
+      "sourceLine": 1644
+    }
+  },
+  {
+    "id": "AH2070-010",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 6,
+    "sourceLine": 1911,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1911,
+      "value": "\\sum\\mathbf F=m\\mathbf a_{\\mathrm{COM}}\\sum M_{\\mathrm{COM}}=I_{\\mathrm{COM}}\\alpha"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\sum\\mathbf F=m\\mathbf a_{\\mathrm{COM}}\\\\ \\sum M_{\\mathrm{COM}}=I_{\\mathrm{COM}}\\alpha\\end{gathered}",
+      "sourceLine": 1911
+    }
+  },
+  {
+    "id": "AH2070-011",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 7,
+    "sourceLine": 2465,
+    "before": {
+      "kind": "math",
+      "sourceLine": 2465,
+      "value": "A\\propto r^2,\\qquad\nR\\propto\\frac{L}{r^4}V\\propto r^2L,\\qquad\n\\sigma_\\theta\\propto\\frac{pr}{h}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}A\\propto r^2\\\\ R\\propto L/r^4\\quad(\\text{constant viscosity})\\\\ V\\propto r^2L\\\\ \\sigma_\\theta\\propto pr/h\\quad(\\text{thin wall})\\end{gathered}",
+      "sourceLine": 2465
+    }
+  },
+  {
+    "id": "AH2070-012",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 8,
+    "sourceLine": 2509,
+    "before": {
+      "kind": "math",
+      "sourceLine": 2509,
+      "value": "\\boxed{\\tau=K\\dot\\gamma^n}\\mu_{\\mathrm{app}}=K\\dot\\gamma^{n-1}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\tau=K\\dot\\gamma^n\\\\ \\mu_{\\mathrm{app}}=K\\dot\\gamma^{n-1}\\end{gathered}",
+      "sourceLine": 2509
+    }
+  },
+  {
+    "id": "AH2070-013",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 9,
+    "sourceLine": 3012,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3012,
+      "value": "\\boxed{\nv_i\\approx\\frac{x_{i+1}-x_{i-1}}{2\\Delta t}\n}\\boxed{\na_i\\approx\n\\frac{x_{i+1}-2x_i+x_{i-1}}{\\Delta t^2}\n}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}v_i\\approx\\frac{x_{i+1}-x_{i-1}}{2\\Delta t}\\\\ a_i\\approx\\frac{x_{i+1}-2x_i+x_{i-1}}{\\Delta t^2}\\end{gathered}",
+      "sourceLine": 3012
+    }
+  },
+  {
+    "id": "AH2070-014",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 9,
+    "sourceLine": 3069,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3069,
+      "value": "\\boxed{\nx=L_1\\cos\\theta_1+\nL_2\\cos(\\theta_1+\\theta_2)\n}\\boxed{\ny=L_1\\sin\\theta_1+\nL_2\\sin(\\theta_1+\\theta_2)\n}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}x=L_1\\cos\\theta_1+L_2\\cos(\\theta_1+\\theta_2)\\\\ y=L_1\\sin\\theta_1+L_2\\sin(\\theta_1+\\theta_2)\\end{gathered}",
+      "sourceLine": 3069
+    }
+  },
+  {
+    "id": "AH2070-015",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 9,
+    "sourceLine": 3176,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3176,
+      "value": "\\mathbf F=(F_x,F_y,F_z)\\mathbf M=(M_x,M_y,M_z)"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\mathbf F=(F_x,F_y,F_z)\\\\ \\mathbf M=(M_x,M_y,M_z)\\end{gathered}",
+      "sourceLine": 3176
+    }
+  },
+  {
+    "id": "AH2070-016",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 9,
+    "sourceLine": 3180,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3180,
+      "value": "\\boxed{\nx_{\\mathrm{COP}}=-\\frac{M_y}{F_z}\n}\\boxed{\ny_{\\mathrm{COP}}=\\frac{M_x}{F_z}\n}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}x_{\\mathrm{COP}}=-M_y/F_z\\\\ y_{\\mathrm{COP}}=M_x/F_z\\quad(F_z\\ne0)\\end{gathered}",
+      "sourceLine": 3180
+    }
+  },
+  {
+    "id": "AH2070-017",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 9,
+    "sourceLine": 3218,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3218,
+      "value": "\\boxed{\\sum\\mathbf F=m\\mathbf a_{\\mathrm{COM}}}\\boxed{\\sum M_{\\mathrm{COM}}=I_{\\mathrm{COM}}\\alpha}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\sum\\mathbf F=m\\mathbf a_{\\mathrm{COM}}\\\\ \\sum M_{\\mathrm{COM}}=I_{\\mathrm{COM}}\\alpha\\end{gathered}",
+      "sourceLine": 3218
+    }
+  },
+  {
+    "id": "AH2070-018",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 9,
+    "sourceLine": 3317,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3317,
+      "value": "\\sum_i r_iF_i=M0\\leq F_i\\leq F_{i,\\max}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\sum_i r_iF_i=M\\\\ 0\\leq F_i\\leq F_{i,\\max}\\end{gathered}",
+      "sourceLine": 3317
+    }
+  },
+  {
+    "id": "AH2070-019",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 9,
+    "sourceLine": 3365,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3365,
+      "value": "\\boxed{\nF_1^*=\\frac{Mr_1}{r_1^2+r_2^2}\n}\\boxed{\nF_2^*=\\frac{Mr_2}{r_1^2+r_2^2}\n}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}F_1^*=\\frac{Mr_1}{r_1^2+r_2^2}\\\\ F_2^*=\\frac{Mr_2}{r_1^2+r_2^2}\\end{gathered}",
+      "sourceLine": 3365
+    }
+  },
+  {
+    "id": "AH2070-020",
+    "course": "AML2070",
+    "section": "short-notes",
+    "chapter": 9,
+    "sourceLine": 3392,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3392,
+      "value": "\\dot{\\mathbf q}_{n+1}\n=\\dot{\\mathbf q}_n+\\Delta t\\,\\ddot{\\mathbf q}_n\\mathbf q_{n+1}\n=\\mathbf q_n+\\Delta t\\,\\dot{\\mathbf q}_{n+1}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\dot{\\mathbf q}_{n+1}=\\dot{\\mathbf q}_n+\\Delta t\\,\\ddot{\\mathbf q}_n\\\\ \\mathbf q_{n+1}=\\mathbf q_n+\\Delta t\\,\\dot{\\mathbf q}_{n+1}\\end{gathered}",
+      "sourceLine": 3392
+    }
+  },
+  {
+    "id": "AH2070-021",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 1,
+    "sourceLine": 1333,
+    "before": {
+      "kind": "text",
+      "originalValue": "[Official Biomechanics of Movement learning resources](https://biomech.stanford.edu/?utm_source=chatgpt.com)",
+      "sourceLine": 1333,
+      "value": "[Official Biomechanics of Movement learning resources]\\(https://biomech.stanford.edu/?utm_source=chatgpt.com\\)"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Stanford Biomechanics of Movement — https://biomech.stanford.edu/",
+      "sourceLine": 1333,
+      "originalValue": "[Official Biomechanics of Movement learning resources](https://biomech.stanford.edu/?utm_source=chatgpt.com)"
+    }
+  },
+  {
+    "id": "AH2070-023",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 9,
+    "sourceLine": 18994,
+    "before": {
+      "kind": "text",
+      "originalValue": "[Official OpenSim website](https://opensim.stanford.edu/?utm_source=chatgpt.com)",
+      "sourceLine": 18994,
+      "value": "[Official OpenSim website]\\(https://opensim.stanford.edu/?utm_source=chatgpt.com\\)"
+    },
+    "after": {
+      "kind": "text",
+      "value": "OpenSim — https://opensim.stanford.edu/",
+      "sourceLine": 18994,
+      "originalValue": "[Official OpenSim website](https://opensim.stanford.edu/?utm_source=chatgpt.com)"
+    }
+  },
+  {
+    "id": "AH2070-022",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 2,
+    "sourceLine": 2014,
+    "before": {
+      "kind": "text",
+      "sourceLine": 2014,
+      "value": "![Micropipette aspiration analysis"
+    },
+    "after": {
+      "kind": "text",
+      "value": "![Micropipette aspiration analysis",
+      "sourceLine": 2014,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-022",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 2,
+    "sourceLine": 2016,
+    "before": {
+      "kind": "text",
+      "originalValue": "2R<sub>p</sub> Diameter...](https://images.openai.com/static-rsc-4/bZ5YDJzGHwWlb6Y1fwlpkUnjQVbmFqI1haRycPzBjT7183iEVlY7VhYnRulkR0ezYEPzCSpYhrnLo3xXhNAUMBnlYlPs1mDBG5OXOlB4sjWTze00yHPMIfSAFJzCXRK7ML_ZfDusW3jbcDM51_kQ8bPgpunljvsFpyhRnzpbbZ76nMF6_DAxtFXn6WpTPjce?purpose=fullsize)",
+      "sourceLine": 2016,
+      "value": "2R<sub>p</sub> Diameter...]\\(https://images.openai.com/static-rsc-4/bZ5YDJzGHwWlb6Y1fwlpkUnjQVbmFqI1haRycPzBjT7183iEVlY7VhYnRulkR0ezYEPzCSpYhrnLo3xXhNAUMBnlYlPs1mDBG5OXOlB4sjWTze00yHPMIfSAFJzCXRK7ML_ZfDusW3jbcDM51_kQ8bPgpunljvsFpyhRnzpbbZ76nMF6_DAxtFXn6WpTPjce?purpose=fullsize\\)"
+    },
+    "after": {
+      "kind": "text",
+      "value": "2R<sub>p</sub> Diameter...]\\(https://images.openai.com/static-rsc-4/bZ5YDJzGHwWlb6Y1fwlpkUnjQVbmFqI1haRycPzBjT7183iEVlY7VhYnRulkR0ezYEPzCSpYhrnLo3xXhNAUMBnlYlPs1mDBG5OXOlB4sjWTze00yHPMIfSAFJzCXRK7ML_ZfDusW3jbcDM51_kQ8bPgpunljvsFpyhRnzpbbZ76nMF6_DAxtFXn6WpTPjce?purpose=fullsize\\)",
+      "sourceLine": 2016,
+      "originalValue": "2R<sub>p</sub> Diameter...](https://images.openai.com/static-rsc-4/bZ5YDJzGHwWlb6Y1fwlpkUnjQVbmFqI1haRycPzBjT7183iEVlY7VhYnRulkR0ezYEPzCSpYhrnLo3xXhNAUMBnlYlPs1mDBG5OXOlB4sjWTze00yHPMIfSAFJzCXRK7ML_ZfDusW3jbcDM51_kQ8bPgpunljvsFpyhRnzpbbZ76nMF6_DAxtFXn6WpTPjce?purpose=fullsize)",
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-024",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 9,
+    "sourceLine": 19360,
+    "before": {
+      "kind": "text",
+      "sourceLine": 19360,
+      "value": "![Open-source pose tracking tools are playing an increasingly important role in markerless motion analysis, particularly in biomechanics, computer vision, and AI-driven human movement research."
+    },
+    "after": {
+      "kind": "text",
+      "value": "![Open-source pose tracking tools are playing an increasingly important role in markerless motion analysis, particularly in biomechanics, computer vision, and AI-driven human movement research.",
+      "sourceLine": 19360,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-024",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 9,
+    "sourceLine": 19362,
+    "before": {
+      "kind": "text",
+      "originalValue": "Below… | Movement AI Solutions](https://images.openai.com/static-rsc-4/FXYr7puTxiQRYE6nw-8cHXWvwnDB1vxYzWuKtHFh3O3AVZXWU6TKKMD9OhVn-2vgFSLpCYgfaZC56YJAp-WWBg3SWbvkSlwzyuwMRTHqEj8mItigbJYjYPVvdAAzVxL3AW3WqscKkQjKFrJXaWlaZydU_iQLbSmqwoo1d3hkNWQVJorSgvlVUuFZgPJ2dmC3?purpose=fullsize)",
+      "sourceLine": 19362,
+      "value": "Below… | Movement AI Solutions]\\(https://images.openai.com/static-rsc-4/FXYr7puTxiQRYE6nw-8cHXWvwnDB1vxYzWuKtHFh3O3AVZXWU6TKKMD9OhVn-2vgFSLpCYgfaZC56YJAp-WWBg3SWbvkSlwzyuwMRTHqEj8mItigbJYjYPVvdAAzVxL3AW3WqscKkQjKFrJXaWlaZydU_iQLbSmqwoo1d3hkNWQVJorSgvlVUuFZgPJ2dmC3?purpose=fullsize\\)"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Below… | Movement AI Solutions]\\(https://images.openai.com/static-rsc-4/FXYr7puTxiQRYE6nw-8cHXWvwnDB1vxYzWuKtHFh3O3AVZXWU6TKKMD9OhVn-2vgFSLpCYgfaZC56YJAp-WWBg3SWbvkSlwzyuwMRTHqEj8mItigbJYjYPVvdAAzVxL3AW3WqscKkQjKFrJXaWlaZydU_iQLbSmqwoo1d3hkNWQVJorSgvlVUuFZgPJ2dmC3?purpose=fullsize\\)",
+      "sourceLine": 19362,
+      "originalValue": "Below… | Movement AI Solutions](https://images.openai.com/static-rsc-4/FXYr7puTxiQRYE6nw-8cHXWvwnDB1vxYzWuKtHFh3O3AVZXWU6TKKMD9OhVn-2vgFSLpCYgfaZC56YJAp-WWBg3SWbvkSlwzyuwMRTHqEj8mItigbJYjYPVvdAAzVxL3AW3WqscKkQjKFrJXaWlaZydU_iQLbSmqwoo1d3hkNWQVJorSgvlVUuFZgPJ2dmC3?purpose=fullsize)",
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-034",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 2,
+    "sourceLine": 3250,
+    "before": {
+      "artifact": "widget-snapshot",
+      "kind": "text",
+      "sourceLine": 3250,
+      "value": "Reset experiment"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset experiment",
+      "sourceLine": 3250,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-035",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 3,
+    "sourceLine": 4400,
+    "before": {
+      "artifact": "ui-label",
+      "kind": "text",
+      "sourceLine": 4400,
+      "value": "Reset experiment"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset experiment",
+      "sourceLine": 4400,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-036",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 3,
+    "sourceLine": 4621,
+    "before": {
+      "artifact": "widget-snapshot",
+      "kind": "text",
+      "sourceLine": 4621,
+      "value": "Reset experiment"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset experiment",
+      "sourceLine": 4621,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-037",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 3,
+    "sourceLine": 5206,
+    "before": {
+      "artifact": "widget-snapshot",
+      "kind": "text",
+      "sourceLine": 5206,
+      "value": "Reset experiment"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset experiment",
+      "sourceLine": 5206,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-038",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 3,
+    "sourceLine": 5714,
+    "before": {
+      "kind": "text",
+      "sourceLine": 5714,
+      "value": "3 of 9 chapters completed · 33.3%"
+    },
+    "after": {
+      "kind": "text",
+      "value": "3 of 9 chapters completed · 33.3%",
+      "sourceLine": 5714,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-039",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 6,
+    "sourceLine": 11833,
+    "before": {
+      "kind": "text",
+      "sourceLine": 11833,
+      "value": "Reset checklist"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset checklist",
+      "sourceLine": 11833,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-040",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 7,
+    "sourceLine": 14308,
+    "before": {
+      "kind": "text",
+      "sourceLine": 14308,
+      "value": "Reset checklist"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset checklist",
+      "sourceLine": 14308,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-041",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 7613,
+    "before": {
+      "kind": "text",
+      "sourceLine": 7613,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 7613,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-042",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 8027,
+    "before": {
+      "kind": "text",
+      "sourceLine": 8027,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 8027,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-043",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 8315,
+    "before": {
+      "kind": "text",
+      "sourceLine": 8315,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 8315,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-044",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 8910,
+    "before": {
+      "kind": "text",
+      "sourceLine": 8910,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 8910,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-045",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 9167,
+    "before": {
+      "kind": "text",
+      "sourceLine": 9167,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 9167,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-046",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 9311,
+    "before": {
+      "kind": "text",
+      "sourceLine": 9311,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 9311,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-047",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 9634,
+    "before": {
+      "kind": "text",
+      "sourceLine": 9634,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 9634,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-048",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 9674,
+    "before": {
+      "kind": "text",
+      "sourceLine": 9674,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 9674,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-049",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 9683,
+    "before": {
+      "kind": "text",
+      "sourceLine": 9683,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 9683,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-050",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 9730,
+    "before": {
+      "kind": "text",
+      "sourceLine": 9730,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 9730,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-051",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 9749,
+    "before": {
+      "kind": "text",
+      "sourceLine": 9749,
+      "value": "---"
+    },
+    "after": {
+      "kind": "text",
+      "value": "---",
+      "sourceLine": 9749,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AH2070-052",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 3,
+    "sourceLine": 5076,
+    "before": {
+      "kind": "math",
+      "sourceLine": 5076,
+      "value": "w''=-q^2ww''''=q^4w"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}w''=-q^2w\\\\ w''''=q^4w\\end{gathered}",
+      "sourceLine": 5076
+    }
+  },
+  {
+    "id": "AH2070-053",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 6,
+    "sourceLine": 11499,
+    "before": {
+      "kind": "math",
+      "sourceLine": 11499,
+      "value": "v=\\frac{120(0.7)}{60}.\\boxed{v=1.4\\text{ m/s}}.L_{\\mathrm{stride}}=2(0.7).\\boxed{L_{\\mathrm{stride}}=1.4\\text{ m}}.T_{\\mathrm{stride}}=\\frac{120}{120}.\\boxed{T_{\\mathrm{stride}}=1\\text{ s}}."
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}v=\\frac{120(0.7)}{60}=1.4\\ \\mathrm{m/s}\\\\ L_{\\mathrm{stride}}=2(0.7)=1.4\\ \\mathrm m\\\\ T_{\\mathrm{stride}}=\\frac{120}{120}=1\\ \\mathrm s\\end{gathered}",
+      "sourceLine": 11499
+    }
+  },
+  {
+    "id": "AH2070-054",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 9,
+    "sourceLine": 17961,
+    "before": {
+      "kind": "math",
+      "sourceLine": 17961,
+      "value": "x(t+h)=x(t)+hx'(t)+ \\frac{h^2}{2}x''(t)+ \\frac{h^3}{6}x'''(t)+\\cdots x(t-h)=x(t)-hx'(t)+ \\frac{h^2}{2}x''(t)- \\frac{h^3}{6}x'''(t)+\\cdots"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}x(t+h)=x(t)+hx'(t)+\\frac{h^2}{2}x''(t)+\\frac{h^3}{6}x'''(t)+\\cdots\\\\ x(t-h)=x(t)-hx'(t)+\\frac{h^2}{2}x''(t)-\\frac{h^3}{6}x'''(t)+\\cdots\\end{gathered}",
+      "sourceLine": 17961
+    }
+  },
+  {
+    "id": "AH2070-055",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 9,
+    "sourceLine": 18188,
+    "before": {
+      "kind": "math",
+      "sourceLine": 18188,
+      "value": "M_x=y_{\\mathrm{COP}}F_zM_y=-x_{\\mathrm{COP}}F_z"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}M_x=y_{\\mathrm{COP}}F_z\\\\ M_y=-x_{\\mathrm{COP}}F_z\\end{gathered}",
+      "sourceLine": 18188
+    }
+  },
+  {
+    "id": "AH2070-056",
+    "course": "AML2070",
+    "section": "notes",
+    "chapter": 9,
+    "sourceLine": 19614,
+    "before": {
+      "kind": "math",
+      "sourceLine": 19614,
+      "value": "x_{\\mathrm{COP}}=-\\frac{-70}{700}y_{\\mathrm{COP}}=\\frac{35}{700}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}x_{\\mathrm{COP}}=-\\frac{-70}{700}=0.10\\ \\mathrm m\\\\ y_{\\mathrm{COP}}=\\frac{35}{700}=0.05\\ \\mathrm m\\end{gathered}",
+      "sourceLine": 19614
+    }
+  },
+  {
+    "id": "AML2080-001",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 1,
+    "sourceLine": 142,
+    "before": {
+      "kind": "bullet",
+      "sourceLine": 142,
+      "value": "Thermal conductivity"
+    },
+    "after": {
+      "kind": "bullet",
+      "value": "Thermal conductivity \\(k=0.5\\ \\mathrm{W/(m\\cdot K)}\\)",
+      "sourceLine": 142
+    }
+  },
+  {
+    "id": "AML2080-002",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 1,
+    "sourceLine": 144,
+    "before": {
+      "kind": "bullet",
+      "sourceLine": 144,
+      "value": "Area"
+    },
+    "after": {
+      "kind": "bullet",
+      "value": "Area \\(A=2\\ \\mathrm{m^2}\\)",
+      "sourceLine": 144
+    }
+  },
+  {
+    "id": "AML2080-003",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 1,
+    "sourceLine": 146,
+    "before": {
+      "kind": "bullet",
+      "sourceLine": 146,
+      "value": "Thickness"
+    },
+    "after": {
+      "kind": "bullet",
+      "value": "Thickness \\(L=0.1\\ \\mathrm m\\)",
+      "sourceLine": 146
+    }
+  },
+  {
+    "id": "AML2080-004",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 1,
+    "sourceLine": 148,
+    "before": {
+      "kind": "bullet",
+      "sourceLine": 148,
+      "value": "Temperature difference"
+    },
+    "after": {
+      "kind": "bullet",
+      "value": "Temperature difference \\(\\Delta T=60\\ \\mathrm K\\)",
+      "sourceLine": 148
+    }
+  },
+  {
+    "id": "AML2080-005",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 1,
+    "sourceLine": 194,
+    "before": {
+      "kind": "text",
+      "sourceLine": 194,
+      "value": "The value of depends on the fluid, flow conditions, surface geometry and other factors."
+    },
+    "after": {
+      "kind": "text",
+      "value": "The value of \\(h\\) depends on the fluid, flow conditions, surface geometry and other factors.",
+      "sourceLine": 194
+    }
+  },
+  {
+    "id": "AML2080-006",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 1,
+    "sourceLine": 620,
+    "before": {
+      "kind": "text",
+      "sourceLine": 620,
+      "value": "The value of must be known or determined using an appropriate convection analysis or correlation. It cannot be calculated from the temperatures alone."
+    },
+    "after": {
+      "kind": "text",
+      "value": "The value of \\(h\\) must be known or determined using an appropriate convection analysis or correlation. It cannot be calculated from the temperatures alone.",
+      "sourceLine": 620
+    }
+  },
+  {
+    "id": "AML2080-061",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 1,
+    "sourceLine": 552,
+    "before": {
+      "kind": "text",
+      "sourceLine": 552,
+      "value": "Do not substitute directly into the Stefan–Boltzmann equation."
+    },
+    "after": {
+      "kind": "text",
+      "value": "Do not substitute temperatures expressed in degrees Celsius directly into the Stefan–Boltzmann equation. Convert them to absolute temperatures in kelvin first.",
+      "sourceLine": 552
+    }
+  },
+  {
+    "id": "AML2080-047",
+    "course": "AML2080",
+    "section": "short-notes",
+    "chapter": 3,
+    "sourceLine": 200,
+    "before": {
+      "kind": "math",
+      "sourceLine": 200,
+      "value": "R_{\\mathrm{total}}=R_1+R_2+R_3\\dot Q=\\frac{T_{\\mathrm{hot}}-T_{\\mathrm{cold}}}{R_{\\mathrm{total}}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}R_{\\mathrm{total}}=R_1+R_2+R_3\\\\ \\dot Q=\\frac{T_{\\mathrm{hot}}-T_{\\mathrm{cold}}}{R_{\\mathrm{total}}}\\end{gathered}",
+      "sourceLine": 200
+    }
+  },
+  {
+    "id": "AML2080-048",
+    "course": "AML2080",
+    "section": "short-notes",
+    "chapter": 3,
+    "sourceLine": 210,
+    "before": {
+      "kind": "math",
+      "sourceLine": 210,
+      "value": "R_{\\mathrm{cyl}}=\n\\frac{\\ln(r_2/r_1)}{2\\pi kL}\\dot Q=\\frac{T_1-T_2}{R_{\\mathrm{cyl}}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}R_{\\mathrm{cyl}}=\\frac{\\ln(r_2/r_1)}{2\\pi kL}\\\\ \\dot Q=\\frac{T_1-T_2}{R_{\\mathrm{cyl}}}\\end{gathered}",
+      "sourceLine": 210
+    }
+  },
+  {
+    "id": "AML2080-049",
+    "course": "AML2080",
+    "section": "short-notes",
+    "chapter": 11,
+    "sourceLine": 1589,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1589,
+      "value": "C_h=\\dot m_hc_{p,h}C_c=\\dot m_cc_{p,c}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}C_h=\\dot m_hc_{p,h}\\\\ C_c=\\dot m_cc_{p,c}\\end{gathered}",
+      "sourceLine": 1589
+    }
+  },
+  {
+    "id": "AML2080-050",
+    "course": "AML2080",
+    "section": "short-notes",
+    "chapter": 11,
+    "sourceLine": 1630,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1630,
+      "value": "\\Delta T_1=T_{h,i}-T_{c,i}\\Delta T_2=T_{h,o}-T_{c,o}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\Delta T_1=T_{h,i}-T_{c,i}\\\\ \\Delta T_2=T_{h,o}-T_{c,o}\\end{gathered}",
+      "sourceLine": 1630
+    }
+  },
+  {
+    "id": "AML2080-051",
+    "course": "AML2080",
+    "section": "short-notes",
+    "chapter": 11,
+    "sourceLine": 1634,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1634,
+      "value": "\\Delta T_1=T_{h,i}-T_{c,o}\\Delta T_2=T_{h,o}-T_{c,i}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\Delta T_1=T_{h,i}-T_{c,o}\\\\ \\Delta T_2=T_{h,o}-T_{c,i}\\end{gathered}",
+      "sourceLine": 1634
+    }
+  },
+  {
+    "id": "AML2080-052",
+    "course": "AML2080",
+    "section": "short-notes",
+    "chapter": 12,
+    "sourceLine": 1702,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1702,
+      "value": "C_{\\min}=\\min(C_h,C_c)C_{\\max}=\\max(C_h,C_c)"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}C_{\\min}=\\min(C_h,C_c)\\\\ C_{\\max}=\\max(C_h,C_c)\\end{gathered}",
+      "sourceLine": 1702
+    }
+  },
+  {
+    "id": "AML2080-053",
+    "course": "AML2080",
+    "section": "short-notes",
+    "chapter": 12,
+    "sourceLine": 1773,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1773,
+      "value": "T_{h,o}=T_{h,i}-\\frac{\\dot Q}{C_h}T_{c,o}=T_{c,i}+\\frac{\\dot Q}{C_c}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}T_{h,o}=T_{h,i}-\\frac{\\dot Q}{C_h}\\\\ T_{c,o}=T_{c,i}+\\frac{\\dot Q}{C_c}\\end{gathered}",
+      "sourceLine": 1773
+    }
+  },
+  {
+    "id": "AML2080-026",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 1,
+    "sourceLine": 378,
+    "before": {
+      "kind": "text",
+      "sourceLine": 378,
+      "value": "Reset example values"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset example values",
+      "sourceLine": 378,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-027",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 5,
+    "sourceLine": 4674,
+    "before": {
+      "kind": "text",
+      "sourceLine": 4674,
+      "value": "Reset values"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset values",
+      "sourceLine": 4674,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-028",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 6,
+    "sourceLine": 5683,
+    "before": {
+      "kind": "text",
+      "sourceLine": 5683,
+      "value": "Reset explorer"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset explorer",
+      "sourceLine": 5683,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-029",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 8,
+    "sourceLine": 7433,
+    "before": {
+      "kind": "text",
+      "sourceLine": 7433,
+      "value": "Reset values"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset values",
+      "sourceLine": 7433,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-030",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 9,
+    "sourceLine": 8035,
+    "before": {
+      "kind": "text",
+      "sourceLine": 8035,
+      "value": "Reset calculator"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset calculator",
+      "sourceLine": 8035,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-031",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 10,
+    "sourceLine": 8637,
+    "before": {
+      "kind": "text",
+      "sourceLine": 8637,
+      "value": "Reset values"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset values",
+      "sourceLine": 8637,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-032",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 12,
+    "sourceLine": 9826,
+    "before": {
+      "kind": "text",
+      "sourceLine": 9826,
+      "value": "Reset calculator"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset calculator",
+      "sourceLine": 9826,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-033",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 14,
+    "sourceLine": 11659,
+    "before": {
+      "kind": "text",
+      "sourceLine": 11659,
+      "value": "Reset checklist"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset checklist",
+      "sourceLine": 11659,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-034",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 3,
+    "sourceLine": 2944,
+    "before": {
+      "artifact": "ui-label",
+      "kind": "text",
+      "sourceLine": 2944,
+      "value": "Submit assessment"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Submit assessment",
+      "sourceLine": 2944,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-035",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 7,
+    "sourceLine": 6962,
+    "before": {
+      "artifact": "ui-label",
+      "kind": "text",
+      "sourceLine": 6962,
+      "value": "Submit assessment"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Submit assessment",
+      "sourceLine": 6962,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-036",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 9,
+    "sourceLine": 8135,
+    "before": {
+      "artifact": "ui-label",
+      "kind": "text",
+      "sourceLine": 8135,
+      "value": "Submit quiz"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Submit quiz",
+      "sourceLine": 8135,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-057",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 14,
+    "sourceLine": 11562,
+    "before": {
+      "kind": "text",
+      "sourceLine": 11562,
+      "value": "Final module completed"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Final module completed",
+      "sourceLine": 11562,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-059",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 14,
+    "sourceLine": 11665,
+    "before": {
+      "kind": "text",
+      "sourceLine": 11665,
+      "value": "ALL MODULES COMPLETED"
+    },
+    "after": {
+      "kind": "text",
+      "value": "ALL MODULES COMPLETED",
+      "sourceLine": 11665,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-060",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 14,
+    "sourceLine": 11661,
+    "before": {
+      "kind": "heading",
+      "sourceLine": 11661,
+      "value": "AML2080 — COURSE COMPLETED!"
+    },
+    "after": {
+      "kind": "heading",
+      "value": "AML2080 — COURSE COMPLETED!",
+      "sourceLine": 11661,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "AML2080-060",
+    "course": "AML2080",
+    "section": "notes",
+    "chapter": 14,
+    "sourceLine": 11663,
+    "before": {
+      "demotedHeading": true,
+      "kind": "text",
+      "sourceLine": 11663,
+      "value": "14 / 14"
+    },
+    "after": {
+      "kind": "text",
+      "value": "14 / 14",
+      "sourceLine": 11663,
+      "demotedHeading": true,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-002",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 2,
+    "sourceLine": 67,
+    "before": {
+      "kind": "math",
+      "sourceLine": 67,
+      "sourceRaw": "\\\\boxed{\\\\text{Independent KCL equations}=n-1}\\\\boxed{\\\\text{Independent KVL equations}=b-n+1}",
+      "value": "\\boxed{\\text{Independent KCL equations}=n-1}\\boxed{\\text{Independent KVL equations}=b-n+1}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{\\text{Independent KCL equations}=n-1}\\\\ \\boxed{\\text{Independent KVL equations}=b-n+1}\\end{gathered}",
+      "sourceLine": 67,
+      "sourceRaw": "\\\\boxed{\\\\text{Independent KCL equations}=n-1}\\\\boxed{\\\\text{Independent KVL equations}=b-n+1}"
+    }
+  },
+  {
+    "id": "ELL-003",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 2,
+    "sourceLine": 358,
+    "before": {
+      "kind": "math",
+      "sourceLine": 358,
+      "sourceRaw": "\\\\boxed{I_1=I\\\\frac{R_2}{R_1+R_2}}\\\\boxed{I_2=I\\\\frac{R_1}{R_1+R_2}}",
+      "value": "\\boxed{I_1=I\\frac{R_2}{R_1+R_2}}\\boxed{I_2=I\\frac{R_1}{R_1+R_2}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{I_1=I\\frac{R_2}{R_1+R_2}}\\\\ \\boxed{I_2=I\\frac{R_1}{R_1+R_2}}\\end{gathered}",
+      "sourceLine": 358,
+      "sourceRaw": "\\\\boxed{I_1=I\\\\frac{R_2}{R_1+R_2}}\\\\boxed{I_2=I\\\\frac{R_1}{R_1+R_2}}"
+    }
+  },
+  {
+    "id": "ELL-004",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 2,
+    "sourceLine": 582,
+    "before": {
+      "kind": "math",
+      "sourceLine": 582,
+      "sourceRaw": "\\\\boxed{I_1=\\\\frac{55}{26}=2.115\\\\ \\\\mathrm A}\\\\boxed{I_2=\\\\frac5{26}=0.1923\\\\ \\\\mathrm A}",
+      "value": "\\boxed{I_1=\\frac{55}{26}=2.115\\ \\mathrm A}\\boxed{I_2=\\frac5{26}=0.1923\\ \\mathrm A}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{I_1=\\frac{55}{26}=2.115\\ \\mathrm A}\\\\ \\boxed{I_2=\\frac5{26}=0.1923\\ \\mathrm A}\\end{gathered}",
+      "sourceLine": 582,
+      "sourceRaw": "\\\\boxed{I_1=\\\\frac{55}{26}=2.115\\\\ \\\\mathrm A}\\\\boxed{I_2=\\\\frac5{26}=0.1923\\\\ \\\\mathrm A}"
+    }
+  },
+  {
+    "id": "ELL-005",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 2,
+    "sourceLine": 844,
+    "before": {
+      "kind": "math",
+      "sourceLine": 844,
+      "sourceRaw": "\\\\boxed{I_N=I_{\\\\rm sc}}\\\\boxed{R_N=R_{\\\\rm th}}",
+      "value": "\\boxed{I_N=I_{\\rm sc}}\\boxed{R_N=R_{\\rm th}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{I_N=I_{\\rm sc}}\\\\ \\boxed{R_N=R_{\\rm th}}\\end{gathered}",
+      "sourceLine": 844,
+      "sourceRaw": "\\\\boxed{I_N=I_{\\\\rm sc}}\\\\boxed{R_N=R_{\\\\rm th}}"
+    }
+  },
+  {
+    "id": "ELL-006",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 2,
+    "sourceLine": 960,
+    "before": {
+      "kind": "math",
+      "sourceLine": 960,
+      "sourceRaw": "\\\\boxed{R_B=\\\\frac{R_{AB}R_{BC}}S}\\\\boxed{R_C=\\\\frac{R_{BC}R_{CA}}S}",
+      "value": "\\boxed{R_B=\\frac{R_{AB}R_{BC}}S}\\boxed{R_C=\\frac{R_{BC}R_{CA}}S}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{R_B=\\frac{R_{AB}R_{BC}}S}\\\\ \\boxed{R_C=\\frac{R_{BC}R_{CA}}S}\\end{gathered}",
+      "sourceLine": 960,
+      "sourceRaw": "\\\\boxed{R_B=\\\\frac{R_{AB}R_{BC}}S}\\\\boxed{R_C=\\\\frac{R_{BC}R_{CA}}S}"
+    }
+  },
+  {
+    "id": "ELL-007",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 2,
+    "sourceLine": 972,
+    "before": {
+      "kind": "math",
+      "sourceLine": 972,
+      "sourceRaw": "\\\\boxed{R_{AB}=\\\\frac P{R_C}}\\\\boxed{R_{BC}=\\\\frac P{R_A}}\\\\boxed{R_{CA}=\\\\frac P{R_B}}",
+      "value": "\\boxed{R_{AB}=\\frac P{R_C}}\\boxed{R_{BC}=\\frac P{R_A}}\\boxed{R_{CA}=\\frac P{R_B}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{R_{AB}=\\frac P{R_C}}\\\\ \\boxed{R_{BC}=\\frac P{R_A}}\\\\ \\boxed{R_{CA}=\\frac P{R_B}}\\end{gathered}",
+      "sourceLine": 972,
+      "sourceRaw": "\\\\boxed{R_{AB}=\\\\frac P{R_C}}\\\\boxed{R_{BC}=\\\\frac P{R_A}}\\\\boxed{R_{CA}=\\\\frac P{R_B}}"
+    }
+  },
+  {
+    "id": "ELL-008",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 3,
+    "sourceLine": 1333,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1333,
+      "sourceRaw": "\\\\boxed{v_1=L_1\\\\frac{di_1}{dt}+M\\\\frac{di_2}{dt}}\\\\boxed{v_2=M\\\\frac{di_1}{dt}+L_2\\\\frac{di_2}{dt}}",
+      "value": "\\boxed{v_1=L_1\\frac{di_1}{dt}+M\\frac{di_2}{dt}}\\boxed{v_2=M\\frac{di_1}{dt}+L_2\\frac{di_2}{dt}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{v_1=L_1\\frac{di_1}{dt}+M\\frac{di_2}{dt}}\\\\ \\boxed{v_2=M\\frac{di_1}{dt}+L_2\\frac{di_2}{dt}}\\end{gathered}",
+      "sourceLine": 1333,
+      "sourceRaw": "\\\\boxed{v_1=L_1\\\\frac{di_1}{dt}+M\\\\frac{di_2}{dt}}\\\\boxed{v_2=M\\\\frac{di_1}{dt}+L_2\\\\frac{di_2}{dt}}"
+    }
+  },
+  {
+    "id": "ELL-009",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 68,
+    "before": {
+      "kind": "math",
+      "sourceLine": 68,
+      "sourceRaw": "\\\\boxed{f=\\\\frac1T}\\\\boxed{\\\\omega=2\\\\pi f=\\\\frac{2\\\\pi}{T}}",
+      "value": "\\boxed{f=\\frac1T}\\boxed{\\omega=2\\pi f=\\frac{2\\pi}{T}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{f=\\frac1T}\\\\ \\boxed{\\omega=2\\pi f=\\frac{2\\pi}{T}}\\end{gathered}",
+      "sourceLine": 68,
+      "sourceRaw": "\\\\boxed{f=\\\\frac1T}\\\\boxed{\\\\omega=2\\\\pi f=\\\\frac{2\\\\pi}{T}}"
+    }
+  },
+  {
+    "id": "ELL-010",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 176,
+    "before": {
+      "kind": "math",
+      "sourceLine": 176,
+      "sourceRaw": "\\\\boxed{V_{\\\\rm avg,half}=\\\\frac{2V_m}{\\\\pi}}\\\\boxed{V_{\\\\rm avg,half}\\\\approx0.637V_m}",
+      "value": "\\boxed{V_{\\rm avg,half}=\\frac{2V_m}{\\pi}}\\boxed{V_{\\rm avg,half}\\approx0.637V_m}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_{\\rm avg,half}=\\frac{2V_m}{\\pi}}\\\\ \\boxed{V_{\\rm avg,half}\\approx0.637V_m}\\end{gathered}",
+      "sourceLine": 176,
+      "sourceRaw": "\\\\boxed{V_{\\\\rm avg,half}=\\\\frac{2V_m}{\\\\pi}}\\\\boxed{V_{\\\\rm avg,half}\\\\approx0.637V_m}"
+    }
+  },
+  {
+    "id": "ELL-011",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 722,
+    "before": {
+      "kind": "math",
+      "sourceLine": 722,
+      "sourceRaw": "\\\\boxed{G=\\\\frac R{R^2+X^2}}\\\\boxed{B=-\\\\frac X{R^2+X^2}}",
+      "value": "\\boxed{G=\\frac R{R^2+X^2}}\\boxed{B=-\\frac X{R^2+X^2}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{G=\\frac R{R^2+X^2}}\\\\ \\boxed{B=-\\frac X{R^2+X^2}}\\end{gathered}",
+      "sourceLine": 722,
+      "sourceRaw": "\\\\boxed{G=\\\\frac R{R^2+X^2}}\\\\boxed{B=-\\\\frac X{R^2+X^2}}"
+    }
+  },
+  {
+    "id": "ELL-012",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 740,
+    "before": {
+      "kind": "math",
+      "sourceLine": 740,
+      "sourceRaw": "\\\\boxed{Z=R+j\\\\omega L}\\\\boxed{|Z|=\\\\sqrt{R^2+(\\\\omega L)^2}}\\\\boxed{\\\\phi=\\\\tan^{-1}\\\\left(\\\\frac{\\\\omega L}{R}\\\\right)}",
+      "value": "\\boxed{Z=R+j\\omega L}\\boxed{|Z|=\\sqrt{R^2+(\\omega L)^2}}\\boxed{\\phi=\\tan^{-1}\\left(\\frac{\\omega L}{R}\\right)}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{Z=R+j\\omega L}\\\\ \\boxed{|Z|=\\sqrt{R^2+(\\omega L)^2}}\\\\ \\boxed{\\phi=\\tan^{-1}\\left(\\frac{\\omega L}{R}\\right)}\\end{gathered}",
+      "sourceLine": 740,
+      "sourceRaw": "\\\\boxed{Z=R+j\\\\omega L}\\\\boxed{|Z|=\\\\sqrt{R^2+(\\\\omega L)^2}}\\\\boxed{\\\\phi=\\\\tan^{-1}\\\\left(\\\\frac{\\\\omega L}{R}\\\\right)}"
+    }
+  },
+  {
+    "id": "ELL-013",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 752,
+    "before": {
+      "kind": "math",
+      "sourceLine": 752,
+      "sourceRaw": "\\\\boxed{Z=R-\\\\frac j{\\\\omega C}}\\\\boxed{|Z|=\\\\sqrt{R^2+\\\\frac1{\\\\omega^2C^2}}}\\\\boxed{\\\\phi=-\\\\tan^{-1}\\\\left(\\\\frac1{\\\\omega CR}\\\\right)}",
+      "value": "\\boxed{Z=R-\\frac j{\\omega C}}\\boxed{|Z|=\\sqrt{R^2+\\frac1{\\omega^2C^2}}}\\boxed{\\phi=-\\tan^{-1}\\left(\\frac1{\\omega CR}\\right)}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{Z=R-\\frac j{\\omega C}}\\\\ \\boxed{|Z|=\\sqrt{R^2+\\frac1{\\omega^2C^2}}}\\\\ \\boxed{\\phi=-\\tan^{-1}\\left(\\frac1{\\omega CR}\\right)}\\end{gathered}",
+      "sourceLine": 752,
+      "sourceRaw": "\\\\boxed{Z=R-\\\\frac j{\\\\omega C}}\\\\boxed{|Z|=\\\\sqrt{R^2+\\\\frac1{\\\\omega^2C^2}}}\\\\boxed{\\\\phi=-\\\\tan^{-1}\\\\left(\\\\frac1{\\\\omega CR}\\\\right)}"
+    }
+  },
+  {
+    "id": "ELL-014",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 1087,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1087,
+      "sourceRaw": "\\\\boxed{\\\\omega_0=\\\\frac1{\\\\sqrt{LC}}}\\\\boxed{f_0=\\\\frac1{2\\\\pi\\\\sqrt{LC}}}",
+      "value": "\\boxed{\\omega_0=\\frac1{\\sqrt{LC}}}\\boxed{f_0=\\frac1{2\\pi\\sqrt{LC}}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{\\omega_0=\\frac1{\\sqrt{LC}}}\\\\ \\boxed{f_0=\\frac1{2\\pi\\sqrt{LC}}}\\end{gathered}",
+      "sourceLine": 1087,
+      "sourceRaw": "\\\\boxed{\\\\omega_0=\\\\frac1{\\\\sqrt{LC}}}\\\\boxed{f_0=\\\\frac1{2\\\\pi\\\\sqrt{LC}}}"
+    }
+  },
+  {
+    "id": "ELL-015",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 1214,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1214,
+      "sourceRaw": "\\\\boxed{\\\\omega_1=\n\\\\frac{\\\\sqrt{R^2+4L/C}-R}{2L}}\\\\boxed{\\\\omega_2=\n\\\\frac{\\\\sqrt{R^2+4L/C}+R}{2L}}",
+      "value": "\\boxed{\\omega_1=\n\\frac{\\sqrt{R^2+4L/C}-R}{2L}}\\boxed{\\omega_2=\n\\frac{\\sqrt{R^2+4L/C}+R}{2L}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{\\omega_1=\n\\frac{\\sqrt{R^2+4L/C}-R}{2L}}\\\\ \\boxed{\\omega_2=\n\\frac{\\sqrt{R^2+4L/C}+R}{2L}}\\end{gathered}",
+      "sourceLine": 1214,
+      "sourceRaw": "\\\\boxed{\\\\omega_1=\n\\\\frac{\\\\sqrt{R^2+4L/C}-R}{2L}}\\\\boxed{\\\\omega_2=\n\\\\frac{\\\\sqrt{R^2+4L/C}+R}{2L}}"
+    }
+  },
+  {
+    "id": "ELL-016",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 1256,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1256,
+      "sourceRaw": "\\\\boxed{f_1=42.997\\\\ \\\\mathrm{Hz}}\\\\boxed{f_2=58.912\\\\ \\\\mathrm{Hz}}",
+      "value": "\\boxed{f_1=42.997\\ \\mathrm{Hz}}\\boxed{f_2=58.912\\ \\mathrm{Hz}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{f_1=42.997\\ \\mathrm{Hz}}\\\\ \\boxed{f_2=58.912\\ \\mathrm{Hz}}\\end{gathered}",
+      "sourceLine": 1256,
+      "sourceRaw": "\\\\boxed{f_1=42.997\\\\ \\\\mathrm{Hz}}\\\\boxed{f_2=58.912\\\\ \\\\mathrm{Hz}}"
+    }
+  },
+  {
+    "id": "ELL-017",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 1527,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1527,
+      "sourceRaw": "\\\\boxed{P=I^2R}\\\\boxed{Q=I^2X}",
+      "value": "\\boxed{P=I^2R}\\boxed{Q=I^2X}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{P=I^2R}\\\\ \\boxed{Q=I^2X}\\end{gathered}",
+      "sourceLine": 1527,
+      "sourceRaw": "\\\\boxed{P=I^2R}\\\\boxed{Q=I^2X}"
+    }
+  },
+  {
+    "id": "ELL-018",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 6,
+    "sourceLine": 357,
+    "before": {
+      "kind": "math",
+      "sourceLine": 357,
+      "sourceRaw": "\\\\boxed{V_L=\\\\sqrt3V_{\\\\rm ph}}\\\\boxed{I_L=I_{\\\\rm ph}}",
+      "value": "\\boxed{V_L=\\sqrt3V_{\\rm ph}}\\boxed{I_L=I_{\\rm ph}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_L=\\sqrt3V_{\\rm ph}}\\\\ \\boxed{I_L=I_{\\rm ph}}\\end{gathered}",
+      "sourceLine": 357,
+      "sourceRaw": "\\\\boxed{V_L=\\\\sqrt3V_{\\\\rm ph}}\\\\boxed{I_L=I_{\\\\rm ph}}"
+    }
+  },
+  {
+    "id": "ELL-019",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 6,
+    "sourceLine": 559,
+    "before": {
+      "kind": "math",
+      "sourceLine": 559,
+      "sourceRaw": "\\\\boxed{P=3V_{\\\\rm ph}I_{\\\\rm ph}\\\\cos\\\\phi}\\\\boxed{Q=3V_{\\\\rm ph}I_{\\\\rm ph}\\\\sin\\\\phi}\\\\boxed{|S|=3V_{\\\\rm ph}I_{\\\\rm ph}}",
+      "value": "\\boxed{P=3V_{\\rm ph}I_{\\rm ph}\\cos\\phi}\\boxed{Q=3V_{\\rm ph}I_{\\rm ph}\\sin\\phi}\\boxed{|S|=3V_{\\rm ph}I_{\\rm ph}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{P=3V_{\\rm ph}I_{\\rm ph}\\cos\\phi}\\\\ \\boxed{Q=3V_{\\rm ph}I_{\\rm ph}\\sin\\phi}\\\\ \\boxed{|S|=3V_{\\rm ph}I_{\\rm ph}}\\end{gathered}",
+      "sourceLine": 559,
+      "sourceRaw": "\\\\boxed{P=3V_{\\\\rm ph}I_{\\\\rm ph}\\\\cos\\\\phi}\\\\boxed{Q=3V_{\\\\rm ph}I_{\\\\rm ph}\\\\sin\\\\phi}\\\\boxed{|S|=3V_{\\\\rm ph}I_{\\\\rm ph}}"
+    }
+  },
+  {
+    "id": "ELL-020",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 6,
+    "sourceLine": 587,
+    "before": {
+      "kind": "math",
+      "sourceLine": 587,
+      "sourceRaw": "\\\\boxed{Q=\\\\sqrt3V_LI_L\\\\sin\\\\phi}\\\\boxed{|S|=\\\\sqrt3V_LI_L}",
+      "value": "\\boxed{Q=\\sqrt3V_LI_L\\sin\\phi}\\boxed{|S|=\\sqrt3V_LI_L}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{Q=\\sqrt3V_LI_L\\sin\\phi}\\\\ \\boxed{|S|=\\sqrt3V_LI_L}\\end{gathered}",
+      "sourceLine": 587,
+      "sourceRaw": "\\\\boxed{Q=\\\\sqrt3V_LI_L\\\\sin\\\\phi}\\\\boxed{|S|=\\\\sqrt3V_LI_L}"
+    }
+  },
+  {
+    "id": "ELL-021",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 6,
+    "sourceLine": 978,
+    "before": {
+      "kind": "math",
+      "sourceLine": 978,
+      "sourceRaw": "\\\\boxed{W_1=V_LI_L\\\\cos(30^\\\\circ-\\\\phi)}\\\\boxed{W_2=V_LI_L\\\\cos(30^\\\\circ+\\\\phi)}",
+      "value": "\\boxed{W_1=V_LI_L\\cos(30^\\circ-\\phi)}\\boxed{W_2=V_LI_L\\cos(30^\\circ+\\phi)}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{W_1=V_LI_L\\cos(30^\\circ-\\phi)}\\\\ \\boxed{W_2=V_LI_L\\cos(30^\\circ+\\phi)}\\end{gathered}",
+      "sourceLine": 978,
+      "sourceRaw": "\\\\boxed{W_1=V_LI_L\\\\cos(30^\\\\circ-\\\\phi)}\\\\boxed{W_2=V_LI_L\\\\cos(30^\\\\circ+\\\\phi)}"
+    }
+  },
+  {
+    "id": "ELL-022",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 210,
+    "before": {
+      "kind": "math",
+      "sourceLine": 210,
+      "sourceRaw": "\\\\boxed{E_1=4.44fN_1\\\\Phi_m}\\\\boxed{E_2=4.44fN_2\\\\Phi_m}",
+      "value": "\\boxed{E_1=4.44fN_1\\Phi_m}\\boxed{E_2=4.44fN_2\\Phi_m}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{E_1=4.44fN_1\\Phi_m}\\\\ \\boxed{E_2=4.44fN_2\\Phi_m}\\end{gathered}",
+      "sourceLine": 210,
+      "sourceRaw": "\\\\boxed{E_1=4.44fN_1\\\\Phi_m}\\\\boxed{E_2=4.44fN_2\\\\Phi_m}"
+    }
+  },
+  {
+    "id": "ELL-023",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 533,
+    "before": {
+      "kind": "math",
+      "sourceLine": 533,
+      "sourceRaw": "\\\\boxed{R_c=\\\\frac{V_1}{I_c}=\\\\frac{V_1^2}{P_c}}\\\\boxed{X_m=\\\\frac{V_1}{I_m}}",
+      "value": "\\boxed{R_c=\\frac{V_1}{I_c}=\\frac{V_1^2}{P_c}}\\boxed{X_m=\\frac{V_1}{I_m}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{R_c=\\frac{V_1}{I_c}=\\frac{V_1^2}{P_c}}\\\\ \\boxed{X_m=\\frac{V_1}{I_m}}\\end{gathered}",
+      "sourceLine": 533,
+      "sourceRaw": "\\\\boxed{R_c=\\\\frac{V_1}{I_c}=\\\\frac{V_1^2}{P_c}}\\\\boxed{X_m=\\\\frac{V_1}{I_m}}"
+    }
+  },
+  {
+    "id": "ELL-024",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 629,
+    "before": {
+      "kind": "math",
+      "sourceLine": 629,
+      "sourceRaw": "\\\\boxed{X_1=\\\\omega L_{\\\\sigma1}}\\\\boxed{X_2=\\\\omega L_{\\\\sigma2}}",
+      "value": "\\boxed{X_1=\\omega L_{\\sigma1}}\\boxed{X_2=\\omega L_{\\sigma2}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{X_1=\\omega L_{\\sigma1}}\\\\ \\boxed{X_2=\\omega L_{\\sigma2}}\\end{gathered}",
+      "sourceLine": 629,
+      "sourceRaw": "\\\\boxed{X_1=\\\\omega L_{\\\\sigma1}}\\\\boxed{X_2=\\\\omega L_{\\\\sigma2}}"
+    }
+  },
+  {
+    "id": "ELL-025",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 709,
+    "before": {
+      "kind": "math",
+      "sourceLine": 709,
+      "sourceRaw": "\\\\boxed{R_2'=a^2R_2}\\\\boxed{X_2'=a^2X_2}\\\\boxed{Z_L'=a^2Z_L}",
+      "value": "\\boxed{R_2'=a^2R_2}\\boxed{X_2'=a^2X_2}\\boxed{Z_L'=a^2Z_L}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{R_2'=a^2R_2}\\\\ \\boxed{X_2'=a^2X_2}\\\\ \\boxed{Z_L'=a^2Z_L}\\end{gathered}",
+      "sourceLine": 709,
+      "sourceRaw": "\\\\boxed{R_2'=a^2R_2}\\\\boxed{X_2'=a^2X_2}\\\\boxed{Z_L'=a^2Z_L}"
+    }
+  },
+  {
+    "id": "ELL-026",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 713,
+    "before": {
+      "kind": "math",
+      "sourceLine": 713,
+      "sourceRaw": "\\\\boxed{V_2'=aV_2}\\\\boxed{I_2'=\\\\frac{I_2}{a}}",
+      "value": "\\boxed{V_2'=aV_2}\\boxed{I_2'=\\frac{I_2}{a}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_2'=aV_2}\\\\ \\boxed{I_2'=\\frac{I_2}{a}}\\end{gathered}",
+      "sourceLine": 713,
+      "sourceRaw": "\\\\boxed{V_2'=aV_2}\\\\boxed{I_2'=\\\\frac{I_2}{a}}"
+    }
+  },
+  {
+    "id": "ELL-027",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 723,
+    "before": {
+      "kind": "math",
+      "sourceLine": 723,
+      "sourceRaw": "\\\\boxed{R_{\\\\rm eq}=R_1+a^2R_2}\\\\boxed{X_{\\\\rm eq}=X_1+a^2X_2}\\\\boxed{Z_{\\\\rm eq}=R_{\\\\rm eq}+jX_{\\\\rm eq}}",
+      "value": "\\boxed{R_{\\rm eq}=R_1+a^2R_2}\\boxed{X_{\\rm eq}=X_1+a^2X_2}\\boxed{Z_{\\rm eq}=R_{\\rm eq}+jX_{\\rm eq}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{R_{\\rm eq}=R_1+a^2R_2}\\\\ \\boxed{X_{\\rm eq}=X_1+a^2X_2}\\\\ \\boxed{Z_{\\rm eq}=R_{\\rm eq}+jX_{\\rm eq}}\\end{gathered}",
+      "sourceLine": 723,
+      "sourceRaw": "\\\\boxed{R_{\\\\rm eq}=R_1+a^2R_2}\\\\boxed{X_{\\\\rm eq}=X_1+a^2X_2}\\\\boxed{Z_{\\\\rm eq}=R_{\\\\rm eq}+jX_{\\\\rm eq}}"
+    }
+  },
+  {
+    "id": "ELL-028",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 1199,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1199,
+      "sourceRaw": "\\\\boxed{R_c=\\\\frac{V_0^2}{P_0}}\\\\boxed{X_m=\\\\frac{V_0}{I_m}}",
+      "value": "\\boxed{R_c=\\frac{V_0^2}{P_0}}\\boxed{X_m=\\frac{V_0}{I_m}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{R_c=\\frac{V_0^2}{P_0}}\\\\ \\boxed{X_m=\\frac{V_0}{I_m}}\\end{gathered}",
+      "sourceLine": 1199,
+      "sourceRaw": "\\\\boxed{R_c=\\\\frac{V_0^2}{P_0}}\\\\boxed{X_m=\\\\frac{V_0}{I_m}}"
+    }
+  },
+  {
+    "id": "ELL-029",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 1281,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1281,
+      "sourceRaw": "\\\\boxed{R_c=666.67\\\\ \\\\Omega}\\\\boxed{X_m=500\\\\ \\\\Omega}",
+      "value": "\\boxed{R_c=666.67\\ \\Omega}\\boxed{X_m=500\\ \\Omega}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{R_c=666.67\\ \\Omega}\\\\ \\boxed{X_m=500\\ \\Omega}\\end{gathered}",
+      "sourceLine": 1281,
+      "sourceRaw": "\\\\boxed{R_c=666.67\\\\ \\\\Omega}\\\\boxed{X_m=500\\\\ \\\\Omega}"
+    }
+  },
+  {
+    "id": "ELL-030",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 8,
+    "sourceLine": 503,
+    "before": {
+      "kind": "math",
+      "sourceLine": 503,
+      "sourceRaw": "\\\\boxed{E_b=K\\\\Phi\\\\omega}\\\\boxed{T_e=K\\\\Phi I_a}",
+      "value": "\\boxed{E_b=K\\Phi\\omega}\\boxed{T_e=K\\Phi I_a}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{E_b=K\\Phi\\omega}\\\\ \\boxed{T_e=K\\Phi I_a}\\end{gathered}",
+      "sourceLine": 503,
+      "sourceRaw": "\\\\boxed{E_b=K\\\\Phi\\\\omega}\\\\boxed{T_e=K\\\\Phi I_a}"
+    }
+  },
+  {
+    "id": "ELL-031",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 303,
+    "before": {
+      "kind": "math",
+      "sourceLine": 303,
+      "sourceRaw": "\\\\boxed{i_+=i_-=0}\\\\boxed{V_+=V_-}",
+      "value": "\\boxed{i_+=i_-=0}\\boxed{V_+=V_-}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{i_+=i_-=0}\\\\ \\boxed{V_+=V_-}\\end{gathered}",
+      "sourceLine": 303,
+      "sourceRaw": "\\\\boxed{i_+=i_-=0}\\\\boxed{V_+=V_-}"
+    }
+  },
+  {
+    "id": "ELL-032",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 10,
+    "sourceLine": 530,
+    "before": {
+      "kind": "math",
+      "sourceLine": 530,
+      "sourceRaw": "\\\\boxed{V_{UT}=+\\\\beta V_{\\\\rm sat}}\\\\boxed{V_{LT}=-\\\\beta V_{\\\\rm sat}}\\\\boxed{V_H=2\\\\beta V_{\\\\rm sat}}",
+      "value": "\\boxed{V_{UT}=+\\beta V_{\\rm sat}}\\boxed{V_{LT}=-\\beta V_{\\rm sat}}\\boxed{V_H=2\\beta V_{\\rm sat}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_{UT}=+\\beta V_{\\rm sat}}\\\\ \\boxed{V_{LT}=-\\beta V_{\\rm sat}}\\\\ \\boxed{V_H=2\\beta V_{\\rm sat}}\\end{gathered}",
+      "sourceLine": 530,
+      "sourceRaw": "\\\\boxed{V_{UT}=+\\\\beta V_{\\\\rm sat}}\\\\boxed{V_{LT}=-\\\\beta V_{\\\\rm sat}}\\\\boxed{V_H=2\\\\beta V_{\\\\rm sat}}"
+    }
+  },
+  {
+    "id": "ELL-033",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 10,
+    "sourceLine": 609,
+    "before": {
+      "kind": "math",
+      "sourceLine": 609,
+      "sourceRaw": "\\\\boxed{V_{UT}=1\\\\text{ V}}\\\\boxed{V_{LT}=-1\\\\text{ V}}\\\\boxed{V_H=2\\\\text{ V}}",
+      "value": "\\boxed{V_{UT}=1\\text{ V}}\\boxed{V_{LT}=-1\\text{ V}}\\boxed{V_H=2\\text{ V}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_{UT}=1\\text{ V}}\\\\ \\boxed{V_{LT}=-1\\text{ V}}\\\\ \\boxed{V_H=2\\text{ V}}\\end{gathered}",
+      "sourceLine": 609,
+      "sourceRaw": "\\\\boxed{V_{UT}=1\\\\text{ V}}\\\\boxed{V_{LT}=-1\\\\text{ V}}\\\\boxed{V_H=2\\\\text{ V}}"
+    }
+  },
+  {
+    "id": "ELL-034",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 10,
+    "sourceLine": 796,
+    "before": {
+      "kind": "math",
+      "sourceLine": 796,
+      "sourceRaw": "\\\\boxed{V_{UT}=+kV_{\\\\rm sat}}\\\\boxed{V_{LT}=-kV_{\\\\rm sat}}",
+      "value": "\\boxed{V_{UT}=+kV_{\\rm sat}}\\boxed{V_{LT}=-kV_{\\rm sat}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_{UT}=+kV_{\\rm sat}}\\\\ \\boxed{V_{LT}=-kV_{\\rm sat}}\\end{gathered}",
+      "sourceLine": 796,
+      "sourceRaw": "\\\\boxed{V_{UT}=+kV_{\\\\rm sat}}\\\\boxed{V_{LT}=-kV_{\\\\rm sat}}"
+    }
+  },
+  {
+    "id": "ELL-035",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 11,
+    "sourceLine": 1152,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1152,
+      "sourceRaw": "\\\\boxed{a=\\\\frac{y_2-y_1}{x_2-x_1}}\\\\boxed{b=y_1-ax_1}",
+      "value": "\\boxed{a=\\frac{y_2-y_1}{x_2-x_1}}\\boxed{b=y_1-ax_1}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{a=\\frac{y_2-y_1}{x_2-x_1}}\\\\ \\boxed{b=y_1-ax_1}\\end{gathered}",
+      "sourceLine": 1152,
+      "sourceRaw": "\\\\boxed{a=\\\\frac{y_2-y_1}{x_2-x_1}}\\\\boxed{b=y_1-ax_1}"
+    }
+  },
+  {
+    "id": "ELL-061",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 2,
+    "sourceLine": 139,
+    "before": {
+      "kind": "math",
+      "sourceLine": 139,
+      "value": "\\boxed{N_{\\text{independent KCL}}=n-1}\\boxed{N_{\\text{independent KVL}}=b-n+1}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{N_{\\text{independent KCL}}=n-1}\\\\ \\boxed{N_{\\text{independent KVL}}=b-n+1}\\end{gathered}",
+      "sourceLine": 139
+    }
+  },
+  {
+    "id": "ELL-063",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 2,
+    "sourceLine": 324,
+    "before": {
+      "kind": "math",
+      "sourceLine": 324,
+      "value": "\\boxed{R_L=R_{\\text{Th}}}\\boxed{P_{\\max}=\\frac{V_{\\text{Th}}^2}{4R_{\\text{Th}}}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{R_L=R_{\\text{Th}}}\\\\ \\boxed{P_{\\max}=\\frac{V_{\\text{Th}}^2}{4R_{\\text{Th}}}}\\end{gathered}",
+      "sourceLine": 324
+    }
+  },
+  {
+    "id": "ELL-066",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 4,
+    "sourceLine": 900,
+    "before": {
+      "kind": "math",
+      "sourceLine": 900,
+      "value": "\\boxed{X_L=\\omega L}\\boxed{X_C=\\frac1{\\omega C}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{X_L=\\omega L}\\\\ \\boxed{X_C=\\frac1{\\omega C}}\\end{gathered}",
+      "sourceLine": 900
+    }
+  },
+  {
+    "id": "ELL-068",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 4,
+    "sourceLine": 1006,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1006,
+      "value": "\\boxed{P=VI\\cos\\phi}\\boxed{Q=VI\\sin\\phi}\\boxed{S=VI}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{P=VI\\cos\\phi}\\\\ \\boxed{Q=VI\\sin\\phi}\\\\ \\boxed{S=VI}\\end{gathered}",
+      "sourceLine": 1006
+    }
+  },
+  {
+    "id": "ELL-073",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 6,
+    "sourceLine": 1487,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1487,
+      "value": "\\boxed{P=\\sqrt3V_LI_L\\cos\\phi}\\boxed{Q=\\sqrt3V_LI_L\\sin\\phi}\\boxed{S=\\sqrt3V_LI_L}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{P=\\sqrt3V_LI_L\\cos\\phi}\\\\ \\boxed{Q=\\sqrt3V_LI_L\\sin\\phi}\\\\ \\boxed{S=\\sqrt3V_LI_L}\\end{gathered}",
+      "sourceLine": 1487
+    }
+  },
+  {
+    "id": "ELL-075",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 7,
+    "sourceLine": 1620,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1620,
+      "value": "\\boxed{\\frac{V_1}{V_2}=a}\\boxed{\\frac{I_1}{I_2}=\\frac1a}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{\\frac{V_1}{V_2}=a}\\\\ \\boxed{\\frac{I_1}{I_2}=\\frac1a}\\end{gathered}",
+      "sourceLine": 1620
+    }
+  },
+  {
+    "id": "ELL-076",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 7,
+    "sourceLine": 1757,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1757,
+      "value": "\\boxed{P_{\\text{cu}}=P_c}\\boxed{x_{\\text{opt}}=\\sqrt{\\frac{P_c}{P_{\\text{cu,FL}}}}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{P_{\\text{cu}}=P_c}\\\\ \\boxed{x_{\\text{opt}}=\\sqrt{\\frac{P_c}{P_{\\text{cu,FL}}}}}\\end{gathered}",
+      "sourceLine": 1757
+    }
+  },
+  {
+    "id": "ELL-079",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 8,
+    "sourceLine": 2281,
+    "before": {
+      "kind": "math",
+      "sourceLine": 2281,
+      "value": "\\boxed{s=\\frac{n_s-n_r}{n_s}}\\boxed{n_r=(1-s)n_s}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{s=\\frac{n_s-n_r}{n_s}}\\\\ \\boxed{n_r=(1-s)n_s}\\end{gathered}",
+      "sourceLine": 2281
+    }
+  },
+  {
+    "id": "ELL-080",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 8,
+    "sourceLine": 2387,
+    "before": {
+      "kind": "math",
+      "sourceLine": 2387,
+      "value": "\\boxed{s_{\\max}=\\frac{R_2}{X_{20}}}\\boxed{T_{\\max}=\\frac{3E_{20}^2}{2\\omega_sX_{20}}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{s_{\\max}=\\frac{R_2}{X_{20}}}\\\\ \\boxed{T_{\\max}=\\frac{3E_{20}^2}{2\\omega_sX_{20}}}\\end{gathered}",
+      "sourceLine": 2387
+    }
+  },
+  {
+    "id": "ELL-081",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 9,
+    "sourceLine": 2616,
+    "before": {
+      "kind": "math",
+      "sourceLine": 2616,
+      "value": "\\boxed{\\mathrm{CMRR}=\\left|\\frac{A_d}{A_{cm}}\\right|}\\boxed{\\mathrm{CMRR}_{dB}=20\\log_{10}(\\mathrm{CMRR})}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{\\mathrm{CMRR}=\\left|\\frac{A_d}{A_{cm}}\\right|}\\\\ \\boxed{\\mathrm{CMRR}_{dB}=20\\log_{10}(\\mathrm{CMRR})}\\end{gathered}",
+      "sourceLine": 2616
+    }
+  },
+  {
+    "id": "ELL-082",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 10,
+    "sourceLine": 2859,
+    "before": {
+      "kind": "math",
+      "sourceLine": 2859,
+      "value": "\\boxed{V_{UT}=\\beta V_{OH}}\\boxed{V_{LT}=\\beta V_{OL}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_{UT}=\\beta V_{OH}}\\\\ \\boxed{V_{LT}=\\beta V_{OL}}\\end{gathered}",
+      "sourceLine": 2859
+    }
+  },
+  {
+    "id": "ELL-083",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 10,
+    "sourceLine": 2863,
+    "before": {
+      "kind": "math",
+      "sourceLine": 2863,
+      "value": "\\boxed{V_H=V_{UT}-V_{LT}}\\boxed{V_H=\\beta(V_{OH}-V_{OL})}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_H=V_{UT}-V_{LT}}\\\\ \\boxed{V_H=\\beta(V_{OH}-V_{OL})}\\end{gathered}",
+      "sourceLine": 2863
+    }
+  },
+  {
+    "id": "ELL-084",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 10,
+    "sourceLine": 2921,
+    "before": {
+      "kind": "math",
+      "sourceLine": 2921,
+      "value": "\\boxed{V_{UT}=\\beta V_{OH}+(1-\\beta)V_{\\text{ref}}}\\boxed{V_{LT}=\\beta V_{OL}+(1-\\beta)V_{\\text{ref}}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_{UT}=\\beta V_{OH}+(1-\\beta)V_{\\text{ref}}}\\\\ \\boxed{V_{LT}=\\beta V_{OL}+(1-\\beta)V_{\\text{ref}}}\\end{gathered}",
+      "sourceLine": 2921
+    }
+  },
+  {
+    "id": "ELL-085",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 10,
+    "sourceLine": 2929,
+    "before": {
+      "kind": "math",
+      "sourceLine": 2929,
+      "value": "\\boxed{V_{UT}=(1+k)V_{\\text{ref}}-kV_{OL}}\\boxed{V_{LT}=(1+k)V_{\\text{ref}}-kV_{OH}}\\boxed{V_H=k(V_{OH}-V_{OL})}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_{UT}=(1+k)V_{\\text{ref}}-kV_{OL}}\\\\ \\boxed{V_{LT}=(1+k)V_{\\text{ref}}-kV_{OH}}\\\\ \\boxed{V_H=k(V_{OH}-V_{OL})}\\end{gathered}",
+      "sourceLine": 2929
+    }
+  },
+  {
+    "id": "ELL-087",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 11,
+    "sourceLine": 3305,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3305,
+      "value": "\\boxed{\\%\\,\\text{Error}=\\frac{|x_m-x_t|}{|x_t|}\\times100}\\boxed{\\text{Sensitivity}=\\frac{dy}{dx}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{\\%\\,\\text{Error}=\\frac{|x_m-x_t|}{|x_t|}\\times100}\\\\ \\boxed{\\text{Sensitivity}=\\frac{dy}{dx}}\\end{gathered}",
+      "sourceLine": 3305
+    }
+  },
+  {
+    "id": "ELL-088",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 11,
+    "sourceLine": 3330,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3330,
+      "value": "\\boxed{V_m=V_{th}\\frac{R_V}{R_{th}+R_V}}\\boxed{\\epsilon_V=\\frac{R_{th}}{R_{th}+R_V}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_m=V_{th}\\frac{R_V}{R_{th}+R_V}}\\\\ \\boxed{\\epsilon_V=\\frac{R_{th}}{R_{th}+R_V}}\\end{gathered}",
+      "sourceLine": 3330
+    }
+  },
+  {
+    "id": "ELL-089",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 11,
+    "sourceLine": 3334,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3334,
+      "value": "\\boxed{I_m=\\frac{V}{R+R_A}}\\boxed{\\epsilon_A=\\frac{R_A}{R+R_A}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{I_m=\\frac{V}{R+R_A}}\\\\ \\boxed{\\epsilon_A=\\frac{R_A}{R+R_A}}\\end{gathered}",
+      "sourceLine": 3334
+    }
+  },
+  {
+    "id": "ELL-090",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 11,
+    "sourceLine": 3399,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3399,
+      "value": "\\boxed{V_{pp}=n_VS_V}\\boxed{T=n_TS_T,\\qquad f=\\frac1T}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\boxed{V_{pp}=n_VS_V}\\\\ \\boxed{T=n_TS_T,\\qquad f=\\frac1T}\\end{gathered}",
+      "sourceLine": 3399
+    }
+  },
+  {
+    "id": "ELL-058",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 1,
+    "sourceLine": 80,
+    "before": {
+      "kind": "math",
+      "sourceLine": 80,
+      "value": "W=Pt1\\text{ kWh}=3.6\\times10^6\\text{ J}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}W=Pt\\\\ 1\\text{ kWh}=3.6\\times10^6\\text{ J}\\end{gathered}",
+      "sourceLine": 80
+    }
+  },
+  {
+    "id": "ELL-062",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 2,
+    "sourceLine": 283,
+    "before": {
+      "kind": "math",
+      "sourceLine": 283,
+      "value": "V_{\\text{Th}}=V_{\\text{OC}}I_N=I_{\\text{SC}}\\boxed{V_{\\text{Th}}=I_NR_{\\text{Th}}}R_N=R_{\\text{Th}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}V_{\\mathrm{Th}}=V_{\\mathrm{OC}}\\\\ I_N=I_{\\mathrm{SC}}\\\\ V_{\\mathrm{Th}}=I_NR_{\\mathrm{Th}}\\\\ R_N=R_{\\mathrm{Th}}\\end{gathered}",
+      "sourceLine": 283
+    }
+  },
+  {
+    "id": "ELL-067",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 4,
+    "sourceLine": 960,
+    "before": {
+      "kind": "math",
+      "sourceLine": 960,
+      "value": "X_L=X_C\\boxed{\\omega_0=\\frac1{\\sqrt{LC}}}\\boxed{f_0=\\frac1{2\\pi\\sqrt{LC}}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}X_L=X_C\\\\ \\omega_0=1/\\sqrt{LC}\\\\ f_0=1/(2\\pi\\sqrt{LC})\\end{gathered}",
+      "sourceLine": 960
+    }
+  },
+  {
+    "id": "ELL-069",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 4,
+    "sourceLine": 1072,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1072,
+      "value": "H(j\\omega)=\\frac1{1+j\\omega RC}|H|=\\frac1{\\sqrt{1+(\\omega RC)^2}}\\boxed{f_c=\\frac1{2\\pi RC}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}H(j\\omega)=\\frac1{1+j\\omega RC}\\\\ |H|=\\frac1{\\sqrt{1+(\\omega RC)^2}}\\\\ f_c=\\frac1{2\\pi RC}\\end{gathered}",
+      "sourceLine": 1072
+    }
+  },
+  {
+    "id": "ELL-070",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 5,
+    "sourceLine": 1203,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1203,
+      "value": "\\mathcal R_c=\\frac{l_c}{\\mu_0\\mu_rA}\\mathcal R_g=\\frac g{\\mu_0A}\\boxed{\\Phi=\\frac{NI}{\\mathcal R_c+\\mathcal R_g}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}\\mathcal R_c=\\frac{l_c}{\\mu_0\\mu_rA}\\\\ \\mathcal R_g=\\frac g{\\mu_0A}\\\\ \\Phi=\\frac{NI}{\\mathcal R_c+\\mathcal R_g}\\end{gathered}",
+      "sourceLine": 1203
+    }
+  },
+  {
+    "id": "ELL-072",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 5,
+    "sourceLine": 1322,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1322,
+      "value": "\\boxed{L=\\frac{N^2}{\\mathcal R}}M=k\\sqrt{L_1L_2}\\boxed{W_m=\\frac12LI^2=\\frac12\\mathcal R\\Phi^2}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}L=\\frac{N^2}{\\mathcal R}\\\\ M=k\\sqrt{L_1L_2}\\\\ W_m=\\frac12 LI^2=\\frac12\\mathcal R\\Phi^2\\end{gathered}",
+      "sourceLine": 1322
+    }
+  },
+  {
+    "id": "ELL-074",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 6,
+    "sourceLine": 1548,
+    "before": {
+      "kind": "math",
+      "sourceLine": 1548,
+      "value": "W_1=V_LI_L\\cos(30^\\circ-\\phi)W_2=V_LI_L\\cos(30^\\circ+\\phi)\\boxed{\\tan\\phi=\\sqrt3\\frac{W_1-W_2}{W_1+W_2}}\\boxed{Q=\\sqrt3(W_1-W_2)}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}W_1=V_LI_L\\cos(30^\\circ-\\phi)\\\\ W_2=V_LI_L\\cos(30^\\circ+\\phi)\\\\ \\tan\\phi=\\sqrt3\\frac{W_1-W_2}{W_1+W_2}\\\\ Q=\\sqrt3(W_1-W_2)\\end{gathered}",
+      "sourceLine": 1548
+    }
+  },
+  {
+    "id": "ELL-091",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 11,
+    "sourceLine": 3447,
+    "before": {
+      "kind": "math",
+      "sourceLine": 3447,
+      "value": "|H(f)|=\\frac1{\\sqrt{1+(f/f_B)^2}}\\boxed{t_r\\approx\\frac{0.35}{f_B}}"
+    },
+    "after": {
+      "kind": "math",
+      "value": "\\begin{gathered}|H(f)|=\\frac1{\\sqrt{1+(f/f_B)^2}}\\\\ t_r\\approx\\frac{0.35}{f_B}\\quad(\\text{single-pole response})\\end{gathered}",
+      "sourceLine": 3447
+    }
+  },
+  {
+    "id": "ELL-056",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 1,
+    "sourceLine": 15,
+    "before": {
+      "kind": "table",
+      "rows": [
+        [
+          {
+            "kind": "text",
+            "value": "Quantity"
+          },
+          {
+            "kind": "text",
+            "value": "Definition"
+          },
+          {
+            "kind": "text",
+            "value": "Unit"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Charge"
+          },
+          {
+            "kind": "math",
+            "value": "Q"
+          },
+          {
+            "kind": "text",
+            "value": "Coulomb (C)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Current"
+          },
+          {
+            "kind": "math",
+            "value": "I=dQ/dt"
+          },
+          {
+            "kind": "text",
+            "value": "Ampere (A)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Voltage"
+          },
+          {
+            "kind": "math",
+            "value": "V=dW/dQ"
+          },
+          {
+            "kind": "text",
+            "value": "Volt (V)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Resistance"
+          },
+          {
+            "kind": "text",
+            "value": "for an ohmic resistor"
+          },
+          {
+            "kind": "text",
+            "value": "Ohm (Ω)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Power"
+          },
+          {
+            "kind": "math",
+            "value": "P=VI"
+          },
+          {
+            "kind": "text",
+            "value": "Watt (W)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Energy"
+          },
+          {
+            "kind": "math",
+            "value": "W=\\int P\\,dt"
+          },
+          {
+            "kind": "text",
+            "value": "Joule (J)"
+          }
+        ]
+      ],
+      "sourceLine": 15
+    },
+    "after": {
+      "kind": "table",
+      "rows": [
+        [
+          {
+            "kind": "text",
+            "value": "Quantity"
+          },
+          {
+            "kind": "text",
+            "value": "Definition"
+          },
+          {
+            "kind": "text",
+            "value": "Unit"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Charge"
+          },
+          {
+            "kind": "math",
+            "value": "Q"
+          },
+          {
+            "kind": "text",
+            "value": "Coulomb (C)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Current"
+          },
+          {
+            "kind": "math",
+            "value": "I=dQ/dt"
+          },
+          {
+            "kind": "text",
+            "value": "Ampere (A)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Voltage"
+          },
+          {
+            "kind": "math",
+            "value": "V=dW/dQ"
+          },
+          {
+            "kind": "text",
+            "value": "Volt (V)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Resistance"
+          },
+          {
+            "kind": "text",
+            "value": "\\(R=V/I\\) for an ohmic resistor"
+          },
+          {
+            "kind": "text",
+            "value": "Ohm (Ω)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Power"
+          },
+          {
+            "kind": "math",
+            "value": "P=VI"
+          },
+          {
+            "kind": "text",
+            "value": "Watt (W)"
+          }
+        ],
+        [
+          {
+            "kind": "text",
+            "value": "Energy"
+          },
+          {
+            "kind": "math",
+            "value": "W=\\int P\\,dt"
+          },
+          {
+            "kind": "text",
+            "value": "Joule (J)"
+          }
+        ]
+      ],
+      "sourceLine": 15
+    }
+  },
+  {
+    "id": "ELL-057",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 1,
+    "sourceLine": 38,
+    "before": {
+      "kind": "text",
+      "sourceLine": 38,
+      "value": "where is resistivity, is length and is cross-sectional area."
+    },
+    "after": {
+      "kind": "text",
+      "value": "where \\(\\rho\\) is resistivity, \\(l\\) is conductor length and \\(A\\) is cross-sectional area.",
+      "sourceLine": 38
+    }
+  },
+  {
+    "id": "ELL-059",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 1,
+    "sourceLine": 84,
+    "before": {
+      "kind": "bullet",
+      "sourceLine": 84,
+      "value": ": element absorbs power."
+    },
+    "after": {
+      "kind": "bullet",
+      "value": "\\(P>0\\): element absorbs power (passive sign convention).",
+      "sourceLine": 84
+    }
+  },
+  {
+    "id": "ELL-060",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 1,
+    "sourceLine": 86,
+    "before": {
+      "kind": "bullet",
+      "sourceLine": 86,
+      "value": ": element delivers power."
+    },
+    "after": {
+      "kind": "bullet",
+      "value": "\\(P<0\\): element delivers power (passive sign convention).",
+      "sourceLine": 86
+    }
+  },
+  {
+    "id": "ELL-064",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 3,
+    "sourceLine": 645,
+    "before": {
+      "kind": "text",
+      "sourceLine": 645,
+      "value": "where is the coupling coefficient."
+    },
+    "after": {
+      "kind": "text",
+      "value": "where \\(k\\) is the coupling coefficient.",
+      "sourceLine": 645
+    }
+  },
+  {
+    "id": "ELL-065",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 4,
+    "sourceLine": 817,
+    "before": {
+      "kind": "text",
+      "sourceLine": 817,
+      "value": "where is peak amplitude, is angular frequency and is initial phase."
+    },
+    "after": {
+      "kind": "text",
+      "value": "where \\(V_m\\) is peak amplitude, \\(\\omega\\) is angular frequency and \\(\\phi\\) is initial phase.",
+      "sourceLine": 817
+    }
+  },
+  {
+    "id": "ELL-071",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 5,
+    "sourceLine": 1280,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1280,
+      "value": "where is lamination thickness, with other parameters fixed."
+    },
+    "after": {
+      "kind": "text",
+      "value": "where \\(t\\) is lamination thickness, with other parameters fixed.",
+      "sourceLine": 1280
+    }
+  },
+  {
+    "id": "ELL-077",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 8,
+    "sourceLine": 2135,
+    "before": {
+      "kind": "text",
+      "sourceLine": 2135,
+      "value": "where is pole count, is flux per pole, is the number of armature conductors and is the number of parallel armature paths."
+    },
+    "after": {
+      "kind": "text",
+      "value": "where \\(P\\) is pole count, \\(\\Phi\\) is flux per pole, \\(Z\\) is the number of armature conductors and \\(A\\) is the number of parallel armature paths.",
+      "sourceLine": 2135
+    }
+  },
+  {
+    "id": "ELL-078",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 8,
+    "sourceLine": 2243,
+    "before": {
+      "kind": "text",
+      "sourceLine": 2243,
+      "value": "where is the number of poles."
+    },
+    "after": {
+      "kind": "text",
+      "value": "where \\(P\\) is the number of poles.",
+      "sourceLine": 2243
+    }
+  },
+  {
+    "id": "ELL-086",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 10,
+    "sourceLine": 3089,
+    "before": {
+      "kind": "text",
+      "sourceLine": 3089,
+      "value": "where is chosen to place the alias in the baseband."
+    },
+    "after": {
+      "kind": "text",
+      "value": "where the integer \\(k\\) is chosen to place the alias in the baseband.",
+      "sourceLine": 3089
+    }
+  },
+  {
+    "id": "ELL-145",
+    "course": "ELL1000",
+    "section": "short-notes",
+    "chapter": 3,
+    "sourceLine": 679,
+    "before": {
+      "kind": "text",
+      "sourceLine": 679,
+      "value": "v=RiDissipates energyNo state memory"
+    },
+    "after": {
+      "kind": "text",
+      "value": "\\(v=Ri\\). Dissipates energy; no state memory.",
+      "sourceLine": 679
+    }
+  },
+  {
+    "id": "ELL-001",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 1,
+    "sourceLine": 33,
+    "before": {
+      "kind": "text",
+      "sourceLine": 33,
+      "type": "Concept",
+      "value": "One coulomb corresponds to the magnitude of charge carried by approximately electrons."
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "One coulomb corresponds to the magnitude of charge carried by approximately \\(6.242\\times10^{18}\\) electrons.",
+      "sourceLine": 33
+    }
+  },
+  {
+    "id": "ELL-109",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 1,
+    "sourceLine": 87,
+    "before": {
+      "kind": "text",
+      "sourceLine": 87,
+      "type": "Concept",
+      "value": "Find the charge transported between and seconds."
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Find the charge transported between 0 and 4 seconds.",
+      "sourceLine": 87
+    }
+  },
+  {
+    "id": "ELL-110",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 1,
+    "sourceLine": 619,
+    "before": {
+      "kind": "text",
+      "sourceLine": 619,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(p=dW/dt\\),",
+      "sourceLine": 619
+    }
+  },
+  {
+    "id": "ELL-111",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 2,
+    "sourceLine": 1079,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1079,
+      "type": "Concept",
+      "value": "Substituting ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Substituting \\(R_L=R_{\\rm th}\\),",
+      "sourceLine": 1079
+    }
+  },
+  {
+    "id": "ELL-112",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 3,
+    "sourceLine": 72,
+    "before": {
+      "kind": "text",
+      "sourceLine": 72,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(C=Q/V\\),",
+      "sourceLine": 72
+    }
+  },
+  {
+    "id": "ELL-113",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 3,
+    "sourceLine": 294,
+    "before": {
+      "kind": "text",
+      "sourceLine": 294,
+      "type": "Concept",
+      "value": "Substituting ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Substituting \\(Q_i=C_iV\\),",
+      "sourceLine": 294
+    }
+  },
+  {
+    "id": "ELL-114",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 3,
+    "sourceLine": 328,
+    "before": {
+      "kind": "text",
+      "sourceLine": 328,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(Q=C_1V_1=C_2V_2\\) for the initially uncharged series pair,",
+      "sourceLine": 328
+    }
+  },
+  {
+    "id": "ELL-115",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 3,
+    "sourceLine": 505,
+    "before": {
+      "kind": "text",
+      "sourceLine": 505,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(p_L=dW_L/dt\\),",
+      "sourceLine": 505
+    }
+  },
+  {
+    "id": "ELL-116",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 3,
+    "sourceLine": 771,
+    "before": {
+      "kind": "text",
+      "sourceLine": 771,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(1-e^{-1}\\approx0.6321\\),",
+      "sourceLine": 771
+    }
+  },
+  {
+    "id": "ELL-117",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 622,
+    "before": {
+      "kind": "text",
+      "sourceLine": 622,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(1/j=-j\\),",
+      "sourceLine": 622
+    }
+  },
+  {
+    "id": "ELL-118",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 5,
+    "sourceLine": 887,
+    "before": {
+      "kind": "text",
+      "sourceLine": 887,
+      "type": "Concept",
+      "value": "The relationship between and forms a closed loop."
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "The relationship between \\(B\\) and \\(H\\) forms a closed loop.",
+      "sourceLine": 887
+    }
+  },
+  {
+    "id": "ELL-119",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 5,
+    "sourceLine": 944,
+    "before": {
+      "kind": "text",
+      "sourceLine": 944,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(V_c=lA\\),",
+      "sourceLine": 944
+    }
+  },
+  {
+    "id": "ELL-120",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 5,
+    "sourceLine": 1096,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1096,
+      "type": "Concept",
+      "value": "Substituting ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Substituting \\(\\omega=2\\pi f\\),",
+      "sourceLine": 1096
+    }
+  },
+  {
+    "id": "ELL-121",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 5,
+    "sourceLine": 1308,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1308,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(NI=\\mathcal R\\Phi\\),",
+      "sourceLine": 1308
+    }
+  },
+  {
+    "id": "ELL-122",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 5,
+    "sourceLine": 1330,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1330,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(B=\\mu H\\) for a linear material,",
+      "sourceLine": 1330
+    }
+  },
+  {
+    "id": "ELL-123",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 6,
+    "sourceLine": 682,
+    "before": {
+      "kind": "text",
+      "sourceLine": 682,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(\\cos240^\\circ=-1/2\\),",
+      "sourceLine": 682
+    }
+  },
+  {
+    "id": "ELL-124",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 6,
+    "sourceLine": 863,
+    "before": {
+      "kind": "text",
+      "sourceLine": 863,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(V_Y+V_B=-V_R\\) for the balanced source and \\(Y_Y=Y_B\\),",
+      "sourceLine": 863
+    }
+  },
+  {
+    "id": "ELL-125",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 437,
+    "before": {
+      "kind": "text",
+      "sourceLine": 437,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(Z_{\\rm in}=a^2Z_L\\) with \\(a=5\\),",
+      "sourceLine": 437
+    }
+  },
+  {
+    "id": "ELL-126",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 8,
+    "sourceLine": 755,
+    "before": {
+      "kind": "text",
+      "sourceLine": 755,
+      "type": "Concept",
+      "value": "Substituting ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Substituting \\(q=p/2\\),",
+      "sourceLine": 755
+    }
+  },
+  {
+    "id": "ELL-127",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 548,
+    "before": {
+      "kind": "text",
+      "sourceLine": 548,
+      "type": "Concept",
+      "value": "Substituting ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Substituting \\(V_-=V_i\\),",
+      "sourceLine": 548
+    }
+  },
+  {
+    "id": "ELL-128",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 1037,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1037,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(V_-=0\\) under ideal negative feedback,",
+      "sourceLine": 1037
+    }
+  },
+  {
+    "id": "ELL-129",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 1082,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1082,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(1/j=-j\\),",
+      "sourceLine": 1082
+    }
+  },
+  {
+    "id": "ELL-130",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 1203,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1203,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(V_-=0\\) under ideal negative feedback,",
+      "sourceLine": 1203
+    }
+  },
+  {
+    "id": "ELL-131",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 1479,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1479,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(\\omega=2\\pi f\\),",
+      "sourceLine": 1479
+    }
+  },
+  {
+    "id": "ELL-132",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 10,
+    "sourceLine": 176,
+    "before": {
+      "kind": "text",
+      "sourceLine": 176,
+      "type": "Concept",
+      "value": "Since ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Since \\(\\omega=2\\pi f\\),",
+      "sourceLine": 176
+    }
+  },
+  {
+    "id": "ELL-146",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 3,
+    "sourceLine": 1245,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1245,
+      "type": "Concept",
+      "value": "* Determine the time constant. Use or , as appropriate."
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Determine the time constant. Use \\(\\tau_{RC}=R_{\\rm eq}C\\) or \\(\\tau_{RL}=L/R_{\\rm eq}\\), as appropriate.",
+      "sourceLine": 1245
+    }
+  },
+  {
+    "id": "ELL-152",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 11,
+    "sourceLine": 1006,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1006,
+      "type": "Concept",
+      "value": "Suppose three bridge resistances equal , while the fourth equals ."
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Suppose three bridge resistances equal \\(R\\), while the fourth equals \\(R+\\Delta R\\).",
+      "sourceLine": 1006
+    }
+  },
+  {
+    "id": "ELL-092",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 813,
+    "before": {
+      "kind": "text",
+      "sourceLine": 813,
+      "type": "Concept",
+      "value": "V_-=V_+"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_-=V_+",
+      "sourceLine": 813
+    }
+  },
+  {
+    "id": "ELL-133",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 1059,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1059,
+      "type": "Concept",
+      "value": "B-Cx^2=0"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "B-Cx^2=0",
+      "sourceLine": 1059
+    }
+  },
+  {
+    "id": "ELL-134",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 8,
+    "sourceLine": 383,
+    "before": {
+      "kind": "text",
+      "sourceLine": 383,
+      "type": "Concept",
+      "value": "V-E_b-I_aR_a=0"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V-E_b-I_aR_a=0",
+      "sourceLine": 383
+    }
+  },
+  {
+    "id": "ELL-135",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 323,
+    "before": {
+      "kind": "text",
+      "sourceLine": 323,
+      "type": "Concept",
+      "value": "V_+=0"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_+=0",
+      "sourceLine": 323
+    }
+  },
+  {
+    "id": "ELL-136",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 356,
+    "before": {
+      "kind": "text",
+      "sourceLine": 356,
+      "type": "Concept",
+      "value": "V_+=0"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_+=0",
+      "sourceLine": 356
+    }
+  },
+  {
+    "id": "ELL-137",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 360,
+    "before": {
+      "kind": "text",
+      "sourceLine": 360,
+      "type": "Concept",
+      "value": "V_-=0"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_-=0",
+      "sourceLine": 360
+    }
+  },
+  {
+    "id": "ELL-138",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 475,
+    "before": {
+      "kind": "text",
+      "sourceLine": 475,
+      "type": "Concept",
+      "value": "V_+=0"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_+=0",
+      "sourceLine": 475
+    }
+  },
+  {
+    "id": "ELL-139",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 538,
+    "before": {
+      "kind": "text",
+      "sourceLine": 538,
+      "type": "Concept",
+      "value": "V_+=V_i"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_+=V_i",
+      "sourceLine": 538
+    }
+  },
+  {
+    "id": "ELL-140",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 542,
+    "before": {
+      "kind": "text",
+      "sourceLine": 542,
+      "type": "Concept",
+      "value": "V_-=V_i"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_-=V_i",
+      "sourceLine": 542
+    }
+  },
+  {
+    "id": "ELL-141",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 639,
+    "before": {
+      "kind": "text",
+      "sourceLine": 639,
+      "type": "Concept",
+      "value": "V_-=V_o"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_-=V_o",
+      "sourceLine": 639
+    }
+  },
+  {
+    "id": "ELL-142",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 643,
+    "before": {
+      "kind": "text",
+      "sourceLine": 643,
+      "type": "Concept",
+      "value": "V_+=V_i"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_+=V_i",
+      "sourceLine": 643
+    }
+  },
+  {
+    "id": "ELL-143",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 1027,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1027,
+      "type": "Concept",
+      "value": "V_-=0"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_-=0",
+      "sourceLine": 1027
+    }
+  },
+  {
+    "id": "ELL-144",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 10,
+    "sourceLine": 458,
+    "before": {
+      "kind": "text",
+      "sourceLine": 458,
+      "type": "Concept",
+      "value": "V_-=V_i"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "V_-=V_i",
+      "sourceLine": 458
+    }
+  },
+  {
+    "id": "ELL-093",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 825,
+    "before": {
+      "kind": "text",
+      "sourceLine": 825,
+      "type": "Concept",
+      "value": "R_2V_1-R_2V_x"
+    },
+    "after": {
+      "kind": "math",
+      "type": "Concept",
+      "value": "R_2V_1-R_2V_x=R_1V_x-R_1V_o",
+      "sourceLine": 825
+    }
+  },
+  {
+    "id": "ELL-093",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 826,
+    "before": {
+      "kind": "math",
+      "sourceLine": 826,
+      "sourceRaw": "=\nR_1V_x-R_1V_o",
+      "value": "=\nR_1V_x-R_1V_o"
+    },
+    "after": {
+      "kind": "math",
+      "value": "=\nR_1V_x-R_1V_o",
+      "sourceLine": 826,
+      "sourceRaw": "=\nR_1V_x-R_1V_o",
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-094",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 835,
+    "before": {
+      "kind": "text",
+      "sourceLine": 835,
+      "type": "Concept",
+      "value": "Substituting ,"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Substituting \\(V_x=R_4V_2/(R_3+R_4)\\),",
+      "sourceLine": 835
+    }
+  },
+  {
+    "id": "ELL-036",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 2,
+    "sourceLine": 1201,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1201,
+      "type": "Concept",
+      "value": "0 of 12 answers revealed"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 12 answers revealed",
+      "sourceLine": 1201,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-037",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 3,
+    "sourceLine": 1476,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1476,
+      "type": "Concept",
+      "value": "0 of 14 answers revealed"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 14 answers revealed",
+      "sourceLine": 1476,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-038",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 1830,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1830,
+      "type": "Concept",
+      "value": "0 of 18 answers revealed"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 18 answers revealed",
+      "sourceLine": 1830,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-039",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 5,
+    "sourceLine": 1524,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1524,
+      "type": "Concept",
+      "value": "0 of 18 answers revealed"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 18 answers revealed",
+      "sourceLine": 1524,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-040",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 6,
+    "sourceLine": 1177,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1177,
+      "type": "Concept",
+      "value": "0 of 14 answers revealed"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 14 answers revealed",
+      "sourceLine": 1177,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-041",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 1583,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1583,
+      "type": "Concept",
+      "value": "0 of 18 answers revealed"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 18 answers revealed",
+      "sourceLine": 1583,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-042",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 8,
+    "sourceLine": 1766,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1766,
+      "type": "Concept",
+      "value": "0 of 20 answers revealed"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 20 answers revealed",
+      "sourceLine": 1766,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-043",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 10,
+    "sourceLine": 1546,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1546,
+      "type": "Concept",
+      "value": "0 of 20 answers revealed"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 20 answers revealed",
+      "sourceLine": 1546,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-044",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 11,
+    "sourceLine": 1570,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1570,
+      "type": "Concept",
+      "value": "0 of 20 answers revealed"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 20 answers revealed",
+      "sourceLine": 1570,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-045",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 10,
+    "sourceLine": 1128,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1128,
+      "type": "Concept",
+      "value": "0 of 4 comparison steps"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "0 of 4 comparison steps",
+      "sourceLine": 1128,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-046",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 2,
+    "sourceLine": 1301,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1301,
+      "type": "Concept",
+      "value": "2/11 chapters"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "2/11 chapters",
+      "sourceLine": 1301,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-047",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 3,
+    "sourceLine": 1718,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1718,
+      "type": "Concept",
+      "value": "3/11 chapters"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "3/11 chapters",
+      "sourceLine": 1718,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-048",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 4,
+    "sourceLine": 2140,
+    "before": {
+      "kind": "text",
+      "sourceLine": 2140,
+      "type": "Concept",
+      "value": "4/11 chapters"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "4/11 chapters",
+      "sourceLine": 2140,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-049",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 5,
+    "sourceLine": 1876,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1876,
+      "type": "Concept",
+      "value": "5/11 chapters"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "5/11 chapters",
+      "sourceLine": 1876,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-050",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 6,
+    "sourceLine": 1411,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1411,
+      "type": "Concept",
+      "value": "6 / 11 chapters"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "6 / 11 chapters",
+      "sourceLine": 1411,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-051",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 1872,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1872,
+      "type": "Concept",
+      "value": "7 / 11 chapters"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "7 / 11 chapters",
+      "sourceLine": 1872,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-052",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 8,
+    "sourceLine": 2070,
+    "before": {
+      "kind": "text",
+      "sourceLine": 2070,
+      "type": "Concept",
+      "value": "8 / 11 chapters"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "8 / 11 chapters",
+      "sourceLine": 2070,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-053",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 10,
+    "sourceLine": 1912,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1912,
+      "type": "Concept",
+      "value": "10 / 11 chapters"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "10 / 11 chapters",
+      "sourceLine": 1912,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-054",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 11,
+    "sourceLine": 7,
+    "before": {
+      "kind": "text",
+      "sourceLine": 7,
+      "type": "Concept",
+      "value": "11 / 11"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "11 / 11",
+      "sourceLine": 7,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-055",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 1677,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1677,
+      "type": "Concept",
+      "value": "Understood. I'll make sure this chapter has a complete explanation, worked examples, examination practice, revision sheet and a proper conclusion."
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "Understood. I'll make sure this chapter has a complete explanation, worked examples, examination practice, revision sheet and a proper conclusion.",
+      "sourceLine": 1677,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-148",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 7,
+    "sourceLine": 772,
+    "before": {
+      "kind": "text",
+      "sourceLine": 772,
+      "type": "Concept",
+      "value": "LaggingUnityLeading"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "LaggingUnityLeading",
+      "sourceLine": 772,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-149",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 1094,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1094,
+      "type": "Concept",
+      "value": "SquareSineConstant"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "SquareSineConstant",
+      "sourceLine": 1094,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-150",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 9,
+    "sourceLine": 1235,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1235,
+      "type": "Concept",
+      "value": "SineTriangleRamp"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "SineTriangleRamp",
+      "sourceLine": 1235,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "ELL-151",
+    "course": "ELL1000",
+    "section": "studio",
+    "chapter": 11,
+    "sourceLine": 500,
+    "before": {
+      "kind": "text",
+      "sourceLine": 500,
+      "type": "Concept",
+      "value": "SineSquareTriangle"
+    },
+    "after": {
+      "kind": "text",
+      "type": "Concept",
+      "value": "SineSquareTriangle",
+      "sourceLine": 500,
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "PYL-030",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 2,
+    "sourceLine": 1123,
+    "before": {
+      "kind": "text",
+      "sourceLine": 1123,
+      "type": "Concept",
+      "value": "Here is the damping coefficient, measured in kg/s."
+    },
+    "after": {
+      "kind": "text",
+      "value": "Here \\(b\\) is the damping coefficient, measured in kg/s.",
+      "sourceLine": 1123,
+      "type": "Concept"
+    }
+  },
+  {
+    "id": "PYL-031",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 4,
+    "sourceLine": 7001,
+    "before": {
+      "kind": "text",
+      "sourceLine": 7001,
+      "type": "Concept",
+      "value": "Here represents angular frequency rather than spatial wave number."
+    },
+    "after": {
+      "kind": "text",
+      "value": "Here \\(\\omega\\) represents angular frequency rather than spatial wave number.",
+      "sourceLine": 7001,
+      "type": "Concept"
+    }
+  },
+  {
+    "id": "PYL-032",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 7,
+    "sourceLine": 15268,
+    "before": {
+      "kind": "text",
+      "sourceLine": 15268,
+      "type": "Concept",
+      "value": "where denotes the transmission-amplitude coefficient."
+    },
+    "after": {
+      "kind": "text",
+      "value": "where \\(t_a\\) denotes the transmission-amplitude coefficient.",
+      "sourceLine": 15268,
+      "type": "Concept"
+    }
+  },
+  {
+    "id": "PYL-033",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 8,
+    "sourceLine": 18027,
+    "before": {
+      "kind": "text",
+      "sourceLine": 18027,
+      "type": "Concept",
+      "value": "Here is the angle between the energy-flow direction and the surface normal."
+    },
+    "after": {
+      "kind": "text",
+      "value": "Here \\(\\theta\\) is the angle between the energy-flow direction and the surface normal.",
+      "sourceLine": 18027,
+      "type": "Concept"
+    }
+  },
+  {
+    "id": "PYL-034",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 8,
+    "sourceLine": 18847,
+    "before": {
+      "kind": "text",
+      "sourceLine": 18847,
+      "type": "Concept",
+      "value": "Here is the vacuum wavelength."
+    },
+    "after": {
+      "kind": "text",
+      "value": "Here \\(\\lambda_0\\) is the vacuum wavelength.",
+      "sourceLine": 18847,
+      "type": "Concept"
+    }
+  },
+  {
+    "id": "PYL-035",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 9,
+    "sourceLine": 21012,
+    "before": {
+      "kind": "text",
+      "sourceLine": 21012,
+      "type": "Concept",
+      "value": "Here is an integer."
+    },
+    "after": {
+      "kind": "text",
+      "value": "Here \\(m\\) is an integer.",
+      "sourceLine": 21012,
+      "type": "Concept"
+    }
+  },
+  {
+    "id": "PYL-036",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 9,
+    "sourceLine": 22116,
+    "before": {
+      "kind": "text",
+      "sourceLine": 22116,
+      "type": "Concept",
+      "value": "Here is the number of illuminated grating periods."
+    },
+    "after": {
+      "kind": "text",
+      "value": "Here \\(N\\) is the number of illuminated grating periods.",
+      "sourceLine": 22116,
+      "type": "Concept"
+    }
+  },
+  {
+    "id": "PYL-037",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 7,
+    "sourceLine": 16329,
+    "before": {
+      "kind": "text",
+      "sourceLine": 16329,
+      "type": "Concept",
+      "value": "Sound speed = 343 m/s. Positive velocity means rightward motion for both source and observer. Wavefronts are schematic.Reset velocities"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Sound speed = 343 m/s. Source velocity is positive toward the observer; observer velocity is positive toward the source. Wavefronts are schematic.",
+      "sourceLine": 16329,
+      "type": "Concept"
+    }
+  },
+  {
+    "id": "PYL-027",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 10,
+    "sourceLine": 23215,
+    "before": {
+      "kind": "text",
+      "sourceLine": 23215,
+      "type": "Concept",
+      "value": "Reset timeFirst-order narrowband model, neglecting envelope spreading. Move the time slider to compare the two velocities."
+    },
+    "after": {
+      "kind": "text",
+      "value": "First-order narrowband model.",
+      "sourceLine": 23215,
+      "type": "Concept"
+    }
+  },
+  {
+    "id": "PYL-001",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 1,
+    "sourceLine": 284,
+    "before": {
+      "kind": "text",
+      "sourceLine": 284,
+      "type": "Concept",
+      "value": "Reset simulation"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset simulation",
+      "sourceLine": 284,
+      "type": "Concept",
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "PYL-003",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 2,
+    "sourceLine": 2149,
+    "before": {
+      "kind": "text",
+      "sourceLine": 2149,
+      "type": "Concept",
+      "value": "Reset simulation"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Reset simulation",
+      "sourceLine": 2149,
+      "type": "Concept",
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "PYL-012",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 5,
+    "sourceLine": 8890,
+    "before": {
+      "kind": "text",
+      "sourceLine": 8890,
+      "type": "Concept",
+      "value": "Course progress"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Course progress",
+      "sourceLine": 8890,
+      "type": "Concept",
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "PYL-015",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 6,
+    "sourceLine": 12041,
+    "before": {
+      "kind": "text",
+      "sourceLine": 12041,
+      "type": "Concept",
+      "value": "Course progress"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Course progress",
+      "sourceLine": 12041,
+      "type": "Concept",
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "PYL-018",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 7,
+    "sourceLine": 14762,
+    "before": {
+      "kind": "text",
+      "sourceLine": 14762,
+      "type": "Concept",
+      "value": "Course progress"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Course progress",
+      "sourceLine": 14762,
+      "type": "Concept",
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "PYL-021",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 7,
+    "sourceLine": 16942,
+    "before": {
+      "kind": "text",
+      "sourceLine": 16942,
+      "type": "Concept",
+      "value": "Next chapter: Chapter 8 – Electromagnetic Waves and Polarization."
+    },
+    "after": {
+      "kind": "text",
+      "value": "Next chapter: Chapter 8 – Electromagnetic Waves and Polarization.",
+      "sourceLine": 16942,
+      "type": "Concept",
+      "artifact": "reviewed-interface-residue"
+    }
+  },
+  {
+    "id": "PYL-022",
+    "course": "PYL1002",
+    "section": "content",
+    "chapter": 8,
+    "sourceLine": 17102,
+    "before": {
+      "kind": "text",
+      "sourceLine": 17102,
+      "type": "Concept",
+      "value": "Course progress"
+    },
+    "after": {
+      "kind": "text",
+      "value": "Course progress",
+      "sourceLine": 17102,
+      "type": "Concept",
+      "artifact": "reviewed-interface-residue"
+    }
+  }
+]

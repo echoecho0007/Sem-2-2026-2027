@@ -116,7 +116,7 @@ export default {
     },
     {
      "id": "aml2070-notes-ch01-s25",
-     "title": "1.22 Conceptual assessment"
+     "title": "Knowledge checkpoint"
     }
    ],
    "stats": {
@@ -288,7 +288,7 @@ export default {
     },
     {
      "id": "aml2070-notes-ch02-s40",
-     "title": "2.36 Interactive chapter assessment"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2070-notes-ch02-s41",
@@ -416,7 +416,7 @@ export default {
     },
     {
      "id": "aml2070-notes-ch03-s32",
-     "title": "3.22 Interactive chapter assessment"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2070-notes-ch03-s33",
@@ -600,7 +600,7 @@ export default {
     },
     {
      "id": "aml2070-notes-ch04-s40",
-     "title": "Part VIII — Conceptual mastery test"
+     "title": "Knowledge checkpoint"
     }
    ],
    "stats": {
@@ -784,7 +784,7 @@ export default {
     },
     {
      "id": "aml2070-notes-ch05-s40",
-     "title": "Part IX — Conceptual mastery assessment"
+     "title": "Knowledge checkpoint"
     }
    ],
    "stats": {
@@ -1000,7 +1000,7 @@ export default {
     },
     {
      "id": "aml2070-notes-ch06-s51",
-     "title": "Part XIII — Interactive mastery assessment"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2070-notes-ch06-s53",
@@ -1280,7 +1280,7 @@ export default {
     },
     {
      "id": "aml2070-notes-ch07-s65",
-     "title": "Part XIV — Interactive mastery assessment"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2070-notes-ch07-s66",
@@ -1552,7 +1552,7 @@ export default {
     },
     {
      "id": "aml2070-notes-ch08-s61",
-     "title": "Part XIII — Chapter assessment"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2070-notes-ch08-s62",
@@ -1772,7 +1772,7 @@ export default {
     },
     {
      "id": "aml2070-notes-ch09-s48",
-     "title": "Part XVI — Final chapter assessment"
+     "title": "Knowledge checkpoint"
     },
     {
      "id": "aml2070-notes-ch09-s49",
