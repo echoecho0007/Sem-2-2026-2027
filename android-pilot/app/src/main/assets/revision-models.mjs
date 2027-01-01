@@ -15,6 +15,7 @@ const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(x)/x;
 const err=x=>{let t=1/(1+.3275911*Math.abs(x));return Math.sign(x)*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 const transportWidth=p=>Math.sqrt(p.sigma0**2+2*p.D*p.t);
 const normalDensity=(x,center,width)=>Math.exp(-0.5*((x-center)/width)**2)/(width*Math.sqrt(2*pi));
+const threePoint=[[0,.25],[.5,.5],[1,.25]];
 export const revisionModels={
  revGaussianTransport:def('Advection and diffusion of a Gaussian pulse',[
   P('c','Advection velocity c',-2,2,0.05,0.7),
@@ -27,11 +28,31 @@ export const revisionModels={
   const initial={...line('Initial profile',x=>normalDensity(x,0,p.sigma0),lo,hi,3),dash:true};
   return plot('x','u(x,t)',initial,line('Current profile',x=>normalDensity(x,center,width),lo,hi));
  }),
- revPdf:def('Triangular probability density and CDF',[P('a','Lower bound a',0,1,.01,.2),P('b','Upper bound b',0,1,.01,.8)],p=>out(['P(min ≤ X ≤ max)',Math.abs(p.b*p.b-p.a*p.a)],['Mean',2/3],['Variance',1/18]),p=>plot('x','density / probability',line('PDF: 2x',x=>2*x,0,1),line('CDF: x²',x=>x*x,0,1,1),{name:'Probability interval',points:pts(x=>2*x,Math.min(p.a,p.b),Math.max(p.a,p.b)),fill:true,color:'#22d3ee55'})),
+ revPdf:def('PMF, PDF and cumulative probability',[
+  O('distribution','Distribution',['Continuous triangular','Discrete three-point']),
+  P('a','Interval endpoint a',0,1,.01,.2),P('b','Interval endpoint b',0,1,.01,.8)
+ ],p=>{
+  const lower=Math.min(p.a,p.b),upper=Math.max(p.a,p.b);
+  if(p.distribution==='Discrete three-point'){
+   const probability=threePoint.reduce((sum,[x,mass])=>sum+(lower<=x&&x<=upper?mass:0),0);
+   return out(['P(lower ≤ X ≤ upper)',probability],['Mean',.5],['Variance',.125]);
+  }
+  return out(['P(lower ≤ X ≤ upper)',upper**2-lower**2],['Mean',2/3],['Variance',1/18]);
+ },p=>{
+  if(p.distribution==='Discrete three-point')return {
+   x:'x',y:'Probability',xr:[-.2,1.2],yr:[0,1.1],series:[
+    {name:'PMF',points:threePoint,bars:true,color:C[0]},
+    {name:'CDF',points:[[-.2,0],[0,0],[0,.25],[.5,.25],[.5,.75],[1,.75],[1,1],[1.2,1]],color:C[1]}
+   ]
+  };
+  const lower=Math.min(p.a,p.b),upper=Math.max(p.a,p.b);
+  return plot('x','Density / probability',line('PDF: 2x',x=>2*x,0,1),line('CDF: x²',x=>x*x,0,1,1),
+   {name:'Probability interval',points:pts(x=>2*x,lower,upper),fill:true,color:'#22d3ee55'});
+ }),
  revDivergence:def('Divergence of a planar radial field',[P('a','Field coefficient a',-2,2,.1,1)],p=>out(['∇·J',2*p.a],['Local accumulation (source = 0)',-2*p.a]),p=>{let list=[];for(let x=-2;x<=2;x+=.5)for(let y=-2;y<=2;y+=.5){let h=.16*p.a;list.push([[x,y],[x+h*x,y+h*y]])}return {x:'x',y:'y',xr:[-2.5,2.5],yr:[-2.5,2.5],segments:{list,color:C[0]},series:[]}}),
  revPartial:def('Partial derivatives of a quadratic surface',[P('x','Position x',-2,2,.05,1),P('y','Position y',-2,2,.05,.5)],p=>out(['uₓ',.8*p.x+.3*p.y],['uᵧ',.3*p.x+.5*p.y],['uₓₓ',.8],['uᵧᵧ',.5],['uₓᵧ',.3]),p=>plot('coordinate','u',line('x section',x=>.4*x*x+.3*x*p.y+.25*p.y*p.y,-2,2),line('y section',y=>.4*p.x*p.x+.3*p.x*y+.25*y*y,-2,2,1))),
  revCharacteristic:def('Advection characteristics',[P('c','Wave speed c',-2,2,.1,1),P('x0','Initial position',-3,3,.1,-1),P('t','Time',0,5,.1,2)],p=>out(['Position',p.x0+p.c*p.t],['Invariant x − ct',p.x0]),p=>plot('time','position',...[-2,-1,0,1,2].map((v,i)=>line(i===2?'selected characteristic':'',t=>p.x0+v+p.c*t,0,5,i)),{name:'Current point',points:[[p.t,p.x0+p.c*p.t]],dots:true,color:C[1]})),
- revPDE:def('Second-order PDE classification',[P('a','A',-3,3,.1,1),P('b','B',-3,3,.1,0),P('c','C',-3,3,.1,1)],p=>{let d=p.b*p.b-p.a*p.c,r=Math.hypot(p.a-p.c,2*p.b);return out(['B² − AC',d],['Classification',d>1e-9?'Hyperbolic':d<-1e-9?'Elliptic':'Parabolic / degenerate'],['Principal eigenvalues',(p.a+p.c+r)/2+' ; '+(p.a+p.c-r)/2])}),
+ revPDE:def('Second-order PDE classification',[P('a','A',-3,3,.1,1),P('b','B',-3,3,.1,0),P('c','C',-3,3,.1,1)],p=>{let d=p.b*p.b-p.a*p.c,r=Math.hypot(p.a-p.c,2*p.b);return out(['B² − AC',d],['Classification',p.a===0&&p.b===0&&p.c===0?'No second-order part':d>1e-9?'Hyperbolic':d<-1e-9?'Elliptic':'Parabolic'],['Principal eigenvalues',(p.a+p.c+r)/2+' ; '+(p.a+p.c-r)/2])}),
  revWavePulses:def('Travelling-wave superposition',[P('t','Time',0,5,.05,1),P('c','Wave speed',.1,2,.1,1),O('phase','Superposition',['Constructive','Destructive'])],p=>{let a=-2+p.c*p.t,b=2-p.c*p.t;return out(['Right pulse centre',a],['Left pulse centre',b])},p=>{let a=x=>Math.exp(-((x+2-p.c*p.t)**2)),b=x=>(p.phase==='Constructive'?1:-1)*Math.exp(-((x-2+p.c*p.t)**2));return plot('x','displacement',line('Right',a,-6,6),line('Left',b,-6,6,1),line('Sum',x=>a(x)+b(x),-6,6,2))}),
  revDomain:def('Domain of dependence',[P('x','Position x',-4,4,.1,0),P('t','Time',0,4,.1,2),P('c','Wave speed c',.1,3,.1,1)],p=>out(['Left endpoint',p.x-p.c*p.t],['Right endpoint',p.x+p.c*p.t]),p=>plot('x','time',{name:'Characteristic cone',color:C[0],points:[[p.x-p.c*p.t,0],[p.x,p.t],[p.x+p.c*p.t,0]]})),
  revHarmonic:def('Harmonic mean-value property',[P('x','Centre x',-1,1,.05,.5),P('y','Centre y',-1,1,.05,.2),P('r','Radius',.1,2,.05,.7)],p=>{let u=(x,y)=>x*x-y*y;let avg=Array.from({length:360},(_,i)=>u(p.x+p.r*Math.cos(i*pi/180),p.y+p.r*Math.sin(i*pi/180))).reduce((a,b)=>a+b,0)/360;return out(['Centre value',u(p.x,p.y)],['Circumference average',avg],['Numerical discrepancy',Math.abs(avg-u(p.x,p.y))])},p=>plot('angle (rad)','u',line('On circle',t=>(p.x+p.r*Math.cos(t))**2-(p.y+p.r*Math.sin(t))**2,0,2*pi),line('Average',()=>p.x*p.x-p.y*p.y,0,2*pi,1))),
@@ -83,10 +104,31 @@ const partial=(type,N,x)=>{let v=0;for(let n=1;n<=N;n++)v+=coef(type,n)*(type===
 const gibbs=(N,x)=>partial('Square',2*N-1,x);
 const energy=N=>{let v=0;for(let k=0;k<N;k++)v+=1/(2*k+1)**2;return 8/pi**2*v};
 Object.assign(revisionModels,{
- rev11Eigen:def('Eigenfunction explorer',[O('bc','Boundary conditions',['Dirichlet','Neumann','Mixed (D–N)','Mixed (N–D)']),P('n','Mode number (Neumann 1 = zero mode)',1,6,1,1)],p=>out(['λL²',modeData(p).k**2],['Actual mode index',p.bc==='Dirichlet'?p.n:p.n-1]),p=>{let {fn}=modeData(p);return {...fixed(plot('x / L','X(x)',line('Eigenfunction',fn,0,1),marker('Endpoints',[[0,fn(0)],[1,fn(1)]])),[0,1],[-1.25,1.25]),segments:{color:C[1],list:[[[0,-1],[0,1]],[[1,-1],[1,1]]]}}}),
+ rev11Eigen:def('Eigenfunction explorer',[O('bc','Boundary conditions',['Dirichlet','Neumann','Mixed (D–N)','Mixed (N–D)']),P('n','Mode number (Neumann 1 = zero mode)',1,6,1,1)],p=>out(['λL²',modeData(p).k**2],['Actual mode index',p.bc==='Neumann'?p.n-1:p.n]),p=>{let {fn}=modeData(p);return {...fixed(plot('x / L','X(x)',line('Eigenfunction',fn,0,1),marker('Endpoints',[[0,fn(0)],[1,fn(1)]])),[0,1],[-1.25,1.25]),segments:{color:C[1],list:[[[0,-1],[0,1]],[[1,-1],[1,1]]]}}}),
  rev11Orth:withExtra(def('Orthogonality',[P('m','Mode m',1,6,1,1),P('n','Mode n',1,6,1,2)],p=>out(['Normalized integral',p.m===p.n?.5:0]),p=>fixed(plot('x / L','Eigenfunctions',line('Xₘ',x=>Math.sin(p.m*pi*x),0,1),line('Xₙ',x=>Math.sin(p.n*pi*x),0,1,1)),[0,1],[-1.2,1.2])),p=>{let fn=x=>Math.sin(p.m*pi*x)*Math.sin(p.n*pi*x);return [fixed(plot('x / L','Product',{points:pts(x=>Math.max(0,fn(x)),0,1),color:'#34d39966',fill:true},{points:pts(x=>Math.min(0,fn(x)),0,1),color:'#f59e0b66',fill:true},line('XₘXₙ',fn,0,1)),[0,1],[-1.2,1.2])]}),
  rev11Heat:withExtra(def('Multimode heat equation',[P('t','Time t',0,1,.01,.1),P('a','Diffusivity α',.01,1,.01,.2)],p=>out(['First mode amplitude',heatAmps(p)[0]],['Third mode amplitude',heatAmps(p)[1]]),p=>fixed(plot('x / L','Temperature',dashed(colorLine('Initial',x=>heatValue({...p,t:0},x),0,1,'#94a3b8')),line('Evolving',x=>heatValue(p,x),0,1)),[0,1],[-1,5])),p=>[{x:'x / L',xr:[0,1],yr:[0,1],xTicks:[0,.5,1],yTicks:[],series:[],heat:{nx:100,ny:1,min:0,max:5,f:x=>heatValue(p,x)},height:108}]),
  rev11Wave:def('Standing-wave laboratory',[P('n','Mode n',1,6,1,2),P('t','Time t',0,2,.01,.2),P('c','Wave speed c',.2,3,.1,1),P('v','Initial modal velocity',-2,2,.1,.5)],p=>out(['Angular frequency (rad/s)',p.c*p.n*pi]),p=>{let w=p.c*p.n*pi;return fixed(plot('x / L','Displacement',line('String',x=>Math.sin(p.n*pi*x)*(Math.cos(w*p.t)+p.v/w*Math.sin(w*p.t)),0,1),marker('Permanent nodes',Array.from({length:p.n+1},(_,i)=>[i/p.n,0]))),[0,1],[-2,2])}),
+ rev11Lift:Object.assign(def('Boundary lifting for a heated rod',[
+  P('left','Left endpoint temperature',-4,4,.1,2),
+  P('right','Right endpoint temperature',-4,4,.1,0),
+  P('length','Rod length L',.5,3,.1,1),
+  P('alpha','Diffusivity α',.01,1,.01,.2),
+  P('amplitude','Initial sine amplitude',-4,4,.1,2),
+  P('time','Elapsed time t',0,4,.01,.25)
+ ],p=>{
+  const rate=p.alpha*(pi/p.length)**2;
+  return out(['u(0,t)',p.left],['u(L,t)',p.right],['First-mode decay rate',rate],['Transient amplitude',p.amplitude*Math.exp(-rate*p.time)]);
+ },p=>{
+  const w=x=>p.left+(p.right-p.left)*x/p.length;
+  const amplitude=p.amplitude*Math.exp(-p.alpha*(pi/p.length)**2*p.time);
+  const v=x=>amplitude*Math.sin(pi*x/p.length);
+  return fixed(plot('Position x','Temperature',
+   dashed(line('Lifting w',w,0,p.length,1)),
+   line('Homogeneous transient v',v,0,p.length,2),
+   line('Total u = v + w',x=>v(x)+w(x),0,p.length),
+   marker('Prescribed endpoints',[[0,p.left],[p.length,p.right]])
+  ),[0,p.length],[-8.5,8.5]);
+ }),{animate:'time'}),
  rev12Synth:withExtra(def('Fourier synthesis laboratory',[O('kind','Waveform',['Square','Sawtooth','Triangle']),P('N','Maximum harmonic N',1,50,1,5)],p=>out(['Harmonics included',p.N]),p=>fixed(plot('x','Amplitude',dashed(colorLine('Target',x=>target(p.kind,x),-pi,pi,'#94a3b8')),line('Partial sum',x=>partial(p.kind,p.N,x),-pi,pi)),[-pi,pi],[-1.5,1.5])),p=>[fixed(plot('Harmonic n','Amplitude',{name:'Included',points:Array.from({length:15},(_,i)=>[i+1,i+1<=p.N?Math.abs(coef(p.kind,i+1)):0]),bars:true,color:C[0]},{name:'Excluded',points:Array.from({length:15},(_,i)=>[i+1,i+1>p.N?Math.abs(coef(p.kind,i+1)):0]),bars:true,color:'#64748b'}),[.4,15.6],[0,1.4])]),
  rev12Gibbs:def('Gibbs phenomenon',[P('N','Number of odd harmonics',2,100,1,10)],p=>{let v=gibbs(p.N,pi/(2*p.N));return out(['First peak height',v],['Relative overshoot (%)',50*(v-1)])},p=>{let x=pi/(2*p.N),range=Math.max(.12,4*x);return fixed(plot('x','Amplitude',dashed(colorLine('Ideal',Math.sign,-range,range,'#94a3b8')),line('Partial sum',x=>gibbs(p.N,x),-range,range),colorLine('Limiting peak',()=>1.178979744,-range,range,C[1]),marker('First peak',[[x,gibbs(p.N,x)]])),[-range,range],[-1.3,1.3])}),
  rev12Half:def('Half-range extension of f(x)=x/L',[O('kind','Extension',['Odd','Even']),P('n','Coefficient index n',1,10,1,1)],p=>out(['a₀',p.kind==='Even'?1:0],['aₙ',p.kind==='Even'?2*((-1)**p.n-1)/(pi*p.n)**2:0],['bₙ',p.kind==='Odd'?2*(-1)**(p.n+1)/(pi*p.n):0]),p=>fixed(plot('x / L','f(x)',{points:[[0,1],[1,1]],fill:true,color:'#22d3ee15'},line('Original x/L',x=>x,0,1),line('Extension',x=>p.kind==='Odd'?x:-x,-1,0,1)),[-1,1],[-1.2,1.2])),

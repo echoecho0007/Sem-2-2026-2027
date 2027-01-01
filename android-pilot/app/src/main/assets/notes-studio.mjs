@@ -88,7 +88,19 @@ export function chatReader(root,ctx){
 
   const tools=e('details',undefined,page);tools.className='chat-tools';e('summary','Find in chapter',tools);
   const search=e('input',undefined,tools);search.type='search';search.placeholder='Find in chapter';search.setAttribute('aria-label','Find in chapter');const found=e('div',undefined,tools);
-  search.oninput=()=>{found.replaceChildren();const q=search.value.toLowerCase().trim();if(q.length<2)return;let n=0;for(const [j,s] of secs.entries()){if(JSON.stringify(ch.blocks.slice(s.start,s.end)).toLowerCase().includes(q)){button(s.title,()=>jump(j),found);if(++n>40)break}}if(!n)e('p','No matches in this chapter.',found)};
+  let searchSections;
+  search.oninput=()=>{
+   found.replaceChildren();const q=search.value.toLowerCase().trim();if(q.length<2)return;
+   searchSections??=secs.map(s=>ch.blocks.slice(s.start,s.end)
+    .filter(b=>!b.artifact&&b.kind!=='image-ref')
+    .map(b=>[b.value,b.title,b.intro,b.description,b.rows?.flat().map(c=>c.value)]
+     .flat().filter(value=>typeof value==='string').join(' ')).join(' ').toLowerCase());
+   let n=0;
+   for(const [j,s] of secs.entries()){
+    if(searchSections[j].includes(q)){button(s.title,()=>jump(j),found);if(++n>40)break}
+   }
+   if(!n)e('p','No matches in this chapter.',found);
+  };
   const end=e('div',undefined,page);end.className='studio-end chat-end';
   if(index>0)button('‹ Previous',()=>openChapter(index-1,0),end).className='chat-nav';
   if(!ctx.revision){const complete=button(done.includes(m.id)?'Mark chapter incomplete':'Mark chapter complete',()=>{complete.textContent=onChapterComplete()?'Mark chapter incomplete':'Mark chapter complete'},end);complete.className='chat-complete'}

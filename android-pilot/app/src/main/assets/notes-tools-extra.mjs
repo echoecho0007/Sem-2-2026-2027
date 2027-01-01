@@ -38,6 +38,13 @@ const ERRORS=[
  ['A voltmeter draws current and changes the circuit voltage being measured.','Loading error','The instrument disturbs the measured system, a systematic effect set by the input resistance.']
 ];
 const ODES=[['y′ + 3y = x',1,1,'Linear','y and y′ appear only to the first power'],['y″ + y = sin x',2,1,'Linear','y and y″ appear linearly; sin x is forcing'],['y′ = y²',1,1,'Nonlinear','y is squared'],['(y″)² + y = 0',2,2,'Nonlinear','the highest derivative is squared'],['y y′ = x',1,1,'Nonlinear','y multiplies y′'],['x²y″ + xy′ + y = 0',2,1,'Linear','variable coefficients depend only on x']];
+const trialCases={
+ Polynomial:{equation:'y″ − y = x²',trial:'Ax² + Bx + C',solution:'−x² − 2',forcing:x=>x*x,particular:x=>-x*x-2},
+ Exponential:{equation:'y″ − y = e²ˣ',trial:'Ae²ˣ',solution:'e²ˣ / 3',forcing:x=>Math.exp(2*x),particular:x=>Math.exp(2*x)/3},
+ Sine:{equation:'y″ − y = sin x',trial:'A sin x + B cos x',solution:'−sin x / 2',forcing:Math.sin,particular:x=>-Math.sin(x)/2},
+ 'Simple resonance':{equation:'y″ − y = eˣ',trial:'Axeˣ',solution:'xeˣ / 2',forcing:Math.exp,particular:x=>x*Math.exp(x)/2},
+ 'Double resonance':{equation:'y″ − 2y′ + y = eˣ',trial:'Ax²eˣ',solution:'x²eˣ / 2',forcing:Math.exp,particular:x=>x*x*Math.exp(x)/2}
+};
 export const extraSpecs={
  errorType:{title:'Identify the error',textOnly:true,params:[S('case','Situation',ERRORS.map(q=>q[0]))],out:p=>{const q=ERRORS.find(q=>q[0]===p.case);return[['Error type',q[1]],['Reason',q[2]]]},plot:()=>null},
  odeClassifier:{title:'Differential equation classifier',textOnly:true,params:[S('eq','Equation',ODES.map(q=>q[0]))],out:p=>{const q=ODES.find(q=>q[0]===p.eq);return[['Order',String(q[1])],['Degree',String(q[2])],['Linearity',q[3]],['Reason',q[4]]]},plot:()=>null},
@@ -63,9 +70,17 @@ export const extraSpecs={
  eulerCauchy:spec('Logarithmic coordinate transformation',[P('b','Frequency parameter β',.5,6,.1,2)],p=>[['Solution','y = cos(β ln x)'],['Period in t = ln x',f(2*Math.PI/p.b)]],
   p=>({x:'x (original coordinate)',y:'y',xr:[0,10],yr:[-1.2,1.2],series:[{name:'y against x',color:C[0],points:range(-4,Math.log(10),500).map(t=>[Math.exp(t),Math.cos(p.b*t)])}]}),
   {extraPlots:p=>[{x:'t = ln x',y:'y',xr:[-4,Math.log(10)],yr:[-1.2,1.2],series:[line('y against t: uniform period',t=>Math.cos(p.b*t),-4,Math.log(10),3)]}]}),
- trialSelector:spec('Particular-solution trial selector',[S('g','Forcing term g(x) for y″ − y = g(x)',['x²','e²ˣ','sin x','eˣ (resonant)'])],
-  p=>({'x²':[['Trial form','Ax² + Bx + C'],['Particular solution','−x² − 2']],'e²ˣ':[['Trial form','Ae²ˣ'],['Particular solution','e²ˣ / 3']],'sin x':[['Trial form','A sin x + B cos x'],['Particular solution','−(sin x) / 2']],'eˣ (resonant)':[['Trial form','Axeˣ (multiply by x)'],['Particular solution','xeˣ / 2']]})[p.g],
-  p=>{const [g,y]={'x²':[x=>x*x,x=>-x*x-2],'e²ˣ':[x=>Math.exp(2*x),x=>Math.exp(2*x)/3],'sin x':[Math.sin,x=>-Math.sin(x)/2],'eˣ (resonant)':[Math.exp,x=>x*Math.exp(x)/2]}[p.g];return{x:'x',y:'value',xr:[-2,1.5],series:[line('forcing g(x)',g,-2,1.5,1),line('particular solution',y,-2,1.5,0)]}}),
+ trialSelector:spec('Particular-solution trial selector',[
+  S('g','Trial problem',['Polynomial','Exponential','Sine','Simple resonance','Double resonance'])
+ ],p=>{
+  const {equation,trial,solution}=trialCases[p.g];
+  return [['Equation',equation],['Corrected trial',trial],['Particular solution',solution]];
+ },p=>{
+  const {forcing,particular}=trialCases[p.g];
+  return {x:'x',y:'value',xr:[-2,1.5],series:[
+   line('Forcing g(x)',forcing,-2,1.5,1),line('Particular solution',particular,-2,1.5,0)
+  ]};
+ }),
  linearization:spec('Linearisation sin θ ≈ θ',[P('a','Angle θ',0,90,1,30,'°')],p=>{const t=p.a*Math.PI/180;return[['Exact sin θ',f(Math.sin(t),4)],['Linear approximation θ',f(t,4)],['Relative error',p.a?f(100*(t-Math.sin(t))/Math.sin(t),2)+' %':'0 %']]},
   p=>{const t=p.a*Math.PI/180;return{x:'θ (rad)',y:'value',xr:[0,1.6],yr:[0,1.7],segments:{color:'#F87171',list:[[[t,Math.sin(t)],[t,t]]]},series:[line('sin θ',Math.sin,0,1.6),line('θ (linear)',x=>x,0,1.6,1,{dash:true}),dots('',[[t,Math.sin(t)],[t,t]],2)]}}),
  powerBalance:spec('Power balance in steady forced oscillation',[P('r','Frequency ratio ω/ωₙ',.2,3,.05,1),P('z','Damping ratio ζ',.05,1,.05,.2)],

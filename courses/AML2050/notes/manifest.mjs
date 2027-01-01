@@ -1005,6 +1005,14 @@ export default {
     {
      "id": "aml2050-notes-ch09-s09",
      "title": "9.8 Physical behaviour of the three PDE classes"
+    },
+    {
+     "id": "aml2050-notes-ch09-s10",
+     "title": "9.9 Characteristics and canonical forms"
+    },
+    {
+     "id": "aml2050-notes-ch09-s11",
+     "title": "9.10 Initial and boundary data"
     }
    ],
    "stats": {

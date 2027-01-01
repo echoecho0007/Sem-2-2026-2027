@@ -1,0 +1,3203 @@
+{
+ "ch01":{
+  "updates":[
+   [
+    44,
+    "text",
+    {
+     "value":"Suppose its position at time \\(t\\) is given by",
+     "originalValue":"Suppose its position at time is given by",
+     "restored":true
+    }
+   ],
+   [
+    1668,
+    "table",
+    {
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct approach"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Dividing by \\(g(y)\\) without checking its zeros"
+       },
+       {
+        "kind":"text",
+        "value":"Check \\(g(y)=0\\) for equilibrium solutions separately"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing order with degree"
+       },
+       {
+        "kind":"text",
+        "value":"Identify the highest derivative first"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating \\(y^\\prime+y^2=0\\) as linear"
+       },
+       {
+        "kind":"text",
+        "value":"Check linearity in \\(y\\) and its derivatives"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting absolute values"
+       },
+       {
+        "kind":"text",
+        "value":"Use \\(\\int du/u=\\ln|u|+C\\) on an interval where \\(u\\ne0\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect exactness condition"
+       },
+       {
+        "kind":"text",
+        "value":"Compare \\(M_y\\) with \\(N_x\\) for \\(M\\,dx+N\\,dy=0\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using a constant when integrating"
+       },
+       {
+        "kind":"text",
+        "value":"Introduce an unknown function"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Wrong Bernoulli substitution"
+       },
+       {
+        "kind":"text",
+        "value":"Use \\(v=y^{1-n}\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring the solution interval"
+       },
+       {
+        "kind":"text",
+        "value":"Check singularities and domains"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming existence implies uniqueness"
+       },
+       {
+        "kind":"text",
+        "value":"Check the appropriate theorem conditions"
+       }
+      ]
+     ],
+     "originalRows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct approach"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Dividing by without checking"
+       },
+       {
+        "kind":"text",
+        "value":"Examine separately"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing order with degree"
+       },
+       {
+        "kind":"text",
+        "value":"Identify the highest derivative first"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating as linear"
+       },
+       {
+        "kind":"text",
+        "value":"Check linearity in the dependent variable"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting absolute values"
+       },
+       {
+        "kind":"text",
+        "value":"Use when integrating"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect exactness condition"
+       },
+       {
+        "kind":"text",
+        "value":"Compare with"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using a constant when integrating"
+       },
+       {
+        "kind":"text",
+        "value":"Introduce an unknown function"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Wrong Bernoulli substitution"
+       },
+       {
+        "kind":"text",
+        "value":"Use \\(v=y^{1-n}\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring the solution interval"
+       },
+       {
+        "kind":"text",
+        "value":"Check singularities and domains"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming existence implies uniqueness"
+       },
+       {
+        "kind":"text",
+        "value":"Check the appropriate theorem conditions"
+       }
+      ]
+     ],
+     "restored":true
+    }
+   ]
+  ]
+ },
+ "ch02":{
+  "updates":[
+   [
+    2166,
+    "text",
+    {
+     "value":"Suppose \\(y_1\\) and \\(y_2\\) both satisfy",
+     "originalValue":"Suppose satisfy",
+     "restored":true
+    }
+   ],
+   [
+    3363,
+    "text",
+    {
+     "value":"Choose the forcing type, then compare the trial with the homogeneous solution. Multiply the complete trial by \\(x^s\\), where \\(s\\) is the multiplicity of the corresponding characteristic root: \\(s=0\\), \\(1\\), or \\(2\\) for this second-order equation.",
+     "restored":true
+    }
+   ],
+   [
+    3550,
+    "text",
+    {
+     "value":"Suppose \\(y_1\\) is a known solution that does not vanish on the interval of interest.",
+     "originalValue":"Suppose is a known nonzero solution on the interval of interest.",
+     "restored":true
+    }
+   ],
+   [
+    3565,
+    "text",
+    {
+     "value":"The final bracket is zero because \\(y_1\\) solves the homogeneous equation.",
+     "originalValue":"The final bracket is zero because is a solution.",
+     "restored":true
+    }
+   ],
+   [
+    3883,
+    "table",
+    {
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct approach"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using two identical exponential solutions"
+       },
+       {
+        "kind":"text",
+        "value":"For a repeated root \\(r\\), use \\(e^{rx}\\) and \\(xe^{rx}\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring linear independence"
+       },
+       {
+        "kind":"text",
+        "value":"Calculate the Wronskian"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect complex-root solution"
+       },
+       {
+        "kind":"text",
+        "value":"Include the exponential envelope"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing natural and damped frequency"
+       },
+       {
+        "kind":"text",
+        "value":"Distinguish \\(\\omega_0=\\sqrt{k/m}\\) from \\(\\omega_d=\\sqrt{\\omega_0^2-(c/2m)^2}\\) in the underdamped case"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using \\(e^{mx}\\) for Euler–Cauchy equations"
+       },
+       {
+        "kind":"text",
+        "value":"Try \\(y=x^m\\) on \\(x>0\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Guessing a trial already in the complementary solution"
+       },
+       {
+        "kind":"text",
+        "value":"Multiply the complete trial by \\(x^s\\), with \\(s\\) the multiplicity of the forcing root"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Applying variation of parameters before normalization"
+       },
+       {
+        "kind":"text",
+        "value":"Divide by the coefficient of \\(y^{\\prime\\prime}\\) on a regular interval"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming all BVPs have unique solutions"
+       },
+       {
+        "kind":"text",
+        "value":"Examine the boundary conditions"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using degrees in Taylor expansions"
+       },
+       {
+        "kind":"text",
+        "value":"Convert angles to radians"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating mechanical energy as conserved with damping"
+       },
+       {
+        "kind":"text",
+        "value":"Use \\(dE/dt=-c(dx/dt)^2\\)"
+       }
+      ]
+     ],
+     "originalRows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct approach"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using two identical exponential solutions"
+       },
+       {
+        "kind":"text",
+        "value":"Multiply the second by for a repeated root"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring linear independence"
+       },
+       {
+        "kind":"text",
+        "value":"Calculate the Wronskian"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect complex-root solution"
+       },
+       {
+        "kind":"text",
+        "value":"Include the exponential envelope"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing natural and damped frequency"
+       },
+       {
+        "kind":"text",
+        "value":"Distinguish from"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using for Euler–Cauchy equations"
+       },
+       {
+        "kind":"text",
+        "value":"Use \\(y=x^m\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Guessing a particular solution already in"
+       },
+       {
+        "kind":"text",
+        "value":"Apply the multiplicity modification rule"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Applying variation of parameters before normalization"
+       },
+       {
+        "kind":"text",
+        "value":"Divide by the coefficient of first"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming all BVPs have unique solutions"
+       },
+       {
+        "kind":"text",
+        "value":"Examine the boundary conditions"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using degrees in Taylor expansions"
+       },
+       {
+        "kind":"text",
+        "value":"Convert angles to radians"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating mechanical energy as conserved with damping"
+       },
+       {
+        "kind":"text",
+        "value":"Use \\(dE/dt=-c(dx/dt)^2\\)"
+       }
+      ]
+     ],
+     "restored":true
+    }
+   ]
+  ]
+ },
+ "ch03":{
+  "updates":[
+   [
+    5978,
+    "table",
+    {
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct understanding"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming all forced responses oscillate at the natural frequency"
+       },
+       {
+        "kind":"text",
+        "value":"Harmonic steady-state response follows the excitation frequency"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Substituting equal frequencies into the nonresonant formula"
+       },
+       {
+        "kind":"text",
+        "value":"Derive the resonant solution separately or take a limit"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming damping eliminates all amplification"
+       },
+       {
+        "kind":"text",
+        "value":"Damping limits amplification"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing the three characteristic frequencies"
+       },
+       {
+        "kind":"text",
+        "value":"Distinguish natural, damped and peak-response frequencies"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using ordinary arctangent without checking the quadrant"
+       },
+       {
+        "kind":"text",
+        "value":"Use atan2"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming all matrices are diagonalizable"
+       },
+       {
+        "kind":"text",
+        "value":"Consider defective matrices and Jordan structure"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Calling a centre asymptotically stable"
+       },
+       {
+        "kind":"text",
+        "value":"Its trajectories do not converge to equilibrium"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating a saddle as stable"
+       },
+       {
+        "kind":"text",
+        "value":"At least one direction is unstable"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing eigenvalues with natural frequencies"
+       },
+       {
+        "kind":"text",
+        "value":"For an undamped system with symmetric positive-definite \\(M\\) and symmetric positive-semidefinite \\(K\\), solve \\(K\\phi_j=\\lambda_jM\\phi_j\\). Then \\(\\lambda_j=\\omega_j^2\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the homogeneous response in convolution problems"
+       },
+       {
+        "kind":"text",
+        "value":"Convolution gives the zero-state response"
+       }
+      ]
+     ],
+     "originalRows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct understanding"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming all forced responses oscillate at the natural frequency"
+       },
+       {
+        "kind":"text",
+        "value":"Harmonic steady-state response follows the excitation frequency"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Substituting equal frequencies into the nonresonant formula"
+       },
+       {
+        "kind":"text",
+        "value":"Derive the resonant solution separately or take a limit"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming damping eliminates all amplification"
+       },
+       {
+        "kind":"text",
+        "value":"Damping limits amplification"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing the three characteristic frequencies"
+       },
+       {
+        "kind":"text",
+        "value":"Distinguish natural, damped and peak-response frequencies"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using ordinary arctangent without checking the quadrant"
+       },
+       {
+        "kind":"text",
+        "value":"Use atan2"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming all matrices are diagonalizable"
+       },
+       {
+        "kind":"text",
+        "value":"Consider defective matrices and Jordan structure"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Calling a centre asymptotically stable"
+       },
+       {
+        "kind":"text",
+        "value":"Its trajectories do not converge to equilibrium"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating a saddle as stable"
+       },
+       {
+        "kind":"text",
+        "value":"At least one direction is unstable"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing eigenvalues with natural frequencies"
+       },
+       {
+        "kind":"text",
+        "value":"In modal analysis, the generalized eigenvalues are"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the homogeneous response in convolution problems"
+       },
+       {
+        "kind":"text",
+        "value":"Convolution gives the zero-state response"
+       }
+      ]
+     ],
+     "restored":true
+    }
+   ]
+  ],
+  "insertAfter":[
+   [
+    5869,
+    "image-ref",
+    {
+     "sourceLine":5869,
+     "kind":"visual",
+     "value":"Quarter-car model: a spring and damper connect the vehicle body to the unsprung wheel mass.",
+     "fig":{
+      "h":246,
+      "el":[
+       [
+        "r",
+        115,
+        15,
+        170,
+        42,
+        "c",
+        "m",
+        "Vehicle body"
+       ],
+       [
+        "r",
+        115,
+        167,
+        170,
+        40,
+        "g",
+        "m",
+        "Wheel mass"
+       ],
+       [
+        "pl",
+        [
+         150,
+         57,
+         150,
+         74,
+         139,
+         81,
+         161,
+         90,
+         139,
+         99,
+         161,
+         108,
+         139,
+         117,
+         161,
+         126,
+         150,
+         134,
+         150,
+         167
+        ],
+        "c"
+       ],
+       [
+        "t",
+        118,
+        105,
+        "kₛ",
+        "c",
+        11
+       ],
+       [
+        "l",
+        250,
+        57,
+        250,
+        105,
+        "o"
+       ],
+       [
+        "l",
+        240,
+        105,
+        260,
+        105,
+        "o",
+        0,
+        3
+       ],
+       [
+        "pl",
+        [
+         238,
+         95,
+         238,
+         131,
+         262,
+         131,
+         262,
+         95
+        ],
+        "o"
+       ],
+       [
+        "l",
+        250,
+        131,
+        250,
+        167,
+        "o"
+       ],
+       [
+        "t",
+        280,
+        105,
+        "cₛ",
+        "o",
+        11
+       ],
+       [
+        "l",
+        200,
+        207,
+        200,
+        232,
+        "m"
+       ],
+       [
+        "t",
+        252,
+        231,
+        "Road input",
+        "f",
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    5875,
+    "image-ref",
+    {
+     "sourceLine":5875,
+     "kind":"visual",
+     "value":"A tuned mass damper couples an auxiliary mass to the main structure. Its relative motion transfers energy to the damper.",
+     "fig":{
+      "h":210,
+      "el":[
+       [
+        "r",
+        100,
+        45,
+        200,
+        120,
+        "m",
+        null,
+        ""
+       ],
+       [
+        "t",
+        200,
+        25,
+        "Building frame",
+        "f",
+        11
+       ],
+       [
+        "spring",
+        105,
+        95,
+        177,
+        "c",
+        "k_d"
+       ],
+       [
+        "damper",
+        223,
+        95,
+        295,
+        "o",
+        "c_d"
+       ],
+       [
+        "r",
+        177,
+        75,
+        46,
+        40,
+        "g",
+        "m",
+        "m_d"
+       ],
+       [
+        "ar",
+        200,
+        139,
+        252,
+        139,
+        "a",
+        "x_d"
+       ],
+       [
+        "t",
+        200,
+        185,
+        "Relative motion across spring and damper",
+        "f",
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    5881,
+    "image-ref",
+    {
+     "sourceLine":5881,
+     "kind":"visual",
+     "value":"Illustrative first bending mode of a simply supported beam. Mesh nodes sample the continuous mode shape.",
+     "fig":{
+      "ax":[
+       0,
+       1,
+       -0.25,
+       1.25,
+       "x / L",
+       "relative displacement"
+      ],
+      "el":[
+       [
+        "fn",
+        "sin(PI*x)",
+        "c",
+        "mode",
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        "l",
+        0,
+        0,
+        1,
+        0,
+        "m",
+        1
+       ],
+       [
+        "pt",
+        0,
+        0,
+        "",
+        "g"
+       ],
+       [
+        "pt",
+        0.25,
+        0.70710678,
+        "",
+        "g"
+       ],
+       [
+        "pt",
+        0.5,
+        1,
+        "",
+        "g"
+       ],
+       [
+        "pt",
+        0.75,
+        0.70710678,
+        "",
+        "g"
+       ],
+       [
+        "pt",
+        1,
+        0,
+        "",
+        "g"
+       ]
+      ]
+     }
+    }
+   ]
+  ]
+ },
+ "ch04":{
+  "updates":[
+   [
+    7124,
+    "text",
+    {
+     "value":"Let \\(D\\) denote the event of a dimensional defect and \\(S\\) the event of a surface defect.",
+     "originalValue":"Let denote a dimensional defect and a surface defect.",
+     "restored":true
+    }
+   ],
+   [
+    7450,
+    "text",
+    {
+     "value":"Let \\(D\\) be the event that a randomly selected component is defective.",
+     "originalValue":"Let represent the event that a randomly selected component is defective.",
+     "restored":true
+    }
+   ],
+   [
+    8117,
+    "visual",
+    {
+     "value":"Sensors and a data-acquisition system record repeated measurements. Scatter among repeated observations illustrates measurement variability."
+    }
+   ]
+  ]
+ },
+ "ch07":{
+  "updates":[
+   [
+    12858,
+    "text",
+    {
+     "value":"Let \\(Y\\) denote production.",
+     "originalValue":"Let denote production.",
+     "restored":true
+    }
+   ],
+   [
+    13855,
+    "table",
+    {
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Property"
+       },
+       {
+        "kind":"text",
+        "value":"Law of Large Numbers"
+       },
+       {
+        "kind":"text",
+        "value":"Central Limit Theorem"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Main quantity"
+       },
+       {
+        "kind":"text",
+        "value":"Sample mean \\(\\bar X_n\\)"
+       },
+       {
+        "kind":"text",
+        "value":"\\(\\sqrt n(\\bar X_n-\\mu)/\\sigma\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Result"
+       },
+       {
+        "kind":"text",
+        "value":"\\(\\bar X_n\\to\\mu\\) in probability for i.i.d. observations with finite mean"
+       },
+       {
+        "kind":"text",
+        "value":"Converges in distribution to \\(N(0,1)\\) for i.i.d. observations with \\(0<\\sigma^2<\\infty\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Describes"
+       },
+       {
+        "kind":"text",
+        "value":"Consistency"
+       },
+       {
+        "kind":"text",
+        "value":"Distribution of fluctuations"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Scaling"
+       },
+       {
+        "kind":"text",
+        "value":"No additional scaling"
+       },
+       {
+        "kind":"text",
+        "value":"Center at \\(\\mu\\) and multiply by \\(\\sqrt n/\\sigma\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Main use"
+       },
+       {
+        "kind":"text",
+        "value":"Estimation"
+       },
+       {
+        "kind":"text",
+        "value":"Probability approximation"
+       }
+      ]
+     ],
+     "originalRows":[
+      [
+       {
+        "kind":"text",
+        "value":"Property"
+       },
+       {
+        "kind":"text",
+        "value":"Law of Large Numbers"
+       },
+       {
+        "kind":"text",
+        "value":"Central Limit Theorem"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Main quantity"
+       },
+       {
+        "kind":"text",
+        "value":"Sample mean"
+       },
+       {
+        "kind":"text",
+        "value":"Standardized sample mean"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Result"
+       },
+       {
+        "kind":"text",
+        "value":"Approaches population mean"
+       },
+       {
+        "kind":"text",
+        "value":"Approaches Gaussian distribution"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Describes"
+       },
+       {
+        "kind":"text",
+        "value":"Consistency"
+       },
+       {
+        "kind":"text",
+        "value":"Distribution of fluctuations"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Scaling"
+       },
+       {
+        "kind":"text",
+        "value":"No additional scaling"
+       },
+       {
+        "kind":"text",
+        "value":"Multiplication by"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Main use"
+       },
+       {
+        "kind":"text",
+        "value":"Estimation"
+       },
+       {
+        "kind":"text",
+        "value":"Probability approximation"
+       }
+      ]
+     ],
+     "restored":true
+    }
+   ]
+  ]
+ },
+ "ch08":{
+  "updates":[
+   [
+    15907,
+    "text",
+    {
+     "value":"Let \\(\\mathbf q\\) denote heat flux and \\(\\dot q_v\\) denote volumetric heat generation.",
+     "originalValue":"Let denote heat flux and volumetric heat generation.",
+     "restored":true
+    }
+   ]
+  ]
+ },
+ "ch09":{
+  "updates":[
+   [
+    17307,
+    "visual",
+    {
+     "value":"The ellipse, parabola and hyperbola illustrate the three conic types. For a conic written with mixed coefficient \\(2B\\), its discriminant is \\((2B)^2-4AC=4(B^2-AC)\\), so its sign agrees with the PDE classification."
+    }
+   ],
+   [
+    17343,
+    "heading",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    17345,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    17347,
+    "math",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    17353,
+    "text",
+    {
+     "artifact":"chapter-footer"
+    }
+   ]
+  ],
+  "newSections":[
+   {
+    "id":"aml2050-notes-ch09-s10",
+    "title":"9.9 Characteristics and canonical forms"
+   },
+   {
+    "id":"aml2050-notes-ch09-s11",
+    "title":"9.10 Initial and boundary data"
+   }
+  ],
+  "append":[
+   {
+    "kind":"heading",
+    "value":"9.9 Characteristics and canonical forms"
+   },
+   {
+    "kind":"text",
+    "value":"For \\(u_t+cu_x=0\\), solve \\(dx/dt=c\\); the chain rule gives \\(du/dt=u_t+cu_x=0\\). Thus \\(x-ct\\) is constant along a characteristic and \\(u(x,t)=f(x-ct)\\) for initial profile \\(f\\)."
+   },
+   {
+    "kind":"text",
+    "value":"For \\(Au_{xx}+2Bu_{xy}+Cu_{yy}+\\cdots=0\\), a characteristic coordinate \\(\\xi(x,y)\\) satisfies \\(A\\xi_x^2+2B\\xi_x\\xi_y+C\\xi_y^2=0\\): this is the coefficient of \\(u_{\\xi\\xi}\\) after changing coordinates."
+   },
+   {
+    "kind":"math",
+    "value":"A(dy)^2-2B\\,dx\\,dy+C(dx)^2=0,\\qquad \\frac{dy}{dx}=\\frac{B\\pm\\sqrt{B^2-AC}}{A}\\quad (A\\ne0)."
+   },
+   {
+    "kind":"text",
+    "value":"The differential form includes vertical characteristics even when the slope formula is unavailable. In the hyperbolic case, use one characteristic coordinate from each family to obtain a mixed principal part \\(u_{\\xi\\eta}\\). In the parabolic case, one characteristic coordinate removes the corresponding pure second derivative. In the elliptic case, there are no real characteristic directions; diagonalize and rescale the constant principal part to obtain \\(u_{\\xi\\xi}+u_{\\eta\\eta}\\). A variable-coefficient transformation can introduce lower-order terms."
+   },
+   {
+    "kind":"text",
+    "value":"For \\(u_{xx}-4u_{yy}=0\\), take \\(\\xi=y-2x\\) and \\(\\eta=y+2x\\). The principal part becomes \\(-16u_{\\xi\\eta}\\), so locally \\(u=F(\\xi)+G(\\eta)\\)."
+   },
+   {
+    "kind":"visual",
+    "value":"The two characteristic families of \\(u_{xx}-4u_{yy}=0\\) have slopes \\(+2\\) and \\(-2\\).",
+    "fig":{
+     "ax":[
+      -2,
+      2,
+      -2,
+      2,
+      "x",
+      "y"
+     ],
+     "el":[
+      [
+       "fn",
+       "2*x",
+       "c",
+       "slope +2",
+       -1,
+       1,
+       0,
+       1
+      ],
+      [
+       "fn",
+       "-2*x",
+       "g",
+       "slope −2",
+       -1,
+       1,
+       0,
+       1
+      ],
+      [
+       "fn",
+       "1+2*x",
+       "c",
+       "",
+       -1.5,
+       0.5,
+       0,
+       0
+      ],
+      [
+       "fn",
+       "1-2*x",
+       "g",
+       "",
+       -0.5,
+       1.5,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "kind":"heading",
+    "value":"9.10 Initial and boundary data"
+   },
+   {
+    "kind":"text",
+    "value":"Well-posedness in the sense of Hadamard requires existence, uniqueness and continuous dependence on the data in specified function spaces."
+   },
+   {
+    "kind":"text",
+    "value":"The heat equation typically uses an initial temperature and spatial boundary data. The wave equation uses initial displacement and velocity plus spatial boundary data on a bounded interval. The Laplace equation instead uses spatial boundary data."
+   },
+   {
+    "kind":"text",
+    "value":"For the Neumann problem \\(\\Delta u=f\\) with \\(\\partial u/\\partial n=g\\), integrating and using the divergence theorem requires \\(\\int_\\Omega f\\,dV=\\int_{\\partial\\Omega}g\\,dS\\). On a connected domain, a solution is unique up to an additive constant under the usual regularity assumptions."
+   }
+  ]
+ },
+ "ch10":{
+  "updates":[
+   [
+    17433,
+    "text",
+    {
+     "value":"Thus, every twice differentiable function of \\(x-ct\\) satisfies the wave equation.",
+     "originalValue":"Thus, every sufficiently differentiable function of satisfies the wave equation.",
+     "restored":true
+    }
+   ],
+   [
+    18927,
+    "text",
+    {
+     "value":"Suppose \\(u_1\\) and \\(u_2\\) satisfy the same heat equation with identical initial and Dirichlet boundary data.",
+     "originalValue":"Suppose satisfy the same heat equation with identical initial and Dirichlet boundary data.",
+     "restored":true
+    }
+   ],
+   [
+    19833,
+    "text",
+    {
+     "value":"where \\(v=0\\) on the boundary."
+    }
+   ],
+   [
+    19843,
+    "text",
+    {
+     "value":"The middle term vanishes because \\(u\\) is harmonic and the variation vanishes on the boundary.",
+     "originalValue":"The middle term vanishes because is harmonic.",
+     "restored":true
+    }
+   ],
+   [
+    20035,
+    "table",
+    {
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct understanding"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating \\(f(x-ct)\\) as a left-travelling wave"
+       },
+       {
+        "kind":"text",
+        "value":"For \\(c>0\\), fixing \\(x-ct\\) gives motion to the right."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the factor \\(1/(2c)\\) in d’Alembert’s integral"
+       },
+       {
+        "kind":"text",
+        "value":"The initial velocity \\(g\\) contributes \\(\\frac{1}{2c}\\int_{x-ct}^{x+ct}g(\\xi)\\,d\\xi\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using d'Alembert's infinite-line formula directly on a finite string"
+       },
+       {
+        "kind":"text",
+        "value":"Boundary reflections or other boundary treatments are required"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing displacement and velocity initial data"
+       },
+       {
+        "kind":"text",
+        "value":"They enter through different terms"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming wave energy is always conserved"
+       },
+       {
+        "kind":"text",
+        "value":"Boundary work and forcing may change it"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing thermal energy with squared energy"
+       },
+       {
+        "kind":"text",
+        "value":"They are different quantities"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming diffusion conserves the peak"
+       },
+       {
+        "kind":"text",
+        "value":"It generally conserves mass under appropriate conditions, not the peak"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using \\(\\alpha t\\) as the heat-kernel variance"
+       },
+       {
+        "kind":"text",
+        "value":"The free-space kernel has variance \\(2\\alpha t\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming heat propagation has a sharp front"
+       },
+       {
+        "kind":"text",
+        "value":"Classical diffusion has infinite mathematical propagation speed"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming every heat problem conserves mean temperature"
+       },
+       {
+        "kind":"text",
+        "value":"Insulation or suitable zero-net-flux conditions are needed"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming the thermal decay rate is proportional to \\(n\\)"
+       },
+       {
+        "kind":"text",
+        "value":"In a Dirichlet rod the \\(n\\)-th mode decays as \\(e^{-\\alpha(n\\pi/L)^2t}\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using linear temperature profiles in cylindrical geometry"
+       },
+       {
+        "kind":"text",
+        "value":"Radial cylindrical solutions are logarithmic"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Retaining \\(\\log r\\) or \\(r^{-n}\\) at the center of a disk"
+       },
+       {
+        "kind":"text",
+        "value":"Regularity at \\(r=0\\) excludes \\(\\log r\\) and \\(r^{-n}\\) for \\(n\\ge1\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing fundamental solutions and boundary Green's functions"
+       },
+       {
+        "kind":"text",
+        "value":"Boundary Green's functions incorporate boundary conditions"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the derivative jump sign"
+       },
+       {
+        "kind":"text",
+        "value":"For the Green's function of \\(-u''=\\delta(x-\\xi)\\), the jump in \\(G_x\\) at \\(x=\\xi\\) is −1"
+       }
+      ]
+     ],
+     "originalRows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct understanding"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating as a left-travelling wave"
+       },
+       {
+        "kind":"text",
+        "value":"It travels to the right"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting in d'Alembert's integral"
+       },
+       {
+        "kind":"text",
+        "value":"This factor is essential"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using d'Alembert's infinite-line formula directly on a finite string"
+       },
+       {
+        "kind":"text",
+        "value":"Boundary reflections or other boundary treatments are required"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing displacement and velocity initial data"
+       },
+       {
+        "kind":"text",
+        "value":"They enter through different terms"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming wave energy is always conserved"
+       },
+       {
+        "kind":"text",
+        "value":"Boundary work and forcing may change it"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing thermal energy with squared energy"
+       },
+       {
+        "kind":"text",
+        "value":"They are different quantities"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming diffusion conserves the peak"
+       },
+       {
+        "kind":"text",
+        "value":"It generally conserves mass under appropriate conditions, not the peak"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using as the heat-kernel variance"
+       },
+       {
+        "kind":"text",
+        "value":"The variance is"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming heat propagation has a sharp front"
+       },
+       {
+        "kind":"text",
+        "value":"Classical diffusion has infinite mathematical propagation speed"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming every heat problem conserves mean temperature"
+       },
+       {
+        "kind":"text",
+        "value":"Insulation or suitable zero-net-flux conditions are needed"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the dependence of thermal decay"
+       },
+       {
+        "kind":"text",
+        "value":"Higher modes decay quadratically faster in rate"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using linear temperature profiles in cylindrical geometry"
+       },
+       {
+        "kind":"text",
+        "value":"Radial cylindrical solutions are logarithmic"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Retaining at the centre of a disk"
+       },
+       {
+        "kind":"text",
+        "value":"Regularity excludes singular modes"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing fundamental solutions and boundary Green's functions"
+       },
+       {
+        "kind":"text",
+        "value":"Boundary Green's functions incorporate boundary conditions"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the derivative jump sign"
+       },
+       {
+        "kind":"text",
+        "value":"For the Green's function of \\(-u''=\\delta(x-\\xi)\\), the jump in \\(G_x\\) at \\(x=\\xi\\) is −1"
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    20155,
+    "text",
+    {
+     "value":"For a standing wave proportional to \\(\\cos(\\omega t)\\), when is kinetic energy maximal?",
+     "originalValue":"For a standing wave proportional to cos(ωt), when is kinetic energy maximal?",
+     "restored":true
+    }
+   ]
+  ]
+ },
+ "ch11":{
+  "updates":[
+   [
+    20530,
+    "text",
+    {
+     "value":"For example, \\(u(x,t)\\) could represent the temperature at position \\(x\\) and time \\(t\\) in a metal rod.",
+     "originalValue":"For example, could represent the temperature at position and time in a metal rod.",
+     "restored":true
+    }
+   ],
+   [
+    22127,
+    "text",
+    {
+     "value":"Let \\(y_m\\) satisfy",
+     "originalValue":"Let satisfy",
+     "restored":true
+    }
+   ],
+   [
+    22131,
+    "text",
+    {
+     "value":"and let \\(y_n\\) satisfy the same self-adjoint boundary conditions and"
+    }
+   ]
+  ]
+ },
+ "ch12":{
+  "updates":[
+   [
+    22725,
+    "math",
+    {
+     "value":"a_1^{\\prime}+\\alpha\\lambda_1 a_1=F_1(t)",
+     "originalValue":"F_1(t)a_1'+\\alpha\\lambda_1a_1=F_1",
+     "restored":true
+    }
+   ],
+   [
+    22727,
+    "math",
+    {
+     "value":"a_2^{\\prime}+\\alpha\\lambda_2 a_2=F_2(t)",
+     "originalValue":"F_2(t)a_2'+\\alpha\\lambda_2a_2=F_2",
+     "restored":true
+    }
+   ],
+   [
+    22729,
+    "math",
+    {
+     "value":"a_3^{\\prime}+\\alpha\\lambda_3 a_3=F_3(t)",
+     "originalValue":"F_3(t)a_3'+\\alpha\\lambda_3a_3=F_3",
+     "restored":true
+    }
+   ],
+   [
+    22861,
+    "heading",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22863,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22865,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22867,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22869,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22871,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22873,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22875,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22877,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22879,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    22881,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    24667,
+    "text",
+    {
+     "value":"Suppose \\(u\\) is harmonic:",
+     "originalValue":"Suppose is harmonic:",
+     "restored":true
+    }
+   ]
+  ]
+ },
+ "ch13":{
+  "updates":[
+   [
+    25288,
+    "visual",
+    {
+     "fig":{
+      "h":305,
+      "el":[
+       [
+        "t",
+        200,
+        22,
+        "Composite signal f(t)",
+        "f",
+        12
+       ],
+       [
+        "l",
+        36,
+        95,
+        367,
+        95,
+        "m"
+       ],
+       [
+        "l",
+        36,
+        38,
+        36,
+        151,
+        "m"
+       ],
+       [
+        "par",
+        "36+t*331",
+        "95-32*(sin(2*PI*t)+0.45*sin(6*PI*t)+0.25*sin(10*PI*t))",
+        0,
+        1,
+        "c",
+        160
+       ],
+       [
+        "t",
+        200,
+        164,
+        "One-sided harmonic amplitudes",
+        "f",
+        12
+       ],
+       [
+        "l",
+        45,
+        266,
+        360,
+        266,
+        "m"
+       ],
+       [
+        "l",
+        45,
+        182,
+        45,
+        266,
+        "m"
+       ],
+       [
+        "l",
+        105,
+        266,
+        105,
+        191,
+        "c",
+        0,
+        3
+       ],
+       [
+        "l",
+        202,
+        266,
+        202,
+        232.25,
+        "g",
+        0,
+        3
+       ],
+       [
+        "l",
+        299,
+        266,
+        299,
+        247.25,
+        "a",
+        0,
+        3
+       ],
+       [
+        "t",
+        105,
+        186,
+        "1",
+        "f",
+        10
+       ],
+       [
+        "t",
+        202,
+        227,
+        "0.45",
+        "f",
+        10
+       ],
+       [
+        "t",
+        299,
+        242,
+        "0.25",
+        "f",
+        10
+       ],
+       [
+        "t",
+        105,
+        284,
+        "ω = 1",
+        "f",
+        10
+       ],
+       [
+        "t",
+        202,
+        284,
+        "ω = 3",
+        "f",
+        10
+       ],
+       [
+        "t",
+        299,
+        284,
+        "ω = 5",
+        "f",
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    25539,
+    "visual",
+    {
+     "fig":{
+      "h":280,
+      "ax":[
+       0,
+       6.3,
+       -4.5,
+       2,
+       "t",
+       ""
+      ],
+      "el":[
+       [
+        "fn",
+        "sin(x)+0.4*sin(3*x)",
+        "c",
+        "phases 0, 0",
+        0,
+        6.3,
+        0,
+        5.6
+       ],
+       [
+        "fn",
+        "-2.6+sin(x)+0.4*sin(3*x+PI/2)",
+        "v",
+        "phases 0, π/2",
+        0,
+        6.3,
+        0,
+        5.6
+       ],
+       [
+        "t",
+        3.15,
+        -4.2,
+        "same |cₙ| spectrum, different shape: phase matters",
+        "f",
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    27239,
+    "text",
+    {
+     "artifact":"widget-snapshot"
+    }
+   ],
+   [
+    27336,
+    "table",
+    {
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct approach"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the inverse-transform prefactor"
+       },
+       {
+        "kind":"text",
+        "value":"Use \\(f(x)=\\frac1{2\\pi}\\int_{\\mathbb R}F(\\omega)e^{i\\omega x}\\,d\\omega\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Mixing frequency conventions"
+       },
+       {
+        "kind":"text",
+        "value":"Angular frequency \\(\\omega\\) and ordinary frequency \\(f\\) obey \\(\\omega=2\\pi f\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect translation sign"
+       },
+       {
+        "kind":"text",
+        "value":"\\(f(x-a)\\) transforms to \\(e^{-i\\omega a}F(\\omega)\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the scaling amplitude"
+       },
+       {
+        "kind":"text",
+        "value":"\\(f(ax)\\) transforms to \\(F(\\omega/a)/|a|\\) for \\(a\\ne0\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect second-derivative sign"
+       },
+       {
+        "kind":"text",
+        "value":"\\(f^{\\prime\\prime}(x)\\) transforms to \\(-\\omega^2F(\\omega)\\) under suitable decay."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing multiplication and convolution"
+       },
+       {
+        "kind":"text",
+        "value":"Physical convolution maps to spectral multiplication"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating a delta as an ordinary function"
+       },
+       {
+        "kind":"text",
+        "value":"Use distributional interpretation"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring boundary terms"
+       },
+       {
+        "kind":"text",
+        "value":"Verify sufficient decay or apply boundary conditions"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming phase is unnecessary"
+       },
+       {
+        "kind":"text",
+        "value":"Magnitude alone does not determine the signal"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing DFT with FFT"
+       },
+       {
+        "kind":"text",
+        "value":"FFT computes the DFT efficiently"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring sampling limitations"
+       },
+       {
+        "kind":"text",
+        "value":"Check the Nyquist condition"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing amplitude width with uncertainty variance"
+       },
+       {
+        "kind":"text",
+        "value":"Use normalized squared magnitudes for uncertainty"
+       }
+      ]
+     ],
+     "originalRows":[
+      [
+       {
+        "kind":"text",
+        "value":"Mistake"
+       },
+       {
+        "kind":"text",
+        "value":"Correct approach"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the inverse-transform prefactor"
+       },
+       {
+        "kind":"text",
+        "value":"Include"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Mixing frequency conventions"
+       },
+       {
+        "kind":"text",
+        "value":"Distinguish from ordinary frequency"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect translation sign"
+       },
+       {
+        "kind":"text",
+        "value":"maps to"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting the scaling amplitude"
+       },
+       {
+        "kind":"text",
+        "value":"Include"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect second-derivative sign"
+       },
+       {
+        "kind":"text",
+        "value":"maps to"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing multiplication and convolution"
+       },
+       {
+        "kind":"text",
+        "value":"Physical convolution maps to spectral multiplication"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating a delta as an ordinary function"
+       },
+       {
+        "kind":"text",
+        "value":"Use distributional interpretation"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring boundary terms"
+       },
+       {
+        "kind":"text",
+        "value":"Verify sufficient decay or apply boundary conditions"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming phase is unnecessary"
+       },
+       {
+        "kind":"text",
+        "value":"Magnitude alone does not determine the signal"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing DFT with FFT"
+       },
+       {
+        "kind":"text",
+        "value":"FFT computes the DFT efficiently"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring sampling limitations"
+       },
+       {
+        "kind":"text",
+        "value":"Check the Nyquist condition"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing amplitude width with uncertainty variance"
+       },
+       {
+        "kind":"text",
+        "value":"Use normalized squared magnitudes for uncertainty"
+       }
+      ]
+     ],
+     "restored":true
+    }
+   ]
+  ]
+ },
+ "ch14":{
+  "updates":[
+   [
+    27699,
+    "visual",
+    {
+     "value":"The real part of the Laplace kernel for \\(s=0.3+2i\\): exponential envelope, cosine, and their product \\(e^{-0.3t}\\cos(2t)\\). The lower traces are shifted vertically for comparison.",
+     "fig":{
+      "h":300,
+      "ax":[
+       0,
+       10,
+       -4.5,
+       1.2,
+       "t",
+       ""
+      ],
+      "el":[
+       [
+        "fn",
+        "exp(-0.3*x)",
+        "g",
+        "e^(−σt)",
+        0,
+        10,
+        0,
+        1
+       ],
+       [
+        "fn",
+        "-1.9+cos(2*x)",
+        "v",
+        "cos ωt",
+        0,
+        10,
+        0,
+        9
+       ],
+       [
+        "fn",
+        "-3.4+exp(-0.3*x)*cos(2*x)",
+        "c",
+        "product",
+        0,
+        10,
+        0,
+        9
+       ],
+       [
+        "fn",
+        "-3.4+exp(-0.3*x)",
+        "m",
+        "",
+        0,
+        10,
+        1,
+        0
+       ],
+       [
+        "fn",
+        "-3.4-exp(-0.3*x)",
+        "m",
+        "",
+        0,
+        10,
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    27797,
+    "visual",
+    {
+     "fig":{
+      "ax":[
+       -3,
+       4,
+       -2,
+       2,
+       "Re s",
+       "Im s"
+      ],
+      "el":[
+       [
+        "r",
+        1,
+        -2,
+        3,
+        4,
+        "g",
+        "g"
+       ],
+       [
+        "l",
+        1,
+        -2,
+        1,
+        2,
+        "a",
+        1
+       ],
+       [
+        "t",
+        1,
+        0,
+        "×",
+        "r",
+        18
+       ],
+       [
+        "t",
+        -0.95,
+        0.6,
+        "pole s = a",
+        "r",
+        10
+       ],
+       [
+        "t",
+        2.55,
+        1.2,
+        "Re s > a",
+        "g",
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    28100,
+    "visual",
+    {
+     "value":"Derivative transforms use right-limit initial data: \\(\\mathcal L\\{f^\\prime\\}=sF(s)-f(0^+)\\) and \\(\\mathcal L\\{f^{\\prime\\prime}\\}=s^2F(s)-sf(0^+)-f^\\prime(0^+)\\).",
+     "fig":{
+      "el":[
+       [
+        "tbl",
+        [
+         [
+          "time domain",
+          "Laplace domain"
+         ],
+         [
+          "f'(t)",
+          "sF(s) − f(0⁺)"
+         ],
+         [
+          "f''(t)",
+          "s²F(s) − s f(0⁺) − f'(0⁺)"
+         ]
+        ],
+        40,
+        40,
+        160,
+        50
+       ],
+       [
+        "t",
+        200,
+        210,
+        "initial conditions enter algebraically",
+        "a",
+        11
+       ]
+      ]
+     }
+    }
+   ],
+   [
+    29634,
+    "text",
+    {
+     "value":"The boundary disturbance reaches position \\(x\\) after a delay of",
+     "originalValue":"The boundary disturbance reaches position after a time delay",
+     "restored":true
+    }
+   ],
+   [
+    29642,
+    "table",
+    {
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Heat equation"
+       },
+       {
+        "kind":"text",
+        "value":"Wave equation"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Spatial factor \\(e^{-x\\sqrt{s/\\alpha}}\\)"
+       },
+       {
+        "kind":"text",
+        "value":"Spatial factor \\(e^{-sx/c}\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Diffusive spreading into the half-line"
+       },
+       {
+        "kind":"text",
+        "value":"Boundary history delayed by \\(x/c\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Characteristic penetration length \\(\\sqrt{\\alpha t}\\) (constant depends on the threshold)"
+       },
+       {
+        "kind":"text",
+        "value":"Wavefront distance \\(ct\\)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"No finite front in the classical heat equation"
+       },
+       {
+        "kind":"text",
+        "value":"Finite propagation speed"
+       }
+      ]
+     ],
+     "originalRows":[
+      [
+       {
+        "kind":"text",
+        "value":"Heat equation"
+       },
+       {
+        "kind":"text",
+        "value":"Wave equation"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Spatial factor"
+       },
+       {
+        "kind":"text",
+        "value":"Spatial factor"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Diffusive penetration"
+       },
+       {
+        "kind":"text",
+        "value":"Pure propagation delay"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Characteristic distance"
+       },
+       {
+        "kind":"text",
+        "value":"Distance"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Instantaneous mathematical influence"
+       },
+       {
+        "kind":"text",
+        "value":"Finite propagation speed"
+       }
+      ]
+     ],
+     "restored":true
+    }
+   ],
+   [
+    29789,
+    "table",
+    {
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Time-domain operation"
+       },
+       {
+        "kind":"text",
+        "value":"Laplace-domain operation"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"f^\\prime(t)"
+       },
+       {
+        "kind":"math",
+        "value":"sF(s)-f(0^+)"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"f^{\\prime\\prime}(t)"
+       },
+       {
+        "kind":"math",
+        "value":"s^2F(s)-sf(0^+)-f^\\prime(0^+)"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"\\int_0^t f(\\tau)\\,d\\tau"
+       },
+       {
+        "kind":"math",
+        "value":"F(s)/s"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"tf(t)"
+       },
+       {
+        "kind":"math",
+        "value":"-F^\\prime(s)"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"e^{at}f(t)"
+       },
+       {
+        "kind":"math",
+        "value":"F(s-a)"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"H(t-a)f(t-a),\\quad a\\ge0"
+       },
+       {
+        "kind":"math",
+        "value":"e^{-as}F(s)"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"(f*g)(t)"
+       },
+       {
+        "kind":"math",
+        "value":"F(s)G(s)"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Causal periodic \\(f(t)\\) of period \\(P\\)"
+       },
+       {
+        "kind":"math",
+        "value":"\\frac{\\int_0^P e^{-st}f(t)\\,dt}{1-e^{-sP}}"
+       }
+      ]
+     ],
+     "originalRows":[
+      [
+       {
+        "kind":"text",
+        "value":"Time-domain operation"
+       },
+       {
+        "kind":"text",
+        "value":"Laplace-domain operation"
+       }
+      ]
+     ],
+     "restored":true
+    }
+   ],
+   [
+    29805,
+    "text",
+    {
+     "value":"For the initial-value theorem, require a finite right limit with no impulse at the origin. For rational transforms, require every pole of \\(sF(s)\\) after cancellation to lie strictly in the left half-plane for the final-value theorem.",
+     "originalValue":"Apply these only when their respective conditions are satisfied.",
+     "restored":true
+    }
+   ],
+   [
+    29837,
+    "table",
+    {
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect approach"
+       },
+       {
+        "kind":"text",
+        "value":"Correct approach"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring convergence"
+       },
+       {
+        "kind":"text",
+        "value":"Specify the appropriate ROC"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Writing \\(\\mathcal L\\{f^\\prime\\}=sF(s)\\) with nonzero initial value"
+       },
+       {
+        "kind":"text",
+        "value":"Use \\(\\mathcal L\\{f^\\prime\\}=sF(s)-f(0^+)\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing the two shifting theorems"
+       },
+       {
+        "kind":"text",
+        "value":"Distinguish exponential multiplication and time delay"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Omitting the Heaviside factor"
+       },
+       {
+        "kind":"text",
+        "value":"\\(e^{-as}F(s)\\) inverts to \\(H(t-a)f(t-a)\\) for \\(a\\ge0\\)."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating delta as an ordinary function"
+       },
+       {
+        "kind":"text",
+        "value":"Use its distributional properties"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting repeated-pole terms"
+       },
+       {
+        "kind":"text",
+        "value":"Include every required denominator power"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect quadratic inversion"
+       },
+       {
+        "kind":"text",
+        "value":"Complete the square first"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Applying the final value theorem blindly"
+       },
+       {
+        "kind":"text",
+        "value":"For a rational transform, require every pole of \\(sF(s)\\) after cancellation to lie in the open left half-plane. A simple pole of \\(F\\) at the origin is allowed."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming transfer functions include initial conditions"
+       },
+       {
+        "kind":"text",
+        "value":"Transfer functions conventionally use zero initial conditions"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using full-line convolution limits"
+       },
+       {
+        "kind":"text",
+        "value":"Use \\((f*g)(t)=\\int_0^t f(\\tau)g(t-\\tau)\\,d\\tau\\) for causal signals."
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Retaining a growing spatial exponential in a bounded PDE problem"
+       },
+       {
+        "kind":"text",
+        "value":"Apply the far-field condition"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming pole cancellation guarantees internal stability"
+       },
+       {
+        "kind":"text",
+        "value":"Check the underlying state-space modes"
+       }
+      ]
+     ],
+     "originalRows":[
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect approach"
+       },
+       {
+        "kind":"text",
+        "value":"Correct approach"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Ignoring convergence"
+       },
+       {
+        "kind":"text",
+        "value":"Specify the appropriate ROC"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Writing always"
+       },
+       {
+        "kind":"text",
+        "value":"Include the initial value"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Confusing the two shifting theorems"
+       },
+       {
+        "kind":"text",
+        "value":"Distinguish exponential multiplication and time delay"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Omitting the Heaviside factor"
+       },
+       {
+        "kind":"text",
+        "value":"Include for delayed causal functions"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Treating delta as an ordinary function"
+       },
+       {
+        "kind":"text",
+        "value":"Use its distributional properties"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Forgetting repeated-pole terms"
+       },
+       {
+        "kind":"text",
+        "value":"Include every required denominator power"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Incorrect quadratic inversion"
+       },
+       {
+        "kind":"text",
+        "value":"Complete the square first"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Applying final value theorem blindly"
+       },
+       {
+        "kind":"text",
+        "value":"Check the poles of"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming transfer functions include initial conditions"
+       },
+       {
+        "kind":"text",
+        "value":"Transfer functions conventionally use zero initial conditions"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Using full-line convolution limits"
+       },
+       {
+        "kind":"text",
+        "value":"Causal convolution runs from 0 to"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Retaining a growing spatial exponential in a bounded PDE problem"
+       },
+       {
+        "kind":"text",
+        "value":"Apply the far-field condition"
+       }
+      ],
+      [
+       {
+        "kind":"text",
+        "value":"Assuming pole cancellation guarantees internal stability"
+       },
+       {
+        "kind":"text",
+        "value":"Check the underlying state-space modes"
+       }
+      ]
+     ],
+     "restored":true
+    }
+   ]
+  ],
+  "insertAfter":[
+   [
+    29762,
+    "heading",
+    {
+     "sourceLine":29762,
+     "kind":"table",
+     "rows":[
+      [
+       {
+        "kind":"text",
+        "value":"Time signal"
+       },
+       {
+        "kind":"text",
+        "value":"Laplace transform"
+       },
+       {
+        "kind":"text",
+        "value":"Region of convergence"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"1"
+       },
+       {
+        "kind":"math",
+        "value":"1/s"
+       },
+       {
+        "kind":"math",
+        "value":"\\Re s>0"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"t^n,\\ n=0,1,\\ldots"
+       },
+       {
+        "kind":"math",
+        "value":"n!/s^{n+1}"
+       },
+       {
+        "kind":"math",
+        "value":"\\Re s>0"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"e^{at},\\ a\\in\\mathbb R"
+       },
+       {
+        "kind":"math",
+        "value":"1/(s-a)"
+       },
+       {
+        "kind":"math",
+        "value":"\\Re s>a"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"\\sin(\\omega t),\\ \\omega>0"
+       },
+       {
+        "kind":"math",
+        "value":"\\omega/(s^2+\\omega^2)"
+       },
+       {
+        "kind":"math",
+        "value":"\\Re s>0"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"\\cos(\\omega t),\\ \\omega>0"
+       },
+       {
+        "kind":"math",
+        "value":"s/(s^2+\\omega^2)"
+       },
+       {
+        "kind":"math",
+        "value":"\\Re s>0"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"H(t-a),\\ a\\ge0"
+       },
+       {
+        "kind":"math",
+        "value":"e^{-as}/s"
+       },
+       {
+        "kind":"math",
+        "value":"\\Re s>0"
+       }
+      ],
+      [
+       {
+        "kind":"math",
+        "value":"\\delta(t-a),\\ a>0"
+       },
+       {
+        "kind":"math",
+        "value":"e^{-as}"
+       },
+       {
+        "kind":"text",
+        "value":"All \\(s\\)"
+       }
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+}

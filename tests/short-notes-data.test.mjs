@@ -21,7 +21,7 @@ for(const [code,r] of Object.entries(revisions)){
   assert.equal(ch.sections[0].start,0);for(const [i,s] of ch.sections.entries()){assert(s.start<ch.blocks.length);if(i)assert(s.start>ch.sections[i-1].start)}
   for(const b of ch.blocks){
    const context=code+' ch'+m.number+' line'+b.sourceLine;
-   assert(Number.isInteger(b.sourceLine),context);
+   assert(Number.isInteger(b.sourceLine)||(code==='AML2050'&&b.authored===true),context);
    assert(!['artifact-spec','image-ref'].includes(b.kind),context);
    if(b.kind==='math')verify(b.value,context);
    if(b.kind==='text')assert(!/^\|[^\r\n]*\|\s*$/m.test(b.value),context+' raw Markdown table');
@@ -46,6 +46,14 @@ for(const [code,r] of Object.entries(revisions)){
 }
 assert.equal(chapters,69);assert.deepEqual(missing,[]);
 assert(!revisions.AMP2090);
+// The legacy transcript footer must not hide the restored sections in the actual course loader.
+const aml2050=courses.find(course=>course.code==='AML2050');
+const pde=(await aml2050.notes.load('ch09.mjs')).default;
+assert.deepEqual(pde.sections.slice(-2).map(section=>section.title),[
+ '9.9 Characteristics and canonical forms','9.10 Initial and boundary data'
+]);
+assert(pde.blocks.some(b=>b.kind==='visual'&&b.value.startsWith('The two characteristic families')));
+
 console.log(JSON.stringify({chapters,math,figures,tools,missing}));
 // The supplemental revision models use analytical, not screenshot-derived, values.
 const defaults=id=>Object.fromEntries(revisionModels[id].params.map(q=>[q.k,q.v]));
@@ -55,6 +63,16 @@ assert.equal(+result('revGaussianTransport',{c:2,D:0,t:4,sigma0:.6})['Profile wi
 assert.equal(+result('revGaussianTransport',{c:0,D:.5,t:3,sigma0:1})['Profile width σ'],2);
 assert.equal(+result('revGaussianTransport',{c:0,D:.5,t:3,sigma0:1})['Integral over the real line'],1);
 assert.equal(+result('rev11Eigen',{bc:'Neumann',n:1})['λL²'],0);
+const lifting=revisionModels.rev11Lift;
+const liftState={...defaults('rev11Lift'),left:3,right:-2,length:2,amplitude:4,time:0};
+const liftPlot=lifting.plot(liftState);
+const [steady,transient,total]=liftPlot.series;
+assert.deepEqual(total.points[0],[0,3]);
+assert(Math.abs(total.points.at(-1)[1]+2)<1e-12);
+assert(Math.abs(transient.points[80][1]-4)<1e-12);
+assert(Math.abs(total.points[80][1]-steady.points[80][1]-4)<1e-12);
+const late=lifting.plot({...liftState,time:4}).series[1];
+assert(Math.abs(late.points[80][1]-4*Math.exp(-4*liftState.alpha*(Math.PI/2)**2))<1e-12);
 assert.equal(+result('rev11Orth',{m:3,n:4})['Normalized integral'],0);
 assert.equal(+result('rev11Orth',{m:3,n:3})['Normalized integral'],.5);
 assert.equal(+result('rev11Heat',{t:0})['First mode amplitude'],3);
@@ -67,7 +85,7 @@ assert.equal(+result('rev13Shift',{x:2})['Magnitude change'],0);
 for(const n of [11,12,13]){
  const ch=(await revisions.AML2050.load('ch'+n+'.mjs')).default;
  assert.equal(ch.sourceKind,'conversation-supplement');
- assert.equal(ch.blocks.filter(b=>b.kind==='revision-tool').length,n===13?3:4);
+ assert.equal(ch.blocks.filter(b=>b.kind==='revision-tool').length,({11:5,12:4,13:3})[n]);
  assert.equal(ch.blocks.filter(b=>b.kind==='visual').length,1);
  for(const b of ch.blocks.filter(b=>b.kind==='revision-tool')){
   const model=revisionModels[b.modelId];const p=defaults(b.modelId);
