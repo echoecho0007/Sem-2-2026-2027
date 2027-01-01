@@ -20,7 +20,15 @@ function flowLines(label, width, size){
 let figSeq=0;
 export function renderFigure(s){const cid='pc'+(++figSeq);
  const flow=s.el?.length===1&&s.el[0][0]==='flow'&&s.el[0][2]==='h';
- const W=400,H=flow?Math.min(s.h||260,98):s.h||260,P=s.ax?{l:46,r:12,t:s.ax[5]?(labelFraction(s.ax[5])?38:34):12,b:labelFraction(s.ax[4])?43:34}:null;let o='',defs=new Set();
+ const W=400,H=flow?Math.min(s.h||260,98):s.h||260;
+ const minimumTickSpace=(values,padding,multiplier)=>Math.max(...values.map(v=>labelWidth(+v.toFixed(2),10)*multiplier+padding));
+ const P=s.ax?{
+  l:Math.max(46,minimumTickSpace(s.ticks?.y??s.ax.slice(2,4),10,1)),
+  r:Math.max(12,minimumTickSpace(s.ticks?.x??s.ax.slice(0,2),5,.5)),
+  t:s.ax[5]?(labelFraction(s.ax[5])?38:34):12,
+  b:labelFraction(s.ax[4])?43:34
+ }:null;
+ let o='',defs=new Set();
  let X=x=>x,Y=y=>y;
  if(s.ax){const[x0,x1,y0,y1]=s.ax;X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r);Y=y=>H-P.b-(y-y0)/(y1-y0)*(H-P.t-P.b)}
  const markerId=c=>cid+'-arrow-'+c.replace(/\W/g,'');
@@ -46,8 +54,8 @@ export function renderFigure(s){const cid='pc'+(++figSeq);
   const ticks=' class="figure-axis-tick"';
   for(const v of s.ticks?.x??[x0,x1])o+=txt(X(v),H-P.b+12,+v.toFixed(2),'m',10,'middle',ticks);
   for(const v of s.ticks?.y??[y0,y1])o+=txt(P.l-4,Y(v),+v.toFixed(2),'m',10,'end',ticks);
-  if(xl)o+='<g class="figure-axis-label">'+mathLabel(W-P.r,H-(labelFraction(xl)?12:7),xl,'f',11,'end')+'</g>';
-  if(yl)o+='<g class="figure-axis-label">'+mathLabel(6,labelFraction(yl)?14:9,yl,'f',11,'start')+'</g>'}
+  if(xl)o+='<g class="figure-axis-label">'+mathLabel(W-P.r,H-(labelFraction(xl)?16:10),xl,'f',11,'end')+'</g>';
+  if(yl)o+='<g class="figure-axis-label">'+mathLabel(6,labelFraction(yl)?16:12,yl,'f',11,'start')+'</g>'}
  const elements=s.el??[];
  const explicitLabels=elements.filter(([op])=>op==='t');
  const rectangles=elements.filter(([op,,,,,,,label])=>op==='r'&&label);
@@ -182,12 +190,15 @@ export function measureFigureLabels(svg){
  for(const node of labels){
   const shape=node.getBBox();
   if(!shape.width||!shape.height)continue;
-  if(node.matches('.figure-flow-label, .figure-axis-tick,.figure-axis-label')){
-   occupancy.push(shape);continue;
-  }
   const xMin=box.x+2,xMax=box.x+box.width-shape.width-2;
   const yMin=box.y+2,yMax=box.y+box.height-shape.height-2;
   const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+  if(node.matches('.figure-flow-label, .figure-axis-tick,.figure-axis-label')){
+   const dx=clamp(shape.x,xMin,xMax)-shape.x,dy=clamp(shape.y,yMin,yMax)-shape.y;
+   occupancy.push(bounds(shape,dx,dy));
+   if(Math.abs(dx)>.1||Math.abs(dy)>.1)shifts.push([node,dx,dy]);
+   continue;
+  }
   const candidates=[];
   for(const dy of slidePositions)for(const dx of [0,-8,8,-16,16,-28,28,-42,42]){
    const moveX=clamp(shape.x+dx,xMin,xMax)-shape.x;
